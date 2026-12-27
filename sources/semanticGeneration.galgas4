@@ -62,7 +62,7 @@ final class @syntaxDeclarationForGeneration : @semanticDeclarationForGeneration 
     ioInclusionSet ++= "lexique-" + self.mLexiqueName.fileNameRepresentation
     var selectMethodList = [@u32] ()
     var @u32 idx = 0
-    loop (self.mSelectMethodCount + 1)
+    loop 
     while idx < self.mSelectMethodCount do
       selectMethodList ++= idx
       idx += 1
@@ -460,7 +460,7 @@ proc generateExtensionMethodNew (let @unifiedTypeMapEntry inReceiverType,
 //--- Generate inclusions
   var @unifiedTypeMapEntry baseType = inReceiverType
   var @bool searching = true
-  loop (@u32. max) while searching do
+  loop while searching do
     if baseType.definition.superType != .null then
       if baseType.definition.superType.definition.instanceMethodMap.contains (inMethodName) then
         baseType = baseType.definition.superType

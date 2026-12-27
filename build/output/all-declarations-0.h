@@ -8588,6 +8588,69 @@ class cPtr_grammarInstructionWithSourceExpressionForGeneration : public cPtr_sem
 
 
 //--------------------------------------------------------------------------------------------------
+//   enum @methodKind (no associated value)
+//--------------------------------------------------------------------------------------------------
+
+class GGS_methodKind final {
+//--------------------------------- Default constructor
+  public: GGS_methodKind (void) ;
+
+//--------------------------------- Enumeration
+  public: enum class Enumeration : uint32_t {
+    invalid = 0,
+    enum_definedAsMember = 1,
+    enum_definedAsExtension = 2
+  } ;
+  
+//--------------------------------- Private properties
+  private: Enumeration mEnum ;
+
+//--------------------------------- Accessors
+  public: inline bool isValid (void) const {
+    return Enumeration::invalid != mEnum ;
+  }
+
+  public: inline void drop (void) {
+    mEnum = Enumeration::invalid ;
+  }
+
+  public: inline Enumeration enumValue (void) const {
+    return mEnum ;
+  }
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+//--------------------------------- GALGAS class functions
+  public: static class GGS_methodKind class_func_definedAsExtension (LOCATION_ARGS) ;
+
+  public: static class GGS_methodKind class_func_definedAsMember (LOCATION_ARGS) ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_methodKind & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+  public: class GGS_bool getter_isDefinedAsExtension (LOCATION_ARGS) const ;
+
+  public: class GGS_bool getter_isDefinedAsMember (LOCATION_ARGS) const ;
+
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
 // Phase 1: [semanticInstructionAST] array
 //--------------------------------------------------------------------------------------------------
 
@@ -8861,176 +8924,6 @@ class cPtr_semanticInstructionAST : public cPtr_syntaxInstructionAST {
 
 } ;
 
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @loopInstructionWithVariantForGeneration reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_loopInstructionWithVariantForGeneration : public GGS_semanticInstructionForGeneration {
-//--------------------------------- Default constructor
-  public: GGS_loopInstructionWithVariantForGeneration (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_loopInstructionWithVariantForGeneration (const class cPtr_loopInstructionWithVariantForGeneration * inSourcePtr) ;
-
-//--------------------------------- Property access
-  public: class GGS_location readProperty_mInstructionLocation (void) const ;
-
-  public: class GGS_semanticExpressionForGeneration readProperty_mVariantExpression (void) const ;
-
-  public: class GGS__5B_semanticInstructionForGeneration_5D_ readProperty_mFirstInstructions (void) const ;
-
-  public: class GGS_semanticExpressionForGeneration readProperty_mLoopExpression (void) const ;
-
-  public: class GGS__5B_semanticInstructionForGeneration_5D_ readProperty_mSecondInstructions (void) const ;
-
-
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_loopInstructionWithVariantForGeneration init_21__21__21__21__21_ (const class GGS_location & inOperand0,
-                                                                                       const class GGS_semanticExpressionForGeneration & inOperand1,
-                                                                                       const class GGS__5B_semanticInstructionForGeneration_5D_ & inOperand2,
-                                                                                       const class GGS_semanticExpressionForGeneration & inOperand3,
-                                                                                       const class GGS__5B_semanticInstructionForGeneration_5D_ & inOperand4,
-                                                                                       Compiler * inCompiler
-                                                                                       COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_loopInstructionWithVariantForGeneration & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subcripts
-
-
-//--------------------------------- Write subcripts
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @loopInstructionWithVariantForGeneration class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_loopInstructionWithVariantForGeneration : public cPtr_semanticInstructionForGeneration {
-
-//--------------------------------- Initializers
-  public: void loopInstructionWithVariantForGeneration_init_21__21__21__21__21_ (const class GGS_location & inOperand0,
-                                                                                 const class GGS_semanticExpressionForGeneration & inOperand1,
-                                                                                 const class GGS__5B_semanticInstructionForGeneration_5D_ & inOperand2,
-                                                                                 const class GGS_semanticExpressionForGeneration & inOperand3,
-                                                                                 const class GGS__5B_semanticInstructionForGeneration_5D_ & inOperand4,
-                                                                                 Compiler * inCompiler) ;
-
-
-//--- Extension proc generateInstruction
-  public: virtual void method_generateInstruction (class GGS_stringset & arg_ioInclusionSet,
-           class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
-           class GGS_stringset & arg_ioUnusedVariableCppNameSet,
-           const class GGS_bool arg_inGenerateSyntaxDirectedTranslationString,
-           class GGS_string & arg_ioGeneratedCode,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-
-//--- Properties
-  public: GGS_location mProperty_mInstructionLocation ;
-  public: GGS_semanticExpressionForGeneration mProperty_mVariantExpression ;
-  public: GGS__5B_semanticInstructionForGeneration_5D_ mProperty_mFirstInstructions ;
-  public: GGS_semanticExpressionForGeneration mProperty_mLoopExpression ;
-  public: GGS__5B_semanticInstructionForGeneration_5D_ mProperty_mSecondInstructions ;
-
-
-//--- Default constructor
-  public: cPtr_loopInstructionWithVariantForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_loopInstructionWithVariantForGeneration (const GGS_location & in_mInstructionLocation,
-                                                        const GGS_semanticExpressionForGeneration & in_mVariantExpression,
-                                                        const GGS__5B_semanticInstructionForGeneration_5D_ & in_mFirstInstructions,
-                                                        const GGS_semanticExpressionForGeneration & in_mLoopExpression,
-                                                        const GGS__5B_semanticInstructionForGeneration_5D_ & in_mSecondInstructions,
-                                                        Compiler * inCompiler
-                                                        COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Description
-  public: virtual const char * internalDescription (void) const override { return "@loopInstructionWithVariantForGeneration" ; }
-
-
-
-} ;
-
-
-//--------------------------------------------------------------------------------------------------
-//   enum @methodKind (no associated value)
-//--------------------------------------------------------------------------------------------------
-
-class GGS_methodKind final {
-//--------------------------------- Default constructor
-  public: GGS_methodKind (void) ;
-
-//--------------------------------- Enumeration
-  public: enum class Enumeration : uint32_t {
-    invalid = 0,
-    enum_definedAsMember = 1,
-    enum_definedAsExtension = 2
-  } ;
-  
-//--------------------------------- Private properties
-  private: Enumeration mEnum ;
-
-//--------------------------------- Accessors
-  public: inline bool isValid (void) const {
-    return Enumeration::invalid != mEnum ;
-  }
-
-  public: inline void drop (void) {
-    mEnum = Enumeration::invalid ;
-  }
-
-  public: inline Enumeration enumValue (void) const {
-    return mEnum ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-//--------------------------------- GALGAS class functions
-  public: static class GGS_methodKind class_func_definedAsExtension (LOCATION_ARGS) ;
-
-  public: static class GGS_methodKind class_func_definedAsMember (LOCATION_ARGS) ;
-
-//--------------------------------- 'description' getter
-  public: GGS_string getter_description (LOCATION_ARGS) const ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_methodKind & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-  public: class GGS_bool getter_isDefinedAsExtension (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isDefinedAsMember (LOCATION_ARGS) const ;
-
-
-//--------------------------------- Read subcripts
-
-
-//--------------------------------- Write subcripts
-
-} ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [CommaSeparatedExpressionElement] array
@@ -10378,6 +10271,107 @@ class cPtr_ifInstructionForGeneration : public cPtr_semanticInstructionForGenera
 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@ifInstructionForGeneration" ; }
+
+
+
+} ;
+
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @loopInstructionWithoutVariantForGeneration reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_loopInstructionWithoutVariantForGeneration : public GGS_semanticInstructionForGeneration {
+//--------------------------------- Default constructor
+  public: GGS_loopInstructionWithoutVariantForGeneration (void) ;
+
+//--------------------------------- Constructor from pointer
+  public: GGS_loopInstructionWithoutVariantForGeneration (const class cPtr_loopInstructionWithoutVariantForGeneration * inSourcePtr) ;
+
+//--------------------------------- Property access
+  public: class GGS_location readProperty_mInstructionLocation (void) const ;
+
+  public: class GGS__5B_semanticInstructionForGeneration_5D_ readProperty_mFirstInstructions (void) const ;
+
+  public: class GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_ readProperty_mLoopExpression (void) const ;
+
+  public: class GGS__5B_semanticInstructionForGeneration_5D_ readProperty_mSecondInstructions (void) const ;
+
+
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_loopInstructionWithoutVariantForGeneration init_21__21__21__21_ (const class GGS_location & inOperand0,
+                                                                                      const class GGS__5B_semanticInstructionForGeneration_5D_ & inOperand1,
+                                                                                      const class GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_ & inOperand2,
+                                                                                      const class GGS__5B_semanticInstructionForGeneration_5D_ & inOperand3,
+                                                                                      Compiler * inCompiler
+                                                                                      COMMA_LOCATION_ARGS) ;
+
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_loopInstructionWithoutVariantForGeneration & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 2: pointer class for @loopInstructionWithoutVariantForGeneration class
+//--------------------------------------------------------------------------------------------------
+
+class cPtr_loopInstructionWithoutVariantForGeneration : public cPtr_semanticInstructionForGeneration {
+
+//--------------------------------- Initializers
+  public: void loopInstructionWithoutVariantForGeneration_init_21__21__21__21_ (const class GGS_location & inOperand0,
+                                                                                const class GGS__5B_semanticInstructionForGeneration_5D_ & inOperand1,
+                                                                                const class GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_ & inOperand2,
+                                                                                const class GGS__5B_semanticInstructionForGeneration_5D_ & inOperand3,
+                                                                                Compiler * inCompiler) ;
+
+
+//--- Extension proc generateInstruction
+  public: virtual void method_generateInstruction (class GGS_stringset & arg_ioInclusionSet,
+           class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
+           class GGS_stringset & arg_ioUnusedVariableCppNameSet,
+           const class GGS_bool arg_inGenerateSyntaxDirectedTranslationString,
+           class GGS_string & arg_ioGeneratedCode,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+
+//--- Properties
+  public: GGS_location mProperty_mInstructionLocation ;
+  public: GGS__5B_semanticInstructionForGeneration_5D_ mProperty_mFirstInstructions ;
+  public: GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_ mProperty_mLoopExpression ;
+  public: GGS__5B_semanticInstructionForGeneration_5D_ mProperty_mSecondInstructions ;
+
+
+//--- Default constructor
+  public: cPtr_loopInstructionWithoutVariantForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+
+//--- Constructor
+  public: cPtr_loopInstructionWithoutVariantForGeneration (const GGS_location & in_mInstructionLocation,
+                                                           const GGS__5B_semanticInstructionForGeneration_5D_ & in_mFirstInstructions,
+                                                           const GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_ & in_mLoopExpression,
+                                                           const GGS__5B_semanticInstructionForGeneration_5D_ & in_mSecondInstructions,
+                                                           Compiler * inCompiler
+                                                           COMMA_LOCATION_ARGS) ;
+
+//--- Duplication
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+
+//--- Description
+  public: virtual const char * internalDescription (void) const override { return "@loopInstructionWithoutVariantForGeneration" ; }
 
 
 
@@ -13403,107 +13397,6 @@ class cPtr_selfSetterCallInstructionForGeneration : public cPtr_semanticInstruct
 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@selfSetterCallInstructionForGeneration" ; }
-
-
-
-} ;
-
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @loopInstructionWithoutVariantForGeneration reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_loopInstructionWithoutVariantForGeneration : public GGS_semanticInstructionForGeneration {
-//--------------------------------- Default constructor
-  public: GGS_loopInstructionWithoutVariantForGeneration (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_loopInstructionWithoutVariantForGeneration (const class cPtr_loopInstructionWithoutVariantForGeneration * inSourcePtr) ;
-
-//--------------------------------- Property access
-  public: class GGS_location readProperty_mInstructionLocation (void) const ;
-
-  public: class GGS__5B_semanticInstructionForGeneration_5D_ readProperty_mFirstInstructions (void) const ;
-
-  public: class GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_ readProperty_mLoopExpression (void) const ;
-
-  public: class GGS__5B_semanticInstructionForGeneration_5D_ readProperty_mSecondInstructions (void) const ;
-
-
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_loopInstructionWithoutVariantForGeneration init_21__21__21__21_ (const class GGS_location & inOperand0,
-                                                                                      const class GGS__5B_semanticInstructionForGeneration_5D_ & inOperand1,
-                                                                                      const class GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_ & inOperand2,
-                                                                                      const class GGS__5B_semanticInstructionForGeneration_5D_ & inOperand3,
-                                                                                      Compiler * inCompiler
-                                                                                      COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_loopInstructionWithoutVariantForGeneration & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subcripts
-
-
-//--------------------------------- Write subcripts
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @loopInstructionWithoutVariantForGeneration class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_loopInstructionWithoutVariantForGeneration : public cPtr_semanticInstructionForGeneration {
-
-//--------------------------------- Initializers
-  public: void loopInstructionWithoutVariantForGeneration_init_21__21__21__21_ (const class GGS_location & inOperand0,
-                                                                                const class GGS__5B_semanticInstructionForGeneration_5D_ & inOperand1,
-                                                                                const class GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_ & inOperand2,
-                                                                                const class GGS__5B_semanticInstructionForGeneration_5D_ & inOperand3,
-                                                                                Compiler * inCompiler) ;
-
-
-//--- Extension proc generateInstruction
-  public: virtual void method_generateInstruction (class GGS_stringset & arg_ioInclusionSet,
-           class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
-           class GGS_stringset & arg_ioUnusedVariableCppNameSet,
-           const class GGS_bool arg_inGenerateSyntaxDirectedTranslationString,
-           class GGS_string & arg_ioGeneratedCode,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-
-//--- Properties
-  public: GGS_location mProperty_mInstructionLocation ;
-  public: GGS__5B_semanticInstructionForGeneration_5D_ mProperty_mFirstInstructions ;
-  public: GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_ mProperty_mLoopExpression ;
-  public: GGS__5B_semanticInstructionForGeneration_5D_ mProperty_mSecondInstructions ;
-
-
-//--- Default constructor
-  public: cPtr_loopInstructionWithoutVariantForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_loopInstructionWithoutVariantForGeneration (const GGS_location & in_mInstructionLocation,
-                                                           const GGS__5B_semanticInstructionForGeneration_5D_ & in_mFirstInstructions,
-                                                           const GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_ & in_mLoopExpression,
-                                                           const GGS__5B_semanticInstructionForGeneration_5D_ & in_mSecondInstructions,
-                                                           Compiler * inCompiler
-                                                           COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Description
-  public: virtual const char * internalDescription (void) const override { return "@loopInstructionWithoutVariantForGeneration" ; }
 
 
 

@@ -159,8 +159,7 @@ override proc @overridingAbstractExtensionMethodAST.semanticAnalysis (
   var @unifiedTypeMapEntry superType = selfType.definition.superType
   var inheritedSignature = [@formalParameterSignatureElement] ()
   var @location inheritedDeclarationLocation = @location.here
-  loop (ioTypeMap.count + 1)
-  while (superType != .null) & (baseTypeName == "") do
+  loop while (superType != .null) & (baseTypeName == "") do
     if superType.definition.instanceMethodMap.contains (self.mOverridingExtensionMethodName.string) then
        superType.definition.instanceMethodMap.searchKey (
         self.mOverridingExtensionMethodName,

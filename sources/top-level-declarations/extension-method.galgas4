@@ -301,7 +301,7 @@ override proc @extensionMethodForGeneration.appendSpecificImplementation (let @u
     end
     var @unifiedTypeMapEntry baseType = self.mReceiverType
     var @bool searching = true
-    loop (@u32.max) while searching do
+    loop while searching do
       if baseType.definition.superType != .null then
         if baseType.definition.superType.definition.instanceMethodMap.contains (self.mExtensionMethodName) then
           baseType = baseType.definition.superType

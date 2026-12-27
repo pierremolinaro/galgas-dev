@@ -336,6 +336,21 @@ class GGS_lstring function_grammarNameForUsefulEntitiesGraph (const class GGS_ls
                                                               COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
+//   Routine analyzeSemanticInstructionListWithoutBranch?&?&?localConstantList?&!
+//--------------------------------------------------------------------------------------------------
+
+void routine_analyzeSemanticInstructionListWithoutBranch_3F__26__3F__26__3F_localConstantList_3F__26__21_ (const class GGS_lstring constinArgument0,
+                                                                                                           class GGS_usefulEntitiesGraph & ioArgument1,
+                                                                                                           const class GGS_analysisContext constinArgument2,
+                                                                                                           class GGS_unifiedTypeMap & ioArgument3,
+                                                                                                           const class GGS__5B_localConstant_5D_ constinArgument4,
+                                                                                                           const class GGS__5B_semanticInstructionAST_5D_ constinArgument5,
+                                                                                                           class GGS_localVarManager & ioArgument6,
+                                                                                                           class GGS__5B_semanticInstructionForGeneration_5D_ & outArgument7,
+                                                                                                           Compiler * inCompiler
+                                                                                                           COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
 //   Routine analyzeSemanticInstructionList?&?&?localConstantList??&!
 //--------------------------------------------------------------------------------------------------
 
@@ -363,21 +378,6 @@ void routine_generateInstructionList_26__3F__26__26__3F__26_ (class GGS_stringse
                                                               class GGS_string & ioArgument5,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Routine analyzeSemanticInstructionListWithoutBranch?&?&?localConstantList?&!
-//--------------------------------------------------------------------------------------------------
-
-void routine_analyzeSemanticInstructionListWithoutBranch_3F__26__3F__26__3F_localConstantList_3F__26__21_ (const class GGS_lstring constinArgument0,
-                                                                                                           class GGS_usefulEntitiesGraph & ioArgument1,
-                                                                                                           const class GGS_analysisContext constinArgument2,
-                                                                                                           class GGS_unifiedTypeMap & ioArgument3,
-                                                                                                           const class GGS__5B_localConstant_5D_ constinArgument4,
-                                                                                                           const class GGS__5B_semanticInstructionAST_5D_ constinArgument5,
-                                                                                                           class GGS_localVarManager & ioArgument6,
-                                                                                                           class GGS__5B_semanticInstructionForGeneration_5D_ & outArgument7,
-                                                                                                           Compiler * inCompiler
-                                                                                                           COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //   Routine lexicalUnicodeTestFunctionAnalysis!
@@ -656,4 +656,67 @@ void routine_updateLIBPMatPath_3F_ (const class GGS_string constinArgument0,
 class GGS_nonterminalSymbolLabelMapForGrammarAnalysis function_transformLabelMap (const class GGS__5B_nonTerminalLabelAST_5D_ & constinArgument0,
                                                                                   Compiler * inCompiler
                                                                                   COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//   Routine transformInstructionListForGrammarAnalysis?&usedTerminalMap?nonTerminalSymbolMap&addedTerminalIndex&
+//--------------------------------------------------------------------------------------------------
+
+void routine_transformInstructionListForGrammarAnalysis_3F__26_usedTerminalMap_3F_nonTerminalSymbolMap_26_addedTerminalIndex_26_ (const class GGS__5B_syntaxInstructionAST_5D_ constinArgument0,
+                                                                                                                                  class GGS_terminalSymbolsMapForGrammarAnalysis & ioArgument1,
+                                                                                                                                  const class GGS_nonTerminalSymbolMapForGrammarAnalysis constinArgument2,
+                                                                                                                                  class GGS_u_33__32_ & ioArgument3,
+                                                                                                                                  class GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ & ioArgument4,
+                                                                                                                                  Compiler * inCompiler
+                                                                                                                                  COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function build_debug_unix
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_build_5F_debug_5F_unix (Compiler * inCompiler
+                                                  COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function build_lto_unix
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_build_5F_lto_5F_unix (Compiler * inCompiler
+                                                COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function build_release_unix
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_build_5F_release_5F_unix (Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function build_unix
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_build_5F_unix (const class GGS_string & constinArgument0,
+                                         const class GGS_string & constinArgument1,
+                                         Compiler * inCompiler
+                                         COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function build_verbose_unix
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_build_5F_verbose_5F_unix (Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function clean_unix
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_clean_5F_unix (Compiler * inCompiler
+                                         COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function install_unix
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_install_5F_unix (Compiler * inCompiler
+                                           COMMA_LOCATION_ARGS) ;
 

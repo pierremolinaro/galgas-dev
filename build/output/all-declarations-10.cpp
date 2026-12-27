@@ -734,256 +734,6 @@ AbstractStrongPtrClass * cPtr_grammarInStringInstructionAST::duplicate (Compiler
 }
 
 //--------------------------------------------------------------------------------------------------
-// @loopInstructionWithVariantAST reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_loopInstructionWithVariantAST::objectCompare (const GGS_loopInstructionWithVariantAST & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_loopInstructionWithVariantAST::GGS_loopInstructionWithVariantAST (void) :
-GGS_semanticInstructionAST () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_loopInstructionWithVariantAST GGS_loopInstructionWithVariantAST::
-init_21__21__21__21__21__21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
-                                              const GGS_semanticExpressionAST & in_mVariantExpression,
-                                              const GGS_location & in_mEndOfVariantExpression,
-                                              const GGS__5B_semanticInstructionAST_5D_ & in_mFirstInstructions,
-                                              const GGS_location & in_mEndOfFirstInstructions,
-                                              const GGS_semanticExpressionAST & in_mLoopExpression,
-                                              const GGS_location & in_mEndOfLoopExpression,
-                                              const GGS__5B_semanticInstructionAST_5D_ & in_mSecondInstructions,
-                                              const GGS_location & in_mEndOfSecondInstructions,
-                                              const GGS_location & in_mEndOfLoopInstruction,
-                                              Compiler * inCompiler
-                                              COMMA_LOCATION_ARGS) {
-  cPtr_loopInstructionWithVariantAST * object = nullptr ;
-  macroMyNew (object, cPtr_loopInstructionWithVariantAST (inCompiler COMMA_THERE)) ;
-  object->loopInstructionWithVariantAST_init_21__21__21__21__21__21__21__21__21__21_ (in_mInstructionLocation, in_mVariantExpression, in_mEndOfVariantExpression, in_mFirstInstructions, in_mEndOfFirstInstructions, in_mLoopExpression, in_mEndOfLoopExpression, in_mSecondInstructions, in_mEndOfSecondInstructions, in_mEndOfLoopInstruction, inCompiler) ;
-  const GGS_loopInstructionWithVariantAST result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_loopInstructionWithVariantAST::
-loopInstructionWithVariantAST_init_21__21__21__21__21__21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
-                                                                            const GGS_semanticExpressionAST & in_mVariantExpression,
-                                                                            const GGS_location & in_mEndOfVariantExpression,
-                                                                            const GGS__5B_semanticInstructionAST_5D_ & in_mFirstInstructions,
-                                                                            const GGS_location & in_mEndOfFirstInstructions,
-                                                                            const GGS_semanticExpressionAST & in_mLoopExpression,
-                                                                            const GGS_location & in_mEndOfLoopExpression,
-                                                                            const GGS__5B_semanticInstructionAST_5D_ & in_mSecondInstructions,
-                                                                            const GGS_location & in_mEndOfSecondInstructions,
-                                                                            const GGS_location & in_mEndOfLoopInstruction,
-                                                                            Compiler * /* inCompiler */) {
-  mProperty_mInstructionLocation = in_mInstructionLocation ;
-  mProperty_mVariantExpression = in_mVariantExpression ;
-  mProperty_mEndOfVariantExpression = in_mEndOfVariantExpression ;
-  mProperty_mFirstInstructions = in_mFirstInstructions ;
-  mProperty_mEndOfFirstInstructions = in_mEndOfFirstInstructions ;
-  mProperty_mLoopExpression = in_mLoopExpression ;
-  mProperty_mEndOfLoopExpression = in_mEndOfLoopExpression ;
-  mProperty_mSecondInstructions = in_mSecondInstructions ;
-  mProperty_mEndOfSecondInstructions = in_mEndOfSecondInstructions ;
-  mProperty_mEndOfLoopInstruction = in_mEndOfLoopInstruction ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_loopInstructionWithVariantAST::GGS_loopInstructionWithVariantAST (const cPtr_loopInstructionWithVariantAST * inSourcePtr) :
-GGS_semanticInstructionAST (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_loopInstructionWithVariantAST) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_semanticExpressionAST GGS_loopInstructionWithVariantAST::readProperty_mVariantExpression (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_semanticExpressionAST () ;
-  }else{
-    cPtr_loopInstructionWithVariantAST * p = (cPtr_loopInstructionWithVariantAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_loopInstructionWithVariantAST) ;
-    return p->mProperty_mVariantExpression ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_location GGS_loopInstructionWithVariantAST::readProperty_mEndOfVariantExpression (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_location () ;
-  }else{
-    cPtr_loopInstructionWithVariantAST * p = (cPtr_loopInstructionWithVariantAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_loopInstructionWithVariantAST) ;
-    return p->mProperty_mEndOfVariantExpression ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_semanticInstructionAST_5D_ GGS_loopInstructionWithVariantAST::readProperty_mFirstInstructions (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS__5B_semanticInstructionAST_5D_ () ;
-  }else{
-    cPtr_loopInstructionWithVariantAST * p = (cPtr_loopInstructionWithVariantAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_loopInstructionWithVariantAST) ;
-    return p->mProperty_mFirstInstructions ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_location GGS_loopInstructionWithVariantAST::readProperty_mEndOfFirstInstructions (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_location () ;
-  }else{
-    cPtr_loopInstructionWithVariantAST * p = (cPtr_loopInstructionWithVariantAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_loopInstructionWithVariantAST) ;
-    return p->mProperty_mEndOfFirstInstructions ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_semanticExpressionAST GGS_loopInstructionWithVariantAST::readProperty_mLoopExpression (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_semanticExpressionAST () ;
-  }else{
-    cPtr_loopInstructionWithVariantAST * p = (cPtr_loopInstructionWithVariantAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_loopInstructionWithVariantAST) ;
-    return p->mProperty_mLoopExpression ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_location GGS_loopInstructionWithVariantAST::readProperty_mEndOfLoopExpression (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_location () ;
-  }else{
-    cPtr_loopInstructionWithVariantAST * p = (cPtr_loopInstructionWithVariantAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_loopInstructionWithVariantAST) ;
-    return p->mProperty_mEndOfLoopExpression ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_semanticInstructionAST_5D_ GGS_loopInstructionWithVariantAST::readProperty_mSecondInstructions (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS__5B_semanticInstructionAST_5D_ () ;
-  }else{
-    cPtr_loopInstructionWithVariantAST * p = (cPtr_loopInstructionWithVariantAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_loopInstructionWithVariantAST) ;
-    return p->mProperty_mSecondInstructions ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_location GGS_loopInstructionWithVariantAST::readProperty_mEndOfSecondInstructions (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_location () ;
-  }else{
-    cPtr_loopInstructionWithVariantAST * p = (cPtr_loopInstructionWithVariantAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_loopInstructionWithVariantAST) ;
-    return p->mProperty_mEndOfSecondInstructions ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_location GGS_loopInstructionWithVariantAST::readProperty_mEndOfLoopInstruction (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_location () ;
-  }else{
-    cPtr_loopInstructionWithVariantAST * p = (cPtr_loopInstructionWithVariantAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_loopInstructionWithVariantAST) ;
-    return p->mProperty_mEndOfLoopInstruction ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @loopInstructionWithVariantAST class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_loopInstructionWithVariantAST::cPtr_loopInstructionWithVariantAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticInstructionAST (inCompiler COMMA_THERE),
-mProperty_mVariantExpression (),
-mProperty_mEndOfVariantExpression (),
-mProperty_mFirstInstructions (),
-mProperty_mEndOfFirstInstructions (),
-mProperty_mLoopExpression (),
-mProperty_mEndOfLoopExpression (),
-mProperty_mSecondInstructions (),
-mProperty_mEndOfSecondInstructions (),
-mProperty_mEndOfLoopInstruction () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_loopInstructionWithVariantAST::cPtr_loopInstructionWithVariantAST (const GGS_location & in_mInstructionLocation,
-                                                                        const GGS_semanticExpressionAST & in_mVariantExpression,
-                                                                        const GGS_location & in_mEndOfVariantExpression,
-                                                                        const GGS__5B_semanticInstructionAST_5D_ & in_mFirstInstructions,
-                                                                        const GGS_location & in_mEndOfFirstInstructions,
-                                                                        const GGS_semanticExpressionAST & in_mLoopExpression,
-                                                                        const GGS_location & in_mEndOfLoopExpression,
-                                                                        const GGS__5B_semanticInstructionAST_5D_ & in_mSecondInstructions,
-                                                                        const GGS_location & in_mEndOfSecondInstructions,
-                                                                        const GGS_location & in_mEndOfLoopInstruction,
-                                                                        Compiler * inCompiler
-                                                                        COMMA_LOCATION_ARGS) :
-cPtr_semanticInstructionAST (in_mInstructionLocation, inCompiler COMMA_THERE),
-mProperty_mVariantExpression (),
-mProperty_mEndOfVariantExpression (),
-mProperty_mFirstInstructions (),
-mProperty_mEndOfFirstInstructions (),
-mProperty_mLoopExpression (),
-mProperty_mEndOfLoopExpression (),
-mProperty_mSecondInstructions (),
-mProperty_mEndOfSecondInstructions (),
-mProperty_mEndOfLoopInstruction () {
-  mProperty_mInstructionLocation = in_mInstructionLocation ;
-  mProperty_mVariantExpression = in_mVariantExpression ;
-  mProperty_mEndOfVariantExpression = in_mEndOfVariantExpression ;
-  mProperty_mFirstInstructions = in_mFirstInstructions ;
-  mProperty_mEndOfFirstInstructions = in_mEndOfFirstInstructions ;
-  mProperty_mLoopExpression = in_mLoopExpression ;
-  mProperty_mEndOfLoopExpression = in_mEndOfLoopExpression ;
-  mProperty_mSecondInstructions = in_mSecondInstructions ;
-  mProperty_mEndOfSecondInstructions = in_mEndOfSecondInstructions ;
-  mProperty_mEndOfLoopInstruction = in_mEndOfLoopInstruction ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractStrongPtrClass * cPtr_loopInstructionWithVariantAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractStrongPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_loopInstructionWithVariantAST (mProperty_mInstructionLocation, mProperty_mVariantExpression, mProperty_mEndOfVariantExpression, mProperty_mFirstInstructions, mProperty_mEndOfFirstInstructions, mProperty_mLoopExpression, mProperty_mEndOfLoopExpression, mProperty_mSecondInstructions, mProperty_mEndOfSecondInstructions, mProperty_mEndOfLoopInstruction, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // @methodCallInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
@@ -1516,6 +1266,218 @@ mProperty_mEndOf_5F_if_5F_instruction () {
 AbstractStrongPtrClass * cPtr_ifInstructionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
   AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_ifInstructionAST (mProperty_mInstructionLocation, mProperty_mExpressions, mProperty_m_5F_then_5F_instructionList, mProperty_mEndOf_5F_then_5F_branch, mProperty_m_5F_else_5F_instructionList, mProperty_mEndOf_5F_if_5F_instruction, inCompiler COMMA_THERE)) ;
+  return ptr ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @loopInstructionWithoutVariantAST reference class
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_loopInstructionWithoutVariantAST::objectCompare (const GGS_loopInstructionWithoutVariantAST & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const size_t myObjectPtr = size_t (mObjectPtr) ;
+    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
+    if (myObjectPtr < operandObjectPtr) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (myObjectPtr > operandObjectPtr) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_loopInstructionWithoutVariantAST::GGS_loopInstructionWithoutVariantAST (void) :
+GGS_semanticInstructionAST () {
+}
+
+//--- Synthetized initializer ----------------------------------------------------------------------
+
+GGS_loopInstructionWithoutVariantAST GGS_loopInstructionWithoutVariantAST::
+init_21__21__21__21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+                                      const GGS__5B_semanticInstructionAST_5D_ & in_mFirstInstructions,
+                                      const GGS_location & in_mEndOfFirstInstructions,
+                                      const GGS__5B_CommaSeparatedExpressionElement_5D_ & in_mLoopExpression,
+                                      const GGS_location & in_mEndOfLoopExpression,
+                                      const GGS__5B_semanticInstructionAST_5D_ & in_mSecondInstructions,
+                                      const GGS_location & in_mEndOfSecondInstructions,
+                                      const GGS_location & in_mEndOfLoopInstruction,
+                                      Compiler * inCompiler
+                                      COMMA_LOCATION_ARGS) {
+  cPtr_loopInstructionWithoutVariantAST * object = nullptr ;
+  macroMyNew (object, cPtr_loopInstructionWithoutVariantAST (inCompiler COMMA_THERE)) ;
+  object->loopInstructionWithoutVariantAST_init_21__21__21__21__21__21__21__21_ (in_mInstructionLocation, in_mFirstInstructions, in_mEndOfFirstInstructions, in_mLoopExpression, in_mEndOfLoopExpression, in_mSecondInstructions, in_mEndOfSecondInstructions, in_mEndOfLoopInstruction, inCompiler) ;
+  const GGS_loopInstructionWithoutVariantAST result (object) ;
+  macroDetachSharedObject (object) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_loopInstructionWithoutVariantAST::
+loopInstructionWithoutVariantAST_init_21__21__21__21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+                                                                       const GGS__5B_semanticInstructionAST_5D_ & in_mFirstInstructions,
+                                                                       const GGS_location & in_mEndOfFirstInstructions,
+                                                                       const GGS__5B_CommaSeparatedExpressionElement_5D_ & in_mLoopExpression,
+                                                                       const GGS_location & in_mEndOfLoopExpression,
+                                                                       const GGS__5B_semanticInstructionAST_5D_ & in_mSecondInstructions,
+                                                                       const GGS_location & in_mEndOfSecondInstructions,
+                                                                       const GGS_location & in_mEndOfLoopInstruction,
+                                                                       Compiler * /* inCompiler */) {
+  mProperty_mInstructionLocation = in_mInstructionLocation ;
+  mProperty_mFirstInstructions = in_mFirstInstructions ;
+  mProperty_mEndOfFirstInstructions = in_mEndOfFirstInstructions ;
+  mProperty_mLoopExpression = in_mLoopExpression ;
+  mProperty_mEndOfLoopExpression = in_mEndOfLoopExpression ;
+  mProperty_mSecondInstructions = in_mSecondInstructions ;
+  mProperty_mEndOfSecondInstructions = in_mEndOfSecondInstructions ;
+  mProperty_mEndOfLoopInstruction = in_mEndOfLoopInstruction ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_loopInstructionWithoutVariantAST::GGS_loopInstructionWithoutVariantAST (const cPtr_loopInstructionWithoutVariantAST * inSourcePtr) :
+GGS_semanticInstructionAST (inSourcePtr) {
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_loopInstructionWithoutVariantAST) ;
+}
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_semanticInstructionAST_5D_ GGS_loopInstructionWithoutVariantAST::readProperty_mFirstInstructions (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS__5B_semanticInstructionAST_5D_ () ;
+  }else{
+    cPtr_loopInstructionWithoutVariantAST * p = (cPtr_loopInstructionWithoutVariantAST *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_loopInstructionWithoutVariantAST) ;
+    return p->mProperty_mFirstInstructions ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_location GGS_loopInstructionWithoutVariantAST::readProperty_mEndOfFirstInstructions (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_location () ;
+  }else{
+    cPtr_loopInstructionWithoutVariantAST * p = (cPtr_loopInstructionWithoutVariantAST *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_loopInstructionWithoutVariantAST) ;
+    return p->mProperty_mEndOfFirstInstructions ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_CommaSeparatedExpressionElement_5D_ GGS_loopInstructionWithoutVariantAST::readProperty_mLoopExpression (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS__5B_CommaSeparatedExpressionElement_5D_ () ;
+  }else{
+    cPtr_loopInstructionWithoutVariantAST * p = (cPtr_loopInstructionWithoutVariantAST *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_loopInstructionWithoutVariantAST) ;
+    return p->mProperty_mLoopExpression ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_location GGS_loopInstructionWithoutVariantAST::readProperty_mEndOfLoopExpression (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_location () ;
+  }else{
+    cPtr_loopInstructionWithoutVariantAST * p = (cPtr_loopInstructionWithoutVariantAST *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_loopInstructionWithoutVariantAST) ;
+    return p->mProperty_mEndOfLoopExpression ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_semanticInstructionAST_5D_ GGS_loopInstructionWithoutVariantAST::readProperty_mSecondInstructions (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS__5B_semanticInstructionAST_5D_ () ;
+  }else{
+    cPtr_loopInstructionWithoutVariantAST * p = (cPtr_loopInstructionWithoutVariantAST *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_loopInstructionWithoutVariantAST) ;
+    return p->mProperty_mSecondInstructions ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_location GGS_loopInstructionWithoutVariantAST::readProperty_mEndOfSecondInstructions (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_location () ;
+  }else{
+    cPtr_loopInstructionWithoutVariantAST * p = (cPtr_loopInstructionWithoutVariantAST *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_loopInstructionWithoutVariantAST) ;
+    return p->mProperty_mEndOfSecondInstructions ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_location GGS_loopInstructionWithoutVariantAST::readProperty_mEndOfLoopInstruction (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_location () ;
+  }else{
+    cPtr_loopInstructionWithoutVariantAST * p = (cPtr_loopInstructionWithoutVariantAST *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_loopInstructionWithoutVariantAST) ;
+    return p->mProperty_mEndOfLoopInstruction ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//Pointer class for @loopInstructionWithoutVariantAST class
+//--------------------------------------------------------------------------------------------------
+
+cPtr_loopInstructionWithoutVariantAST::cPtr_loopInstructionWithoutVariantAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_semanticInstructionAST (inCompiler COMMA_THERE),
+mProperty_mFirstInstructions (),
+mProperty_mEndOfFirstInstructions (),
+mProperty_mLoopExpression (),
+mProperty_mEndOfLoopExpression (),
+mProperty_mSecondInstructions (),
+mProperty_mEndOfSecondInstructions (),
+mProperty_mEndOfLoopInstruction () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+cPtr_loopInstructionWithoutVariantAST::cPtr_loopInstructionWithoutVariantAST (const GGS_location & in_mInstructionLocation,
+                                                                              const GGS__5B_semanticInstructionAST_5D_ & in_mFirstInstructions,
+                                                                              const GGS_location & in_mEndOfFirstInstructions,
+                                                                              const GGS__5B_CommaSeparatedExpressionElement_5D_ & in_mLoopExpression,
+                                                                              const GGS_location & in_mEndOfLoopExpression,
+                                                                              const GGS__5B_semanticInstructionAST_5D_ & in_mSecondInstructions,
+                                                                              const GGS_location & in_mEndOfSecondInstructions,
+                                                                              const GGS_location & in_mEndOfLoopInstruction,
+                                                                              Compiler * inCompiler
+                                                                              COMMA_LOCATION_ARGS) :
+cPtr_semanticInstructionAST (in_mInstructionLocation, inCompiler COMMA_THERE),
+mProperty_mFirstInstructions (),
+mProperty_mEndOfFirstInstructions (),
+mProperty_mLoopExpression (),
+mProperty_mEndOfLoopExpression (),
+mProperty_mSecondInstructions (),
+mProperty_mEndOfSecondInstructions (),
+mProperty_mEndOfLoopInstruction () {
+  mProperty_mInstructionLocation = in_mInstructionLocation ;
+  mProperty_mFirstInstructions = in_mFirstInstructions ;
+  mProperty_mEndOfFirstInstructions = in_mEndOfFirstInstructions ;
+  mProperty_mLoopExpression = in_mLoopExpression ;
+  mProperty_mEndOfLoopExpression = in_mEndOfLoopExpression ;
+  mProperty_mSecondInstructions = in_mSecondInstructions ;
+  mProperty_mEndOfSecondInstructions = in_mEndOfSecondInstructions ;
+  mProperty_mEndOfLoopInstruction = in_mEndOfLoopInstruction ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+AbstractStrongPtrClass * cPtr_loopInstructionWithoutVariantAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
+  macroMyNew (ptr, cPtr_loopInstructionWithoutVariantAST (mProperty_mInstructionLocation, mProperty_mFirstInstructions, mProperty_mEndOfFirstInstructions, mProperty_mLoopExpression, mProperty_mEndOfLoopExpression, mProperty_mSecondInstructions, mProperty_mEndOfSecondInstructions, mProperty_mEndOfLoopInstruction, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
 
@@ -2555,218 +2517,6 @@ mProperty_mActualParameterList () {
 AbstractStrongPtrClass * cPtr_selfSetterCallInstructionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
   AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_selfSetterCallInstructionAST (mProperty_mInstructionLocation, mProperty_mSetterName, mProperty_mActualParameterList, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @loopInstructionWithoutVariantAST reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_loopInstructionWithoutVariantAST::objectCompare (const GGS_loopInstructionWithoutVariantAST & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_loopInstructionWithoutVariantAST::GGS_loopInstructionWithoutVariantAST (void) :
-GGS_semanticInstructionAST () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_loopInstructionWithoutVariantAST GGS_loopInstructionWithoutVariantAST::
-init_21__21__21__21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
-                                      const GGS__5B_semanticInstructionAST_5D_ & in_mFirstInstructions,
-                                      const GGS_location & in_mEndOfFirstInstructions,
-                                      const GGS__5B_CommaSeparatedExpressionElement_5D_ & in_mLoopExpression,
-                                      const GGS_location & in_mEndOfLoopExpression,
-                                      const GGS__5B_semanticInstructionAST_5D_ & in_mSecondInstructions,
-                                      const GGS_location & in_mEndOfSecondInstructions,
-                                      const GGS_location & in_mEndOfLoopInstruction,
-                                      Compiler * inCompiler
-                                      COMMA_LOCATION_ARGS) {
-  cPtr_loopInstructionWithoutVariantAST * object = nullptr ;
-  macroMyNew (object, cPtr_loopInstructionWithoutVariantAST (inCompiler COMMA_THERE)) ;
-  object->loopInstructionWithoutVariantAST_init_21__21__21__21__21__21__21__21_ (in_mInstructionLocation, in_mFirstInstructions, in_mEndOfFirstInstructions, in_mLoopExpression, in_mEndOfLoopExpression, in_mSecondInstructions, in_mEndOfSecondInstructions, in_mEndOfLoopInstruction, inCompiler) ;
-  const GGS_loopInstructionWithoutVariantAST result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_loopInstructionWithoutVariantAST::
-loopInstructionWithoutVariantAST_init_21__21__21__21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
-                                                                       const GGS__5B_semanticInstructionAST_5D_ & in_mFirstInstructions,
-                                                                       const GGS_location & in_mEndOfFirstInstructions,
-                                                                       const GGS__5B_CommaSeparatedExpressionElement_5D_ & in_mLoopExpression,
-                                                                       const GGS_location & in_mEndOfLoopExpression,
-                                                                       const GGS__5B_semanticInstructionAST_5D_ & in_mSecondInstructions,
-                                                                       const GGS_location & in_mEndOfSecondInstructions,
-                                                                       const GGS_location & in_mEndOfLoopInstruction,
-                                                                       Compiler * /* inCompiler */) {
-  mProperty_mInstructionLocation = in_mInstructionLocation ;
-  mProperty_mFirstInstructions = in_mFirstInstructions ;
-  mProperty_mEndOfFirstInstructions = in_mEndOfFirstInstructions ;
-  mProperty_mLoopExpression = in_mLoopExpression ;
-  mProperty_mEndOfLoopExpression = in_mEndOfLoopExpression ;
-  mProperty_mSecondInstructions = in_mSecondInstructions ;
-  mProperty_mEndOfSecondInstructions = in_mEndOfSecondInstructions ;
-  mProperty_mEndOfLoopInstruction = in_mEndOfLoopInstruction ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_loopInstructionWithoutVariantAST::GGS_loopInstructionWithoutVariantAST (const cPtr_loopInstructionWithoutVariantAST * inSourcePtr) :
-GGS_semanticInstructionAST (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_loopInstructionWithoutVariantAST) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_semanticInstructionAST_5D_ GGS_loopInstructionWithoutVariantAST::readProperty_mFirstInstructions (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS__5B_semanticInstructionAST_5D_ () ;
-  }else{
-    cPtr_loopInstructionWithoutVariantAST * p = (cPtr_loopInstructionWithoutVariantAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_loopInstructionWithoutVariantAST) ;
-    return p->mProperty_mFirstInstructions ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_location GGS_loopInstructionWithoutVariantAST::readProperty_mEndOfFirstInstructions (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_location () ;
-  }else{
-    cPtr_loopInstructionWithoutVariantAST * p = (cPtr_loopInstructionWithoutVariantAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_loopInstructionWithoutVariantAST) ;
-    return p->mProperty_mEndOfFirstInstructions ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_CommaSeparatedExpressionElement_5D_ GGS_loopInstructionWithoutVariantAST::readProperty_mLoopExpression (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS__5B_CommaSeparatedExpressionElement_5D_ () ;
-  }else{
-    cPtr_loopInstructionWithoutVariantAST * p = (cPtr_loopInstructionWithoutVariantAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_loopInstructionWithoutVariantAST) ;
-    return p->mProperty_mLoopExpression ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_location GGS_loopInstructionWithoutVariantAST::readProperty_mEndOfLoopExpression (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_location () ;
-  }else{
-    cPtr_loopInstructionWithoutVariantAST * p = (cPtr_loopInstructionWithoutVariantAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_loopInstructionWithoutVariantAST) ;
-    return p->mProperty_mEndOfLoopExpression ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_semanticInstructionAST_5D_ GGS_loopInstructionWithoutVariantAST::readProperty_mSecondInstructions (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS__5B_semanticInstructionAST_5D_ () ;
-  }else{
-    cPtr_loopInstructionWithoutVariantAST * p = (cPtr_loopInstructionWithoutVariantAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_loopInstructionWithoutVariantAST) ;
-    return p->mProperty_mSecondInstructions ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_location GGS_loopInstructionWithoutVariantAST::readProperty_mEndOfSecondInstructions (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_location () ;
-  }else{
-    cPtr_loopInstructionWithoutVariantAST * p = (cPtr_loopInstructionWithoutVariantAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_loopInstructionWithoutVariantAST) ;
-    return p->mProperty_mEndOfSecondInstructions ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_location GGS_loopInstructionWithoutVariantAST::readProperty_mEndOfLoopInstruction (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_location () ;
-  }else{
-    cPtr_loopInstructionWithoutVariantAST * p = (cPtr_loopInstructionWithoutVariantAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_loopInstructionWithoutVariantAST) ;
-    return p->mProperty_mEndOfLoopInstruction ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @loopInstructionWithoutVariantAST class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_loopInstructionWithoutVariantAST::cPtr_loopInstructionWithoutVariantAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticInstructionAST (inCompiler COMMA_THERE),
-mProperty_mFirstInstructions (),
-mProperty_mEndOfFirstInstructions (),
-mProperty_mLoopExpression (),
-mProperty_mEndOfLoopExpression (),
-mProperty_mSecondInstructions (),
-mProperty_mEndOfSecondInstructions (),
-mProperty_mEndOfLoopInstruction () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_loopInstructionWithoutVariantAST::cPtr_loopInstructionWithoutVariantAST (const GGS_location & in_mInstructionLocation,
-                                                                              const GGS__5B_semanticInstructionAST_5D_ & in_mFirstInstructions,
-                                                                              const GGS_location & in_mEndOfFirstInstructions,
-                                                                              const GGS__5B_CommaSeparatedExpressionElement_5D_ & in_mLoopExpression,
-                                                                              const GGS_location & in_mEndOfLoopExpression,
-                                                                              const GGS__5B_semanticInstructionAST_5D_ & in_mSecondInstructions,
-                                                                              const GGS_location & in_mEndOfSecondInstructions,
-                                                                              const GGS_location & in_mEndOfLoopInstruction,
-                                                                              Compiler * inCompiler
-                                                                              COMMA_LOCATION_ARGS) :
-cPtr_semanticInstructionAST (in_mInstructionLocation, inCompiler COMMA_THERE),
-mProperty_mFirstInstructions (),
-mProperty_mEndOfFirstInstructions (),
-mProperty_mLoopExpression (),
-mProperty_mEndOfLoopExpression (),
-mProperty_mSecondInstructions (),
-mProperty_mEndOfSecondInstructions (),
-mProperty_mEndOfLoopInstruction () {
-  mProperty_mInstructionLocation = in_mInstructionLocation ;
-  mProperty_mFirstInstructions = in_mFirstInstructions ;
-  mProperty_mEndOfFirstInstructions = in_mEndOfFirstInstructions ;
-  mProperty_mLoopExpression = in_mLoopExpression ;
-  mProperty_mEndOfLoopExpression = in_mEndOfLoopExpression ;
-  mProperty_mSecondInstructions = in_mSecondInstructions ;
-  mProperty_mEndOfSecondInstructions = in_mEndOfSecondInstructions ;
-  mProperty_mEndOfLoopInstruction = in_mEndOfLoopInstruction ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractStrongPtrClass * cPtr_loopInstructionWithoutVariantAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractStrongPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_loopInstructionWithoutVariantAST (mProperty_mInstructionLocation, mProperty_mFirstInstructions, mProperty_mEndOfFirstInstructions, mProperty_mLoopExpression, mProperty_mEndOfLoopExpression, mProperty_mSecondInstructions, mProperty_mEndOfSecondInstructions, mProperty_mEndOfLoopInstruction, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
 
@@ -7309,51 +7059,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_grammar_5F_instruction_5F_c
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i16_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
-                                                                                   GGS_semanticInstructionAST & outArgument_outInstruction,
-                                                                                   Lexique_galgasScanner_34_ * inCompiler) {
-  outArgument_outInstruction.drop () ; // Release 'out' argument
-  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_loop COMMA_SOURCE_FILE ("instruction-loop-with-variant.galgas4", 44)) ;
-  GGS_location var_instructionLocation_2339 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("instruction-loop-with-variant.galgas4", 45)) ;
-  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__28_ COMMA_SOURCE_FILE ("instruction-loop-with-variant.galgas4", 47)) ;
-  GGS_semanticExpressionAST var_variantExpression_2464 ;
-  nt_expression_ (ioArgument_ioDeclarations, var_variantExpression_2464, inCompiler) ;
-  GGS_location var_endOfVariantExpression_2491 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("instruction-loop-with-variant.galgas4", 49)) ;
-  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__29_ COMMA_SOURCE_FILE ("instruction-loop-with-variant.galgas4", 50)) ;
-  GGS__5B_semanticInstructionAST_5D_ var_firstInstructions_2629 ;
-  nt_semantic_5F_instruction_5F_list_ (ioArgument_ioDeclarations, var_firstInstructions_2629, inCompiler) ;
-  GGS_location var_endOfFirstInstructions_2664 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("instruction-loop-with-variant.galgas4", 54)) ;
-  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_while COMMA_SOURCE_FILE ("instruction-loop-with-variant.galgas4", 55)) ;
-  GGS_semanticExpressionAST var_loopExpression_2780 ;
-  nt_expression_ (ioArgument_ioDeclarations, var_loopExpression_2780, inCompiler) ;
-  GGS_location var_endOfLoopExpression_2804 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("instruction-loop-with-variant.galgas4", 57)) ;
-  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_do COMMA_SOURCE_FILE ("instruction-loop-with-variant.galgas4", 58)) ;
-  GGS__5B_semanticInstructionAST_5D_ var_secondInstructions_2932 ;
-  nt_semantic_5F_instruction_5F_list_ (ioArgument_ioDeclarations, var_secondInstructions_2932, inCompiler) ;
-  GGS_location var_endOfSecondInstructions_2960 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("instruction-loop-with-variant.galgas4", 60)) ;
-  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_end COMMA_SOURCE_FILE ("instruction-loop-with-variant.galgas4", 61)) ;
-  GGS_location var_endOfLoopInstruction_3019 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("instruction-loop-with-variant.galgas4", 62)) ;
-  outArgument_outInstruction = GGS_loopInstructionWithVariantAST::init_21__21__21__21__21__21__21__21__21__21_ (var_instructionLocation_2339, var_variantExpression_2464, var_endOfVariantExpression_2491, var_firstInstructions_2629, var_endOfFirstInstructions_2664, var_loopExpression_2780, var_endOfLoopExpression_2804, var_secondInstructions_2932, var_endOfSecondInstructions_2960, var_endOfLoopInstruction_3019, inCompiler COMMA_HERE) ;
-}
-
-//------------------------------------------------------------------------------------------------
-
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i16_indexing (Lexique_galgasScanner_34_ * inCompiler) {
-  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_loop COMMA_SOURCE_FILE ("instruction-loop-with-variant.galgas4", 44)) ;
-  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__28_ COMMA_SOURCE_FILE ("instruction-loop-with-variant.galgas4", 47)) ;
-  nt_expression_indexing (inCompiler) ;
-  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__29_ COMMA_SOURCE_FILE ("instruction-loop-with-variant.galgas4", 50)) ;
-  nt_semantic_5F_instruction_5F_list_indexing (inCompiler) ;
-  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_while COMMA_SOURCE_FILE ("instruction-loop-with-variant.galgas4", 55)) ;
-  nt_expression_indexing (inCompiler) ;
-  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_do COMMA_SOURCE_FILE ("instruction-loop-with-variant.galgas4", 58)) ;
-  nt_semantic_5F_instruction_5F_list_indexing (inCompiler) ;
-  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_end COMMA_SOURCE_FILE ("instruction-loop-with-variant.galgas4", 61)) ;
-}
-
-//------------------------------------------------------------------------------------------------
-
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_if_5F_instruction_5F_core_i17_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_if_5F_instruction_5F_core_i16_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                      GGS_semanticInstructionAST & outArgument_outInstruction,
                                                                                      Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outInstruction.drop () ; // Release 'out' argument
@@ -7389,7 +7095,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_if_5F_instruction_5F_core_i
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_if_5F_instruction_5F_core_i17_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_if_5F_instruction_5F_core_i16_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   nt_comma_5F_separated_5F_expression_indexing (inCompiler) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_then COMMA_SOURCE_FILE ("instruction-if.galgas4", 30)) ;
   nt_semantic_5F_instruction_5F_list_indexing (inCompiler) ;
@@ -7411,7 +7117,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_if_5F_instruction_5F_core_i
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i18_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i17_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                    GGS_semanticInstructionAST & outArgument_outInstruction,
                                                                                    Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outInstruction.drop () ; // Release 'out' argument
@@ -7422,10 +7128,46 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i18
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i18_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i17_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_if COMMA_SOURCE_FILE ("instruction-if.galgas4", 58)) ;
   nt_if_5F_instruction_5F_core_indexing (inCompiler) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_end COMMA_SOURCE_FILE ("instruction-if.galgas4", 60)) ;
+}
+
+//------------------------------------------------------------------------------------------------
+
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i18_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+                                                                                   GGS_semanticInstructionAST & outArgument_outInstruction,
+                                                                                   Lexique_galgasScanner_34_ * inCompiler) {
+  outArgument_outInstruction.drop () ; // Release 'out' argument
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_loop COMMA_SOURCE_FILE ("instruction-loop.galgas4", 28)) ;
+  GGS_location var_instructionLocation_1599 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("instruction-loop.galgas4", 29)) ;
+  GGS__5B_semanticInstructionAST_5D_ var_firstInstructions_1718 ;
+  nt_semantic_5F_instruction_5F_list_ (ioArgument_ioDeclarations, var_firstInstructions_1718, inCompiler) ;
+  GGS_location var_endOfFirstInstructions_1753 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("instruction-loop.galgas4", 32)) ;
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_while COMMA_SOURCE_FILE ("instruction-loop.galgas4", 33)) ;
+  GGS__5B_CommaSeparatedExpressionElement_5D_ var_loopExpression_1862 ;
+  nt_comma_5F_separated_5F_expression_ (ioArgument_ioDeclarations, var_loopExpression_1862, inCompiler) ;
+  GGS_location var_endOfLoopExpression_1886 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("instruction-loop.galgas4", 35)) ;
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_do COMMA_SOURCE_FILE ("instruction-loop.galgas4", 36)) ;
+  GGS__5B_semanticInstructionAST_5D_ var_secondInstructions_2014 ;
+  nt_semantic_5F_instruction_5F_list_ (ioArgument_ioDeclarations, var_secondInstructions_2014, inCompiler) ;
+  GGS_location var_endOfSecondInstructions_2042 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("instruction-loop.galgas4", 38)) ;
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_end COMMA_SOURCE_FILE ("instruction-loop.galgas4", 39)) ;
+  GGS_location var_endOfLoopInstruction_2101 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("instruction-loop.galgas4", 40)) ;
+  outArgument_outInstruction = GGS_loopInstructionWithoutVariantAST::init_21__21__21__21__21__21__21__21_ (var_instructionLocation_1599, var_firstInstructions_1718, var_endOfFirstInstructions_1753, var_loopExpression_1862, var_endOfLoopExpression_1886, var_secondInstructions_2014, var_endOfSecondInstructions_2042, var_endOfLoopInstruction_2101, inCompiler COMMA_HERE) ;
+}
+
+//------------------------------------------------------------------------------------------------
+
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i18_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_loop COMMA_SOURCE_FILE ("instruction-loop.galgas4", 28)) ;
+  nt_semantic_5F_instruction_5F_list_indexing (inCompiler) ;
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_while COMMA_SOURCE_FILE ("instruction-loop.galgas4", 33)) ;
+  nt_comma_5F_separated_5F_expression_indexing (inCompiler) ;
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_do COMMA_SOURCE_FILE ("instruction-loop.galgas4", 36)) ;
+  nt_semantic_5F_instruction_5F_list_indexing (inCompiler) ;
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_end COMMA_SOURCE_FILE ("instruction-loop.galgas4", 39)) ;
 }
 
 //------------------------------------------------------------------------------------------------
@@ -8084,42 +7826,6 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i27
                                                                                    GGS_semanticInstructionAST & outArgument_outInstruction,
                                                                                    Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outInstruction.drop () ; // Release 'out' argument
-  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_loop COMMA_SOURCE_FILE ("instruction-loop-without-variant.galgas4", 28)) ;
-  GGS_location var_instructionLocation_1599 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("instruction-loop-without-variant.galgas4", 29)) ;
-  GGS__5B_semanticInstructionAST_5D_ var_firstInstructions_1718 ;
-  nt_semantic_5F_instruction_5F_list_ (ioArgument_ioDeclarations, var_firstInstructions_1718, inCompiler) ;
-  GGS_location var_endOfFirstInstructions_1753 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("instruction-loop-without-variant.galgas4", 32)) ;
-  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_while COMMA_SOURCE_FILE ("instruction-loop-without-variant.galgas4", 33)) ;
-  GGS__5B_CommaSeparatedExpressionElement_5D_ var_loopExpression_1862 ;
-  nt_comma_5F_separated_5F_expression_ (ioArgument_ioDeclarations, var_loopExpression_1862, inCompiler) ;
-  GGS_location var_endOfLoopExpression_1886 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("instruction-loop-without-variant.galgas4", 35)) ;
-  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_do COMMA_SOURCE_FILE ("instruction-loop-without-variant.galgas4", 36)) ;
-  GGS__5B_semanticInstructionAST_5D_ var_secondInstructions_2014 ;
-  nt_semantic_5F_instruction_5F_list_ (ioArgument_ioDeclarations, var_secondInstructions_2014, inCompiler) ;
-  GGS_location var_endOfSecondInstructions_2042 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("instruction-loop-without-variant.galgas4", 38)) ;
-  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_end COMMA_SOURCE_FILE ("instruction-loop-without-variant.galgas4", 39)) ;
-  GGS_location var_endOfLoopInstruction_2101 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("instruction-loop-without-variant.galgas4", 40)) ;
-  outArgument_outInstruction = GGS_loopInstructionWithoutVariantAST::init_21__21__21__21__21__21__21__21_ (var_instructionLocation_1599, var_firstInstructions_1718, var_endOfFirstInstructions_1753, var_loopExpression_1862, var_endOfLoopExpression_1886, var_secondInstructions_2014, var_endOfSecondInstructions_2042, var_endOfLoopInstruction_2101, inCompiler COMMA_HERE) ;
-}
-
-//------------------------------------------------------------------------------------------------
-
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i27_indexing (Lexique_galgasScanner_34_ * inCompiler) {
-  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_loop COMMA_SOURCE_FILE ("instruction-loop-without-variant.galgas4", 28)) ;
-  nt_semantic_5F_instruction_5F_list_indexing (inCompiler) ;
-  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_while COMMA_SOURCE_FILE ("instruction-loop-without-variant.galgas4", 33)) ;
-  nt_comma_5F_separated_5F_expression_indexing (inCompiler) ;
-  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_do COMMA_SOURCE_FILE ("instruction-loop-without-variant.galgas4", 36)) ;
-  nt_semantic_5F_instruction_5F_list_indexing (inCompiler) ;
-  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_end COMMA_SOURCE_FILE ("instruction-loop-without-variant.galgas4", 39)) ;
-}
-
-//------------------------------------------------------------------------------------------------
-
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i28_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
-                                                                                   GGS_semanticInstructionAST & outArgument_outInstruction,
-                                                                                   Lexique_galgasScanner_34_ * inCompiler) {
-  outArgument_outInstruction.drop () ; // Release 'out' argument
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_let COMMA_SOURCE_FILE ("instruction-let.galgas4", 51)) ;
   GGS_lstring var_typeName_2537 ;
   nt_type_5F_definition_ (ioArgument_ioDeclarations, var_typeName_2537, inCompiler) ;
@@ -8142,7 +7848,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i28
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i28_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i27_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_let COMMA_SOURCE_FILE ("instruction-let.galgas4", 51)) ;
   nt_type_5F_definition_indexing (inCompiler) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("instruction-let.galgas4", 53)) ;
@@ -8160,7 +7866,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i28
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i29_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i28_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                    GGS_semanticInstructionAST & outArgument_outInstruction,
                                                                                    Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outInstruction.drop () ; // Release 'out' argument
@@ -8175,7 +7881,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i29
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i29_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i28_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_let COMMA_SOURCE_FILE ("instruction-let.galgas4", 77)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("instruction-let.galgas4", 78)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3D_ COMMA_SOURCE_FILE ("instruction-let.galgas4", 79)) ;
@@ -8184,7 +7890,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i29
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i30_ (GGS_galgasDeclarationAST & /* ioArgument__5F_ioDeclarations */,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i29_ (GGS_galgasDeclarationAST & /* ioArgument__5F_ioDeclarations */,
                                                                                    GGS_semanticInstructionAST & outArgument_outInstruction,
                                                                                    Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outInstruction.drop () ; // Release 'out' argument
@@ -8207,7 +7913,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i30
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i30_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i29_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_drop COMMA_SOURCE_FILE ("instruction-drop.galgas4", 36)) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
@@ -8222,7 +7928,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i30
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i31_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i30_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                    GGS_semanticInstructionAST & outArgument_outInstruction,
                                                                                    Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outInstruction.drop () ; // Release 'out' argument
@@ -8237,7 +7943,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i31
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i31_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i30_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_var COMMA_SOURCE_FILE ("instruction-var-declaration.galgas4", 42)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("instruction-var-declaration.galgas4", 43)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3D_ COMMA_SOURCE_FILE ("instruction-var-declaration.galgas4", 44)) ;
@@ -8246,7 +7952,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i31
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i32_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i31_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                    GGS_semanticInstructionAST & outArgument_outInstruction,
                                                                                    Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outInstruction.drop () ; // Release 'out' argument
@@ -8272,7 +7978,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i32
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i32_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i31_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_var COMMA_SOURCE_FILE ("instruction-var-declaration.galgas4", 57)) ;
   nt_type_5F_definition_indexing (inCompiler) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("instruction-var-declaration.galgas4", 59)) ;
@@ -8290,7 +7996,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i32
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i33_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i32_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                    GGS_semanticInstructionAST & outArgument_outInstruction,
                                                                                    Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outInstruction.drop () ; // Release 'out' argument
@@ -8319,7 +8025,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i33
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i33_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i32_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_self COMMA_SOURCE_FILE ("instruction-self-assignment.galgas4", 37)) ;
   switch (select_galgas_34_Syntax_35 (inCompiler)) {
   case 1: {
@@ -8338,7 +8044,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i33
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i34_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i33_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                    GGS_semanticInstructionAST & outArgument_outInstruction,
                                                                                    Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outInstruction.drop () ; // Release 'out' argument
@@ -8355,7 +8061,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i34
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i34_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i33_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_super COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 26)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2E_ COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 27)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_init COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 28)) ;
@@ -8366,7 +8072,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i34
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i35_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i34_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                    GGS_semanticInstructionAST & outArgument_outInstruction,
                                                                                    Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outInstruction.drop () ; // Release 'out' argument
@@ -8384,7 +8090,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i35
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i35_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i34_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->enterIndexing (Lexique_galgasScanner_34_::kIndexing_typeReferenceInTypeMethod, "") ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__40_type COMMA_SOURCE_FILE ("instruction-type-method-call.galgas4", 39)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2E_ COMMA_SOURCE_FILE ("instruction-type-method-call.galgas4", 40)) ;
@@ -8394,7 +8100,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i35
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i36_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i35_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                    GGS_semanticInstructionAST & outArgument_outInstruction,
                                                                                    Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outInstruction.drop () ; // Release 'out' argument
@@ -8429,7 +8135,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i36
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i36_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i35_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("instruction-assignment.galgas4", 29)) ;
   switch (select_galgas_34_Syntax_36 (inCompiler)) {
   case 1: {
@@ -8452,7 +8158,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i36
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i37_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i36_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                    GGS_semanticInstructionAST & outArgument_outInstruction,
                                                                                    Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outInstruction.drop () ; // Release 'out' argument
@@ -8489,7 +8195,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i37
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i37_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i36_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_self COMMA_SOURCE_FILE ("instruction-assignment.galgas4", 60)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2E_ COMMA_SOURCE_FILE ("instruction-assignment.galgas4", 61)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("instruction-assignment.galgas4", 62)) ;
@@ -8514,7 +8220,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_i37
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i38_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i37_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                        Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_before COMMA_SOURCE_FILE ("galgasProgramDeclarations.galgas4", 30)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__7B_ COMMA_SOURCE_FILE ("galgasProgramDeclarations.galgas4", 31)) ;
@@ -8527,7 +8233,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i38_ (GGS_galga
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i38_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i37_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_before COMMA_SOURCE_FILE ("galgasProgramDeclarations.galgas4", 30)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__7B_ COMMA_SOURCE_FILE ("galgasProgramDeclarations.galgas4", 31)) ;
   nt_semantic_5F_instruction_5F_list_indexing (inCompiler) ;
@@ -8536,7 +8242,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i38_indexing (L
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i39_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i38_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                        Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_lexique COMMA_SOURCE_FILE ("lexique-component.galgas4", 29)) ;
   GGS_lstring var_lexiqueComponentName_1622 = inCompiler->synthetizedAttribute_tokenString () ;
@@ -8588,7 +8294,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i39_ (GGS_galga
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i39_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i38_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_lexique COMMA_SOURCE_FILE ("lexique-component.galgas4", 29)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("lexique-component.galgas4", 31)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__7B_ COMMA_SOURCE_FILE ("lexique-component.galgas4", 32)) ;
@@ -8629,7 +8335,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i39_indexing (L
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_indexing_5F_declaration_i40_ (GGS__5B_indexingAST_5D_ & ioArgument_ioIndexingListAST,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_indexing_5F_declaration_i39_ (GGS__5B_indexingAST_5D_ & ioArgument_ioIndexingListAST,
                                                                                               Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_indexing COMMA_SOURCE_FILE ("lexique-component.galgas4", 76)) ;
   GGS_lstring var_indexName_3245 = inCompiler->synthetizedAttribute_tokenString () ;
@@ -8643,7 +8349,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_indexing_5F_decl
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_indexing_5F_declaration_i40_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_indexing_5F_declaration_i39_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_indexing COMMA_SOURCE_FILE ("lexique-component.galgas4", 76)) ;
   inCompiler->enterIndexing (Lexique_galgasScanner_34_::kIndexing_indexingNameDefinition, "") ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("lexique-component.galgas4", 77)) ;
@@ -8653,7 +8359,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_indexing_5F_decl
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_message_5F_declaration_i41_ (GGS__5B_lexicalMessageDeclarationAST_5D_ & ioArgument_ioLexicalMessageDeclarationList,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_message_5F_declaration_i40_ (GGS__5B_lexicalMessageDeclarationAST_5D_ & ioArgument_ioLexicalMessageDeclarationList,
                                                                                              Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__23_errorMessage COMMA_SOURCE_FILE ("lexique-component.galgas4", 86)) ;
   GGS_lstring var_messageName_3661 = inCompiler->synthetizedAttribute_tokenString () ;
@@ -8666,7 +8372,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_message_5F_decla
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_message_5F_declaration_i41_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_message_5F_declaration_i40_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__23_errorMessage COMMA_SOURCE_FILE ("lexique-component.galgas4", 86)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("lexique-component.galgas4", 87)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3A_ COMMA_SOURCE_FILE ("lexique-component.galgas4", 88)) ;
@@ -8675,7 +8381,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_message_5F_decla
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_implicit_5F_rule_i42_ (GGS__5B_abstractLexicalRuleAST_5D_ & ioArgument_ioLexicalImplicitRuleList,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_implicit_5F_rule_i41_ (GGS__5B_abstractLexicalRuleAST_5D_ & ioArgument_ioLexicalImplicitRuleList,
                                                                                        Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_rule COMMA_SOURCE_FILE ("lexique-component.galgas4", 96)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_list COMMA_SOURCE_FILE ("lexique-component.galgas4", 97)) ;
@@ -8686,7 +8392,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_implicit_5F_rule
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_implicit_5F_rule_i42_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_implicit_5F_rule_i41_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_rule COMMA_SOURCE_FILE ("lexique-component.galgas4", 96)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_list COMMA_SOURCE_FILE ("lexique-component.galgas4", 97)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("lexique-component.galgas4", 98)) ;
@@ -8694,7 +8400,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_implicit_5F_rule
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_routine_i43_ (GGS__5B_lexicalRoutineAST_5D_ & ioArgument_ioLexicalRoutineListAST,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_routine_i42_ (GGS__5B_lexicalRoutineAST_5D_ & ioArgument_ioLexicalRoutineListAST,
                                                                               Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_proc COMMA_SOURCE_FILE ("lexique-component.galgas4", 105)) ;
   GGS_lstring var_routineName_4350 = inCompiler->synthetizedAttribute_tokenString () ;
@@ -8715,7 +8421,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_routine_i43_ (GG
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_routine_i43_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_routine_i42_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_proc COMMA_SOURCE_FILE ("lexique-component.galgas4", 105)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("lexique-component.galgas4", 106)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__7B_ COMMA_SOURCE_FILE ("lexique-component.galgas4", 107)) ;
@@ -8732,7 +8438,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_routine_i43_inde
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_explicit_5F_rule_i44_ (GGS__5B_abstractLexicalRuleAST_5D_ & ioArgument_ioLexicalExplicitRuleList,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_explicit_5F_rule_i43_ (GGS__5B_abstractLexicalRuleAST_5D_ & ioArgument_ioLexicalExplicitRuleList,
                                                                                        Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_rule COMMA_SOURCE_FILE ("lexique-component.galgas4", 120)) ;
   GGS_lexicalExpressionAST var_lexicalRuleExpression_4835 ;
@@ -8753,7 +8459,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_explicit_5F_rule
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_explicit_5F_rule_i44_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_explicit_5F_rule_i43_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_rule COMMA_SOURCE_FILE ("lexique-component.galgas4", 120)) ;
   nt_lexical_5F_expression_indexing (inCompiler) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__7B_ COMMA_SOURCE_FILE ("lexique-component.galgas4", 122)) ;
@@ -8770,7 +8476,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_explicit_5F_rule
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i45_ (GGS__5B_lexicalInstructionAST_5D_ & ioArgument_ioInstructionList,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i44_ (GGS__5B_lexicalInstructionAST_5D_ & ioArgument_ioInstructionList,
                                                                                   Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_send COMMA_SOURCE_FILE ("lexique-component.galgas4", 135)) ;
   GGS_lexicalInstructionAST var_instruction_5361 ;
@@ -8780,14 +8486,14 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i45_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i45_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i44_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_send COMMA_SOURCE_FILE ("lexique-component.galgas4", 135)) ;
   nt_lexical_5F_send_5F_instruction_indexing (inCompiler) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_output_5F_effective_5F_argument_i46_ (GGS_lexicalRoutineOrFunctionFormalInputArgumentAST & outArgument_outEffectiveArgument,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_output_5F_effective_5F_argument_i45_ (GGS_lexicalRoutineOrFunctionFormalInputArgumentAST & outArgument_outEffectiveArgument,
                                                                                                       Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outEffectiveArgument.drop () ; // Release 'out' argument
   GGS_lchar var_character_5662 = inCompiler->synthetizedAttribute_charValue () ;
@@ -8797,13 +8503,13 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_output_5F_effect
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_output_5F_effective_5F_argument_i46_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_output_5F_effective_5F_argument_i45_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__27_char_27_ COMMA_SOURCE_FILE ("lexique-component.galgas4", 143)) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_output_5F_effective_5F_argument_i47_ (GGS_lexicalRoutineOrFunctionFormalInputArgumentAST & outArgument_outEffectiveArgument,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_output_5F_effective_5F_argument_i46_ (GGS_lexicalRoutineOrFunctionFormalInputArgumentAST & outArgument_outEffectiveArgument,
                                                                                                       Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outEffectiveArgument.drop () ; // Release 'out' argument
   GGS_lbigint var_unsignedValue_5993 = inCompiler->synthetizedAttribute_bigintValue () ;
@@ -8813,13 +8519,13 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_output_5F_effect
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_output_5F_effective_5F_argument_i47_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_output_5F_effective_5F_argument_i46_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_literalInt COMMA_SOURCE_FILE ("lexique-component.galgas4", 150)) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_output_5F_effective_5F_argument_i48_ (GGS_lexicalRoutineOrFunctionFormalInputArgumentAST & outArgument_outEffectiveArgument,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_output_5F_effective_5F_argument_i47_ (GGS_lexicalRoutineOrFunctionFormalInputArgumentAST & outArgument_outEffectiveArgument,
                                                                                                       Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outEffectiveArgument.drop () ; // Release 'out' argument
   GGS_location var_currentLocation_6316 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("lexique-component.galgas4", 157)) ;
@@ -8829,13 +8535,13 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_output_5F_effect
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_output_5F_effective_5F_argument_i48_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_output_5F_effective_5F_argument_i47_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2A_ COMMA_SOURCE_FILE ("lexique-component.galgas4", 158)) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_output_5F_effective_5F_argument_i49_ (GGS_lexicalRoutineOrFunctionFormalInputArgumentAST & outArgument_outEffectiveArgument,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_output_5F_effective_5F_argument_i48_ (GGS_lexicalRoutineOrFunctionFormalInputArgumentAST & outArgument_outEffectiveArgument,
                                                                                                       Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outEffectiveArgument.drop () ; // Release 'out' argument
   GGS_lstring var_idf_6690 = inCompiler->synthetizedAttribute_tokenString () ;
@@ -8868,7 +8574,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_output_5F_effect
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_output_5F_effective_5F_argument_i49_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_output_5F_effective_5F_argument_i48_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("lexique-component.galgas4", 165)) ;
   switch (select_galgas_34_Syntax_41 (inCompiler)) {
   case 1: {
@@ -8893,7 +8599,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_output_5F_effect
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_expression_i50_ (GGS_lexicalExpressionAST & outArgument_outExpression,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_expression_i49_ (GGS_lexicalExpressionAST & outArgument_outExpression,
                                                                                  Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
   nt_lexical_5F_term_ (outArgument_outExpression, inCompiler) ;
@@ -8901,13 +8607,13 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_expression_i50_ 
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_expression_i50_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_expression_i49_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   nt_lexical_5F_term_indexing (inCompiler) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_term_i51_ (GGS_lexicalExpressionAST & outArgument_outExpression,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_term_i50_ (GGS_lexicalExpressionAST & outArgument_outExpression,
                                                                            Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
   nt_lexical_5F_factor_ (outArgument_outExpression, inCompiler) ;
@@ -8926,7 +8632,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_term_i51_ (GGS_l
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_term_i51_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_term_i50_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   nt_lexical_5F_factor_indexing (inCompiler) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
@@ -8941,7 +8647,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_term_i51_indexin
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_factor_i52_ (GGS_lexicalExpressionAST & outArgument_outExpression,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_factor_i51_ (GGS_lexicalExpressionAST & outArgument_outExpression,
                                                                              Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
   GGS_lstring var_string_7969 = inCompiler->synthetizedAttribute_tokenString () ;
@@ -8951,13 +8657,13 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_factor_i52_ (GGS
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_factor_i52_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_factor_i51_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__22_string_22_ COMMA_SOURCE_FILE ("lexique-component.galgas4", 203)) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_factor_i53_ (GGS_lexicalExpressionAST & outArgument_outExpression,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_factor_i52_ (GGS_lexicalExpressionAST & outArgument_outExpression,
                                                                              Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__7E_ COMMA_SOURCE_FILE ("lexique-component.galgas4", 210)) ;
@@ -8996,7 +8702,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_factor_i53_ (GGS
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_factor_i53_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_factor_i52_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__7E_ COMMA_SOURCE_FILE ("lexique-component.galgas4", 210)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__28_ COMMA_SOURCE_FILE ("lexique-component.galgas4", 211)) ;
   bool repeatFlag_0 = true ;
@@ -9024,7 +8730,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_factor_i53_index
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_factor_i54_ (GGS_lexicalExpressionAST & outArgument_outExpression,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_factor_i53_ (GGS_lexicalExpressionAST & outArgument_outExpression,
                                                                              Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
   GGS_lchar var_character_8836 = inCompiler->synthetizedAttribute_charValue () ;
@@ -9046,7 +8752,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_factor_i54_ (GGS
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_factor_i54_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_factor_i53_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__27_char_27_ COMMA_SOURCE_FILE ("lexique-component.galgas4", 235)) ;
   switch (select_galgas_34_Syntax_46 (inCompiler)) {
   case 1: {
@@ -9062,7 +8768,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_factor_i54_index
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_factor_i55_ (GGS_lexicalExpressionAST & outArgument_outExpression,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_factor_i54_ (GGS_lexicalExpressionAST & outArgument_outExpression,
                                                                              Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
   GGS_lstring var_characterSet_9268 = inCompiler->synthetizedAttribute_tokenString () ;
@@ -9072,13 +8778,13 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_factor_i55_ (GGS
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_factor_i55_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_factor_i54_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("lexique-component.galgas4", 248)) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_list_5F_declaration_i56_ (GGS__5B_lexicalListDeclarationAST_5D_ & ioArgument_ioLexicalListDeclarationList,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_list_5F_declaration_i55_ (GGS__5B_lexicalListDeclarationAST_5D_ & ioArgument_ioLexicalListDeclarationList,
                                                                                           Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_list COMMA_SOURCE_FILE ("lexique-component.galgas4", 255)) ;
   GGS_lstring var_name_9585 = inCompiler->synthetizedAttribute_tokenString () ;
@@ -9139,7 +8845,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_list_5F_declarat
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_list_5F_declaration_i56_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_list_5F_declaration_i55_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_list COMMA_SOURCE_FILE ("lexique-component.galgas4", 255)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("lexique-component.galgas4", 256)) ;
   bool repeatFlag_0 = true ;
@@ -9185,7 +8891,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_list_5F_declarat
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_list_5F_entry_i57_ (GGS__5B_lexicalListEntryAST_5D_ & ioArgument_ioLexicalListEntryList,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_list_5F_entry_i56_ (GGS__5B_lexicalListEntryAST_5D_ & ioArgument_ioLexicalListEntryList,
                                                                                     Lexique_galgasScanner_34_ * inCompiler) {
   GGS_lstring var_entrySpelling_10625 = inCompiler->synthetizedAttribute_tokenString () ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__22_string_22_ COMMA_SOURCE_FILE ("lexique-component.galgas4", 292)) ;
@@ -9217,7 +8923,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_list_5F_entry_i5
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_list_5F_entry_i57_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_list_5F_entry_i56_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__22_string_22_ COMMA_SOURCE_FILE ("lexique-component.galgas4", 292)) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
@@ -9241,7 +8947,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_list_5F_entry_i5
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_property_5F_declaration_i58_ (GGS__5B_lexicalAttributeAST_5D_ & ioArgument_ioLexicalAttributeList,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_property_5F_declaration_i57_ (GGS__5B_lexicalAttributeAST_5D_ & ioArgument_ioLexicalAttributeList,
                                                                                               Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_var COMMA_SOURCE_FILE ("lexique-component.galgas4", 316)) ;
   GGS_lstring var_typeName_11281 = inCompiler->synthetizedAttribute_tokenString () ;
@@ -9253,7 +8959,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_property_5F_decl
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_property_5F_declaration_i58_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_property_5F_declaration_i57_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_var COMMA_SOURCE_FILE ("lexique-component.galgas4", 316)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__40_type COMMA_SOURCE_FILE ("lexique-component.galgas4", 317)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("lexique-component.galgas4", 318)) ;
@@ -9261,7 +8967,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_property_5F_decl
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_terminal_5F_declaration_i59_ (GGS__5B_terminalDeclarationAST_5D_ & ioArgument_ioTerminalDeclarationList,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_terminal_5F_declaration_i58_ (GGS__5B_terminalDeclarationAST_5D_ & ioArgument_ioTerminalDeclarationList,
                                                                                    Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_case COMMA_SOURCE_FILE ("lexique-component.galgas4", 325)) ;
   GGS_lstring var_name_11618 = inCompiler->synthetizedAttribute_tokenString () ;
@@ -9325,7 +9031,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_terminal_5F_declaration_i59
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_terminal_5F_declaration_i59_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_terminal_5F_declaration_i58_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_case COMMA_SOURCE_FILE ("lexique-component.galgas4", 325)) ;
   inCompiler->enterIndexing (Lexique_galgasScanner_34_::kIndexing_terminalDeclaration, "") ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__24_terminal_24_ COMMA_SOURCE_FILE ("lexique-component.galgas4", 326)) ;
@@ -9366,7 +9072,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_terminal_5F_declaration_i59
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_start_5F_symbol_i60_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_start_5F_symbol_i59_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                            Lexique_galgasScanner_34_ * inCompiler) {
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
@@ -9380,7 +9086,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_start_5F_symbol_i60_ (GGS_g
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_start_5F_symbol_i60_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_start_5F_symbol_i59_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
     if (select_galgas_34_Syntax_54 (inCompiler) == 2) {
@@ -9393,7 +9099,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_start_5F_symbol_i60_indexin
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_5F_list_i61_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_5F_list_i60_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                            GGS__5B_semanticInstructionAST_5D_ & outArgument_outInstructionsList,
                                                                                            Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outInstructionsList.drop () ; // Release 'out' argument
@@ -9460,7 +9166,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_5F_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_5F_list_i61_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_5F_list_i60_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   switch (select_galgas_34_Syntax_55 (inCompiler)) {
   case 1: {
   } break ;
@@ -9504,7 +9210,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_5F_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_directed_5F_translation_5F_result_i62_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_directed_5F_translation_5F_result_i61_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                                        GGS_abstractGrammarInstructionSyntaxDirectedTranslationResult & outArgument_result,
                                                                                                        Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_result.drop () ; // Release 'out' argument
@@ -9543,7 +9249,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_directed_5F_trans
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_directed_5F_translation_5F_result_i62_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_directed_5F_translation_5F_result_i61_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__28_ COMMA_SOURCE_FILE ("galgasInstructionsSyntax.galgas4", 82)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3F_ COMMA_SOURCE_FILE ("galgasInstructionsSyntax.galgas4", 83)) ;
   switch (select_galgas_34_Syntax_59 (inCompiler)) {
@@ -9570,7 +9276,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_directed_5F_trans
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_actual_5F_input_5F_parameter_5F_list_i63_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_actual_5F_input_5F_parameter_5F_list_i62_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                                 GGS__5B_actualInputParameterAST_5D_ & outArgument_outActualInputParameterList,
                                                                                                 Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outActualInputParameterList.drop () ; // Release 'out' argument
@@ -9703,7 +9409,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_actual_5F_input_5F_paramete
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_actual_5F_input_5F_parameter_5F_list_i63_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_actual_5F_input_5F_parameter_5F_list_i62_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   switch (select_galgas_34_Syntax_60 (inCompiler)) {
   case 1: {
   } break ;
@@ -9802,7 +9508,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_actual_5F_input_5F_paramete
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_formal_5F_parameter_5F_list_i64_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_formal_5F_parameter_5F_list_i63_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                        GGS__5B_formalParameterAST_5D_ & outArgument_outFormalParameterList,
                                                                                        Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outFormalParameterList.drop () ; // Release 'out' argument
@@ -9894,7 +9600,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_formal_5F_parameter_5F_list
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_formal_5F_parameter_5F_list_i64_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_formal_5F_parameter_5F_list_i63_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__28_ COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 43)) ;
   switch (select_galgas_34_Syntax_67 (inCompiler)) {
   case 1: {
@@ -9958,7 +9664,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_formal_5F_parameter_5F_list
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_actual_5F_parameter_5F_list_5F_with_5F_parenthesis_i65_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_actual_5F_parameter_5F_list_5F_with_5F_parenthesis_i64_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                                               GGS__5B_actualParameterAST_5D_ & outArgument_outActualParameterList,
                                                                                                               Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outActualParameterList.drop () ; // Release 'out' argument
@@ -9986,7 +9692,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_actual_5F_parameter_5F_list
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_actual_5F_parameter_5F_list_5F_with_5F_parenthesis_i65_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_actual_5F_parameter_5F_list_5F_with_5F_parenthesis_i64_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__28_ COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 121)) ;
   switch (select_galgas_34_Syntax_71 (inCompiler)) {
   case 1: {
@@ -10010,7 +9716,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_actual_5F_parameter_5F_list
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_actual_5F_parameter_i66_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_actual_5F_parameter_i65_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                GGS__5B_actualParameterAST_5D_ & ioArgument_ioActualParameterList,
                                                                                Lexique_galgasScanner_34_ * inCompiler) {
   GGS_lstring var_selector_5337 ;
@@ -10056,20 +9762,13 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_actual_5F_parameter_i66_ (G
       }
     }
     if (GalgasBool::boolFalse == test_2) {
-      if (var_n_5671.isValid ()) {
-        uint32_t variant_5906 = var_n_5671.u32 () ;
-        bool loop_5906 = true ;
-        while (loop_5906) {
-          loop_5906 = GGS_bool (ComparisonKind::greaterThan, var_n_5671.objectCompare (GGS_u_33__32_ (uint32_t (0U)))).isValid () ;
+      bool loop_5906 = true ;
+      while (loop_5906) {
+        GalgasBool test_4 = GalgasBool::boolTrue ;
+        if (GalgasBool::boolTrue == test_4) {
+          test_4 = GGS_bool (ComparisonKind::greaterThan, var_n_5671.objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+          loop_5906 = test_4 == GalgasBool::boolTrue ;
           if (loop_5906) {
-            loop_5906 = GGS_bool (ComparisonKind::greaterThan, var_n_5671.objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolValue () ;
-          }
-          if (loop_5906 && (0 == variant_5906)) {
-            loop_5906 = false ;
-            inCompiler->loopRunTimeVariantError (SOURCE_FILE ("parameterArgumentSyntax.galgas4", 161)) ;
-          }
-          if (loop_5906) {
-            variant_5906 -= 1 ;
             ioArgument_ioActualParameterList.plusPlusAssignOperation (GGS_inputJokerActualParameterAST::init_21__21_ (var_selector_5337.readProperty_location (), var_n_5671, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 163)) ;
             var_n_5671.minusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 164)) ;
           }
@@ -10078,74 +9777,74 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_actual_5F_parameter_i66_ (G
     }
   } break ;
   case 3: {
-    GGS_lstring var_inputActualParameterName_6098 = inCompiler->synthetizedAttribute_tokenString () ;
+    GGS_lstring var_inputActualParameterName_6094 = inCompiler->synthetizedAttribute_tokenString () ;
     inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 168)) ;
-    GGS__5B_lstring_5D_ var_poisonedVarNameList_6156 ;
-    nt_poisoned_5F_var_5F_list_ (var_poisonedVarNameList_6156, inCompiler) ;
-    ioArgument_ioActualParameterList.plusPlusAssignOperation (GGS_inputActualExistingVariableParameterAST::init_21__21__21_ (var_selector_5337, var_inputActualParameterName_6098, var_poisonedVarNameList_6156, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 170)) ;
+    GGS__5B_lstring_5D_ var_poisonedVarNameList_6152 ;
+    nt_poisoned_5F_var_5F_list_ (var_poisonedVarNameList_6152, inCompiler) ;
+    ioArgument_ioActualParameterList.plusPlusAssignOperation (GGS_inputActualExistingVariableParameterAST::init_21__21__21_ (var_selector_5337, var_inputActualParameterName_6094, var_poisonedVarNameList_6152, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 170)) ;
   } break ;
   case 4: {
     inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_self COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 176)) ;
     inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2E_ COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 177)) ;
-    GGS_lstring var_inputActualParameterName_6429 = inCompiler->synthetizedAttribute_tokenString () ;
+    GGS_lstring var_inputActualParameterName_6425 = inCompiler->synthetizedAttribute_tokenString () ;
     inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 178)) ;
-    GGS__5B_lstring_5D_ var_poisonedVarNameList_6487 ;
-    nt_poisoned_5F_var_5F_list_ (var_poisonedVarNameList_6487, inCompiler) ;
-    ioArgument_ioActualParameterList.plusPlusAssignOperation (GGS_inputActualSelfPropertyParameterAST::init_21__21__21_ (var_selector_5337, var_inputActualParameterName_6429, var_poisonedVarNameList_6487, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 180)) ;
+    GGS__5B_lstring_5D_ var_poisonedVarNameList_6483 ;
+    nt_poisoned_5F_var_5F_list_ (var_poisonedVarNameList_6483, inCompiler) ;
+    ioArgument_ioActualParameterList.plusPlusAssignOperation (GGS_inputActualSelfPropertyParameterAST::init_21__21__21_ (var_selector_5337, var_inputActualParameterName_6425, var_poisonedVarNameList_6483, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 180)) ;
   } break ;
   case 5: {
     inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_self COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 186)) ;
-    GGS__5B_lstring_5D_ var_poisonedVarNameList_6744 ;
-    nt_poisoned_5F_var_5F_list_ (var_poisonedVarNameList_6744, inCompiler) ;
-    ioArgument_ioActualParameterList.plusPlusAssignOperation (GGS_inputActualSelfParameterAST::init_21__21__21_ (var_selector_5337, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 190)), var_poisonedVarNameList_6744, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 188)) ;
+    GGS__5B_lstring_5D_ var_poisonedVarNameList_6740 ;
+    nt_poisoned_5F_var_5F_list_ (var_poisonedVarNameList_6740, inCompiler) ;
+    ioArgument_ioActualParameterList.plusPlusAssignOperation (GGS_inputActualSelfParameterAST::init_21__21__21_ (var_selector_5337, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 190)), var_poisonedVarNameList_6740, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 188)) ;
   } break ;
   case 6: {
     inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_var COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 194)) ;
-    GGS_lstring var_declarationTypeName_6968 ;
+    GGS_lstring var_declarationTypeName_6964 ;
     switch (select_galgas_34_Syntax_75 (inCompiler)) {
     case 1: {
-      var_declarationTypeName_6968 = GGS_string::makeEmptyString ().getter_nowhere (SOURCE_FILE ("parameterArgumentSyntax.galgas4", 197)) ;
+      var_declarationTypeName_6964 = GGS_string::makeEmptyString ().getter_nowhere (SOURCE_FILE ("parameterArgumentSyntax.galgas4", 197)) ;
     } break ;
     case 2: {
-      nt_type_5F_definition_ (ioArgument_ioDeclarations, var_declarationTypeName_6968, inCompiler) ;
+      nt_type_5F_definition_ (ioArgument_ioDeclarations, var_declarationTypeName_6964, inCompiler) ;
     } break ;
     default:
       break ;
     }
-    GGS_lstring var_inputActualParameterName_7153 = inCompiler->synthetizedAttribute_tokenString () ;
+    GGS_lstring var_inputActualParameterName_7149 = inCompiler->synthetizedAttribute_tokenString () ;
     inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 201)) ;
-    GGS__5B_lstring_5D_ var_poisonedVarNameList_7211 ;
-    nt_poisoned_5F_var_5F_list_ (var_poisonedVarNameList_7211, inCompiler) ;
-    ioArgument_ioActualParameterList.plusPlusAssignOperation (GGS_inputActualNewVariableParameterAST::init_21__21__21__21_ (var_selector_5337, var_declarationTypeName_6968, var_inputActualParameterName_7153, var_poisonedVarNameList_7211, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 203)) ;
+    GGS__5B_lstring_5D_ var_poisonedVarNameList_7207 ;
+    nt_poisoned_5F_var_5F_list_ (var_poisonedVarNameList_7207, inCompiler) ;
+    ioArgument_ioActualParameterList.plusPlusAssignOperation (GGS_inputActualNewVariableParameterAST::init_21__21__21__21_ (var_selector_5337, var_declarationTypeName_6964, var_inputActualParameterName_7149, var_poisonedVarNameList_7207, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 203)) ;
   } break ;
   case 7: {
-    GGS_lstring var_declarationTypeName_7522 ;
-    nt_type_5F_definition_ (ioArgument_ioDeclarations, var_declarationTypeName_7522, inCompiler) ;
-    GGS_lstring var_inputActualParameterName_7568 = inCompiler->synthetizedAttribute_tokenString () ;
+    GGS_lstring var_declarationTypeName_7518 ;
+    nt_type_5F_definition_ (ioArgument_ioDeclarations, var_declarationTypeName_7518, inCompiler) ;
+    GGS_lstring var_inputActualParameterName_7564 = inCompiler->synthetizedAttribute_tokenString () ;
     inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 211)) ;
-    GGS__5B_lstring_5D_ var_poisonedVarNameList_7626 ;
-    nt_poisoned_5F_var_5F_list_ (var_poisonedVarNameList_7626, inCompiler) ;
-    ioArgument_ioActualParameterList.plusPlusAssignOperation (GGS_inputActualNewVariableParameterAST::init_21__21__21__21_ (var_selector_5337, var_declarationTypeName_7522, var_inputActualParameterName_7568, var_poisonedVarNameList_7626, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 213)) ;
+    GGS__5B_lstring_5D_ var_poisonedVarNameList_7622 ;
+    nt_poisoned_5F_var_5F_list_ (var_poisonedVarNameList_7622, inCompiler) ;
+    ioArgument_ioActualParameterList.plusPlusAssignOperation (GGS_inputActualNewVariableParameterAST::init_21__21__21__21_ (var_selector_5337, var_declarationTypeName_7518, var_inputActualParameterName_7564, var_poisonedVarNameList_7622, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 213)) ;
   } break ;
   case 8: {
     inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_let COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 220)) ;
-    GGS_lstring var_declarationTypeName_7905 ;
+    GGS_lstring var_declarationTypeName_7901 ;
     switch (select_galgas_34_Syntax_76 (inCompiler)) {
     case 1: {
-      var_declarationTypeName_7905 = GGS_string::makeEmptyString ().getter_nowhere (SOURCE_FILE ("parameterArgumentSyntax.galgas4", 223)) ;
+      var_declarationTypeName_7901 = GGS_string::makeEmptyString ().getter_nowhere (SOURCE_FILE ("parameterArgumentSyntax.galgas4", 223)) ;
     } break ;
     case 2: {
-      nt_type_5F_definition_ (ioArgument_ioDeclarations, var_declarationTypeName_7905, inCompiler) ;
+      nt_type_5F_definition_ (ioArgument_ioDeclarations, var_declarationTypeName_7901, inCompiler) ;
     } break ;
     default:
       break ;
     }
-    GGS_lstring var_inputActualParameterName_8090 = inCompiler->synthetizedAttribute_tokenString () ;
+    GGS_lstring var_inputActualParameterName_8086 = inCompiler->synthetizedAttribute_tokenString () ;
     inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 227)) ;
-    GGS_bool var_markedAsUnused_8126 = var_inputActualParameterName_8090.readProperty_string ().getter_hasPrefix (GGS_string ("_") COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 228)) ;
-    GGS__5B_lstring_5D_ var_poisonedVarNameList_8216 ;
-    nt_poisoned_5F_var_5F_list_ (var_poisonedVarNameList_8216, inCompiler) ;
-    ioArgument_ioActualParameterList.plusPlusAssignOperation (GGS_inputActualNewConstantParameterAST::init_21__21__21__21__21_ (var_selector_5337, var_declarationTypeName_7905, var_inputActualParameterName_8090, var_markedAsUnused_8126, var_poisonedVarNameList_8216, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 230)) ;
+    GGS_bool var_markedAsUnused_8122 = var_inputActualParameterName_8086.readProperty_string ().getter_hasPrefix (GGS_string ("_") COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 228)) ;
+    GGS__5B_lstring_5D_ var_poisonedVarNameList_8212 ;
+    nt_poisoned_5F_var_5F_list_ (var_poisonedVarNameList_8212, inCompiler) ;
+    ioArgument_ioActualParameterList.plusPlusAssignOperation (GGS_inputActualNewConstantParameterAST::init_21__21__21__21__21_ (var_selector_5337, var_declarationTypeName_7901, var_inputActualParameterName_8086, var_markedAsUnused_8122, var_poisonedVarNameList_8212, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 230)) ;
   } break ;
   default:
     break ;
@@ -10154,7 +9853,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_actual_5F_parameter_i66_ (G
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_actual_5F_parameter_i66_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_actual_5F_parameter_i65_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   switch (select_galgas_34_Syntax_73 (inCompiler)) {
   case 1: {
     inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3F_selector_3A_ COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 142)) ;
@@ -10228,49 +9927,49 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_actual_5F_parameter_i66_ind
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_actual_5F_parameter_i67_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_actual_5F_parameter_i66_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                GGS__5B_actualParameterAST_5D_ & ioArgument_ioActualParameterList,
                                                                                Lexique_galgasScanner_34_ * inCompiler) {
-  GGS_lstring var_selector_8860 ;
+  GGS_lstring var_selector_8856 ;
   switch (select_galgas_34_Syntax_77 (inCompiler)) {
   case 1: {
-    var_selector_8860 = inCompiler->synthetizedAttribute_tokenString () ;
+    var_selector_8856 = inCompiler->synthetizedAttribute_tokenString () ;
     inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__21__3F_selector_3A_ COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 248)) ;
   } break ;
   case 2: {
     inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__21__3F_ COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 250)) ;
-    var_selector_8860 = GGS_string::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 251)) ;
+    var_selector_8856 = GGS_string::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 251)) ;
   } break ;
   default:
     break ;
   }
   switch (select_galgas_34_Syntax_78 (inCompiler)) {
   case 1: {
-    GGS_lstring var_outputInputActualParameterName_8999 = inCompiler->synthetizedAttribute_tokenString () ;
+    GGS_lstring var_outputInputActualParameterName_8995 = inCompiler->synthetizedAttribute_tokenString () ;
     inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 254)) ;
-    GGS__5B_lstring_5D_ var_structAttributeList_9041 = GGS__5B_lstring_5D_::init (HERE) ;
+    GGS__5B_lstring_5D_ var_structAttributeList_9037 = GGS__5B_lstring_5D_::init (HERE) ;
     bool repeatFlag_0 = true ;
     while (repeatFlag_0) {
       if (select_galgas_34_Syntax_79 (inCompiler) == 2) {
         inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2E_ COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 258)) ;
-        GGS_lstring var_structAttributeName_9141 = inCompiler->synthetizedAttribute_tokenString () ;
+        GGS_lstring var_structAttributeName_9137 = inCompiler->synthetizedAttribute_tokenString () ;
         inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 259)) ;
-        var_structAttributeList_9041.plusPlusAssignOperation (var_structAttributeName_9141  COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 260)) ;
+        var_structAttributeList_9037.plusPlusAssignOperation (var_structAttributeName_9137  COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 260)) ;
       }else{
         repeatFlag_0 = false ;
       }
     }
-    ioArgument_ioActualParameterList.plusPlusAssignOperation (GGS_outputInputActualParameterAST::init_21__21__21_ (var_selector_8860, var_outputInputActualParameterName_8999, var_structAttributeList_9041, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 262)) ;
+    ioArgument_ioActualParameterList.plusPlusAssignOperation (GGS_outputInputActualParameterAST::init_21__21__21_ (var_selector_8856, var_outputInputActualParameterName_8995, var_structAttributeList_9037, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 262)) ;
   } break ;
   case 2: {
     inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__23_from COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 268)) ;
-    GGS_semanticExpressionAST var_initializerCall_9447 ;
-    nt_expression_ (ioArgument_ioDeclarations, var_initializerCall_9447, inCompiler) ;
-    ioArgument_ioActualParameterList.plusPlusAssignOperation (GGS_outputInputJokerParameterAST::init_21__21_ (var_selector_8860, var_initializerCall_9447, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 270)) ;
+    GGS_semanticExpressionAST var_initializerCall_9443 ;
+    nt_expression_ (ioArgument_ioDeclarations, var_initializerCall_9443, inCompiler) ;
+    ioArgument_ioActualParameterList.plusPlusAssignOperation (GGS_outputInputJokerParameterAST::init_21__21_ (var_selector_8856, var_initializerCall_9443, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 270)) ;
   } break ;
   case 3: {
     inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_self COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 272)) ;
-    ioArgument_ioActualParameterList.plusPlusAssignOperation (GGS_outputInputSelfParameterAST::init_21_ (var_selector_8860, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 273)) ;
+    ioArgument_ioActualParameterList.plusPlusAssignOperation (GGS_outputInputSelfParameterAST::init_21_ (var_selector_8856, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 273)) ;
   } break ;
   default:
     break ;
@@ -10279,7 +9978,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_actual_5F_parameter_i67_ (G
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_actual_5F_parameter_i67_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_actual_5F_parameter_i66_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   switch (select_galgas_34_Syntax_77 (inCompiler)) {
   case 1: {
     inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__21__3F_selector_3A_ COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 248)) ;
@@ -10317,30 +10016,30 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_actual_5F_parameter_i67_ind
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_actual_5F_parameter_i68_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_actual_5F_parameter_i67_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                GGS__5B_actualParameterAST_5D_ & ioArgument_ioActualParameterList,
                                                                                Lexique_galgasScanner_34_ * inCompiler) {
-  GGS_lstring var_selector_10050 ;
+  GGS_lstring var_selector_10046 ;
   switch (select_galgas_34_Syntax_80 (inCompiler)) {
   case 1: {
-    var_selector_10050 = inCompiler->synthetizedAttribute_tokenString () ;
+    var_selector_10046 = inCompiler->synthetizedAttribute_tokenString () ;
     inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__21_selector_3A_ COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 285)) ;
   } break ;
   case 2: {
-    var_selector_10050 = GGS_string::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 290)) ;
+    var_selector_10046 = GGS_string::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 290)) ;
   } break ;
   default:
     break ;
   }
-  GGS_semanticExpressionAST var_e_10255 ;
-  nt_expression_ (ioArgument_ioDeclarations, var_e_10255, inCompiler) ;
-  GGS_location var_endOfExpressionLocation_10276 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 293)) ;
-  ioArgument_ioActualParameterList.plusPlusAssignOperation (GGS_outputActualParameterAST::init_21__21__21_ (var_selector_10050, var_e_10255, var_endOfExpressionLocation_10276, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 294)) ;
+  GGS_semanticExpressionAST var_e_10251 ;
+  nt_expression_ (ioArgument_ioDeclarations, var_e_10251, inCompiler) ;
+  GGS_location var_endOfExpressionLocation_10272 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 293)) ;
+  ioArgument_ioActualParameterList.plusPlusAssignOperation (GGS_outputActualParameterAST::init_21__21__21_ (var_selector_10046, var_e_10251, var_endOfExpressionLocation_10272, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 294)) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_actual_5F_parameter_i68_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_actual_5F_parameter_i67_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   switch (select_galgas_34_Syntax_80 (inCompiler)) {
   case 1: {
     inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__21_selector_3A_ COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 285)) ;
@@ -10355,7 +10054,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_actual_5F_parameter_i68_ind
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_formal_5F_input_5F_parameter_5F_list_i69_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_formal_5F_input_5F_parameter_5F_list_i68_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                                 GGS__5B_formalInputParameterAST_5D_ & outArgument_outFormalInputParameterList,
                                                                                                 Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outFormalInputParameterList.drop () ; // Release 'out' argument
@@ -10367,44 +10066,44 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_formal_5F_input_5F_paramete
   case 2: {
     bool repeatFlag_0 = true ;
     while (repeatFlag_0) {
-      GGS_lstring var_selector_10971 ;
+      GGS_lstring var_selector_10967 ;
       switch (select_galgas_34_Syntax_83 (inCompiler)) {
       case 1: {
-        var_selector_10971 = inCompiler->synthetizedAttribute_tokenString () ;
+        var_selector_10967 = inCompiler->synthetizedAttribute_tokenString () ;
         inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3F_selector_3A_ COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 314)) ;
       } break ;
       case 2: {
         inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3F_ COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 316)) ;
-        var_selector_10971 = GGS_string::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 317)) ;
+        var_selector_10967 = GGS_string::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 317)) ;
       } break ;
       case 3: {
-        var_selector_10971 = GGS_string::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 319)) ;
+        var_selector_10967 = GGS_string::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 319)) ;
       } break ;
       default:
         break ;
       }
-      GGS_bool var_isConstant_11154 ;
+      GGS_bool var_isConstant_11150 ;
       switch (select_galgas_34_Syntax_84 (inCompiler)) {
       case 1: {
         inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_var COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 323)) ;
-        var_isConstant_11154 = GGS_bool (false) ;
+        var_isConstant_11150 = GGS_bool (false) ;
       } break ;
       case 2: {
         inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_let COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 326)) ;
-        var_isConstant_11154 = GGS_bool (true) ;
+        var_isConstant_11150 = GGS_bool (true) ;
       } break ;
       case 3: {
-        var_isConstant_11154 = GGS_bool (true) ;
+        var_isConstant_11150 = GGS_bool (true) ;
       } break ;
       default:
         break ;
       }
-      GGS_lstring var_formalParameterTypeName_11381 ;
-      nt_type_5F_definition_ (ioArgument_ioDeclarations, var_formalParameterTypeName_11381, inCompiler) ;
-      GGS_lstring var_formalParameterName_11442 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_lstring var_formalParameterTypeName_11377 ;
+      nt_type_5F_definition_ (ioArgument_ioDeclarations, var_formalParameterTypeName_11377, inCompiler) ;
+      GGS_lstring var_formalParameterName_11438 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 332)) ;
-      GGS_bool var_isUnused_11475 = var_formalParameterName_11442.readProperty_string ().getter_hasPrefix (GGS_string ("_") COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 333)) ;
-      outArgument_outFormalInputParameterList.plusPlusAssignOperation (GGS_formalInputParameterAST::init_21__21__21__21__21_ (var_selector_10971, var_formalParameterTypeName_11381, var_formalParameterName_11442, var_isUnused_11475, var_isConstant_11154, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 334)) ;
+      GGS_bool var_isUnused_11471 = var_formalParameterName_11438.readProperty_string ().getter_hasPrefix (GGS_string ("_") COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 333)) ;
+      outArgument_outFormalInputParameterList.plusPlusAssignOperation (GGS_formalInputParameterAST::init_21__21__21__21__21_ (var_selector_10967, var_formalParameterTypeName_11377, var_formalParameterName_11438, var_isUnused_11471, var_isConstant_11150, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 334)) ;
       if (select_galgas_34_Syntax_82 (inCompiler) == 2) {
         inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2C_ COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 342)) ;
       }else{
@@ -10420,7 +10119,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_formal_5F_input_5F_paramete
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_formal_5F_input_5F_parameter_5F_list_i69_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_formal_5F_input_5F_parameter_5F_list_i68_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__28_ COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 308)) ;
   switch (select_galgas_34_Syntax_81 (inCompiler)) {
   case 1: {
@@ -10469,7 +10168,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_formal_5F_input_5F_paramete
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_poisoned_5F_var_5F_list_i70_ (GGS__5B_lstring_5D_ & outArgument_outPoisonedVarNameList,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_poisoned_5F_var_5F_list_i69_ (GGS__5B_lstring_5D_ & outArgument_outPoisonedVarNameList,
                                                                                    Lexique_galgasScanner_34_ * /* inCompiler */) {
   outArgument_outPoisonedVarNameList.drop () ; // Release 'out' argument
   outArgument_outPoisonedVarNameList = GGS__5B_lstring_5D_::init (HERE) ;
@@ -10477,12 +10176,12 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_poisoned_5F_var_5F_list_i70
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_poisoned_5F_var_5F_list_i70_indexing (Lexique_galgasScanner_34_ * /* inCompiler */) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_poisoned_5F_var_5F_list_i69_indexing (Lexique_galgasScanner_34_ * /* inCompiler */) {
 }
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_poisoned_5F_var_5F_list_i71_ (GGS__5B_lstring_5D_ & outArgument_outPoisonedVarNameList,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_poisoned_5F_var_5F_list_i70_ (GGS__5B_lstring_5D_ & outArgument_outPoisonedVarNameList,
                                                                                    Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outPoisonedVarNameList.drop () ; // Release 'out' argument
   outArgument_outPoisonedVarNameList = GGS__5B_lstring_5D_::init (HERE) ;
@@ -10490,9 +10189,9 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_poisoned_5F_var_5F_list_i71
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__28_ COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 359)) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
-    GGS_lstring var_varName_12223 = inCompiler->synthetizedAttribute_tokenString () ;
+    GGS_lstring var_varName_12219 = inCompiler->synthetizedAttribute_tokenString () ;
     inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 361)) ;
-    outArgument_outPoisonedVarNameList.plusPlusAssignOperation (var_varName_12223  COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 362)) ;
+    outArgument_outPoisonedVarNameList.plusPlusAssignOperation (var_varName_12219  COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 362)) ;
     if (select_galgas_34_Syntax_85 (inCompiler) == 2) {
       inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2C_ COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 364)) ;
     }else{
@@ -10504,7 +10203,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_poisoned_5F_var_5F_list_i71
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_poisoned_5F_var_5F_list_i71_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_poisoned_5F_var_5F_list_i70_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_spoil COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 358)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__28_ COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 359)) ;
   bool repeatFlag_0 = true ;
@@ -10521,7 +10220,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_poisoned_5F_var_5F_list_i71
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i72_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i71_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                        Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_gui COMMA_SOURCE_FILE ("guiCompilation.galgas4", 108)) ;
   GGS_lstring var_mGUIName_4114 = inCompiler->synthetizedAttribute_tokenString () ;
@@ -10560,7 +10259,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i72_ (GGS_galga
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i72_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i71_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_gui COMMA_SOURCE_FILE ("guiCompilation.galgas4", 108)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("guiCompilation.galgas4", 109)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__7B_ COMMA_SOURCE_FILE ("guiCompilation.galgas4", 110)) ;
@@ -10590,7 +10289,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i72_indexing (L
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_gui_5F_with_5F_lexique_5F_declaration_i73_ (GGS__5B_withLexiqueAST_5D_ & ioArgument_ioWithLexiqueList,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_gui_5F_with_5F_lexique_5F_declaration_i72_ (GGS__5B_withLexiqueAST_5D_ & ioArgument_ioWithLexiqueList,
                                                                                                  Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_with COMMA_SOURCE_FILE ("guiCompilation.galgas4", 140)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_lexique COMMA_SOURCE_FILE ("guiCompilation.galgas4", 141)) ;
@@ -10707,7 +10406,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_gui_5F_with_5F_lexique_5F_d
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_gui_5F_with_5F_lexique_5F_declaration_i73_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_gui_5F_with_5F_lexique_5F_declaration_i72_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_with COMMA_SOURCE_FILE ("guiCompilation.galgas4", 140)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_lexique COMMA_SOURCE_FILE ("guiCompilation.galgas4", 141)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("guiCompilation.galgas4", 142)) ;
@@ -10780,7 +10479,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_gui_5F_with_5F_lexique_5F_d
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_gui_5F_attributes_i74_ (GGS__5B_guiSimpleAttributeAST_5D_ & ioArgument_ioSimpleGlobalAttributes,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_gui_5F_attributes_i73_ (GGS__5B_guiSimpleAttributeAST_5D_ & ioArgument_ioSimpleGlobalAttributes,
                                                                              Lexique_galgasScanner_34_ * inCompiler) {
   GGS_lstring var_mKey_7063 = inCompiler->synthetizedAttribute_tokenString () ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("guiCompilation.galgas4", 209)) ;
@@ -10801,7 +10500,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_gui_5F_attributes_i74_ (GGS
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_gui_5F_attributes_i74_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_gui_5F_attributes_i73_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("guiCompilation.galgas4", 209)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3A_ COMMA_SOURCE_FILE ("guiCompilation.galgas4", 210)) ;
   bool repeatFlag_0 = true ;
@@ -10816,7 +10515,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_gui_5F_attributes_i74_index
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_instruction_i75_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_instruction_i74_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                  GGS_syntaxInstructionAST & outArgument_outInstruction,
                                                                                  Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outInstruction.drop () ; // Release 'out' argument
@@ -10842,7 +10541,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_instruction_i75_ 
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_instruction_i75_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_instruction_i74_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->enterIndexing (Lexique_galgasScanner_34_::kIndexing_ruleReference, "") ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3C_non_5F_terminal_3E_ COMMA_SOURCE_FILE ("instruction-non-terminal.galgas4", 26)) ;
   nt_actual_5F_parameter_5F_list_5F_with_5F_parenthesis_indexing (inCompiler) ;
@@ -10860,7 +10559,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_instruction_i75_i
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_instruction_i76_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_instruction_i75_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                  GGS_syntaxInstructionAST & outArgument_outInstruction,
                                                                                  Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outInstruction.drop () ; // Release 'out' argument
@@ -10891,7 +10590,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_instruction_i76_ 
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_instruction_i76_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_instruction_i75_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->enterIndexing (Lexique_galgasScanner_34_::kIndexing_terminalReference, "") ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__24_terminal_24_ COMMA_SOURCE_FILE ("instruction-terminal.galgas4", 26)) ;
   nt_actual_5F_input_5F_parameter_5F_list_indexing (inCompiler) ;
@@ -10911,7 +10610,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_instruction_i76_i
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_terminal_5F_instruction_5F_indexing_i77_ (GGS__5B__32_lstring_5D_ & outArgument_outIndexNameList,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_terminal_5F_instruction_5F_indexing_i76_ (GGS__5B__32_lstring_5D_ & outArgument_outIndexNameList,
                                                                                                Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outIndexNameList.drop () ; // Release 'out' argument
   outArgument_outIndexNameList = GGS__5B__32_lstring_5D_::init (HERE) ;
@@ -10954,7 +10653,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_terminal_5F_instruction_5F_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_terminal_5F_instruction_5F_indexing_i77_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_terminal_5F_instruction_5F_indexing_i76_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   switch (select_galgas_34_Syntax_95 (inCompiler)) {
   case 1: {
   } break ;
@@ -10989,7 +10688,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_terminal_5F_instruction_5F_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_instruction_i78_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_instruction_i77_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                  GGS_syntaxInstructionAST & outArgument_outInstruction,
                                                                                  Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outInstruction.drop () ; // Release 'out' argument
@@ -11017,7 +10716,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_instruction_i78_ 
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_instruction_i78_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_instruction_i77_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_select COMMA_SOURCE_FILE ("instruction-select.galgas4", 37)) ;
   nt_syntax_5F_instruction_5F_list_indexing (inCompiler) ;
   bool repeatFlag_0 = true ;
@@ -11034,7 +10733,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_instruction_i78_i
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_instruction_i79_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_instruction_i78_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                  GGS_syntaxInstructionAST & outArgument_outInstruction,
                                                                                  Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outInstruction.drop () ; // Release 'out' argument
@@ -11062,7 +10761,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_instruction_i79_ 
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_instruction_i79_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_instruction_i78_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_repeat COMMA_SOURCE_FILE ("instruction-repeat.galgas4", 39)) ;
   nt_syntax_5F_instruction_5F_list_indexing (inCompiler) ;
   bool repeatFlag_0 = true ;
@@ -11079,7 +10778,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_instruction_i79_i
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i80_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i79_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                        Lexique_galgasScanner_34_ * inCompiler) {
   GGS_lbool var_hasIndexing_1700 ;
   switch (select_galgas_34_Syntax_100 (inCompiler)) {
@@ -11157,7 +10856,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i80_ (GGS_galga
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i80_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i79_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   switch (select_galgas_34_Syntax_100 (inCompiler)) {
   case 1: {
   } break ;
@@ -11215,7 +10914,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i80_indexing (L
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_grammar_5F_start_5F_symbol_5F_label_i81_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_grammar_5F_start_5F_symbol_5F_label_i80_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                                const GGS_lstring constinArgument_inLabelName,
                                                                                                GGS__5B_nonTerminalLabelAST_5D_ & ioArgument_ioLabelList,
                                                                                                Lexique_galgasScanner_34_ * inCompiler) {
@@ -11255,7 +10954,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_grammar_5F_start_5F_symbol_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_grammar_5F_start_5F_symbol_5F_label_i81_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_grammar_5F_start_5F_symbol_5F_label_i80_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__28_ COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 94)) ;
   switch (select_galgas_34_Syntax_104 (inCompiler)) {
   case 1: {
@@ -11279,7 +10978,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_grammar_5F_start_5F_symbol_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i82_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i81_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                         GGS_lstring & outArgument_outArgumentName,
                                                                                         GGS__5B_formalParameterAST_5D_ & ioArgument_ioStartSymbolLabelFormalParameterList,
                                                                                         Lexique_galgasScanner_34_ * inCompiler) {
@@ -11296,7 +10995,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_paramete
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i82_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i81_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3F_selector_3A_ COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 116)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_var COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 117)) ;
   nt_type_5F_definition_indexing (inCompiler) ;
@@ -11305,7 +11004,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_paramete
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i83_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i82_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                         GGS_lstring & outArgument_outArgumentName,
                                                                                         GGS__5B_formalParameterAST_5D_ & ioArgument_ioStartSymbolLabelFormalParameterList,
                                                                                         Lexique_galgasScanner_34_ * inCompiler) {
@@ -11321,7 +11020,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_paramete
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i83_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i82_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3F_ COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 134)) ;
   nt_type_5F_definition_indexing (inCompiler) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 137)) ;
@@ -11329,7 +11028,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_paramete
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i84_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i83_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                         GGS_lstring & outArgument_outArgumentName,
                                                                                         GGS__5B_formalParameterAST_5D_ & ioArgument_ioStartSymbolLabelFormalParameterList,
                                                                                         Lexique_galgasScanner_34_ * inCompiler) {
@@ -11346,7 +11045,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_paramete
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i84_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i83_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3F_selector_3A_ COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 152)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_let COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 153)) ;
   nt_type_5F_definition_indexing (inCompiler) ;
@@ -11355,7 +11054,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_paramete
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i85_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i84_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                         GGS_lstring & outArgument_outArgumentName,
                                                                                         GGS__5B_formalParameterAST_5D_ & ioArgument_ioStartSymbolLabelFormalParameterList,
                                                                                         Lexique_galgasScanner_34_ * inCompiler) {
@@ -11372,7 +11071,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_paramete
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i85_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i84_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3F_ COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 170)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_let COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 172)) ;
   nt_type_5F_definition_indexing (inCompiler) ;
@@ -11381,7 +11080,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_paramete
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i86_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i85_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                         GGS_lstring & outArgument_outArgumentName,
                                                                                         GGS__5B_formalParameterAST_5D_ & ioArgument_ioStartSymbolLabelFormalParameterList,
                                                                                         Lexique_galgasScanner_34_ * inCompiler) {
@@ -11397,7 +11096,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_paramete
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i86_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i85_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3F__21_selector_3A_ COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 189)) ;
   nt_type_5F_definition_indexing (inCompiler) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 191)) ;
@@ -11405,7 +11104,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_paramete
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i87_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i86_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                         GGS_lstring & outArgument_outArgumentName,
                                                                                         GGS__5B_formalParameterAST_5D_ & ioArgument_ioStartSymbolLabelFormalParameterList,
                                                                                         Lexique_galgasScanner_34_ * inCompiler) {
@@ -11421,7 +11120,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_paramete
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i87_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i86_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3F__21_ COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 206)) ;
   nt_type_5F_definition_indexing (inCompiler) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 209)) ;
@@ -11429,7 +11128,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_paramete
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i88_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i87_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                         GGS_lstring & outArgument_outArgumentName,
                                                                                         GGS__5B_formalParameterAST_5D_ & ioArgument_ioStartSymbolLabelFormalParameterList,
                                                                                         Lexique_galgasScanner_34_ * inCompiler) {
@@ -11445,7 +11144,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_paramete
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i88_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i87_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__21_selector_3A_ COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 224)) ;
   nt_type_5F_definition_indexing (inCompiler) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 226)) ;
@@ -11453,7 +11152,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_paramete
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i89_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i88_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                         GGS_lstring & outArgument_outArgumentName,
                                                                                         GGS__5B_formalParameterAST_5D_ & ioArgument_ioStartSymbolLabelFormalParameterList,
                                                                                         Lexique_galgasScanner_34_ * inCompiler) {
@@ -11469,7 +11168,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_paramete
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i89_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i88_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__21_ COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 241)) ;
   nt_type_5F_definition_indexing (inCompiler) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 244)) ;
@@ -11477,7 +11176,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_label_5F_formal_5F_paramete
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instruction_i90_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instruction_i89_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                              GGS_templateStringAbstractInstructionAST & outArgument_outInstruction,
                                                                                              Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outInstruction.drop () ; // Release 'out' argument
@@ -11493,7 +11192,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instr
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instruction_i90_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instruction_i89_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_block COMMA_SOURCE_FILE ("template-instruction-block.galgas4", 34)) ;
   nt_expression_indexing (inCompiler) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3A_ COMMA_SOURCE_FILE ("template-instruction-block.galgas4", 36)) ;
@@ -11503,7 +11202,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instr
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instruction_i91_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instruction_i90_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                              GGS_templateStringAbstractInstructionAST & outArgument_outInstruction,
                                                                                              Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outInstruction.drop () ; // Release 'out' argument
@@ -11613,7 +11312,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instr
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instruction_i91_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instruction_i90_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_for COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 28)) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
@@ -11691,7 +11390,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instr
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_for_5F_instruction_5F_element_i92_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_for_5F_instruction_5F_element_i91_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                                      GGS__5B_templateStringForInstructionEnumeratedElementAST_5D_ & ioArgument_ioElementList,
                                                                                                      Lexique_galgasScanner_34_ * inCompiler) {
   GGS_lstring var_typeName_4374 ;
@@ -11723,7 +11422,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_for_5F_instruct
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_for_5F_instruction_5F_element_i92_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_for_5F_instruction_5F_element_i91_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   switch (select_galgas_34_Syntax_113 (inCompiler)) {
   case 1: {
   } break ;
@@ -11747,7 +11446,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_for_5F_instruct
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_for_5F_instruction_5F_enumerated_5F_object_i93_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_for_5F_instruction_5F_enumerated_5F_object_i92_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                                                   GGS_abstractTemplateStringEnumeratedCollectionAST & outArgument_outEnumeratedObject,
                                                                                                                   Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outEnumeratedObject.drop () ; // Release 'out' argument
@@ -11772,7 +11471,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_for_5F_instruct
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_for_5F_instruction_5F_enumerated_5F_object_i93_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_for_5F_instruction_5F_enumerated_5F_object_i92_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__28_ COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 135)) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
@@ -11790,7 +11489,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_for_5F_instruct
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_for_5F_instruction_5F_enumerated_5F_object_i94_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_for_5F_instruction_5F_enumerated_5F_object_i93_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                                                   GGS_abstractTemplateStringEnumeratedCollectionAST & outArgument_outEnumeratedObject,
                                                                                                                   Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outEnumeratedObject.drop () ; // Release 'out' argument
@@ -11826,7 +11525,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_for_5F_instruct
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_for_5F_instruction_5F_enumerated_5F_object_i94_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_for_5F_instruction_5F_enumerated_5F_object_i93_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   switch (select_galgas_34_Syntax_116 (inCompiler)) {
   case 1: {
   } break ;
@@ -11852,7 +11551,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_for_5F_instruct
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instruction_i95_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instruction_i94_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                              GGS_templateStringAbstractInstructionAST & outArgument_outInstruction,
                                                                                              Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outInstruction.drop () ; // Release 'out' argument
@@ -11882,7 +11581,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instr
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instruction_i95_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instruction_i94_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_switch COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 28)) ;
   nt_expression_indexing (inCompiler) ;
   bool repeatFlag_0 = true ;
@@ -11901,7 +11600,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instr
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_switch_5F_case_i96_ (GGS__5B_lstring_5D_ & outArgument_outConstantNameList,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_switch_5F_case_i95_ (GGS__5B_lstring_5D_ & outArgument_outConstantNameList,
                                                                                       GGS__5B_switchExtractedValuesAST_5D_ & outArgument_outAssociatedValuesExtraction,
                                                                                       Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outConstantNameList.drop () ; // Release 'out' argument
@@ -11978,7 +11677,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_switch_5F_case_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_switch_5F_case_i96_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_switch_5F_case_i95_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
     inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 60)) ;
@@ -12032,7 +11731,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_switch_5F_case_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instruction_i97_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instruction_i96_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                              GGS_templateStringAbstractInstructionAST & outArgument_outInstruction,
                                                                                              Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outInstruction.drop () ; // Release 'out' argument
@@ -12045,14 +11744,14 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instr
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instruction_i97_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instruction_i96_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__21_ COMMA_SOURCE_FILE ("template-instruction-emit-expression.galgas4", 34)) ;
   nt_expression_indexing (inCompiler) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i98_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i97_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                    GGS_semanticExpressionAST & outArgument_outExpression,
                                                                    Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
@@ -12071,7 +11770,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i98_ (GGS_galgasDec
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i98_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i97_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_ COMMA_SOURCE_FILE ("expression-primary-template-string.galgas4", 31)) ;
   nt_template_5F_string_5F_instruction_indexing (inCompiler) ;
   nt_template_5F_string_5F_instruction_5F_list_indexing (inCompiler) ;
@@ -12080,7 +11779,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i98_indexing (Lexiq
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instruction_5F_list_i99_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instruction_5F_list_i98_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                                      GGS__5B_templateStringAbstractInstructionAST_5D_ & outArgument_outInstructionList,
                                                                                                      Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outInstructionList.drop () ; // Release 'out' argument
@@ -12108,7 +11807,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instr
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instruction_5F_list_i99_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instruction_5F_list_i98_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
     switch (select_galgas_34_Syntax_124 (inCompiler)) {
@@ -12127,9 +11826,9 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instr
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instruction_i100_ (GGS_galgasDeclarationAST & /* ioArgument__5F_ioDeclarations */,
-                                                                                              GGS_templateStringAbstractInstructionAST & outArgument_outInstruction,
-                                                                                              Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instruction_i99_ (GGS_galgasDeclarationAST & /* ioArgument__5F_ioDeclarations */,
+                                                                                             GGS_templateStringAbstractInstructionAST & outArgument_outInstruction,
+                                                                                             Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outInstruction.drop () ; // Release 'out' argument
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3F__5E_ COMMA_SOURCE_FILE ("template-instruction-acquire-column.galgas4", 34)) ;
   outArgument_outInstruction = GGS_templateStringInstructionAcquireColumnAST::init (inCompiler COMMA_HERE) ;
@@ -12137,13 +11836,13 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instr
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instruction_i100_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instruction_i99_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3F__5E_ COMMA_SOURCE_FILE ("template-instruction-acquire-column.galgas4", 34)) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instruction_i101_ (GGS_galgasDeclarationAST & /* ioArgument__5F_ioDeclarations */,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instruction_i100_ (GGS_galgasDeclarationAST & /* ioArgument__5F_ioDeclarations */,
                                                                                               GGS_templateStringAbstractInstructionAST & outArgument_outInstruction,
                                                                                               Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outInstruction.drop () ; // Release 'out' argument
@@ -12153,13 +11852,13 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instr
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instruction_i101_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instruction_i100_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__21__5E_ COMMA_SOURCE_FILE ("template-instruction-apply-column.galgas4", 34)) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instruction_i102_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instruction_i101_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                               GGS_templateStringAbstractInstructionAST & outArgument_outInstruction,
                                                                                               Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outInstruction.drop () ; // Release 'out' argument
@@ -12170,7 +11869,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instr
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instruction_i102_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instruction_i101_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_if COMMA_SOURCE_FILE ("template-instruction-if.galgas4", 28)) ;
   nt_template_5F_string_5F_if_5F_instruction_5F_core_indexing (inCompiler) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_end COMMA_SOURCE_FILE ("template-instruction-if.galgas4", 30)) ;
@@ -12178,7 +11877,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_instr
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_if_5F_instruction_5F_core_i103_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_if_5F_instruction_5F_core_i102_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                                             GGS_templateStringAbstractInstructionAST & outArgument_outInstruction,
                                                                                                             Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outInstruction.drop () ; // Release 'out' argument
@@ -12213,7 +11912,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_if_5F
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_if_5F_instruction_5F_core_i103_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_if_5F_instruction_5F_core_i102_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   nt_comma_5F_separated_5F_expression_indexing (inCompiler) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_then COMMA_SOURCE_FILE ("template-instruction-if.galgas4", 38)) ;
   nt_template_5F_string_5F_instruction_5F_list_indexing (inCompiler) ;
@@ -12235,7 +11934,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_string_5F_if_5F
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_send_5F_instruction_i104_ (GGS_lexicalInstructionAST & outArgument_outInstruction,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_send_5F_instruction_i103_ (GGS_lexicalInstructionAST & outArgument_outInstruction,
                                                                                            Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outInstruction.drop () ; // Release 'out' argument
   GGS__5B_lexicalSendSearchAST_5D_ var_lexicalSendSearchList_1547 = GGS__5B_lexicalSendSearchAST_5D_::init (HERE) ;
@@ -12276,7 +11975,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_send_5F_instruct
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_send_5F_instruction_i104_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_send_5F_instruction_i103_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__23_searchString COMMA_SOURCE_FILE ("lexique-instruction-structured-send.galgas4", 29)) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
@@ -12305,7 +12004,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_send_5F_instruct
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i105_ (GGS__5B_lexicalInstructionAST_5D_ & ioArgument_ioInstructionList,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i104_ (GGS__5B_lexicalInstructionAST_5D_ & ioArgument_ioInstructionList,
                                                                                    Lexique_galgasScanner_34_ * inCompiler) {
   GGS_lstring var_actionName_1548 = inCompiler->synthetizedAttribute_tokenString () ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("lexique-instruction-routine-call.galgas4", 28)) ;
@@ -12360,7 +12059,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i105
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i105_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i104_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("lexique-instruction-routine-call.galgas4", 28)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__28_ COMMA_SOURCE_FILE ("lexique-instruction-routine-call.galgas4", 30)) ;
   bool repeatFlag_0 = true ;
@@ -12402,7 +12101,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i105
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i106_ (GGS__5B_lexicalInstructionAST_5D_ & ioArgument_ioInstructionList,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i105_ (GGS__5B_lexicalInstructionAST_5D_ & ioArgument_ioInstructionList,
                                                                                    Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_tag COMMA_SOURCE_FILE ("lexique-instruction-tag.galgas4", 26)) ;
   GGS_lstring var_tagName_1437 = inCompiler->synthetizedAttribute_tokenString () ;
@@ -12412,14 +12111,14 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i106
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i106_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i105_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_tag COMMA_SOURCE_FILE ("lexique-instruction-tag.galgas4", 26)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("lexique-instruction-tag.galgas4", 27)) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i107_ (GGS__5B_lexicalInstructionAST_5D_ & ioArgument_ioInstructionList,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i106_ (GGS__5B_lexicalInstructionAST_5D_ & ioArgument_ioInstructionList,
                                                                                    Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_select COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 26)) ;
   GGS__5B_lexicalSelectBranchAST_5D_ var_lexicalWhileBranchList_1451 = GGS__5B_lexicalSelectBranchAST_5D_::init (HERE) ;
@@ -12460,7 +12159,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i107
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i107_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i106_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_select COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 26)) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
@@ -12494,7 +12193,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i107
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_send_5F_instruction_i108_ (GGS_lexicalInstructionAST & outArgument_outInstruction,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_send_5F_instruction_i107_ (GGS_lexicalInstructionAST & outArgument_outInstruction,
                                                                                            Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outInstruction.drop () ; // Release 'out' argument
   GGS_lstring var_sentTerminal_1549 = inCompiler->synthetizedAttribute_tokenString () ;
@@ -12504,13 +12203,13 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_send_5F_instruct
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_send_5F_instruction_i108_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_send_5F_instruction_i107_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__24_terminal_24_ COMMA_SOURCE_FILE ("lexique-instruction-simple-send.galgas4", 28)) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i109_ (GGS__5B_lexicalInstructionAST_5D_ & ioArgument_ioInstructionList,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i108_ (GGS__5B_lexicalInstructionAST_5D_ & ioArgument_ioInstructionList,
                                                                                    Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_rewind COMMA_SOURCE_FILE ("lexique-instruction-rewind.galgas4", 28)) ;
   GGS_lstring var_tagName_1552 = inCompiler->synthetizedAttribute_tokenString () ;
@@ -12523,7 +12222,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i109
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i109_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i108_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_rewind COMMA_SOURCE_FILE ("lexique-instruction-rewind.galgas4", 28)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("lexique-instruction-rewind.galgas4", 29)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_send COMMA_SOURCE_FILE ("lexique-instruction-rewind.galgas4", 30)) ;
@@ -12532,7 +12231,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i109
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i110_ (GGS__5B_lexicalInstructionAST_5D_ & ioArgument_ioInstructionList,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i109_ (GGS__5B_lexicalInstructionAST_5D_ & ioArgument_ioInstructionList,
                                                                                    Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_repeat COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 28)) ;
   GGS_location var_location_1537 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 29)) ;
@@ -12560,7 +12259,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i110
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i110_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i109_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_repeat COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 28)) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
@@ -12583,7 +12282,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i110
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_repeat_5F_while_5F_branch_i111_ (GGS__5B_lexicalWhileBranchAST_5D_ & ioArgument_ioLexicalWhileBranchList,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_repeat_5F_while_5F_branch_i110_ (GGS__5B_lexicalWhileBranchAST_5D_ & ioArgument_ioLexicalWhileBranchList,
                                                                                       Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_while COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 51)) ;
   GGS_lexicalExpressionAST var_whileExpression_2263 ;
@@ -12603,7 +12302,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_repeat_5F_while_5F_branch_i
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_repeat_5F_while_5F_branch_i111_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_repeat_5F_while_5F_branch_i110_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_while COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 51)) ;
   nt_lexical_5F_expression_indexing (inCompiler) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3A_ COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 53)) ;
@@ -12619,7 +12318,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_repeat_5F_while_5F_branch_i
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i112_ (GGS__5B_lexicalInstructionAST_5D_ & ioArgument_ioInstructionList,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i111_ (GGS__5B_lexicalInstructionAST_5D_ & ioArgument_ioInstructionList,
                                                                                    Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_warning COMMA_SOURCE_FILE ("lexique-instruction-warning.galgas4", 26)) ;
   GGS_lstring var_warningMessageName_1441 = inCompiler->synthetizedAttribute_tokenString () ;
@@ -12629,14 +12328,14 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i112
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i112_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i111_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_warning COMMA_SOURCE_FILE ("lexique-instruction-warning.galgas4", 26)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("lexique-instruction-warning.galgas4", 27)) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i113_ (GGS__5B_lexicalInstructionAST_5D_ & ioArgument_ioInstructionList,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i112_ (GGS__5B_lexicalInstructionAST_5D_ & ioArgument_ioInstructionList,
                                                                                    Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_drop COMMA_SOURCE_FILE ("lexique-instruction-drop.galgas4", 26)) ;
   GGS_lstring var_terminalName_1440 = inCompiler->synthetizedAttribute_tokenString () ;
@@ -12646,14 +12345,14 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i113
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i113_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i112_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_drop COMMA_SOURCE_FILE ("lexique-instruction-drop.galgas4", 26)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__24_terminal_24_ COMMA_SOURCE_FILE ("lexique-instruction-drop.galgas4", 27)) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i114_ (GGS__5B_lexicalInstructionAST_5D_ & ioArgument_ioInstructionList,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i113_ (GGS__5B_lexicalInstructionAST_5D_ & ioArgument_ioInstructionList,
                                                                                    Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_error COMMA_SOURCE_FILE ("lexique-instruction-error.galgas4", 26)) ;
   GGS_lstring var_errorMessageName_1439 = inCompiler->synthetizedAttribute_tokenString () ;
@@ -12663,14 +12362,14 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i114
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i114_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_instruction_i113_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_error COMMA_SOURCE_FILE ("lexique-instruction-error.galgas4", 26)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("lexique-instruction-error.galgas4", 27)) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_comma_5F_separated_5F_expression_i115_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_comma_5F_separated_5F_expression_i114_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                              GGS__5B_CommaSeparatedExpressionElement_5D_ & outArgument_outExpressionList,
                                                                                              Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpressionList.drop () ; // Release 'out' argument
@@ -12743,7 +12442,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_comma_5F_separated_5F_expre
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_comma_5F_separated_5F_expression_i115_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_comma_5F_separated_5F_expression_i114_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
     switch (select_galgas_34_Syntax_138 (inCompiler)) {
@@ -12798,7 +12497,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_comma_5F_separated_5F_expre
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_5F_beginning_5F_by_5F_dot_i116_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_5F_beginning_5F_by_5F_dot_i115_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                               GGS_semanticExpressionAST & outArgument_outExpression,
                                                                                               Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
@@ -12823,7 +12522,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_5F_beginning_5F_by_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_5F_beginning_5F_by_5F_dot_i116_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_5F_beginning_5F_by_5F_dot_i115_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("expression-class-func.galgas4", 30)) ;
   switch (select_galgas_34_Syntax_142 (inCompiler)) {
   case 1: {
@@ -12840,7 +12539,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_5F_beginning_5F_by_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_5F_beginning_5F_by_5F_type_5F_dot_5F_name_i117_ (const GGS_lstring constinArgument_inTypeName,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_5F_beginning_5F_by_5F_type_5F_dot_5F_name_i116_ (const GGS_lstring constinArgument_inTypeName,
                                                                                                               const GGS_lstring constinArgument_inClassFunctionName,
                                                                                                               GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                                               GGS_semanticExpressionAST & outArgument_outExpression,
@@ -12864,7 +12563,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_5F_beginning_5F_by_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_5F_beginning_5F_by_5F_type_5F_dot_5F_name_i117_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_5F_beginning_5F_by_5F_type_5F_dot_5F_name_i116_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   switch (select_galgas_34_Syntax_143 (inCompiler)) {
   case 1: {
   } break ;
@@ -12880,7 +12579,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_5F_beginning_5F_by_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i118_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i117_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                     GGS_semanticExpressionAST & outArgument_outExpression,
                                                                     Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
@@ -12912,7 +12611,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i118_ (GGS_galgasDe
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i118_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i117_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__5B_ COMMA_SOURCE_FILE ("expression-primary-collection-value.galgas4", 27)) ;
   switch (select_galgas_34_Syntax_144 (inCompiler)) {
   case 1: {
@@ -12936,7 +12635,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i118_indexing (Lexi
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_5F_beginning_5F_by_5F_type_i119_ (const GGS_lstring constinArgument_inTypeName,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_5F_beginning_5F_by_5F_type_i118_ (const GGS_lstring constinArgument_inTypeName,
                                                                                                GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                                GGS_semanticExpressionAST & outArgument_outExpression,
                                                                                                Lexique_galgasScanner_34_ * inCompiler) {
@@ -12968,7 +12667,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_5F_beginning_5F_by_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_5F_beginning_5F_by_5F_type_i119_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_5F_beginning_5F_by_5F_type_i118_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__5B_ COMMA_SOURCE_FILE ("expression-primary-collection-value.galgas4", 47)) ;
   switch (select_galgas_34_Syntax_146 (inCompiler)) {
   case 1: {
@@ -12992,7 +12691,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_5F_beginning_5F_by_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i120_ (GGS_galgasDeclarationAST & /* ioArgument__5F_ioDeclarations */,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i119_ (GGS_galgasDeclarationAST & /* ioArgument__5F_ioDeclarations */,
                                                                     GGS_semanticExpressionAST & outArgument_outExpression,
                                                                     Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
@@ -13003,13 +12702,13 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i120_ (GGS_galgasDe
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i120_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i119_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("expression-primary-var.galgas4", 26)) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_output_5F_expression_5F_list_i121_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_output_5F_expression_5F_list_i120_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                          GGS__5B_actualOutputArgumentAST_5D_ & outArgument_outExpressionList,
                                                                                          Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpressionList.drop () ; // Release 'out' argument
@@ -13049,7 +12748,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_output_5F_expression_5F_lis
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_output_5F_expression_5F_list_i121_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_output_5F_expression_5F_list_i120_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   switch (select_galgas_34_Syntax_148 (inCompiler)) {
   case 1: {
     bool repeatFlag_0 = true ;
@@ -13080,7 +12779,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_output_5F_expression_5F_lis
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_non_5F_empty_5F_output_5F_expression_5F_list_i122_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_non_5F_empty_5F_output_5F_expression_5F_list_i121_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                                          GGS__5B_actualOutputArgumentAST_5D_ & outArgument_outExpressionList,
                                                                                                          Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpressionList.drop () ; // Release 'out' argument
@@ -13112,7 +12811,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_non_5F_empty_5F_output_5F_e
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_non_5F_empty_5F_output_5F_expression_5F_list_i122_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_non_5F_empty_5F_output_5F_expression_5F_list_i121_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
     switch (select_galgas_34_Syntax_152 (inCompiler)) {
@@ -13135,7 +12834,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_non_5F_empty_5F_output_5F_e
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i123_ (GGS_galgasDeclarationAST & /* ioArgument__5F_ioDeclarations */,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i122_ (GGS_galgasDeclarationAST & /* ioArgument__5F_ioDeclarations */,
                                                                     GGS_semanticExpressionAST & outArgument_outExpression,
                                                                     Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
@@ -13146,13 +12845,13 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i123_ (GGS_galgasDe
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i123_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i122_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_ COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 28)) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i124_ (GGS_galgasDeclarationAST & /* ioArgument__5F_ioDeclarations */,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i123_ (GGS_galgasDeclarationAST & /* ioArgument__5F_ioDeclarations */,
                                                                     GGS_semanticExpressionAST & outArgument_outExpression,
                                                                     Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
@@ -13163,13 +12862,13 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i124_ (GGS_galgasDe
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i124_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i123_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__27_char_27_ COMMA_SOURCE_FILE ("expression-primary-literal-char.galgas4", 34)) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i125_ (GGS_galgasDeclarationAST & /* ioArgument__5F_ioDeclarations */,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i124_ (GGS_galgasDeclarationAST & /* ioArgument__5F_ioDeclarations */,
                                                                     GGS_semanticExpressionAST & outArgument_outExpression,
                                                                     Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
@@ -13180,13 +12879,13 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i125_ (GGS_galgasDe
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i125_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i124_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_literalInt COMMA_SOURCE_FILE ("expression-primary-literal-integer.galgas4", 26)) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i126_ (GGS_galgasDeclarationAST & /* ioArgument__5F_ioDeclarations */,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i125_ (GGS_galgasDeclarationAST & /* ioArgument__5F_ioDeclarations */,
                                                                     GGS_semanticExpressionAST & outArgument_outExpression,
                                                                     Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
@@ -13206,7 +12905,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i126_ (GGS_galgasDe
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i126_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i125_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
     inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__22_string_22_ COMMA_SOURCE_FILE ("expression-primary-literal-string.galgas4", 39)) ;
@@ -13219,7 +12918,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i126_indexing (Lexi
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_factor_i127_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_factor_i126_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                    GGS_semanticExpressionAST & outArgument_outExpression,
                                                                    Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
@@ -13231,14 +12930,14 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_factor_i127_ (GGS_galgasDec
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_factor_i127_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_factor_i126_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2D_ COMMA_SOURCE_FILE ("expression-unary-minus.galgas4", 38)) ;
   nt_factor_indexing (inCompiler) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_factor_i128_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_factor_i127_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                    GGS_semanticExpressionAST & outArgument_outExpression,
                                                                    Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
@@ -13250,14 +12949,14 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_factor_i128_ (GGS_galgasDec
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_factor_i128_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_factor_i127_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_not COMMA_SOURCE_FILE ("expression-not.galgas4", 56)) ;
   nt_factor_indexing (inCompiler) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_factor_i129_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_factor_i128_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                    GGS_semanticExpressionAST & outArgument_outExpression,
                                                                    Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
@@ -13269,14 +12968,14 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_factor_i129_ (GGS_galgasDec
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_factor_i129_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_factor_i128_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__26__2D_ COMMA_SOURCE_FILE ("expression-unary-wrapping-minus.galgas4", 36)) ;
   nt_factor_indexing (inCompiler) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i130_ (GGS_galgasDeclarationAST & /* ioArgument__5F_ioDeclarations */,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i129_ (GGS_galgasDeclarationAST & /* ioArgument__5F_ioDeclarations */,
                                                                     GGS_semanticExpressionAST & outArgument_outExpression,
                                                                     Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
@@ -13293,7 +12992,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i130_ (GGS_galgasDe
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i130_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i129_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_filewrapper COMMA_SOURCE_FILE ("expression-primary-filewrapper.galgas4", 28)) ;
   inCompiler->enterIndexing (Lexique_galgasScanner_34_::kIndexing_filewrapperReference, "") ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__40_type COMMA_SOURCE_FILE ("expression-primary-filewrapper.galgas4", 29)) ;
@@ -13304,7 +13003,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i130_indexing (Lexi
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i131_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i130_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                     GGS_semanticExpressionAST & outArgument_outExpression,
                                                                     Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
@@ -13336,7 +13035,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i131_ (GGS_galgasDe
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i131_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i130_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   nt_simple_5F_type_5F_definition_indexing (inCompiler) ;
   switch (select_galgas_34_Syntax_154 (inCompiler)) {
   case 1: {
@@ -13363,7 +13062,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i131_indexing (Lexi
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_simple_5F_type_5F_followed_5F_by_5F_dot_5F_type_i132_ (const GGS_lstring constinArgument_inTypeName,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_simple_5F_type_5F_followed_5F_by_5F_dot_5F_type_i131_ (const GGS_lstring constinArgument_inTypeName,
                                                                                                             GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                                             GGS_semanticExpressionAST & outArgument_outExpression,
                                                                                                             Lexique_galgasScanner_34_ * inCompiler) {
@@ -13397,7 +13096,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_simple_5F_type_5F_followed_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_simple_5F_type_5F_followed_5F_by_5F_dot_5F_type_i132_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_simple_5F_type_5F_followed_5F_by_5F_dot_5F_type_i131_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   nt_simple_5F_type_5F_definition_indexing (inCompiler) ;
   switch (select_galgas_34_Syntax_156 (inCompiler)) {
   case 1: {
@@ -13424,7 +13123,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_simple_5F_type_5F_followed_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i133_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i132_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                     GGS_semanticExpressionAST & outArgument_outExpression,
                                                                     Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
@@ -13439,7 +13138,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i133_ (GGS_galgasDe
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i133_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i132_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__40__28_ COMMA_SOURCE_FILE ("expression-initializer.galgas4", 73)) ;
   nt_output_5F_expression_5F_list_indexing (inCompiler) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__29_ COMMA_SOURCE_FILE ("expression-initializer.galgas4", 77)) ;
@@ -13447,7 +13146,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i133_indexing (Lexi
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i134_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i133_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                     GGS_semanticExpressionAST & outArgument_outExpression,
                                                                     Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
@@ -13457,14 +13156,14 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i134_ (GGS_galgasDe
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i134_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i133_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2E_ COMMA_SOURCE_FILE ("expression-initializer.galgas4", 91)) ;
   nt_primary_5F_beginning_5F_by_5F_dot_indexing (inCompiler) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_5F_beginning_5F_by_5F_type_i135_ (const GGS_lstring constinArgument_inTypeName,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_5F_beginning_5F_by_5F_type_i134_ (const GGS_lstring constinArgument_inTypeName,
                                                                                                GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                                GGS_semanticExpressionAST & outArgument_outExpression,
                                                                                                Lexique_galgasScanner_34_ * inCompiler) {
@@ -13479,7 +13178,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_5F_beginning_5F_by_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_5F_beginning_5F_by_5F_type_i135_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_5F_beginning_5F_by_5F_type_i134_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__28_ COMMA_SOURCE_FILE ("expression-initializer.galgas4", 100)) ;
   nt_output_5F_expression_5F_list_indexing (inCompiler) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__29_ COMMA_SOURCE_FILE ("expression-initializer.galgas4", 103)) ;
@@ -13487,7 +13186,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_5F_beginning_5F_by_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i136_ (GGS_galgasDeclarationAST & /* ioArgument__5F_ioDeclarations */,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i135_ (GGS_galgasDeclarationAST & /* ioArgument__5F_ioDeclarations */,
                                                                     GGS_semanticExpressionAST & outArgument_outExpression,
                                                                     Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
@@ -13499,14 +13198,14 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i136_ (GGS_galgasDe
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i136_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i135_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__28_ COMMA_SOURCE_FILE ("expression-initializer.galgas4", 115)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__29_ COMMA_SOURCE_FILE ("expression-initializer.galgas4", 117)) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_term_i137_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_term_i136_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                  GGS_semanticExpressionAST & outArgument_outExpression,
                                                                  Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
@@ -13563,7 +13262,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_term_i137_ (GGS_galgasDecla
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_term_i137_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_term_i136_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   nt_factor_indexing (inCompiler) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
@@ -13597,7 +13296,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_term_i137_indexing (Lexique
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i138_ (GGS_galgasDeclarationAST & /* ioArgument__5F_ioDeclarations */,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i137_ (GGS_galgasDeclarationAST & /* ioArgument__5F_ioDeclarations */,
                                                                     GGS_semanticExpressionAST & outArgument_outExpression,
                                                                     Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
@@ -13607,13 +13306,13 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i138_ (GGS_galgasDe
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i138_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i137_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_self COMMA_SOURCE_FILE ("expression-primary-self.galgas4", 34)) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i139_ (GGS_galgasDeclarationAST & /* ioArgument__5F_ioDeclarations */,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i138_ (GGS_galgasDeclarationAST & /* ioArgument__5F_ioDeclarations */,
                                                                     GGS_semanticExpressionAST & outArgument_outExpression,
                                                                     Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
@@ -13623,13 +13322,13 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i139_ (GGS_galgasDe
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i139_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i138_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_true COMMA_SOURCE_FILE ("expression-primary-true-false.galgas4", 40)) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i140_ (GGS_galgasDeclarationAST & /* ioArgument__5F_ioDeclarations */,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i139_ (GGS_galgasDeclarationAST & /* ioArgument__5F_ioDeclarations */,
                                                                     GGS_semanticExpressionAST & outArgument_outExpression,
                                                                     Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
@@ -13639,13 +13338,13 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i140_ (GGS_galgasDe
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i140_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i139_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_false COMMA_SOURCE_FILE ("expression-primary-true-false.galgas4", 48)) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_factor_i141_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_factor_i140_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                    GGS_semanticExpressionAST & outArgument_outExpression,
                                                                    Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
@@ -13657,14 +13356,14 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_factor_i141_ (GGS_galgasDec
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_factor_i141_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_factor_i140_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2B_ COMMA_SOURCE_FILE ("expression-unary-plus.galgas4", 36)) ;
   nt_factor_indexing (inCompiler) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_expression_i142_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_expression_i141_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                        GGS_semanticExpressionAST & outArgument_outExpression,
                                                                        Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
@@ -13693,7 +13392,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_expression_i142_ (GGS_galga
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_expression_i142_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_expression_i141_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   nt_expression_5F_or_indexing (inCompiler) ;
   switch (select_galgas_34_Syntax_159 (inCompiler)) {
   case 1: {
@@ -13713,7 +13412,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_expression_i142_indexing (L
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_simple_5F_expression_i143_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_simple_5F_expression_i142_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                  GGS_semanticExpressionAST & outArgument_outExpression,
                                                                                  Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
@@ -13778,7 +13477,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_simple_5F_expression_i143_ 
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_simple_5F_expression_i143_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_simple_5F_expression_i142_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   nt_term_indexing (inCompiler) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
@@ -13816,7 +13515,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_simple_5F_expression_i143_i
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_expression_5F_or_i144_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_expression_5F_or_i143_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                              GGS_semanticExpressionAST & outArgument_outExpression,
                                                                              Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
@@ -13873,7 +13572,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_expression_5F_or_i144_ (GGS
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_expression_5F_or_i144_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_expression_5F_or_i143_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   nt_expression_5F_and_indexing (inCompiler) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
@@ -13907,7 +13606,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_expression_5F_or_i144_index
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_factor_i145_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_factor_i144_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                    GGS_semanticExpressionAST & outArgument_outExpression,
                                                                    Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
@@ -13953,7 +13652,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_factor_i145_ (GGS_galgasDec
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_factor_i145_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_factor_i144_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   nt_primary_indexing (inCompiler) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
@@ -13987,7 +13686,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_factor_i145_indexing (Lexiq
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_factor_i146_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_factor_i145_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                    GGS_semanticExpressionAST & outArgument_outExpression,
                                                                    Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
@@ -13999,14 +13698,14 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_factor_i146_ (GGS_galgasDec
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_factor_i146_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_factor_i145_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__7E_ COMMA_SOURCE_FILE ("expression-tilde.galgas4", 27)) ;
   nt_factor_indexing (inCompiler) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_relation_5F_factor_i147_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_relation_5F_factor_i146_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                GGS_semanticExpressionAST & outArgument_outExpression,
                                                                                Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
@@ -14087,7 +13786,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_relation_5F_factor_i147_ (G
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_relation_5F_factor_i147_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_relation_5F_factor_i146_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   nt_simple_5F_expression_indexing (inCompiler) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
@@ -14133,7 +13832,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_relation_5F_factor_i147_ind
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i148_ (GGS_galgasDeclarationAST & /* ioArgument__5F_ioDeclarations */,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i147_ (GGS_galgasDeclarationAST & /* ioArgument__5F_ioDeclarations */,
                                                                     GGS_semanticExpressionAST & outArgument_outExpression,
                                                                     Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
@@ -14144,13 +13843,13 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i148_ (GGS_galgasDe
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i148_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i147_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_literalDouble COMMA_SOURCE_FILE ("expression-primary-literal-double.galgas4", 37)) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i149_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i148_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                     GGS_semanticExpressionAST & outArgument_outExpression,
                                                                     Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
@@ -14166,7 +13865,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i149_ (GGS_galgasDe
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i149_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i148_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->enterIndexing (Lexique_galgasScanner_34_::kIndexing_functionCall, "") ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("expression-function-call.galgas4", 28)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__28_ COMMA_SOURCE_FILE ("expression-function-call.galgas4", 29)) ;
@@ -14176,7 +13875,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i149_indexing (Lexi
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_expression_5F_and_i150_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_expression_5F_and_i149_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                               GGS_semanticExpressionAST & outArgument_outExpression,
                                                                               Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
@@ -14209,7 +13908,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_expression_5F_and_i150_ (GG
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_expression_5F_and_i150_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_expression_5F_and_i149_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   nt_relation_5F_factor_indexing (inCompiler) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
@@ -14231,7 +13930,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_expression_5F_and_i150_inde
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i151_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i150_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                     GGS_semanticExpressionAST & outArgument_outExpression,
                                                                     Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
@@ -14251,7 +13950,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i151_ (GGS_galgasDe
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i151_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i150_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_if COMMA_SOURCE_FILE ("expression-primary-if.galgas4", 67)) ;
   nt_expression_indexing (inCompiler) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_then COMMA_SOURCE_FILE ("expression-primary-if.galgas4", 70)) ;
@@ -14263,7 +13962,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i151_indexing (Lexi
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i152_ (GGS_galgasDeclarationAST & /* ioArgument__5F_ioDeclarations */,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i151_ (GGS_galgasDeclarationAST & /* ioArgument__5F_ioDeclarations */,
                                                                     GGS_semanticExpressionAST & outArgument_outExpression,
                                                                     Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
@@ -14273,13 +13972,13 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i152_ (GGS_galgasDe
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i152_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i151_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_nil COMMA_SOURCE_FILE ("expression-primary-nil.galgas4", 26)) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i153_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i152_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                         Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_extern COMMA_SOURCE_FILE ("extern-function-declaration.galgas4", 27)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_func COMMA_SOURCE_FILE ("extern-function-declaration.galgas4", 28)) ;
@@ -14315,7 +14014,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i153_ (GGS_galg
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i153_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i152_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_extern COMMA_SOURCE_FILE ("extern-function-declaration.galgas4", 27)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_func COMMA_SOURCE_FILE ("extern-function-declaration.galgas4", 28)) ;
   bool repeatFlag_0 = true ;
@@ -14335,7 +14034,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i153_indexing (
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i154_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i153_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                         Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_override COMMA_SOURCE_FILE ("extension-overriding-getter.galgas4", 40)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_func COMMA_SOURCE_FILE ("extension-overriding-getter.galgas4", 41)) ;
@@ -14371,7 +14070,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i154_ (GGS_galg
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i154_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i153_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_override COMMA_SOURCE_FILE ("extension-overriding-getter.galgas4", 40)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_func COMMA_SOURCE_FILE ("extension-overriding-getter.galgas4", 41)) ;
   nt_simple_5F_type_5F_definition_indexing (inCompiler) ;
@@ -14397,7 +14096,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i154_indexing (
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i155_ (const GGS_lstring constinArgument_inTypeName,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i154_ (const GGS_lstring constinArgument_inTypeName,
                                                                                   GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                   Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_override COMMA_SOURCE_FILE ("extension-overriding-getter.galgas4", 73)) ;
@@ -14420,7 +14119,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i155_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i155_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i154_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_override COMMA_SOURCE_FILE ("extension-overriding-getter.galgas4", 73)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_func COMMA_SOURCE_FILE ("extension-overriding-getter.galgas4", 74)) ;
   inCompiler->enterIndexing (Lexique_galgasScanner_34_::kIndexing_overrideExtensionGetterDefinition, "") ;
@@ -14435,7 +14134,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i155_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i156_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i155_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                         Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_let COMMA_SOURCE_FILE ("declararation-global-constant.galgas4", 28)) ;
   GGS_lstring var_resultTypeName_1681 ;
@@ -14468,7 +14167,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i156_ (GGS_galg
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i156_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i155_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_let COMMA_SOURCE_FILE ("declararation-global-constant.galgas4", 28)) ;
   nt_type_5F_definition_indexing (inCompiler) ;
   inCompiler->enterIndexing (Lexique_galgasScanner_34_::kIndexing_functionDefinition, "") ;
@@ -14490,7 +14189,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i156_indexing (
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i157_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i156_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                         Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_private COMMA_SOURCE_FILE ("declararation-global-constant.galgas4", 62)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_let COMMA_SOURCE_FILE ("declararation-global-constant.galgas4", 63)) ;
@@ -14524,7 +14223,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i157_ (GGS_galg
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i157_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i156_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_private COMMA_SOURCE_FILE ("declararation-global-constant.galgas4", 62)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_let COMMA_SOURCE_FILE ("declararation-global-constant.galgas4", 63)) ;
   nt_type_5F_definition_indexing (inCompiler) ;
@@ -14547,7 +14246,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i157_indexing (
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i158_ (const GGS_lstring constinArgument_inTypeName,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i157_ (const GGS_lstring constinArgument_inTypeName,
                                                                                   GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                   Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_abstract COMMA_SOURCE_FILE ("abstract-method.galgas4", 28)) ;
@@ -14562,7 +14261,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i158_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i158_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i157_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_abstract COMMA_SOURCE_FILE ("abstract-method.galgas4", 28)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_proc COMMA_SOURCE_FILE ("abstract-method.galgas4", 29)) ;
   inCompiler->enterIndexing (Lexique_galgasScanner_34_::kIndexing_abstractExtensionMethodDefinition, "") ;
@@ -14572,7 +14271,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i158_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i159_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i158_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                         Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_override COMMA_SOURCE_FILE ("extension-overriding-abstract-method.galgas4", 37)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_abstract COMMA_SOURCE_FILE ("extension-overriding-abstract-method.galgas4", 38)) ;
@@ -14601,7 +14300,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i159_ (GGS_galg
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i159_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i158_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_override COMMA_SOURCE_FILE ("extension-overriding-abstract-method.galgas4", 37)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_abstract COMMA_SOURCE_FILE ("extension-overriding-abstract-method.galgas4", 38)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_proc COMMA_SOURCE_FILE ("extension-overriding-abstract-method.galgas4", 39)) ;
@@ -14623,7 +14322,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i159_indexing (
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i160_ (const GGS_lstring constinArgument_inTypeName,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i159_ (const GGS_lstring constinArgument_inTypeName,
                                                                                   GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                   Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_override COMMA_SOURCE_FILE ("extension-overriding-abstract-method.galgas4", 62)) ;
@@ -14651,7 +14350,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i160_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i160_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i159_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_override COMMA_SOURCE_FILE ("extension-overriding-abstract-method.galgas4", 62)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_abstract COMMA_SOURCE_FILE ("extension-overriding-abstract-method.galgas4", 63)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_proc COMMA_SOURCE_FILE ("extension-overriding-abstract-method.galgas4", 64)) ;
@@ -14671,7 +14370,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i160_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i161_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i160_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                         Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_mutating COMMA_SOURCE_FILE ("extension-setter.galgas4", 39)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_proc COMMA_SOURCE_FILE ("extension-setter.galgas4", 40)) ;
@@ -14704,7 +14403,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i161_ (GGS_galg
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i161_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i160_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_mutating COMMA_SOURCE_FILE ("extension-setter.galgas4", 39)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_proc COMMA_SOURCE_FILE ("extension-setter.galgas4", 40)) ;
   nt_simple_5F_type_5F_definition_indexing (inCompiler) ;
@@ -14728,7 +14427,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i161_indexing (
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i162_ (const GGS_lstring constinArgument_inTypeName,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i161_ (const GGS_lstring constinArgument_inTypeName,
                                                                                   GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                   Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_mutating COMMA_SOURCE_FILE ("extension-setter.galgas4", 69)) ;
@@ -14748,7 +14447,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i162_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i162_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i161_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_mutating COMMA_SOURCE_FILE ("extension-setter.galgas4", 69)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_proc COMMA_SOURCE_FILE ("extension-setter.galgas4", 70)) ;
   inCompiler->enterIndexing (Lexique_galgasScanner_34_::kIndexing_extensionSetterDefinition, "") ;
@@ -14761,7 +14460,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i162_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i163_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i162_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                         Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_extern COMMA_SOURCE_FILE ("extern-procedure-declaration.galgas4", 27)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_proc COMMA_SOURCE_FILE ("extern-procedure-declaration.galgas4", 28)) ;
@@ -14794,7 +14493,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i163_ (GGS_galg
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i163_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i162_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_extern COMMA_SOURCE_FILE ("extern-procedure-declaration.galgas4", 27)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_proc COMMA_SOURCE_FILE ("extern-procedure-declaration.galgas4", 28)) ;
   bool repeatFlag_0 = true ;
@@ -14812,7 +14511,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i163_indexing (
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i164_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i163_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                         Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_func COMMA_SOURCE_FILE ("function.galgas4", 27)) ;
   GGS_bool var_isUsefull_1656 = GGS_bool (false) ;
@@ -14852,7 +14551,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i164_ (GGS_galg
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i164_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i163_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_func COMMA_SOURCE_FILE ("function.galgas4", 27)) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
@@ -14874,7 +14573,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i164_indexing (
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i165_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i164_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                         Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_private COMMA_SOURCE_FILE ("function.galgas4", 60)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_func COMMA_SOURCE_FILE ("function.galgas4", 61)) ;
@@ -14915,7 +14614,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i165_ (GGS_galg
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i165_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i164_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_private COMMA_SOURCE_FILE ("function.galgas4", 60)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_func COMMA_SOURCE_FILE ("function.galgas4", 61)) ;
   bool repeatFlag_0 = true ;
@@ -14938,7 +14637,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i165_indexing (
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i166_ (const GGS_lstring constinArgument_inTypeName,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i165_ (const GGS_lstring constinArgument_inTypeName,
                                                                                   GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                   Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_init COMMA_SOURCE_FILE ("initializer.galgas4", 26)) ;
@@ -14955,7 +14654,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i166_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i166_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i165_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_init COMMA_SOURCE_FILE ("initializer.galgas4", 26)) ;
   nt_formal_5F_input_5F_parameter_5F_list_indexing (inCompiler) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__7B_ COMMA_SOURCE_FILE ("initializer.galgas4", 29)) ;
@@ -14965,7 +14664,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i166_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i167_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i166_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                         Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_func COMMA_SOURCE_FILE ("extension-getter.galgas4", 27)) ;
   GGS_lstring var_typeName_1573 ;
@@ -15000,7 +14699,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i167_ (GGS_galg
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i167_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i166_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_func COMMA_SOURCE_FILE ("extension-getter.galgas4", 27)) ;
   nt_simple_5F_type_5F_definition_indexing (inCompiler) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2E_ COMMA_SOURCE_FILE ("extension-getter.galgas4", 29)) ;
@@ -15025,7 +14724,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i167_indexing (
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i168_ (const GGS_lstring constinArgument_inTypeName,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i167_ (const GGS_lstring constinArgument_inTypeName,
                                                                                   GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                   Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_func COMMA_SOURCE_FILE ("extension-getter.galgas4", 59)) ;
@@ -15059,7 +14758,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i168_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i168_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i167_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_func COMMA_SOURCE_FILE ("extension-getter.galgas4", 59)) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
@@ -15082,7 +14781,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i168_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i169_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i168_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                         Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_override COMMA_SOURCE_FILE ("extension-overriding-method.galgas4", 27)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_proc COMMA_SOURCE_FILE ("extension-overriding-method.galgas4", 28)) ;
@@ -15115,7 +14814,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i169_ (GGS_galg
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i169_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i168_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_override COMMA_SOURCE_FILE ("extension-overriding-method.galgas4", 27)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_proc COMMA_SOURCE_FILE ("extension-overriding-method.galgas4", 28)) ;
   nt_simple_5F_type_5F_definition_indexing (inCompiler) ;
@@ -15139,7 +14838,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i169_indexing (
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i170_ (const GGS_lstring constinArgument_inTypeName,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i169_ (const GGS_lstring constinArgument_inTypeName,
                                                                                   GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                   Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_override COMMA_SOURCE_FILE ("extension-overriding-method.galgas4", 57)) ;
@@ -15159,7 +14858,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i170_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i170_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i169_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_override COMMA_SOURCE_FILE ("extension-overriding-method.galgas4", 57)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_proc COMMA_SOURCE_FILE ("extension-overriding-method.galgas4", 58)) ;
   inCompiler->enterIndexing (Lexique_galgasScanner_34_::kIndexing_overrideExtensionMethodDefinition, "") ;
@@ -15172,7 +14871,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i170_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i171_ (const GGS_lstring constinArgument_inTypeName,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i170_ (const GGS_lstring constinArgument_inTypeName,
                                                                                   GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                   Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_abstract COMMA_SOURCE_FILE ("abstract-getter.galgas4", 26)) ;
@@ -15190,7 +14889,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i171_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i171_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i170_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_abstract COMMA_SOURCE_FILE ("abstract-getter.galgas4", 26)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_func COMMA_SOURCE_FILE ("abstract-getter.galgas4", 27)) ;
   inCompiler->enterIndexing (Lexique_galgasScanner_34_::kIndexing_abstractExtensionGetterDefinition, "") ;
@@ -15202,7 +14901,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i171_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i172_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i171_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                         Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_override COMMA_SOURCE_FILE ("extension-overriding-abstract-getter.galgas4", 36)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_abstract COMMA_SOURCE_FILE ("extension-overriding-abstract-getter.galgas4", 37)) ;
@@ -15234,7 +14933,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i172_ (GGS_galg
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i172_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i171_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_override COMMA_SOURCE_FILE ("extension-overriding-abstract-getter.galgas4", 36)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_abstract COMMA_SOURCE_FILE ("extension-overriding-abstract-getter.galgas4", 37)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_func COMMA_SOURCE_FILE ("extension-overriding-abstract-getter.galgas4", 38)) ;
@@ -15258,7 +14957,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i172_indexing (
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i173_ (const GGS_lstring constinArgument_inTypeName,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i172_ (const GGS_lstring constinArgument_inTypeName,
                                                                                   GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                   Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_override COMMA_SOURCE_FILE ("extension-overriding-abstract-getter.galgas4", 64)) ;
@@ -15277,7 +14976,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i173_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i173_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i172_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_override COMMA_SOURCE_FILE ("extension-overriding-abstract-getter.galgas4", 64)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_abstract COMMA_SOURCE_FILE ("extension-overriding-abstract-getter.galgas4", 65)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_func COMMA_SOURCE_FILE ("extension-overriding-abstract-getter.galgas4", 66)) ;
@@ -15290,7 +14989,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i173_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i174_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i173_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                         Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_proc COMMA_SOURCE_FILE ("procedure-declaration.galgas4", 27)) ;
   GGS_bool var_isUsefull_1554 = GGS_bool (false) ;
@@ -15327,7 +15026,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i174_ (GGS_galg
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i174_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i173_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_proc COMMA_SOURCE_FILE ("procedure-declaration.galgas4", 27)) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
@@ -15347,7 +15046,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i174_indexing (
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i175_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i174_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                         Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_private COMMA_SOURCE_FILE ("procedure-declaration.galgas4", 57)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_proc COMMA_SOURCE_FILE ("procedure-declaration.galgas4", 58)) ;
@@ -15385,7 +15084,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i175_ (GGS_galg
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i175_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i174_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_private COMMA_SOURCE_FILE ("procedure-declaration.galgas4", 57)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_proc COMMA_SOURCE_FILE ("procedure-declaration.galgas4", 58)) ;
   bool repeatFlag_0 = true ;
@@ -15406,7 +15105,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i175_indexing (
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i176_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i175_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                         Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_extension COMMA_SOURCE_FILE ("extension-equatable-comparable.galgas4", 25)) ;
   GGS_lstring var_typeName_1456 ;
@@ -15446,7 +15145,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i176_ (GGS_galg
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i176_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i175_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_extension COMMA_SOURCE_FILE ("extension-equatable-comparable.galgas4", 25)) ;
   nt_simple_5F_type_5F_definition_indexing (inCompiler) ;
   switch (select_galgas_34_Syntax_182 (inCompiler)) {
@@ -15482,7 +15181,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i176_indexing (
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i177_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i176_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                         Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_proc COMMA_SOURCE_FILE ("extension-method.galgas4", 25)) ;
   GGS_lstring var_typeName_1460 ;
@@ -15514,7 +15213,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i177_ (GGS_galg
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i177_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i176_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_proc COMMA_SOURCE_FILE ("extension-method.galgas4", 25)) ;
   nt_simple_5F_type_5F_definition_indexing (inCompiler) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2E_ COMMA_SOURCE_FILE ("extension-method.galgas4", 27)) ;
@@ -15537,7 +15236,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i177_indexing (
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i178_ (const GGS_lstring constinArgument_inTypeName,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i177_ (const GGS_lstring constinArgument_inTypeName,
                                                                                   GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                   Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_proc COMMA_SOURCE_FILE ("extension-method.galgas4", 54)) ;
@@ -15556,7 +15255,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i178_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i178_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i177_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_proc COMMA_SOURCE_FILE ("extension-method.galgas4", 54)) ;
   inCompiler->enterIndexing (Lexique_galgasScanner_34_::kIndexing_extensionMethodDefinition, "") ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("extension-method.galgas4", 55)) ;
@@ -15568,7 +15267,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_method_5F_declaration_i178_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_acces_5F_control_i179_ (GGS_AccessControlAST & outArgument_outAccessControl,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_acces_5F_control_i178_ (GGS_AccessControlAST & outArgument_outAccessControl,
                                                                              Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outAccessControl.drop () ; // Release 'out' argument
   switch (select_galgas_34_Syntax_186 (inCompiler)) {
@@ -15661,7 +15360,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_acces_5F_control_i179_ (GGS
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_acces_5F_control_i179_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_acces_5F_control_i178_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   switch (select_galgas_34_Syntax_186 (inCompiler)) {
   case 1: {
   } break ;
@@ -15717,7 +15416,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_acces_5F_control_i179_index
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i180_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i179_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                         Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_struct COMMA_SOURCE_FILE ("declaration-type-struct.galgas4", 25)) ;
   GGS_lstring var_structTypeName_1427 = inCompiler->synthetizedAttribute_tokenString () ;
@@ -15761,7 +15460,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i180_ (GGS_galg
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i180_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i179_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_struct COMMA_SOURCE_FILE ("declaration-type-struct.galgas4", 25)) ;
   inCompiler->enterIndexing (Lexique_galgasScanner_34_::kIndexing_structDefinition, "") ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__40_type COMMA_SOURCE_FILE ("declaration-type-struct.galgas4", 26)) ;
@@ -15797,7 +15496,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i180_indexing (
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_property_5F_declaration_i181_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_property_5F_declaration_i180_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                     GGS__5B_propertyInCollectionAST_5D_ & ioArgument_ioAttributeInCollectionList,
                                                                                     Lexique_galgasScanner_34_ * inCompiler) {
   GGS_AccessControlAST var_accessControl_2197 ;
@@ -15849,7 +15548,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_property_5F_declaration_i18
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_property_5F_declaration_i181_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_property_5F_declaration_i180_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   nt_acces_5F_control_indexing (inCompiler) ;
   switch (select_galgas_34_Syntax_192 (inCompiler)) {
   case 1: {
@@ -15885,7 +15584,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_property_5F_declaration_i18
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i182_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i181_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                         Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_enum COMMA_SOURCE_FILE ("declaration-type-enum.galgas4", 27)) ;
   GGS_lstring var_enumTypeName_1529 = inCompiler->synthetizedAttribute_tokenString () ;
@@ -16007,7 +15706,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i182_ (GGS_galg
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i182_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i181_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_enum COMMA_SOURCE_FILE ("declaration-type-enum.galgas4", 27)) ;
   inCompiler->enterIndexing (Lexique_galgasScanner_34_::kIndexing_enumDefinition, "") ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__40_type COMMA_SOURCE_FILE ("declaration-type-enum.galgas4", 28)) ;
@@ -16066,7 +15765,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i182_indexing (
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i183_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i182_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                         Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_optionset COMMA_SOURCE_FILE ("declaration-type-optionset.galgas4", 27)) ;
   GGS_lstring var_optionSetTypeName_1543 = inCompiler->synthetizedAttribute_tokenString () ;
@@ -16117,7 +15816,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i183_ (GGS_galg
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i183_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i182_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_optionset COMMA_SOURCE_FILE ("declaration-type-optionset.galgas4", 27)) ;
   inCompiler->enterIndexing (Lexique_galgasScanner_34_::kIndexing_structDefinition, "") ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__40_type COMMA_SOURCE_FILE ("declaration-type-optionset.galgas4", 28)) ;
@@ -16151,7 +15850,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i183_indexing (
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i184_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i183_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                         Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_graph COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 27)) ;
   GGS_lstring var_graphTypeName_1539 = inCompiler->synthetizedAttribute_tokenString () ;
@@ -16200,7 +15899,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i184_ (GGS_galg
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i184_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i183_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_graph COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 27)) ;
   inCompiler->enterIndexing (Lexique_galgasScanner_34_::kIndexing_graphDefinition, "") ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__40_type COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 28)) ;
@@ -16223,7 +15922,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i184_indexing (
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_type_5F_definition_i185_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_type_5F_definition_i184_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                GGS_lstring & outArgument_outTypeName,
                                                                                Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outTypeName.drop () ; // Release 'out' argument
@@ -16275,7 +15974,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_type_5F_definition_i185_ (G
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_type_5F_definition_i185_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_type_5F_definition_i184_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   nt_simple_5F_type_5F_definition_indexing (inCompiler) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
@@ -16315,7 +16014,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_type_5F_definition_i185_ind
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_simple_5F_type_5F_definition_i186_ (GGS_galgasDeclarationAST & /* ioArgument__5F_ioDeclarations */,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_simple_5F_type_5F_definition_i185_ (GGS_galgasDeclarationAST & /* ioArgument__5F_ioDeclarations */,
                                                                                          GGS_lstring & outArgument_outTypeName,
                                                                                          Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outTypeName.drop () ; // Release 'out' argument
@@ -16325,13 +16024,13 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_simple_5F_type_5F_definitio
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_simple_5F_type_5F_definition_i186_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_simple_5F_type_5F_definition_i185_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__40_type COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 117)) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_simple_5F_type_5F_definition_i187_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_simple_5F_type_5F_definition_i186_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                          GGS_lstring & outArgument_outTypeName,
                                                                                          Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outTypeName.drop () ; // Release 'out' argument
@@ -16373,7 +16072,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_simple_5F_type_5F_definitio
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_simple_5F_type_5F_definition_i187_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_simple_5F_type_5F_definition_i186_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__5B_ COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 124)) ;
   nt_type_5F_definition_indexing (inCompiler) ;
   switch (select_galgas_34_Syntax_205 (inCompiler)) {
@@ -16391,7 +16090,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_simple_5F_type_5F_definitio
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_simple_5F_type_5F_definition_i188_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_simple_5F_type_5F_definition_i187_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                          GGS_lstring & outArgument_outTypeName,
                                                                                          Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outTypeName.drop () ; // Release 'out' argument
@@ -16412,7 +16111,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_simple_5F_type_5F_definitio
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_simple_5F_type_5F_definition_i188_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_simple_5F_type_5F_definition_i187_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__28_ COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 161)) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
@@ -16428,7 +16127,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_simple_5F_type_5F_definitio
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i189_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i188_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                         Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_map COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 27)) ;
   GGS_lstring var_mapTypeName_1537 = inCompiler->synthetizedAttribute_tokenString () ;
@@ -16493,7 +16192,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i189_ (GGS_galg
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i189_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i188_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_map COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 27)) ;
   inCompiler->enterIndexing (Lexique_galgasScanner_34_::kIndexing_mapDefinition, "") ;
   inCompiler->enterIndexing (Lexique_galgasScanner_34_::kIndexing_structDefinition, ".element") ;
@@ -16545,7 +16244,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i189_indexing (
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_search_5F_method_5F_declaration_i190_ (GGS__5B_mapAccessorAST_5D_ & ioArgument_ioMapSearchMethodListAST,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_search_5F_method_5F_declaration_i189_ (GGS__5B_mapAccessorAST_5D_ & ioArgument_ioMapSearchMethodListAST,
                                                                                             Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__23_searchMethod COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 80)) ;
   GGS_lstring var_methodName_3277 = inCompiler->synthetizedAttribute_tokenString () ;
@@ -16558,7 +16257,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_search_5F_method_5F_declara
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_search_5F_method_5F_declaration_i190_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_search_5F_method_5F_declaration_i189_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__23_searchMethod COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 80)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 81)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__23_errorMessage COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 82)) ;
@@ -16567,7 +16266,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_search_5F_method_5F_declara
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_search_5F_subcript_5F_declaration_i191_ (GGS__5B_mapAccessorAST_5D_ & ioArgument_ioMapSearchSubcriptListAST,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_search_5F_subcript_5F_declaration_i190_ (GGS__5B_mapAccessorAST_5D_ & ioArgument_ioMapSearchSubcriptListAST,
                                                                                               Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__23_searchSubscript COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 90)) ;
   GGS_lstring var_methodName_3664 = inCompiler->synthetizedAttribute_tokenString () ;
@@ -16580,7 +16279,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_search_5F_subcript_5F_decla
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_search_5F_subcript_5F_declaration_i191_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_search_5F_subcript_5F_declaration_i190_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__23_searchSubscript COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 90)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 91)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__23_errorMessage COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 92)) ;
@@ -16589,7 +16288,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_search_5F_subcript_5F_decla
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_remove_5F_setter_5F_declaration_i192_ (GGS__5B_mapAccessorAST_5D_ & ioArgument_ioMapRemoveMethodListAST,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_remove_5F_setter_5F_declaration_i191_ (GGS__5B_mapAccessorAST_5D_ & ioArgument_ioMapRemoveMethodListAST,
                                                                                             Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__23_removeSetter COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 100)) ;
   GGS_lstring var_mMethodName_4046 = inCompiler->synthetizedAttribute_tokenString () ;
@@ -16602,7 +16301,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_remove_5F_setter_5F_declara
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_remove_5F_setter_5F_declaration_i192_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_remove_5F_setter_5F_declaration_i191_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__23_removeSetter COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 100)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 101)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__23_errorMessage COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 102)) ;
@@ -16611,7 +16310,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_remove_5F_setter_5F_declara
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_replace_5F_setter_5F_declaration_i193_ (GGS__5B_mapAccessorAST_5D_ & ioArgument_ioMapReplaceMethodListAST,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_replace_5F_setter_5F_declaration_i192_ (GGS__5B_mapAccessorAST_5D_ & ioArgument_ioMapReplaceMethodListAST,
                                                                                              Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__23_replaceSetter COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 110)) ;
   GGS_lstring var_mMethodName_4433 = inCompiler->synthetizedAttribute_tokenString () ;
@@ -16624,7 +16323,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_replace_5F_setter_5F_declar
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_replace_5F_setter_5F_declaration_i193_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_replace_5F_setter_5F_declaration_i192_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__23_replaceSetter COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 110)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 111)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__23_errorMessage COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 112)) ;
@@ -16633,7 +16332,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_replace_5F_setter_5F_declar
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_insert_5F_or_5F_replace_5F_declaration_i194_ (GGS__5B_location_5D_ & ioArgument_ioInsertOrReplaceDeclarationListAST,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_insert_5F_or_5F_replace_5F_declaration_i193_ (GGS__5B_location_5D_ & ioArgument_ioInsertOrReplaceDeclarationListAST,
                                                                                                    Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__23_insertOrReplaceSetter COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 120)) ;
   ioArgument_ioInsertOrReplaceDeclarationListAST.plusPlusAssignOperation (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 121))  COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 121)) ;
@@ -16641,13 +16340,13 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_insert_5F_or_5F_replace_5F_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_insert_5F_or_5F_replace_5F_declaration_i194_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_insert_5F_or_5F_replace_5F_declaration_i193_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__23_insertOrReplaceSetter COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 120)) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_map_5F_insert_5F_setter_5F_declaration_i195_ (GGS__5B_insertSetterAST_5D_ & ioArgument_ioMapMethodList,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_map_5F_insert_5F_setter_5F_declaration_i194_ (GGS__5B_insertSetterAST_5D_ & ioArgument_ioMapMethodList,
                                                                                                    Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__23_insertSetter COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 127)) ;
   GGS_lstring var_mMethodName_5093 = inCompiler->synthetizedAttribute_tokenString () ;
@@ -16673,7 +16372,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_map_5F_insert_5F_setter_5F_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_map_5F_insert_5F_setter_5F_declaration_i195_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_map_5F_insert_5F_setter_5F_declaration_i194_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__23_insertSetter COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 127)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 128)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__23_errorMessage COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 129)) ;
@@ -16692,7 +16391,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_map_5F_insert_5F_setter_5F_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i196_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i195_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                         Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_filewrapper COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 29)) ;
   nt_filewrapper_5F_declaration_ (GGS_bool (false), ioArgument_ioDeclarations, inCompiler) ;
@@ -16700,14 +16399,14 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i196_ (GGS_galg
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i196_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i195_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_filewrapper COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 29)) ;
   nt_filewrapper_5F_declaration_indexing (inCompiler) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i197_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i196_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                         Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_private COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 36)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_filewrapper COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 37)) ;
@@ -16716,7 +16415,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i197_ (GGS_galg
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i197_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i196_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_private COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 36)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_filewrapper COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 37)) ;
   nt_filewrapper_5F_declaration_indexing (inCompiler) ;
@@ -16724,7 +16423,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i197_indexing (
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_filewrapper_5F_declaration_i198_ (const GGS_bool constinArgument_inIsPrivate,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_filewrapper_5F_declaration_i197_ (const GGS_bool constinArgument_inIsPrivate,
                                                                                        GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                        Lexique_galgasScanner_34_ * inCompiler) {
   GGS_lstring var_filewrapperName_2222 = inCompiler->synthetizedAttribute_tokenString () ;
@@ -16764,7 +16463,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_filewrapper_5F_declaration_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_filewrapper_5F_declaration_i198_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_filewrapper_5F_declaration_i197_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->enterIndexing (Lexique_galgasScanner_34_::kIndexing_filewrapperDefinition, "") ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__40_type COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 44)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3A_ COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 45)) ;
@@ -16791,7 +16490,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_filewrapper_5F_declaration_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i199_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i198_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                         Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_sortedarray COMMA_SOURCE_FILE ("declaration-type-sorted-array.galgas4", 13)) ;
   GGS_lstring var_sortedArrayTypeName_595 = inCompiler->synthetizedAttribute_tokenString () ;
@@ -16816,7 +16515,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i199_ (GGS_galg
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i199_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i198_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_sortedarray COMMA_SOURCE_FILE ("declaration-type-sorted-array.galgas4", 13)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__40_type COMMA_SOURCE_FILE ("declaration-type-sorted-array.galgas4", 14)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3A_ COMMA_SOURCE_FILE ("declaration-type-sorted-array.galgas4", 15)) ;
@@ -16836,7 +16535,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i199_indexing (
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_sorted_5F_array_5F_sort_5F_descriptor_i200_ (GGS__5B_sortedArraySortDescriptorAST_5D_ & ioArgument_ioSortedListSortDescriptorList,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_sorted_5F_array_5F_sort_5F_descriptor_i199_ (GGS__5B_sortedArraySortDescriptorAST_5D_ & ioArgument_ioSortedListSortDescriptorList,
                                                                                                   Lexique_galgasScanner_34_ * inCompiler) {
   GGS_lstring var_propertyName_1329 = inCompiler->synthetizedAttribute_tokenString () ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("declaration-type-sorted-array.galgas4", 36)) ;
@@ -16858,7 +16557,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_sorted_5F_array_5F_sort_5F_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_sorted_5F_array_5F_sort_5F_descriptor_i200_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_sorted_5F_array_5F_sort_5F_descriptor_i199_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("declaration-type-sorted-array.galgas4", 36)) ;
   switch (select_galgas_34_Syntax_212 (inCompiler)) {
   case 1: {
@@ -16874,7 +16573,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_sorted_5F_array_5F_sort_5F_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i201_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i200_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                         Lexique_galgasScanner_34_ * inCompiler) {
   GGS_bool var_isAbstract_1515 ;
   GGS_bool var_clonable_1540 ;
@@ -16958,7 +16657,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i201_ (GGS_galg
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i201_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i200_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   switch (select_galgas_34_Syntax_213 (inCompiler)) {
   case 1: {
   } break ;
@@ -17017,7 +16716,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i201_indexing (
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i202_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i201_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                         Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_extern COMMA_SOURCE_FILE ("declaration-type-extern.galgas4", 27)) ;
   GGS_lstring var_externTypeName_1540 = inCompiler->synthetizedAttribute_tokenString () ;
@@ -17058,7 +16757,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i202_ (GGS_galg
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i202_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i201_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_extern COMMA_SOURCE_FILE ("declaration-type-extern.galgas4", 27)) ;
   inCompiler->enterIndexing (Lexique_galgasScanner_34_::kIndexing_externTypeDefinition, "") ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__40_type COMMA_SOURCE_FILE ("declaration-type-extern.galgas4", 28)) ;
@@ -17090,7 +16789,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i202_indexing (
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_externtype_5F_cpp_5F_predeclaration_i203_ (GGS_string & outArgument_outCppPredeclarationCode,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_externtype_5F_cpp_5F_predeclaration_i202_ (GGS_string & outArgument_outCppPredeclarationCode,
                                                                                                 Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outCppPredeclarationCode.drop () ; // Release 'out' argument
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__7B_ COMMA_SOURCE_FILE ("declaration-type-extern.galgas4", 62)) ;
@@ -17110,7 +16809,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_externtype_5F_cpp_5F_predec
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_externtype_5F_cpp_5F_predeclaration_i203_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_externtype_5F_cpp_5F_predeclaration_i202_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__7B_ COMMA_SOURCE_FILE ("declaration-type-extern.galgas4", 62)) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
@@ -17125,7 +16824,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_externtype_5F_cpp_5F_predec
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_externtype_5F_cpp_5F_classdeclaration_i204_ (GGS_string & outArgument_outCppClassCode,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_externtype_5F_cpp_5F_classdeclaration_i203_ (GGS_string & outArgument_outCppClassCode,
                                                                                                   Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outCppClassCode.drop () ; // Release 'out' argument
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__7B_ COMMA_SOURCE_FILE ("declaration-type-extern.galgas4", 75)) ;
@@ -17145,7 +16844,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_externtype_5F_cpp_5F_classd
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_externtype_5F_cpp_5F_classdeclaration_i204_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_externtype_5F_cpp_5F_classdeclaration_i203_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__7B_ COMMA_SOURCE_FILE ("declaration-type-extern.galgas4", 75)) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
@@ -17160,7 +16859,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_externtype_5F_cpp_5F_classd
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_externtype_5F_constructor_i205_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_externtype_5F_constructor_i204_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                       GGS__5B__5B_typeNameFormalParameterName_5D__5D_ & ioArgument_ioExternTypeConstructorList,
                                                                                       Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_init COMMA_SOURCE_FILE ("declaration-type-extern.galgas4", 89)) ;
@@ -17209,7 +16908,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_externtype_5F_constructor_i
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_externtype_5F_constructor_i205_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_externtype_5F_constructor_i204_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_init COMMA_SOURCE_FILE ("declaration-type-extern.galgas4", 89)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__28_ COMMA_SOURCE_FILE ("declaration-type-extern.galgas4", 90)) ;
   switch (select_galgas_34_Syntax_220 (inCompiler)) {
@@ -17246,7 +16945,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_externtype_5F_constructor_i
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_externtype_5F_getter_i206_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_externtype_5F_getter_i205_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                  GGS__5B_externTypeGetter_5D_ & ioArgument_ioExternTypeGetterList,
                                                                                  Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_func COMMA_SOURCE_FILE ("declaration-type-extern.galgas4", 124)) ;
@@ -17300,7 +16999,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_externtype_5F_getter_i206_ 
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_externtype_5F_getter_i206_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_externtype_5F_getter_i205_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_func COMMA_SOURCE_FILE ("declaration-type-extern.galgas4", 124)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("declaration-type-extern.galgas4", 125)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__28_ COMMA_SOURCE_FILE ("declaration-type-extern.galgas4", 126)) ;
@@ -17340,7 +17039,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_externtype_5F_getter_i206_i
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_externtype_5F_setter_i207_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_externtype_5F_setter_i206_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                  GGS__5B_externTypeSetter_5D_ & ioArgument_ioExternTypeSetterList,
                                                                                  Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_mutating COMMA_SOURCE_FILE ("declaration-type-extern.galgas4", 162)) ;
@@ -17354,7 +17053,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_externtype_5F_setter_i207_ 
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_externtype_5F_setter_i207_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_externtype_5F_setter_i206_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_mutating COMMA_SOURCE_FILE ("declaration-type-extern.galgas4", 162)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_proc COMMA_SOURCE_FILE ("declaration-type-extern.galgas4", 163)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("declaration-type-extern.galgas4", 164)) ;
@@ -17363,7 +17062,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_externtype_5F_setter_i207_i
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_externtype_5F_method_i208_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_externtype_5F_method_i207_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                  GGS__5B_externTypeMethod_5D_ & ioArgument_ioExternTypeMethodList,
                                                                                  Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_proc COMMA_SOURCE_FILE ("declaration-type-extern.galgas4", 173)) ;
@@ -17376,7 +17075,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_externtype_5F_method_i208_ 
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_externtype_5F_method_i208_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_externtype_5F_method_i207_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_proc COMMA_SOURCE_FILE ("declaration-type-extern.galgas4", 173)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("declaration-type-extern.galgas4", 174)) ;
   nt_formal_5F_parameter_5F_list_indexing (inCompiler) ;
@@ -17384,7 +17083,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_externtype_5F_method_i208_i
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i209_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i208_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                         Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_syntax COMMA_SOURCE_FILE ("galgasSyntaxComponentSyntax.galgas4", 30)) ;
   GGS_lstring var_syntaxComponentName_1731 = inCompiler->synthetizedAttribute_tokenString () ;
@@ -17428,7 +17127,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i209_ (GGS_galg
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i209_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i208_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_syntax COMMA_SOURCE_FILE ("galgasSyntaxComponentSyntax.galgas4", 30)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("galgasSyntaxComponentSyntax.galgas4", 31)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3A_ COMMA_SOURCE_FILE ("galgasSyntaxComponentSyntax.galgas4", 33)) ;
@@ -17463,7 +17162,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i209_indexing (
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i210_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i209_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                         Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_syntax COMMA_SOURCE_FILE ("galgasSyntaxComponentSyntax.galgas4", 70)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_extension COMMA_SOURCE_FILE ("galgasSyntaxComponentSyntax.galgas4", 71)) ;
@@ -17494,7 +17193,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i210_ (GGS_galg
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i210_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i209_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_syntax COMMA_SOURCE_FILE ("galgasSyntaxComponentSyntax.galgas4", 70)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_extension COMMA_SOURCE_FILE ("galgasSyntaxComponentSyntax.galgas4", 71)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("galgasSyntaxComponentSyntax.galgas4", 72)) ;
@@ -17518,7 +17217,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i210_indexing (
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_nonterminal_5F_declaration_i211_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_nonterminal_5F_declaration_i210_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                        GGS__5B_nonterminalDeclarationAST_5D_ & ioArgument_ioNonterminalDeclarationList,
                                                                                        Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_rule COMMA_SOURCE_FILE ("galgasSyntaxComponentSyntax.galgas4", 99)) ;
@@ -17547,7 +17246,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_nonterminal_5F_declaration_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_nonterminal_5F_declaration_i211_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_nonterminal_5F_declaration_i210_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_rule COMMA_SOURCE_FILE ("galgasSyntaxComponentSyntax.galgas4", 99)) ;
   inCompiler->enterIndexing (Lexique_galgasScanner_34_::kIndexing_ruleDefinition, "") ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3C_non_5F_terminal_3E_ COMMA_SOURCE_FILE ("galgasSyntaxComponentSyntax.galgas4", 100)) ;
@@ -17566,7 +17265,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_nonterminal_5F_declaration_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_rule_5F_label_i212_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_rule_5F_label_i211_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                     const GGS_lstring constinArgument_inLabelName,
                                                                                     GGS__5B_syntaxRuleLabelAST_5D_ & ioArgument_ioLabelList,
                                                                                     Lexique_galgasScanner_34_ * inCompiler) {
@@ -17582,7 +17281,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_rule_5F_label_i21
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_rule_5F_label_i212_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_rule_5F_label_i211_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   nt_formal_5F_parameter_5F_list_indexing (inCompiler) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__7B_ COMMA_SOURCE_FILE ("galgasSyntaxComponentSyntax.galgas4", 123)) ;
   nt_syntax_5F_instruction_5F_list_indexing (inCompiler) ;
@@ -17591,7 +17290,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_rule_5F_label_i21
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_rule_5F_declaration_i213_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_rule_5F_declaration_i212_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                           GGS__5B_syntaxRuleAST_5D_ & ioArgument_ioRuleList,
                                                                                           Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_rule COMMA_SOURCE_FILE ("galgasSyntaxComponentSyntax.galgas4", 138)) ;
@@ -17616,7 +17315,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_rule_5F_declarati
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_rule_5F_declaration_i213_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_rule_5F_declaration_i212_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_rule COMMA_SOURCE_FILE ("galgasSyntaxComponentSyntax.galgas4", 138)) ;
   inCompiler->enterIndexing (Lexique_galgasScanner_34_::kIndexing_ruleDefinition, "") ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3C_non_5F_terminal_3E_ COMMA_SOURCE_FILE ("galgasSyntaxComponentSyntax.galgas4", 139)) ;
@@ -17634,7 +17333,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_rule_5F_declarati
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_instruction_5F_list_i214_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_instruction_5F_list_i213_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                           GGS__5B_syntaxInstructionAST_5D_ & outArgument_outSyntaxInstructionList,
                                                                                           Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outSyntaxInstructionList.drop () ; // Release 'out' argument
@@ -17690,7 +17389,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_instruction_5F_li
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_instruction_5F_list_i214_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_instruction_5F_list_i213_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   switch (select_galgas_34_Syntax_231 (inCompiler)) {
   case 1: {
   } break ;

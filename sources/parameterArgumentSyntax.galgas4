@@ -158,7 +158,7 @@ syntax extension galgas4Syntax {
       if n == 0 then
         error count: "the count value should be > 0"
       else
-        loop (n)
+        loop
         while n > 0 do
           ioActualParameterList ++= @inputJokerActualParameterAST (selector.location, n)
           n -= 1

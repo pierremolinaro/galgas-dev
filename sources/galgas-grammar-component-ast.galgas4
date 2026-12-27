@@ -352,7 +352,7 @@ final class @galgas3GrammarComponentAST : @semanticDeclarationAST {
         !?addedNonTerminalCount
       )
       var @u32 i = 0
-      loop (addedNonTerminalCount) while i < (addedNonTerminalCount - addedNonTerminalCountRef) do
+      loop while i < (addedNonTerminalCount - addedNonTerminalCountRef) do
         nonTerminalToAddList ++= @(syntaxComponentName, i)
         i += 1
       end

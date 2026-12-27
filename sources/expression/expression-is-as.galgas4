@@ -93,7 +93,7 @@ final class @asCastingInExpressionAST : @semanticExpressionAST {
     //--- Check expression type is a descendant of named type
       var @unifiedTypeMapEntry t = type
       var @bool found = t == expression.mResultType
-      loop (ioTypeMap.count + 1)
+      loop
       while (not found) & t.definition.superType != .null do
         t = t.definition.superType
         found = t == expression.mResultType
@@ -163,8 +163,7 @@ final class @testDynamicClassInExpressionAST : @semanticExpressionAST {
     //--- Check expression type is a descendant of named type
       var @unifiedTypeMapEntry t = castType
       var @bool found = t == expression.mResultType
-      loop (ioTypeMap.count + 1)
-      while (not found) & t.definition.superType != .null do
+      loop while (not found) & t.definition.superType != .null do
         t = t.definition.superType
         found = t == expression.mResultType
       end

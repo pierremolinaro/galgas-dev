@@ -10,16 +10,6 @@
 
 
 //--------------------------------------------------------------------------------------------------
-//  Function compareSyntaxSignature
-//--------------------------------------------------------------------------------------------------
-
-class GGS_bool function_compareSyntaxSignature (const class GGS__5B_semanticInstructionForGeneration_5D_ & constinArgument0,
-                                                const class GGS__5B_semanticInstructionForGeneration_5D_ & constinArgument1,
-                                                const class GGS_location & constinArgument2,
-                                                Compiler * inCompiler
-                                                COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
 //   Routine enterInstanceMethodWithoutArgument&?methodName?
 //--------------------------------------------------------------------------------------------------
 

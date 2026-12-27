@@ -59,8 +59,7 @@ proc projectCreation (let @string inProjectPath ) {
     let @string projectName = inProjectPath.lastPathComponent
     var @bool ok = projectName.characterAtIndex (0).isalpha
     var @u32 idx = 1
-    loop (projectName.count)
-    while (idx < projectName.count) & ok do
+    loop while (idx < projectName.count) & ok do
       let @char c = projectName.characterAtIndex (idx)
       ok = c.isalnum | (c == '_')
       idx += 1

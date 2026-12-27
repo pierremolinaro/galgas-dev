@@ -10,69 +10,6 @@
 
 
 //--------------------------------------------------------------------------------------------------
-//   Routine transformInstructionListForGrammarAnalysis?&usedTerminalMap?nonTerminalSymbolMap&addedTerminalIndex&
-//--------------------------------------------------------------------------------------------------
-
-void routine_transformInstructionListForGrammarAnalysis_3F__26_usedTerminalMap_3F_nonTerminalSymbolMap_26_addedTerminalIndex_26_ (const class GGS__5B_syntaxInstructionAST_5D_ constinArgument0,
-                                                                                                                                  class GGS_terminalSymbolsMapForGrammarAnalysis & ioArgument1,
-                                                                                                                                  const class GGS_nonTerminalSymbolMapForGrammarAnalysis constinArgument2,
-                                                                                                                                  class GGS_u_33__32_ & ioArgument3,
-                                                                                                                                  class GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ & ioArgument4,
-                                                                                                                                  Compiler * inCompiler
-                                                                                                                                  COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function build_debug_unix
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string function_build_5F_debug_5F_unix (Compiler * inCompiler
-                                                  COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function build_lto_unix
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string function_build_5F_lto_5F_unix (Compiler * inCompiler
-                                                COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function build_release_unix
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string function_build_5F_release_5F_unix (Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function build_unix
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string function_build_5F_unix (const class GGS_string & constinArgument0,
-                                         const class GGS_string & constinArgument1,
-                                         Compiler * inCompiler
-                                         COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function build_verbose_unix
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string function_build_5F_verbose_5F_unix (Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function clean_unix
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string function_clean_5F_unix (Compiler * inCompiler
-                                         COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function install_unix
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string function_install_5F_unix (Compiler * inCompiler
-                                           COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
 //   Routine enterClassMethodWithInputArgument&&?methodName?argType?argName?compilerArgument
 //--------------------------------------------------------------------------------------------------
 
@@ -720,4 +657,14 @@ void routine_analyzeSyntaxInstructionList_3F__26__3F__26__3F__3F__3F__3F__3F__3F
                                                                                                        class GGS__5B_semanticInstructionForGeneration_5D_ & outArgument14,
                                                                                                        Compiler * inCompiler
                                                                                                        COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function compareSyntaxSignature
+//--------------------------------------------------------------------------------------------------
+
+class GGS_bool function_compareSyntaxSignature (const class GGS__5B_semanticInstructionForGeneration_5D_ & constinArgument0,
+                                                const class GGS__5B_semanticInstructionForGeneration_5D_ & constinArgument1,
+                                                const class GGS_location & constinArgument2,
+                                                Compiler * inCompiler
+                                                COMMA_LOCATION_ARGS) ;
 

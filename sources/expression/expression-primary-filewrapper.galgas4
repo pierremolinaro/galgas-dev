@@ -91,7 +91,7 @@ final class @filewrapperInExpressionAST : @semanticExpressionAST {
     end
   //--- Search for file
     var @string builtPath = ""
-    loop (filewrapperDirectoryMap.count + 1) while directoryList.count > 0 do
+    loop while directoryList.count > 0 do
       !?directoryList.removeFirst (?let directoryName)
       builtPath += directoryName + "/"
       if filewrapperDirectoryMap.contains (directoryName) then

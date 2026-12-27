@@ -161,8 +161,7 @@ override proc @overridingAbstractExtensionGetterAST.semanticAnalysis (
   var [@functionSignatureElement] inheritedSignature = @()
   var @unifiedTypeMapEntry inheritedReturnType = .null
   var @location inheritedDeclarationLocation = @location.here
-  loop (ioTypeMap.count + 1)
-  while (superType != .null) & (baseTypeName == "") do
+  loop while (superType != .null) & (baseTypeName == "") do
     if superType.definition.getterMap.contains (self.mAbstractExtensionGetterName.string) then
        superType.definition.getterMap.searchKey
         (self.mAbstractExtensionGetterName,

@@ -282,7 +282,7 @@ proc [@CommaSeparatedExpressionElement].analyzeSemanticExpressionList (let @lstr
         //--- Check expression type is a descendant of named type
           var @unifiedTypeMapEntry t = castType
           var @bool found = t == analyzedExpression.mResultType
-          loop (ioTypeMap.count + 1)
+          loop
           while (not found) & t.definition.superType != .null do
             t = t.definition.superType
             found = t == analyzedExpression.mResultType
