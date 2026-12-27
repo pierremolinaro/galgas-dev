@@ -7628,8 +7628,8 @@ class AssociatedValues_CommaSeparatedExpressionElementForGeneration_letVarExpEnu
   public: AssociatedValues_CommaSeparatedExpressionElementForGeneration_letVarExpEnumCast (const GGS_string & inAssociatedValue0 ,
                                                                                            const GGS_bool & inAssociatedValue1 ,
                                                                                            const GGS_string & inAssociatedValue2 ,
-                                                                                           const GGS_string & inAssociatedValue3 ,
-                                                                                           const GGS_string & inAssociatedValue4 ,
+                                                                                           const GGS_unifiedTypeMapEntry & inAssociatedValue3 ,
+                                                                                           const GGS_unifiedTypeMapEntry & inAssociatedValue4 ,
                                                                                            const GGS_semanticExpressionForGeneration & inAssociatedValue5 ,
                                                                                            const GGS_string & inAssociatedValue6
                                                                                            COMMA_LOCATION_ARGS) :
@@ -7716,8 +7716,8 @@ GGS_CommaSeparatedExpressionElementForGeneration GGS_CommaSeparatedExpressionEle
 GGS_CommaSeparatedExpressionElementForGeneration GGS_CommaSeparatedExpressionElementForGeneration::class_func_letVarExpEnumCast (const GGS_string & inAssociatedValue0,
                                                                                                                                  const GGS_bool & inAssociatedValue1,
                                                                                                                                  const GGS_string & inAssociatedValue2,
-                                                                                                                                 const GGS_string & inAssociatedValue3,
-                                                                                                                                 const GGS_string & inAssociatedValue4,
+                                                                                                                                 const GGS_unifiedTypeMapEntry & inAssociatedValue3,
+                                                                                                                                 const GGS_unifiedTypeMapEntry & inAssociatedValue4,
                                                                                                                                  const GGS_semanticExpressionForGeneration & inAssociatedValue5,
                                                                                                                                  const GGS_string & inAssociatedValue6
                                                                                                                                  COMMA_LOCATION_ARGS) {
@@ -7824,8 +7824,8 @@ GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast_3F_ GGS_Co
 void GGS_CommaSeparatedExpressionElementForGeneration::getAssociatedValuesFor_letVarExpEnumCast (GGS_string & out_unwrappedTargetVariableCppName,
                                                                                                  GGS_bool & out_isConstant,
                                                                                                  GGS_string & out_wrappedTargetVariableCppName,
-                                                                                                 GGS_string & out_wrappedTypeIdentifier,
-                                                                                                 GGS_string & out_unwrappedTypeIdentifier,
+                                                                                                 GGS_unifiedTypeMapEntry & out_wrappedType,
+                                                                                                 GGS_unifiedTypeMapEntry & out_unwrappedType,
                                                                                                  GGS_semanticExpressionForGeneration & out_expression,
                                                                                                  GGS_string & out_enumConstantName) const {
   macroValidPointer (mAssociatedValuesPtr) ;
@@ -7833,8 +7833,8 @@ void GGS_CommaSeparatedExpressionElementForGeneration::getAssociatedValuesFor_le
   out_unwrappedTargetVariableCppName = ptr->mValue.mProperty_unwrappedTargetVariableCppName ;
   out_isConstant = ptr->mValue.mProperty_isConstant ;
   out_wrappedTargetVariableCppName = ptr->mValue.mProperty_wrappedTargetVariableCppName ;
-  out_wrappedTypeIdentifier = ptr->mValue.mProperty_wrappedTypeIdentifier ;
-  out_unwrappedTypeIdentifier = ptr->mValue.mProperty_unwrappedTypeIdentifier ;
+  out_wrappedType = ptr->mValue.mProperty_wrappedType ;
+  out_unwrappedType = ptr->mValue.mProperty_unwrappedType ;
   out_expression = ptr->mValue.mProperty_expression ;
   out_enumConstantName = ptr->mValue.mProperty_enumConstantName ;
 }

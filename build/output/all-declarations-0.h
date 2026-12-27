@@ -9595,8 +9595,8 @@ class GGS_CommaSeparatedExpressionElementForGeneration final {
   public: void getAssociatedValuesFor_letVarExpEnumCast (class GGS_string & out_unwrappedTargetVariableCppName,
                                                          class GGS_bool & out_isConstant,
                                                          class GGS_string & out_wrappedTargetVariableCppName,
-                                                         class GGS_string & out_wrappedTypeIdentifier,
-                                                         class GGS_string & out_unwrappedTypeIdentifier,
+                                                         class GGS_unifiedTypeMapEntry & out_wrappedType,
+                                                         class GGS_unifiedTypeMapEntry & out_unwrappedType,
                                                          class GGS_semanticExpressionForGeneration & out_expression,
                                                          class GGS_string & out_enumConstantName) const ;
 
@@ -9620,8 +9620,8 @@ class GGS_CommaSeparatedExpressionElementForGeneration final {
   public: static class GGS_CommaSeparatedExpressionElementForGeneration class_func_letVarExpEnumCast (const class GGS_string & inOperand0,
                                                                                                       const class GGS_bool & inOperand1,
                                                                                                       const class GGS_string & inOperand2,
-                                                                                                      const class GGS_string & inOperand3,
-                                                                                                      const class GGS_string & inOperand4,
+                                                                                                      const class GGS_unifiedTypeMapEntry & inOperand3,
+                                                                                                      const class GGS_unifiedTypeMapEntry & inOperand4,
                                                                                                       const class GGS_semanticExpressionForGeneration & inOperand5,
                                                                                                       const class GGS_string & inOperand6
                                                                                                       COMMA_LOCATION_ARGS) ;
@@ -9828,14 +9828,14 @@ class GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast fina
     return mProperty_wrappedTargetVariableCppName ;
   }
 
-  public: GGS_string mProperty_wrappedTypeIdentifier ;
-  public: inline GGS_string readProperty_wrappedTypeIdentifier (void) const {
-    return mProperty_wrappedTypeIdentifier ;
+  public: GGS_unifiedTypeMapEntry mProperty_wrappedType ;
+  public: inline GGS_unifiedTypeMapEntry readProperty_wrappedType (void) const {
+    return mProperty_wrappedType ;
   }
 
-  public: GGS_string mProperty_unwrappedTypeIdentifier ;
-  public: inline GGS_string readProperty_unwrappedTypeIdentifier (void) const {
-    return mProperty_unwrappedTypeIdentifier ;
+  public: GGS_unifiedTypeMapEntry mProperty_unwrappedType ;
+  public: inline GGS_unifiedTypeMapEntry readProperty_unwrappedType (void) const {
+    return mProperty_unwrappedType ;
   }
 
   public: GGS_semanticExpressionForGeneration mProperty_expression ;
@@ -9868,12 +9868,12 @@ class GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast fina
     mProperty_wrappedTargetVariableCppName = inValue ;
   }
 
-  public: inline void setter_setWrappedTypeIdentifier (const GGS_string & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_wrappedTypeIdentifier = inValue ;
+  public: inline void setter_setWrappedType (const GGS_unifiedTypeMapEntry & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_wrappedType = inValue ;
   }
 
-  public: inline void setter_setUnwrappedTypeIdentifier (const GGS_string & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_unwrappedTypeIdentifier = inValue ;
+  public: inline void setter_setUnwrappedType (const GGS_unifiedTypeMapEntry & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_unwrappedType = inValue ;
   }
 
   public: inline void setter_setExpression (const GGS_semanticExpressionForGeneration & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -9891,8 +9891,8 @@ class GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast fina
   public: GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast (const GGS_string & in_unwrappedTargetVariableCppName,
                                                                                  const GGS_bool & in_isConstant,
                                                                                  const GGS_string & in_wrappedTargetVariableCppName,
-                                                                                 const GGS_string & in_wrappedTypeIdentifier,
-                                                                                 const GGS_string & in_unwrappedTypeIdentifier,
+                                                                                 const GGS_unifiedTypeMapEntry & in_wrappedType,
+                                                                                 const GGS_unifiedTypeMapEntry & in_unwrappedType,
                                                                                  const GGS_semanticExpressionForGeneration & in_expression,
                                                                                  const GGS_string & in_enumConstantName) ;
 
@@ -9908,8 +9908,8 @@ class GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast fina
   public: static GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast init_21__21__21__21__21__21__21_ (const class GGS_string & inOperand0,
                                                                                                                          const class GGS_bool & inOperand1,
                                                                                                                          const class GGS_string & inOperand2,
-                                                                                                                         const class GGS_string & inOperand3,
-                                                                                                                         const class GGS_string & inOperand4,
+                                                                                                                         const class GGS_unifiedTypeMapEntry & inOperand3,
+                                                                                                                         const class GGS_unifiedTypeMapEntry & inOperand4,
                                                                                                                          const class GGS_semanticExpressionForGeneration & inOperand5,
                                                                                                                          const class GGS_string & inOperand6,
                                                                                                                          Compiler * inCompiler

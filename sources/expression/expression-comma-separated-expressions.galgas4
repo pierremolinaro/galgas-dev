@@ -205,8 +205,8 @@ proc [@CommaSeparatedExpressionElement].analyzeSemanticExpressionList (let @lstr
             !unwrappedTargetVariableCppName: unwrappedTargetVariableCppName,
             !isConstant: isConstant,
             !wrappedTargetVariableCppName: wrappedTargetVariableCppName,
-            !wrappedTypeIdentifier: wrappedResultType.identifierRepresentation,
-            !unwrappedTypeIdentifier: unwrappedResultType.identifierRepresentation,
+            !wrappedType: wrappedResultType,
+            !unwrappedType: unwrappedResultType,
             !expression: analyzedExpression,
             !enumConstantName: enumConstantName.string
           )
@@ -349,8 +349,8 @@ enum @CommaSeparatedExpressionElementForGeneration {
   case letVarExpEnumCast (@string unwrappedTargetVariableCppName,
                           @bool isConstant,
                           @string wrappedTargetVariableCppName,
-                          @string wrappedTypeIdentifier,
-                          @string unwrappedTypeIdentifier,
+                          @unifiedTypeMapEntry wrappedType,
+                          @unifiedTypeMapEntry unwrappedType,
                           @semanticExpressionForGeneration expression,
                           @string enumConstantName)
 }
@@ -413,7 +413,9 @@ proc [@CommaSeparatedExpressionElementForGeneration].generateInstruction (?!@str
       ioGeneratedCode += "if (!" + cppVarName + ".isValuated ()) {\n"
       ioGeneratedCode += "  " + outTestVar + " = GalgasBool::boolFalse ;\n"
       ioGeneratedCode += "}\n"
-    case letVarExpEnumCast (unwrappedTargetVariableCppName, isConstant, wrappedTargetVariableCppName, wrappedTypeIdentifier, unwrappedTypeIdentifier, expression, enumConstantName) :
+    case letVarExpEnumCast (unwrappedTargetVariableCppName, isConstant, wrappedTargetVariableCppName, wrappedType, unwrappedType, expression, enumConstantName) :
+      wrappedType.addHeaderFileName (!?ioInclusionSet)
+      unwrappedType.addHeaderFileName (!?ioInclusionSet)
       expression.generateExpression (
         !?ioGeneratedCode,
         !?ioInclusionSet,
@@ -421,13 +423,13 @@ proc [@CommaSeparatedExpressionElementForGeneration].generateInstruction (?!@str
         !?ioUnusedVariableCppNameSet,
         ?let cppExpression
       )
-      ioGeneratedCode += "const GGS_" + wrappedTypeIdentifier + " " + wrappedTargetVariableCppName
+      ioGeneratedCode += "const GGS_" + wrappedType.identifierRepresentation + " " + wrappedTargetVariableCppName
       ioGeneratedCode += " = " + cppExpression
        + ".getOptional_" + enumConstantName.identifierRepresentation + " () ;\n"
       if isConstant then
         ioGeneratedCode += "const "
       end
-      ioGeneratedCode += "GGS_" + unwrappedTypeIdentifier + " " + unwrappedTargetVariableCppName
+      ioGeneratedCode += "GGS_" + unwrappedType.identifierRepresentation + " " + unwrappedTargetVariableCppName
       ioGeneratedCode += " = " + wrappedTargetVariableCppName + ".unwrappedValue () ;\n"
       ioGeneratedCode += "if (!" + wrappedTargetVariableCppName + ".isValuated ()) {\n"
       ioGeneratedCode += "  " + outTestVar + " = GalgasBool::boolFalse ;\n"

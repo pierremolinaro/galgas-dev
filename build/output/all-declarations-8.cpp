@@ -9753,8 +9753,8 @@ GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast::GGS_Comma
 mProperty_unwrappedTargetVariableCppName (),
 mProperty_isConstant (),
 mProperty_wrappedTargetVariableCppName (),
-mProperty_wrappedTypeIdentifier (),
-mProperty_unwrappedTypeIdentifier (),
+mProperty_wrappedType (),
+mProperty_unwrappedType (),
 mProperty_expression (),
 mProperty_enumConstantName () {
 }
@@ -9765,8 +9765,8 @@ GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast::GGS_Comma
 mProperty_unwrappedTargetVariableCppName (inSource.mProperty_unwrappedTargetVariableCppName),
 mProperty_isConstant (inSource.mProperty_isConstant),
 mProperty_wrappedTargetVariableCppName (inSource.mProperty_wrappedTargetVariableCppName),
-mProperty_wrappedTypeIdentifier (inSource.mProperty_wrappedTypeIdentifier),
-mProperty_unwrappedTypeIdentifier (inSource.mProperty_unwrappedTypeIdentifier),
+mProperty_wrappedType (inSource.mProperty_wrappedType),
+mProperty_unwrappedType (inSource.mProperty_unwrappedType),
 mProperty_expression (inSource.mProperty_expression),
 mProperty_enumConstantName (inSource.mProperty_enumConstantName) {
 }
@@ -9777,8 +9777,8 @@ GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast & GGS_Comm
   mProperty_unwrappedTargetVariableCppName = inSource.mProperty_unwrappedTargetVariableCppName ;
   mProperty_isConstant = inSource.mProperty_isConstant ;
   mProperty_wrappedTargetVariableCppName = inSource.mProperty_wrappedTargetVariableCppName ;
-  mProperty_wrappedTypeIdentifier = inSource.mProperty_wrappedTypeIdentifier ;
-  mProperty_unwrappedTypeIdentifier = inSource.mProperty_unwrappedTypeIdentifier ;
+  mProperty_wrappedType = inSource.mProperty_wrappedType ;
+  mProperty_unwrappedType = inSource.mProperty_unwrappedType ;
   mProperty_expression = inSource.mProperty_expression ;
   mProperty_enumConstantName = inSource.mProperty_enumConstantName ;
   return *this ;
@@ -9789,8 +9789,8 @@ GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast & GGS_Comm
 GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast::init_21__21__21__21__21__21__21_ (const GGS_string & in_unwrappedTargetVariableCppName,
                                                                                                                                                                                const GGS_bool & in_isConstant,
                                                                                                                                                                                const GGS_string & in_wrappedTargetVariableCppName,
-                                                                                                                                                                               const GGS_string & in_wrappedTypeIdentifier,
-                                                                                                                                                                               const GGS_string & in_unwrappedTypeIdentifier,
+                                                                                                                                                                               const GGS_unifiedTypeMapEntry & in_wrappedType,
+                                                                                                                                                                               const GGS_unifiedTypeMapEntry & in_unwrappedType,
                                                                                                                                                                                const GGS_semanticExpressionForGeneration & in_expression,
                                                                                                                                                                                const GGS_string & in_enumConstantName,
                                                                                                                                                                                Compiler * inCompiler
@@ -9800,8 +9800,8 @@ GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast GGS_CommaS
   result.mProperty_unwrappedTargetVariableCppName = in_unwrappedTargetVariableCppName ;
   result.mProperty_isConstant = in_isConstant ;
   result.mProperty_wrappedTargetVariableCppName = in_wrappedTargetVariableCppName ;
-  result.mProperty_wrappedTypeIdentifier = in_wrappedTypeIdentifier ;
-  result.mProperty_unwrappedTypeIdentifier = in_unwrappedTypeIdentifier ;
+  result.mProperty_wrappedType = in_wrappedType ;
+  result.mProperty_unwrappedType = in_unwrappedType ;
   result.mProperty_expression = in_expression ;
   result.mProperty_enumConstantName = in_enumConstantName ;
   return result ;
@@ -9817,15 +9817,15 @@ void GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast::setI
 GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast::GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast (const GGS_string & inOperand0,
                                                                                                                                               const GGS_bool & inOperand1,
                                                                                                                                               const GGS_string & inOperand2,
-                                                                                                                                              const GGS_string & inOperand3,
-                                                                                                                                              const GGS_string & inOperand4,
+                                                                                                                                              const GGS_unifiedTypeMapEntry & inOperand3,
+                                                                                                                                              const GGS_unifiedTypeMapEntry & inOperand4,
                                                                                                                                               const GGS_semanticExpressionForGeneration & inOperand5,
                                                                                                                                               const GGS_string & inOperand6) :
 mProperty_unwrappedTargetVariableCppName (inOperand0),
 mProperty_isConstant (inOperand1),
 mProperty_wrappedTargetVariableCppName (inOperand2),
-mProperty_wrappedTypeIdentifier (inOperand3),
-mProperty_unwrappedTypeIdentifier (inOperand4),
+mProperty_wrappedType (inOperand3),
+mProperty_unwrappedType (inOperand4),
 mProperty_expression (inOperand5),
 mProperty_enumConstantName (inOperand6) {
 }
@@ -9833,7 +9833,7 @@ mProperty_enumConstantName (inOperand6) {
 //--------------------------------------------------------------------------------------------------
 
 bool GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast::isValid (void) const {
-  return mProperty_unwrappedTargetVariableCppName.isValid () && mProperty_isConstant.isValid () && mProperty_wrappedTargetVariableCppName.isValid () && mProperty_wrappedTypeIdentifier.isValid () && mProperty_unwrappedTypeIdentifier.isValid () && mProperty_expression.isValid () && mProperty_enumConstantName.isValid () ;
+  return mProperty_unwrappedTargetVariableCppName.isValid () && mProperty_isConstant.isValid () && mProperty_wrappedTargetVariableCppName.isValid () && mProperty_wrappedType.isValid () && mProperty_unwrappedType.isValid () && mProperty_expression.isValid () && mProperty_enumConstantName.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -9842,8 +9842,8 @@ void GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast::drop
   mProperty_unwrappedTargetVariableCppName.drop () ;
   mProperty_isConstant.drop () ;
   mProperty_wrappedTargetVariableCppName.drop () ;
-  mProperty_wrappedTypeIdentifier.drop () ;
-  mProperty_unwrappedTypeIdentifier.drop () ;
+  mProperty_wrappedType.drop () ;
+  mProperty_unwrappedType.drop () ;
   mProperty_expression.drop () ;
   mProperty_enumConstantName.drop () ;
 }
