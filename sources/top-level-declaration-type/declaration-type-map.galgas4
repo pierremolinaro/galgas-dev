@@ -458,20 +458,6 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
         .isBasic
       )
     end
-  //--- Enter "attributeForKey" getters
-    for property in self.mPropertyList do
-      let accessorName = @lstring (property.name.string + "ForKey", property.name.location)
-      !?ioTypeMap.makeEntry (property.typeName, ?let attributeTypeIndex)
-      !?getterMap.insertOrReplace (
-        accessorName,
-        .definedAsMember,
-        [@functionSignatureElement] [@("".nowhere, stringTypeIndex, "inKey", true)],
-        .here,
-        true,
-        attributeTypeIndex,
-        .isBasic
-      )
-    end
   //--------- Handle "insertOrReplace" mutating proc
     if self.mInsertOrReplaceDeclarationListAST.count >= 1 then
       let insertOrReplaceLocation = self.mInsertOrReplaceDeclarationListAST.first
@@ -1414,29 +1400,6 @@ if HAS_INSERT_OR_REPLACE then
 
 #(
 end
-
-for property in PROPERTY_LIST do
-)#//--------------------------------------------------------------------------------------------------
-
-GGS_#(!property.typeEntry.identifierRepresentation)# GGS_#(!TYPE_IDENTIFIER)#::getter_#(!property.name.string.identifierRepresentation)#ForKey (#(?^)#const GGS_string & inKey,
-         #(!^)#Compiler * inCompiler
-         #(!^)#COMMA_LOCATION_ARGS) const {
-  GGS_#(!property.typeEntry.identifierRepresentation)# result ;
-  if (isValid () && inKey.isValid ()) {
-    const String key = inKey.stringValue () ;
-    const SharedGenericPtrWithValueSemantics <GGS_#(!ELEMENT_TYPE_IDENTIFIER)#> info = infoForKey (key) ;
-    if (info.isNil ()) {
-      String message = "cannot read property in map: the '" ;
-      message.appendString (key) ;
-      message.appendCString ("' key does not exist") ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }else{
-      result = info->mProperty_#(!property.name.string.identifierRepresentation)# ;
-    }
-  }
-  return result ;
-}
-#(end
 
 for property in PROPERTY_LIST do
 )#//--------------------------------------------------------------------------------------------------
