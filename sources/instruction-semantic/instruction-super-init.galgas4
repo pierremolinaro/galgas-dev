@@ -98,8 +98,8 @@ final class @superInitInstructionAST : @semanticInstructionAST {
             ?@semanticExpressionForGeneration expression
           )
           checkAssignmentTypeWithImplicitGetterCall (
-            formalArg.mFormalArgumentType,
-            expression.mResultType,
+            !targetType: formalArg.mFormalArgumentType,
+            !sourceType: expression.mResultType,
             actualArg.mEndOfExpressionLocation,
             !?expression
           )

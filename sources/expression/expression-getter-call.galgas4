@@ -84,7 +84,7 @@ final class @getterCallExpressionAST : @semanticExpressionAST {
             let @string s = "!" + if formal.mFormalSelector.string != "" then formal.mFormalSelector.string + ":" else "" end
             error actual.mActualSelector : "the selector should be '" + s + "'" fixit #replaceBy s
           end
-          checkAssignmentTypeWithImplicitGetterCall (formal.mFormalArgumentType, exp.mResultType, actual.mEndOfExpressionLocation, !?exp)
+          checkAssignmentTypeWithImplicitGetterCall (!targetType: formal.mFormalArgumentType, !sourceType: exp.mResultType, actual.mEndOfExpressionLocation, !?exp)
           constructorEffectiveParameterList ++= exp
         end
         outExpression = @getterCallExpressionForGeneration (
@@ -170,7 +170,7 @@ final class @getterCallExpressionAST : @semanticExpressionAST {
               let @string s = "!" + if formal.mFormalSelector.string != "" then formal.mFormalSelector.string + ":" else "" end
               error actual.mActualSelector : "the selector should be '" + s + "'" fixit #replaceBy s
             end
-            checkAssignmentTypeWithImplicitGetterCall (formal.mFormalArgumentType, exp.mResultType, actual.mEndOfExpressionLocation, !?exp)
+            checkAssignmentTypeWithImplicitGetterCall (!targetType: formal.mFormalArgumentType, !sourceType: exp.mResultType, actual.mEndOfExpressionLocation, !?exp)
             constructorEffectiveParameterList ++= exp
           end
           outExpression = @getterCallExpressionForGeneration (

@@ -232,7 +232,7 @@ map @propertyMap {
 
 //--------------------------------------------------------------------------------------------------
 
-enum @headerKind #equatable {
+enum @headerKind {
   case noHeader
   case oneHeader
   case twoHeaders

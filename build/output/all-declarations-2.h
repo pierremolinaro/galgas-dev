@@ -57,8 +57,6 @@ class GGS_headerKind final {
 //--------------------------------- 'description' getter
   public: GGS_string getter_description (LOCATION_ARGS) const ;
 
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_headerKind & inOperand) const ;
 
 //--------------------------------- Setters
 

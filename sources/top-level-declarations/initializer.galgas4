@@ -32,7 +32,7 @@ syntax extension galgas4Syntax {
     let endOfMethodLocation = @location.here
     ioDeclarations.mDeclarationList ++= @initializerAST (
       !isPredefined: false,
-      @lstring (inTypeName, initLocation),
+      @(inTypeName.string, initLocation),
       formalParameterList,
       routineInstructionList,
       endOfMethodLocation
@@ -104,19 +104,19 @@ final class @initializerAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (
-                ?![@lstring] _ioUsefulnessRootEntities,
-                ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                let @string _inProductDirectory,
-                let @semanticContext inSemanticContext,
-                ?!@unifiedTypeMap ioTypeMap,
-                let @predefinedTypes inPredefinedTypes,
-                ?![@semanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
+  override proc semanticAnalysis (?![@lstring] _ioUsefulnessRootEntities,
+                                  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
+                                  @string _inProductDirectory,
+                                  @semanticContext inSemanticContext,
+                                  ?!@unifiedTypeMap ioTypeMap,
+                                  @predefinedTypes inPredefinedTypes,
+                                  ?![@semanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
   //--- Useful entities graph
     let nameForUsefulness = initializerNameForUsefulEntitiesGraph (
       self.mTypeName,
       self.mFormalParameterList.initializerSignature
     )
+    println ("semanticAnalysis " + nameForUsefulness.string)
     !?ioUsefulEntitiesGraph.addNode (nameForUsefulness, nameForUsefulness)
   //--- Self type
     let @unifiedTypeMapEntry selfType = ioTypeMap.typeMapEntryForLKey (self.mTypeName)
@@ -187,8 +187,8 @@ private proc analyzeInitializerBody (let @lstring inUsefulnessCallerEntityName,
         then property.initialization != .none
         else true
       end
-      !?variableMap.insertInitializerSelfProperty
-        (property.name.string,
+      !?variableMap.insertInitializerSelfProperty (
+        property.name.string,
         inEndOfMethodLocation,
         property.typeEntry,
         "<< unused >>",
@@ -278,12 +278,6 @@ final class @extensionInitializerForGeneration : @semanticDeclarationWithHeaderF
       self.semanticInstructionListForGeneration,
       ?let @string initializerImplementation
     )
-//    outImplementation = @semanticComponentGenerationTemplate.initializerImplementation (
-//      self.mReceiverType.definition.typeName.string,
-//      self.initializerName,
-//      self.formalParameterList,
-//      initializerImplementation
-//    )
     outImplementation = """
 //--------------------------------------------------------------------------------------------------
 //   INITIALIZER @#(!self.mReceiverType.definition.typeName.string)#.#(!self.initializerName)#

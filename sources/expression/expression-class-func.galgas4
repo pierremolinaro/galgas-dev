@@ -204,8 +204,8 @@ private proc analyzeConstructorInvocation (let @lstring inUsefulnessCallerEntity
         ?@semanticExpressionForGeneration exp
       )
       checkAssignmentTypeWithImplicitGetterCall (
-        formalArg.mFormalArgumentType,
-        exp.mResultType,
+        !targetType: formalArg.mFormalArgumentType,
+        !sourceType: exp.mResultType,
         effectiveParameter.mEndOfExpressionLocation,
         !?exp
       )

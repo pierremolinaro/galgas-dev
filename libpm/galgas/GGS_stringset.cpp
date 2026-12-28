@@ -251,27 +251,13 @@ GGS_stringset GGS_stringset::init_21_string (const GGS_string & inString
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_stringset::init_21_stringArray (const GGS__5B_string_5D_ & inStringArray
-                                                  COMMA_LOCATION_ARGS) {
+GGS_stringset GGS_stringset::init_21_array (const GGS__5B_string_5D_ & inStringArray
+                                            COMMA_LOCATION_ARGS) {
   GGS_stringset result ;
   result.mSharedMap = SharedStringMap::build (THERE) ;
   UpEnumerator__5B_string_5D_ iterator (inStringArray) ;
   while (iterator.hasCurrentObject ()) {
     result.plusPlusAssignOperation (iterator.current (HERE) COMMA_HERE) ;
-    iterator.gotoNextObject () ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_stringset GGS_stringset::init_21_lstringArray (const GGS__5B_lstring_5D_ & inStringArray
-                                                   COMMA_LOCATION_ARGS) {
-  GGS_stringset result ;
-  result.mSharedMap = SharedStringMap::build (THERE) ;
-  UpEnumerator__5B_lstring_5D_ iterator (inStringArray) ;
-  while (iterator.hasCurrentObject ()) {
-    result.plusPlusAssignOperation (iterator.current (HERE).mProperty_string COMMA_HERE) ;
     iterator.gotoNextObject () ;
   }
   return result ;

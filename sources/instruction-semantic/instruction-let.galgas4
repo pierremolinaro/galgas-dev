@@ -215,7 +215,7 @@ override proc @localVariableOrConstantDeclarationWithAssignmentAST.analyzeSemant
     )
   end
 //--- Check assignment type compatibility
-  checkAssignmentTypeWithImplicitGetterCall (targetType, expression.mResultType, self.mInstructionLocation, !?expression)
+  checkAssignmentTypeWithImplicitGetterCall (!targetType: targetType, !sourceType: expression.mResultType, self.mInstructionLocation, !?expression)
 //--- Generate instruction
   ioInstructionListForGeneration ++= @localVariableOrConstantDeclarationWithSourceExpressionForGeneration (
     targetType,

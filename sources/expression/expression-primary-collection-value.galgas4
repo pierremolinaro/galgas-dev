@@ -141,8 +141,8 @@ final class @collectionValueAST : @semanticExpressionAST {
         )
       //--- Check assignment type compatibility
         checkAssignmentTypeWithImplicitGetterCall (
-          elementType,
-          expressionForGeneration.mResultType,
+          !targetType: elementType,
+          !sourceType: expressionForGeneration.mResultType,
           exp.location,
           !?expressionForGeneration
         )

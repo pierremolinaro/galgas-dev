@@ -99,8 +99,8 @@ final class @functionCallExpressionAST : @semanticExpressionAST {
           ?@semanticExpressionForGeneration expression
         )
         checkAssignmentTypeWithImplicitGetterCall (
-          formalArg.mFormalArgumentType,
-          expression.mResultType,
+          !targetType: formalArg.mFormalArgumentType,
+          !sourceType: expression.mResultType,
           actualArg.mEndOfExpressionLocation,
           !?expression
         )

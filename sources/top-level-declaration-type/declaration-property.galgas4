@@ -128,8 +128,8 @@ proc [@propertyInCollectionAST].buildPropertyInitializationCode (let @lstring in
       )
     //--- Check assignment type compatibility
       checkAssignmentTypeWithImplicitGetterCall (
-        propertyType,
-        expression.mResultType,
+        !targetType: propertyType,
+        !sourceType: expression.mResultType,
         property.name.location,
         !?expression
       )

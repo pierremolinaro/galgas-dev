@@ -2905,14 +2905,11 @@ class GGS_stringset final {
 //--------------------------------- Initializers
   public: static GGS_stringset init (LOCATION_ARGS) ;
 
-  public: static GGS_stringset init_21_lstringArray (const class GGS__5B_lstring_5D_ & inOperand0
-                                                     COMMA_LOCATION_ARGS) ;
+  public: static GGS_stringset init_21_array (const class GGS__5B_string_5D_ & inOperand0
+                                              COMMA_LOCATION_ARGS) ;
 
   public: static GGS_stringset init_21_string (const class GGS_string & inOperand0
                                                COMMA_LOCATION_ARGS) ;
-
-  public: static GGS_stringset init_21_stringArray (const class GGS__5B_string_5D_ & inOperand0
-                                                    COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS_stringset inOperand,

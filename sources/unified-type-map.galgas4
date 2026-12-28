@@ -132,7 +132,7 @@ map @unifiedTypeMap {
     end
   }
 
-  //----------------------------------------------------------------------------------------------
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 }
 
@@ -152,13 +152,13 @@ enum @typeDefinition {
 final class @unifiedTypeMapElementClass {
   public var @typeDefinition mDefinition
 
-  //----------------------------------------------------------------------------------------------
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   proc clear () {
     self.mDefinition = .unsolved
   }
 
-  //----------------------------------------------------------------------------------------------
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   func definition () -> @unifiedTypeDefinition {
     switch self.mDefinition
@@ -169,7 +169,7 @@ final class @unifiedTypeMapElementClass {
     end
   }
 
-  //----------------------------------------------------------------------------------------------
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 }
 
@@ -181,7 +181,7 @@ enum @unifiedTypeMapEntry #equatable {
   case null
   case element (@unifiedTypeMapElementClass weakElement)
 
-  //----------------------------------------------------------------------------------------------
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   func definition () -> @unifiedTypeDefinition {
     switch self
@@ -197,19 +197,19 @@ enum @unifiedTypeMapEntry #equatable {
     end
   }
 
-  //----------------------------------------------------------------------------------------------
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   func identifierRepresentation () -> @string {
     result = self.definition.typeName.string.identifierRepresentation
   }
 
-  //----------------------------------------------------------------------------------------------
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   func typeName () -> @string {
     result = self.definition.typeName.string
   }
 
-  //----------------------------------------------------------------------------------------------
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   func baseType () -> @unifiedTypeMapEntry {
     result = self
@@ -218,16 +218,16 @@ enum @unifiedTypeMapEntry #equatable {
     end
   }
 
-  //----------------------------------------------------------------------------------------------
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   proc addHeaderFileName (?!@stringset ioInclusions) {
     let typeDefinition = self.definition
-    if (not typeDefinition.isPredefined) & (typeDefinition.headerKind != .noHeader) then
+    if not typeDefinition.isPredefined, not (typeDefinition.headerKind is noHeader) then
       ioInclusions ++= typeDefinition.headerFileName
     end
   }
 
-  //----------------------------------------------------------------------------------------------
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   proc addHeaderFileName1 (?!@stringset ioInclusions) {
     let typeDefinition = self.definition
@@ -242,7 +242,7 @@ enum @unifiedTypeMapEntry #equatable {
     end
   }
 
-  //----------------------------------------------------------------------------------------------
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 }
 

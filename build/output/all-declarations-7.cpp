@@ -2880,12 +2880,12 @@ void extensionMethod_buildPropertyInitializationCode (const GGS__5B_propertyInCo
         GGS_semanticExpressionForGeneration var_expression_5207 ;
         callExtensionMethod_analyzeSemanticExpression ((cPtr_semanticExpressionAST *) extractedValue_4510_expressionAST_0.ptr (), constinArgument_inTypeNameForUsefulness, ioArgument_ioUsefulEntitiesGraph, var_propertyType_4846, var_analysisContext_4634, ioArgument_ioTypeMap, var_variableMap_4537, var_expression_5207, inCompiler COMMA_SOURCE_FILE ("declaration-property.galgas4", 120)) ;
         {
-        routine_checkAssignmentTypeWithImplicitGetterCall_3F__3F__3F__26_ (var_propertyType_4846, var_expression_5207.readProperty_mResultType (), enumerator_4437.current (HERE).readProperty_name ().readProperty_location (), var_expression_5207, inCompiler  COMMA_SOURCE_FILE ("declaration-property.galgas4", 130)) ;
+        routine_checkAssignmentTypeWithImplicitGetterCall_3F_targetType_3F_sourceType_3F__26_ (var_propertyType_4846, var_expression_5207.readProperty_mResultType (), enumerator_4437.current (HERE).readProperty_name ().readProperty_location (), var_expression_5207, inCompiler  COMMA_SOURCE_FILE ("declaration-property.galgas4", 130)) ;
         }
-        GGS_string var_sourceVar_5617 ;
-        callExtensionMethod_generateExpression ((cPtr_semanticExpressionForGeneration *) var_expression_5207.ptr (), outArgument_outInitializationCode, var_inclusionSet_4290, var_temporaryVariableIndex_4330, outArgument_outUnusedVariableCppNameSet, var_sourceVar_5617, inCompiler COMMA_SOURCE_FILE ("declaration-property.galgas4", 136)) ;
+        GGS_string var_sourceVar_5643 ;
+        callExtensionMethod_generateExpression ((cPtr_semanticExpressionForGeneration *) var_expression_5207.ptr (), outArgument_outInitializationCode, var_inclusionSet_4290, var_temporaryVariableIndex_4330, outArgument_outUnusedVariableCppNameSet, var_sourceVar_5643, inCompiler COMMA_SOURCE_FILE ("declaration-property.galgas4", 136)) ;
         outArgument_outInitializationCode.plusAssignOperation(GGS_string ("  mProperty_").add_operation (enumerator_4437.current (HERE).readProperty_name ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-property.galgas4", 143)), inCompiler COMMA_SOURCE_FILE ("declaration-property.galgas4", 143)), inCompiler  COMMA_SOURCE_FILE ("declaration-property.galgas4", 143)) ;
-        outArgument_outInitializationCode.plusAssignOperation(GGS_string (" = ").add_operation (var_sourceVar_5617, inCompiler COMMA_SOURCE_FILE ("declaration-property.galgas4", 144)).add_operation (GGS_string (" ;\n"), inCompiler COMMA_SOURCE_FILE ("declaration-property.galgas4", 144)), inCompiler  COMMA_SOURCE_FILE ("declaration-property.galgas4", 144)) ;
+        outArgument_outInitializationCode.plusAssignOperation(GGS_string (" = ").add_operation (var_sourceVar_5643, inCompiler COMMA_SOURCE_FILE ("declaration-property.galgas4", 144)).add_operation (GGS_string (" ;\n"), inCompiler COMMA_SOURCE_FILE ("declaration-property.galgas4", 144)), inCompiler  COMMA_SOURCE_FILE ("declaration-property.galgas4", 144)) ;
       }
       break ;
     }

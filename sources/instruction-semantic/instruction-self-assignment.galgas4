@@ -118,8 +118,8 @@ override proc @selfAssignmentInstructionAST.analyzeSemanticInstruction (
           )
         //--- Check assignment type compatibility
           checkAssignmentTypeWithImplicitGetterCall (
-            formal.mFormalArgumentType,
-            expressionForGeneration.mResultType,
+            !targetType: formal.mFormalArgumentType,
+            !sourceType: expressionForGeneration.mResultType,
             expression.mEndOfExpressionLocation,
             !?expressionForGeneration
           )
@@ -139,7 +139,7 @@ override proc @selfAssignmentInstructionAST.analyzeSemanticInstruction (
       ?@semanticExpressionForGeneration expression
     )
   //--- Check assignment type compatibility
-    checkAssignmentTypeWithImplicitGetterCall (targetType, expression.mResultType, self.mInstructionLocation, !?expression)
+    checkAssignmentTypeWithImplicitGetterCall (!targetType: targetType, !sourceType: expression.mResultType, self.mInstructionLocation, !?expression)
   //--- Generate instruction
     ioInstructionListForGeneration ++= @assignmentInstructionForGeneration (
       selfAvailable.type,

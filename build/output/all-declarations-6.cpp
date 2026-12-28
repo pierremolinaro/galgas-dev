@@ -37394,27 +37394,13 @@ const char * gWrapperFileContent_109_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_stringset GGS_stringset::init_21_stringArray (const GGS__5B_string_5D_ & inStringArray\n"
-  "                                                  COMMA_LOCATION_ARGS) {\n"
+  "GGS_stringset GGS_stringset::init_21_array (const GGS__5B_string_5D_ & inStringArray\n"
+  "                                            COMMA_LOCATION_ARGS) {\n"
   "  GGS_stringset result ;\n"
   "  result.mSharedMap = SharedStringMap::build (THERE) ;\n"
   "  UpEnumerator__5B_string_5D_ iterator (inStringArray) ;\n"
   "  while (iterator.hasCurrentObject ()) {\n"
   "    result.plusPlusAssignOperation (iterator.current (HERE) COMMA_HERE) ;\n"
-  "    iterator.gotoNextObject () ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_stringset GGS_stringset::init_21_lstringArray (const GGS__5B_lstring_5D_ & inStringArray\n"
-  "                                                   COMMA_LOCATION_ARGS) {\n"
-  "  GGS_stringset result ;\n"
-  "  result.mSharedMap = SharedStringMap::build (THERE) ;\n"
-  "  UpEnumerator__5B_lstring_5D_ iterator (inStringArray) ;\n"
-  "  while (iterator.hasCurrentObject ()) {\n"
-  "    result.plusPlusAssignOperation (iterator.current (HERE).mProperty_string COMMA_HERE) ;\n"
   "    iterator.gotoNextObject () ;\n"
   "  }\n"
   "  return result ;\n"
@@ -37944,7 +37930,7 @@ const RegularFileWrapper gWrapperFile_109_libpmFileWrapper (
   "GGS_stringset.cpp",
   "cpp",
   true, // Text file
- 30163, // Text length
+ 29554, // Text length
   gWrapperFileContent_109_libpmFileWrapper
 ) ;
 

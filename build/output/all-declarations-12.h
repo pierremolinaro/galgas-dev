@@ -199,6 +199,14 @@ void routine_emitProductionRulesInTexFile_3F__3F__3F__3F__3F_ (const class GGS_s
                                                                COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
+//  Function stringSetFrom
+//--------------------------------------------------------------------------------------------------
+
+class GGS_stringset function_stringSetFrom (const class GGS__5B_lstring_5D_ & constinArgument0,
+                                            Compiler * inCompiler
+                                            COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
 //   Routine checkUsefulEntities???
 //--------------------------------------------------------------------------------------------------
 

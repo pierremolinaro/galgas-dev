@@ -27,6 +27,20 @@ syntax extension galgas4Syntax {
                                !@semanticInstructionAST outInstruction) {
     $self$
     let instructionLocation = @location.here
+    $++=$
+    <expression> (!?ioDeclarations, ?let @semanticExpressionAST expression)
+    outInstruction = @selfPlusPlusEqualExpressionInstructionAST (
+      instructionLocation,
+      expression
+    )
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  rule <semantic_instruction> (?!@galgasDeclarationAST ioDeclarations,
+                               !@semanticInstructionAST outInstruction) {
+    $self$
+    let instructionLocation = @location.here
     $+=$
     <expression> (!?ioDeclarations, ?let @semanticExpressionAST expression)
     outInstruction = @selfPlusEqualExpressionInstructionAST (
@@ -127,8 +141,8 @@ final class @selfDivEqualExpressionInstructionAST : @semanticInstructionAST {
       )
     //--- Check assignment type compatibility
       checkAssignmentTypeWithImplicitGetterCall (
-        selfAvailable.type,
-        expression.mResultType,
+        !targetType: selfAvailable.type,
+        !sourceType: expression.mResultType,
         self.mInstructionLocation,
         !?expression
       )
@@ -166,13 +180,12 @@ final class @selfPlusEqualExpressionInstructionAST : @semanticInstructionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSemanticInstruction  (
-                        let @lstring inUsefulnessCallerEntityName,
-                        ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                        let @analysisContext inAnalysisContext,
-                        ?!@unifiedTypeMap ioTypeMap,
-                        ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
-                        ?!@localVarManager ioVariableMap) {
+  override proc analyzeSemanticInstruction  (@lstring inUsefulnessCallerEntityName,
+                                             ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
+                                             @analysisContext inAnalysisContext,
+                                             ?!@unifiedTypeMap ioTypeMap,
+                                             ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
+                                             ?!@localVarManager ioVariableMap) {
   //--- Analyze "self", as receiver expression
     if let selfAvailable = inAnalysisContext.selfAvailability as? available then
       if not selfAvailable.selfMutability.selfIsMutable then
@@ -186,8 +199,8 @@ final class @selfPlusEqualExpressionInstructionAST : @semanticInstructionAST {
         
       end
     //--- Analyze source expression
-      self.mExpression.analyzeSemanticExpression
-        (!usefulnessCallerEntityName: inUsefulnessCallerEntityName,
+      self.mExpression.analyzeSemanticExpression (
+        !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
         !?ioUsefulEntitiesGraph,
         !inferenceType: selfAvailable.type,
         inAnalysisContext,
@@ -197,8 +210,8 @@ final class @selfPlusEqualExpressionInstructionAST : @semanticInstructionAST {
       )
     //--- Check assignment type compatibility
       checkAssignmentTypeWithImplicitGetterCall (
-        selfAvailable.type,
-        expression.mResultType,
+        !targetType: selfAvailable.type,
+        !sourceType: expression.mResultType,
         self.mInstructionLocation,
         !?expression
       )
@@ -211,6 +224,150 @@ final class @selfPlusEqualExpressionInstructionAST : @semanticInstructionAST {
         @(),
         expression,
         "plusAssignOperation"
+      )
+    else
+      error self.mInstructionLocation : "'self' not available in this context"
+    end
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
+
+//--------------------------------------------------------------------------------------------------
+//! @selfPlusPlusEqualExpressionInstructionAST
+//--------------------------------------------------------------------------------------------------
+
+  //--- Check target variable, or self.property
+//    var @unifiedTypeMapEntry targetType
+//    let @string targetVariableCppName
+//    let @string nameForCheckingFormalParameterUsing
+//    if self.mPrefixedBySelf then
+//      if let selfAvailable = inAnalysisContext.selfAvailability as? available then
+//        let propertyMap = selfAvailable.type.definition.propertyMap
+//        propertyMap.searchKey (self.mReceiverName, ?*, ?let isConstant, ?targetType)
+//        nameForCheckingFormalParameterUsing = inAnalysisContext.selfObjectCppName
+//        targetVariableCppName = inAnalysisContext.selfObjectCppPrefixForAccessingProperty
+//          + "mProperty_"+ self.mReceiverName.string.identifierRepresentation
+//        if isConstant then
+//          error self.mReceiverName : "a constant property cannot be modified"
+//        end
+//        if not selfAvailable.selfMutability.propertiesAreMutable then
+//          error self.mReceiverName : "the property cannot be mutated in this context"
+//        end
+//      else
+//        error self.mInstructionLocation : "'self' not available in this context"
+//        spoil targetType, targetVariableCppName, nameForCheckingFormalParameterUsing
+//      end
+//    else
+//      !?ioVariableMap.searchForReadWriteAccess (
+//        self.mReceiverName,
+//        ?targetType,
+//        ?targetVariableCppName,
+//        ?nameForCheckingFormalParameterUsing
+//      )
+//    end
+//  //--- Check target variable
+//    for entry in self.mStructAttributeList do
+//      let propertyMap = targetType.definition.propertyMap
+//      propertyMap.searchKey (entry, ?let accessControl, ?let isConstant, ?targetType)
+//      accessControl.checkSetAccess (inAnalysisContext.selfAvailability, entry)
+//      if isConstant then
+//        error entry : "a constant property cannot be modified"
+//      end
+//    end
+//  //--- Check target variable type support '++=' operator
+//    if not targetType.definition.supportArrayLiteral then
+//      error self.mInstructionLocation
+//      :"the target object has the '@" + targetType.definition.typeName.string
+//      + "' type, but this type does not support the '++=' operator"
+//      
+//    end
+//    let rightExpressionType = targetType.definition.typeForEnumeratedElement
+//  //--- Analyze source expression
+//    self.mExpression.analyzeSemanticExpression
+//      (!usefulnessCallerEntityName: inUsefulnessCallerEntityName,
+//      !?ioUsefulEntitiesGraph,
+//      !inferenceType: rightExpressionType,
+//      inAnalysisContext,
+//      !?ioTypeMap,
+//      !?ioVariableMap,
+//      ?@semanticExpressionForGeneration expression
+//    )
+//  //--- Check assignment type compatibility
+//    checkAssignmentTypeWithImplicitGetterCall (
+//      rightExpressionType,
+//      expression.mResultType,
+//      self.mInstructionLocation,
+//      !?expression
+//    )
+//  //--- Generate instruction
+//    ioInstructionListForGeneration ++= @plusPlusAssignInstructionForGeneration (
+//      self.mInstructionLocation,
+//      targetType,
+//      targetVariableCppName,
+//      nameForCheckingFormalParameterUsing,
+//      self.mStructAttributeList,
+//      expression
+//    )
+//  }
+
+
+final class @selfPlusPlusEqualExpressionInstructionAST : @semanticInstructionAST {
+  private let @semanticExpressionAST mExpression
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc enterInstructionInSemanticContext (?!@unifiedTypeMap ioTypeMap) {
+    self.mExpression.enterExpressionInSemanticContext (!?ioTypeMap)
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc analyzeSemanticInstruction  (@lstring inUsefulnessCallerEntityName,
+                                             ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
+                                             @analysisContext inAnalysisContext,
+                                             ?!@unifiedTypeMap ioTypeMap,
+                                             ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
+                                             ?!@localVarManager ioVariableMap) {
+  //--- Analyze "self", as receiver expression
+    if let selfAvailable = inAnalysisContext.selfAvailability as? available then
+      if not selfAvailable.selfMutability.selfIsMutable then
+        error self.mInstructionLocation : "'self' not mutable in this context"
+      end
+    //--- Check target variable type support '++= exp' operator
+      if not selfAvailable.type.definition.supportArrayLiteral then
+        error self.mInstructionLocation
+        : "the target object has the '@" + selfAvailable.type.definition.typeName.string
+        + "' type, but this type does not support the '++=' operator"
+        
+      end
+    //--- Analyze source expression
+      self.mExpression.analyzeSemanticExpression (
+        !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
+        !?ioUsefulEntitiesGraph,
+        !inferenceType: selfAvailable.type,
+        inAnalysisContext,
+        !?ioTypeMap,
+        !?ioVariableMap,
+        ?@semanticExpressionForGeneration expression
+      )
+    //--- Check assignment type compatibility
+      checkAssignmentTypeWithImplicitGetterCall (
+        !targetType: selfAvailable.type.definition.typeForEnumeratedElement,
+        !sourceType: expression.mResultType,
+        self.mInstructionLocation,
+        !?expression
+      )
+    //--- Generate instruction
+      ioInstructionListForGeneration ++= @opAssignInstructionForGeneration (
+        self.mInstructionLocation,
+        selfAvailable.type,
+        inAnalysisContext.selfObjectCppName,
+        "",
+        @(),
+        expression,
+        "plusPlusAssignOperation"
       )
     else
       error self.mInstructionLocation : "'self' not available in this context"
@@ -267,8 +424,8 @@ final class @selfMinusEqualExpressionInstructionAST : @semanticInstructionAST {
       )
     //--- Check assignment type compatibility
       checkAssignmentTypeWithImplicitGetterCall (
-        selfAvailable.type,
-        expression.mResultType,
+        !targetType: selfAvailable.type,
+        !sourceType: expression.mResultType,
         self.mInstructionLocation,
         !?expression
       )
@@ -337,8 +494,8 @@ final class @selfMulEqualExpressionInstructionAST : @semanticInstructionAST {
       )
     //--- Check assignment type compatibility
       checkAssignmentTypeWithImplicitGetterCall (
-        selfAvailable.type,
-        expression.mResultType,
+        !targetType: selfAvailable.type,
+        !sourceType: expression.mResultType,
         self.mInstructionLocation,
         !?expression
       )

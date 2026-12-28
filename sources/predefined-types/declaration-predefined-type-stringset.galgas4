@@ -2,7 +2,7 @@
 //
 //  Generate predefined types
 //
-//  Copyright (C) 2010, ..., 2025 Pierre Molinaro.
+//  Copyright (C) 2010, ..., 2026 Pierre Molinaro.
 //
 //  MIT License
 //
@@ -42,17 +42,11 @@ final class @stringsetPredefinedTypeAST : @predefinedTypeAST {
     )
     let initializerFromStringArray = @initializerDescriptionAST (
       !args: [
-        @("stringArray".nowhere, makeArrayTypeLName ("string".nowhere), "inStringArray".nowhere, false, true)
+        @("array".nowhere, makeArrayTypeLName ("string".nowhere), "inArray".nowhere, false, true)
       ],
       !hasCompilerArg: false
     )
-    let initializerFromLStringArray = @initializerDescriptionAST (
-      !args: [
-        @("lstringArray".nowhere, "[lstring]".nowhere, "inLStringArray".nowhere, false, true)
-      ],
-      !hasCompilerArg: false
-    )
-    result = [defaultInitializer, initializerFromString, initializerFromStringArray, initializerFromLStringArray]
+    result = [defaultInitializer, initializerFromString, initializerFromStringArray]
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

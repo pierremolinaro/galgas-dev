@@ -375,14 +375,14 @@ override proc @openedSliceExpressionAST.analyzeSemanticExpression
   )
 //--- Check operator availability
   checkAssignmentTypeWithImplicitGetterCall (
-    inAnalysisContext.predefinedTypes.mUIntType,
-    leftExpression.mResultType,
+    !targetType: inAnalysisContext.predefinedTypes.mUIntType,
+    !sourceType: leftExpression.mResultType,
     leftExpression.mLocation,
     !?leftExpression
   )
   checkAssignmentTypeWithImplicitGetterCall (
-    inAnalysisContext.predefinedTypes.mUIntType,
-    rightExpression.mResultType,
+    !targetType: inAnalysisContext.predefinedTypes.mUIntType,
+    !sourceType: rightExpression.mResultType,
     rightExpression.mLocation,
     !?rightExpression
   )

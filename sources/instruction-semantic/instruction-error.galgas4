@@ -179,8 +179,8 @@ proc analyzeErrorOrWarningInstruction (let @lstring inUsefulnessCallerEntityName
   )
 //--- Check type
   checkAssignmentTypeWithImplicitGetterCall (
-    inAnalysisContext.predefinedTypes.mLocationType,
-    outLocationExpression.mResultType,
+    !targetType: inAnalysisContext.predefinedTypes.mLocationType,
+    !sourceType: outLocationExpression.mResultType,
     inErrorLocation,
     !?outLocationExpression
   )

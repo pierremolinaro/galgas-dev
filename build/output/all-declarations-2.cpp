@@ -58,21 +58,6 @@ GGS_string GGS_headerKind::getter_description (UNUSED_LOCATION_ARGS) const {
   return GGS_string (s) ;
 }
 
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_headerKind::objectCompare (const GGS_headerKind & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    if (mEnumerationValue < inOperand.mEnumerationValue) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (mEnumerationValue > inOperand.mEnumerationValue) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
 
 
 //--------------------------------------------------------------------------------------------------

@@ -319,8 +319,8 @@ final class @opAssignExpressionInstructionAST : @semanticInstructionAST {
       
     end
   //--- Analyze source expression
-    self.mExpression.analyzeSemanticExpression
-      (!usefulnessCallerEntityName: inUsefulnessCallerEntityName,
+    self.mExpression.analyzeSemanticExpression (
+      !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
       !?ioUsefulEntitiesGraph,
       !inferenceType: targetType,
       inAnalysisContext,
@@ -329,7 +329,7 @@ final class @opAssignExpressionInstructionAST : @semanticInstructionAST {
       ?@semanticExpressionForGeneration expression
     )
   //--- Check assignment type compatibility
-    checkAssignmentTypeWithImplicitGetterCall (targetType, expression.mResultType, self.mInstructionLocation, !?expression)
+    checkAssignmentTypeWithImplicitGetterCall (!targetType: targetType, !sourceType: expression.mResultType, self.mInstructionLocation, !?expression)
   //--- Generate instruction
     ioInstructionListForGeneration ++= @opAssignInstructionForGeneration (
       self.mInstructionLocation,
@@ -391,8 +391,8 @@ final class @plusPlusEqualElementInstructionAST : @semanticInstructionAST {
         spoil targetType, targetVariableCppName, nameForCheckingFormalParameterUsing
       end
     else
-      !?ioVariableMap.searchForReadWriteAccess
-        (self.mReceiverName,
+      !?ioVariableMap.searchForReadWriteAccess (
+        self.mReceiverName,
         ?targetType,
         ?targetVariableCppName,
         ?nameForCheckingFormalParameterUsing
@@ -427,8 +427,8 @@ final class @plusPlusEqualElementInstructionAST : @semanticInstructionAST {
     )
   //--- Check assignment type compatibility
     checkAssignmentTypeWithImplicitGetterCall (
-      rightExpressionType,
-      expression.mResultType,
+      !targetType: rightExpressionType,
+      !sourceType: expression.mResultType,
       self.mInstructionLocation,
       !?expression
     )

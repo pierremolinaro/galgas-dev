@@ -163,8 +163,8 @@ final class @outputActualParameterAST : @actualParameterAST {
       )
     //--- Check effective expression type against formal argument type
       checkAssignmentTypeWithImplicitGetterCall (
-        inFormalArgumentType,
-        expression.mResultType,
+        !targetType: inFormalArgumentType,
+        !sourceType: expression.mResultType,
         self.mEndOfExpressionLocation,
         !?expression
       )
@@ -342,8 +342,8 @@ final class @outputInputJokerParameterAST : @actualParameterAST {
    )
 //--- Check assignment type compatibility
   checkAssignmentTypeWithImplicitGetterCall (
-    inFormalArgumentType,
-    expressionGeneration.mResultType,
+    !targetType: inFormalArgumentType,
+    !sourceType: expressionGeneration.mResultType,
     self.mActualSelector.location,
     !?expressionGeneration
   )

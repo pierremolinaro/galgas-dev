@@ -1625,15 +1625,15 @@ class GGS_string function_gCompilerCppName (Compiler * inCompiler
                                             COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Routine checkAssignmentTypeWithImplicitGetterCall???&
+//   Routine checkAssignmentTypeWithImplicitGetterCall?targetType?sourceType?&
 //--------------------------------------------------------------------------------------------------
 
-void routine_checkAssignmentTypeWithImplicitGetterCall_3F__3F__3F__26_ (const class GGS_unifiedTypeMapEntry constinArgument0,
-                                                                        const class GGS_unifiedTypeMapEntry constinArgument1,
-                                                                        const class GGS_location constinArgument2,
-                                                                        class GGS_semanticExpressionForGeneration & ioArgument3,
-                                                                        Compiler * inCompiler
-                                                                        COMMA_LOCATION_ARGS) ;
+void routine_checkAssignmentTypeWithImplicitGetterCall_3F_targetType_3F_sourceType_3F__26_ (const class GGS_unifiedTypeMapEntry constinArgument0,
+                                                                                            const class GGS_unifiedTypeMapEntry constinArgument1,
+                                                                                            const class GGS_location constinArgument2,
+                                                                                            class GGS_semanticExpressionForGeneration & ioArgument3,
+                                                                                            Compiler * inCompiler
+                                                                                            COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [enumConstant] array

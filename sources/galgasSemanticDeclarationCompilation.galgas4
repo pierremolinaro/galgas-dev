@@ -286,7 +286,7 @@ private proc generateManyHeaders (let @string inProductDirectory,
         end
       end
     //--- Header 1
-      if declaration.headerKind != @headerKind.noHeader then
+      if not (declaration.headerKind is noHeader) then
         var headerString = "#pragma once\n"
         headerString += "//" + @string (!repeating: "-", !count: 118) + "\n\n"
         headerString += "#include \"all-predefined-types.h\"\n\n"
@@ -295,7 +295,7 @@ private proc generateManyHeaders (let @string inProductDirectory,
         headerString += "\n"
         headerString += "//" + @string (!repeating: "-", !count: 118) + "\n\n"
         let headerFileName = declaration.getImplementationCppFileName
-           + if declaration.headerKind == @headerKind.twoHeaders then "-1" else "" end
+           + if declaration.headerKind is twoHeaders then "-1" else "" end
         headerInclusionList1 ++= headerFileName
         ioAllProductFileSet ++= headerFileName + ".h"
         ioToolHeaderFileList ++= headerFileName + ".h"
@@ -306,7 +306,7 @@ private proc generateManyHeaders (let @string inProductDirectory,
         )
       end
     //--- Header 2
-      if declaration.headerKind == @headerKind.twoHeaders then
+      if declaration.headerKind is twoHeaders then
         var headerString = "#ifndef " + declaration.getImplementationCppFileName.identifierRepresentation + "_DEFINED\n"
         headerString += "#define " + declaration.getImplementationCppFileName.identifierRepresentation + "_DEFINED\n\n"
         headerString += "//" + @string (!repeating: "-", !count: 118) + "\n\n"
@@ -491,13 +491,12 @@ private proc generateFewImplementationFiles (let @unifiedTypeMap inUnifiedTypeMa
 
 //--------------------------------------------------------------------------------------------------
 
-private proc generateFewImplementationFilesWithFewHeaders
-  (let @unifiedTypeMap inUnifiedTypeMap,
-  let @string inProductDirectory,
-  let [@semanticDeclarationForGeneration] inSemanticDeclarationSortedListForGeneration,
-  ?![@string] ioToolProductFileList,
-  ?!@stringset ioAllProductFileSet,
-  ?![@string] ioToolHeaderFileList) {
+private proc generateFewImplementationFilesWithFewHeaders (@unifiedTypeMap inUnifiedTypeMap,
+                                                           @string inProductDirectory,
+                                                           [@semanticDeclarationForGeneration] inSemanticDeclarationSortedListForGeneration,
+                                                           ?![@string] ioToolProductFileList,
+                                                           ?!@stringset ioAllProductFileSet,
+                                                           ?![@string] ioToolHeaderFileList) {
   var @headerCompositionMap headerCompositionMap = @()
   for declaration in inSemanticDeclarationSortedListForGeneration do
     if not declaration.isPredefined then
@@ -505,17 +504,17 @@ private proc generateFewImplementationFilesWithFewHeaders
       declaration.appendDeclaration1 (!?inclusionSet1, ?let @string headerString1)
       var @stringset inclusionSet2 = @()
       declaration.appendDeclaration2 (inProductDirectory, !?inclusionSet2, ?let @string headerString2)
-      if declaration.headerKind != .noHeader then
-        let headerFileName = declaration.getImplementationCppFileName + if declaration.headerKind == .twoHeaders then "-1" else "" end
-        !?headerCompositionMap.insertKey
-          (headerFileName.nowhere,
+      if not (declaration.headerKind is noHeader) then
+        let headerFileName = declaration.getImplementationCppFileName + if declaration.headerKind is twoHeaders then "-1" else "" end
+        !?headerCompositionMap.insertKey (
+          headerFileName.nowhere,
           inclusionSet1,
           headerString1
         )
       end
-      if declaration.headerKind == .twoHeaders then
-        !?headerCompositionMap.insertKey
-          (declaration.getImplementationCppFileName.nowhere,
+      if declaration.headerKind is twoHeaders then
+        !?headerCompositionMap.insertKey (
+          declaration.getImplementationCppFileName.nowhere,
           inclusionSet2 | @stringset [declaration.getImplementationCppFileName + "-1"],
           headerString2
         )
@@ -531,15 +530,17 @@ private proc generateFewImplementationFilesWithFewHeaders
   for declaration in inSemanticDeclarationSortedListForGeneration do
     if not declaration.isPredefined then
       if not declaration.isPredefined then
-        if declaration.headerKind == .twoHeaders then
+        switch declaration.headerKind
+        case twoHeaders :
           buildHeader (headerCompositionMap, headerFileName, declaration.getImplementationCppFileName +"-1", !?headerRepartitionMap, !?headerString)
           buildHeader (headerCompositionMap, headerFileName, declaration.getImplementationCppFileName, !?headerRepartitionMap, !?headerString)
-        elsif declaration.headerKind == .oneHeader then
+        case oneHeader :
           buildHeader (headerCompositionMap, headerFileName, declaration.getImplementationCppFileName, !?headerRepartitionMap, !?headerString)
+        case noHeader :
         end
       end
       declaration.appendSpecificImplementation (inUnifiedTypeMap, !?inclusionSet, ?let @string code)
-      for (key) in inclusionSet do
+      for key in inclusionSet do
         buildHeader (headerCompositionMap, headerFileName, key, !?headerRepartitionMap, !?headerString)
       end
       implementationString += code
@@ -550,9 +551,6 @@ private proc generateFewImplementationFilesWithFewHeaders
         for str in inclusionSet do
           cppHeader += "#include \"" + str + ".h\"\n"
         end
-//        let cppHeader = filewrapper [semanticFileGenerationTemplate.semanticFileImplementation :
-//          inclusionSet.stringArray
-//        ]
         let fileName = "all-declarations-" + fileIdx + ".cpp"
         ioToolProductFileList = [fileName] + ioToolProductFileList
         ioAllProductFileSet ++= fileName
