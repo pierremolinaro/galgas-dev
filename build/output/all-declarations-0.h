@@ -2217,18 +2217,27 @@ void extensionMethod_enterFixItListInSemanticContext (const class GGS__5B_fixitE
                                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @unifiedTypeMap map
+//   Abstract extension proc @semanticExpressionAST.enterExpressionInSemanticContext
+//--------------------------------------------------------------------------------------------------
+
+void callExtensionMethod_enterExpressionInSemanticContext (class cPtr_semanticExpressionAST * inObject,
+                                                           class GGS_unifiedTypeMap & io_ioTypeMap,
+                                                           Compiler * inCompiler
+                                                           COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @internalTypeMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
 
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator_unifiedTypeMap final {
+class DownEnumerator_internalTypeMap final {
 
-  public: DownEnumerator_unifiedTypeMap (const class GGS_unifiedTypeMap & inMap) ;
+  public: DownEnumerator_internalTypeMap (const class GGS_internalTypeMap & inMap) ;
 
-  public: ~ DownEnumerator_unifiedTypeMap (void) = default ;
+  public: ~ DownEnumerator_internalTypeMap (void) = default ;
 
   public: inline bool hasCurrentObject (void) const { return mIndex >= 0 ; }
 
@@ -2238,21 +2247,21 @@ class DownEnumerator_unifiedTypeMap final {
 
   public: class GGS_unifiedTypeMapElementClass current_mElement (LOCATION_ARGS) const ;
 
-  public: class GGS_unifiedTypeMap_2E_element current (LOCATION_ARGS) const ;
+  public: class GGS_internalTypeMap_2E_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_unifiedTypeMap_2E_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_internalTypeMap_2E_element>> mInfoArray ;
   private: int32_t mIndex ;
 
-  private: DownEnumerator_unifiedTypeMap (const DownEnumerator_unifiedTypeMap &) = delete ;
-  private: DownEnumerator_unifiedTypeMap & operator = (const DownEnumerator_unifiedTypeMap &) = delete ;
+  private: DownEnumerator_internalTypeMap (const DownEnumerator_internalTypeMap &) = delete ;
+  private: DownEnumerator_internalTypeMap & operator = (const DownEnumerator_internalTypeMap &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class UpEnumerator_unifiedTypeMap final {
-  public: UpEnumerator_unifiedTypeMap (const class GGS_unifiedTypeMap & inMap)  ;
+class UpEnumerator_internalTypeMap final {
+  public: UpEnumerator_internalTypeMap (const class GGS_internalTypeMap & inMap)  ;
 
-  public: ~ UpEnumerator_unifiedTypeMap (void) = default ;
+  public: ~ UpEnumerator_internalTypeMap (void) = default ;
 
   public: inline bool hasCurrentObject (void) const { return mIndex < mInfoArray.count () ; }
 
@@ -2262,31 +2271,31 @@ class UpEnumerator_unifiedTypeMap final {
 
   public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
   public: class GGS_unifiedTypeMapElementClass current_mElement (LOCATION_ARGS) const ;
-  public: class GGS_unifiedTypeMap_2E_element current (LOCATION_ARGS) const ;
+  public: class GGS_internalTypeMap_2E_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_unifiedTypeMap_2E_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_internalTypeMap_2E_element>> mInfoArray ;
   private: int32_t mIndex ;
 
-  private: UpEnumerator_unifiedTypeMap (const UpEnumerator_unifiedTypeMap &) = delete ;
-  private: UpEnumerator_unifiedTypeMap & operator = (const UpEnumerator_unifiedTypeMap &) = delete ;
+  private: UpEnumerator_internalTypeMap (const UpEnumerator_internalTypeMap &) = delete ;
+  private: UpEnumerator_internalTypeMap & operator = (const UpEnumerator_internalTypeMap &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_unifiedTypeMap final {
+class GGS_internalTypeMap final {
 
 //--- Private property
-  private: OptionalSharedRef <GenericMapRoot <GGS_unifiedTypeMap_2E_element>> mSharedRoot ;
+  private: OptionalSharedRef <GenericMapRoot <GGS_internalTypeMap_2E_element>> mSharedRoot ;
 
 //--- Default constructor
-  public: GGS_unifiedTypeMap (void) ;
+  public: GGS_internalTypeMap (void) ;
 
 //--- Destructor
-  public: ~ GGS_unifiedTypeMap (void) ;
+  public: ~ GGS_internalTypeMap (void) ;
 
 //--- Handle copy
-  public: GGS_unifiedTypeMap (const GGS_unifiedTypeMap & inSource) ;
-  public: GGS_unifiedTypeMap & operator = (const GGS_unifiedTypeMap & inSource) ;
+  public: GGS_internalTypeMap (const GGS_internalTypeMap & inSource) ;
+  public: GGS_internalTypeMap & operator = (const GGS_internalTypeMap & inSource) ;
 
 //--- Build
   protected: void build (LOCATION_ARGS) ;
@@ -2300,20 +2309,20 @@ class GGS_unifiedTypeMap final {
 
 
 //--- performInsert
-  protected: void performInsert (const class GGS_unifiedTypeMap_2E_element & inElement,
+  protected: void performInsert (const class GGS_internalTypeMap_2E_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
 //--- infoForKey
-  protected: const SharedGenericPtrWithValueSemantics <GGS_unifiedTypeMap_2E_element> infoForKey (const String & inKey) const ;
+  protected: const SharedGenericPtrWithValueSemantics <GGS_internalTypeMap_2E_element> infoForKey (const String & inKey) const ;
 
 //--- Count
   public: int32_t count (void) const ;
 
 //--- sortedInfoArray
-  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_unifiedTypeMap_2E_element>> sortedInfoArray (void) const ;
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_internalTypeMap_2E_element>> sortedInfoArray (void) const ;
 
 //--- findNearestKey
   protected: void findNearestKey (const String & inKey,
@@ -2322,7 +2331,7 @@ class GGS_unifiedTypeMap final {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_unifiedTypeMap init (LOCATION_ARGS) ;
+  public: static GGS_internalTypeMap init (LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
   public: GGS_string getter_description (LOCATION_ARGS) const ;
@@ -2360,27 +2369,77 @@ class GGS_unifiedTypeMap final {
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_unifiedTypeMap_2E_element_3F_ readSubscript__3F_ (const class GGS_string & in0,
-                                                                      Compiler * inCompiler
-                                                                      COMMA_LOCATION_ARGS) const ;
+  public: class GGS_internalTypeMap_2E_element_3F_ readSubscript__3F_ (const class GGS_string & in0,
+                                                                       Compiler * inCompiler
+                                                                       COMMA_LOCATION_ARGS) const ;
 
 
 
 //--------------------------------- Write subcripts
 //--------------------------------- Friend
-  friend class UpEnumerator_unifiedTypeMap ;
-  friend class DownEnumerator_unifiedTypeMap ;
+  friend class UpEnumerator_internalTypeMap ;
+  friend class DownEnumerator_internalTypeMap ;
 
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension proc @semanticExpressionAST.enterExpressionInSemanticContext
+// Phase 1: @unifiedTypeMap struct
 //--------------------------------------------------------------------------------------------------
 
-void callExtensionMethod_enterExpressionInSemanticContext (class cPtr_semanticExpressionAST * inObject,
-                                                           class GGS_unifiedTypeMap & io_ioTypeMap,
-                                                           Compiler * inCompiler
-                                                           COMMA_LOCATION_ARGS) ;
+class GGS_unifiedTypeMap final {
+//--------------------------------- Properties
+  public: GGS_internalTypeMap mProperty_mMap ;
+  public: inline GGS_internalTypeMap readProperty_mMap (void) const {
+    return mProperty_mMap ;
+  }
+
+//--------------------------------- Accessors
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
+
+//--------------------------------- Default constructor
+  public: GGS_unifiedTypeMap (void) ;
+
+//--------------------------------- Property setters
+  public: inline void setter_setMMap (const GGS_internalTypeMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mMap = inValue ;
+  }
+
+//--------------------------------- Set initialized properties
+  private: void setInitializedProperties (Compiler * inCompiler) ;
+
+//--------------------------------- Native constructor
+  public: GGS_unifiedTypeMap (const GGS_internalTypeMap & in_mMap) ;
+
+//--------------------------------- Copy constructor
+  public: GGS_unifiedTypeMap (const GGS_unifiedTypeMap & inSource) ;
+
+//--------------------------------- Assignment operator
+  public: GGS_unifiedTypeMap & operator = (const GGS_unifiedTypeMap & inSource) ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_unifiedTypeMap init (Compiler * inCompiler
+                                          COMMA_LOCATION_ARGS) ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+} ;
 
 //--------------------------------------------------------------------------------------------------
 //   enum @fixitElementForGeneration (with associated values)

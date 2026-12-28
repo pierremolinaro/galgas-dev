@@ -185,6 +185,7 @@ final class @optionSetDeclarationAST : @semanticDeclarationAST {
       !isFinal: true,
       !superType: .null,
       !typeKind: .valueType,
+      !enumConstantMap: @(),
       !supportArrayLiteral: false,
       !allTypedPropertyList: @(),
       !propertyMap: @(),

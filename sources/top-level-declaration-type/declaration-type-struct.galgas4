@@ -200,6 +200,7 @@ final class @structDeclarationAST : @semanticDeclarationAST {
       !isFinal: true,
       !superType: .null,
       !typeKind: .structType,
+      !enumConstantMap: @(),
       !supportArrayLiteral: false,
       !allTypedPropertyList: typedPropertyList,
       !propertyMap: propertyMap,

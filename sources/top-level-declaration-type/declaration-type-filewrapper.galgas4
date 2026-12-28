@@ -216,6 +216,7 @@ final class @filewrapperDeclarationAST : @semanticDeclarationAST {
       !isFinal: true,
       !superType: .null,
       !typeKind: .nameSpaceType,
+      !enumConstantMap: @(),
       !supportArrayLiteral: false,
       !allTypedPropertyList: [],
       !propertyMap: @(),

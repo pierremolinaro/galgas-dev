@@ -29,6 +29,7 @@ struct @unifiedTypeDefinition {
   public let @bool isFinal #initArgLabel // true if not class
   public let @unifiedTypeMapEntry superType #initArgLabel
   public let @typeKindEnum typeKind #initArgLabel
+  public let @constantIndexMap enumConstantMap #initArgLabel
   public let @bool supportArrayLiteral #initArgLabel
   public let [@typedProperty] allTypedPropertyList #initArgLabel
   public let @propertyMap propertyMap #initArgLabel // struct, class

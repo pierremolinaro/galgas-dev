@@ -173,6 +173,7 @@ abstract class @predefinedTypeAST : @semanticDeclarationAST {
       !isFinal: true,
       !superType: .null,
       !typeKind: self.typeKind,
+      !enumConstantMap: @(),
       !supportArrayLiteral: self.supportsCollectionValue,
       !allTypedPropertyList: @(),
       !propertyMap: @(),

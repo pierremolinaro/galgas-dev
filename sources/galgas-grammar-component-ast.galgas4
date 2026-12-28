@@ -482,7 +482,7 @@ private proc emitClassGraphFile (let @string inDotDocumentFilePath,
   var document = "digraph G {\n"
   document += "  rankdir=LR ;\n"
   document += "  node [shape=record fontname=helvetica style=rounded] ;\n"
-  for type in inTypeMap do
+  for type in inTypeMap.mMap do
     switch type.mElement.mDefinition
     case unsolved :
     case solved (@unifiedTypeDefinition definition) :

@@ -25,15 +25,21 @@
 //! @unifiedTypeMap
 //--------------------------------------------------------------------------------------------------
 
-map @unifiedTypeMap {
+map @internalTypeMap {
   private var @unifiedTypeMapElementClass mElement
   #insertSetter internalInsertKey #errorMessage "the '%K' key is already declared in %L"
+}
+
+//--------------------------------------------------------------------------------------------------
+
+struct @unifiedTypeMap {
+  private(set) var @internalTypeMap mMap = @()
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   func unsolvedEntryList () -> [@lstring] {
     result = @()
-    for (lkey, mElement) in self do
+    for (lkey, mElement) in self.mMap do
       if mElement.mDefinition is unsolved then
         result ++= lkey
       end
@@ -45,11 +51,11 @@ map @unifiedTypeMap {
   mutating proc makeEntry (let @lstring inLKey, !@unifiedTypeMapEntry outEntry) {
     if inLKey.string == "" then
       outEntry = .null
-    elsif let node = self [inLKey] then
+    elsif let node = self.mMap [inLKey] then
       outEntry = .element (!weakElement: node.mElement)
     else
       let newElement = @unifiedTypeMapElementClass (.unsolved)
-      !?self.internalInsertKey (inLKey, newElement)
+      !?self.mMap.internalInsertKey (inLKey, newElement)
       outEntry = .element (!weakElement: newElement)
     end
   }
@@ -59,11 +65,11 @@ map @unifiedTypeMap {
   mutating proc makeEntryFromString (let @string inKey, !@unifiedTypeMapEntry outEntry) {
     if inKey == "" then
       outEntry = .null
-    elsif let node = self [inKey] then
+    elsif let node = self.mMap [inKey] then
       outEntry = .element (!weakElement: node.mElement)
     else
       let newElement = @unifiedTypeMapElementClass (.unsolved)
-      !?self.internalInsertKey (@(inKey, .nowhere), newElement)
+      !?self.mMap.internalInsertKey (@(inKey, .nowhere), newElement)
       outEntry = .element (!weakElement: newElement)
     end
   }
@@ -73,7 +79,7 @@ map @unifiedTypeMap {
   func typeMapEntryForLKey (?let @lstring inLKey) -> @unifiedTypeMapEntry {
     if inLKey.string == "" then
       result = .null
-    elsif let node = self [inLKey] then
+    elsif let node = self.mMap [inLKey] then
       result = .element (!weakElement: node.mElement)
     else
       error inLKey : "there is no '@" + inLKey + "' type" spoil result
@@ -82,20 +88,8 @@ map @unifiedTypeMap {
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func typeMapEntryOrNullForLKey (?let @lstring inLKey) -> @unifiedTypeMapEntry {
-    if inLKey.string == "" then
-      result = .null
-    elsif let node = self [inLKey] then
-      result = .element (!weakElement: node.mElement)
-    else
-      result = .null
-    end
-  }
-
-  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
   mutating proc insertType (let @lstring inTypeName, let @unifiedTypeDefinition inTypeDefinition) {
-    if let node = self [inTypeName] then
+    if let node = self.mMap [inTypeName] then
       switch node.mElement.mDefinition
       case solved (*) :
         error inTypeName : "type already defined"
@@ -105,14 +99,14 @@ map @unifiedTypeMap {
       end
     else
       let newElement = @unifiedTypeMapElementClass (.solved (!definition: inTypeDefinition))
-      !?self.internalInsertKey (inTypeName, newElement)
+      !?self.mMap.internalInsertKey (inTypeName, newElement)
     end
   }
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   func typeDefinition (?let @lstring inLKey) -> @unifiedTypeDefinition {
-    if let node = self [inLKey] then
+    if let node = self.mMap [inLKey] then
       switch node.mElement.mDefinition
       case solved (definition) :
         result = definition
@@ -127,7 +121,7 @@ map @unifiedTypeMap {
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   mutating proc removeAll () {
-    for (*, entry) in self do
+    for (*, entry) in self.mMap do
       entry.clear ()
     end
   }

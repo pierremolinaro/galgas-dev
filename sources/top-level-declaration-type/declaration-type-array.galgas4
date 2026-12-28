@@ -227,6 +227,7 @@ final class @arrayTypeDeclarationAST : @semanticDeclarationAST {
       !isFinal: true,
       !superType: .null,
       !typeKind: .valueType,
+      !enumConstantMap: @(),
       !supportArrayLiteral: true,
       !allTypedPropertyList: @(),
       !propertyMap: @(),

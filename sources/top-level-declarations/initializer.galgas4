@@ -116,7 +116,6 @@ final class @initializerAST : @semanticDeclarationAST {
       self.mTypeName,
       self.mFormalParameterList.initializerSignature
     )
-    println ("semanticAnalysis " + nameForUsefulness.string)
     !?ioUsefulEntitiesGraph.addNode (nameForUsefulness, nameForUsefulness)
   //--- Self type
     let @unifiedTypeMapEntry selfType = ioTypeMap.typeMapEntryForLKey (self.mTypeName)

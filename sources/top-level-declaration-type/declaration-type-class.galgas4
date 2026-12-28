@@ -321,6 +321,7 @@ final class @classDeclarationAST : @semanticDeclarationAST {
       !isFinal: self.mIsFinal,
       !superType: superClassType,
       !typeKind: .classType,
+      !enumConstantMap: @(),
       !supportArrayLiteral: false,
       !allTypedPropertyList: allTypedAttributeList,
       !propertyMap: attributeMap,

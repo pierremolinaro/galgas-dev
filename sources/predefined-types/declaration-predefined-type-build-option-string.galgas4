@@ -97,6 +97,7 @@ final class @buildOptionInvocationStringDeclarationAST : @semanticDeclarationAST
       !isFinal: true,
       !superType: .null,
       !typeKind: .nameSpaceType,
+      !enumConstantMap: @(),
       !supportArrayLiteral: false,
       !allTypedPropertyList: @(),
       !propertyMap: @(),

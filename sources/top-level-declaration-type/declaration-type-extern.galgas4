@@ -354,6 +354,7 @@ final class @externTypeDeclarationAST : @semanticDeclarationAST {
       !isFinal: true,
       !superType: .null,
       !typeKind: .valueType,
+      !enumConstantMap: @(),
       !supportArrayLiteral: false,
       !allTypedPropertyList: @(),
       !propertyMap: @(),

@@ -232,6 +232,7 @@ final class @sortedArrayTypeDeclarationAST : @semanticDeclarationAST {
       !isFinal: true,
       !superType: .null,
       !typeKind: .valueType,
+      !enumConstantMap: @(),
       !supportArrayLiteral: true,
       !allTypedPropertyList: @(),
       !propertyMap: @(),
