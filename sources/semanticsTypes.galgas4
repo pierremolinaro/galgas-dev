@@ -33,18 +33,30 @@ struct @functionSignatureElement {
   public let @bool isConstant
 }
 
-func [@functionSignatureElement].initializerSignature () -> @string {
-  result = "init"
-  for parameter in self do
-    result += "!" + parameter.mFormalSelector
-  end
-}
+//--------------------------------------------------------------------------------------------------
 
-func [@functionSignatureElement].subcriptSignature () -> @string {
-  result = ""
-  for parameter in self do
-    result += "?" + parameter.mFormalSelector
-  end
+extension [@functionSignatureElement] {
+
+   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  func initializerSignature () -> @string {
+    result = "init"
+    for parameter in self do
+      result += "!" + parameter.mFormalSelector
+    end
+  }
+
+   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  func subcriptSignature () -> @string {
+    result = ""
+    for parameter in self do
+      result += "?" + parameter.mFormalSelector
+    end
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
 }
 
 //--------------------------------------------------------------------------------------------------

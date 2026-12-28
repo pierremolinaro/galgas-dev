@@ -263,7 +263,7 @@ proc performGalgas3ProjectGlobalCheckings (?!@unifiedTypeMap ioTypeMap,
 //----- Build descendant type list map
 // For every type, a list of its directed descendants is associated
   var @descendantClassListMap descendantClassListMap = @()
-  for type in ioTypeMap.mMap do
+  for type in ioTypeMap.mMapEx do
      let superType = type.mElement.definition.superType
      if superType != .null then
        !?descendantClassListMap.insertKey (

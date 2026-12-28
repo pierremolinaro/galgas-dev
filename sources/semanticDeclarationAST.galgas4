@@ -20,7 +20,13 @@
 //--------------------------------------------------------------------------------------------------
 
 abstract class @semanticDeclarationAST {
+
   protected let @bool isPredefined #initArgLabel
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  proc declareType (?!@unifiedTypeMap _ioTypeMap) {
+  }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

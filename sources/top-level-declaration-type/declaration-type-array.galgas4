@@ -38,6 +38,21 @@ final class @arrayTypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  override proc declareType (?!@unifiedTypeMap ioTypeMap) {
+    !?ioTypeMap.declareNewType (
+      !typeName: self.arrayTypeName,
+      !isPredefined: self.isPredefined,
+      !isConcrete: true, // false if abstract class
+      !isFinal: true, // true if not class
+      !typeKind: .valueType,
+      !generateHeaderInSeparateFile: false, // Significant only for classes
+      !headerFileName: "array-" + self.arrayTypeName.string.fileNameRepresentation,
+      !headerKind: .oneHeader
+    )
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
   override func keyRepresentation () ->@string {
     result = "array [@" + self.arrayTypeName + "]"
   }

@@ -233,6 +233,21 @@ final class @externTypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  override proc declareType (?!@unifiedTypeMap ioTypeMap) {
+    !?ioTypeMap.declareNewType (
+      !typeName: self.mExternTypeName,
+      !isPredefined: self.isPredefined,
+      !isConcrete: true, // false if abstract class
+      !isFinal: true, // true if not class
+      !typeKind: .valueType,
+      !generateHeaderInSeparateFile: false, // Significant only for classes
+      !headerFileName: "externtype-" + self.mExternTypeName.string.fileNameRepresentation,
+      !headerKind: .oneHeader
+    )
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
   override proc enterDeclarationInGraph
     (?!@semanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
     ?!@equatableExtensionMap _ioEquatableExtensionMap,

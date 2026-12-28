@@ -10,6 +10,103 @@
 
 
 //--------------------------------------------------------------------------------------------------
+// Phase 1: @localConstantDeclarationWithAssignmentAST reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_localConstantDeclarationWithAssignmentAST : public GGS_semanticInstructionAST {
+//--------------------------------- Default constructor
+  public: GGS_localConstantDeclarationWithAssignmentAST (void) ;
+
+//--------------------------------- Constructor from pointer
+  public: GGS_localConstantDeclarationWithAssignmentAST (const class cPtr_localConstantDeclarationWithAssignmentAST * inSourcePtr) ;
+
+//--------------------------------- Property access
+  public: class GGS_lstring readProperty_mVariableName (void) const ;
+
+  public: class GGS_semanticExpressionAST readProperty_mSourceExpression (void) const ;
+
+
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_localConstantDeclarationWithAssignmentAST init_21__21__21_ (const class GGS_location & inOperand0,
+                                                                                 const class GGS_lstring & inOperand1,
+                                                                                 const class GGS_semanticExpressionAST & inOperand2,
+                                                                                 Compiler * inCompiler
+                                                                                 COMMA_LOCATION_ARGS) ;
+
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_localConstantDeclarationWithAssignmentAST & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 2: pointer class for @localConstantDeclarationWithAssignmentAST class
+//--------------------------------------------------------------------------------------------------
+
+class cPtr_localConstantDeclarationWithAssignmentAST : public cPtr_semanticInstructionAST {
+
+//--------------------------------- Initializers
+  public: void localConstantDeclarationWithAssignmentAST_init_21__21__21_ (const class GGS_location & inOperand0,
+                                                                           const class GGS_lstring & inOperand1,
+                                                                           const class GGS_semanticExpressionAST & inOperand2,
+                                                                           Compiler * inCompiler) ;
+
+
+//--- Extension proc analyzeSemanticInstruction
+  public: virtual void method_analyzeSemanticInstruction (const class GGS_lstring arg_inUsefulnessCallerEntityName,
+           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_analysisContext arg_inAnalysisContext,
+           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS__5B_semanticInstructionForGeneration_5D_ & arg_ioInstructionListForGeneration,
+           class GGS_localVarManager & arg_ioVariableMap,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc enterInstructionInSemanticContext
+  public: virtual void method_enterInstructionInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+
+//--- Properties
+  public: GGS_lstring mProperty_mVariableName ;
+  public: GGS_semanticExpressionAST mProperty_mSourceExpression ;
+
+
+//--- Default constructor
+  public: cPtr_localConstantDeclarationWithAssignmentAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+
+//--- Constructor
+  public: cPtr_localConstantDeclarationWithAssignmentAST (const GGS_location & in_mInstructionLocation,
+                                                          const GGS_lstring & in_mVariableName,
+                                                          const GGS_semanticExpressionAST & in_mSourceExpression,
+                                                          Compiler * inCompiler
+                                                          COMMA_LOCATION_ARGS) ;
+
+//--- Duplication
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+
+//--- Description
+  public: virtual const char * internalDescription (void) const override { return "@localConstantDeclarationWithAssignmentAST" ; }
+
+
+
+} ;
+
+
+//--------------------------------------------------------------------------------------------------
 // Phase 1: @dropInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
@@ -846,6 +943,143 @@ class cGrammar_projectComponentGrammar : public cParser_projectComponentSyntax {
 } ;
 
 //--------------------------------------------------------------------------------------------------
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: type? optional
+//--------------------------------------------------------------------------------------------------
+
+class GGS_type_3F_ {
+//--------------------------------- Private property
+  private: GGS_type mValue ;
+  private: OptionalState mState ;
+
+//--------------------------------- Default constructor
+  public: GGS_type_3F_ (void) ;
+
+//--------------------------------- Constructor from unwrapped type
+  public: GGS_type_3F_ (const GGS_type & inSource) ;
+
+//--------------------------------- nil initializer
+  public: static GGS_type_3F_ init_nil (void) ;
+
+  public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
+
+  public: bool isValuated (void) const ;
+  public: inline GGS_type unwrappedValue (void) const {
+    return mValue ;
+  }
+
+//--------------------------------- GALGAS read only properties
+  public: inline GGS_bool readProperty_isNil (void) const {
+    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
+  }
+
+  public: inline GGS_bool readProperty_isSome (void) const {
+    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
+  }
+
+  
+//--- Methods that every type should implement
+  public: bool isValid (void) const ;
+  
+  public: void drop (void) ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_type_3F_ & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 2: pointer class for @type class
+//--------------------------------------------------------------------------------------------------
+
+class cPtr_type : public AbstractStrongPtrClass {
+
+//--------------------------------- Initializers
+  public: void type_init_21_typeName_21_isPredefined_21_isConcrete_21_isFinal_21_typeKind_21_generateHeaderInSeparateFile_21_headerFileName_21_headerKind (const class GGS_lstring & inOperand0,
+                                                                                                                                                           const class GGS_bool & inOperand1,
+                                                                                                                                                           const class GGS_bool & inOperand2,
+                                                                                                                                                           const class GGS_bool & inOperand3,
+                                                                                                                                                           const class GGS_typeKindEnum & inOperand4,
+                                                                                                                                                           const class GGS_bool & inOperand5,
+                                                                                                                                                           const class GGS_string & inOperand6,
+                                                                                                                                                           const class GGS_headerKind & inOperand7,
+                                                                                                                                                           Compiler * inCompiler) ;
+
+
+
+//--- Properties
+  public: GGS_lstring mProperty_typeName ;
+  public: GGS_bool mProperty_isPredefined ;
+  public: GGS_bool mProperty_isConcrete ;
+  public: GGS_bool mProperty_isFinal ;
+  public: GGS_type_3F_ mProperty_superType ;
+  public: GGS_typeKindEnum mProperty_typeKind ;
+  public: GGS_constantIndexMap mProperty_enumConstantMap ;
+  public: GGS_bool mProperty_supportArrayLiteral ;
+  public: GGS__5B_typedProperty_5D_ mProperty_allTypedPropertyList ;
+  public: GGS_propertyMap mProperty_propertyMap ;
+  public: GGS__5B_typedProperty_5D_ mProperty_currentTypedPropertyList ;
+  public: GGS_initializerMap mProperty_initializerMap ;
+  public: GGS_classFunctionMap mProperty_classFunctionMap ;
+  public: GGS_getterMap mProperty_getterMap ;
+  public: GGS_setterMap mProperty_setterMap ;
+  public: GGS_instanceMethodMap mProperty_instanceMethodMap ;
+  public: GGS_classMethodMap mProperty_classMethodMap ;
+  public: GGS_type_3F_ mProperty_unwrappedType ;
+  public: GGS_readSubscriptMap mProperty_readSubscriptMap ;
+  public: GGS_writeSubscriptMap mProperty_writeSubscriptMap ;
+  public: GGS__5B_enumerationDescriptor_5D_ mProperty_enumerationDescriptorList ;
+  public: GGS_typeFeatures mProperty_features ;
+  public: GGS_bool mProperty_generateHeaderInSeparateFile ;
+  public: GGS_type_3F_ mProperty_typeForEnumeratedElement ;
+  public: GGS_string mProperty_headerFileName ;
+  public: GGS_headerKind mProperty_headerKind ;
+
+
+//--- Default constructor
+  public: cPtr_type (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+
+//--- Constructor
+  public: cPtr_type (const GGS_lstring & in_typeName,
+                     const GGS_bool & in_isPredefined,
+                     const GGS_bool & in_isConcrete,
+                     const GGS_bool & in_isFinal,
+                     const GGS_typeKindEnum & in_typeKind,
+                     const GGS_bool & in_generateHeaderInSeparateFile,
+                     const GGS_string & in_headerFileName,
+                     const GGS_headerKind & in_headerKind,
+                     Compiler * inCompiler
+                     COMMA_LOCATION_ARGS) ;
+
+//--- Duplication
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+
+//--- Description
+  public: virtual const char * internalDescription (void) const override { return "@type" ; }
+
+
+
+} ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @syntaxDeclarationForGeneration reference class

@@ -72,6 +72,21 @@ final class @sortedArrayTypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  override proc declareType (?!@unifiedTypeMap ioTypeMap) {
+    !?ioTypeMap.declareNewType (
+      !typeName: self.sortedArrayTypeName,
+      !isPredefined: self.isPredefined,
+      !isConcrete: true, // false if abstract class
+      !isFinal: true, // true if not class
+      !typeKind: .valueType,
+      !generateHeaderInSeparateFile: false, // Significant only for classes
+      !headerFileName: "array-" + self.sortedArrayTypeName.string.fileNameRepresentation,
+      !headerKind: .oneHeader
+    )
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
   override proc enterDeclarationInGraph (
                     ?!@semanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
                     ?!@equatableExtensionMap _ioEquatableExtensionMap,

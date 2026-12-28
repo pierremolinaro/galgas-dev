@@ -277,12 +277,20 @@ void extensionMethod_checkAutomatonStates (const class GGS_localVarManager inObj
                                            COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Routine println?
+//   Extension mutating proc @unifiedTypeMap.declareNewType
 //--------------------------------------------------------------------------------------------------
 
-void routine_println_3F_ (const class GGS_string constinArgument0,
-                          Compiler * inCompiler
-                          COMMA_LOCATION_ARGS) ;
+void extensionSetter_declareNewType (class GGS_unifiedTypeMap & ioObject,
+                                     const class GGS_lstring constin_inTypeName,
+                                     const class GGS_bool constin_isPredefined,
+                                     const class GGS_bool constin_isConcrete,
+                                     const class GGS_bool constin_isFinal,
+                                     const class GGS_typeKindEnum constin_typeKind,
+                                     const class GGS_bool constin_generateHeaderInSeparateFile,
+                                     const class GGS_string constin_headerFileName,
+                                     const class GGS_headerKind constin_headerKind,
+                                     Compiler * inCompiler
+                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //   Routine print?

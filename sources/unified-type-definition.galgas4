@@ -22,6 +22,45 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
+class @type {
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  public let @lstring typeName #initArgLabel
+  public let @bool isPredefined #initArgLabel
+  public let @bool isConcrete #initArgLabel // false if abstract class
+  public let @bool isFinal #initArgLabel // true if not class
+  public var @type? superType = nil
+  public let @typeKindEnum typeKind #initArgLabel
+  public var @constantIndexMap enumConstantMap = @()
+  public var @bool supportArrayLiteral = false
+  public var [@typedProperty] allTypedPropertyList = []
+  public var @propertyMap propertyMap = @() // struct, class
+  public var [@typedProperty] currentTypedPropertyList = @()
+  public var @initializerMap initializerMap = @()
+  public var @classFunctionMap classFunctionMap = @()
+  public var @getterMap getterMap = @()
+  public var @setterMap setterMap = @()
+  public var @instanceMethodMap instanceMethodMap = @()
+  public var @classMethodMap classMethodMap = @()
+  public var @type? unwrappedType = nil // nil if not optional
+  public var @readSubscriptMap readSubscriptMap = @() // Read access
+  public var @writeSubscriptMap writeSubscriptMap = @() // Write access
+  public var [@enumerationDescriptor] enumerationDescriptorList = [] // Empty List if cannot be enumerated
+  public var @typeFeatures features = @()
+  public let @bool generateHeaderInSeparateFile #initArgLabel // Significant only for classes
+  public var @type? typeForEnumeratedElement = nil
+  public let @string headerFileName #initArgLabel // Name of C++ header file that contains type declaration
+  public let @headerKind headerKind #initArgLabel
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
+
+//--------------------------------------------------------------------------------------------------
+
 struct @unifiedTypeDefinition {
   public let @lstring typeName #initArgLabel
   public let @bool isPredefined #initArgLabel

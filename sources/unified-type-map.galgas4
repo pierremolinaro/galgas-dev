@@ -25,21 +25,43 @@
 //! @unifiedTypeMap
 //--------------------------------------------------------------------------------------------------
 
-map @internalTypeMap {
-  private var @unifiedTypeMapElementClass mElement
-  #insertSetter internalInsertKey #errorMessage "the '%K' key is already declared in %L"
-}
-
-//--------------------------------------------------------------------------------------------------
-
 struct @unifiedTypeMap {
   private(set) var @internalTypeMap mMap = @()
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  mutating proc declareNewType (?typeName: @lstring inTypeName,
+                                ?isPredefined: @bool isPredefined,
+                                ?isConcrete: @bool isConcrete, // false if abstract class
+                                ?isFinal: @bool isFinal, // true if not class
+                                ?typeKind: @typeKindEnum typeKind,
+                                ?generateHeaderInSeparateFile: @bool generateHeaderInSeparateFile, // Significant only for classes
+                                ?headerFileName: @string headerFileName, // Name of C++ header file that contains type declaration
+                                ?headerKind: @headerKind headerKind) {
+    let t = @type (
+      !typeName: inTypeName,
+      !isPredefined: isPredefined,
+      !isConcrete: isConcrete,
+      !isFinal: isFinal, // true if not class
+      !typeKind: typeKind,
+      !generateHeaderInSeparateFile: generateHeaderInSeparateFile, // Significant only for classes
+      !headerFileName: headerFileName, // Name of C++ header file that contains type declaration
+      !headerKind: headerKind
+    )   
+    !?self.mMap.internalInsertType (inTypeName, t)
+  }
+
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  //! ANCIENNE IMPLÉMENTATION
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  private(set) var @internalTypeMapEx mMapEx = @()
+
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
   func unsolvedEntryList () -> [@lstring] {
     result = @()
-    for (lkey, mElement) in self.mMap do
+    for (lkey, mElement) in self.mMapEx do
       if mElement.mDefinition is unsolved then
         result ++= lkey
       end
@@ -51,11 +73,11 @@ struct @unifiedTypeMap {
   mutating proc makeEntry (let @lstring inLKey, !@unifiedTypeMapEntry outEntry) {
     if inLKey.string == "" then
       outEntry = .null
-    elsif let node = self.mMap [inLKey] then
+    elsif let node = self.mMapEx [inLKey] then
       outEntry = .element (!weakElement: node.mElement)
     else
       let newElement = @unifiedTypeMapElementClass (.unsolved)
-      !?self.mMap.internalInsertKey (inLKey, newElement)
+      !?self.mMapEx.internalInsertKey (inLKey, newElement)
       outEntry = .element (!weakElement: newElement)
     end
   }
@@ -65,11 +87,11 @@ struct @unifiedTypeMap {
   mutating proc makeEntryFromString (let @string inKey, !@unifiedTypeMapEntry outEntry) {
     if inKey == "" then
       outEntry = .null
-    elsif let node = self.mMap [inKey] then
+    elsif let node = self.mMapEx [inKey] then
       outEntry = .element (!weakElement: node.mElement)
     else
       let newElement = @unifiedTypeMapElementClass (.unsolved)
-      !?self.mMap.internalInsertKey (@(inKey, .nowhere), newElement)
+      !?self.mMapEx.internalInsertKey (@(inKey, .nowhere), newElement)
       outEntry = .element (!weakElement: newElement)
     end
   }
@@ -79,7 +101,7 @@ struct @unifiedTypeMap {
   func typeMapEntryForLKey (?let @lstring inLKey) -> @unifiedTypeMapEntry {
     if inLKey.string == "" then
       result = .null
-    elsif let node = self.mMap [inLKey] then
+    elsif let node = self.mMapEx [inLKey] then
       result = .element (!weakElement: node.mElement)
     else
       error inLKey : "there is no '@" + inLKey + "' type" spoil result
@@ -89,7 +111,7 @@ struct @unifiedTypeMap {
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   mutating proc insertType (let @lstring inTypeName, let @unifiedTypeDefinition inTypeDefinition) {
-    if let node = self.mMap [inTypeName] then
+    if let node = self.mMapEx [inTypeName] then
       switch node.mElement.mDefinition
       case solved (*) :
         error inTypeName : "type already defined"
@@ -99,14 +121,14 @@ struct @unifiedTypeMap {
       end
     else
       let newElement = @unifiedTypeMapElementClass (.solved (!definition: inTypeDefinition))
-      !?self.mMap.internalInsertKey (inTypeName, newElement)
+      !?self.mMapEx.internalInsertKey (inTypeName, newElement)
     end
   }
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   func typeDefinition (?let @lstring inLKey) -> @unifiedTypeDefinition {
-    if let node = self.mMap [inLKey] then
+    if let node = self.mMapEx [inLKey] then
       switch node.mElement.mDefinition
       case solved (definition) :
         result = definition
@@ -121,13 +143,28 @@ struct @unifiedTypeMap {
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   mutating proc removeAll () {
-    for (*, entry) in self.mMap do
+    println ("Types : " + self.mMapEx.count + " -- " + self.mMap.count)
+    for (*, entry) in self.mMapEx do
       entry.clear ()
     end
   }
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+}
+
+//--------------------------------------------------------------------------------------------------
+
+map @internalTypeMapEx {
+  private var @unifiedTypeMapElementClass mElement
+  #insertSetter internalInsertKey #errorMessage "the '%K' key is already declared in %L"
+}
+
+//--------------------------------------------------------------------------------------------------
+
+map @internalTypeMap {
+  private var @type mType
+  #insertSetter internalInsertType #errorMessage "the '%K' key is already declared in %L"
 }
 
 //--------------------------------------------------------------------------------------------------

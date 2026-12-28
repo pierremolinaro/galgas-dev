@@ -2136,6 +2136,339 @@ void extensionSetter_combineManagerWith (GGS_currentVarManager & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
+
+GGS_unifiedTypeMap::GGS_unifiedTypeMap (void) :
+mProperty_mMap (),
+mProperty_mMapEx () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_unifiedTypeMap::GGS_unifiedTypeMap (const GGS_unifiedTypeMap & inSource) :
+mProperty_mMap (inSource.mProperty_mMap),
+mProperty_mMapEx (inSource.mProperty_mMapEx) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_unifiedTypeMap & GGS_unifiedTypeMap::operator = (const GGS_unifiedTypeMap & inSource) {
+  mProperty_mMap = inSource.mProperty_mMap ;
+  mProperty_mMapEx = inSource.mProperty_mMapEx ;
+  return *this ;
+}
+
+//---Synthetized initializer -----------------------------------------------------------------------
+
+GGS_unifiedTypeMap GGS_unifiedTypeMap::init (Compiler * inCompiler
+                                             COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_unifiedTypeMap result ;
+  result.setInitializedProperties (inCompiler) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_unifiedTypeMap::setInitializedProperties (Compiler * /* inCompiler */) {
+  mProperty_mMap = GGS_internalTypeMap::init (HERE) ;
+  mProperty_mMapEx = GGS_internalTypeMapEx::init (HERE) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_unifiedTypeMap::GGS_unifiedTypeMap (const GGS_internalTypeMap & inOperand0,
+                                        const GGS_internalTypeMapEx & inOperand1) :
+mProperty_mMap (inOperand0),
+mProperty_mMapEx (inOperand1) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool GGS_unifiedTypeMap::isValid (void) const {
+  return mProperty_mMap.isValid () && mProperty_mMapEx.isValid () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_unifiedTypeMap::drop (void) {
+  mProperty_mMap.drop () ;
+  mProperty_mMapEx.drop () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_unifiedTypeMap::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@unifiedTypeMap" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//  Extension Getter @unifiedTypeMap.unsolvedEntryList
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_lstring_5D_ extensionGetter_unsolvedEntryList (const GGS_unifiedTypeMap & inObject,
+                                                       Compiler * /* inCompiler */
+                                                       COMMA_UNUSED_LOCATION_ARGS) {
+  GGS__5B_lstring_5D_ result ; // Returned variable
+  result = GGS__5B_lstring_5D_::init (HERE) ;
+  const GGS_unifiedTypeMap temp_0 = inObject ;
+  UpEnumerator_internalTypeMapEx enumerator_3331 (temp_0.readProperty_mMapEx ()) ;
+  while (enumerator_3331.hasCurrentObject ()) {
+    GalgasBool test_1 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_1) {
+      test_1 = enumerator_3331.current_mElement (HERE).readProperty_mDefinition ().is (GGS_typeDefinition::Enumeration::enum_unsolved).boolEnum () ;
+      if (GalgasBool::boolTrue == test_1) {
+        result.plusPlusAssignOperation (enumerator_3331.current_lkey (HERE)  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 66)) ;
+      }
+    }
+    enumerator_3331.gotoNextObject () ;
+  }
+//---
+  return result ;
+}
+
+
+
+//--------------------------------------------------------------------------------------------------
+//   Extension proc @unifiedTypeMap.makeEntry
+//--------------------------------------------------------------------------------------------------
+
+void extensionSetter_makeEntry (GGS_unifiedTypeMap & ioObject,
+                                const GGS_lstring constinArgument_inLKey,
+                                GGS_unifiedTypeMapEntry & outArgument_outEntry,
+                                Compiler * inCompiler
+                                COMMA_UNUSED_LOCATION_ARGS) {
+  outArgument_outEntry.drop () ; // Release 'out' argument
+  GalgasBool test_0 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_0) {
+    test_0 = GGS_bool (ComparisonKind::equal, constinArgument_inLKey.readProperty_string ().objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
+    if (GalgasBool::boolTrue == test_0) {
+      outArgument_outEntry = GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("unified-type-map.galgas4", 75)) ;
+    }
+  }
+  if (GalgasBool::boolFalse == test_0) {
+    GalgasBool test_1 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_1) {
+      const GGS_unifiedTypeMap temp_2 = ioObject ;
+      const GGS_internalTypeMapEx_2E_element var_node_3705 = temp_2.readProperty_mMapEx ().readSubscript__3F_ (constinArgument_inLKey.readProperty_string (), inCompiler COMMA_HERE).unwrappedValue () ;
+      if (!temp_2.readProperty_mMapEx ().readSubscript__3F_ (constinArgument_inLKey.readProperty_string (), inCompiler COMMA_HERE).isValuated ()) {
+        test_1 = GalgasBool::boolFalse ;
+      }
+      if (GalgasBool::boolTrue == test_1) {
+        outArgument_outEntry = GGS_unifiedTypeMapEntry::class_func_element (var_node_3705.readProperty_mElement ()  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 77)) ;
+      }
+    }
+    if (GalgasBool::boolFalse == test_1) {
+      GGS_unifiedTypeMapElementClass var_newElement_3813 = GGS_unifiedTypeMapElementClass::init_21_ (GGS_typeDefinition::class_func_unsolved (SOURCE_FILE ("unified-type-map.galgas4", 79)), inCompiler COMMA_HERE) ;
+      {
+      ioObject.mProperty_mMapEx.setter_internalInsertKey (constinArgument_inLKey, var_newElement_3813, inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 80)) ;
+      }
+      outArgument_outEntry = GGS_unifiedTypeMapEntry::class_func_element (var_newElement_3813  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 81)) ;
+    }
+  }
+}
+
+
+//--------------------------------------------------------------------------------------------------
+//   Extension proc @unifiedTypeMap.makeEntryFromString
+//--------------------------------------------------------------------------------------------------
+
+void extensionSetter_makeEntryFromString (GGS_unifiedTypeMap & ioObject,
+                                          const GGS_string constinArgument_inKey,
+                                          GGS_unifiedTypeMapEntry & outArgument_outEntry,
+                                          Compiler * inCompiler
+                                          COMMA_UNUSED_LOCATION_ARGS) {
+  outArgument_outEntry.drop () ; // Release 'out' argument
+  GalgasBool test_0 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_0) {
+    test_0 = GGS_bool (ComparisonKind::equal, constinArgument_inKey.objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
+    if (GalgasBool::boolTrue == test_0) {
+      outArgument_outEntry = GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("unified-type-map.galgas4", 89)) ;
+    }
+  }
+  if (GalgasBool::boolFalse == test_0) {
+    GalgasBool test_1 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_1) {
+      const GGS_unifiedTypeMap temp_2 = ioObject ;
+      const GGS_internalTypeMapEx_2E_element var_node_4243 = temp_2.readProperty_mMapEx ().readSubscript__3F_ (constinArgument_inKey, inCompiler COMMA_HERE).unwrappedValue () ;
+      if (!temp_2.readProperty_mMapEx ().readSubscript__3F_ (constinArgument_inKey, inCompiler COMMA_HERE).isValuated ()) {
+        test_1 = GalgasBool::boolFalse ;
+      }
+      if (GalgasBool::boolTrue == test_1) {
+        outArgument_outEntry = GGS_unifiedTypeMapEntry::class_func_element (var_node_4243.readProperty_mElement ()  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 91)) ;
+      }
+    }
+    if (GalgasBool::boolFalse == test_1) {
+      GGS_unifiedTypeMapElementClass var_newElement_4350 = GGS_unifiedTypeMapElementClass::init_21_ (GGS_typeDefinition::class_func_unsolved (SOURCE_FILE ("unified-type-map.galgas4", 93)), inCompiler COMMA_HERE) ;
+      {
+      ioObject.mProperty_mMapEx.setter_internalInsertKey (GGS_lstring::init_21__21_ (constinArgument_inKey, GGS_location::class_func_nowhere (SOURCE_FILE ("unified-type-map.galgas4", 94)), inCompiler COMMA_HERE), var_newElement_4350, inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 94)) ;
+      }
+      outArgument_outEntry = GGS_unifiedTypeMapEntry::class_func_element (var_newElement_4350  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 95)) ;
+    }
+  }
+}
+
+
+//--------------------------------------------------------------------------------------------------
+//  Extension Getter @unifiedTypeMap.typeMapEntryForLKey
+//--------------------------------------------------------------------------------------------------
+
+GGS_unifiedTypeMapEntry extensionGetter_typeMapEntryForLKey (const GGS_unifiedTypeMap & inObject,
+                                                             const GGS_lstring & constinArgument_inLKey,
+                                                             Compiler * inCompiler
+                                                             COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_unifiedTypeMapEntry result ; // Returned variable
+  GalgasBool test_0 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_0) {
+    test_0 = GGS_bool (ComparisonKind::equal, constinArgument_inLKey.readProperty_string ().objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
+    if (GalgasBool::boolTrue == test_0) {
+      result = GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("unified-type-map.galgas4", 103)) ;
+    }
+  }
+  if (GalgasBool::boolFalse == test_0) {
+    GalgasBool test_1 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_1) {
+      const GGS_unifiedTypeMap temp_2 = inObject ;
+      const GGS_internalTypeMapEx_2E_element var_node_4784 = temp_2.readProperty_mMapEx ().readSubscript__3F_ (constinArgument_inLKey.readProperty_string (), inCompiler COMMA_HERE).unwrappedValue () ;
+      if (!temp_2.readProperty_mMapEx ().readSubscript__3F_ (constinArgument_inLKey.readProperty_string (), inCompiler COMMA_HERE).isValuated ()) {
+        test_1 = GalgasBool::boolFalse ;
+      }
+      if (GalgasBool::boolTrue == test_1) {
+        result = GGS_unifiedTypeMapEntry::class_func_element (var_node_4784.readProperty_mElement ()  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 105)) ;
+      }
+    }
+    if (GalgasBool::boolFalse == test_1) {
+      GenericArray <FixItDescription> fixItArray3 ;
+      inCompiler->emitSemanticError (constinArgument_inLKey.readProperty_location (), GGS_string ("there is no '@").add_operation (constinArgument_inLKey.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 107)).add_operation (GGS_string ("' type"), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 107)), fixItArray3  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 107)) ;
+      result.drop () ; // Release error dropped variable
+    }
+  }
+//---
+  return result ;
+}
+
+
+
+//--------------------------------------------------------------------------------------------------
+//   Extension proc @unifiedTypeMap.insertType
+//--------------------------------------------------------------------------------------------------
+
+void extensionSetter_insertType (GGS_unifiedTypeMap & ioObject,
+                                 const GGS_lstring constinArgument_inTypeName,
+                                 const GGS_unifiedTypeDefinition constinArgument_inTypeDefinition,
+                                 Compiler * inCompiler
+                                 COMMA_UNUSED_LOCATION_ARGS) {
+  GalgasBool test_0 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_0) {
+    const GGS_unifiedTypeMap temp_1 = ioObject ;
+    const GGS_internalTypeMapEx_2E_element var_node_5176 = temp_1.readProperty_mMapEx ().readSubscript__3F_ (constinArgument_inTypeName.readProperty_string (), inCompiler COMMA_HERE).unwrappedValue () ;
+    if (!temp_1.readProperty_mMapEx ().readSubscript__3F_ (constinArgument_inTypeName.readProperty_string (), inCompiler COMMA_HERE).isValuated ()) {
+      test_0 = GalgasBool::boolFalse ;
+    }
+    if (GalgasBool::boolTrue == test_0) {
+      switch (var_node_5176.readProperty_mElement ().readProperty_mDefinition ().enumValue ()) {
+      case GGS_typeDefinition::Enumeration::invalid:
+        break ;
+      case GGS_typeDefinition::Enumeration::enum_solved:
+        {
+          GGS_unifiedTypeDefinition extractedValue_5271__0 ;
+          var_node_5176.readProperty_mElement ().readProperty_mDefinition ().getAssociatedValuesFor_solved (extractedValue_5271__0) ;
+          GenericArray <FixItDescription> fixItArray2 ;
+          inCompiler->emitSemanticError (constinArgument_inTypeName.readProperty_location (), GGS_string ("type already defined"), fixItArray2  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 117)) ;
+        }
+        break ;
+      case GGS_typeDefinition::Enumeration::enum_unsolved:
+        {
+          GGS_unifiedTypeMapElementClass var_e_5360 = var_node_5176.readProperty_mElement () ;
+          var_e_5360.setProperty_mDefinition (GGS_typeDefinition::class_func_solved (constinArgument_inTypeDefinition  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 120))) ;
+        }
+        break ;
+      }
+    }
+  }
+  if (GalgasBool::boolFalse == test_0) {
+    GGS_unifiedTypeMapElementClass var_newElement_5471 = GGS_unifiedTypeMapElementClass::init_21_ (GGS_typeDefinition::class_func_solved (constinArgument_inTypeDefinition  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 123)), inCompiler COMMA_HERE) ;
+    {
+    ioObject.mProperty_mMapEx.setter_internalInsertKey (constinArgument_inTypeName, var_newElement_5471, inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 124)) ;
+    }
+  }
+}
+
+
+//--------------------------------------------------------------------------------------------------
+//  Extension Getter @unifiedTypeMap.typeDefinition
+//--------------------------------------------------------------------------------------------------
+
+GGS_unifiedTypeDefinition extensionGetter_typeDefinition (const GGS_unifiedTypeMap & inObject,
+                                                          const GGS_lstring & constinArgument_inLKey,
+                                                          Compiler * inCompiler
+                                                          COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_unifiedTypeDefinition result ; // Returned variable
+  GalgasBool test_0 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_0) {
+    const GGS_unifiedTypeMap temp_1 = inObject ;
+    const GGS_internalTypeMapEx_2E_element var_node_5815 = temp_1.readProperty_mMapEx ().readSubscript__3F_ (constinArgument_inLKey.readProperty_string (), inCompiler COMMA_HERE).unwrappedValue () ;
+    if (!temp_1.readProperty_mMapEx ().readSubscript__3F_ (constinArgument_inLKey.readProperty_string (), inCompiler COMMA_HERE).isValuated ()) {
+      test_0 = GalgasBool::boolFalse ;
+    }
+    if (GalgasBool::boolTrue == test_0) {
+      switch (var_node_5815.readProperty_mElement ().readProperty_mDefinition ().enumValue ()) {
+      case GGS_typeDefinition::Enumeration::invalid:
+        break ;
+      case GGS_typeDefinition::Enumeration::enum_solved:
+        {
+          GGS_unifiedTypeDefinition extractedValue_5906_definition_0 ;
+          var_node_5815.readProperty_mElement ().readProperty_mDefinition ().getAssociatedValuesFor_solved (extractedValue_5906_definition_0) ;
+          result = extractedValue_5906_definition_0 ;
+        }
+        break ;
+      case GGS_typeDefinition::Enumeration::enum_unsolved:
+        {
+          GenericArray <FixItDescription> fixItArray2 ;
+          inCompiler->emitSemanticError (constinArgument_inLKey.readProperty_location (), GGS_string ("unsolved type"), fixItArray2  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 136)) ;
+          result.drop () ; // Release error dropped variable
+        }
+        break ;
+      }
+    }
+  }
+  if (GalgasBool::boolFalse == test_0) {
+    GenericArray <FixItDescription> fixItArray3 ;
+    inCompiler->emitSemanticError (constinArgument_inLKey.readProperty_location (), GGS_string ("there is no '@").add_operation (constinArgument_inLKey.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 139)).add_operation (GGS_string ("' type"), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 139)), fixItArray3  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 139)) ;
+    result.drop () ; // Release error dropped variable
+  }
+//---
+  return result ;
+}
+
+
+
+//--------------------------------------------------------------------------------------------------
+//   Extension proc @unifiedTypeMap.removeAll
+//--------------------------------------------------------------------------------------------------
+
+void extensionSetter_removeAll (GGS_unifiedTypeMap & ioObject,
+                                Compiler * inCompiler
+                                COMMA_UNUSED_LOCATION_ARGS) {
+  {
+  const GGS_unifiedTypeMap temp_0 = ioObject ;
+  const GGS_unifiedTypeMap temp_1 = ioObject ;
+  routine_println_3F_ (GGS_string ("Types : ").add_operation (temp_0.readProperty_mMapEx ().getter_count (SOURCE_FILE ("unified-type-map.galgas4", 146)).getter_string (SOURCE_FILE ("unified-type-map.galgas4", 146)), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 146)).add_operation (GGS_string (" -- "), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 146)).add_operation (temp_1.readProperty_mMap ().getter_count (SOURCE_FILE ("unified-type-map.galgas4", 146)).getter_string (SOURCE_FILE ("unified-type-map.galgas4", 146)), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 146)), inCompiler  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 146)) ;
+  }
+  const GGS_unifiedTypeMap temp_2 = ioObject ;
+  UpEnumerator_internalTypeMapEx enumerator_6341 (temp_2.readProperty_mMapEx ()) ;
+  while (enumerator_6341.hasCurrentObject ()) {
+    callExtensionMethod_clear ((cPtr_unifiedTypeMapElementClass *) enumerator_6341.current_mElement (HERE).ptr (), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 148)) ;
+    enumerator_6341.gotoNextObject () ;
+  }
+}
+
+
+//--------------------------------------------------------------------------------------------------
 // @unifiedTypeMapElementClass reference class
 //--------------------------------------------------------------------------------------------------
 
@@ -2239,39 +2572,12 @@ AbstractStrongPtrClass * cPtr_unifiedTypeMapElementClass::duplicate (Compiler * 
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Extension Getter @unifiedTypeMap.unsolvedEntryList
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_lstring_5D_ extensionGetter_unsolvedEntryList (const GGS_unifiedTypeMap & inObject,
-                                                       Compiler * /* inCompiler */
-                                                       COMMA_UNUSED_LOCATION_ARGS) {
-  GGS__5B_lstring_5D_ result ; // Returned variable
-  result = GGS__5B_lstring_5D_::init (HERE) ;
-  const GGS_unifiedTypeMap temp_0 = inObject ;
-  UpEnumerator_internalTypeMap enumerator_2037 (temp_0.readProperty_mMap ()) ;
-  while (enumerator_2037.hasCurrentObject ()) {
-    GalgasBool test_1 = GalgasBool::boolTrue ;
-    if (GalgasBool::boolTrue == test_1) {
-      test_1 = enumerator_2037.current_mElement (HERE).readProperty_mDefinition ().is (GGS_typeDefinition::Enumeration::enum_unsolved).boolEnum () ;
-      if (GalgasBool::boolTrue == test_1) {
-        result.plusPlusAssignOperation (enumerator_2037.current_lkey (HERE)  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 44)) ;
-      }
-    }
-    enumerator_2037.gotoNextObject () ;
-  }
-//---
-  return result ;
-}
-
-
-
-//--------------------------------------------------------------------------------------------------
 //   Extension proc @unifiedTypeMapElementClass.clear
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_unifiedTypeMapElementClass::method_clear (Compiler * /* inCompiler */
                                                     COMMA_UNUSED_LOCATION_ARGS) {
-  this->mProperty_mDefinition = GGS_typeDefinition::class_func_unsolved (SOURCE_FILE ("unified-type-map.galgas4", 152)) ;
+  this->mProperty_mDefinition = GGS_typeDefinition::class_func_unsolved (SOURCE_FILE ("unified-type-map.galgas4", 189)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2299,15 +2605,15 @@ GGS_unifiedTypeDefinition cPtr_unifiedTypeMapElementClass::getter_definition (Co
   case GGS_typeDefinition::Enumeration::enum_unsolved:
     {
       GenericArray <FixItDescription> fixItArray1 ;
-      inCompiler->emitSemanticError (GGS_location::class_func_nowhere (SOURCE_FILE ("unified-type-map.galgas4", 160)), GGS_string ("unsolved type"), fixItArray1  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 160)) ;
+      inCompiler->emitSemanticError (GGS_location::class_func_nowhere (SOURCE_FILE ("unified-type-map.galgas4", 197)), GGS_string ("unsolved type"), fixItArray1  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 197)) ;
       result.drop () ; // Release error dropped variable
     }
     break ;
   case GGS_typeDefinition::Enumeration::enum_solved:
     {
-      GGS_unifiedTypeDefinition extractedValue_6175_definition_0 ;
-      temp_0.readProperty_mDefinition ().getAssociatedValuesFor_solved (extractedValue_6175_definition_0) ;
-      result = extractedValue_6175_definition_0 ;
+      GGS_unifiedTypeDefinition extractedValue_8075_definition_0 ;
+      temp_0.readProperty_mDefinition ().getAssociatedValuesFor_solved (extractedValue_8075_definition_0) ;
+      result = extractedValue_8075_definition_0 ;
     }
     break ;
   }
@@ -2619,10 +2925,10 @@ void extensionSetter_insertKey (GGS_syntaxExtensions & ioObject,
                                 Compiler * inCompiler
                                 COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_syntaxExtensions temp_0 = ioObject ;
-  GGS__5B_galgas_33_SyntaxExtensionAST_5D_ temp_1 = GGS__5B_galgas_33_SyntaxExtensionAST_5D_::init (SOURCE_FILE ("semanticsTypesForAST.galgas4", 41)) ;
-  GGS__5B_galgas_33_SyntaxExtensionAST_5D_ var_array_2187 = temp_0.readProperty_dictionary ().readSubscript__3F__3F_default (constinArgument_inKey, temp_1, inCompiler COMMA_HERE) ;
-  var_array_2187.plusPlusAssignOperation (GGS_galgas_33_SyntaxExtensionAST::init_21__21__21_ (constinArgument_inSyntaxComponentName, constinArgument_inNonterminalDeclarationList, constinArgument_inRuleList, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("semanticsTypesForAST.galgas4", 42)) ;
-  ioObject.mProperty_dictionary.writeSubscript__3F_ (constinArgument_inKey, var_array_2187, inCompiler COMMA_HERE) ; 
+  GGS__5B_galgas_33_SyntaxExtensionAST_5D_ temp_1 = GGS__5B_galgas_33_SyntaxExtensionAST_5D_::init (SOURCE_FILE ("semanticsTypesForAST.galgas4", 34)) ;
+  GGS__5B_galgas_33_SyntaxExtensionAST_5D_ var_array_1829 = temp_0.readProperty_dictionary ().readSubscript__3F__3F_default (constinArgument_inKey, temp_1, inCompiler COMMA_HERE) ;
+  var_array_1829.plusPlusAssignOperation (GGS_galgas_33_SyntaxExtensionAST::init_21__21__21_ (constinArgument_inSyntaxComponentName, constinArgument_inNonterminalDeclarationList, constinArgument_inRuleList, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("semanticsTypesForAST.galgas4", 35)) ;
+  ioObject.mProperty_dictionary.writeSubscript__3F_ (constinArgument_inKey, var_array_1829, inCompiler COMMA_HERE) ; 
 }
 
 
@@ -2695,14 +3001,14 @@ void extensionSetter_getOptionalTypeName (GGS_galgasDeclarationAST & ioObject,
                                           Compiler * inCompiler
                                           COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outOptionalTypeName.drop () ; // Release 'out' argument
-  outArgument_outOptionalTypeName = function_makeOptionalTypeLName (constinArgument_inTypeName, inCompiler COMMA_SOURCE_FILE ("semanticsTypesForAST.galgas4", 392)) ;
+  outArgument_outOptionalTypeName = function_makeOptionalTypeLName (constinArgument_inTypeName, inCompiler COMMA_SOURCE_FILE ("semanticsTypesForAST.galgas4", 368)) ;
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
     const GGS_galgasDeclarationAST temp_1 = ioObject ;
-    test_0 = temp_1.readProperty_implicitTypeDeclarationSet ().getter_contains (outArgument_outOptionalTypeName.readProperty_string () COMMA_SOURCE_FILE ("semanticsTypesForAST.galgas4", 393)).operator_not (SOURCE_FILE ("semanticsTypesForAST.galgas4", 393)).boolEnum () ;
+    test_0 = temp_1.readProperty_implicitTypeDeclarationSet ().getter_contains (outArgument_outOptionalTypeName.readProperty_string () COMMA_SOURCE_FILE ("semanticsTypesForAST.galgas4", 369)).operator_not (SOURCE_FILE ("semanticsTypesForAST.galgas4", 369)).boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
-      ioObject.mProperty_implicitTypeDeclarationSet.plusPlusAssignOperation (outArgument_outOptionalTypeName.readProperty_string ()  COMMA_SOURCE_FILE ("semanticsTypesForAST.galgas4", 394)) ;
-      ioObject.mProperty_mDeclarationList.plusPlusAssignOperation (GGS_optionalTypeDeclarationAST::init_21_isPredefined_21_optionalTypeName_21_unwrappedTypeName_21_isUsefull (constinArgument_inPredefined, outArgument_outOptionalTypeName, constinArgument_inTypeName, GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("semanticsTypesForAST.galgas4", 395)) ;
+      ioObject.mProperty_implicitTypeDeclarationSet.plusPlusAssignOperation (outArgument_outOptionalTypeName.readProperty_string ()  COMMA_SOURCE_FILE ("semanticsTypesForAST.galgas4", 370)) ;
+      ioObject.mProperty_mDeclarationList.plusPlusAssignOperation (GGS_optionalTypeDeclarationAST::init_21_isPredefined_21_optionalTypeName_21_unwrappedTypeName_21_isUsefull (constinArgument_inPredefined, outArgument_outOptionalTypeName, constinArgument_inTypeName, GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("semanticsTypesForAST.galgas4", 371)) ;
     }
   }
 }
@@ -4320,21 +4626,21 @@ GGS_string GGS_overrideKind_2E_selectOverrideNextBranches_3F_::getter_descriptio
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_internalTypeMap_2E_element::GGS_internalTypeMap_2E_element (void) :
+GGS_internalTypeMapEx_2E_element::GGS_internalTypeMapEx_2E_element (void) :
 mProperty_lkey (),
 mProperty_mElement () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_internalTypeMap_2E_element::GGS_internalTypeMap_2E_element (const GGS_internalTypeMap_2E_element & inSource) :
+GGS_internalTypeMapEx_2E_element::GGS_internalTypeMapEx_2E_element (const GGS_internalTypeMapEx_2E_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mElement (inSource.mProperty_mElement) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_internalTypeMap_2E_element & GGS_internalTypeMap_2E_element::operator = (const GGS_internalTypeMap_2E_element & inSource) {
+GGS_internalTypeMapEx_2E_element & GGS_internalTypeMapEx_2E_element::operator = (const GGS_internalTypeMapEx_2E_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mElement = inSource.mProperty_mElement ;
   return *this ;
@@ -4342,14 +4648,159 @@ GGS_internalTypeMap_2E_element & GGS_internalTypeMap_2E_element::operator = (con
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
+GGS_internalTypeMapEx_2E_element GGS_internalTypeMapEx_2E_element::init_21__21_ (const GGS_lstring & in_lkey,
+                                                                                 const GGS_unifiedTypeMapElementClass & in_mElement,
+                                                                                 Compiler * inCompiler
+                                                                                 COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_internalTypeMapEx_2E_element result ;
+  result.setInitializedProperties (inCompiler) ;
+  result.mProperty_lkey = in_lkey ;
+  result.mProperty_mElement = in_mElement ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_internalTypeMapEx_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_internalTypeMapEx_2E_element::GGS_internalTypeMapEx_2E_element (const GGS_lstring & inOperand0,
+                                                                    const GGS_unifiedTypeMapElementClass & inOperand1) :
+mProperty_lkey (inOperand0),
+mProperty_mElement (inOperand1) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool GGS_internalTypeMapEx_2E_element::isValid (void) const {
+  return mProperty_lkey.isValid () && mProperty_mElement.isValid () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_internalTypeMapEx_2E_element::drop (void) {
+  mProperty_lkey.drop () ;
+  mProperty_mElement.drop () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_internalTypeMapEx_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@internalTypeMapEx.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//Optional @internalTypeMapEx.element?
+//--------------------------------------------------------------------------------------------------
+
+GGS_internalTypeMapEx_2E_element_3F_::GGS_internalTypeMapEx_2E_element_3F_ (void) :
+mValue (),
+mState (OptionalState::invalid) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_internalTypeMapEx_2E_element_3F_::GGS_internalTypeMapEx_2E_element_3F_ (const GGS_internalTypeMapEx_2E_element & inSource) :
+mValue (inSource),
+mState (OptionalState::valuated) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_internalTypeMapEx_2E_element_3F_ GGS_internalTypeMapEx_2E_element_3F_::init_nil (void) {
+  GGS_internalTypeMapEx_2E_element_3F_ result ;
+  result.mState = OptionalState::isNil ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool GGS_internalTypeMapEx_2E_element_3F_::isValid (void) const {
+  bool result = false ;
+  switch (mState) {
+  case OptionalState::invalid :
+    break ;
+  case OptionalState::isNil :
+    result = true ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.isValid () ;
+    break ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool GGS_internalTypeMapEx_2E_element_3F_::isValuated (void) const {
+  return (mState == OptionalState::valuated) && mValue.isValid () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_internalTypeMapEx_2E_element_3F_::drop (void) {
+  mState = OptionalState::invalid ;
+  mValue = GGS_internalTypeMapEx_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_internalTypeMapEx_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_internalTypeMap_2E_element::GGS_internalTypeMap_2E_element (void) :
+mProperty_lkey (),
+mProperty_mType () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_internalTypeMap_2E_element::GGS_internalTypeMap_2E_element (const GGS_internalTypeMap_2E_element & inSource) :
+mProperty_lkey (inSource.mProperty_lkey),
+mProperty_mType (inSource.mProperty_mType) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_internalTypeMap_2E_element & GGS_internalTypeMap_2E_element::operator = (const GGS_internalTypeMap_2E_element & inSource) {
+  mProperty_lkey = inSource.mProperty_lkey ;
+  mProperty_mType = inSource.mProperty_mType ;
+  return *this ;
+}
+
+//---Synthetized initializer -----------------------------------------------------------------------
+
 GGS_internalTypeMap_2E_element GGS_internalTypeMap_2E_element::init_21__21_ (const GGS_lstring & in_lkey,
-                                                                             const GGS_unifiedTypeMapElementClass & in_mElement,
+                                                                             const GGS_type & in_mType,
                                                                              Compiler * inCompiler
                                                                              COMMA_UNUSED_LOCATION_ARGS) {
   GGS_internalTypeMap_2E_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
-  result.mProperty_mElement = in_mElement ;
+  result.mProperty_mType = in_mType ;
   return result ;
 }
 
@@ -4361,22 +4812,22 @@ void GGS_internalTypeMap_2E_element::setInitializedProperties (Compiler * /* inC
 //--------------------------------------------------------------------------------------------------
 
 GGS_internalTypeMap_2E_element::GGS_internalTypeMap_2E_element (const GGS_lstring & inOperand0,
-                                                                const GGS_unifiedTypeMapElementClass & inOperand1) :
+                                                                const GGS_type & inOperand1) :
 mProperty_lkey (inOperand0),
-mProperty_mElement (inOperand1) {
+mProperty_mType (inOperand1) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
 bool GGS_internalTypeMap_2E_element::isValid (void) const {
-  return mProperty_lkey.isValid () && mProperty_mElement.isValid () ;
+  return mProperty_lkey.isValid () && mProperty_mType.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 void GGS_internalTypeMap_2E_element::drop (void) {
   mProperty_lkey.drop () ;
-  mProperty_mElement.drop () ;
+  mProperty_mType.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -4448,143 +4899,6 @@ void GGS_internalTypeMap_2E_element_3F_::drop (void) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_internalTypeMap_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
-  switch (mState) {
-  case OptionalState::invalid :
-    result = GGS_string ("<not built>") ;
-    break ;
-  case OptionalState::isNil :
-    result = GGS_string ("<nil>") ;
-    break ;
-  case OptionalState::valuated :
-    result = mValue.getter_description (HERE) ;
-    break ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_typeDefinition_2E_solved::GGS_typeDefinition_2E_solved (void) :
-mProperty_definition () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_typeDefinition_2E_solved::GGS_typeDefinition_2E_solved (const GGS_typeDefinition_2E_solved & inSource) :
-mProperty_definition (inSource.mProperty_definition) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_typeDefinition_2E_solved & GGS_typeDefinition_2E_solved::operator = (const GGS_typeDefinition_2E_solved & inSource) {
-  mProperty_definition = inSource.mProperty_definition ;
-  return *this ;
-}
-
-//---Synthetized initializer -----------------------------------------------------------------------
-
-GGS_typeDefinition_2E_solved GGS_typeDefinition_2E_solved::init_21_ (const GGS_unifiedTypeDefinition & in_definition,
-                                                                     Compiler * inCompiler
-                                                                     COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_typeDefinition_2E_solved result ;
-  result.setInitializedProperties (inCompiler) ;
-  result.mProperty_definition = in_definition ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_typeDefinition_2E_solved::setInitializedProperties (Compiler * /* inCompiler */) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_typeDefinition_2E_solved::GGS_typeDefinition_2E_solved (const GGS_unifiedTypeDefinition & inOperand0) :
-mProperty_definition (inOperand0) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_typeDefinition_2E_solved::isValid (void) const {
-  return mProperty_definition.isValid () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_typeDefinition_2E_solved::drop (void) {
-  mProperty_definition.drop () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_typeDefinition_2E_solved::getter_description (UNUSED_LOCATION_ARGS) const {
-  String s ;
-  if (!isValid ()) {
-    s = "<not built>" ;
-  }else{
-    s = "@typeDefinition.solved" ;
-  }
-  return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @typeDefinition.solved?
-//--------------------------------------------------------------------------------------------------
-
-GGS_typeDefinition_2E_solved_3F_::GGS_typeDefinition_2E_solved_3F_ (void) :
-mValue (),
-mState (OptionalState::invalid) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_typeDefinition_2E_solved_3F_::GGS_typeDefinition_2E_solved_3F_ (const GGS_typeDefinition_2E_solved & inSource) :
-mValue (inSource),
-mState (OptionalState::valuated) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_typeDefinition_2E_solved_3F_ GGS_typeDefinition_2E_solved_3F_::init_nil (void) {
-  GGS_typeDefinition_2E_solved_3F_ result ;
-  result.mState = OptionalState::isNil ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_typeDefinition_2E_solved_3F_::isValid (void) const {
-  bool result = false ;
-  switch (mState) {
-  case OptionalState::invalid :
-    break ;
-  case OptionalState::isNil :
-    result = true ;
-    break ;
-  case OptionalState::valuated :
-    result = mValue.isValid () ;
-    break ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_typeDefinition_2E_solved_3F_::isValuated (void) const {
-  return (mState == OptionalState::valuated) && mValue.isValid () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_typeDefinition_2E_solved_3F_::drop (void) {
-  mState = OptionalState::invalid ;
-  mValue = GGS_typeDefinition_2E_solved () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_typeDefinition_2E_solved_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -4879,6 +5193,95 @@ AbstractStrongPtrClass * cPtr_superMethodCallInstructionAST::duplicate (Compiler
   AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_superMethodCallInstructionAST (mProperty_mInstructionLocation, mProperty_mMethodName, mProperty_mActualParameterList, inCompiler COMMA_THERE)) ;
   return ptr ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//Optional @type?
+//--------------------------------------------------------------------------------------------------
+
+GGS_type_3F_::GGS_type_3F_ (void) :
+mValue (),
+mState (OptionalState::invalid) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_type_3F_::GGS_type_3F_ (const GGS_type & inSource) :
+mValue (inSource),
+mState (OptionalState::valuated) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_type_3F_ GGS_type_3F_::init_nil (void) {
+  GGS_type_3F_ result ;
+  result.mState = OptionalState::isNil ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool GGS_type_3F_::isValid (void) const {
+  bool result = false ;
+  switch (mState) {
+  case OptionalState::invalid :
+    break ;
+  case OptionalState::isNil :
+    result = true ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.isValid () ;
+    break ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool GGS_type_3F_::isValuated (void) const {
+  return (mState == OptionalState::valuated) && mValue.isValid () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_type_3F_::drop (void) {
+  mState = OptionalState::invalid ;
+  mValue = GGS_type () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_type_3F_::objectCompare (const GGS_type_3F_ & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    if (mState < inOperand.mState) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (mState > inOperand.mState) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else if (mState == OptionalState::valuated) {
+      result = mValue.objectCompare (inOperand.mValue) ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_type_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------

@@ -900,6 +900,10 @@ class cPtr_arrayTypeDeclarationAST : public cPtr_semanticDeclarationAST {
   public: virtual void method_addAssociatedElement (class GGS_galgasDeclarationAST & arg__ioDeclarations,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
+//--- Extension proc declareType
+  public: virtual void method_declareType (class GGS_unifiedTypeMap & arg__ioTypeMap,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
 //--- Extension proc enterDeclarationInGraph
   public: virtual void method_enterDeclarationInGraph (class GGS_semanticTypePrecedenceGraph & arg_ioSemanticTypePrecedenceGraph,
            class GGS_equatableExtensionMap & arg_ioEquatableExtensionMap,
@@ -1121,6 +1125,10 @@ class cPtr_dictionaryDeclarationAST : public cPtr_semanticDeclarationAST {
 
 //--- Extension proc addAssociatedElement
   public: virtual void method_addAssociatedElement (class GGS_galgasDeclarationAST & arg__ioDeclarations,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc declareType
+  public: virtual void method_declareType (class GGS_unifiedTypeMap & arg__ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc enterDeclarationInGraph
@@ -1422,6 +1430,10 @@ class cPtr_structDeclarationAST : public cPtr_semanticDeclarationAST {
 
 //--- Extension func keyRepresentation
   public: virtual class GGS_string getter_keyRepresentation (Compiler * COMMA_LOCATION_ARGS) const override ;
+
+//--- Extension proc declareType
+  public: virtual void method_declareType (class GGS_unifiedTypeMap & arg__ioTypeMap,
+           Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc enterDeclarationInGraph
   public: virtual void method_enterDeclarationInGraph (class GGS_semanticTypePrecedenceGraph & arg_ioSemanticTypePrecedenceGraph,
@@ -2435,6 +2447,10 @@ class cPtr_enumDeclarationAST : public cPtr_semanticDeclarationAST {
   public: virtual void method_addAssociatedElement (class GGS_galgasDeclarationAST & arg__ioDeclarations,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
+//--- Extension proc declareType
+  public: virtual void method_declareType (class GGS_unifiedTypeMap & arg__ioTypeMap,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
 //--- Extension proc enterDeclarationInGraph
   public: virtual void method_enterDeclarationInGraph (class GGS_semanticTypePrecedenceGraph & arg_ioSemanticTypePrecedenceGraph,
            class GGS_equatableExtensionMap & arg_ioEquatableExtensionMap,
@@ -2655,6 +2671,10 @@ class cPtr_optionSetDeclarationAST : public cPtr_semanticDeclarationAST {
 
 //--- Extension func keyRepresentation
   public: virtual class GGS_string getter_keyRepresentation (Compiler * COMMA_LOCATION_ARGS) const override ;
+
+//--- Extension proc declareType
+  public: virtual void method_declareType (class GGS_unifiedTypeMap & arg__ioTypeMap,
+           Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc enterDeclarationInGraph
   public: virtual void method_enterDeclarationInGraph (class GGS_semanticTypePrecedenceGraph & arg_ioSemanticTypePrecedenceGraph,
@@ -3125,6 +3145,10 @@ class cPtr_graphDeclarationAST : public cPtr_semanticDeclarationAST {
 //--- Extension func keyRepresentation
   public: virtual class GGS_string getter_keyRepresentation (Compiler * COMMA_LOCATION_ARGS) const override ;
 
+//--- Extension proc declareType
+  public: virtual void method_declareType (class GGS_unifiedTypeMap & arg__ioTypeMap,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
 //--- Extension proc enterDeclarationInGraph
   public: virtual void method_enterDeclarationInGraph (class GGS_semanticTypePrecedenceGraph & arg_ioSemanticTypePrecedenceGraph,
            class GGS_equatableExtensionMap & arg_ioEquatableExtensionMap,
@@ -3368,6 +3392,10 @@ class cPtr_optionalTypeDeclarationAST : public cPtr_semanticDeclarationAST {
 
 //--- Extension proc addAssociatedElement
   public: virtual void method_addAssociatedElement (class GGS_galgasDeclarationAST & arg__ioDeclarations,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc declareType
+  public: virtual void method_declareType (class GGS_unifiedTypeMap & arg__ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc enterDeclarationInGraph
@@ -5006,6 +5034,10 @@ class cPtr_mapDeclarationAST : public cPtr_semanticDeclarationAST {
   public: virtual void method_addAssociatedElement (class GGS_galgasDeclarationAST & arg__ioDeclarations,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
+//--- Extension proc declareType
+  public: virtual void method_declareType (class GGS_unifiedTypeMap & arg__ioTypeMap,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
 //--- Extension proc enterDeclarationInGraph
   public: virtual void method_enterDeclarationInGraph (class GGS_semanticTypePrecedenceGraph & arg_ioSemanticTypePrecedenceGraph,
            class GGS_equatableExtensionMap & arg_ioEquatableExtensionMap,
@@ -5895,6 +5927,10 @@ class cPtr_filewrapperDeclarationAST : public cPtr_semanticDeclarationAST {
 //--- Extension func keyRepresentation
   public: virtual class GGS_string getter_keyRepresentation (Compiler * COMMA_LOCATION_ARGS) const override ;
 
+//--- Extension proc declareType
+  public: virtual void method_declareType (class GGS_unifiedTypeMap & arg__ioTypeMap,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
 //--- Extension proc enterDeclarationInGraph
   public: virtual void method_enterDeclarationInGraph (class GGS_semanticTypePrecedenceGraph & arg_ioSemanticTypePrecedenceGraph,
            class GGS_equatableExtensionMap & arg_ioEquatableExtensionMap,
@@ -6625,6 +6661,10 @@ class cPtr_sortedArrayTypeDeclarationAST : public cPtr_semanticDeclarationAST {
   public: virtual void method_addAssociatedElement (class GGS_galgasDeclarationAST & arg__ioDeclarations,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
+//--- Extension proc declareType
+  public: virtual void method_declareType (class GGS_unifiedTypeMap & arg__ioTypeMap,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
 //--- Extension proc enterDeclarationInGraph
   public: virtual void method_enterDeclarationInGraph (class GGS_semanticTypePrecedenceGraph & arg_ioSemanticTypePrecedenceGraph,
            class GGS_equatableExtensionMap & arg_ioEquatableExtensionMap,
@@ -6861,6 +6901,10 @@ class cPtr_classDeclarationAST : public cPtr_semanticDeclarationAST {
 
 //--- Extension func keyRepresentation
   public: virtual class GGS_string getter_keyRepresentation (Compiler * COMMA_LOCATION_ARGS) const override ;
+
+//--- Extension proc declareType
+  public: virtual void method_declareType (class GGS_unifiedTypeMap & arg__ioTypeMap,
+           Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc enterDeclarationInGraph
   public: virtual void method_enterDeclarationInGraph (class GGS_semanticTypePrecedenceGraph & arg_ioSemanticTypePrecedenceGraph,
@@ -8356,6 +8400,10 @@ class cPtr_externTypeDeclarationAST : public cPtr_semanticDeclarationAST {
 
 //--- Extension func keyRepresentation
   public: virtual class GGS_string getter_keyRepresentation (Compiler * COMMA_LOCATION_ARGS) const override ;
+
+//--- Extension proc declareType
+  public: virtual void method_declareType (class GGS_unifiedTypeMap & arg__ioTypeMap,
+           Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc enterDeclarationInGraph
   public: virtual void method_enterDeclarationInGraph (class GGS_semanticTypePrecedenceGraph & arg_ioSemanticTypePrecedenceGraph,

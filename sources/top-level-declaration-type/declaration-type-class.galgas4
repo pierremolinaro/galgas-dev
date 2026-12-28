@@ -104,6 +104,21 @@ final class @classDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  override proc declareType (?!@unifiedTypeMap ioTypeMap) {
+    !?ioTypeMap.declareNewType (
+      !typeName: self.mClassTypeName,
+      !isPredefined: self.isPredefined,
+      !isConcrete: not self.mIsAbstract, // false if abstract class
+      !isFinal: self.mIsFinal, // true if not class
+      !typeKind: .classType,
+      !generateHeaderInSeparateFile: self.mGenerateInSeparateFile, // Significant only for classes
+      !headerFileName: "class-" + self.mClassTypeName.string.fileNameRepresentation,
+      !headerKind: .twoHeaders
+    )
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
   override func keyRepresentation () -> @string {
     result = "class @" + self.mClassTypeName
   }

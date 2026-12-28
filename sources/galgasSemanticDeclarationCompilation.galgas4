@@ -60,6 +60,12 @@ private proc buildGalgasSemanticContext (let @galgasDeclarationAST inDeclaration
                                          !@semanticContext outSemanticContext,
                                          !@unifiedTypeMap outTypeMap,
                                          ![@semanticDeclarationAST] outSortedSemanticDeclarationListAST) {
+  outTypeMap = @()
+//-----1- Create types
+  for declaration in inDeclarations.mDeclarationList do
+    declaration.declareType (!?outTypeMap)
+  end
+
 //----- Create associated types for lists, maps, ...
   var @galgasDeclarationAST semanticDeclarations = inDeclarations
   for declaration in inDeclarations.mDeclarationList do
@@ -116,7 +122,6 @@ private proc buildGalgasSemanticContext (let @galgasDeclarationAST inDeclaration
     //--- Add extension override
       outSortedSemanticDeclarationListAST += extensionOverrideDefinitionList
     //--- Build initial semantic context
-      outTypeMap = @()
       outSemanticContext = @semanticContext (inProjectSettings)
     //--- Loop throught all declarations
       for declaration in outSortedSemanticDeclarationListAST do

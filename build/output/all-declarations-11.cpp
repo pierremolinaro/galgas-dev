@@ -733,6 +733,28 @@ void extensionMethod_checkAutomatonStates (const GGS_localVarManager inObject,
 
 
 //--------------------------------------------------------------------------------------------------
+//   Extension proc @unifiedTypeMap.declareNewType
+//--------------------------------------------------------------------------------------------------
+
+void extensionSetter_declareNewType (GGS_unifiedTypeMap & ioObject,
+                                     const GGS_lstring constinArgument_inTypeName,
+                                     const GGS_bool constinArgument_isPredefined,
+                                     const GGS_bool constinArgument_isConcrete,
+                                     const GGS_bool constinArgument_isFinal,
+                                     const GGS_typeKindEnum constinArgument_typeKind,
+                                     const GGS_bool constinArgument_generateHeaderInSeparateFile,
+                                     const GGS_string constinArgument_headerFileName,
+                                     const GGS_headerKind constinArgument_headerKind,
+                                     Compiler * inCompiler
+                                     COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_type var_t_2400 = GGS_type::init_21_typeName_21_isPredefined_21_isConcrete_21_isFinal_21_typeKind_21_generateHeaderInSeparateFile_21_headerFileName_21_headerKind (constinArgument_inTypeName, constinArgument_isPredefined, constinArgument_isConcrete, constinArgument_isFinal, constinArgument_typeKind, constinArgument_generateHeaderInSeparateFile, constinArgument_headerFileName, constinArgument_headerKind, inCompiler COMMA_HERE) ;
+  {
+  ioObject.mProperty_mMap.setter_internalInsertType (constinArgument_inTypeName, var_t_2400, inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 51)) ;
+  }
+}
+
+
+//--------------------------------------------------------------------------------------------------
 
 GGS_analysisContext::GGS_analysisContext (void) :
 mProperty_semanticContext (),
@@ -7733,19 +7755,6 @@ GGS_string function_build_5F_unix (const GGS_string & constinArgument_PROJECT_5F
   str0.plusAssignOperation (constinArgument_BUILD_5F_DIR_5F_NAME, inCompiler COMMA_HERE) ;
   str0.appendCString ("\", goal, maxParallelJobs, maxParallelJobs == 1)\n\n#---------------------------------------------------------------------------------------------------\n\n") ;
   result = str0 ;
-//---
-  return result ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-//   Function build_verbose_unix
-//--------------------------------------------------------------------------------------------------
-
-GGS_string function_build_5F_verbose_5F_unix (Compiler * /* inCompiler */
-                                              COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_string result ; // Returned variable
-  result = GGS_string ("#! /usr/bin/python3\n# -*- coding: UTF-8 -*-\n#---------------------------------------------------------------------------------------------------\n\nimport sys, os, subprocess, atexit\n\n#---------------------------------------------------------------------------------------------------\n\ndef cleanup():\n  if childProcess.poll () == None :\n    childProcess.kill ()\n\n#---------------------------------------------------------------------------------------------------\n\n#--- Register a function for killing subprocess\natexit.register (cleanup)\n#--- Get script absolute path\nscriptDir = os.path.dirname (os.path.abspath (sys.argv [0]))\n#---\nchildProcess = subprocess.Popen ([\"python3\", \"build.py\", \"all\", \"1\"], cwd=scriptDir)\n#--- Wait for subprocess termination\nif childProcess.poll () == None :\n  childProcess.wait ()\nif childProcess.returncode != 0 :\n  sys.exit (childProcess.returncode)\n\n#---------------------------------------------------------------------------------------------------\n") ;
 //---
   return result ;
 }

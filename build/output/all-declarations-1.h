@@ -2793,6 +2793,10 @@ class cPtr_semanticDeclarationAST : public AbstractStrongPtrClass {
            class GGS_genericExtensionMethodListMap & arg__ioOverridingAbstractExtensionGetterListMap,
            Compiler * COMMA_LOCATION_ARGS) ;
 
+//--- Extension proc declareType
+  public: virtual void method_declareType (class GGS_unifiedTypeMap & arg__ioTypeMap,
+           Compiler * COMMA_LOCATION_ARGS) ;
+
 //--- Extension proc enterDeclarationInGraph
   public: virtual void method_enterDeclarationInGraph (class GGS_semanticTypePrecedenceGraph & arg_ioSemanticTypePrecedenceGraph,
            class GGS_equatableExtensionMap & arg_ioEquatableExtensionMap,

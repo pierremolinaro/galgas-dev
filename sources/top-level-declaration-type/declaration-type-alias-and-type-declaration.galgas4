@@ -104,6 +104,9 @@ syntax extension galgas4Syntax {
   //--- Optional ?
     select
     or
+      if @string.separatorString != "" then
+        error .here : "no separator allowed between type name and '?'"
+      end
       $?$
       let unwrappedTypeName = outTypeName
       !?ioDeclarations.getOptionalTypeName (?outTypeName, !forTypeNamed: unwrappedTypeName, !isPredefined: false)

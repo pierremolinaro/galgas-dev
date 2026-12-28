@@ -1,5 +1,122 @@
 #include "all-declarations-9.h"
 //--------------------------------------------------------------------------------------------------
+// @localConstantDeclarationWithAssignmentAST reference class
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_localConstantDeclarationWithAssignmentAST::objectCompare (const GGS_localConstantDeclarationWithAssignmentAST & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const size_t myObjectPtr = size_t (mObjectPtr) ;
+    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
+    if (myObjectPtr < operandObjectPtr) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (myObjectPtr > operandObjectPtr) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_localConstantDeclarationWithAssignmentAST::GGS_localConstantDeclarationWithAssignmentAST (void) :
+GGS_semanticInstructionAST () {
+}
+
+//--- Synthetized initializer ----------------------------------------------------------------------
+
+GGS_localConstantDeclarationWithAssignmentAST GGS_localConstantDeclarationWithAssignmentAST::
+init_21__21__21_ (const GGS_location & in_mInstructionLocation,
+                  const GGS_lstring & in_mVariableName,
+                  const GGS_semanticExpressionAST & in_mSourceExpression,
+                  Compiler * inCompiler
+                  COMMA_LOCATION_ARGS) {
+  cPtr_localConstantDeclarationWithAssignmentAST * object = nullptr ;
+  macroMyNew (object, cPtr_localConstantDeclarationWithAssignmentAST (inCompiler COMMA_THERE)) ;
+  object->localConstantDeclarationWithAssignmentAST_init_21__21__21_ (in_mInstructionLocation, in_mVariableName, in_mSourceExpression, inCompiler) ;
+  const GGS_localConstantDeclarationWithAssignmentAST result (object) ;
+  macroDetachSharedObject (object) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_localConstantDeclarationWithAssignmentAST::
+localConstantDeclarationWithAssignmentAST_init_21__21__21_ (const GGS_location & in_mInstructionLocation,
+                                                            const GGS_lstring & in_mVariableName,
+                                                            const GGS_semanticExpressionAST & in_mSourceExpression,
+                                                            Compiler * /* inCompiler */) {
+  mProperty_mInstructionLocation = in_mInstructionLocation ;
+  mProperty_mVariableName = in_mVariableName ;
+  mProperty_mSourceExpression = in_mSourceExpression ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_localConstantDeclarationWithAssignmentAST::GGS_localConstantDeclarationWithAssignmentAST (const cPtr_localConstantDeclarationWithAssignmentAST * inSourcePtr) :
+GGS_semanticInstructionAST (inSourcePtr) {
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_localConstantDeclarationWithAssignmentAST) ;
+}
+//--------------------------------------------------------------------------------------------------
+
+GGS_lstring GGS_localConstantDeclarationWithAssignmentAST::readProperty_mVariableName (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_lstring () ;
+  }else{
+    cPtr_localConstantDeclarationWithAssignmentAST * p = (cPtr_localConstantDeclarationWithAssignmentAST *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_localConstantDeclarationWithAssignmentAST) ;
+    return p->mProperty_mVariableName ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_semanticExpressionAST GGS_localConstantDeclarationWithAssignmentAST::readProperty_mSourceExpression (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_semanticExpressionAST () ;
+  }else{
+    cPtr_localConstantDeclarationWithAssignmentAST * p = (cPtr_localConstantDeclarationWithAssignmentAST *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_localConstantDeclarationWithAssignmentAST) ;
+    return p->mProperty_mSourceExpression ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//Pointer class for @localConstantDeclarationWithAssignmentAST class
+//--------------------------------------------------------------------------------------------------
+
+cPtr_localConstantDeclarationWithAssignmentAST::cPtr_localConstantDeclarationWithAssignmentAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_semanticInstructionAST (inCompiler COMMA_THERE),
+mProperty_mVariableName (),
+mProperty_mSourceExpression () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+cPtr_localConstantDeclarationWithAssignmentAST::cPtr_localConstantDeclarationWithAssignmentAST (const GGS_location & in_mInstructionLocation,
+                                                                                                const GGS_lstring & in_mVariableName,
+                                                                                                const GGS_semanticExpressionAST & in_mSourceExpression,
+                                                                                                Compiler * inCompiler
+                                                                                                COMMA_LOCATION_ARGS) :
+cPtr_semanticInstructionAST (in_mInstructionLocation, inCompiler COMMA_THERE),
+mProperty_mVariableName (),
+mProperty_mSourceExpression () {
+  mProperty_mInstructionLocation = in_mInstructionLocation ;
+  mProperty_mVariableName = in_mVariableName ;
+  mProperty_mSourceExpression = in_mSourceExpression ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+AbstractStrongPtrClass * cPtr_localConstantDeclarationWithAssignmentAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
+  macroMyNew (ptr, cPtr_localConstantDeclarationWithAssignmentAST (mProperty_mInstructionLocation, mProperty_mVariableName, mProperty_mSourceExpression, inCompiler COMMA_THERE)) ;
+  return ptr ;
+}
+
+//--------------------------------------------------------------------------------------------------
 // @dropInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
@@ -1977,6 +2094,704 @@ GGS_string GGS_formalParameterAST::getter_description (UNUSED_LOCATION_ARGS) con
 }
 
 //--------------------------------------------------------------------------------------------------
+// @type reference class
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_type::objectCompare (const GGS_type & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const size_t myObjectPtr = size_t (mObjectPtr) ;
+    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
+    if (myObjectPtr < operandObjectPtr) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (myObjectPtr > operandObjectPtr) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_type::GGS_type (void) :
+AC_GALGAS_reference_class () {
+}
+
+//--- Synthetized initializer ----------------------------------------------------------------------
+
+GGS_type GGS_type::
+init_21_typeName_21_isPredefined_21_isConcrete_21_isFinal_21_typeKind_21_generateHeaderInSeparateFile_21_headerFileName_21_headerKind (const GGS_lstring & in_typeName,
+                                                                                                                                       const GGS_bool & in_isPredefined,
+                                                                                                                                       const GGS_bool & in_isConcrete,
+                                                                                                                                       const GGS_bool & in_isFinal,
+                                                                                                                                       const GGS_typeKindEnum & in_typeKind,
+                                                                                                                                       const GGS_bool & in_generateHeaderInSeparateFile,
+                                                                                                                                       const GGS_string & in_headerFileName,
+                                                                                                                                       const GGS_headerKind & in_headerKind,
+                                                                                                                                       Compiler * inCompiler
+                                                                                                                                       COMMA_LOCATION_ARGS) {
+  cPtr_type * object = nullptr ;
+  macroMyNew (object, cPtr_type (inCompiler COMMA_THERE)) ;
+  object->type_init_21_typeName_21_isPredefined_21_isConcrete_21_isFinal_21_typeKind_21_generateHeaderInSeparateFile_21_headerFileName_21_headerKind (in_typeName, in_isPredefined, in_isConcrete, in_isFinal, in_typeKind, in_generateHeaderInSeparateFile, in_headerFileName, in_headerKind, inCompiler) ;
+  const GGS_type result (object) ;
+  macroDetachSharedObject (object) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_type::
+type_init_21_typeName_21_isPredefined_21_isConcrete_21_isFinal_21_typeKind_21_generateHeaderInSeparateFile_21_headerFileName_21_headerKind (const GGS_lstring & in_typeName,
+                                                                                                                                            const GGS_bool & in_isPredefined,
+                                                                                                                                            const GGS_bool & in_isConcrete,
+                                                                                                                                            const GGS_bool & in_isFinal,
+                                                                                                                                            const GGS_typeKindEnum & in_typeKind,
+                                                                                                                                            const GGS_bool & in_generateHeaderInSeparateFile,
+                                                                                                                                            const GGS_string & in_headerFileName,
+                                                                                                                                            const GGS_headerKind & in_headerKind,
+                                                                                                                                            Compiler * /* inCompiler */) {
+  mProperty_typeName = in_typeName ;
+  mProperty_isPredefined = in_isPredefined ;
+  mProperty_isConcrete = in_isConcrete ;
+  mProperty_isFinal = in_isFinal ;
+  mProperty_typeKind = in_typeKind ;
+  mProperty_generateHeaderInSeparateFile = in_generateHeaderInSeparateFile ;
+  mProperty_headerFileName = in_headerFileName ;
+  mProperty_headerKind = in_headerKind ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_type::GGS_type (const cPtr_type * inSourcePtr) :
+AC_GALGAS_reference_class (inSourcePtr) {
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_type) ;
+}
+//--------------------------------------------------------------------------------------------------
+
+GGS_lstring GGS_type::readProperty_typeName (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_lstring () ;
+  }else{
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    return p->mProperty_typeName ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_type::readProperty_isPredefined (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_bool () ;
+  }else{
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    return p->mProperty_isPredefined ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_type::readProperty_isConcrete (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_bool () ;
+  }else{
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    return p->mProperty_isConcrete ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_type::readProperty_isFinal (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_bool () ;
+  }else{
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    return p->mProperty_isFinal ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_type_3F_ GGS_type::readProperty_superType (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_type_3F_ () ;
+  }else{
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    return p->mProperty_superType ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_type::setProperty_superType (const GGS_type_3F_ & inValue) {
+  if (nullptr != mObjectPtr) {
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    p->mProperty_superType = inValue ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_typeKindEnum GGS_type::readProperty_typeKind (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_typeKindEnum () ;
+  }else{
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    return p->mProperty_typeKind ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_constantIndexMap GGS_type::readProperty_enumConstantMap (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_constantIndexMap () ;
+  }else{
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    return p->mProperty_enumConstantMap ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_type::setProperty_enumConstantMap (const GGS_constantIndexMap & inValue) {
+  if (nullptr != mObjectPtr) {
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    p->mProperty_enumConstantMap = inValue ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_type::readProperty_supportArrayLiteral (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_bool () ;
+  }else{
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    return p->mProperty_supportArrayLiteral ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_type::setProperty_supportArrayLiteral (const GGS_bool & inValue) {
+  if (nullptr != mObjectPtr) {
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    p->mProperty_supportArrayLiteral = inValue ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_typedProperty_5D_ GGS_type::readProperty_allTypedPropertyList (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS__5B_typedProperty_5D_ () ;
+  }else{
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    return p->mProperty_allTypedPropertyList ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_type::setProperty_allTypedPropertyList (const GGS__5B_typedProperty_5D_ & inValue) {
+  if (nullptr != mObjectPtr) {
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    p->mProperty_allTypedPropertyList = inValue ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_propertyMap GGS_type::readProperty_propertyMap (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_propertyMap () ;
+  }else{
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    return p->mProperty_propertyMap ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_type::setProperty_propertyMap (const GGS_propertyMap & inValue) {
+  if (nullptr != mObjectPtr) {
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    p->mProperty_propertyMap = inValue ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_typedProperty_5D_ GGS_type::readProperty_currentTypedPropertyList (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS__5B_typedProperty_5D_ () ;
+  }else{
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    return p->mProperty_currentTypedPropertyList ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_type::setProperty_currentTypedPropertyList (const GGS__5B_typedProperty_5D_ & inValue) {
+  if (nullptr != mObjectPtr) {
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    p->mProperty_currentTypedPropertyList = inValue ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_initializerMap GGS_type::readProperty_initializerMap (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_initializerMap () ;
+  }else{
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    return p->mProperty_initializerMap ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_type::setProperty_initializerMap (const GGS_initializerMap & inValue) {
+  if (nullptr != mObjectPtr) {
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    p->mProperty_initializerMap = inValue ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_classFunctionMap GGS_type::readProperty_classFunctionMap (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_classFunctionMap () ;
+  }else{
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    return p->mProperty_classFunctionMap ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_type::setProperty_classFunctionMap (const GGS_classFunctionMap & inValue) {
+  if (nullptr != mObjectPtr) {
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    p->mProperty_classFunctionMap = inValue ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_getterMap GGS_type::readProperty_getterMap (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_getterMap () ;
+  }else{
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    return p->mProperty_getterMap ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_type::setProperty_getterMap (const GGS_getterMap & inValue) {
+  if (nullptr != mObjectPtr) {
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    p->mProperty_getterMap = inValue ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_setterMap GGS_type::readProperty_setterMap (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_setterMap () ;
+  }else{
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    return p->mProperty_setterMap ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_type::setProperty_setterMap (const GGS_setterMap & inValue) {
+  if (nullptr != mObjectPtr) {
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    p->mProperty_setterMap = inValue ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_instanceMethodMap GGS_type::readProperty_instanceMethodMap (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_instanceMethodMap () ;
+  }else{
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    return p->mProperty_instanceMethodMap ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_type::setProperty_instanceMethodMap (const GGS_instanceMethodMap & inValue) {
+  if (nullptr != mObjectPtr) {
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    p->mProperty_instanceMethodMap = inValue ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_classMethodMap GGS_type::readProperty_classMethodMap (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_classMethodMap () ;
+  }else{
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    return p->mProperty_classMethodMap ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_type::setProperty_classMethodMap (const GGS_classMethodMap & inValue) {
+  if (nullptr != mObjectPtr) {
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    p->mProperty_classMethodMap = inValue ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_type_3F_ GGS_type::readProperty_unwrappedType (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_type_3F_ () ;
+  }else{
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    return p->mProperty_unwrappedType ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_type::setProperty_unwrappedType (const GGS_type_3F_ & inValue) {
+  if (nullptr != mObjectPtr) {
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    p->mProperty_unwrappedType = inValue ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_readSubscriptMap GGS_type::readProperty_readSubscriptMap (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_readSubscriptMap () ;
+  }else{
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    return p->mProperty_readSubscriptMap ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_type::setProperty_readSubscriptMap (const GGS_readSubscriptMap & inValue) {
+  if (nullptr != mObjectPtr) {
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    p->mProperty_readSubscriptMap = inValue ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_writeSubscriptMap GGS_type::readProperty_writeSubscriptMap (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_writeSubscriptMap () ;
+  }else{
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    return p->mProperty_writeSubscriptMap ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_type::setProperty_writeSubscriptMap (const GGS_writeSubscriptMap & inValue) {
+  if (nullptr != mObjectPtr) {
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    p->mProperty_writeSubscriptMap = inValue ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_enumerationDescriptor_5D_ GGS_type::readProperty_enumerationDescriptorList (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS__5B_enumerationDescriptor_5D_ () ;
+  }else{
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    return p->mProperty_enumerationDescriptorList ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_type::setProperty_enumerationDescriptorList (const GGS__5B_enumerationDescriptor_5D_ & inValue) {
+  if (nullptr != mObjectPtr) {
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    p->mProperty_enumerationDescriptorList = inValue ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_typeFeatures GGS_type::readProperty_features (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_typeFeatures () ;
+  }else{
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    return p->mProperty_features ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_type::setProperty_features (const GGS_typeFeatures & inValue) {
+  if (nullptr != mObjectPtr) {
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    p->mProperty_features = inValue ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_type::readProperty_generateHeaderInSeparateFile (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_bool () ;
+  }else{
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    return p->mProperty_generateHeaderInSeparateFile ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_type_3F_ GGS_type::readProperty_typeForEnumeratedElement (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_type_3F_ () ;
+  }else{
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    return p->mProperty_typeForEnumeratedElement ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_type::setProperty_typeForEnumeratedElement (const GGS_type_3F_ & inValue) {
+  if (nullptr != mObjectPtr) {
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    p->mProperty_typeForEnumeratedElement = inValue ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_type::readProperty_headerFileName (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_string () ;
+  }else{
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    return p->mProperty_headerFileName ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_headerKind GGS_type::readProperty_headerKind (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_headerKind () ;
+  }else{
+    cPtr_type * p = (cPtr_type *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_type) ;
+    return p->mProperty_headerKind ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//Pointer class for @type class
+//--------------------------------------------------------------------------------------------------
+
+cPtr_type::cPtr_type (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+AbstractStrongPtrClass (inCompiler COMMA_THERE),
+mProperty_typeName (),
+mProperty_isPredefined (),
+mProperty_isConcrete (),
+mProperty_isFinal (),
+mProperty_superType (),
+mProperty_typeKind (),
+mProperty_enumConstantMap (),
+mProperty_supportArrayLiteral (),
+mProperty_allTypedPropertyList (),
+mProperty_propertyMap (),
+mProperty_currentTypedPropertyList (),
+mProperty_initializerMap (),
+mProperty_classFunctionMap (),
+mProperty_getterMap (),
+mProperty_setterMap (),
+mProperty_instanceMethodMap (),
+mProperty_classMethodMap (),
+mProperty_unwrappedType (),
+mProperty_readSubscriptMap (),
+mProperty_writeSubscriptMap (),
+mProperty_enumerationDescriptorList (),
+mProperty_features (),
+mProperty_generateHeaderInSeparateFile (),
+mProperty_typeForEnumeratedElement (),
+mProperty_headerFileName (),
+mProperty_headerKind () {
+  mProperty_superType = GGS_type_3F_::init_nil () ;
+  mProperty_enumConstantMap = GGS_constantIndexMap::init (HERE) ;
+  mProperty_supportArrayLiteral = GGS_bool (false) ;
+GGS__5B_typedProperty_5D_ temp_0 = GGS__5B_typedProperty_5D_::init (SOURCE_FILE ("unified-type-definition.galgas4", 37)) ;
+  mProperty_allTypedPropertyList = temp_0 ;
+  mProperty_propertyMap = GGS_propertyMap::init (HERE) ;
+  mProperty_currentTypedPropertyList = GGS__5B_typedProperty_5D_::init (HERE) ;
+  mProperty_initializerMap = GGS_initializerMap::init (HERE) ;
+  mProperty_classFunctionMap = GGS_classFunctionMap::init (HERE) ;
+  mProperty_getterMap = GGS_getterMap::init (HERE) ;
+  mProperty_setterMap = GGS_setterMap::init (HERE) ;
+  mProperty_instanceMethodMap = GGS_instanceMethodMap::init (HERE) ;
+  mProperty_classMethodMap = GGS_classMethodMap::init (HERE) ;
+  mProperty_unwrappedType = GGS_type_3F_::init_nil () ;
+  mProperty_readSubscriptMap = GGS_readSubscriptMap::init (HERE) ;
+  mProperty_writeSubscriptMap = GGS_writeSubscriptMap::init (HERE) ;
+GGS__5B_enumerationDescriptor_5D_ temp_1 = GGS__5B_enumerationDescriptor_5D_::init (SOURCE_FILE ("unified-type-definition.galgas4", 49)) ;
+  mProperty_enumerationDescriptorList = temp_1 ;
+  mProperty_features = GGS_typeFeatures::init (HERE) ;
+  mProperty_typeForEnumeratedElement = GGS_type_3F_::init_nil () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+cPtr_type::cPtr_type (const GGS_lstring & in_typeName,
+                      const GGS_bool & in_isPredefined,
+                      const GGS_bool & in_isConcrete,
+                      const GGS_bool & in_isFinal,
+                      const GGS_typeKindEnum & in_typeKind,
+                      const GGS_bool & in_generateHeaderInSeparateFile,
+                      const GGS_string & in_headerFileName,
+                      const GGS_headerKind & in_headerKind,
+                      Compiler * inCompiler
+                      COMMA_LOCATION_ARGS) :
+AbstractStrongPtrClass (inCompiler COMMA_THERE),
+mProperty_typeName (),
+mProperty_isPredefined (),
+mProperty_isConcrete (),
+mProperty_isFinal (),
+mProperty_superType (),
+mProperty_typeKind (),
+mProperty_enumConstantMap (),
+mProperty_supportArrayLiteral (),
+mProperty_allTypedPropertyList (),
+mProperty_propertyMap (),
+mProperty_currentTypedPropertyList (),
+mProperty_initializerMap (),
+mProperty_classFunctionMap (),
+mProperty_getterMap (),
+mProperty_setterMap (),
+mProperty_instanceMethodMap (),
+mProperty_classMethodMap (),
+mProperty_unwrappedType (),
+mProperty_readSubscriptMap (),
+mProperty_writeSubscriptMap (),
+mProperty_enumerationDescriptorList (),
+mProperty_features (),
+mProperty_generateHeaderInSeparateFile (),
+mProperty_typeForEnumeratedElement (),
+mProperty_headerFileName (),
+mProperty_headerKind () {
+  mProperty_superType = GGS_type_3F_::init_nil () ;
+  mProperty_enumConstantMap = GGS_constantIndexMap::init (HERE) ;
+  mProperty_supportArrayLiteral = GGS_bool (false) ;
+GGS__5B_typedProperty_5D_ temp_0 = GGS__5B_typedProperty_5D_::init (SOURCE_FILE ("unified-type-definition.galgas4", 37)) ;
+  mProperty_allTypedPropertyList = temp_0 ;
+  mProperty_propertyMap = GGS_propertyMap::init (HERE) ;
+  mProperty_currentTypedPropertyList = GGS__5B_typedProperty_5D_::init (HERE) ;
+  mProperty_initializerMap = GGS_initializerMap::init (HERE) ;
+  mProperty_classFunctionMap = GGS_classFunctionMap::init (HERE) ;
+  mProperty_getterMap = GGS_getterMap::init (HERE) ;
+  mProperty_setterMap = GGS_setterMap::init (HERE) ;
+  mProperty_instanceMethodMap = GGS_instanceMethodMap::init (HERE) ;
+  mProperty_classMethodMap = GGS_classMethodMap::init (HERE) ;
+  mProperty_unwrappedType = GGS_type_3F_::init_nil () ;
+  mProperty_readSubscriptMap = GGS_readSubscriptMap::init (HERE) ;
+  mProperty_writeSubscriptMap = GGS_writeSubscriptMap::init (HERE) ;
+GGS__5B_enumerationDescriptor_5D_ temp_1 = GGS__5B_enumerationDescriptor_5D_::init (SOURCE_FILE ("unified-type-definition.galgas4", 49)) ;
+  mProperty_enumerationDescriptorList = temp_1 ;
+  mProperty_features = GGS_typeFeatures::init (HERE) ;
+  mProperty_typeForEnumeratedElement = GGS_type_3F_::init_nil () ;
+  mProperty_typeName = in_typeName ;
+  mProperty_isPredefined = in_isPredefined ;
+  mProperty_isConcrete = in_isConcrete ;
+  mProperty_isFinal = in_isFinal ;
+  mProperty_typeKind = in_typeKind ;
+  mProperty_generateHeaderInSeparateFile = in_generateHeaderInSeparateFile ;
+  mProperty_headerFileName = in_headerFileName ;
+  mProperty_headerKind = in_headerKind ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+AbstractStrongPtrClass * cPtr_type::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
+  macroMyNew (ptr, cPtr_type (mProperty_typeName, mProperty_isPredefined, mProperty_isConcrete, mProperty_isFinal, mProperty_typeKind, mProperty_generateHeaderInSeparateFile, mProperty_headerFileName, mProperty_headerKind, inCompiler COMMA_THERE)) ;
+  return ptr ;
+}
+
+//--------------------------------------------------------------------------------------------------
 
 GGS_typedProperty::GGS_typedProperty (void) :
 mProperty_typeEntry (),
@@ -2069,271 +2884,6 @@ GGS_string GGS_typedProperty::getter_description (UNUSED_LOCATION_ARGS) const {
     s = "<not built>" ;
   }else{
     s = "@typedProperty" ;
-  }
-  return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_unifiedTypeDefinition::GGS_unifiedTypeDefinition (void) :
-mProperty_typeName (),
-mProperty_isPredefined (),
-mProperty_isConcrete (),
-mProperty_isFinal (),
-mProperty_superType (),
-mProperty_typeKind (),
-mProperty_enumConstantMap (),
-mProperty_supportArrayLiteral (),
-mProperty_allTypedPropertyList (),
-mProperty_propertyMap (),
-mProperty_currentTypedPropertyList (),
-mProperty_initializerMap (),
-mProperty_classFunctionMap (),
-mProperty_getterMap (),
-mProperty_setterMap (),
-mProperty_instanceMethodMap (),
-mProperty_classMethodMap (),
-mProperty_unwrappedType (),
-mProperty_readSubscriptMap (),
-mProperty_writeSubscriptMap (),
-mProperty_enumerationDescriptorList (),
-mProperty_features (),
-mProperty_generateHeaderInSeparateFile (),
-mProperty_typeForEnumeratedElement (),
-mProperty_headerFileName (),
-mProperty_headerKind () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_unifiedTypeDefinition::GGS_unifiedTypeDefinition (const GGS_unifiedTypeDefinition & inSource) :
-mProperty_typeName (inSource.mProperty_typeName),
-mProperty_isPredefined (inSource.mProperty_isPredefined),
-mProperty_isConcrete (inSource.mProperty_isConcrete),
-mProperty_isFinal (inSource.mProperty_isFinal),
-mProperty_superType (inSource.mProperty_superType),
-mProperty_typeKind (inSource.mProperty_typeKind),
-mProperty_enumConstantMap (inSource.mProperty_enumConstantMap),
-mProperty_supportArrayLiteral (inSource.mProperty_supportArrayLiteral),
-mProperty_allTypedPropertyList (inSource.mProperty_allTypedPropertyList),
-mProperty_propertyMap (inSource.mProperty_propertyMap),
-mProperty_currentTypedPropertyList (inSource.mProperty_currentTypedPropertyList),
-mProperty_initializerMap (inSource.mProperty_initializerMap),
-mProperty_classFunctionMap (inSource.mProperty_classFunctionMap),
-mProperty_getterMap (inSource.mProperty_getterMap),
-mProperty_setterMap (inSource.mProperty_setterMap),
-mProperty_instanceMethodMap (inSource.mProperty_instanceMethodMap),
-mProperty_classMethodMap (inSource.mProperty_classMethodMap),
-mProperty_unwrappedType (inSource.mProperty_unwrappedType),
-mProperty_readSubscriptMap (inSource.mProperty_readSubscriptMap),
-mProperty_writeSubscriptMap (inSource.mProperty_writeSubscriptMap),
-mProperty_enumerationDescriptorList (inSource.mProperty_enumerationDescriptorList),
-mProperty_features (inSource.mProperty_features),
-mProperty_generateHeaderInSeparateFile (inSource.mProperty_generateHeaderInSeparateFile),
-mProperty_typeForEnumeratedElement (inSource.mProperty_typeForEnumeratedElement),
-mProperty_headerFileName (inSource.mProperty_headerFileName),
-mProperty_headerKind (inSource.mProperty_headerKind) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_unifiedTypeDefinition & GGS_unifiedTypeDefinition::operator = (const GGS_unifiedTypeDefinition & inSource) {
-  mProperty_typeName = inSource.mProperty_typeName ;
-  mProperty_isPredefined = inSource.mProperty_isPredefined ;
-  mProperty_isConcrete = inSource.mProperty_isConcrete ;
-  mProperty_isFinal = inSource.mProperty_isFinal ;
-  mProperty_superType = inSource.mProperty_superType ;
-  mProperty_typeKind = inSource.mProperty_typeKind ;
-  mProperty_enumConstantMap = inSource.mProperty_enumConstantMap ;
-  mProperty_supportArrayLiteral = inSource.mProperty_supportArrayLiteral ;
-  mProperty_allTypedPropertyList = inSource.mProperty_allTypedPropertyList ;
-  mProperty_propertyMap = inSource.mProperty_propertyMap ;
-  mProperty_currentTypedPropertyList = inSource.mProperty_currentTypedPropertyList ;
-  mProperty_initializerMap = inSource.mProperty_initializerMap ;
-  mProperty_classFunctionMap = inSource.mProperty_classFunctionMap ;
-  mProperty_getterMap = inSource.mProperty_getterMap ;
-  mProperty_setterMap = inSource.mProperty_setterMap ;
-  mProperty_instanceMethodMap = inSource.mProperty_instanceMethodMap ;
-  mProperty_classMethodMap = inSource.mProperty_classMethodMap ;
-  mProperty_unwrappedType = inSource.mProperty_unwrappedType ;
-  mProperty_readSubscriptMap = inSource.mProperty_readSubscriptMap ;
-  mProperty_writeSubscriptMap = inSource.mProperty_writeSubscriptMap ;
-  mProperty_enumerationDescriptorList = inSource.mProperty_enumerationDescriptorList ;
-  mProperty_features = inSource.mProperty_features ;
-  mProperty_generateHeaderInSeparateFile = inSource.mProperty_generateHeaderInSeparateFile ;
-  mProperty_typeForEnumeratedElement = inSource.mProperty_typeForEnumeratedElement ;
-  mProperty_headerFileName = inSource.mProperty_headerFileName ;
-  mProperty_headerKind = inSource.mProperty_headerKind ;
-  return *this ;
-}
-
-//---Synthetized initializer -----------------------------------------------------------------------
-
-GGS_unifiedTypeDefinition GGS_unifiedTypeDefinition::init_21_typeName_21_isPredefined_21_isConcrete_21_isFinal_21_superType_21_typeKind_21_enumConstantMap_21_supportArrayLiteral_21_allTypedPropertyList_21_propertyMap_21_currentTypedPropertyList_21_initializerMap_21_classFunctionMap_21_getterMap_21_setterMap_21_instanceMethodMap_21_classMethodMap_21_unwrappedType_21_readSubscriptMap_21_writeSubscriptMap_21_enumerationDescriptorList_21_features_21_generateHeaderInSeparateFile_21_typeForEnumeratedElement_21_headerFileName_21_headerKind (const GGS_lstring & in_typeName,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            const GGS_bool & in_isPredefined,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            const GGS_bool & in_isConcrete,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            const GGS_bool & in_isFinal,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            const GGS_unifiedTypeMapEntry & in_superType,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            const GGS_typeKindEnum & in_typeKind,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            const GGS_constantIndexMap & in_enumConstantMap,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            const GGS_bool & in_supportArrayLiteral,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            const GGS__5B_typedProperty_5D_ & in_allTypedPropertyList,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            const GGS_propertyMap & in_propertyMap,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            const GGS__5B_typedProperty_5D_ & in_currentTypedPropertyList,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            const GGS_initializerMap & in_initializerMap,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            const GGS_classFunctionMap & in_classFunctionMap,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            const GGS_getterMap & in_getterMap,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            const GGS_setterMap & in_setterMap,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            const GGS_instanceMethodMap & in_instanceMethodMap,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            const GGS_classMethodMap & in_classMethodMap,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            const GGS_unifiedTypeMapEntry & in_unwrappedType,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            const GGS_readSubscriptMap & in_readSubscriptMap,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            const GGS_writeSubscriptMap & in_writeSubscriptMap,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            const GGS__5B_enumerationDescriptor_5D_ & in_enumerationDescriptorList,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            const GGS_typeFeatures & in_features,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            const GGS_bool & in_generateHeaderInSeparateFile,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            const GGS_unifiedTypeMapEntry & in_typeForEnumeratedElement,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            const GGS_string & in_headerFileName,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            const GGS_headerKind & in_headerKind,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            Compiler * inCompiler
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_unifiedTypeDefinition result ;
-  result.setInitializedProperties (inCompiler) ;
-  result.mProperty_typeName = in_typeName ;
-  result.mProperty_isPredefined = in_isPredefined ;
-  result.mProperty_isConcrete = in_isConcrete ;
-  result.mProperty_isFinal = in_isFinal ;
-  result.mProperty_superType = in_superType ;
-  result.mProperty_typeKind = in_typeKind ;
-  result.mProperty_enumConstantMap = in_enumConstantMap ;
-  result.mProperty_supportArrayLiteral = in_supportArrayLiteral ;
-  result.mProperty_allTypedPropertyList = in_allTypedPropertyList ;
-  result.mProperty_propertyMap = in_propertyMap ;
-  result.mProperty_currentTypedPropertyList = in_currentTypedPropertyList ;
-  result.mProperty_initializerMap = in_initializerMap ;
-  result.mProperty_classFunctionMap = in_classFunctionMap ;
-  result.mProperty_getterMap = in_getterMap ;
-  result.mProperty_setterMap = in_setterMap ;
-  result.mProperty_instanceMethodMap = in_instanceMethodMap ;
-  result.mProperty_classMethodMap = in_classMethodMap ;
-  result.mProperty_unwrappedType = in_unwrappedType ;
-  result.mProperty_readSubscriptMap = in_readSubscriptMap ;
-  result.mProperty_writeSubscriptMap = in_writeSubscriptMap ;
-  result.mProperty_enumerationDescriptorList = in_enumerationDescriptorList ;
-  result.mProperty_features = in_features ;
-  result.mProperty_generateHeaderInSeparateFile = in_generateHeaderInSeparateFile ;
-  result.mProperty_typeForEnumeratedElement = in_typeForEnumeratedElement ;
-  result.mProperty_headerFileName = in_headerFileName ;
-  result.mProperty_headerKind = in_headerKind ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_unifiedTypeDefinition::setInitializedProperties (Compiler * /* inCompiler */) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_unifiedTypeDefinition::GGS_unifiedTypeDefinition (const GGS_lstring & inOperand0,
-                                                      const GGS_bool & inOperand1,
-                                                      const GGS_bool & inOperand2,
-                                                      const GGS_bool & inOperand3,
-                                                      const GGS_unifiedTypeMapEntry & inOperand4,
-                                                      const GGS_typeKindEnum & inOperand5,
-                                                      const GGS_constantIndexMap & inOperand6,
-                                                      const GGS_bool & inOperand7,
-                                                      const GGS__5B_typedProperty_5D_ & inOperand8,
-                                                      const GGS_propertyMap & inOperand9,
-                                                      const GGS__5B_typedProperty_5D_ & inOperand10,
-                                                      const GGS_initializerMap & inOperand11,
-                                                      const GGS_classFunctionMap & inOperand12,
-                                                      const GGS_getterMap & inOperand13,
-                                                      const GGS_setterMap & inOperand14,
-                                                      const GGS_instanceMethodMap & inOperand15,
-                                                      const GGS_classMethodMap & inOperand16,
-                                                      const GGS_unifiedTypeMapEntry & inOperand17,
-                                                      const GGS_readSubscriptMap & inOperand18,
-                                                      const GGS_writeSubscriptMap & inOperand19,
-                                                      const GGS__5B_enumerationDescriptor_5D_ & inOperand20,
-                                                      const GGS_typeFeatures & inOperand21,
-                                                      const GGS_bool & inOperand22,
-                                                      const GGS_unifiedTypeMapEntry & inOperand23,
-                                                      const GGS_string & inOperand24,
-                                                      const GGS_headerKind & inOperand25) :
-mProperty_typeName (inOperand0),
-mProperty_isPredefined (inOperand1),
-mProperty_isConcrete (inOperand2),
-mProperty_isFinal (inOperand3),
-mProperty_superType (inOperand4),
-mProperty_typeKind (inOperand5),
-mProperty_enumConstantMap (inOperand6),
-mProperty_supportArrayLiteral (inOperand7),
-mProperty_allTypedPropertyList (inOperand8),
-mProperty_propertyMap (inOperand9),
-mProperty_currentTypedPropertyList (inOperand10),
-mProperty_initializerMap (inOperand11),
-mProperty_classFunctionMap (inOperand12),
-mProperty_getterMap (inOperand13),
-mProperty_setterMap (inOperand14),
-mProperty_instanceMethodMap (inOperand15),
-mProperty_classMethodMap (inOperand16),
-mProperty_unwrappedType (inOperand17),
-mProperty_readSubscriptMap (inOperand18),
-mProperty_writeSubscriptMap (inOperand19),
-mProperty_enumerationDescriptorList (inOperand20),
-mProperty_features (inOperand21),
-mProperty_generateHeaderInSeparateFile (inOperand22),
-mProperty_typeForEnumeratedElement (inOperand23),
-mProperty_headerFileName (inOperand24),
-mProperty_headerKind (inOperand25) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_unifiedTypeDefinition::isValid (void) const {
-  return mProperty_typeName.isValid () && mProperty_isPredefined.isValid () && mProperty_isConcrete.isValid () && mProperty_isFinal.isValid () && mProperty_superType.isValid () && mProperty_typeKind.isValid () && mProperty_enumConstantMap.isValid () && mProperty_supportArrayLiteral.isValid () && mProperty_allTypedPropertyList.isValid () && mProperty_propertyMap.isValid () && mProperty_currentTypedPropertyList.isValid () && mProperty_initializerMap.isValid () && mProperty_classFunctionMap.isValid () && mProperty_getterMap.isValid () && mProperty_setterMap.isValid () && mProperty_instanceMethodMap.isValid () && mProperty_classMethodMap.isValid () && mProperty_unwrappedType.isValid () && mProperty_readSubscriptMap.isValid () && mProperty_writeSubscriptMap.isValid () && mProperty_enumerationDescriptorList.isValid () && mProperty_features.isValid () && mProperty_generateHeaderInSeparateFile.isValid () && mProperty_typeForEnumeratedElement.isValid () && mProperty_headerFileName.isValid () && mProperty_headerKind.isValid () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_unifiedTypeDefinition::drop (void) {
-  mProperty_typeName.drop () ;
-  mProperty_isPredefined.drop () ;
-  mProperty_isConcrete.drop () ;
-  mProperty_isFinal.drop () ;
-  mProperty_superType.drop () ;
-  mProperty_typeKind.drop () ;
-  mProperty_enumConstantMap.drop () ;
-  mProperty_supportArrayLiteral.drop () ;
-  mProperty_allTypedPropertyList.drop () ;
-  mProperty_propertyMap.drop () ;
-  mProperty_currentTypedPropertyList.drop () ;
-  mProperty_initializerMap.drop () ;
-  mProperty_classFunctionMap.drop () ;
-  mProperty_getterMap.drop () ;
-  mProperty_setterMap.drop () ;
-  mProperty_instanceMethodMap.drop () ;
-  mProperty_classMethodMap.drop () ;
-  mProperty_unwrappedType.drop () ;
-  mProperty_readSubscriptMap.drop () ;
-  mProperty_writeSubscriptMap.drop () ;
-  mProperty_enumerationDescriptorList.drop () ;
-  mProperty_features.drop () ;
-  mProperty_generateHeaderInSeparateFile.drop () ;
-  mProperty_typeForEnumeratedElement.drop () ;
-  mProperty_headerFileName.drop () ;
-  mProperty_headerKind.drop () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_unifiedTypeDefinition::getter_description (UNUSED_LOCATION_ARGS) const {
-  String s ;
-  if (!isValid ()) {
-    s = "<not built>" ;
-  }else{
-    s = "@unifiedTypeDefinition" ;
   }
   return GGS_string (s) ;
 }
@@ -13141,10 +13691,18 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_type_5F_definition_i185_ (G
   case 1: {
   } break ;
   case 2: {
-    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3F_ COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 107)) ;
-    GGS_lstring var_unwrappedTypeName_4593 = outArgument_outTypeName ;
+    GalgasBool test_3 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_3) {
+      test_3 = GGS_bool (ComparisonKind::notEqual, GGS_string::class_func_separatorString (inCompiler  COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 107)).objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
+      if (GalgasBool::boolTrue == test_3) {
+        GenericArray <FixItDescription> fixItArray4 ;
+        inCompiler->emitSemanticError (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 108)), GGS_string ("no separator allowed between type name and '\?'"), fixItArray4  COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 108)) ;
+      }
+    }
+    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3F_ COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 110)) ;
+    GGS_lstring var_unwrappedTypeName_4718 = outArgument_outTypeName ;
     {
-    extensionSetter_getOptionalTypeName (ioArgument_ioDeclarations, outArgument_outTypeName, var_unwrappedTypeName_4593, GGS_bool (false), inCompiler COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 109)) ;
+    extensionSetter_getOptionalTypeName (ioArgument_ioDeclarations, outArgument_outTypeName, var_unwrappedTypeName_4718, GGS_bool (false), inCompiler COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 112)) ;
     }
   } break ;
   default:
@@ -13185,7 +13743,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_type_5F_definition_i185_ind
   case 1: {
   } break ;
   case 2: {
-    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3F_ COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 107)) ;
+    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3F_ COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 110)) ;
   } break ;
   default:
     break ;
@@ -13199,13 +13757,13 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_simple_5F_type_5F_definitio
                                                                                          Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outTypeName.drop () ; // Release 'out' argument
   outArgument_outTypeName = inCompiler->synthetizedAttribute_tokenString () ;
-  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__40_type COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 117)) ;
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__40_type COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 120)) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
 void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_simple_5F_type_5F_definition_i186_indexing (Lexique_galgasScanner_34_ * inCompiler) {
-  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__40_type COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 117)) ;
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__40_type COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 120)) ;
 }
 
 //------------------------------------------------------------------------------------------------
@@ -13214,58 +13772,58 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_simple_5F_type_5F_definitio
                                                                                          GGS_lstring & outArgument_outTypeName,
                                                                                          Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outTypeName.drop () ; // Release 'out' argument
-  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__5B_ COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 124)) ;
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__5B_ COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 127)) ;
   nt_type_5F_definition_ (ioArgument_ioDeclarations, outArgument_outTypeName, inCompiler) ;
   switch (select_galgas_34_Syntax_207 (inCompiler)) {
   case 1: {
-    GGS_lstring var_elementTypeName_5334 = outArgument_outTypeName ;
-    outArgument_outTypeName = function_makeArrayTypeLName (var_elementTypeName_5334, inCompiler COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 128)) ;
+    GGS_lstring var_elementTypeName_5459 = outArgument_outTypeName ;
+    outArgument_outTypeName = function_makeArrayTypeLName (var_elementTypeName_5459, inCompiler COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 131)) ;
     GalgasBool test_0 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_0) {
-      test_0 = ioArgument_ioDeclarations.readProperty_implicitTypeDeclarationSet ().getter_contains (outArgument_outTypeName.readProperty_string () COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 129)).operator_not (SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 129)).boolEnum () ;
+      test_0 = ioArgument_ioDeclarations.readProperty_implicitTypeDeclarationSet ().getter_contains (outArgument_outTypeName.readProperty_string () COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 132)).operator_not (SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 132)).boolEnum () ;
       if (GalgasBool::boolTrue == test_0) {
-        ioArgument_ioDeclarations.mProperty_implicitTypeDeclarationSet.plusPlusAssignOperation (outArgument_outTypeName.readProperty_string ()  COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 130)) ;
-        ioArgument_ioDeclarations.mProperty_mDeclarationList.plusPlusAssignOperation (GGS_arrayTypeDeclarationAST::init_21_isPredefined_21_arrayTypeName_21_elementTypeName_21_isUsefull (GGS_bool (false), outArgument_outTypeName, var_elementTypeName_5334, GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 131)) ;
+        ioArgument_ioDeclarations.mProperty_implicitTypeDeclarationSet.plusPlusAssignOperation (outArgument_outTypeName.readProperty_string ()  COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 133)) ;
+        ioArgument_ioDeclarations.mProperty_mDeclarationList.plusPlusAssignOperation (GGS_arrayTypeDeclarationAST::init_21_isPredefined_21_arrayTypeName_21_elementTypeName_21_isUsefull (GGS_bool (false), outArgument_outTypeName, var_elementTypeName_5459, GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 134)) ;
       }
     }
   } break ;
   case 2: {
-    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3A_ COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 139)) ;
-    GGS_lstring var_keyTypeName_5845 = outArgument_outTypeName ;
-    GGS_lstring var_valueTypeName_5919 ;
-    nt_type_5F_definition_ (ioArgument_ioDeclarations, var_valueTypeName_5919, inCompiler) ;
-    outArgument_outTypeName = function_makeDictionaryTypeLName (var_keyTypeName_5845, var_valueTypeName_5919, inCompiler COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 142)) ;
+    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3A_ COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 142)) ;
+    GGS_lstring var_keyTypeName_5970 = outArgument_outTypeName ;
+    GGS_lstring var_valueTypeName_6044 ;
+    nt_type_5F_definition_ (ioArgument_ioDeclarations, var_valueTypeName_6044, inCompiler) ;
+    outArgument_outTypeName = function_makeDictionaryTypeLName (var_keyTypeName_5970, var_valueTypeName_6044, inCompiler COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 145)) ;
     GalgasBool test_1 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_1) {
-      test_1 = ioArgument_ioDeclarations.readProperty_implicitTypeDeclarationSet ().getter_contains (outArgument_outTypeName.readProperty_string () COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 143)).operator_not (SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 143)).boolEnum () ;
+      test_1 = ioArgument_ioDeclarations.readProperty_implicitTypeDeclarationSet ().getter_contains (outArgument_outTypeName.readProperty_string () COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 146)).operator_not (SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 146)).boolEnum () ;
       if (GalgasBool::boolTrue == test_1) {
-        ioArgument_ioDeclarations.mProperty_implicitTypeDeclarationSet.plusPlusAssignOperation (outArgument_outTypeName.readProperty_string ()  COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 144)) ;
-        ioArgument_ioDeclarations.mProperty_mDeclarationList.plusPlusAssignOperation (GGS_dictionaryDeclarationAST::init_21_isPredefined_21_dictionaryTypeName_21_keyTypeName_21_valueTypeName_21_equatable (GGS_bool (false), outArgument_outTypeName, var_keyTypeName_5845, var_valueTypeName_5919, GGS_bool (false), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 145)) ;
+        ioArgument_ioDeclarations.mProperty_implicitTypeDeclarationSet.plusPlusAssignOperation (outArgument_outTypeName.readProperty_string ()  COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 147)) ;
+        ioArgument_ioDeclarations.mProperty_mDeclarationList.plusPlusAssignOperation (GGS_dictionaryDeclarationAST::init_21_isPredefined_21_dictionaryTypeName_21_keyTypeName_21_valueTypeName_21_equatable (GGS_bool (false), outArgument_outTypeName, var_keyTypeName_5970, var_valueTypeName_6044, GGS_bool (false), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 148)) ;
       }
     }
   } break ;
   default:
     break ;
   }
-  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__5D_ COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 154)) ;
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__5D_ COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 157)) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
 void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_simple_5F_type_5F_definition_i187_indexing (Lexique_galgasScanner_34_ * inCompiler) {
-  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__5B_ COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 124)) ;
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__5B_ COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 127)) ;
   nt_type_5F_definition_indexing (inCompiler) ;
   switch (select_galgas_34_Syntax_207 (inCompiler)) {
   case 1: {
   } break ;
   case 2: {
-    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3A_ COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 139)) ;
+    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3A_ COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 142)) ;
     nt_type_5F_definition_indexing (inCompiler) ;
   } break ;
   default:
     break ;
   }
-  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__5D_ COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 154)) ;
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__5D_ COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 157)) ;
 }
 
 //------------------------------------------------------------------------------------------------
@@ -13274,35 +13832,35 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_simple_5F_type_5F_definitio
                                                                                          GGS_lstring & outArgument_outTypeName,
                                                                                          Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outTypeName.drop () ; // Release 'out' argument
-  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__28_ COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 161)) ;
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__28_ COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 164)) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
     nt_type_5F_definition_ (ioArgument_ioDeclarations, outArgument_outTypeName, inCompiler) ;
     if (select_galgas_34_Syntax_208 (inCompiler) == 2) {
-      inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2C_ COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 165)) ;
+      inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2C_ COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 168)) ;
     }else{
       repeatFlag_0 = false ;
     }
   }
   GenericArray <FixItDescription> fixItArray1 ;
-  inCompiler->emitSemanticError (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 167)), GGS_string ("Not handled yet"), fixItArray1  COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 167)) ;
-  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__29_ COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 168)) ;
+  inCompiler->emitSemanticError (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 170)), GGS_string ("Not handled yet"), fixItArray1  COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 170)) ;
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__29_ COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 171)) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
 void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_simple_5F_type_5F_definition_i188_indexing (Lexique_galgasScanner_34_ * inCompiler) {
-  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__28_ COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 161)) ;
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__28_ COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 164)) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
     nt_type_5F_definition_indexing (inCompiler) ;
     if (select_galgas_34_Syntax_208 (inCompiler) == 2) {
-      inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2C_ COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 165)) ;
+      inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2C_ COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 168)) ;
     }else{
       repeatFlag_0 = false ;
     }
   }
-  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__29_ COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 168)) ;
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__29_ COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 171)) ;
 }
 
 //------------------------------------------------------------------------------------------------

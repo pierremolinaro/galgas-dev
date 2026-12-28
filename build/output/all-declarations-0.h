@@ -2245,7 +2245,7 @@ class DownEnumerator_internalTypeMap final {
 
   public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
 
-  public: class GGS_unifiedTypeMapElementClass current_mElement (LOCATION_ARGS) const ;
+  public: class GGS_type current_mType (LOCATION_ARGS) const ;
 
   public: class GGS_internalTypeMap_2E_element current (LOCATION_ARGS) const ;
 
@@ -2270,7 +2270,7 @@ class UpEnumerator_internalTypeMap final {
   public: inline void rewind (void) { mIndex = 0 ; }
 
   public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
-  public: class GGS_unifiedTypeMapElementClass current_mElement (LOCATION_ARGS) const ;
+  public: class GGS_type current_mType (LOCATION_ARGS) const ;
   public: class GGS_internalTypeMap_2E_element current (LOCATION_ARGS) const ;
 
   private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_internalTypeMap_2E_element>> mInfoArray ;
@@ -2338,15 +2338,15 @@ class GGS_internalTypeMap final {
 
 
 //--------------------------------- Setters
-  public: void setter_internalInsertKey (class GGS_lstring constinArgument0,
-                                         class GGS_unifiedTypeMapElementClass constinArgument1,
-                                         Compiler * inCompiler
-                                         COMMA_LOCATION_ARGS) ;
+  public: void setter_internalInsertType (class GGS_lstring constinArgument0,
+                                          class GGS_type constinArgument1,
+                                          Compiler * inCompiler
+                                          COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMElementForKey (class GGS_unifiedTypeMapElementClass constinArgument0,
-                                         class GGS_string constinArgument1,
-                                         Compiler * inCompiler
-                                         COMMA_LOCATION_ARGS) ;
+  public: void setter_setMTypeForKey (class GGS_type constinArgument0,
+                                      class GGS_string constinArgument1,
+                                      Compiler * inCompiler
+                                      COMMA_LOCATION_ARGS) ;
 
 
 //--------------------------------- Instance Methods
@@ -2383,6 +2383,163 @@ class GGS_internalTypeMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
+// Phase 1: @internalTypeMapEx map
+//--------------------------------------------------------------------------------------------------
+
+template <typename INFO> class GenericMapRoot ;
+
+//--------------------------------------------------------------------------------------------------
+
+class DownEnumerator_internalTypeMapEx final {
+
+  public: DownEnumerator_internalTypeMapEx (const class GGS_internalTypeMapEx & inMap) ;
+
+  public: ~ DownEnumerator_internalTypeMapEx (void) = default ;
+
+  public: inline bool hasCurrentObject (void) const { return mIndex >= 0 ; }
+
+  public: inline void gotoNextObject (void) { mIndex -= 1 ; }
+
+  public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
+
+  public: class GGS_unifiedTypeMapElementClass current_mElement (LOCATION_ARGS) const ;
+
+  public: class GGS_internalTypeMapEx_2E_element current (LOCATION_ARGS) const ;
+
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_internalTypeMapEx_2E_element>> mInfoArray ;
+  private: int32_t mIndex ;
+
+  private: DownEnumerator_internalTypeMapEx (const DownEnumerator_internalTypeMapEx &) = delete ;
+  private: DownEnumerator_internalTypeMapEx & operator = (const DownEnumerator_internalTypeMapEx &) = delete ;
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class UpEnumerator_internalTypeMapEx final {
+  public: UpEnumerator_internalTypeMapEx (const class GGS_internalTypeMapEx & inMap)  ;
+
+  public: ~ UpEnumerator_internalTypeMapEx (void) = default ;
+
+  public: inline bool hasCurrentObject (void) const { return mIndex < mInfoArray.count () ; }
+
+  public: inline void gotoNextObject (void) { mIndex += 1 ; }
+
+  public: inline void rewind (void) { mIndex = 0 ; }
+
+  public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
+  public: class GGS_unifiedTypeMapElementClass current_mElement (LOCATION_ARGS) const ;
+  public: class GGS_internalTypeMapEx_2E_element current (LOCATION_ARGS) const ;
+
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_internalTypeMapEx_2E_element>> mInfoArray ;
+  private: int32_t mIndex ;
+
+  private: UpEnumerator_internalTypeMapEx (const UpEnumerator_internalTypeMapEx &) = delete ;
+  private: UpEnumerator_internalTypeMapEx & operator = (const UpEnumerator_internalTypeMapEx &) = delete ;
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class GGS_internalTypeMapEx final {
+
+//--- Private property
+  private: OptionalSharedRef <GenericMapRoot <GGS_internalTypeMapEx_2E_element>> mSharedRoot ;
+
+//--- Default constructor
+  public: GGS_internalTypeMapEx (void) ;
+
+//--- Destructor
+  public: ~ GGS_internalTypeMapEx (void) ;
+
+//--- Handle copy
+  public: GGS_internalTypeMapEx (const GGS_internalTypeMapEx & inSource) ;
+  public: GGS_internalTypeMapEx & operator = (const GGS_internalTypeMapEx & inSource) ;
+
+//--- Build
+  protected: void build (LOCATION_ARGS) ;
+
+//--- isValid
+  public: bool isValid (void) const ;
+
+//--- Drop
+  public: void drop (void) ;
+
+
+
+//--- performInsert
+  protected: void performInsert (const class GGS_internalTypeMapEx_2E_element & inElement,
+                                 const char * inInsertErrorMessage,
+                                 const char * inShadowErrorMessage,
+                                 Compiler * inCompiler
+                                 COMMA_LOCATION_ARGS) ;
+
+//--- infoForKey
+  protected: const SharedGenericPtrWithValueSemantics <GGS_internalTypeMapEx_2E_element> infoForKey (const String & inKey) const ;
+
+//--- Count
+  public: int32_t count (void) const ;
+
+//--- sortedInfoArray
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_internalTypeMapEx_2E_element>> sortedInfoArray (void) const ;
+
+//--- findNearestKey
+  protected: void findNearestKey (const String & inKey,
+                                  GenericUniqueArray <String> & outNearestKeyArray) const ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_internalTypeMapEx init (LOCATION_ARGS) ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
+
+//--------------------------------- Setters
+  public: void setter_internalInsertKey (class GGS_lstring constinArgument0,
+                                         class GGS_unifiedTypeMapElementClass constinArgument1,
+                                         Compiler * inCompiler
+                                         COMMA_LOCATION_ARGS) ;
+
+  public: void setter_setMElementForKey (class GGS_unifiedTypeMapElementClass constinArgument0,
+                                         class GGS_string constinArgument1,
+                                         Compiler * inCompiler
+                                         COMMA_LOCATION_ARGS) ;
+
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+  public: class GGS_bool getter_contains (const class GGS_string & constinOperand0
+                                          COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+
+  public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
+
+  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+                                             COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
+                                                    Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) const ;
+
+
+//--------------------------------- Read subcripts
+  public: class GGS_internalTypeMapEx_2E_element_3F_ readSubscript__3F_ (const class GGS_string & in0,
+                                                                         Compiler * inCompiler
+                                                                         COMMA_LOCATION_ARGS) const ;
+
+
+
+//--------------------------------- Write subcripts
+//--------------------------------- Friend
+  friend class UpEnumerator_internalTypeMapEx ;
+  friend class DownEnumerator_internalTypeMapEx ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
 // Phase 1: @unifiedTypeMap struct
 //--------------------------------------------------------------------------------------------------
 
@@ -2391,6 +2548,11 @@ class GGS_unifiedTypeMap final {
   public: GGS_internalTypeMap mProperty_mMap ;
   public: inline GGS_internalTypeMap readProperty_mMap (void) const {
     return mProperty_mMap ;
+  }
+
+  public: GGS_internalTypeMapEx mProperty_mMapEx ;
+  public: inline GGS_internalTypeMapEx readProperty_mMapEx (void) const {
+    return mProperty_mMapEx ;
   }
 
 //--------------------------------- Accessors
@@ -2405,11 +2567,16 @@ class GGS_unifiedTypeMap final {
     mProperty_mMap = inValue ;
   }
 
+  public: inline void setter_setMMapEx (const GGS_internalTypeMapEx & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mMapEx = inValue ;
+  }
+
 //--------------------------------- Set initialized properties
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_unifiedTypeMap (const GGS_internalTypeMap & in_mMap) ;
+  public: GGS_unifiedTypeMap (const GGS_internalTypeMap & in_mMap,
+                              const GGS_internalTypeMapEx & in_mMapEx) ;
 
 //--------------------------------- Copy constructor
   public: GGS_unifiedTypeMap (const GGS_unifiedTypeMap & inSource) ;

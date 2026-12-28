@@ -105,6 +105,21 @@ final class @filewrapperDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  override proc declareType (?!@unifiedTypeMap ioTypeMap) {
+    !?ioTypeMap.declareNewType (
+      !typeName: self.mFilewrapperName,
+      !isPredefined: self.isPredefined,
+      !isConcrete: true, // false if abstract class
+      !isFinal: true, // true if not class
+      !typeKind: .nameSpaceType,
+      !generateHeaderInSeparateFile: false, // Significant only for classes
+      !headerFileName: "filewrapper-" + self.mFilewrapperName.string.fileNameRepresentation,
+      !headerKind: .oneHeader
+    )
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
   override func keyRepresentation () -> @string {
     result = "file wrapper @" + self.mFilewrapperName
   }
