@@ -461,7 +461,7 @@ proc enterNonterminalNonTerminalInMapAndCheck
     let @stringset missingLabelSet = firstDeclarationLabelSet - reDeclarationLabelSet
     if missingLabelSet.count > 0 then
       var @string s = ""
-      for (key) in missingLabelSet do
+      for key in missingLabelSet do
         s += "\n-  " + key
       end
       error inNonTerminalName
@@ -470,7 +470,7 @@ proc enterNonterminalNonTerminalInMapAndCheck
     let @stringset newLabelSet = reDeclarationLabelSet - firstDeclarationLabelSet
     if newLabelSet.count > 0 then
       var s = ""
-      for (key) in newLabelSet do
+      for key in newLabelSet do
         s += "\n-  " + key
       end
       error inNonTerminalName

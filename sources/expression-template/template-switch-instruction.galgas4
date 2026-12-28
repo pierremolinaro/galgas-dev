@@ -227,7 +227,7 @@ final class @templateStringInstructionSwitchAST : @templateStringAbstractInstruc
       let forgottenConstants = enumType.constantMap.keySet - constantsNamedInSwitchInstruction
       if forgottenConstants.count > 0 then
         var @string s = ""
-        for (key) in forgottenConstants do
+        for key in forgottenConstants do
           s += "\n  - " + key
         end
         error self.switchExpressionEndLocation

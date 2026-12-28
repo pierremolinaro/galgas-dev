@@ -1288,7 +1288,7 @@ private func json_file_list (@stringset HAND_CODED_SOURCE_DIR_SET,
      "#(!LIBPM_DIRECTORY_PATH)#/strings",
      "#(!LIBPM_DIRECTORY_PATH)#/time",
      "#(!LIBPM_DIRECTORY_PATH)#/utilities"#(
-for  (key)  in  HAND_CODED_SOURCE_DIR_SET  do
+for  key  in  HAND_CODED_SOURCE_DIR_SET  do
     )#,\n         "#(!key)#"#(
 end
 )#

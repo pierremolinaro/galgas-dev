@@ -80,12 +80,12 @@ proc testsuite_foreach_instruction() {
   !?set.insert ("F")
   !?set.insert ("G")
   !?set.insert ("H")
-  for (key) in set
+  for key in set
   do (idx)
     println ("  do '" + key + "' (idx: " + idx.string + ")")
   end
   println ("--- begin of foreach instruction test 8")
-  for > (key) in set
+  for > key in set
   do (idx)
     println ("  do '" + key + "' (idx: " + idx.string + ")")
   end

@@ -65,7 +65,7 @@ proc updateLIBPMatPath (let @string inLIBPMPath ) {
     allActualFileSet ++= "/" + value
   end
   let uselessFileSet = allActualFileSet - allNeededFileSet
-  for (key) in uselessFileSet do
+  for key in uselessFileSet do
     @string.deleteFile (inLIBPMPath + key)
   end
 }

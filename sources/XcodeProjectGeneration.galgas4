@@ -246,7 +246,7 @@ mutating proc @XcodeProjectDescriptor.addGroupWithFiles
   !?self.getReferenceKey (?ref: outGroupRef)
 //---
   var [@string] childrenRefs = @()
-  for (key) in inFileNames do
+  for key in inFileNames do
     if key.pathExtension == "c" then
       !?self.addCFile (!fileName: key, ?fileRef:let @string cFileRef)
       childrenRefs ++= cFileRef

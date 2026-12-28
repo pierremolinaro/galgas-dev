@@ -2831,7 +2831,6 @@ class SharedStringMap final {
   public: String rootNodeKey (void) const ;
 
   public: GenericArray <String> sortedKeyArray (void) const ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -2900,6 +2899,10 @@ class GGS_stringset final {
 
 //--------------------------------- Virtual constructor
   public: ~ GGS_stringset (void) = default ;
+
+//--------------------------------- Friends
+  friend class DownEnumerator_stringset ;
+  friend class UpEnumerator_stringset ;
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2966,9 +2969,6 @@ class GGS_stringset final {
 
 
 //--------------------------------- Write subcripts
-//--------------------------------- Friend
-  friend class UpEnumerator_stringset ;
-  friend class DownEnumerator_stringset ;
 
 } ;
 

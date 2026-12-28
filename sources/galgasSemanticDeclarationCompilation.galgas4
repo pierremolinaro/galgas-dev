@@ -241,7 +241,7 @@ private proc generateManyHeaders (let @string inProductDirectory,
       if inclusionSet1.contains ("") then
         println ("Empty inclusion in " + declaration.getImplementationCppFileName + "headers 1")
       end
-      for (key) in inclusionSet1 do
+      for key in inclusionSet1 do
         headerIncludes1 += "#include \"" + key + ".h\"\n"
       end
       headerIncludes1 += headerDef1
@@ -251,7 +251,7 @@ private proc generateManyHeaders (let @string inProductDirectory,
       if inclusionSet2.contains ("") then
         println ("Empty inclusion in " + declaration.getImplementationCppFileName + "headers 2")
       end
-      for (key) in inclusionSet2 do
+      for key in inclusionSet2 do
         headerIncludes2 += "#include \"" + key + ".h\"\n"
       end
       headerIncludes2 += headerDef2
@@ -403,7 +403,7 @@ private proc buildHeader (let @headerCompositionMap inHeaderCompositionMap,
         ?let @stringset inclusionSet,
         ?let @string headerString
       )
-      for (key) in inclusionSet do
+      for key in inclusionSet do
         buildHeader (
           inHeaderCompositionMap,
           inHeaderFileName,
