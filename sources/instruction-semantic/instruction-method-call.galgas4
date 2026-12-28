@@ -146,7 +146,7 @@ override proc @methodCallInstructionForGeneration.generateInstruction (?!@string
   switch self.mKind
   case definedAsExtension :
     ioInclusionSet ++= "proc-" + self.mMethodBaseType.definition.typeName.string.fileNameRepresentation + "-" + self.mMethodName.fileNameRepresentation
-    if self.mReceiverType.definition.typeKind == .classType then
+    if self.mReceiverType.definition.typeKind is classType then
       ioGeneratedCode += "callExtensionMethod_" + self.mMethodName.identifierRepresentation
                       + " ((cPtr_" + self.mReceiverExpression.mResultType.identifierRepresentation
                       + " *) " + receiverCppName + ".ptr (), "

@@ -122,7 +122,7 @@ final class @initializerAST : @semanticDeclarationAST {
     let @string selfObjectNameString
     let @string selfObjectAccessorString
   //--- Check self type is a class
-    let isClass = selfType.definition.typeKind == .classType
+    let isClass = selfType.definition.typeKind is classType
     if isClass then
       selfObjectNameString = "this"
       selfObjectAccessorString = ""
@@ -328,7 +328,7 @@ private proc generateInitializer (let @unifiedTypeMapEntry inReceiverType,
     formalArg.mFormalArgumentType.addHeaderFileName (!?ioInclusionSet)
   end
 //--- Generate header
-  let isStruct = inReceiverType.definition.typeKind == .structType
+  let isStruct = inReceiverType.definition.typeKind is structType
 //--- Generate routine body
   if isStruct then
     outGeneratedCode = "GGS_" + className.identifierRepresentation

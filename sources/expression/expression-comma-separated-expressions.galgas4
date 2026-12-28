@@ -169,9 +169,10 @@ proc [@CommaSeparatedExpressionElement].analyzeSemanticExpressionList (let @lstr
         ?let analyzedExpression
       )
     //--- Expression type should be an enum type
-      if let enumType = analyzedExpression.mResultType.definition.typeKind as? enumType then
+      if analyzedExpression.mResultType.definition.typeKind is enumType then
       //--- Check named constant is defined by this enum
-        if let entry = enumType.constantMap [enumConstantName.string] then
+        let enumConstantMap = analyzedExpression.mResultType.definition.enumConstantMap
+        if let entry = enumConstantMap [enumConstantName.string] then
           if entry.mAssociatedTypeList.count == 0 then
             error enumConstantName.location : "the " + enumConstantName + " has no associated value, not available for 'as', use 'is'"
           end
@@ -215,7 +216,7 @@ proc [@CommaSeparatedExpressionElement].analyzeSemanticExpressionList (let @lstr
         else
           var s = "the @" + analyzedExpression.mResultType.typeName + " enumeration type does not define the '"
           + enumConstantName + "' constant ; defined constants:"
-          for (lkey, *, associatedTypeList) in enumType.constantMap do
+          for (lkey, *, associatedTypeList) in enumConstantMap do
             s += "\n  - " + lkey
             if associatedTypeList.count == 0 then
               s += " (no associated value, not available for 'as': use 'is'"
@@ -272,7 +273,7 @@ proc [@CommaSeparatedExpressionElement].analyzeSemanticExpressionList (let @lstr
           !targetType: unwrappedType
         )
     //--- Check this is a class
-      elsif analyzedExpression.mResultType.definition.typeKind == .classType then
+      elsif analyzedExpression.mResultType.definition.typeKind is classType then
         if typeName.string == "" then
           error typeName.location : "on a class object, the 'as' clause is required" spoil castType, testType
         else

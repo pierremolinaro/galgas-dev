@@ -2638,7 +2638,7 @@ void cPtr_methodCallInstructionForGeneration::method_generateInstruction (GGS_st
       GalgasBool test_5 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_5) {
         const GGS_methodCallInstructionForGeneration temp_6 = this ;
-        test_5 = GGS_bool (ComparisonKind::equal, extensionGetter_definition (temp_6.readProperty_mReceiverType (), inCompiler COMMA_SOURCE_FILE ("instruction-method-call.galgas4", 149)).readProperty_typeKind ().objectCompare (GGS_typeKindEnum::class_func_classType (SOURCE_FILE ("instruction-method-call.galgas4", 149)))).boolEnum () ;
+        test_5 = extensionGetter_definition (temp_6.readProperty_mReceiverType (), inCompiler COMMA_SOURCE_FILE ("instruction-method-call.galgas4", 149)).readProperty_typeKind ().is (GGS_typeKindEnum::Enumeration::enum_classType).boolEnum () ;
         if (GalgasBool::boolTrue == test_5) {
           const GGS_methodCallInstructionForGeneration temp_7 = this ;
           const GGS_methodCallInstructionForGeneration temp_8 = this ;
@@ -2658,11 +2658,11 @@ void cPtr_methodCallInstructionForGeneration::method_generateInstruction (GGS_st
     }
     break ;
   }
-  UpEnumerator__5B_string_5D_ enumerator_7362 (var_parameterCppNameList_6083) ;
-  while (enumerator_7362.hasCurrentObject ()) {
-    ioArgument_ioGeneratedCode.plusAssignOperation(enumerator_7362.current (HERE), inCompiler  COMMA_SOURCE_FILE ("instruction-method-call.galgas4", 161)) ;
-    enumerator_7362.gotoNextObject () ;
-    if (enumerator_7362.hasCurrentObject ()) {
+  UpEnumerator__5B_string_5D_ enumerator_7361 (var_parameterCppNameList_6083) ;
+  while (enumerator_7361.hasCurrentObject ()) {
+    ioArgument_ioGeneratedCode.plusAssignOperation(enumerator_7361.current (HERE), inCompiler  COMMA_SOURCE_FILE ("instruction-method-call.galgas4", 161)) ;
+    enumerator_7361.gotoNextObject () ;
+    if (enumerator_7361.hasCurrentObject ()) {
       ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string (", "), inCompiler  COMMA_SOURCE_FILE ("instruction-method-call.galgas4", 162)) ;
     }
   }
@@ -2704,10 +2704,10 @@ void cPtr_methodCallInstructionForGeneration::method_generateInstruction (GGS_st
   const GGS_methodCallInstructionForGeneration temp_16 = this ;
   ioArgument_ioGeneratedCode.plusAssignOperation(extensionGetter_sourceFile (temp_16.readProperty_mInstructionLocation (), inCompiler COMMA_SOURCE_FILE ("instruction-method-call.galgas4", 177)).add_operation (GGS_string (") ;\n"), inCompiler COMMA_SOURCE_FILE ("instruction-method-call.galgas4", 177)), inCompiler  COMMA_SOURCE_FILE ("instruction-method-call.galgas4", 177)) ;
   const GGS_methodCallInstructionForGeneration temp_17 = this ;
-  UpEnumerator__5B_actualParameterForGeneration_5D_ enumerator_8035 (temp_17.readProperty_mActualParameterList ()) ;
-  while (enumerator_8035.hasCurrentObject ()) {
-    callExtensionMethod_generatePoisonedVariables ((cPtr_actualParameterForGeneration *) enumerator_8035.current (HERE).ptr (), ioArgument_ioGeneratedCode, ioArgument_ioUnusedVariableCppNameSet, inCompiler COMMA_SOURCE_FILE ("instruction-method-call.galgas4", 180)) ;
-    enumerator_8035.gotoNextObject () ;
+  UpEnumerator__5B_actualParameterForGeneration_5D_ enumerator_8034 (temp_17.readProperty_mActualParameterList ()) ;
+  while (enumerator_8034.hasCurrentObject ()) {
+    callExtensionMethod_generatePoisonedVariables ((cPtr_actualParameterForGeneration *) enumerator_8034.current (HERE).ptr (), ioArgument_ioGeneratedCode, ioArgument_ioUnusedVariableCppNameSet, inCompiler COMMA_SOURCE_FILE ("instruction-method-call.galgas4", 180)) ;
+    enumerator_8034.gotoNextObject () ;
   }
 }
 
@@ -3577,119 +3577,116 @@ void cPtr_switchInstructionAST::method_analyzeSemanticInstruction (const GGS_lst
   callExtensionMethod_analyzeSemanticExpression ((cPtr_semanticExpressionAST *) temp_0.readProperty_mSwitchExpression ().ptr (), constinArgument_inUsefulnessCallerEntityName, ioArgument_ioUsefulEntitiesGraph, GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("instruction-switch.galgas4", 158)), constinArgument_inAnalysisContext, ioArgument_ioTypeMap, ioArgument_ioVariableMap, var_switchExpression_6474, inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 155)) ;
   GalgasBool test_1 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_1) {
-    const GGS_typeKindEnum_2E_enumType_3F_ wrapped_enumType_6566 = extensionGetter_definition (var_switchExpression_6474.readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 165)).readProperty_typeKind ().getOptional_enumType () ;
-    const GGS_typeKindEnum_2E_enumType unwrapped_enumType_6566 = wrapped_enumType_6566.unwrappedValue () ;
-    if (!wrapped_enumType_6566.isValuated ()) {
-      test_1 = GalgasBool::boolFalse ;
-    }
+    test_1 = extensionGetter_definition (var_switchExpression_6474.readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 165)).readProperty_typeKind ().is (GGS_typeKindEnum::Enumeration::enum_enumType).boolEnum () ;
     if (GalgasBool::boolTrue == test_1) {
-      GGS_stringset var_constantsNamedInSwitchInstruction_6693 = GGS_stringset::init (HERE) ;
+      GGS_constantIndexMap var_enumConstantMap_6638 = extensionGetter_definition (var_switchExpression_6474.readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 166)).readProperty_enumConstantMap () ;
+      GGS_stringset var_constantsNamedInSwitchInstruction_6761 = GGS_stringset::init (HERE) ;
       {
-      extensionSetter_openOverrideForSelectBlock (ioArgument_ioVariableMap, inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 169)) ;
+      extensionSetter_openOverrideForSelectBlock (ioArgument_ioVariableMap, inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 170)) ;
       }
-      GGS__5B_switchBranchForGeneration_5D_ var_switchBranchesForGeneration_6851 = GGS__5B_switchBranchForGeneration_5D_::init (HERE) ;
+      GGS__5B_switchBranchForGeneration_5D_ var_switchBranchesForGeneration_6919 = GGS__5B_switchBranchForGeneration_5D_::init (HERE) ;
       const GGS_switchInstructionAST temp_2 = this ;
-      UpEnumerator__5B_switchBranchAST_5D_ enumerator_6910 (temp_2.readProperty_mBranches ()) ;
-      while (enumerator_6910.hasCurrentObject ()) {
+      UpEnumerator__5B_switchBranchAST_5D_ enumerator_6978 (temp_2.readProperty_mBranches ()) ;
+      while (enumerator_6978.hasCurrentObject ()) {
         {
-        extensionSetter_openBranch (ioArgument_ioVariableMap, inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 172)) ;
+        extensionSetter_openBranch (ioArgument_ioVariableMap, inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 173)) ;
         }
-        GGS__5B_extractedAssociatedValueForGeneration_5D_ var_extractedAssociatedValuesForGeneration_7014 = GGS__5B_extractedAssociatedValueForGeneration_5D_::init (HERE) ;
-        UpEnumerator__5B_lstring_5D_ enumerator_7094 (enumerator_6910.current (HERE).readProperty_mSwitchConstantList ()) ;
-        while (enumerator_7094.hasCurrentObject ()) {
+        GGS__5B_extractedAssociatedValueForGeneration_5D_ var_extractedAssociatedValuesForGeneration_7082 = GGS__5B_extractedAssociatedValueForGeneration_5D_::init (HERE) ;
+        UpEnumerator__5B_lstring_5D_ enumerator_7162 (enumerator_6978.current (HERE).readProperty_mSwitchConstantList ()) ;
+        while (enumerator_7162.hasCurrentObject ()) {
           GalgasBool test_3 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_3) {
-            test_3 = unwrapped_enumType_6566.readProperty_constantMap ().getter_contains (enumerator_7094.current (HERE).readProperty_string () COMMA_SOURCE_FILE ("instruction-switch.galgas4", 175)).boolEnum () ;
+            test_3 = var_enumConstantMap_6638.getter_contains (enumerator_7162.current (HERE).readProperty_string () COMMA_SOURCE_FILE ("instruction-switch.galgas4", 176)).boolEnum () ;
             if (GalgasBool::boolTrue == test_3) {
               GalgasBool test_4 = GalgasBool::boolTrue ;
               if (GalgasBool::boolTrue == test_4) {
-                test_4 = var_constantsNamedInSwitchInstruction_6693.getter_contains (enumerator_7094.current (HERE).readProperty_string () COMMA_SOURCE_FILE ("instruction-switch.galgas4", 176)).boolEnum () ;
+                test_4 = var_constantsNamedInSwitchInstruction_6761.getter_contains (enumerator_7162.current (HERE).readProperty_string () COMMA_SOURCE_FILE ("instruction-switch.galgas4", 177)).boolEnum () ;
                 if (GalgasBool::boolTrue == test_4) {
                   GenericArray <FixItDescription> fixItArray5 ;
-                  inCompiler->emitSemanticError (enumerator_7094.current (HERE).readProperty_location (), GGS_string ("the '").add_operation (enumerator_7094.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 178)).add_operation (GGS_string ("' constant is already named in this switch instruction"), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 178)), fixItArray5  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 177)) ;
+                  inCompiler->emitSemanticError (enumerator_7162.current (HERE).readProperty_location (), GGS_string ("the '").add_operation (enumerator_7162.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 179)).add_operation (GGS_string ("' constant is already named in this switch instruction"), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 179)), fixItArray5  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 178)) ;
                 }
               }
-              var_constantsNamedInSwitchInstruction_6693.plusPlusAssignOperation (enumerator_7094.current (HERE).readProperty_string ()  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 181)) ;
-              GGS__5B_associatedValueDescriptor_5D_ var_associatedTypeList_7570 ;
-              GGS_u_33__32_ joker_7561 ; // Joker input parameter
-              unwrapped_enumType_6566.readProperty_constantMap ().method_searchKey (enumerator_7094.current (HERE), joker_7561, var_associatedTypeList_7570, inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 182)) ;
+              var_constantsNamedInSwitchInstruction_6761.plusPlusAssignOperation (enumerator_7162.current (HERE).readProperty_string ()  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 182)) ;
+              GGS__5B_associatedValueDescriptor_5D_ var_associatedTypeList_7628 ;
+              GGS_u_33__32_ joker_7619 ; // Joker input parameter
+              var_enumConstantMap_6638.method_searchKey (enumerator_7162.current (HERE), joker_7619, var_associatedTypeList_7628, inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 183)) ;
               GalgasBool test_6 = GalgasBool::boolTrue ;
               if (GalgasBool::boolTrue == test_6) {
-                test_6 = GGS_bool (ComparisonKind::greaterThan, var_associatedTypeList_7570.getter_count (SOURCE_FILE ("instruction-switch.galgas4", 183)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).operator_and (GGS_bool (ComparisonKind::equal, enumerator_6910.current (HERE).readProperty_mAssociatedValuesExtraction ().getter_count (SOURCE_FILE ("instruction-switch.galgas4", 183)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))) COMMA_SOURCE_FILE ("instruction-switch.galgas4", 183)).boolEnum () ;
+                test_6 = GGS_bool (ComparisonKind::greaterThan, var_associatedTypeList_7628.getter_count (SOURCE_FILE ("instruction-switch.galgas4", 184)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).operator_and (GGS_bool (ComparisonKind::equal, enumerator_6978.current (HERE).readProperty_mAssociatedValuesExtraction ().getter_count (SOURCE_FILE ("instruction-switch.galgas4", 184)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))) COMMA_SOURCE_FILE ("instruction-switch.galgas4", 184)).boolEnum () ;
                 if (GalgasBool::boolTrue == test_6) {
                   GenericArray <FixItDescription> fixItArray7 ;
-                  inCompiler->emitSemanticError (enumerator_7094.current (HERE).readProperty_location (), GGS_string ("the associated values of '").add_operation (enumerator_7094.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 185)).add_operation (GGS_string ("' constant should be extracted"), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 185)), fixItArray7  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 184)) ;
+                  inCompiler->emitSemanticError (enumerator_7162.current (HERE).readProperty_location (), GGS_string ("the associated values of '").add_operation (enumerator_7162.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 186)).add_operation (GGS_string ("' constant should be extracted"), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 186)), fixItArray7  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 185)) ;
                 }
               }
               if (GalgasBool::boolFalse == test_6) {
                 GalgasBool test_8 = GalgasBool::boolTrue ;
                 if (GalgasBool::boolTrue == test_8) {
-                  test_8 = GGS_bool (ComparisonKind::equal, var_associatedTypeList_7570.getter_count (SOURCE_FILE ("instruction-switch.galgas4", 187)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).operator_and (GGS_bool (ComparisonKind::greaterThan, enumerator_6910.current (HERE).readProperty_mAssociatedValuesExtraction ().getter_count (SOURCE_FILE ("instruction-switch.galgas4", 187)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))) COMMA_SOURCE_FILE ("instruction-switch.galgas4", 187)).boolEnum () ;
+                  test_8 = GGS_bool (ComparisonKind::equal, var_associatedTypeList_7628.getter_count (SOURCE_FILE ("instruction-switch.galgas4", 188)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).operator_and (GGS_bool (ComparisonKind::greaterThan, enumerator_6978.current (HERE).readProperty_mAssociatedValuesExtraction ().getter_count (SOURCE_FILE ("instruction-switch.galgas4", 188)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))) COMMA_SOURCE_FILE ("instruction-switch.galgas4", 188)).boolEnum () ;
                   if (GalgasBool::boolTrue == test_8) {
                     GenericArray <FixItDescription> fixItArray9 ;
-                    inCompiler->emitSemanticError (enumerator_7094.current (HERE).readProperty_location (), GGS_string ("the '").add_operation (enumerator_7094.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 189)).add_operation (GGS_string ("' constant has no associated value"), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 189)), fixItArray9  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 188)) ;
+                    inCompiler->emitSemanticError (enumerator_7162.current (HERE).readProperty_location (), GGS_string ("the '").add_operation (enumerator_7162.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 190)).add_operation (GGS_string ("' constant has no associated value"), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 190)), fixItArray9  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 189)) ;
                   }
                 }
                 if (GalgasBool::boolFalse == test_8) {
                   GalgasBool test_10 = GalgasBool::boolTrue ;
                   if (GalgasBool::boolTrue == test_10) {
-                    test_10 = GGS_bool (ComparisonKind::notEqual, var_associatedTypeList_7570.getter_count (SOURCE_FILE ("instruction-switch.galgas4", 191)).objectCompare (enumerator_6910.current (HERE).readProperty_mAssociatedValuesExtraction ().getter_count (SOURCE_FILE ("instruction-switch.galgas4", 191)))).boolEnum () ;
+                    test_10 = GGS_bool (ComparisonKind::notEqual, var_associatedTypeList_7628.getter_count (SOURCE_FILE ("instruction-switch.galgas4", 192)).objectCompare (enumerator_6978.current (HERE).readProperty_mAssociatedValuesExtraction ().getter_count (SOURCE_FILE ("instruction-switch.galgas4", 192)))).boolEnum () ;
                     if (GalgasBool::boolTrue == test_10) {
                       GGS_string temp_11 ;
-                      const GalgasBool test_12 = GGS_bool (ComparisonKind::greaterThan, var_associatedTypeList_7570.getter_count (SOURCE_FILE ("instruction-switch.galgas4", 195)).objectCompare (GGS_u_33__32_ (uint32_t (1U)))).boolEnum () ;
+                      const GalgasBool test_12 = GGS_bool (ComparisonKind::greaterThan, var_associatedTypeList_7628.getter_count (SOURCE_FILE ("instruction-switch.galgas4", 196)).objectCompare (GGS_u_33__32_ (uint32_t (1U)))).boolEnum () ;
                       if (GalgasBool::boolTrue == test_12) {
                         temp_11 = GGS_string ("s") ;
                       }else if (GalgasBool::boolFalse == test_12) {
                         temp_11 = GGS_string::makeEmptyString () ;
                       }
                       GenericArray <FixItDescription> fixItArray13 ;
-                      inCompiler->emitSemanticError (enumerator_7094.current (HERE).readProperty_location (), GGS_string ("the '").add_operation (enumerator_7094.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 193)).add_operation (GGS_string ("' constant requires "), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 193)).add_operation (var_associatedTypeList_7570.getter_count (SOURCE_FILE ("instruction-switch.galgas4", 193)).getter_string (SOURCE_FILE ("instruction-switch.galgas4", 193)), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 193)).add_operation (GGS_string ("  associated value"), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 193)).add_operation (temp_11, inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 194)), fixItArray13  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 192)) ;
+                      inCompiler->emitSemanticError (enumerator_7162.current (HERE).readProperty_location (), GGS_string ("the '").add_operation (enumerator_7162.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 194)).add_operation (GGS_string ("' constant requires "), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 194)).add_operation (var_associatedTypeList_7628.getter_count (SOURCE_FILE ("instruction-switch.galgas4", 194)).getter_string (SOURCE_FILE ("instruction-switch.galgas4", 194)), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 194)).add_operation (GGS_string ("  associated value"), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 194)).add_operation (temp_11, inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 195)), fixItArray13  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 193)) ;
                     }
                   }
                   if (GalgasBool::boolFalse == test_10) {
-                    UpEnumerator__5B_associatedValueDescriptor_5D_ enumerator_8457 (var_associatedTypeList_7570) ;
-                    UpEnumerator__5B_switchExtractedValuesAST_5D_ enumerator_8503 (enumerator_6910.current (HERE).readProperty_mAssociatedValuesExtraction ()) ;
-                    GGS_u_33__32_ index_8439 (uint32_t (0)) ;
-                    while (enumerator_8457.hasCurrentObject () && enumerator_8503.hasCurrentObject ()) {
+                    UpEnumerator__5B_associatedValueDescriptor_5D_ enumerator_8515 (var_associatedTypeList_7628) ;
+                    UpEnumerator__5B_switchExtractedValuesAST_5D_ enumerator_8561 (enumerator_6978.current (HERE).readProperty_mAssociatedValuesExtraction ()) ;
+                    GGS_u_33__32_ index_8497 (uint32_t (0)) ;
+                    while (enumerator_8515.hasCurrentObject () && enumerator_8561.hasCurrentObject ()) {
                       GalgasBool test_14 = GalgasBool::boolTrue ;
                       if (GalgasBool::boolTrue == test_14) {
-                        test_14 = GGS_bool (ComparisonKind::notEqual, enumerator_8503.current (HERE).readProperty_mExtractedValueTypeName ().readProperty_string ().objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
+                        test_14 = GGS_bool (ComparisonKind::notEqual, enumerator_8561.current (HERE).readProperty_mExtractedValueTypeName ().readProperty_string ().objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
                         if (GalgasBool::boolTrue == test_14) {
                           GalgasBool test_15 = GalgasBool::boolTrue ;
                           if (GalgasBool::boolTrue == test_15) {
-                            test_15 = GGS_bool (ComparisonKind::notEqual, extensionGetter_definition (enumerator_8457.current (HERE).readProperty_type (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 200)).readProperty_typeName ().readProperty_string ().objectCompare (enumerator_8503.current (HERE).readProperty_mExtractedValueTypeName ().readProperty_string ())).boolEnum () ;
+                            test_15 = GGS_bool (ComparisonKind::notEqual, extensionGetter_definition (enumerator_8515.current (HERE).readProperty_type (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 201)).readProperty_typeName ().readProperty_string ().objectCompare (enumerator_8561.current (HERE).readProperty_mExtractedValueTypeName ().readProperty_string ())).boolEnum () ;
                             if (GalgasBool::boolTrue == test_15) {
                               GenericArray <FixItDescription> fixItArray16 ;
-                              inCompiler->emitSemanticError (enumerator_8503.current (HERE).readProperty_mExtractedValueTypeName ().readProperty_location (), GGS_string ("the required type is '@").add_operation (extensionGetter_definition (enumerator_8457.current (HERE).readProperty_type (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 203)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 203)).add_operation (GGS_string ("'"), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 203)), fixItArray16  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 202)) ;
+                              inCompiler->emitSemanticError (enumerator_8561.current (HERE).readProperty_mExtractedValueTypeName ().readProperty_location (), GGS_string ("the required type is '@").add_operation (extensionGetter_definition (enumerator_8515.current (HERE).readProperty_type (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 204)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 204)).add_operation (GGS_string ("'"), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 204)), fixItArray16  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 203)) ;
                             }
                           }
                         }
                       }
-                      GGS_string var_cppName_9030 = GGS_string ("extractedValue_").add_operation (enumerator_8503.current (HERE).readProperty_mExtractedValueName ().readProperty_location ().getter_startLocationIndex (inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 208)).getter_string (SOURCE_FILE ("instruction-switch.galgas4", 207)), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 207)).add_operation (GGS_string ("_"), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 208)).add_operation (enumerator_8503.current (HERE).readProperty_mExtractedValueName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 209)).add_operation (GGS_string ("_"), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 209)).add_operation (index_8439.getter_string (SOURCE_FILE ("instruction-switch.galgas4", 209)), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 209)) ;
-                      var_extractedAssociatedValuesForGeneration_7014.plusPlusAssignOperation (GGS_extractedAssociatedValueForGeneration::init_21__21__21_ (enumerator_8457.current (HERE).readProperty_type (), var_cppName_9030, enumerator_8457.current (HERE).readProperty_name (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 210)) ;
+                      GGS_string var_cppName_9088 = GGS_string ("extractedValue_").add_operation (enumerator_8561.current (HERE).readProperty_mExtractedValueName ().readProperty_location ().getter_startLocationIndex (inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 209)).getter_string (SOURCE_FILE ("instruction-switch.galgas4", 208)), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 208)).add_operation (GGS_string ("_"), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 209)).add_operation (enumerator_8561.current (HERE).readProperty_mExtractedValueName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 210)).add_operation (GGS_string ("_"), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 210)).add_operation (index_8497.getter_string (SOURCE_FILE ("instruction-switch.galgas4", 210)), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 210)) ;
+                      var_extractedAssociatedValuesForGeneration_7082.plusPlusAssignOperation (GGS_extractedAssociatedValueForGeneration::init_21__21__21_ (enumerator_8515.current (HERE).readProperty_type (), var_cppName_9088, enumerator_8515.current (HERE).readProperty_name (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 211)) ;
                       GalgasBool test_17 = GalgasBool::boolTrue ;
                       if (GalgasBool::boolTrue == test_17) {
-                        test_17 = GGS_bool (ComparisonKind::notEqual, enumerator_8503.current (HERE).readProperty_mExtractedValueName ().readProperty_string ().objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
+                        test_17 = GGS_bool (ComparisonKind::notEqual, enumerator_8561.current (HERE).readProperty_mExtractedValueName ().readProperty_string ().objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
                         if (GalgasBool::boolTrue == test_17) {
                           GalgasBool test_18 = GalgasBool::boolTrue ;
                           if (GalgasBool::boolTrue == test_18) {
-                            test_18 = enumerator_8503.current (HERE).readProperty_mMarkedAsUnused ().boolEnum () ;
+                            test_18 = enumerator_8561.current (HERE).readProperty_mMarkedAsUnused ().boolEnum () ;
                             if (GalgasBool::boolTrue == test_18) {
                               {
-                              extensionSetter_insertUsedLocalConstant (ioArgument_ioVariableMap, enumerator_8503.current (HERE).readProperty_mExtractedValueName (), enumerator_8457.current (HERE).readProperty_type (), var_cppName_9030, var_cppName_9030, inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 217)) ;
+                              extensionSetter_insertUsedLocalConstant (ioArgument_ioVariableMap, enumerator_8561.current (HERE).readProperty_mExtractedValueName (), enumerator_8515.current (HERE).readProperty_type (), var_cppName_9088, var_cppName_9088, inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 218)) ;
                               }
                             }
                           }
                           if (GalgasBool::boolFalse == test_18) {
                             {
-                            extensionSetter_insertInitializedLocalConstant (ioArgument_ioVariableMap, enumerator_8503.current (HERE).readProperty_mExtractedValueName (), enumerator_8457.current (HERE).readProperty_type (), var_cppName_9030, var_cppName_9030, inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 224)) ;
+                            extensionSetter_insertInitializedLocalConstant (ioArgument_ioVariableMap, enumerator_8561.current (HERE).readProperty_mExtractedValueName (), enumerator_8515.current (HERE).readProperty_type (), var_cppName_9088, var_cppName_9088, inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 225)) ;
                             }
                           }
                         }
                       }
-                      enumerator_8457.gotoNextObject () ;
-                      enumerator_8503.gotoNextObject () ;
-                      index_8439.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 198)) ;
+                      enumerator_8515.gotoNextObject () ;
+                      enumerator_8561.gotoNextObject () ;
+                      index_8497.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 199)) ;
                     }
                   }
                 }
@@ -3698,47 +3695,47 @@ void cPtr_switchInstructionAST::method_analyzeSemanticInstruction (const GGS_lst
           }
           if (GalgasBool::boolFalse == test_3) {
             GenericArray <FixItDescription> fixItArray19 ;
-            inCompiler->emitSemanticError (enumerator_7094.current (HERE).readProperty_location (), GGS_string ("'").add_operation (enumerator_7094.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 236)).add_operation (GGS_string ("' is not a constant of '@"), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 236)).add_operation (extensionGetter_definition (var_switchExpression_6474.readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 237)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 236)).add_operation (GGS_string ("' enumeration type"), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 237)), fixItArray19  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 235)) ;
+            inCompiler->emitSemanticError (enumerator_7162.current (HERE).readProperty_location (), GGS_string ("'").add_operation (enumerator_7162.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 237)).add_operation (GGS_string ("' is not a constant of '@"), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 237)).add_operation (extensionGetter_definition (var_switchExpression_6474.readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 238)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 237)).add_operation (GGS_string ("' enumeration type"), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 238)), fixItArray19  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 236)) ;
           }
-          enumerator_7094.gotoNextObject () ;
+          enumerator_7162.gotoNextObject () ;
         }
-        GGS__5B_semanticInstructionForGeneration_5D_ var_instructionList_10717 ;
+        GGS__5B_semanticInstructionForGeneration_5D_ var_instructionList_10775 ;
         {
-        routine_analyzeSemanticInstructionListWithoutBranch_3F__26__3F__26__3F_localConstantList_3F__26__21_ (constinArgument_inUsefulnessCallerEntityName, ioArgument_ioUsefulEntitiesGraph, constinArgument_inAnalysisContext, ioArgument_ioTypeMap, GGS__5B_localConstant_5D_::init (HERE), enumerator_6910.current (HERE).readProperty_mInstructions (), ioArgument_ioVariableMap, var_instructionList_10717, inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 241)) ;
+        routine_analyzeSemanticInstructionListWithoutBranch_3F__26__3F__26__3F_localConstantList_3F__26__21_ (constinArgument_inUsefulnessCallerEntityName, ioArgument_ioUsefulEntitiesGraph, constinArgument_inAnalysisContext, ioArgument_ioTypeMap, GGS__5B_localConstant_5D_::init (HERE), enumerator_6978.current (HERE).readProperty_mInstructions (), ioArgument_ioVariableMap, var_instructionList_10775, inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 242)) ;
         }
         {
-        extensionSetter_closeBranch (ioArgument_ioVariableMap, enumerator_6910.current (HERE).readProperty_mEndOfBranch (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 251)) ;
+        extensionSetter_closeBranch (ioArgument_ioVariableMap, enumerator_6978.current (HERE).readProperty_mEndOfBranch (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 252)) ;
         }
-        var_switchBranchesForGeneration_6851.plusPlusAssignOperation (GGS_switchBranchForGeneration::init_21__21__21__21_ (enumerator_6910.current (HERE).readProperty_mSwitchConstantList (), var_extractedAssociatedValuesForGeneration_7014, enumerator_6910.current (HERE).readProperty_mEndOfBranch ().getter_startLocationIndex (inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 255)), var_instructionList_10717, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 252)) ;
-        enumerator_6910.gotoNextObject () ;
+        var_switchBranchesForGeneration_6919.plusPlusAssignOperation (GGS_switchBranchForGeneration::init_21__21__21__21_ (enumerator_6978.current (HERE).readProperty_mSwitchConstantList (), var_extractedAssociatedValuesForGeneration_7082, enumerator_6978.current (HERE).readProperty_mEndOfBranch ().getter_startLocationIndex (inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 256)), var_instructionList_10775, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 253)) ;
+        enumerator_6978.gotoNextObject () ;
       }
       {
       const GGS_switchInstructionAST temp_20 = this ;
-      extensionSetter_closeOverride (ioArgument_ioVariableMap, temp_20.readProperty_mEndOf_5F_switch_5F_instruction (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 259)) ;
+      extensionSetter_closeOverride (ioArgument_ioVariableMap, temp_20.readProperty_mEndOf_5F_switch_5F_instruction (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 260)) ;
       }
-      GGS_stringset var_forgottenConstants_11153 = unwrapped_enumType_6566.readProperty_constantMap ().getter_keySet (inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 261)).subtract_operation (var_constantsNamedInSwitchInstruction_6693, inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 261)) ;
+      GGS_stringset var_forgottenConstants_11211 = var_enumConstantMap_6638.getter_keySet (inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 262)).subtract_operation (var_constantsNamedInSwitchInstruction_6761, inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 262)) ;
       GalgasBool test_21 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_21) {
-        test_21 = GGS_bool (ComparisonKind::greaterThan, var_forgottenConstants_11153.getter_count (SOURCE_FILE ("instruction-switch.galgas4", 262)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+        test_21 = GGS_bool (ComparisonKind::greaterThan, var_forgottenConstants_11211.getter_count (SOURCE_FILE ("instruction-switch.galgas4", 263)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
         if (GalgasBool::boolTrue == test_21) {
-          GGS_string var_s_11301 = GGS_string::makeEmptyString () ;
-          UpEnumerator_stringset enumerator_11327 (var_forgottenConstants_11153) ;
-          while (enumerator_11327.hasCurrentObject ()) {
-            var_s_11301.plusAssignOperation(GGS_string ("\n  - ").add_operation (enumerator_11327.current (HERE), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 265)), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 265)) ;
-            enumerator_11327.gotoNextObject () ;
+          GGS_string var_s_11354 = GGS_string::makeEmptyString () ;
+          UpEnumerator_stringset enumerator_11380 (var_forgottenConstants_11211) ;
+          while (enumerator_11380.hasCurrentObject ()) {
+            var_s_11354.plusAssignOperation(GGS_string ("\n  - ").add_operation (enumerator_11380.current (HERE), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 266)), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 266)) ;
+            enumerator_11380.gotoNextObject () ;
           }
           const GGS_switchInstructionAST temp_22 = this ;
           GenericArray <FixItDescription> fixItArray23 ;
-          inCompiler->emitSemanticError (temp_22.readProperty_mEndOf_5F_switch_5F_instruction (), GGS_string ("the switch instruction should name all enumeration constants; missing constants are:").add_operation (var_s_11301, inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 268)), fixItArray23  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 267)) ;
+          inCompiler->emitSemanticError (temp_22.readProperty_mEndOf_5F_switch_5F_instruction (), GGS_string ("the switch instruction should name all enumeration constants; missing constants are:").add_operation (var_s_11354, inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 269)), fixItArray23  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 268)) ;
         }
       }
-      ioArgument_ioInstructionListForGeneration.plusPlusAssignOperation (GGS_switchInstructionForGeneration::init_21__21__21_ (var_switchExpression_6474.readProperty_mResultType (), var_switchExpression_6474, var_switchBranchesForGeneration_6851, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 272)) ;
+      ioArgument_ioInstructionListForGeneration.plusPlusAssignOperation (GGS_switchInstructionForGeneration::init_21__21__21_ (var_switchExpression_6474.readProperty_mResultType (), var_switchExpression_6474, var_switchBranchesForGeneration_6919, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 273)) ;
     }
   }
   if (GalgasBool::boolFalse == test_1) {
     const GGS_switchInstructionAST temp_24 = this ;
     GenericArray <FixItDescription> fixItArray25 ;
-    inCompiler->emitSemanticError (temp_24.readProperty_mEndOfSwitchExpression (), GGS_string ("the switch expression type should be an instance of an enumeration type (the '@").add_operation (extensionGetter_definition (var_switchExpression_6474.readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 280)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 279)).add_operation (GGS_string ("' type is not an enumeration type)"), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 280)), fixItArray25  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 278)) ;
+    inCompiler->emitSemanticError (temp_24.readProperty_mEndOfSwitchExpression (), GGS_string ("the switch expression type should be an instance of an enumeration type (the '@").add_operation (extensionGetter_definition (var_switchExpression_6474.readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 281)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 280)).add_operation (GGS_string ("' type is not an enumeration type)"), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 281)), fixItArray25  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 279)) ;
   }
 }
 
@@ -3753,73 +3750,73 @@ void cPtr_switchInstructionForGeneration::method_generateInstruction (GGS_string
                                                                       GGS_string & ioArgument_ioGeneratedCode,
                                                                       Compiler * inCompiler
                                                                       COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_string var_switchVar_13933 ;
+  GGS_string var_switchVar_13986 ;
   const GGS_switchInstructionForGeneration temp_0 = this ;
-  callExtensionMethod_generateExpression ((cPtr_semanticExpressionForGeneration *) temp_0.readProperty_mSwitchExpression ().ptr (), ioArgument_ioGeneratedCode, ioArgument_ioInclusionSet, ioArgument_ioTemporaryVariableIndex, ioArgument_ioUnusedVariableCppNameSet, var_switchVar_13933, inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 324)) ;
-  ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("switch (").add_operation (var_switchVar_13933, inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 331)).add_operation (GGS_string (".enumValue ()) {\n"), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 331)), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 331)) ;
-  ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("case GGS_"), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 332)) ;
+  callExtensionMethod_generateExpression ((cPtr_semanticExpressionForGeneration *) temp_0.readProperty_mSwitchExpression ().ptr (), ioArgument_ioGeneratedCode, ioArgument_ioInclusionSet, ioArgument_ioTemporaryVariableIndex, ioArgument_ioUnusedVariableCppNameSet, var_switchVar_13986, inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 325)) ;
+  ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("switch (").add_operation (var_switchVar_13986, inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 332)).add_operation (GGS_string (".enumValue ()) {\n"), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 332)), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 332)) ;
+  ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("case GGS_"), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 333)) ;
   const GGS_switchInstructionForGeneration temp_1 = this ;
-  ioArgument_ioGeneratedCode.plusAssignOperation(extensionGetter_identifierRepresentation (temp_1.readProperty_mSwitchExpression ().readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 333)), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 333)) ;
-  ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("::Enumeration::invalid:\n"), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 334)) ;
-  ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("  break ;\n"), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 335)) ;
+  ioArgument_ioGeneratedCode.plusAssignOperation(extensionGetter_identifierRepresentation (temp_1.readProperty_mSwitchExpression ().readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 334)), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 334)) ;
+  ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("::Enumeration::invalid:\n"), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 335)) ;
+  ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("  break ;\n"), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 336)) ;
   const GGS_switchInstructionForGeneration temp_2 = this ;
-  UpEnumerator__5B_switchBranchForGeneration_5D_ enumerator_14247 (temp_2.readProperty_mBranches ()) ;
-  while (enumerator_14247.hasCurrentObject ()) {
-    UpEnumerator__5B_lstring_5D_ enumerator_14293 (enumerator_14247.current (HERE).readProperty_mSwitchConstantList ()) ;
-    while (enumerator_14293.hasCurrentObject ()) {
-      ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("case GGS_"), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 338)) ;
+  UpEnumerator__5B_switchBranchForGeneration_5D_ enumerator_14300 (temp_2.readProperty_mBranches ()) ;
+  while (enumerator_14300.hasCurrentObject ()) {
+    UpEnumerator__5B_lstring_5D_ enumerator_14346 (enumerator_14300.current (HERE).readProperty_mSwitchConstantList ()) ;
+    while (enumerator_14346.hasCurrentObject ()) {
+      ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("case GGS_"), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 339)) ;
       const GGS_switchInstructionForGeneration temp_3 = this ;
-      ioArgument_ioGeneratedCode.plusAssignOperation(extensionGetter_identifierRepresentation (temp_3.readProperty_mSwitchExpression ().readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 339)), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 339)) ;
-      ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("::Enumeration::enum_"), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 340)) ;
-      ioArgument_ioGeneratedCode.plusAssignOperation(enumerator_14293.current (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("instruction-switch.galgas4", 341)), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 341)) ;
-      ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string (":\n"), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 342)) ;
-      enumerator_14293.gotoNextObject () ;
+      ioArgument_ioGeneratedCode.plusAssignOperation(extensionGetter_identifierRepresentation (temp_3.readProperty_mSwitchExpression ().readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 340)), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 340)) ;
+      ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("::Enumeration::enum_"), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 341)) ;
+      ioArgument_ioGeneratedCode.plusAssignOperation(enumerator_14346.current (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("instruction-switch.galgas4", 342)), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 342)) ;
+      ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string (":\n"), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 343)) ;
+      enumerator_14346.gotoNextObject () ;
     }
     {
-    ioArgument_ioGeneratedCode.setter_incIndentation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 344)) ;
+    ioArgument_ioGeneratedCode.setter_incIndentation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 345)) ;
     }
     GalgasBool test_4 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_4) {
-      test_4 = GGS_bool (ComparisonKind::greaterThan, enumerator_14247.current (HERE).readProperty_mInstructions ().getter_count (SOURCE_FILE ("instruction-switch.galgas4", 345)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+      test_4 = GGS_bool (ComparisonKind::greaterThan, enumerator_14300.current (HERE).readProperty_mInstructions ().getter_count (SOURCE_FILE ("instruction-switch.galgas4", 346)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
       if (GalgasBool::boolTrue == test_4) {
-        ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("{\n"), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 346)) ;
+        ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("{\n"), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 347)) ;
         GalgasBool test_5 = GalgasBool::boolTrue ;
         if (GalgasBool::boolTrue == test_5) {
-          test_5 = GGS_bool (ComparisonKind::greaterThan, enumerator_14247.current (HERE).readProperty_mExtractedAssociatedValuesForGeneration ().getter_count (SOURCE_FILE ("instruction-switch.galgas4", 347)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+          test_5 = GGS_bool (ComparisonKind::greaterThan, enumerator_14300.current (HERE).readProperty_mExtractedAssociatedValuesForGeneration ().getter_count (SOURCE_FILE ("instruction-switch.galgas4", 348)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
           if (GalgasBool::boolTrue == test_5) {
-            UpEnumerator__5B_extractedAssociatedValueForGeneration_5D_ enumerator_14841 (enumerator_14247.current (HERE).readProperty_mExtractedAssociatedValuesForGeneration ()) ;
-            while (enumerator_14841.hasCurrentObject ()) {
-              extensionMethod_addHeaderFileName (enumerator_14841.current (HERE).readProperty_mType (), ioArgument_ioInclusionSet, inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 349)) ;
-              ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("  GGS_").add_operation (extensionGetter_identifierRepresentation (enumerator_14841.current (HERE).readProperty_mType (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 350)), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 350)), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 350)) ;
-              ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string (" ").add_operation (enumerator_14841.current (HERE).readProperty_mCppName (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 351)).add_operation (GGS_string (" ;\n"), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 351)), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 351)) ;
-              enumerator_14841.gotoNextObject () ;
+            UpEnumerator__5B_extractedAssociatedValueForGeneration_5D_ enumerator_14894 (enumerator_14300.current (HERE).readProperty_mExtractedAssociatedValuesForGeneration ()) ;
+            while (enumerator_14894.hasCurrentObject ()) {
+              extensionMethod_addHeaderFileName (enumerator_14894.current (HERE).readProperty_mType (), ioArgument_ioInclusionSet, inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 350)) ;
+              ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("  GGS_").add_operation (extensionGetter_identifierRepresentation (enumerator_14894.current (HERE).readProperty_mType (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 351)), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 351)), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 351)) ;
+              ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string (" ").add_operation (enumerator_14894.current (HERE).readProperty_mCppName (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 352)).add_operation (GGS_string (" ;\n"), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 352)), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 352)) ;
+              enumerator_14894.gotoNextObject () ;
             }
-            ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("  ").add_operation (var_switchVar_13933, inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 353)).add_operation (GGS_string (".getAssociatedValuesFor_"), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 353)), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 353)) ;
-            ioArgument_ioGeneratedCode.plusAssignOperation(enumerator_14247.current (HERE).readProperty_mSwitchConstantList ().readSubscript__3F_ (GGS_u_33__32_ (uint32_t (0U)), inCompiler COMMA_HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("instruction-switch.galgas4", 354)).add_operation (GGS_string (" ("), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 354)), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 354)) ;
-            UpEnumerator__5B_extractedAssociatedValueForGeneration_5D_ enumerator_15343 (enumerator_14247.current (HERE).readProperty_mExtractedAssociatedValuesForGeneration ()) ;
-            while (enumerator_15343.hasCurrentObject ()) {
-              ioArgument_ioGeneratedCode.plusAssignOperation(enumerator_15343.current (HERE).readProperty_mCppName (), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 356)) ;
-              enumerator_15343.gotoNextObject () ;
-              if (enumerator_15343.hasCurrentObject ()) {
-                ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string (", "), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 357)) ;
+            ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("  ").add_operation (var_switchVar_13986, inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 354)).add_operation (GGS_string (".getAssociatedValuesFor_"), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 354)), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 354)) ;
+            ioArgument_ioGeneratedCode.plusAssignOperation(enumerator_14300.current (HERE).readProperty_mSwitchConstantList ().readSubscript__3F_ (GGS_u_33__32_ (uint32_t (0U)), inCompiler COMMA_HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("instruction-switch.galgas4", 355)).add_operation (GGS_string (" ("), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 355)), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 355)) ;
+            UpEnumerator__5B_extractedAssociatedValueForGeneration_5D_ enumerator_15396 (enumerator_14300.current (HERE).readProperty_mExtractedAssociatedValuesForGeneration ()) ;
+            while (enumerator_15396.hasCurrentObject ()) {
+              ioArgument_ioGeneratedCode.plusAssignOperation(enumerator_15396.current (HERE).readProperty_mCppName (), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 357)) ;
+              enumerator_15396.gotoNextObject () ;
+              if (enumerator_15396.hasCurrentObject ()) {
+                ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string (", "), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 358)) ;
               }
             }
-            ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string (") ;\n"), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 359)) ;
+            ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string (") ;\n"), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 360)) ;
           }
         }
         {
-        routine_generateInstructionList_26__3F__26__26__3F__26_ (ioArgument_ioInclusionSet, enumerator_14247.current (HERE).readProperty_mInstructions (), ioArgument_ioTemporaryVariableIndex, ioArgument_ioUnusedVariableCppNameSet, constinArgument_inGenerateSyntaxDirectedTranslationString, ioArgument_ioGeneratedCode, inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 361)) ;
+        routine_generateInstructionList_26__3F__26__26__3F__26_ (ioArgument_ioInclusionSet, enumerator_14300.current (HERE).readProperty_mInstructions (), ioArgument_ioTemporaryVariableIndex, ioArgument_ioUnusedVariableCppNameSet, constinArgument_inGenerateSyntaxDirectedTranslationString, ioArgument_ioGeneratedCode, inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 362)) ;
         }
-        ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("}\n"), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 369)) ;
+        ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("}\n"), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 370)) ;
       }
     }
-    ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("break ;\n"), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 371)) ;
+    ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("break ;\n"), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 372)) ;
     {
-    ioArgument_ioGeneratedCode.setter_decIndentation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 372)) ;
+    ioArgument_ioGeneratedCode.setter_decIndentation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 373)) ;
     }
-    enumerator_14247.gotoNextObject () ;
+    enumerator_14300.gotoNextObject () ;
   }
-  ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("}\n"), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 374)) ;
+  ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("}\n"), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 375)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3882,7 +3879,7 @@ void cPtr_setterCallInstructionAST::method_analyzeSemanticInstruction (const GGS
         if (GalgasBool::boolTrue == test_2) {
           GalgasBool test_3 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_3) {
-            test_3 = GGS_bool (ComparisonKind::equal, extensionGetter_definition (unwrapped_selfAvailability_5310.readProperty_type (), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 129)).readProperty_typeKind ().objectCompare (GGS_typeKindEnum::class_func_classType (SOURCE_FILE ("instruction-setter-call.galgas4", 129)))).boolEnum () ;
+            test_3 = extensionGetter_definition (unwrapped_selfAvailability_5310.readProperty_type (), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 129)).readProperty_typeKind ().is (GGS_typeKindEnum::Enumeration::enum_classType).boolEnum () ;
             if (GalgasBool::boolTrue == test_3) {
             }
           }
@@ -3897,14 +3894,14 @@ void cPtr_setterCallInstructionAST::method_analyzeSemanticInstruction (const GGS
               }
             }
           }
-          GGS_propertyMap var_propertyMap_5672 = extensionGetter_definition (unwrapped_selfAvailability_5310.readProperty_type (), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 133)).readProperty_propertyMap () ;
-          GGS_bool var_isConstant_5789 ;
+          GGS_propertyMap var_propertyMap_5671 = extensionGetter_definition (unwrapped_selfAvailability_5310.readProperty_type (), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 133)).readProperty_propertyMap () ;
+          GGS_bool var_isConstant_5788 ;
           const GGS_setterCallInstructionAST temp_7 = this ;
-          GGS_AccessControl joker_5780 ; // Joker input parameter
-          var_propertyMap_5672.method_searchKey (temp_7.readProperty_mReceiverName (), joker_5780, var_isConstant_5789, var_receiverType_5169, inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 134)) ;
+          GGS_AccessControl joker_5779 ; // Joker input parameter
+          var_propertyMap_5671.method_searchKey (temp_7.readProperty_mReceiverName (), joker_5779, var_isConstant_5788, var_receiverType_5169, inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 134)) ;
           GalgasBool test_8 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_8) {
-            test_8 = var_isConstant_5789.boolEnum () ;
+            test_8 = var_isConstant_5788.boolEnum () ;
             if (GalgasBool::boolTrue == test_8) {
               const GGS_setterCallInstructionAST temp_9 = this ;
               GenericArray <FixItDescription> fixItArray10 ;
@@ -3932,87 +3929,87 @@ void cPtr_setterCallInstructionAST::method_analyzeSemanticInstruction (const GGS
     extensionSetter_searchForReadWriteAccess (ioArgument_ioVariableMap, temp_14.readProperty_mReceiverName (), var_receiverType_5169, var_targetVariableCppName_5196, var_nameForCheckingFormalParameterUsing_5232, inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 147)) ;
     }
   }
-  GGS_bool var_ok_6573 = GGS_bool (true) ;
+  GGS_bool var_ok_6572 = GGS_bool (true) ;
   const GGS_setterCallInstructionAST temp_15 = this ;
-  GGS_location var_errorLocation_6589 = temp_15.readProperty_mReceiverName ().readProperty_location () ;
+  GGS_location var_errorLocation_6588 = temp_15.readProperty_mReceiverName ().readProperty_location () ;
   const GGS_setterCallInstructionAST temp_16 = this ;
-  UpEnumerator__5B_lstring_5D_ enumerator_6653 (temp_16.readProperty_mReceiverStructProperties ()) ;
-  bool bool_17 = var_ok_6573.isValidAndTrue () ;
-  if (enumerator_6653.hasCurrentObject () && bool_17) {
-    while (enumerator_6653.hasCurrentObject () && bool_17) {
-      var_ok_6573 = GGS_bool (ComparisonKind::equal, extensionGetter_definition (var_receiverType_5169, inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 158)).readProperty_typeKind ().objectCompare (GGS_typeKindEnum::class_func_structType (SOURCE_FILE ("instruction-setter-call.galgas4", 158)))) ;
+  UpEnumerator__5B_lstring_5D_ enumerator_6652 (temp_16.readProperty_mReceiverStructProperties ()) ;
+  bool bool_17 = var_ok_6572.isValidAndTrue () ;
+  if (enumerator_6652.hasCurrentObject () && bool_17) {
+    while (enumerator_6652.hasCurrentObject () && bool_17) {
+      var_ok_6572 = extensionGetter_definition (var_receiverType_5169, inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 158)).readProperty_typeKind ().is (GGS_typeKindEnum::Enumeration::enum_structType) ;
       GalgasBool test_18 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_18) {
-        test_18 = var_ok_6573.operator_not (SOURCE_FILE ("instruction-setter-call.galgas4", 159)).boolEnum () ;
+        test_18 = var_ok_6572.operator_not (SOURCE_FILE ("instruction-setter-call.galgas4", 159)).boolEnum () ;
         if (GalgasBool::boolTrue == test_18) {
           GenericArray <FixItDescription> fixItArray19 ;
-          inCompiler->emitSemanticError (var_errorLocation_6589, GGS_string ("a structure is required for '.' access"), fixItArray19  COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 160)) ;
+          inCompiler->emitSemanticError (var_errorLocation_6588, GGS_string ("a structure is required for '.' access"), fixItArray19  COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 160)) ;
         }
       }
       if (GalgasBool::boolFalse == test_18) {
-        GGS_propertyMap var_propertyMap_6855 = extensionGetter_definition (var_receiverType_5169, inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 162)).readProperty_propertyMap () ;
-        GGS_AccessControl var_accessControl_6946 ;
-        GGS_bool var_isConstant_6966 ;
-        var_propertyMap_6855.method_searchKey (enumerator_6653.current (HERE), var_accessControl_6946, var_isConstant_6966, var_receiverType_5169, inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 163)) ;
-        extensionMethod_checkSetAccess (var_accessControl_6946, constinArgument_inAnalysisContext.readProperty_selfAvailability (), enumerator_6653.current (HERE).readProperty_location (), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 164)) ;
-        var_errorLocation_6589 = enumerator_6653.current (HERE).readProperty_location () ;
+        GGS_propertyMap var_propertyMap_6853 = extensionGetter_definition (var_receiverType_5169, inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 162)).readProperty_propertyMap () ;
+        GGS_AccessControl var_accessControl_6944 ;
+        GGS_bool var_isConstant_6964 ;
+        var_propertyMap_6853.method_searchKey (enumerator_6652.current (HERE), var_accessControl_6944, var_isConstant_6964, var_receiverType_5169, inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 163)) ;
+        extensionMethod_checkSetAccess (var_accessControl_6944, constinArgument_inAnalysisContext.readProperty_selfAvailability (), enumerator_6652.current (HERE).readProperty_location (), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 164)) ;
+        var_errorLocation_6588 = enumerator_6652.current (HERE).readProperty_location () ;
         GalgasBool test_20 = GalgasBool::boolTrue ;
         if (GalgasBool::boolTrue == test_20) {
-          test_20 = var_isConstant_6966.boolEnum () ;
+          test_20 = var_isConstant_6964.boolEnum () ;
           if (GalgasBool::boolTrue == test_20) {
             GenericArray <FixItDescription> fixItArray21 ;
-            inCompiler->emitSemanticError (enumerator_6653.current (HERE).readProperty_location (), GGS_string ("a constant property cannot be modified"), fixItArray21  COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 167)) ;
+            inCompiler->emitSemanticError (enumerator_6652.current (HERE).readProperty_location (), GGS_string ("a constant property cannot be modified"), fixItArray21  COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 167)) ;
           }
         }
       }
-      enumerator_6653.gotoNextObject () ;
-      if (enumerator_6653.hasCurrentObject ()) {
-        bool_17 = var_ok_6573.isValidAndTrue () ;
+      enumerator_6652.gotoNextObject () ;
+      if (enumerator_6652.hasCurrentObject ()) {
+        bool_17 = var_ok_6572.isValidAndTrue () ;
       }
     }
   }
-  GGS_methodKind var_kind_7343 ;
-  GGS__5B_formalParameterSignatureElement_5D_ var_routineSignature_7358 ;
-  GGS_bool var_hasCompilerArgument_7385 ;
+  GGS_methodKind var_kind_7341 ;
+  GGS__5B_formalParameterSignatureElement_5D_ var_routineSignature_7356 ;
+  GGS_bool var_hasCompilerArgument_7383 ;
   const GGS_setterCallInstructionAST temp_22 = this ;
-  GGS_methodQualifier joker_7410 ; // Joker input parameter
-  extensionGetter_definition (var_receiverType_5169, inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 172)).readProperty_setterMap ().method_searchKey (temp_22.readProperty_mSetterName (), var_kind_7343, var_routineSignature_7358, var_hasCompilerArgument_7385, joker_7410, inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 172)) ;
-  GGS__5B_actualParameterForGeneration_5D_ var_actualParameterListForGeneration_7843 ;
+  GGS_methodQualifier joker_7408 ; // Joker input parameter
+  extensionGetter_definition (var_receiverType_5169, inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 172)).readProperty_setterMap ().method_searchKey (temp_22.readProperty_mSetterName (), var_kind_7341, var_routineSignature_7356, var_hasCompilerArgument_7383, joker_7408, inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 172)) ;
+  GGS__5B_actualParameterForGeneration_5D_ var_actualParameterListForGeneration_7841 ;
   const GGS_setterCallInstructionAST temp_23 = this ;
   const GGS_setterCallInstructionAST temp_24 = this ;
   const GGS_setterCallInstructionAST temp_25 = this ;
-  extensionMethod_analyzeRoutineArguments (temp_23.readProperty_mActualParameterList (), constinArgument_inUsefulnessCallerEntityName, ioArgument_ioUsefulEntitiesGraph, constinArgument_inAnalysisContext, ioArgument_ioTypeMap, temp_24.readProperty_mSetterName (), GGS_string ("'").add_operation (temp_25.readProperty_mSetterName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 186)).add_operation (GGS_string ("' mutating proc header"), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 186)), var_routineSignature_7358, ioArgument_ioVariableMap, ioArgument_ioInstructionListForGeneration, var_actualParameterListForGeneration_7843, inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 180)) ;
-  GGS_unifiedTypeMapEntry var_baseType_7932 = var_receiverType_5169 ;
-  GGS_bool var_searching_7962 = GGS_bool (true) ;
+  extensionMethod_analyzeRoutineArguments (temp_23.readProperty_mActualParameterList (), constinArgument_inUsefulnessCallerEntityName, ioArgument_ioUsefulEntitiesGraph, constinArgument_inAnalysisContext, ioArgument_ioTypeMap, temp_24.readProperty_mSetterName (), GGS_string ("'").add_operation (temp_25.readProperty_mSetterName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 186)).add_operation (GGS_string ("' mutating proc header"), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 186)), var_routineSignature_7356, ioArgument_ioVariableMap, ioArgument_ioInstructionListForGeneration, var_actualParameterListForGeneration_7841, inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 180)) ;
+  GGS_unifiedTypeMapEntry var_baseType_7930 = var_receiverType_5169 ;
+  GGS_bool var_searching_7960 = GGS_bool (true) ;
   GalgasBool test_26 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_26) {
     test_26 = GGS_bool (ComparisonKind::equal, GGS_application::class_func_errorCount (SOURCE_FILE ("instruction-setter-call.galgas4", 195)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_26) {
-      bool loop_8022 = true ;
-      while (loop_8022) {
+      bool loop_8020 = true ;
+      while (loop_8020) {
         GalgasBool test_27 = GalgasBool::boolTrue ;
         if (GalgasBool::boolTrue == test_27) {
-          test_27 = var_searching_7962.boolEnum () ;
-          loop_8022 = test_27 == GalgasBool::boolTrue ;
-          if (loop_8022) {
+          test_27 = var_searching_7960.boolEnum () ;
+          loop_8020 = test_27 == GalgasBool::boolTrue ;
+          if (loop_8020) {
             GalgasBool test_28 = GalgasBool::boolTrue ;
             if (GalgasBool::boolTrue == test_28) {
-              test_28 = GGS_bool (ComparisonKind::equal, extensionGetter_definition (var_baseType_7932, inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 197)).readProperty_superType ().objectCompare (GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("instruction-setter-call.galgas4", 197)))).boolEnum () ;
+              test_28 = GGS_bool (ComparisonKind::equal, extensionGetter_definition (var_baseType_7930, inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 197)).readProperty_superType ().objectCompare (GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("instruction-setter-call.galgas4", 197)))).boolEnum () ;
               if (GalgasBool::boolTrue == test_28) {
-                var_searching_7962 = GGS_bool (false) ;
+                var_searching_7960 = GGS_bool (false) ;
               }
             }
             if (GalgasBool::boolFalse == test_28) {
               GalgasBool test_29 = GalgasBool::boolTrue ;
               if (GalgasBool::boolTrue == test_29) {
                 const GGS_setterCallInstructionAST temp_30 = this ;
-                test_29 = extensionGetter_definition (extensionGetter_definition (var_baseType_7932, inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 200)).readProperty_superType (), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 200)).readProperty_setterMap ().getter_contains (temp_30.readProperty_mSetterName ().readProperty_string () COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 200)).boolEnum () ;
+                test_29 = extensionGetter_definition (extensionGetter_definition (var_baseType_7930, inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 200)).readProperty_superType (), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 200)).readProperty_setterMap ().getter_contains (temp_30.readProperty_mSetterName ().readProperty_string () COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 200)).boolEnum () ;
                 if (GalgasBool::boolTrue == test_29) {
-                  var_baseType_7932 = extensionGetter_definition (var_baseType_7932, inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 201)).readProperty_superType () ;
+                  var_baseType_7930 = extensionGetter_definition (var_baseType_7930, inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 201)).readProperty_superType () ;
                 }
               }
               if (GalgasBool::boolFalse == test_29) {
-                var_searching_7962 = GGS_bool (false) ;
+                var_searching_7960 = GGS_bool (false) ;
               }
             }
           }
@@ -4023,7 +4020,7 @@ void cPtr_setterCallInstructionAST::method_analyzeSemanticInstruction (const GGS
   const GGS_setterCallInstructionAST temp_31 = this ;
   const GGS_setterCallInstructionAST temp_32 = this ;
   const GGS_setterCallInstructionAST temp_33 = this ;
-  ioArgument_ioInstructionListForGeneration.plusPlusAssignOperation (GGS_setterCallInstructionForGeneration::init_21__21__21__21__21__21__21__21__21__21_ (temp_31.readProperty_mReceiverName ().readProperty_location (), var_targetVariableCppName_5196, var_nameForCheckingFormalParameterUsing_5232, temp_32.readProperty_mReceiverStructProperties (), var_receiverType_5169, temp_33.readProperty_mSetterName (), var_kind_7343, var_actualParameterListForGeneration_7843, var_hasCompilerArgument_7385, var_baseType_7932, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 209)) ;
+  ioArgument_ioInstructionListForGeneration.plusPlusAssignOperation (GGS_setterCallInstructionForGeneration::init_21__21__21__21__21__21__21__21__21__21_ (temp_31.readProperty_mReceiverName ().readProperty_location (), var_targetVariableCppName_5196, var_nameForCheckingFormalParameterUsing_5232, temp_32.readProperty_mReceiverStructProperties (), var_receiverType_5169, temp_33.readProperty_mSetterName (), var_kind_7341, var_actualParameterListForGeneration_7841, var_hasCompilerArgument_7383, var_baseType_7930, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 209)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -4040,15 +4037,15 @@ void cPtr_selfSetterCallInstructionAST::method_analyzeSemanticInstruction (const
                                                                            COMMA_UNUSED_LOCATION_ARGS) {
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
-    const GGS_selfAvailability_2E_available_3F_ wrapped_selfAvailable_9375 = constinArgument_inAnalysisContext.readProperty_selfAvailability ().getOptional_available () ;
-    const GGS_selfAvailability_2E_available unwrapped_selfAvailable_9375 = wrapped_selfAvailable_9375.unwrappedValue () ;
-    if (!wrapped_selfAvailable_9375.isValuated ()) {
+    const GGS_selfAvailability_2E_available_3F_ wrapped_selfAvailable_9373 = constinArgument_inAnalysisContext.readProperty_selfAvailability ().getOptional_available () ;
+    const GGS_selfAvailability_2E_available unwrapped_selfAvailable_9373 = wrapped_selfAvailable_9373.unwrappedValue () ;
+    if (!wrapped_selfAvailable_9373.isValuated ()) {
       test_0 = GalgasBool::boolFalse ;
     }
     if (GalgasBool::boolTrue == test_0) {
       GalgasBool test_1 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_1) {
-        test_1 = extensionGetter_selfIsMutable (unwrapped_selfAvailable_9375.readProperty_selfMutability (), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 234)).operator_not (SOURCE_FILE ("instruction-setter-call.galgas4", 234)).boolEnum () ;
+        test_1 = extensionGetter_selfIsMutable (unwrapped_selfAvailable_9373.readProperty_selfMutability (), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 234)).operator_not (SOURCE_FILE ("instruction-setter-call.galgas4", 234)).boolEnum () ;
         if (GalgasBool::boolTrue == test_1) {
           const GGS_selfSetterCallInstructionAST temp_2 = this ;
           GenericArray <FixItDescription> fixItArray3 ;
@@ -4057,19 +4054,19 @@ void cPtr_selfSetterCallInstructionAST::method_analyzeSemanticInstruction (const
       }
       const GGS_selfSetterCallInstructionAST temp_4 = this ;
       extensionMethod_checkSelfObjectIsFullyInitialized (ioArgument_ioVariableMap, temp_4.readProperty_mSetterName ().readProperty_location (), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 238)) ;
-      GGS_methodKind var_kind_9835 ;
-      GGS__5B_formalParameterSignatureElement_5D_ var_routineSignature_9846 ;
-      GGS_bool var_hasCompilerArgument_9869 ;
+      GGS_methodKind var_kind_9833 ;
+      GGS__5B_formalParameterSignatureElement_5D_ var_routineSignature_9844 ;
+      GGS_bool var_hasCompilerArgument_9867 ;
       const GGS_selfSetterCallInstructionAST temp_5 = this ;
-      GGS_methodQualifier joker_9890 ; // Joker input parameter
-      extensionGetter_definition (unwrapped_selfAvailable_9375.readProperty_type (), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 240)).readProperty_setterMap ().method_searchKey (temp_5.readProperty_mSetterName (), var_kind_9835, var_routineSignature_9846, var_hasCompilerArgument_9869, joker_9890, inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 240)) ;
-      GGS__5B_actualParameterForGeneration_5D_ var_actualParameterListForGeneration_10343 ;
+      GGS_methodQualifier joker_9888 ; // Joker input parameter
+      extensionGetter_definition (unwrapped_selfAvailable_9373.readProperty_type (), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 240)).readProperty_setterMap ().method_searchKey (temp_5.readProperty_mSetterName (), var_kind_9833, var_routineSignature_9844, var_hasCompilerArgument_9867, joker_9888, inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 240)) ;
+      GGS__5B_actualParameterForGeneration_5D_ var_actualParameterListForGeneration_10341 ;
       const GGS_selfSetterCallInstructionAST temp_6 = this ;
       const GGS_selfSetterCallInstructionAST temp_7 = this ;
       const GGS_selfSetterCallInstructionAST temp_8 = this ;
-      extensionMethod_analyzeRoutineArguments (temp_6.readProperty_mActualParameterList (), constinArgument_inUsefulnessCallerEntityName, ioArgument_ioUsefulEntitiesGraph, constinArgument_inAnalysisContext, ioArgument_ioTypeMap, temp_7.readProperty_mSetterName (), GGS_string ("'").add_operation (temp_8.readProperty_mSetterName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 248)).add_operation (GGS_string ("' mutating proc header"), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 248)), var_routineSignature_9846, ioArgument_ioVariableMap, ioArgument_ioInstructionListForGeneration, var_actualParameterListForGeneration_10343, inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 242)) ;
+      extensionMethod_analyzeRoutineArguments (temp_6.readProperty_mActualParameterList (), constinArgument_inUsefulnessCallerEntityName, ioArgument_ioUsefulEntitiesGraph, constinArgument_inAnalysisContext, ioArgument_ioTypeMap, temp_7.readProperty_mSetterName (), GGS_string ("'").add_operation (temp_8.readProperty_mSetterName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 248)).add_operation (GGS_string ("' mutating proc header"), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 248)), var_routineSignature_9844, ioArgument_ioVariableMap, ioArgument_ioInstructionListForGeneration, var_actualParameterListForGeneration_10341, inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 242)) ;
       const GGS_selfSetterCallInstructionAST temp_9 = this ;
-      ioArgument_ioInstructionListForGeneration.plusPlusAssignOperation (GGS_selfSetterCallInstructionForGeneration::init_21__21__21__21__21__21_ (constinArgument_inAnalysisContext.readProperty_selfObjectCppName (), unwrapped_selfAvailable_9375.readProperty_type (), temp_9.readProperty_mSetterName (), var_kind_9835, var_actualParameterListForGeneration_10343, var_hasCompilerArgument_9869, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 255)) ;
+      ioArgument_ioInstructionListForGeneration.plusPlusAssignOperation (GGS_selfSetterCallInstructionForGeneration::init_21__21__21__21__21__21_ (constinArgument_inAnalysisContext.readProperty_selfObjectCppName (), unwrapped_selfAvailable_9373.readProperty_type (), temp_9.readProperty_mSetterName (), var_kind_9833, var_actualParameterListForGeneration_10341, var_hasCompilerArgument_9867, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 255)) ;
     }
   }
   if (GalgasBool::boolFalse == test_0) {
@@ -4092,27 +4089,27 @@ void cPtr_setterCallInstructionForGeneration::method_generateInstruction (GGS_st
                                                                           COMMA_UNUSED_LOCATION_ARGS) {
   ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("{\n"), inCompiler  COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 303)) ;
   const GGS_setterCallInstructionForGeneration temp_0 = this ;
-  GGS_string var_receiverCppName_12363 = temp_0.readProperty_mReceiverCppName () ;
+  GGS_string var_receiverCppName_12361 = temp_0.readProperty_mReceiverCppName () ;
   const GGS_setterCallInstructionForGeneration temp_1 = this ;
-  UpEnumerator__5B_lstring_5D_ enumerator_12423 (temp_1.readProperty_mReceiverStructAttributes ()) ;
-  while (enumerator_12423.hasCurrentObject ()) {
-    var_receiverCppName_12363.plusAssignOperation(GGS_string (".mProperty_").add_operation (enumerator_12423.current (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("instruction-setter-call.galgas4", 306)), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 306)), inCompiler  COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 306)) ;
-    enumerator_12423.gotoNextObject () ;
+  UpEnumerator__5B_lstring_5D_ enumerator_12421 (temp_1.readProperty_mReceiverStructAttributes ()) ;
+  while (enumerator_12421.hasCurrentObject ()) {
+    var_receiverCppName_12361.plusAssignOperation(GGS_string (".mProperty_").add_operation (enumerator_12421.current (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("instruction-setter-call.galgas4", 306)), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 306)), inCompiler  COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 306)) ;
+    enumerator_12421.gotoNextObject () ;
   }
   {
   const GGS_setterCallInstructionForGeneration temp_2 = this ;
   ioArgument_ioUnusedVariableCppNameSet.setter_removeKey (temp_2.readProperty_mReceiverBaseName () COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 308)) ;
   }
-  GGS__5B_string_5D_ var_parameterCppNameList_12634 = GGS__5B_string_5D_::init (HERE) ;
-  GGS__5B_string_5D_ var_jokerParametersToReleaseList_12677 = GGS__5B_string_5D_::init (HERE) ;
-  GGS__5B_string_5D_ var_inputVariableList_12728 = GGS__5B_string_5D_::init (HERE) ;
+  GGS__5B_string_5D_ var_parameterCppNameList_12632 = GGS__5B_string_5D_::init (HERE) ;
+  GGS__5B_string_5D_ var_jokerParametersToReleaseList_12675 = GGS__5B_string_5D_::init (HERE) ;
+  GGS__5B_string_5D_ var_inputVariableList_12726 = GGS__5B_string_5D_::init (HERE) ;
   const GGS_setterCallInstructionForGeneration temp_3 = this ;
-  UpEnumerator__5B_actualParameterForGeneration_5D_ enumerator_12772 (temp_3.readProperty_mActualParameterList ()) ;
-  while (enumerator_12772.hasCurrentObject ()) {
-    GGS_string var_parameterCppName_13026 ;
-    callExtensionMethod_generateActualParameter ((cPtr_actualParameterForGeneration *) enumerator_12772.current (HERE).ptr (), ioArgument_ioInclusionSet, ioArgument_ioTemporaryVariableIndex, ioArgument_ioGeneratedCode, var_jokerParametersToReleaseList_12677, var_inputVariableList_12728, ioArgument_ioUnusedVariableCppNameSet, var_parameterCppName_13026, inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 314)) ;
-    var_parameterCppNameList_12634.plusPlusAssignOperation (var_parameterCppName_13026  COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 323)) ;
-    enumerator_12772.gotoNextObject () ;
+  UpEnumerator__5B_actualParameterForGeneration_5D_ enumerator_12770 (temp_3.readProperty_mActualParameterList ()) ;
+  while (enumerator_12770.hasCurrentObject ()) {
+    GGS_string var_parameterCppName_13024 ;
+    callExtensionMethod_generateActualParameter ((cPtr_actualParameterForGeneration *) enumerator_12770.current (HERE).ptr (), ioArgument_ioInclusionSet, ioArgument_ioTemporaryVariableIndex, ioArgument_ioGeneratedCode, var_jokerParametersToReleaseList_12675, var_inputVariableList_12726, ioArgument_ioUnusedVariableCppNameSet, var_parameterCppName_13024, inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 314)) ;
+    var_parameterCppNameList_12632.plusPlusAssignOperation (var_parameterCppName_13024  COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 323)) ;
+    enumerator_12770.gotoNextObject () ;
   }
   const GGS_setterCallInstructionForGeneration temp_4 = this ;
   switch (temp_4.readProperty_mKind ().enumValue ()) {
@@ -4126,33 +4123,33 @@ void cPtr_setterCallInstructionForGeneration::method_generateInstruction (GGS_st
       GalgasBool test_7 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_7) {
         const GGS_setterCallInstructionForGeneration temp_8 = this ;
-        test_7 = GGS_bool (ComparisonKind::equal, extensionGetter_definition (temp_8.readProperty_mReceiverType (), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 329)).readProperty_typeKind ().objectCompare (GGS_typeKindEnum::class_func_classType (SOURCE_FILE ("instruction-setter-call.galgas4", 329)))).boolEnum () ;
+        test_7 = extensionGetter_definition (temp_8.readProperty_mReceiverType (), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 329)).readProperty_typeKind ().is (GGS_typeKindEnum::Enumeration::enum_classType).boolEnum () ;
         if (GalgasBool::boolTrue == test_7) {
           GalgasBool test_9 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_9) {
             const GGS_setterCallInstructionForGeneration temp_10 = this ;
             test_9 = GGS_bool (ComparisonKind::greaterThan, extensionGetter_definition (temp_10.readProperty_mReceiverType (), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 330)).readProperty_allTypedPropertyList ().getter_count (SOURCE_FILE ("instruction-setter-call.galgas4", 330)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
             if (GalgasBool::boolTrue == test_9) {
-              ioArgument_ioGeneratedCode.plusAssignOperation(var_receiverCppName_12363.add_operation (GGS_string (".insulate ("), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 331)).add_operation (function_gCompilerCppName (inCompiler COMMA_HERE), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 331)).add_operation (GGS_string (" COMMA_HERE) ;\n"), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 331)), inCompiler  COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 331)) ;
+              ioArgument_ioGeneratedCode.plusAssignOperation(var_receiverCppName_12361.add_operation (GGS_string (".insulate ("), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 331)).add_operation (function_gCompilerCppName (inCompiler COMMA_HERE), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 331)).add_operation (GGS_string (" COMMA_HERE) ;\n"), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 331)), inCompiler  COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 331)) ;
               {
               ioArgument_ioUnusedVariableCppNameSet.setter_removeKey (function_gCompilerCppName (inCompiler COMMA_HERE) COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 332)) ;
               }
             }
           }
           const GGS_setterCallInstructionForGeneration temp_11 = this ;
-          GGS_string var_pointerUniqueName_13669 = GGS_string ("ptr_").add_operation (temp_11.readProperty_mInstructionLocation ().getter_startLocationIndex (inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 334)).getter_string (SOURCE_FILE ("instruction-setter-call.galgas4", 334)), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 334)) ;
+          GGS_string var_pointerUniqueName_13666 = GGS_string ("ptr_").add_operation (temp_11.readProperty_mInstructionLocation ().getter_startLocationIndex (inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 334)).getter_string (SOURCE_FILE ("instruction-setter-call.galgas4", 334)), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 334)) ;
           const GGS_setterCallInstructionForGeneration temp_12 = this ;
-          ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("cPtr_").add_operation (extensionGetter_identifierRepresentation (temp_12.readProperty_mReceiverType (), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 335)), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 335)).add_operation (GGS_string (" * "), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 335)).add_operation (var_pointerUniqueName_13669, inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 335)), inCompiler  COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 335)) ;
+          ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("cPtr_").add_operation (extensionGetter_identifierRepresentation (temp_12.readProperty_mReceiverType (), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 335)), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 335)).add_operation (GGS_string (" * "), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 335)).add_operation (var_pointerUniqueName_13666, inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 335)), inCompiler  COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 335)) ;
           const GGS_setterCallInstructionForGeneration temp_13 = this ;
-          ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string (" = (cPtr_").add_operation (extensionGetter_identifierRepresentation (temp_13.readProperty_mReceiverType (), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 336)), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 336)).add_operation (GGS_string (" *) "), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 336)).add_operation (var_receiverCppName_12363, inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 336)).add_operation (GGS_string (".ptr () ;\n"), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 336)), inCompiler  COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 336)) ;
+          ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string (" = (cPtr_").add_operation (extensionGetter_identifierRepresentation (temp_13.readProperty_mReceiverType (), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 336)), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 336)).add_operation (GGS_string (" *) "), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 336)).add_operation (var_receiverCppName_12361, inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 336)).add_operation (GGS_string (".ptr () ;\n"), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 336)), inCompiler  COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 336)) ;
           const GGS_setterCallInstructionForGeneration temp_14 = this ;
           const GGS_setterCallInstructionForGeneration temp_15 = this ;
-          ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("callExtensionSetter_").add_operation (temp_14.readProperty_mSetterName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("instruction-setter-call.galgas4", 337)), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 337)).add_operation (GGS_string (" ((cPtr_"), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 337)).add_operation (extensionGetter_identifierRepresentation (temp_15.readProperty_mReceiverType (), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 338)), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 338)).add_operation (GGS_string (" *) "), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 338)).add_operation (var_pointerUniqueName_13669, inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 338)).add_operation (GGS_string (", "), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 338)), inCompiler  COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 337)) ;
+          ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("callExtensionSetter_").add_operation (temp_14.readProperty_mSetterName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("instruction-setter-call.galgas4", 337)), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 337)).add_operation (GGS_string (" ((cPtr_"), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 337)).add_operation (extensionGetter_identifierRepresentation (temp_15.readProperty_mReceiverType (), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 338)), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 338)).add_operation (GGS_string (" *) "), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 338)).add_operation (var_pointerUniqueName_13666, inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 338)).add_operation (GGS_string (", "), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 338)), inCompiler  COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 337)) ;
         }
       }
       if (GalgasBool::boolFalse == test_7) {
         const GGS_setterCallInstructionForGeneration temp_16 = this ;
-        ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("extensionSetter_").add_operation (temp_16.readProperty_mSetterName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("instruction-setter-call.galgas4", 340)), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 340)).add_operation (GGS_string (" ("), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 340)).add_operation (var_receiverCppName_12363, inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 340)).add_operation (GGS_string (", "), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 340)), inCompiler  COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 340)) ;
+        ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("extensionSetter_").add_operation (temp_16.readProperty_mSetterName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("instruction-setter-call.galgas4", 340)), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 340)).add_operation (GGS_string (" ("), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 340)).add_operation (var_receiverCppName_12361, inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 340)).add_operation (GGS_string (", "), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 340)), inCompiler  COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 340)) ;
       }
     }
     break ;
@@ -4161,15 +4158,15 @@ void cPtr_setterCallInstructionForGeneration::method_generateInstruction (GGS_st
       const GGS_setterCallInstructionForGeneration temp_17 = this ;
       extensionMethod_addHeaderFileName (temp_17.readProperty_mReceiverType (), ioArgument_ioInclusionSet, inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 343)) ;
       const GGS_setterCallInstructionForGeneration temp_18 = this ;
-      ioArgument_ioGeneratedCode.plusAssignOperation(var_receiverCppName_12363.add_operation (GGS_string (".setter_"), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 344)).add_operation (temp_18.readProperty_mSetterName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("instruction-setter-call.galgas4", 344)), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 344)).add_operation (GGS_string (" ("), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 344)), inCompiler  COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 344)) ;
+      ioArgument_ioGeneratedCode.plusAssignOperation(var_receiverCppName_12361.add_operation (GGS_string (".setter_"), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 344)).add_operation (temp_18.readProperty_mSetterName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("instruction-setter-call.galgas4", 344)), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 344)).add_operation (GGS_string (" ("), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 344)), inCompiler  COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 344)) ;
     }
     break ;
   }
-  UpEnumerator__5B_string_5D_ enumerator_14553 (var_parameterCppNameList_12634) ;
-  while (enumerator_14553.hasCurrentObject ()) {
-    ioArgument_ioGeneratedCode.plusAssignOperation(enumerator_14553.current (HERE), inCompiler  COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 347)) ;
-    enumerator_14553.gotoNextObject () ;
-    if (enumerator_14553.hasCurrentObject ()) {
+  UpEnumerator__5B_string_5D_ enumerator_14550 (var_parameterCppNameList_12632) ;
+  while (enumerator_14550.hasCurrentObject ()) {
+    ioArgument_ioGeneratedCode.plusAssignOperation(enumerator_14550.current (HERE), inCompiler  COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 347)) ;
+    enumerator_14550.gotoNextObject () ;
+    if (enumerator_14550.hasCurrentObject ()) {
       ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string (", "), inCompiler  COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 348)) ;
     }
   }
@@ -4180,7 +4177,7 @@ void cPtr_setterCallInstructionForGeneration::method_generateInstruction (GGS_st
     if (GalgasBool::boolTrue == test_19) {
       GalgasBool test_21 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_21) {
-        test_21 = GGS_bool (ComparisonKind::notEqual, var_parameterCppNameList_12634.getter_count (SOURCE_FILE ("instruction-setter-call.galgas4", 351)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+        test_21 = GGS_bool (ComparisonKind::notEqual, var_parameterCppNameList_12632.getter_count (SOURCE_FILE ("instruction-setter-call.galgas4", 351)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
         if (GalgasBool::boolTrue == test_21) {
           ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string (", "), inCompiler  COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 352)) ;
         }
@@ -4195,7 +4192,7 @@ void cPtr_setterCallInstructionForGeneration::method_generateInstruction (GGS_st
   if (GalgasBool::boolFalse == test_19) {
     GalgasBool test_22 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_22) {
-      test_22 = GGS_bool (ComparisonKind::notEqual, var_parameterCppNameList_12634.getter_count (SOURCE_FILE ("instruction-setter-call.galgas4", 357)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+      test_22 = GGS_bool (ComparisonKind::notEqual, var_parameterCppNameList_12632.getter_count (SOURCE_FILE ("instruction-setter-call.galgas4", 357)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
       if (GalgasBool::boolTrue == test_22) {
         ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string (" COMMA_"), inCompiler  COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 358)) ;
       }
@@ -4222,16 +4219,16 @@ void cPtr_selfSetterCallInstructionForGeneration::method_generateInstruction (GG
   const GGS_selfSetterCallInstructionForGeneration temp_0 = this ;
   ioArgument_ioUnusedVariableCppNameSet.setter_removeKey (temp_0.readProperty_mSelfCppName () COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 372)) ;
   }
-  GGS__5B_string_5D_ var_parameterCppNameList_15566 = GGS__5B_string_5D_::init (HERE) ;
-  GGS__5B_string_5D_ var_jokerParametersToReleaseList_15608 = GGS__5B_string_5D_::init (HERE) ;
-  GGS__5B_string_5D_ var_inputVariableList_15658 = GGS__5B_string_5D_::init (HERE) ;
+  GGS__5B_string_5D_ var_parameterCppNameList_15563 = GGS__5B_string_5D_::init (HERE) ;
+  GGS__5B_string_5D_ var_jokerParametersToReleaseList_15605 = GGS__5B_string_5D_::init (HERE) ;
+  GGS__5B_string_5D_ var_inputVariableList_15655 = GGS__5B_string_5D_::init (HERE) ;
   const GGS_selfSetterCallInstructionForGeneration temp_1 = this ;
-  UpEnumerator__5B_actualParameterForGeneration_5D_ enumerator_15711 (temp_1.readProperty_mActualParameterList ()) ;
-  while (enumerator_15711.hasCurrentObject ()) {
-    GGS_string var_parameterCppName_15973 ;
-    callExtensionMethod_generateActualParameter ((cPtr_actualParameterForGeneration *) enumerator_15711.current (HERE).ptr (), ioArgument_ioInclusionSet, ioArgument_ioTemporaryVariableIndex, ioArgument_ioGeneratedCode, var_jokerParametersToReleaseList_15608, var_inputVariableList_15658, ioArgument_ioUnusedVariableCppNameSet, var_parameterCppName_15973, inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 378)) ;
-    var_parameterCppNameList_15566.plusPlusAssignOperation (var_parameterCppName_15973  COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 386)) ;
-    enumerator_15711.gotoNextObject () ;
+  UpEnumerator__5B_actualParameterForGeneration_5D_ enumerator_15708 (temp_1.readProperty_mActualParameterList ()) ;
+  while (enumerator_15708.hasCurrentObject ()) {
+    GGS_string var_parameterCppName_15970 ;
+    callExtensionMethod_generateActualParameter ((cPtr_actualParameterForGeneration *) enumerator_15708.current (HERE).ptr (), ioArgument_ioInclusionSet, ioArgument_ioTemporaryVariableIndex, ioArgument_ioGeneratedCode, var_jokerParametersToReleaseList_15605, var_inputVariableList_15655, ioArgument_ioUnusedVariableCppNameSet, var_parameterCppName_15970, inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 378)) ;
+    var_parameterCppNameList_15563.plusPlusAssignOperation (var_parameterCppName_15970  COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 386)) ;
+    enumerator_15708.gotoNextObject () ;
   }
   const GGS_selfSetterCallInstructionForGeneration temp_2 = this ;
   switch (temp_2.readProperty_mKind ().enumValue ()) {
@@ -4245,7 +4242,7 @@ void cPtr_selfSetterCallInstructionForGeneration::method_generateInstruction (GG
       GalgasBool test_5 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_5) {
         const GGS_selfSetterCallInstructionForGeneration temp_6 = this ;
-        test_5 = GGS_bool (ComparisonKind::equal, extensionGetter_definition (temp_6.readProperty_mReceiverType (), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 392)).readProperty_typeKind ().objectCompare (GGS_typeKindEnum::class_func_classType (SOURCE_FILE ("instruction-setter-call.galgas4", 392)))).boolEnum () ;
+        test_5 = extensionGetter_definition (temp_6.readProperty_mReceiverType (), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 392)).readProperty_typeKind ().is (GGS_typeKindEnum::Enumeration::enum_classType).boolEnum () ;
         if (GalgasBool::boolTrue == test_5) {
           const GGS_selfSetterCallInstructionForGeneration temp_7 = this ;
           const GGS_selfSetterCallInstructionForGeneration temp_8 = this ;
@@ -4264,7 +4261,7 @@ void cPtr_selfSetterCallInstructionForGeneration::method_generateInstruction (GG
       GalgasBool test_11 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_11) {
         const GGS_selfSetterCallInstructionForGeneration temp_12 = this ;
-        test_11 = GGS_bool (ComparisonKind::equal, extensionGetter_definition (temp_12.readProperty_mReceiverType (), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 398)).readProperty_typeKind ().objectCompare (GGS_typeKindEnum::class_func_classType (SOURCE_FILE ("instruction-setter-call.galgas4", 398)))).boolEnum () ;
+        test_11 = extensionGetter_definition (temp_12.readProperty_mReceiverType (), inCompiler COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 398)).readProperty_typeKind ().is (GGS_typeKindEnum::Enumeration::enum_classType).boolEnum () ;
         if (GalgasBool::boolTrue == test_11) {
           const GGS_selfSetterCallInstructionForGeneration temp_13 = this ;
           const GGS_selfSetterCallInstructionForGeneration temp_14 = this ;
@@ -4279,11 +4276,11 @@ void cPtr_selfSetterCallInstructionForGeneration::method_generateInstruction (GG
     }
     break ;
   }
-  UpEnumerator__5B_string_5D_ enumerator_16992 (var_parameterCppNameList_15566) ;
-  while (enumerator_16992.hasCurrentObject ()) {
-    ioArgument_ioGeneratedCode.plusAssignOperation(enumerator_16992.current (HERE), inCompiler  COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 405)) ;
-    enumerator_16992.gotoNextObject () ;
-    if (enumerator_16992.hasCurrentObject ()) {
+  UpEnumerator__5B_string_5D_ enumerator_16987 (var_parameterCppNameList_15563) ;
+  while (enumerator_16987.hasCurrentObject ()) {
+    ioArgument_ioGeneratedCode.plusAssignOperation(enumerator_16987.current (HERE), inCompiler  COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 405)) ;
+    enumerator_16987.gotoNextObject () ;
+    if (enumerator_16987.hasCurrentObject ()) {
       ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string (", "), inCompiler  COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 406)) ;
     }
   }
@@ -4294,7 +4291,7 @@ void cPtr_selfSetterCallInstructionForGeneration::method_generateInstruction (GG
     if (GalgasBool::boolTrue == test_17) {
       GalgasBool test_19 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_19) {
-        test_19 = GGS_bool (ComparisonKind::notEqual, var_parameterCppNameList_15566.getter_count (SOURCE_FILE ("instruction-setter-call.galgas4", 409)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+        test_19 = GGS_bool (ComparisonKind::notEqual, var_parameterCppNameList_15563.getter_count (SOURCE_FILE ("instruction-setter-call.galgas4", 409)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
         if (GalgasBool::boolTrue == test_19) {
           ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string (", "), inCompiler  COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 410)) ;
         }
@@ -4309,7 +4306,7 @@ void cPtr_selfSetterCallInstructionForGeneration::method_generateInstruction (GG
   if (GalgasBool::boolFalse == test_17) {
     GalgasBool test_20 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_20) {
-      test_20 = GGS_bool (ComparisonKind::notEqual, var_parameterCppNameList_15566.getter_count (SOURCE_FILE ("instruction-setter-call.galgas4", 415)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+      test_20 = GGS_bool (ComparisonKind::notEqual, var_parameterCppNameList_15563.getter_count (SOURCE_FILE ("instruction-setter-call.galgas4", 415)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
       if (GalgasBool::boolTrue == test_20) {
         ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string (" COMMA_"), inCompiler  COMMA_SOURCE_FILE ("instruction-setter-call.galgas4", 416)) ;
       }
@@ -4784,75 +4781,75 @@ void cPtr_superInitInstructionAST::method_analyzeSemanticInstruction (const GGS_
     if (GalgasBool::boolTrue == test_0) {
       test_0 = GGS_bool (ComparisonKind::equal, unwrapped_selfAvailable_3025.readProperty_selfMutability ().objectCompare (GGS_selfMutability::class_func_initializer (SOURCE_FILE ("instruction-super-init.galgas4", 67)))).boolEnum () ;
       if (GalgasBool::boolTrue == test_0) {
-        test_0 = GGS_bool (ComparisonKind::equal, extensionGetter_definition (unwrapped_selfAvailable_3025.readProperty_type (), inCompiler COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 68)).readProperty_typeKind ().objectCompare (GGS_typeKindEnum::class_func_classType (SOURCE_FILE ("instruction-super-init.galgas4", 68)))).boolEnum () ;
+        test_0 = extensionGetter_definition (unwrapped_selfAvailable_3025.readProperty_type (), inCompiler COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 68)).readProperty_typeKind ().is (GGS_typeKindEnum::Enumeration::enum_classType).boolEnum () ;
         if (GalgasBool::boolTrue == test_0) {
           switch (extensionGetter_definition (unwrapped_selfAvailable_3025.readProperty_type (), inCompiler COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 69)).readProperty_superType ().enumValue ()) {
           case GGS_unifiedTypeMapEntry::Enumeration::invalid:
             break ;
           case GGS_unifiedTypeMapEntry::Enumeration::enum_element:
             {
-              GGS_unifiedTypeMapElementClass extractedValue_3284_superType_0 ;
-              extensionGetter_definition (unwrapped_selfAvailable_3025.readProperty_type (), inCompiler COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 69)).readProperty_superType ().getAssociatedValuesFor_element (extractedValue_3284_superType_0) ;
-              GGS_unifiedTypeDefinition var_superTypeDefinition_3309 = callExtensionGetter_definition ((const cPtr_unifiedTypeMapElementClass *) extractedValue_3284_superType_0.ptr (), inCompiler COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 71)) ;
-              GGS_initializerMap var_superClassInitializerMap_3411 = var_superTypeDefinition_3309.readProperty_initializerMap () ;
+              GGS_unifiedTypeMapElementClass extractedValue_3283_superType_0 ;
+              extensionGetter_definition (unwrapped_selfAvailable_3025.readProperty_type (), inCompiler COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 69)).readProperty_superType ().getAssociatedValuesFor_element (extractedValue_3283_superType_0) ;
+              GGS_unifiedTypeDefinition var_superTypeDefinition_3308 = callExtensionGetter_definition ((const cPtr_unifiedTypeMapElementClass *) extractedValue_3283_superType_0.ptr (), inCompiler COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 71)) ;
+              GGS_initializerMap var_superClassInitializerMap_3410 = var_superTypeDefinition_3308.readProperty_initializerMap () ;
               const GGS_superInitInstructionAST temp_1 = this ;
               const GGS_superInitInstructionAST temp_2 = this ;
-              GGS_lstring var_signature_3485 = GGS_lstring::init_21__21_ (extensionGetter_initializerSignature (temp_1.readProperty_mActualParameterList (), inCompiler COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 74)), temp_2.readProperty_mInstructionLocation (), inCompiler COMMA_HERE) ;
-              GGS__5B_functionSignatureElement_5D_ var_formalSignature_3642 ;
-              GGS_bool joker_3659 ; // Joker input parameter
-              var_superClassInitializerMap_3411.method_searchKey (var_signature_3485, var_formalSignature_3642, joker_3659, inCompiler COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 75)) ;
-              UpEnumerator__5B_typedProperty_5D_ enumerator_3783 (var_superTypeDefinition_3309.readProperty_allTypedPropertyList ()) ;
-              while (enumerator_3783.hasCurrentObject ()) {
+              GGS_lstring var_signature_3484 = GGS_lstring::init_21__21_ (extensionGetter_initializerSignature (temp_1.readProperty_mActualParameterList (), inCompiler COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 74)), temp_2.readProperty_mInstructionLocation (), inCompiler COMMA_HERE) ;
+              GGS__5B_functionSignatureElement_5D_ var_formalSignature_3641 ;
+              GGS_bool joker_3658 ; // Joker input parameter
+              var_superClassInitializerMap_3410.method_searchKey (var_signature_3484, var_formalSignature_3641, joker_3658, inCompiler COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 75)) ;
+              UpEnumerator__5B_typedProperty_5D_ enumerator_3782 (var_superTypeDefinition_3308.readProperty_allTypedPropertyList ()) ;
+              while (enumerator_3782.hasCurrentObject ()) {
                 GalgasBool test_3 = GalgasBool::boolTrue ;
                 if (GalgasBool::boolTrue == test_3) {
-                  test_3 = GGS_bool (ComparisonKind::equal, enumerator_3783.current (HERE).readProperty_initialization ().objectCompare (GGS_propertyInCollectionInitializationAST::class_func_none (SOURCE_FILE ("instruction-super-init.galgas4", 78)))).boolEnum () ;
+                  test_3 = GGS_bool (ComparisonKind::equal, enumerator_3782.current (HERE).readProperty_initialization ().objectCompare (GGS_propertyInCollectionInitializationAST::class_func_none (SOURCE_FILE ("instruction-super-init.galgas4", 78)))).boolEnum () ;
                   if (GalgasBool::boolTrue == test_3) {
                     {
                     const GGS_superInitInstructionAST temp_4 = this ;
-                    GGS_unifiedTypeMapEntry joker_4002_3 ; // Joker input parameter
-                    GGS_string joker_4002_2 ; // Joker input parameter
-                    GGS_string joker_4002_1 ; // Joker input parameter
-                    extensionSetter_searchForWriteAccess (ioArgument_ioVariableMap, GGS_lstring::init_21__21_ (GGS_string ("self.").add_operation (enumerator_3783.current (HERE).readProperty_name ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 80)), temp_4.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), joker_4002_3, joker_4002_2, joker_4002_1, inCompiler COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 79)) ;
+                    GGS_unifiedTypeMapEntry joker_4001_3 ; // Joker input parameter
+                    GGS_string joker_4001_2 ; // Joker input parameter
+                    GGS_string joker_4001_1 ; // Joker input parameter
+                    extensionSetter_searchForWriteAccess (ioArgument_ioVariableMap, GGS_lstring::init_21__21_ (GGS_string ("self.").add_operation (enumerator_3782.current (HERE).readProperty_name ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 80)), temp_4.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), joker_4001_3, joker_4001_2, joker_4001_1, inCompiler COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 79)) ;
                     }
                   }
                 }
-                enumerator_3783.gotoNextObject () ;
+                enumerator_3782.gotoNextObject () ;
               }
               const GGS_superInitInstructionAST temp_5 = this ;
               extensionMethod_checkSelfObjectIsFullyInitialized (ioArgument_ioVariableMap, temp_5.readProperty_mInstructionLocation (), inCompiler COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 85)) ;
-              GGS__5B_semanticExpressionForGeneration_5D_ var_actualParameterListForGeneration_4225 = GGS__5B_semanticExpressionForGeneration_5D_::init (HERE) ;
+              GGS__5B_semanticExpressionForGeneration_5D_ var_actualParameterListForGeneration_4224 = GGS__5B_semanticExpressionForGeneration_5D_::init (HERE) ;
               const GGS_superInitInstructionAST temp_6 = this ;
-              UpEnumerator__5B_functionSignatureElement_5D_ enumerator_4323 (var_formalSignature_3642) ;
-              UpEnumerator__5B_actualOutputArgumentAST_5D_ enumerator_4358 (temp_6.readProperty_mActualParameterList ()) ;
-              while (enumerator_4323.hasCurrentObject () && enumerator_4358.hasCurrentObject ()) {
-                GGS_semanticExpressionForGeneration var_expression_4739 ;
-                callExtensionMethod_analyzeSemanticExpression ((cPtr_semanticExpressionAST *) enumerator_4358.current (HERE).readProperty_mExpression ().ptr (), constinArgument_inUsefulnessCallerEntityName, ioArgument_ioUsefulEntitiesGraph, enumerator_4323.current (HERE).readProperty_mFormalArgumentType (), constinArgument_inAnalysisContext, ioArgument_ioTypeMap, ioArgument_ioVariableMap, var_expression_4739, inCompiler COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 91)) ;
+              UpEnumerator__5B_functionSignatureElement_5D_ enumerator_4322 (var_formalSignature_3641) ;
+              UpEnumerator__5B_actualOutputArgumentAST_5D_ enumerator_4357 (temp_6.readProperty_mActualParameterList ()) ;
+              while (enumerator_4322.hasCurrentObject () && enumerator_4357.hasCurrentObject ()) {
+                GGS_semanticExpressionForGeneration var_expression_4738 ;
+                callExtensionMethod_analyzeSemanticExpression ((cPtr_semanticExpressionAST *) enumerator_4357.current (HERE).readProperty_mExpression ().ptr (), constinArgument_inUsefulnessCallerEntityName, ioArgument_ioUsefulEntitiesGraph, enumerator_4322.current (HERE).readProperty_mFormalArgumentType (), constinArgument_inAnalysisContext, ioArgument_ioTypeMap, ioArgument_ioVariableMap, var_expression_4738, inCompiler COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 91)) ;
                 {
-                routine_checkAssignmentTypeWithImplicitGetterCall_3F_targetType_3F_sourceType_3F__26_ (enumerator_4323.current (HERE).readProperty_mFormalArgumentType (), var_expression_4739.readProperty_mResultType (), enumerator_4358.current (HERE).readProperty_mEndOfExpressionLocation (), var_expression_4739, inCompiler  COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 100)) ;
+                routine_checkAssignmentTypeWithImplicitGetterCall_3F_targetType_3F_sourceType_3F__26_ (enumerator_4322.current (HERE).readProperty_mFormalArgumentType (), var_expression_4738.readProperty_mResultType (), enumerator_4357.current (HERE).readProperty_mEndOfExpressionLocation (), var_expression_4738, inCompiler  COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 100)) ;
                 }
                 GalgasBool test_7 = GalgasBool::boolTrue ;
                 if (GalgasBool::boolTrue == test_7) {
-                  test_7 = GGS_bool (ComparisonKind::notEqual, enumerator_4323.current (HERE).readProperty_mFormalSelector ().readProperty_string ().objectCompare (enumerator_4358.current (HERE).readProperty_mActualSelector ().readProperty_string ())).boolEnum () ;
+                  test_7 = GGS_bool (ComparisonKind::notEqual, enumerator_4322.current (HERE).readProperty_mFormalSelector ().readProperty_string ().objectCompare (enumerator_4357.current (HERE).readProperty_mActualSelector ().readProperty_string ())).boolEnum () ;
                   if (GalgasBool::boolTrue == test_7) {
                     GGS_string temp_8 ;
-                    const GalgasBool test_9 = GGS_bool (ComparisonKind::notEqual, enumerator_4323.current (HERE).readProperty_mFormalSelector ().readProperty_string ().objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
+                    const GalgasBool test_9 = GGS_bool (ComparisonKind::notEqual, enumerator_4322.current (HERE).readProperty_mFormalSelector ().readProperty_string ().objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
                     if (GalgasBool::boolTrue == test_9) {
-                      temp_8 = enumerator_4323.current (HERE).readProperty_mFormalSelector ().readProperty_string ().add_operation (GGS_string (":"), inCompiler COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 108)) ;
+                      temp_8 = enumerator_4322.current (HERE).readProperty_mFormalSelector ().readProperty_string ().add_operation (GGS_string (":"), inCompiler COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 108)) ;
                     }else if (GalgasBool::boolFalse == test_9) {
                       temp_8 = GGS_string::makeEmptyString () ;
                     }
-                    GGS_string var_s_5117 = GGS_string ("!").add_operation (temp_8, inCompiler COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 107)) ;
+                    GGS_string var_s_5116 = GGS_string ("!").add_operation (temp_8, inCompiler COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 107)) ;
                     GenericArray <FixItDescription> fixItArray10 ;
-                    appendFixItActions (fixItArray10, EnumFixItKind::fixItReplace, var_s_5117) ;
-                    inCompiler->emitSemanticError (enumerator_4358.current (HERE).readProperty_mActualSelector ().readProperty_location (), GGS_string ("the selector should be '").add_operation (var_s_5117, inCompiler COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 111)).add_operation (GGS_string ("'"), inCompiler COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 111)), fixItArray10  COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 111)) ;
+                    appendFixItActions (fixItArray10, EnumFixItKind::fixItReplace, var_s_5116) ;
+                    inCompiler->emitSemanticError (enumerator_4357.current (HERE).readProperty_mActualSelector ().readProperty_location (), GGS_string ("the selector should be '").add_operation (var_s_5116, inCompiler COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 111)).add_operation (GGS_string ("'"), inCompiler COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 111)), fixItArray10  COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 111)) ;
                   }
                 }
-                var_actualParameterListForGeneration_4225.plusPlusAssignOperation (var_expression_4739  COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 115)) ;
-                enumerator_4323.gotoNextObject () ;
-                enumerator_4358.gotoNextObject () ;
+                var_actualParameterListForGeneration_4224.plusPlusAssignOperation (var_expression_4738  COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 115)) ;
+                enumerator_4322.gotoNextObject () ;
+                enumerator_4357.gotoNextObject () ;
               }
               const GGS_superInitInstructionAST temp_11 = this ;
-              ioArgument_ioInstructionListForGeneration.plusPlusAssignOperation (GGS_superInitInstructionForGeneration::init_21__21__21__21_ (temp_11.readProperty_mInstructionLocation (), extensionGetter_initializerSignature (var_formalSignature_3642, inCompiler COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 120)), var_actualParameterListForGeneration_4225, var_superTypeDefinition_3309.readProperty_typeName ().readProperty_string (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 118)) ;
+              ioArgument_ioInstructionListForGeneration.plusPlusAssignOperation (GGS_superInitInstructionForGeneration::init_21__21__21__21_ (temp_11.readProperty_mInstructionLocation (), extensionGetter_initializerSignature (var_formalSignature_3641, inCompiler COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 120)), var_actualParameterListForGeneration_4224, var_superTypeDefinition_3308.readProperty_typeName ().readProperty_string (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 118)) ;
             }
             break ;
           case GGS_unifiedTypeMapEntry::Enumeration::enum_null:
@@ -4885,24 +4882,24 @@ void cPtr_superInitInstructionForGeneration::method_generateInstruction (GGS_str
                                                                          GGS_string & ioArgument_ioGeneratedCode,
                                                                          Compiler * inCompiler
                                                                          COMMA_UNUSED_LOCATION_ARGS) {
-  GGS__5B_string_5D_ var_getterArgumentCppNameList_7118 = GGS__5B_string_5D_::init (HERE) ;
+  GGS__5B_string_5D_ var_getterArgumentCppNameList_7117 = GGS__5B_string_5D_::init (HERE) ;
   const GGS_superInitInstructionForGeneration temp_0 = this ;
-  UpEnumerator__5B_semanticExpressionForGeneration_5D_ enumerator_7177 (temp_0.readProperty_mActualParameterList ()) ;
-  while (enumerator_7177.hasCurrentObject ()) {
-    GGS_string var_argumentCppName_7378 ;
-    callExtensionMethod_generateExpression ((cPtr_semanticExpressionForGeneration *) enumerator_7177.current (HERE).ptr (), ioArgument_ioGeneratedCode, ioArgument_ioInclusionSet, ioArgument_ioTemporaryVariableIndex, ioArgument_ioUnusedVariableCppNameSet, var_argumentCppName_7378, inCompiler COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 155)) ;
-    var_getterArgumentCppNameList_7118.plusPlusAssignOperation (var_argumentCppName_7378  COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 162)) ;
-    enumerator_7177.gotoNextObject () ;
+  UpEnumerator__5B_semanticExpressionForGeneration_5D_ enumerator_7176 (temp_0.readProperty_mActualParameterList ()) ;
+  while (enumerator_7176.hasCurrentObject ()) {
+    GGS_string var_argumentCppName_7377 ;
+    callExtensionMethod_generateExpression ((cPtr_semanticExpressionForGeneration *) enumerator_7176.current (HERE).ptr (), ioArgument_ioGeneratedCode, ioArgument_ioInclusionSet, ioArgument_ioTemporaryVariableIndex, ioArgument_ioUnusedVariableCppNameSet, var_argumentCppName_7377, inCompiler COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 155)) ;
+    var_getterArgumentCppNameList_7117.plusPlusAssignOperation (var_argumentCppName_7377  COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 162)) ;
+    enumerator_7176.gotoNextObject () ;
   }
   const GGS_superInitInstructionForGeneration temp_1 = this ;
   ioArgument_ioGeneratedCode.plusAssignOperation(temp_1.readProperty_mSuperTypeName ().getter_identifierRepresentation (SOURCE_FILE ("instruction-super-init.galgas4", 164)).add_operation (GGS_string ("_"), inCompiler COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 164)), inCompiler  COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 164)) ;
   const GGS_superInitInstructionForGeneration temp_2 = this ;
   ioArgument_ioGeneratedCode.plusAssignOperation(temp_2.readProperty_mSuperInitializerSignature ().getter_identifierRepresentation (SOURCE_FILE ("instruction-super-init.galgas4", 165)), inCompiler  COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 165)) ;
   ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string (" ("), inCompiler  COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 166)) ;
-  UpEnumerator__5B_string_5D_ enumerator_7661 (var_getterArgumentCppNameList_7118) ;
-  while (enumerator_7661.hasCurrentObject ()) {
-    ioArgument_ioGeneratedCode.plusAssignOperation(enumerator_7661.current (HERE).add_operation (GGS_string (", "), inCompiler COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 168)), inCompiler  COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 168)) ;
-    enumerator_7661.gotoNextObject () ;
+  UpEnumerator__5B_string_5D_ enumerator_7660 (var_getterArgumentCppNameList_7117) ;
+  while (enumerator_7660.hasCurrentObject ()) {
+    ioArgument_ioGeneratedCode.plusAssignOperation(enumerator_7660.current (HERE).add_operation (GGS_string (", "), inCompiler COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 168)), inCompiler  COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 168)) ;
+    enumerator_7660.gotoNextObject () ;
   }
   {
   ioArgument_ioUnusedVariableCppNameSet.setter_removeKey (function_gCompilerCppName (inCompiler COMMA_HERE) COMMA_SOURCE_FILE ("instruction-super-init.galgas4", 170)) ;

@@ -699,8 +699,6 @@ GGS_string extensionGetter_string (const GGS_typeKindEnum & inObject,
     break ;
   case GGS_typeKindEnum::Enumeration::enum_enumType:
     {
-      GGS_constantIndexMap extractedValue_3616__0 ;
-      temp_0.getAssociatedValuesFor_enumType (extractedValue_3616__0) ;
       result = GGS_string ("enumeration") ;
     }
     break ;

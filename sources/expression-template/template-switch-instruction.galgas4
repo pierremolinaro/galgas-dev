@@ -143,20 +143,21 @@ final class @templateStringInstructionSwitchAST : @templateStringAbstractInstruc
       !?ioVariableMap,
       ?let @semanticExpressionForGeneration switchExpression
     )
-    if let enumType = switchExpression.mResultType.definition.typeKind as? enumType then
+    if switchExpression.mResultType.definition.typeKind is enumType then
+      let enumConstantMap = switchExpression.mResultType.definition.enumConstantMap
       var @stringset constantsNamedInSwitchInstruction = @()
     //--- Analyze branches
       var [@templateStringInstructionSwitchBranchForGeneration] templateInstructionSwitchBranchList = @()
       for templateInstructionSwitchBranch in self.templateInstructionSwitchBranchList do
         var [@extractedAssociatedValueForGeneration] extractedAssociatedValuesForGeneration = @()
         for constantName in templateInstructionSwitchBranch.constantList do
-          if enumType.constantMap.contains (constantName.string) then
+          if enumConstantMap.contains (constantName.string) then
             if constantsNamedInSwitchInstruction.contains (constantName.string) then
               error constantName
               :"the '" + constantName + "' constant is already named in this switch instruction"
             end
             constantsNamedInSwitchInstruction ++= constantName.string
-            enumType.constantMap.searchKey (constantName, ?*, ?let [@associatedValueDescriptor] associatedTypeList)
+            enumConstantMap.searchKey (constantName, ?*, ?let [@associatedValueDescriptor] associatedTypeList)
             if (associatedTypeList.count > 0) & (templateInstructionSwitchBranch.associatedValuesExtraction.count == 0) then
               error constantName
                 :"the associated values of '" + constantName + "' constant should be extracted"
@@ -224,7 +225,7 @@ final class @templateStringInstructionSwitchAST : @templateStringAbstractInstruc
         )
       end
     //--- Check all constants have been named
-      let forgottenConstants = enumType.constantMap.keySet - constantsNamedInSwitchInstruction
+      let forgottenConstants = enumConstantMap.keySet - constantsNamedInSwitchInstruction
       if forgottenConstants.count > 0 then
         var @string s = ""
         for key in forgottenConstants do

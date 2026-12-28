@@ -236,12 +236,13 @@ final class @isInstanceOfEnumInExpressionAST : @semanticExpressionAST {
       ?let expression
     )
   //--- Expression type should be an enum type
-    if let enumType = expression.mResultType.definition.typeKind as? enumType then
+    if expression.mResultType.definition.typeKind is enumType then
+      let enumConstantMap = expression.mResultType.definition.enumConstantMap
     //--- Check named constant is defined by this enum
-      if not enumType.constantMap.contains (self.mEnumConstantName.string) then
+      if not enumConstantMap.contains (self.mEnumConstantName.string) then
         var s = "the @" + expression.mResultType.typeName + " enumeration type does not define the '"
         + self.mEnumConstantName + "' constant ; defined constants:"
-        for (lkey, *, *) in enumType.constantMap do
+        for (lkey, *, *) in enumConstantMap do
           s += "\n  - " + lkey
         end
         error self.mEnumConstantName.location : s 

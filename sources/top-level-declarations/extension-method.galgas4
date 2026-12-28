@@ -151,7 +151,7 @@ final class @extensionMethodAST : @semanticDeclarationAST {
     let @string selfObjectPropertyAccessorString
     let @bool implementedAsFunction
   //--- Check self type is a class
-    let isClass = selfType.definition.typeKind == .classType
+    let isClass = selfType.definition.typeKind is classType
     if isClass then
       selfObjectNameString = "this"
       selfObjectPropertyAccessorString = "this->"

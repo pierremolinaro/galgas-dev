@@ -5836,10 +5836,12 @@ class GGS_enumerationDescriptor final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum @typeKindEnum (with associated values)
+//   enum @typeKindEnum (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_typeKindEnum final {
+//--------------------------------- Default constructor
+  public: GGS_typeKindEnum (void) ;
 
 //--------------------------------- Enumeration
   public: enum class Enumeration : uint32_t {
@@ -5850,34 +5852,25 @@ class GGS_typeKindEnum final {
     enum_valueType = 4,
     enum_nameSpaceType = 5
   } ;
-
-//--------------------------------- Properties
-  private: Enumeration mEnumerationValue ;
-  private: SharedObject * mAssociatedValuesPtr ;
-
-//--------------------------------- Default constructor
-  public: GGS_typeKindEnum (void) ;
   
-//--------------------------------- Handle copy
-  public: GGS_typeKindEnum (const GGS_typeKindEnum & inSource) ;
-  public: GGS_typeKindEnum & operator = (const GGS_typeKindEnum & inSource) ;
-
-//--------------------------------- Destructor
-  public: ~ GGS_typeKindEnum (void) ;
+//--------------------------------- Private properties
+  private: Enumeration mEnumerationValue ;
 
 //--------------------------------- Value test
   public: GGS_bool is (const Enumeration inTestedValue) const ;
 
-//--------------------------------- Associated values
-  public: class GGS_typeKindEnum_2E_enumType_3F_ getOptional_enumType (void) const ;
-  public: void getAssociatedValuesFor_enumType (class GGS_constantIndexMap & out_constantMap) const ;
-
 //--------------------------------- Accessors
-  public: inline Enumeration enumValue (void) const { return mEnumerationValue ; }
+  public: inline bool isValid (void) const {
+    return Enumeration::invalid != mEnumerationValue ;
+  }
 
-  public: inline bool isValid (void) const { return mEnumerationValue != Enumeration::invalid ; }
+  public: inline void drop (void) {
+    mEnumerationValue = Enumeration::invalid ;
+  }
 
-  public: void drop (void) ;
+  public: inline Enumeration enumValue (void) const {
+    return mEnumerationValue ;
+  }
 
 //-- Start of type generic part
 
@@ -5885,8 +5878,7 @@ class GGS_typeKindEnum final {
 //--------------------------------- GALGAS class functions
   public: static class GGS_typeKindEnum class_func_classType (LOCATION_ARGS) ;
 
-  public: static class GGS_typeKindEnum class_func_enumType (const class GGS_constantIndexMap & inOperand0
-                                                             COMMA_LOCATION_ARGS) ;
+  public: static class GGS_typeKindEnum class_func_enumType (LOCATION_ARGS) ;
 
   public: static class GGS_typeKindEnum class_func_nameSpaceType (LOCATION_ARGS) ;
 
@@ -5897,8 +5889,6 @@ class GGS_typeKindEnum final {
 //--------------------------------- 'description' getter
   public: GGS_string getter_description (LOCATION_ARGS) const ;
 
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_typeKindEnum & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -6086,131 +6076,6 @@ class GGS_constantIndexMap final {
 //--------------------------------- Friend
   friend class UpEnumerator_constantIndexMap ;
   friend class DownEnumerator_constantIndexMap ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @typeKindEnum.enumType struct
-//--------------------------------------------------------------------------------------------------
-
-class GGS_typeKindEnum_2E_enumType final {
-//--------------------------------- Properties
-  public: GGS_constantIndexMap mProperty_constantMap ;
-  public: inline GGS_constantIndexMap readProperty_constantMap (void) const {
-    return mProperty_constantMap ;
-  }
-
-//--------------------------------- Accessors
-  public: bool isValid (void) const ;
-  public: void drop (void) ;
-
-//--------------------------------- Default constructor
-  public: GGS_typeKindEnum_2E_enumType (void) ;
-
-//--------------------------------- Property setters
-  public: inline void setter_setConstantMap (const GGS_constantIndexMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_constantMap = inValue ;
-  }
-
-//--------------------------------- Set initialized properties
-  private: void setInitializedProperties (Compiler * inCompiler) ;
-
-//--------------------------------- Native constructor
-  public: GGS_typeKindEnum_2E_enumType (const GGS_constantIndexMap & in_constantMap) ;
-
-//--------------------------------- Copy constructor
-  public: GGS_typeKindEnum_2E_enumType (const GGS_typeKindEnum_2E_enumType & inSource) ;
-
-//--------------------------------- Assignment operator
-  public: GGS_typeKindEnum_2E_enumType & operator = (const GGS_typeKindEnum_2E_enumType & inSource) ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_typeKindEnum_2E_enumType init_21_ (const class GGS_constantIndexMap & inOperand0,
-                                                        Compiler * inCompiler
-                                                        COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- 'description' getter
-  public: GGS_string getter_description (LOCATION_ARGS) const ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_typeKindEnum_2E_enumType & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subcripts
-
-
-//--------------------------------- Write subcripts
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: typeKindEnum.enumType? optional
-//--------------------------------------------------------------------------------------------------
-
-class GGS_typeKindEnum_2E_enumType_3F_ {
-//--------------------------------- Private property
-  private: GGS_typeKindEnum_2E_enumType mValue ;
-  private: OptionalState mState ;
-
-//--------------------------------- Default constructor
-  public: GGS_typeKindEnum_2E_enumType_3F_ (void) ;
-
-//--------------------------------- Constructor from unwrapped type
-  public: GGS_typeKindEnum_2E_enumType_3F_ (const GGS_typeKindEnum_2E_enumType & inSource) ;
-
-//--------------------------------- nil initializer
-  public: static GGS_typeKindEnum_2E_enumType_3F_ init_nil (void) ;
-
-  public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
-
-  public: bool isValuated (void) const ;
-  public: inline GGS_typeKindEnum_2E_enumType unwrappedValue (void) const {
-    return mValue ;
-  }
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
-  }
-
-  
-//--- Methods that every type should implement
-  public: bool isValid (void) const ;
-  
-  public: void drop (void) ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-//--------------------------------- 'description' getter
-  public: GGS_string getter_description (LOCATION_ARGS) const ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_typeKindEnum_2E_enumType_3F_ & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subcripts
-
-
-//--------------------------------- Write subcripts
 
 } ;
 

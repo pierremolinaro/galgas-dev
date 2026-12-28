@@ -293,7 +293,7 @@ final class @sortedArrayTypeDeclarationAST : @semanticDeclarationAST {
   //--- get element type
     let elementType = ioTypeMap.typeMapEntryForLKey (self.elementTypeName)
   //--- Check element type is a struct
-    if elementType.definition.typeKind != .structType then
+    if not (elementType.definition.typeKind is structType) then
       error self.elementTypeName : "this type should be a struct"
     end
   //--- Enumeration description

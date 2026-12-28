@@ -114,7 +114,7 @@ proc checkExpressionIsBoolean
   let boolType = inAnalysisContext.predefinedTypes.mBoolType
   if expressionType == boolType then
     outExpression = inExpression
-  elsif expressionType.definition.typeKind == .structType then
+  elsif expressionType.definition.typeKind is structType then
     if expressionType.definition.propertyMap.contains ("bool") then
       expressionType.definition.propertyMap.searchKey
         (@lstring ("bool", inErrorLocation),

@@ -53,9 +53,9 @@ struct @unifiedTypeDefinition {
 
 //--------------------------------------------------------------------------------------------------
 
-enum @typeKindEnum #equatable {
+enum @typeKindEnum {
   case classType
-  case enumType (@constantIndexMap constantMap)
+  case enumType
   case structType
   case valueType
   case nameSpaceType
@@ -65,7 +65,7 @@ enum @typeKindEnum #equatable {
   func string () -> @string {
     switch self
       case classType : result = "class"
-      case enumType (*) : result = "enumeration"
+      case enumType : result = "enumeration"
       case structType : result = "struct"
       case valueType : result = "value type"
       case nameSpaceType : result = "name space"

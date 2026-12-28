@@ -107,7 +107,7 @@ final class @getterCallExpressionAST : @semanticExpressionAST {
   //-------------------------------------- not found, old style search
     else
       var @u32 matchingReaderCount = 0
-      if receiverType.definition.typeKind == .structType then
+      if receiverType.definition.typeKind is structType then
         var [@functionSignatureElement] getterFormalArgumentTypeList = @()
         var hasCompilerArgument = true
         var returnedType = @unifiedTypeMapEntry.null

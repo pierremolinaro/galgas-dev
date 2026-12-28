@@ -12859,55 +12859,11 @@ GGS_string GGS_enumerationDescriptor::getter_description (UNUSED_LOCATION_ARGS) 
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Enum @typeKindEnum  (with associated values)
-//--------------------------------------------------------------------------------------------------
-
-class AssociatedValues_typeKindEnum_enumType final : public SharedObject {
-
-  public: const GGS_typeKindEnum_2E_enumType mValue ;
-
-  public: AssociatedValues_typeKindEnum_enumType (const GGS_constantIndexMap & inAssociatedValue0
-                                                  COMMA_LOCATION_ARGS) :
-  SharedObject (THERE),
-  mValue (GGS_typeKindEnum_2E_enumType (inAssociatedValue0)) {
-  }
-
-} ;
-
+//  Enum @typeKindEnum (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 GGS_typeKindEnum::GGS_typeKindEnum (void) :
-mEnumerationValue (Enumeration::invalid),
-mAssociatedValuesPtr (nullptr) {
-}
-  
-//--------------------------------------------------------------------------------------------------
-
-GGS_typeKindEnum::GGS_typeKindEnum (const GGS_typeKindEnum & inSource) :
-mEnumerationValue (inSource.mEnumerationValue),
-mAssociatedValuesPtr (nullptr) {
-  macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_typeKindEnum& GGS_typeKindEnum::operator = (const GGS_typeKindEnum & inSource) {
-  mEnumerationValue = inSource.mEnumerationValue ;
-  macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
-  return *this ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_typeKindEnum:: ~ GGS_typeKindEnum (void) {
-  macroDetachSharedObject (mAssociatedValuesPtr) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_typeKindEnum::drop (void) {
-  mEnumerationValue = Enumeration::invalid ;
-  macroDetachSharedObject (mAssociatedValuesPtr) ;
+mEnumerationValue (Enumeration::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -12920,11 +12876,9 @@ GGS_typeKindEnum GGS_typeKindEnum::class_func_classType (UNUSED_LOCATION_ARGS) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_typeKindEnum GGS_typeKindEnum::class_func_enumType (const GGS_constantIndexMap & inAssociatedValue0
-                                                        COMMA_LOCATION_ARGS) {
+GGS_typeKindEnum GGS_typeKindEnum::class_func_enumType (UNUSED_LOCATION_ARGS) {
   GGS_typeKindEnum result ;
   result.mEnumerationValue = Enumeration::enum_enumType ;
-  macroMyNew (result.mAssociatedValuesPtr, AssociatedValues_typeKindEnum_enumType (inAssociatedValue0 COMMA_THERE)) ;
   return result ;
 }
 
@@ -12954,36 +12908,8 @@ GGS_typeKindEnum GGS_typeKindEnum::class_func_nameSpaceType (UNUSED_LOCATION_ARG
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_typeKindEnum_2E_enumType_3F_ GGS_typeKindEnum::getOptional_enumType (void) const {
-  GGS_typeKindEnum_2E_enumType_3F_ result ;
-  if (mEnumerationValue == Enumeration::enum_enumType) {
-    macroValidPointer (mAssociatedValuesPtr) ;
-    const auto ptr = (const AssociatedValues_typeKindEnum_enumType *) mAssociatedValuesPtr ;
-    result = ptr->mValue ;
-  }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_typeKindEnum_2E_enumType_3F_::init_nil () ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_typeKindEnum::getAssociatedValuesFor_enumType (GGS_constantIndexMap & out_constantMap) const {
-  macroValidPointer (mAssociatedValuesPtr) ;
-  const auto ptr = (const AssociatedValues_typeKindEnum_enumType *) mAssociatedValuesPtr ;
-  out_constantMap = ptr->mValue.mProperty_constantMap ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_typeKindEnum::is (const Enumeration inTestedValue) const {
-  return GGS_bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
-} 
-
-//--------------------------------------------------------------------------------------------------
-
 static const char * gEnumNameArrayFor_typeKindEnum [6] = {
-  "<not built>",
+  "(not built)",
   "classType",
   "enumType",
   "structType",
@@ -12993,34 +12919,22 @@ static const char * gEnumNameArrayFor_typeKindEnum [6] = {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_typeKindEnum::getter_description (UNUSED_LOCATION_ARGS) const {
-  return GGS_string (gEnumNameArrayFor_typeKindEnum [uint32_t (mEnumerationValue)]) ;
-}
+GGS_bool GGS_typeKindEnum::is (const Enumeration inTestedValue) const {
+  return GGS_bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
+} 
 
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_typeKindEnum::objectCompare (const GGS_typeKindEnum & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    if (mEnumerationValue < inOperand.mEnumerationValue) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (mEnumerationValue > inOperand.mEnumerationValue) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      switch (mEnumerationValue) {
-      case Enumeration::enum_enumType: {
-        const auto leftPtr = (const AssociatedValues_typeKindEnum_enumType *) mAssociatedValuesPtr ;
-        const auto rightPtr = (const AssociatedValues_typeKindEnum_enumType *) inOperand.mAssociatedValuesPtr ;
-        result = leftPtr->mValue.objectCompare (rightPtr->mValue) ;
-        }break ;
-      default:
-        result = ComparisonResult::operandEqual ;
-        break ;
-      }
-    }
+GGS_string GGS_typeKindEnum::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = gEnumNameArrayFor_typeKindEnum [size_t (mEnumerationValue)] ;
   }
-  return result ;
+  return GGS_string (s) ;
 }
+
 
 
 //--------------------------------------------------------------------------------------------------

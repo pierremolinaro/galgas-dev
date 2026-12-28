@@ -467,7 +467,7 @@ end
     #(if not element.definition.isConcrete then)#abstract #(end
     switch element.definition.typeKind
     case classType : )#class#(
-    case enumType (*) : )#enum#(
+    case enumType : )#enum#(
     case structType : )#struct#(
     case valueType : )#value type#(
     case nameSpaceType : )#name space#(
