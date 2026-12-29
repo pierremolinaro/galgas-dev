@@ -98,7 +98,7 @@ private proc parseAndAnalyzeProject (let @lstring inProjectSourceFilePath,
 //  if option [mode.value] == "" then
     compileProject (inProjectSourceFilePath, inSourceToAnalyze, projectSettings)
   //--- C++ compilation
-//    if 0 == @application.errorCount then
+//    if 0 == @Application.errorCount then
 //      let cppCompilationTarget = option galgas_cli_options [cppCompile.value]
 //      if cppCompilationTarget != "" then
 //        println ("*** Perform C++ compilation")
@@ -150,7 +150,7 @@ extern proc #usefull print (let @string inString)
   let toolCppDirectory = sourceDirectory + "/tool-sources"
   let [@string] handCodedSourceToolFileList = toolCppDirectory.regularFilesWithExtensions (!recursive: true, ["cpp", "h"])
 //--------------------------------- Display result
-  if @application.errorCount == 0 then
+  if @Application.errorCount == 0 then
     println ("  Declarations: " + declarationAST.mDeclarationList.count)
     println ("  Syntax components: " + declarationAST.mSyntaxComponentList.count) ;
     println ("  GUI components: " + declarationAST.mGUIComponentList.count)
@@ -172,7 +172,7 @@ extern proc #usefull print (let @string inString)
   var @semanticContext semanticContext
   var @unifiedTypeMap typeMap
   var [@semanticDeclarationForGeneration] semanticDeclarationSortedListForGeneration
-  if @application.errorCount == 0 then
+  if @Application.errorCount == 0 then
     compileSemanticDeclarationsGalgas (
       !?usefulnessRootEntities,
       !?usefulEntitiesGraph,
@@ -190,7 +190,7 @@ extern proc #usefull print (let @string inString)
   end
 //--------------------------------- Compile GUI components
   let @optionComponentMapForGeneration optionComponentMapForGeneration
-  if @application.errorCount == 0 then
+  if @Application.errorCount == 0 then
     compileAllGuiComponentFromASTGalgas3 (
       declarationAST.mGUIComponentList,
       semanticContext,
@@ -200,7 +200,7 @@ extern proc #usefull print (let @string inString)
     optionComponentMapForGeneration = @()
   end
 //--------------------------------- Compile program declarations
-  if @application.errorCount == 0 then
+  if @Application.errorCount == 0 then
     let projectVersionString = inProjectSettings.majorVersion.bigint.string
       + "." + inProjectSettings.minorVersion.bigint
       + "." + inProjectSettings.revision.bigint
@@ -248,14 +248,14 @@ extern proc #usefull print (let @string inString)
     @string.deleteFileIfExists (typeDumpFilePath)
   end
 //--------------------------------- Perform global checkings
-  if (0 == @application.errorCount) & (inSourceToAnalyze == "") then
+  if (0 == @Application.errorCount) & (inSourceToAnalyze == "") then
     performGalgas3ProjectGlobalCheckings (
       !?typeMap,
       declarationAST.mDeclarationList
     )
   end
 //--------------------------------- File generation
-  if (0 == @application.errorCount) & (inSourceToAnalyze == "") then
+  if (0 == @Application.errorCount) & (inSourceToAnalyze == "") then
     projectGeneration (
       typeMap,
       !absoluteBuildDir: absoluteBuildDirectory,
@@ -299,7 +299,7 @@ private proc projectGeneration (let @unifiedTypeMap inTypeMap,
 //--------------------------------- Generate GUI components
   let productDirectory = inAbsoluteBuildDirectory + "/output"
   var [@string] swiftAppProductFileList = @()
-  if @application.errorCount == 0 then
+  if @Application.errorCount == 0 then
     generateAllGuiComponentsGalgas3 (
       inOptionComponentMapForGeneration,
       productDirectory,
@@ -347,7 +347,7 @@ private proc projectGeneration (let @unifiedTypeMap inTypeMap,
   )
 //--------------------------------- Update targets
 //  message "*** update targets\n" ;
-  if 0 == @application.errorCount then
+  if 0 == @Application.errorCount then
     var @stringset handledExtensionSet = @()
     for aRule in inProjectSettings.projectBuildSourceArray do
       handledExtensionSet ++= aRule.mSourceExtension.string
@@ -368,7 +368,7 @@ private proc projectGeneration (let @unifiedTypeMap inTypeMap,
     )
   end
 //--------------------------------- Remove useless files
-  if 0 == @application.errorCount then
+  if 0 == @Application.errorCount then
     var @stringset allActualFileSet = @()
     for value in productDirectory.regularFiles (false) do
       allActualFileSet ++= value

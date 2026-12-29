@@ -572,7 +572,7 @@ final class @lexiqueComponentAST : @semanticDeclarationAST {
       end
     end
   //-------------------------------------- Build header and Cpp contents
-    if @application.errorCount == 0 then
+    if @Application.errorCount == 0 then
     //--- Header
       let headerContents = headerZone2 (
         self.mLexiqueComponentName.string.identifierRepresentation,

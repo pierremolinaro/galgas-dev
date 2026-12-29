@@ -20,11 +20,11 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-private let @lstring application_type_name = "application".nowhere
+private let @lstring application_type_name = "Application".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
-final class @applicationTypeDeclarationAST : @semanticDeclarationAST {
+final class @ApplicationTypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -255,10 +255,10 @@ final class @applicationTypeDeclarationAST : @semanticDeclarationAST {
 private func applicationCppDeclarationString () -> @string {
     result = """
 //--------------------------------------------------------------------------------------------------
-// @application package
+// @Application package
 //--------------------------------------------------------------------------------------------------
 
-class GGS_application final {
+class GGS_Application final {
 
 """
   }

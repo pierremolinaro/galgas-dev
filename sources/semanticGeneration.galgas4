@@ -1150,7 +1150,7 @@ proc generatePredefinedTypeFiles (let @string inDirectory,
       generatedCode += headerString2
     end
   end
-  if @application.errorCount == 0 then
+  if @Application.errorCount == 0 then
     ioToolHeaderFileList ++= "all-predefined-types.h"
     ioAllProductFileSet ++= "all-predefined-types.h"
     @string.generateFileWithPattern (
@@ -1174,7 +1174,7 @@ proc generatePredefinedTypeFiles (let @string inDirectory,
       generatedCode += code
     end
   end
-  if @application.errorCount == 0 then
+  if @Application.errorCount == 0 then
     ioToolCppFileList ++= "all-predefined-types.cpp"
     ioAllProductFileSet ++= "all-predefined-types.cpp"
     @string.generateFileWithPattern (

@@ -943,7 +943,7 @@ void cPtr_superMethodCallInstructionAST::method_analyzeSemanticInstruction (cons
   GGS_bool var_searching_4432 = GGS_bool (true) ;
   GalgasBool test_9 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_9) {
-    test_9 = GGS_bool (ComparisonKind::equal, GGS_application::class_func_errorCount (SOURCE_FILE ("instruction-super-method-call.galgas4", 104)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+    test_9 = GGS_bool (ComparisonKind::equal, GGS_Application::class_func_errorCount (SOURCE_FILE ("instruction-super-method-call.galgas4", 104)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_9) {
       bool loop_4496 = true ;
       while (loop_4496) {
@@ -2581,7 +2581,7 @@ void cPtr_methodCallInstructionAST::method_analyzeSemanticInstruction (const GGS
   GGS_bool var_searching_3732 = GGS_bool (true) ;
   GalgasBool test_8 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_8) {
-    test_8 = GGS_bool (ComparisonKind::equal, GGS_application::class_func_errorCount (SOURCE_FILE ("instruction-method-call.galgas4", 82)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+    test_8 = GGS_bool (ComparisonKind::equal, GGS_Application::class_func_errorCount (SOURCE_FILE ("instruction-method-call.galgas4", 82)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_8) {
       bool loop_3796 = true ;
       while (loop_3796) {
@@ -4005,7 +4005,7 @@ void cPtr_setterCallInstructionAST::method_analyzeSemanticInstruction (const GGS
   GGS_bool var_searching_7960 = GGS_bool (true) ;
   GalgasBool test_26 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_26) {
-    test_26 = GGS_bool (ComparisonKind::equal, GGS_application::class_func_errorCount (SOURCE_FILE ("instruction-setter-call.galgas4", 195)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+    test_26 = GGS_bool (ComparisonKind::equal, GGS_Application::class_func_errorCount (SOURCE_FILE ("instruction-setter-call.galgas4", 195)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_26) {
       bool loop_8020 = true ;
       while (loop_8020) {
@@ -5685,7 +5685,7 @@ void cPtr_lexiqueComponentAST::method_semanticAnalysis (GGS__5B_lstring_5D_ & /*
   }
   GalgasBool test_12 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_12) {
-    test_12 = GGS_bool (ComparisonKind::equal, GGS_application::class_func_errorCount (SOURCE_FILE ("lexique-component.galgas4", 575)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+    test_12 = GGS_bool (ComparisonKind::equal, GGS_Application::class_func_errorCount (SOURCE_FILE ("lexique-component.galgas4", 575)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_12) {
       const GGS_lexiqueComponentAST temp_13 = this ;
       const GGS_lexiqueComponentAST temp_14 = this ;

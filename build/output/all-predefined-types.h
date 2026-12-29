@@ -3034,10 +3034,10 @@ class GGS_timer final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// @application package
+// @Application package
 //--------------------------------------------------------------------------------------------------
 
-class GGS_application final {
+class GGS_Application final {
 //-- Start of package generic part
 
 //--------------------------------- GALGAS class getters

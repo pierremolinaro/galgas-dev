@@ -94,7 +94,7 @@ syntax projectComponentSyntax : projectComponentScanner {
       "Do not issue colored messages (Unix Only)".here
     )
   //---
-//    if @application.runningOnWindows then
+//    if @Application.runningOnWindows then
 //      boolBuildOptionArray ++= @(
 //        "no_dialog".here,
 //         @lchar ('\0', .here),

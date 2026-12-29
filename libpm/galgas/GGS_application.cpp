@@ -13,10 +13,10 @@
 #include "galgas-input-output.h"
 
 //--------------------------------------------------------------------------------------------------
-//                     'GGS_application' class
+//                     'GGS_Application' class
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_application::class_func_system (UNUSED_LOCATION_ARGS) {
+GGS_string GGS_Application::class_func_system (UNUSED_LOCATION_ARGS) {
   #if COMPILE_FOR_WINDOWS == 1
     return GGS_string ("windows") ;
   #else
@@ -26,19 +26,19 @@ GGS_string GGS_application::class_func_system (UNUSED_LOCATION_ARGS) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_application::class_func_errorCount (UNUSED_LOCATION_ARGS) {
+GGS_u_33__32_ GGS_Application::class_func_errorCount (UNUSED_LOCATION_ARGS) {
   return GGS_u_33__32_ (totalErrorCount ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_application::class_func_warningCount (UNUSED_LOCATION_ARGS) {
+GGS_u_33__32_ GGS_Application::class_func_warningCount (UNUSED_LOCATION_ARGS) {
   return GGS_u_33__32_ (totalWarningCount ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_application::class_func_compilationMode (UNUSED_LOCATION_ARGS) {
+GGS_u_33__32_ GGS_Application::class_func_compilationMode (UNUSED_LOCATION_ARGS) {
   #ifdef __LP64__
     return GGS_u_33__32_ (64) ;
   #else
@@ -48,7 +48,7 @@ GGS_u_33__32_ GGS_application::class_func_compilationMode (UNUSED_LOCATION_ARGS)
 
 //--------------------------------------------------------------------------------------------------
 
-//GGS__5B_stringString_5D_ GGS_application::class_func_boolOptionNameList (LOCATION_ARGS) {
+//GGS__5B_stringString_5D_ GGS_Application::class_func_boolOptionNameList (LOCATION_ARGS) {
 //  GGS__5B_stringString_5D_ result = GGS__5B_stringString_5D_::init (nullptr COMMA_THERE) ;
 //  GenericUniqueArray <String> array ;
 //  BoolCommandLineOption::getBoolOptionNameList (array) ;
@@ -61,7 +61,7 @@ GGS_u_33__32_ GGS_application::class_func_compilationMode (UNUSED_LOCATION_ARGS)
 
 //--------------------------------------------------------------------------------------------------
 
-//GGS_char GGS_application::class_func_boolOptionInvocationCharacter (const GGS_string & inDomainName,
+//GGS_char GGS_Application::class_func_boolOptionInvocationCharacter (const GGS_string & inDomainName,
 //                                                                    const GGS_string & inIdentifier
 //                                                                    COMMA_UNUSED_LOCATION_ARGS) {
 //  GGS_char result ;
@@ -74,7 +74,7 @@ GGS_u_33__32_ GGS_application::class_func_compilationMode (UNUSED_LOCATION_ARGS)
 
 //--------------------------------------------------------------------------------------------------
 
-//GGS_string GGS_application::class_func_boolOptionInvocationString (const GGS_string & inDomainName,
+//GGS_string GGS_Application::class_func_boolOptionInvocationString (const GGS_string & inDomainName,
 //                                                                   const GGS_string & inIdentifier
 //                                                                   COMMA_UNUSED_LOCATION_ARGS) {
 //  GGS_string result ;
@@ -87,7 +87,7 @@ GGS_u_33__32_ GGS_application::class_func_compilationMode (UNUSED_LOCATION_ARGS)
 
 //--------------------------------------------------------------------------------------------------
 
-//GGS_string GGS_application::class_func_boolOptionCommentString (const GGS_string & inDomainName,
+//GGS_string GGS_Application::class_func_boolOptionCommentString (const GGS_string & inDomainName,
 //                                                                const GGS_string & inIdentifier
 //                                                                COMMA_UNUSED_LOCATION_ARGS) {
 //  GGS_string result ;
@@ -100,7 +100,7 @@ GGS_u_33__32_ GGS_application::class_func_compilationMode (UNUSED_LOCATION_ARGS)
 
 //--------------------------------------------------------------------------------------------------
 
-//GGS_bool GGS_application::class_func_boolOptionValue (const GGS_string & inDomainName,
+//GGS_bool GGS_Application::class_func_boolOptionValue (const GGS_string & inDomainName,
 //                                                      const GGS_string & inIdentifier
 //                                                      COMMA_UNUSED_LOCATION_ARGS) {
 //  GGS_bool result ;
@@ -113,7 +113,7 @@ GGS_u_33__32_ GGS_application::class_func_compilationMode (UNUSED_LOCATION_ARGS)
 
 //--------------------------------------------------------------------------------------------------
 
-//void GGS_application::class_method_setBoolOptionValue (GGS_string inDomainName,
+//void GGS_Application::class_method_setBoolOptionValue (GGS_string inDomainName,
 //                                                       GGS_string inIdentifier,
 //                                                       GGS_bool inValue
 //                                                       COMMA_UNUSED_LOCATION_ARGS) {
@@ -128,7 +128,7 @@ GGS_u_33__32_ GGS_application::class_func_compilationMode (UNUSED_LOCATION_ARGS)
 //   @u32 options                                                                               
 //--------------------------------------------------------------------------------------------------
 
-//GGS__5B_stringString_5D_ GGS_application::class_func_uintOptionNameList (LOCATION_ARGS) {
+//GGS__5B_stringString_5D_ GGS_Application::class_func_uintOptionNameList (LOCATION_ARGS) {
 //  GGS__5B_stringString_5D_ result = GGS__5B_stringString_5D_::init (nullptr COMMA_THERE) ;
 //  GenericUniqueArray <String> array ;
 //  UIntCommandLineOption::getUIntOptionNameList (array) ;
@@ -142,7 +142,7 @@ GGS_u_33__32_ GGS_application::class_func_compilationMode (UNUSED_LOCATION_ARGS)
 //--------------------------------------------------------------------------------------------------
 
 
-//GGS_char GGS_application::class_func_uintOptionInvocationCharacter (const GGS_string & inDomainName,
+//GGS_char GGS_Application::class_func_uintOptionInvocationCharacter (const GGS_string & inDomainName,
 //                                                                    const GGS_string & inIdentifier
 //                                                                    COMMA_UNUSED_LOCATION_ARGS) {
 //  GGS_char result ;
@@ -155,7 +155,7 @@ GGS_u_33__32_ GGS_application::class_func_compilationMode (UNUSED_LOCATION_ARGS)
 
 //--------------------------------------------------------------------------------------------------
 
-//GGS_string GGS_application::class_func_uintOptionInvocationString (const GGS_string & inDomainName,
+//GGS_string GGS_Application::class_func_uintOptionInvocationString (const GGS_string & inDomainName,
 //                                                                   const GGS_string & inIdentifier
 //                                                                   COMMA_UNUSED_LOCATION_ARGS) {
 //  GGS_string result ;
@@ -168,7 +168,7 @@ GGS_u_33__32_ GGS_application::class_func_compilationMode (UNUSED_LOCATION_ARGS)
 
 //--------------------------------------------------------------------------------------------------
 
-//GGS_string GGS_application::class_func_uintOptionCommentString (const GGS_string & inDomainName,
+//GGS_string GGS_Application::class_func_uintOptionCommentString (const GGS_string & inDomainName,
 //                                                                const GGS_string & inIdentifier
 //                                                                COMMA_UNUSED_LOCATION_ARGS) {
 //  GGS_string result ;
@@ -181,7 +181,7 @@ GGS_u_33__32_ GGS_application::class_func_compilationMode (UNUSED_LOCATION_ARGS)
 
 //--------------------------------------------------------------------------------------------------
 
-//GGS_u_33__32_ GGS_application::class_func_uintOptionValue (const GGS_string & inDomainName,
+//GGS_u_33__32_ GGS_Application::class_func_uintOptionValue (const GGS_string & inDomainName,
 //                                                      const GGS_string & inIdentifier
 //                                                      COMMA_UNUSED_LOCATION_ARGS) {
 //  GGS_u_33__32_ result ;
@@ -194,7 +194,7 @@ GGS_u_33__32_ GGS_application::class_func_compilationMode (UNUSED_LOCATION_ARGS)
 
 //--------------------------------------------------------------------------------------------------
 
-//void GGS_application::class_method_setUIntOptionValue (GGS_string inDomainName,
+//void GGS_Application::class_method_setUIntOptionValue (GGS_string inDomainName,
 //                                                       GGS_string inIdentifier,
 //                                                       GGS_u_33__32_ inValue
 //                                                       COMMA_UNUSED_LOCATION_ARGS) {
@@ -207,7 +207,7 @@ GGS_u_33__32_ GGS_application::class_func_compilationMode (UNUSED_LOCATION_ARGS)
 
 //--------------------------------------------------------------------------------------------------
 
-//void GGS_application::class_method_exit (GGS_u_33__32_ inValue
+//void GGS_Application::class_method_exit (GGS_u_33__32_ inValue
 //                                         COMMA_UNUSED_LOCATION_ARGS) {
 //  if (inValue.isValid ()) {
 //    exit (int (inValue.u32 ())) ;
@@ -220,7 +220,7 @@ GGS_u_33__32_ GGS_application::class_func_compilationMode (UNUSED_LOCATION_ARGS)
 //   STRING OPTION                                                                               
 //--------------------------------------------------------------------------------------------------
 
-//GGS__5B_stringString_5D_ GGS_application::class_func_stringOptionNameList (LOCATION_ARGS) {
+//GGS__5B_stringString_5D_ GGS_Application::class_func_stringOptionNameList (LOCATION_ARGS) {
 //  GGS__5B_stringString_5D_ result = GGS__5B_stringString_5D_::init (nullptr COMMA_THERE) ;
 //  GenericUniqueArray <String> array ;
 //  StringCommandLineOption::getStringOptionNameList (array) ;
@@ -233,7 +233,7 @@ GGS_u_33__32_ GGS_application::class_func_compilationMode (UNUSED_LOCATION_ARGS)
 
 //--------------------------------------------------------------------------------------------------
 
-//GGS_char GGS_application::class_func_stringOptionInvocationCharacter (const GGS_string & inDomainName,
+//GGS_char GGS_Application::class_func_stringOptionInvocationCharacter (const GGS_string & inDomainName,
 //                                                                      const GGS_string & inIdentifier
 //                                                                      COMMA_UNUSED_LOCATION_ARGS) {
 //  GGS_char result ;
@@ -246,7 +246,7 @@ GGS_u_33__32_ GGS_application::class_func_compilationMode (UNUSED_LOCATION_ARGS)
 //
 //--------------------------------------------------------------------------------------------------
 
-//GGS_string GGS_application::class_func_stringOptionInvocationString (const GGS_string & inDomainName,
+//GGS_string GGS_Application::class_func_stringOptionInvocationString (const GGS_string & inDomainName,
 //                                                                     const GGS_string & inIdentifier
 //                                                                     COMMA_UNUSED_LOCATION_ARGS) {
 //  GGS_string result ;
@@ -259,7 +259,7 @@ GGS_u_33__32_ GGS_application::class_func_compilationMode (UNUSED_LOCATION_ARGS)
 
 //--------------------------------------------------------------------------------------------------
 
-//GGS_string GGS_application::class_func_stringOptionCommentString (const GGS_string & inDomainName,
+//GGS_string GGS_Application::class_func_stringOptionCommentString (const GGS_string & inDomainName,
 //                                                                  const GGS_string & inIdentifier
 //                                                                  COMMA_UNUSED_LOCATION_ARGS) {
 //  GGS_string result ;
@@ -272,7 +272,7 @@ GGS_u_33__32_ GGS_application::class_func_compilationMode (UNUSED_LOCATION_ARGS)
 
 //--------------------------------------------------------------------------------------------------
 
-//GGS_string GGS_application::class_func_stringOptionValue (const GGS_string & inDomainName,
+//GGS_string GGS_Application::class_func_stringOptionValue (const GGS_string & inDomainName,
 //                                                          const GGS_string & inIdentifier
 //                                                          COMMA_UNUSED_LOCATION_ARGS) {
 //  GGS_string result ;
@@ -285,7 +285,7 @@ GGS_u_33__32_ GGS_application::class_func_compilationMode (UNUSED_LOCATION_ARGS)
 
 //--------------------------------------------------------------------------------------------------
 
-//void GGS_application::class_method_setStringOptionValue (GGS_string inDomainName,
+//void GGS_Application::class_method_setStringOptionValue (GGS_string inDomainName,
 //                                                         GGS_string inIdentifier,
 //                                                         GGS_string inValue
 //                                                         COMMA_UNUSED_LOCATION_ARGS) {
@@ -300,13 +300,13 @@ GGS_u_33__32_ GGS_application::class_func_compilationMode (UNUSED_LOCATION_ARGS)
 //  Version strings
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_application::class_func_projectVersionString (UNUSED_LOCATION_ARGS) {
+GGS_string GGS_Application::class_func_projectVersionString (UNUSED_LOCATION_ARGS) {
   return GGS_string (projectVersionString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_application::class_func_galgasVersionString (UNUSED_LOCATION_ARGS) {
+GGS_string GGS_Application::class_func_galgasVersionString (UNUSED_LOCATION_ARGS) {
   return GGS_string (galgasVersionString ()) ;
 }
 
@@ -314,13 +314,13 @@ GGS_string GGS_application::class_func_galgasVersionString (UNUSED_LOCATION_ARGS
 //  Command line arguments
 //--------------------------------------------------------------------------------------------------
 
-//GGS_u_33__32_ GGS_application::class_func_commandLineArgumentCount (UNUSED_LOCATION_ARGS) {
+//GGS_u_33__32_ GGS_Application::class_func_commandLineArgumentCount (UNUSED_LOCATION_ARGS) {
 //  return GGS_u_33__32_ (commandLineArgumentCount ()) ;
 //}
 
 //--------------------------------------------------------------------------------------------------
 
-//GGS_string GGS_application::class_func_commandLineArgumentAtIndex (const GGS_u_33__32_ & inIndex,
+//GGS_string GGS_Application::class_func_commandLineArgumentAtIndex (const GGS_u_33__32_ & inIndex,
 //                                                                   Compiler * inCompiler
 //                                                                   COMMA_LOCATION_ARGS) {
 //  GGS_string result ;
@@ -342,7 +342,7 @@ GGS_string GGS_application::class_func_galgasVersionString (UNUSED_LOCATION_ARGS
 
 //--------------------------------------------------------------------------------------------------*
 
-GGS_stringset GGS_application::class_func_keywordIdentifierSet (LOCATION_ARGS) {
+GGS_stringset GGS_Application::class_func_keywordIdentifierSet (LOCATION_ARGS) {
   GGS_stringset result = GGS_stringset::init (THERE) ;
   GenericUniqueArray <String> list ;
   LexiqueIntrospection::getKeywordListNames (list) ;
@@ -354,7 +354,7 @@ GGS_stringset GGS_application::class_func_keywordIdentifierSet (LOCATION_ARGS) {
 
 //--------------------------------------------------------------------------------------------------*
 
-GGS__5B_string_5D_ GGS_application::class_func_keywordListForIdentifier (const GGS_string & inIdentifier
+GGS__5B_string_5D_ GGS_Application::class_func_keywordListForIdentifier (const GGS_string & inIdentifier
                                                                          COMMA_LOCATION_ARGS) {
   GGS__5B_string_5D_ result ;
   if (inIdentifier.isValid ()) {

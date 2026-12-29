@@ -29,11 +29,12 @@ proc compileSemanticDeclarationsGalgas (?![@lstring] ioUsefulnessRootEntities,
   end
 //----- Check there is no undefined types
   for unsolvedtypeName in outTypeMap.unsolvedEntryList do
+    error unsolvedtypeName : "type is undefined"
     error unsolvedtypeName : "the '@" + unsolvedtypeName + "' type is undefined"
   end
 //----- Semantic Analysis
   outSemanticDeclarationSortedListForGeneration = []
-  if @application.errorCount == 0 then
+  if @Application.errorCount == 0 then
     let @predefinedTypes predefinedTypes = buildPredefinedTypes (outTypeMap)
     for declaration in sortedSemanticDeclarationListAST do
       declaration.semanticAnalysis (
@@ -166,7 +167,7 @@ proc generateSemanticDeclarationsGalgas3 (let @unifiedTypeMap inUnifiedTypeMap,
     )
   end
 //---
-  if @application.errorCount == 0 then
+  if @Application.errorCount == 0 then
     if @buildOptionValue.generateOneHeader & @buildOptionValue.generateManyFiles then
        generateOneBigHeader (
         inProductDirectory,

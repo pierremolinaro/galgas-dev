@@ -104,6 +104,7 @@ struct @unifiedTypeMap {
     elsif let node = self.mMapEx [inLKey] then
       result = .element (!weakElement: node.mElement)
     else
+      error inLKey : "type is undefined" spoil result
       error inLKey : "there is no '@" + inLKey + "' type" spoil result
     end
   }

@@ -9142,15 +9142,15 @@ class cPtr_filewrapperTypeDeclarationAST : public cPtr_semanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @applicationTypeDeclarationAST reference class
+// Phase 1: @ApplicationTypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_applicationTypeDeclarationAST : public GGS_semanticDeclarationAST {
+class GGS_ApplicationTypeDeclarationAST : public GGS_semanticDeclarationAST {
 //--------------------------------- Default constructor
-  public: GGS_applicationTypeDeclarationAST (void) ;
+  public: GGS_ApplicationTypeDeclarationAST (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_applicationTypeDeclarationAST (const class cPtr_applicationTypeDeclarationAST * inSourcePtr) ;
+  public: GGS_ApplicationTypeDeclarationAST (const class cPtr_ApplicationTypeDeclarationAST * inSourcePtr) ;
 
 //--------------------------------- Property access
 
@@ -9158,12 +9158,12 @@ class GGS_applicationTypeDeclarationAST : public GGS_semanticDeclarationAST {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_applicationTypeDeclarationAST init_21_isPredefined (const class GGS_bool & inOperand0,
+  public: static GGS_ApplicationTypeDeclarationAST init_21_isPredefined (const class GGS_bool & inOperand0,
                                                                          Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_applicationTypeDeclarationAST & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_ApplicationTypeDeclarationAST & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -9180,13 +9180,13 @@ class GGS_applicationTypeDeclarationAST : public GGS_semanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @applicationTypeDeclarationAST class
+// Phase 2: pointer class for @ApplicationTypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_applicationTypeDeclarationAST : public cPtr_semanticDeclarationAST {
+class cPtr_ApplicationTypeDeclarationAST : public cPtr_semanticDeclarationAST {
 
 //--------------------------------- Initializers
-  public: void applicationTypeDeclarationAST_init_21_isPredefined (const class GGS_bool & inOperand0,
+  public: void ApplicationTypeDeclarationAST_init_21_isPredefined (const class GGS_bool & inOperand0,
                                                                    Compiler * inCompiler) ;
 
 
@@ -9232,10 +9232,10 @@ class cPtr_applicationTypeDeclarationAST : public cPtr_semanticDeclarationAST {
 
 
 //--- Default constructor
-  public: cPtr_applicationTypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_ApplicationTypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_applicationTypeDeclarationAST (const GGS_bool & in_isPredefined,
+  public: cPtr_ApplicationTypeDeclarationAST (const GGS_bool & in_isPredefined,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) ;
 
@@ -9243,7 +9243,7 @@ class cPtr_applicationTypeDeclarationAST : public cPtr_semanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@applicationTypeDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@ApplicationTypeDeclarationAST" ; }
 
 
 

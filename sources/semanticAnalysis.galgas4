@@ -349,7 +349,7 @@ override proc @galgas3SyntaxComponentAST.semanticAnalysis
   end
   let @bool hasIndexing = true // not [indexingDirectory isNowhere]
 //--- Build semantic context from rule headers and non terminal declaration
-  if @application.errorCount == 0 then
+  if @Application.errorCount == 0 then
     let lexiqueName = self.mLexiqueName.string
     semanticAnalysisOfSyntaxComponent (
       nameForUsefulness,

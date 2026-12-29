@@ -48,7 +48,7 @@ func stringSetFrom (?lstringArray: [@lstring] inArray) -> @stringset {
 proc checkUsefulEntities (let @usefulEntitiesGraph inUsefulEntitiesGraph,
                           let [@lstring] inRootEntities,
                           let @string _inProductDirectory) {
-  if @buildOptionValue.checkEntityUsefulness, @application.errorCount == 0 then
+  if @buildOptionValue.checkEntityUsefulness, @Application.errorCount == 0 then
   //--- Undefined nodes
     let undefinedNodeList = inUsefulEntitiesGraph.undefinedNodeKeyList
     if undefinedNodeList.count > 0 then

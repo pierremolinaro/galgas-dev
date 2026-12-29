@@ -101,7 +101,7 @@ final class @superMethodCallInstructionAST : @semanticInstructionAST {
   //--- Search base type that declares the proc
     var baseType = selfType
     var searching = true
-    if @application.errorCount == 0 then
+    if @Application.errorCount == 0 then
       loop while searching do
         if baseType.definition.superType == .null then
           searching = false

@@ -51,8 +51,7 @@ proc appendPredefinedTypesASTs (?!@galgasDeclarationAST ioDeclarations) {
   ioDeclarations.mDeclarationList ++= @stringsetTypeDeclarationAST (!isPredefined: true)
   ioDeclarations.mDeclarationList ++= @timerTypeDeclarationAST (!isPredefined: true)
 
-  ioDeclarations.mDeclarationList ++= @applicationTypeDeclarationAST (!isPredefined: true)
-//  ioDeclarations.mDeclarationList ++= @applicationPredefinedTypeAST (!isPredefined: true, "application")
+  ioDeclarations.mDeclarationList ++= @ApplicationTypeDeclarationAST (!isPredefined: true)
 
   appendStructASTForTypeWithLocation (!?ioDeclarations.mDeclarationList, "bool")
   appendStructASTForTypeWithLocation (!?ioDeclarations.mDeclarationList, "bigint")

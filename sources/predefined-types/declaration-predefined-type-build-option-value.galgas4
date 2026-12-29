@@ -198,7 +198,7 @@ final class @buildOptionTypeForGeneration : @semanticTypeForGeneration {
                                      ?!@stringset ioAllProductFileSet,
                                      ?!swift: [@string] ioSwiftAppProductFileList) {
   //--- Generate Cocoa header
-    if @application.errorCount == 0 then // , not self.mIsPredefined then
+    if @Application.errorCount == 0 then // , not self.mIsPredefined then
     //--- Generate Swift Cocoa Implementation
       ioAllProductFileSet ++= "build-options-swiftui.swift"
       ioSwiftAppProductFileList ++= "build-options-swiftui.swift"
