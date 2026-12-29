@@ -9262,10 +9262,10 @@ class GGS_equatableComparableExtension final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @equatableExtensionMap.element struct
+// Phase 1: @equatableExtensionMap-element struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_equatableExtensionMap_2E_element final {
+class GGS_equatableExtensionMap_2D_element final {
 //--------------------------------- Properties
   public: GGS_lstring mProperty_lkey ;
   public: inline GGS_lstring readProperty_lkey (void) const {
@@ -9282,7 +9282,7 @@ class GGS_equatableExtensionMap_2E_element final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_equatableExtensionMap_2E_element (void) ;
+  public: GGS_equatableExtensionMap_2D_element (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setLkey (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -9297,19 +9297,19 @@ class GGS_equatableExtensionMap_2E_element final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_equatableExtensionMap_2E_element (const GGS_lstring & in_lkey,
+  public: GGS_equatableExtensionMap_2D_element (const GGS_lstring & in_lkey,
                                                 const GGS_equatableComparableExtension & in_mExtension) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_equatableExtensionMap_2E_element (const GGS_equatableExtensionMap_2E_element & inSource) ;
+  public: GGS_equatableExtensionMap_2D_element (const GGS_equatableExtensionMap_2D_element & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_equatableExtensionMap_2E_element & operator = (const GGS_equatableExtensionMap_2E_element & inSource) ;
+  public: GGS_equatableExtensionMap_2D_element & operator = (const GGS_equatableExtensionMap_2D_element & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_equatableExtensionMap_2E_element init_21__21_ (const class GGS_lstring & inOperand0,
+  public: static GGS_equatableExtensionMap_2D_element init_21__21_ (const class GGS_lstring & inOperand0,
                                                                     const class GGS_equatableComparableExtension & inOperand1,
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) ;
@@ -9333,27 +9333,27 @@ class GGS_equatableExtensionMap_2E_element final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: equatableExtensionMap.element? optional
+// Phase 1: equatableExtensionMap-element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_equatableExtensionMap_2E_element_3F_ {
+class GGS_equatableExtensionMap_2D_element_3F_ {
 //--------------------------------- Private property
-  private: GGS_equatableExtensionMap_2E_element mValue ;
+  private: GGS_equatableExtensionMap_2D_element mValue ;
   private: OptionalState mState ;
 
 //--------------------------------- Default constructor
-  public: GGS_equatableExtensionMap_2E_element_3F_ (void) ;
+  public: GGS_equatableExtensionMap_2D_element_3F_ (void) ;
 
 //--------------------------------- Constructor from unwrapped type
-  public: GGS_equatableExtensionMap_2E_element_3F_ (const GGS_equatableExtensionMap_2E_element & inSource) ;
+  public: GGS_equatableExtensionMap_2D_element_3F_ (const GGS_equatableExtensionMap_2D_element & inSource) ;
 
 //--------------------------------- nil initializer
-  public: static GGS_equatableExtensionMap_2E_element_3F_ init_nil (void) ;
+  public: static GGS_equatableExtensionMap_2D_element_3F_ init_nil (void) ;
 
   public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
 
   public: bool isValuated (void) const ;
-  public: inline GGS_equatableExtensionMap_2E_element unwrappedValue (void) const {
+  public: inline GGS_equatableExtensionMap_2D_element unwrappedValue (void) const {
     return mValue ;
   }
 

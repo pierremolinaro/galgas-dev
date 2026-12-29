@@ -1508,8 +1508,8 @@ void cPtr_selfDivEqualExpressionInstructionAST::method_analyzeSemanticInstructio
                                                                                    COMMA_UNUSED_LOCATION_ARGS) {
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
-    const GGS_selfAvailability_2E_available_3F_ wrapped_selfAvailable_5211 = constinArgument_inAnalysisContext.readProperty_selfAvailability ().getOptional_available () ;
-    const GGS_selfAvailability_2E_available unwrapped_selfAvailable_5211 = wrapped_selfAvailable_5211.unwrappedValue () ;
+    const GGS_selfAvailability_2D_available_3F_ wrapped_selfAvailable_5211 = constinArgument_inAnalysisContext.readProperty_selfAvailability ().getOptional_available () ;
+    const GGS_selfAvailability_2D_available unwrapped_selfAvailable_5211 = wrapped_selfAvailable_5211.unwrappedValue () ;
     if (!wrapped_selfAvailable_5211.isValuated ()) {
       test_0 = GalgasBool::boolFalse ;
     }
@@ -1575,8 +1575,8 @@ void cPtr_selfPlusEqualExpressionInstructionAST::method_analyzeSemanticInstructi
                                                                                     COMMA_UNUSED_LOCATION_ARGS) {
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
-    const GGS_selfAvailability_2E_available_3F_ wrapped_selfAvailable_8239 = constinArgument_inAnalysisContext.readProperty_selfAvailability ().getOptional_available () ;
-    const GGS_selfAvailability_2E_available unwrapped_selfAvailable_8239 = wrapped_selfAvailable_8239.unwrappedValue () ;
+    const GGS_selfAvailability_2D_available_3F_ wrapped_selfAvailable_8239 = constinArgument_inAnalysisContext.readProperty_selfAvailability ().getOptional_available () ;
+    const GGS_selfAvailability_2D_available unwrapped_selfAvailable_8239 = wrapped_selfAvailable_8239.unwrappedValue () ;
     if (!wrapped_selfAvailable_8239.isValuated ()) {
       test_0 = GalgasBool::boolFalse ;
     }
@@ -1642,8 +1642,8 @@ void cPtr_selfPlusPlusEqualExpressionInstructionAST::method_analyzeSemanticInstr
                                                                                         COMMA_UNUSED_LOCATION_ARGS) {
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
-    const GGS_selfAvailability_2E_available_3F_ wrapped_selfAvailable_14439 = constinArgument_inAnalysisContext.readProperty_selfAvailability ().getOptional_available () ;
-    const GGS_selfAvailability_2E_available unwrapped_selfAvailable_14439 = wrapped_selfAvailable_14439.unwrappedValue () ;
+    const GGS_selfAvailability_2D_available_3F_ wrapped_selfAvailable_14439 = constinArgument_inAnalysisContext.readProperty_selfAvailability ().getOptional_available () ;
+    const GGS_selfAvailability_2D_available unwrapped_selfAvailable_14439 = wrapped_selfAvailable_14439.unwrappedValue () ;
     if (!wrapped_selfAvailable_14439.isValuated ()) {
       test_0 = GalgasBool::boolFalse ;
     }
@@ -1709,8 +1709,8 @@ void cPtr_selfMinusEqualExpressionInstructionAST::method_analyzeSemanticInstruct
                                                                                      COMMA_UNUSED_LOCATION_ARGS) {
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
-    const GGS_selfAvailability_2E_available_3F_ wrapped_selfAvailable_17413 = constinArgument_inAnalysisContext.readProperty_selfAvailability ().getOptional_available () ;
-    const GGS_selfAvailability_2E_available unwrapped_selfAvailable_17413 = wrapped_selfAvailable_17413.unwrappedValue () ;
+    const GGS_selfAvailability_2D_available_3F_ wrapped_selfAvailable_17413 = constinArgument_inAnalysisContext.readProperty_selfAvailability ().getOptional_available () ;
+    const GGS_selfAvailability_2D_available unwrapped_selfAvailable_17413 = wrapped_selfAvailable_17413.unwrappedValue () ;
     if (!wrapped_selfAvailable_17413.isValuated ()) {
       test_0 = GalgasBool::boolFalse ;
     }
@@ -1776,8 +1776,8 @@ void cPtr_selfMulEqualExpressionInstructionAST::method_analyzeSemanticInstructio
                                                                                    COMMA_UNUSED_LOCATION_ARGS) {
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
-    const GGS_selfAvailability_2E_available_3F_ wrapped_selfAvailable_20376 = constinArgument_inAnalysisContext.readProperty_selfAvailability ().getOptional_available () ;
-    const GGS_selfAvailability_2E_available unwrapped_selfAvailable_20376 = wrapped_selfAvailable_20376.unwrappedValue () ;
+    const GGS_selfAvailability_2D_available_3F_ wrapped_selfAvailable_20376 = constinArgument_inAnalysisContext.readProperty_selfAvailability ().getOptional_available () ;
+    const GGS_selfAvailability_2D_available unwrapped_selfAvailable_20376 = wrapped_selfAvailable_20376.unwrappedValue () ;
     if (!wrapped_selfAvailable_20376.isValuated ()) {
       test_0 = GalgasBool::boolFalse ;
     }
@@ -1851,8 +1851,8 @@ void cPtr_opAssignExpressionInstructionAST::method_analyzeSemanticInstruction (c
     if (GalgasBool::boolTrue == test_0) {
       GalgasBool test_2 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_2) {
-        const GGS_selfAvailability_2E_available_3F_ wrapped_selfAvailable_10488 = constinArgument_inAnalysisContext.readProperty_selfAvailability ().getOptional_available () ;
-        const GGS_selfAvailability_2E_available unwrapped_selfAvailable_10488 = wrapped_selfAvailable_10488.unwrappedValue () ;
+        const GGS_selfAvailability_2D_available_3F_ wrapped_selfAvailable_10488 = constinArgument_inAnalysisContext.readProperty_selfAvailability ().getOptional_available () ;
+        const GGS_selfAvailability_2D_available unwrapped_selfAvailable_10488 = wrapped_selfAvailable_10488.unwrappedValue () ;
         if (!wrapped_selfAvailable_10488.isValuated ()) {
           test_2 = GalgasBool::boolFalse ;
         }
@@ -1986,8 +1986,8 @@ void cPtr_plusPlusEqualElementInstructionAST::method_analyzeSemanticInstruction 
     if (GalgasBool::boolTrue == test_0) {
       GalgasBool test_2 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_2) {
-        const GGS_selfAvailability_2E_available_3F_ wrapped_selfAvailable_14942 = constinArgument_inAnalysisContext.readProperty_selfAvailability ().getOptional_available () ;
-        const GGS_selfAvailability_2E_available unwrapped_selfAvailable_14942 = wrapped_selfAvailable_14942.unwrappedValue () ;
+        const GGS_selfAvailability_2D_available_3F_ wrapped_selfAvailable_14942 = constinArgument_inAnalysisContext.readProperty_selfAvailability ().getOptional_available () ;
+        const GGS_selfAvailability_2D_available unwrapped_selfAvailable_14942 = wrapped_selfAvailable_14942.unwrappedValue () ;
         if (!wrapped_selfAvailable_14942.isValuated ()) {
           test_2 = GalgasBool::boolFalse ;
         }
@@ -3893,8 +3893,8 @@ void cPtr_setterCallInstructionAST::method_analyzeSemanticInstruction (const GGS
     if (GalgasBool::boolTrue == test_0) {
       GalgasBool test_2 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_2) {
-        const GGS_selfAvailability_2E_available_3F_ wrapped_selfAvailability_5310 = constinArgument_inAnalysisContext.readProperty_selfAvailability ().getOptional_available () ;
-        const GGS_selfAvailability_2E_available unwrapped_selfAvailability_5310 = wrapped_selfAvailability_5310.unwrappedValue () ;
+        const GGS_selfAvailability_2D_available_3F_ wrapped_selfAvailability_5310 = constinArgument_inAnalysisContext.readProperty_selfAvailability ().getOptional_available () ;
+        const GGS_selfAvailability_2D_available unwrapped_selfAvailability_5310 = wrapped_selfAvailability_5310.unwrappedValue () ;
         if (!wrapped_selfAvailability_5310.isValuated ()) {
           test_2 = GalgasBool::boolFalse ;
         }
@@ -4059,8 +4059,8 @@ void cPtr_selfSetterCallInstructionAST::method_analyzeSemanticInstruction (const
                                                                            COMMA_UNUSED_LOCATION_ARGS) {
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
-    const GGS_selfAvailability_2E_available_3F_ wrapped_selfAvailable_9373 = constinArgument_inAnalysisContext.readProperty_selfAvailability ().getOptional_available () ;
-    const GGS_selfAvailability_2E_available unwrapped_selfAvailable_9373 = wrapped_selfAvailable_9373.unwrappedValue () ;
+    const GGS_selfAvailability_2D_available_3F_ wrapped_selfAvailable_9373 = constinArgument_inAnalysisContext.readProperty_selfAvailability ().getOptional_available () ;
+    const GGS_selfAvailability_2D_available unwrapped_selfAvailable_9373 = wrapped_selfAvailable_9373.unwrappedValue () ;
     if (!wrapped_selfAvailable_9373.isValuated ()) {
       test_0 = GalgasBool::boolFalse ;
     }
@@ -4663,8 +4663,8 @@ void cPtr_selfAssignmentInstructionAST::method_analyzeSemanticInstruction (const
                                                                            COMMA_UNUSED_LOCATION_ARGS) {
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
-    const GGS_selfAvailability_2E_available_3F_ wrapped_selfAvailable_3800 = constinArgument_inAnalysisContext.readProperty_selfAvailability ().getOptional_available () ;
-    const GGS_selfAvailability_2E_available unwrapped_selfAvailable_3800 = wrapped_selfAvailable_3800.unwrappedValue () ;
+    const GGS_selfAvailability_2D_available_3F_ wrapped_selfAvailable_3800 = constinArgument_inAnalysisContext.readProperty_selfAvailability ().getOptional_available () ;
+    const GGS_selfAvailability_2D_available unwrapped_selfAvailable_3800 = wrapped_selfAvailable_3800.unwrappedValue () ;
     if (!wrapped_selfAvailable_3800.isValuated ()) {
       test_0 = GalgasBool::boolFalse ;
     }
@@ -4795,8 +4795,8 @@ void cPtr_superInitInstructionAST::method_analyzeSemanticInstruction (const GGS_
                                                                       COMMA_UNUSED_LOCATION_ARGS) {
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
-    const GGS_selfAvailability_2E_available_3F_ wrapped_selfAvailable_3025 = constinArgument_inAnalysisContext.readProperty_selfAvailability ().getOptional_available () ;
-    const GGS_selfAvailability_2E_available unwrapped_selfAvailable_3025 = wrapped_selfAvailable_3025.unwrappedValue () ;
+    const GGS_selfAvailability_2D_available_3F_ wrapped_selfAvailable_3025 = constinArgument_inAnalysisContext.readProperty_selfAvailability ().getOptional_available () ;
+    const GGS_selfAvailability_2D_available unwrapped_selfAvailable_3025 = wrapped_selfAvailable_3025.unwrappedValue () ;
     if (!wrapped_selfAvailable_3025.isValuated ()) {
       test_0 = GalgasBool::boolFalse ;
     }
@@ -5212,8 +5212,8 @@ void cPtr_selfPropertyAssignmentInstructionAST::method_analyzeSemanticInstructio
                                                                                    COMMA_UNUSED_LOCATION_ARGS) {
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
-    const GGS_selfAvailability_2E_available_3F_ wrapped_selfAvailable_10309 = constinArgument_inAnalysisContext.readProperty_selfAvailability ().getOptional_available () ;
-    const GGS_selfAvailability_2E_available unwrapped_selfAvailable_10309 = wrapped_selfAvailable_10309.unwrappedValue () ;
+    const GGS_selfAvailability_2D_available_3F_ wrapped_selfAvailable_10309 = constinArgument_inAnalysisContext.readProperty_selfAvailability ().getOptional_available () ;
+    const GGS_selfAvailability_2D_available unwrapped_selfAvailable_10309 = wrapped_selfAvailable_10309.unwrappedValue () ;
     if (!wrapped_selfAvailable_10309.isValuated ()) {
       test_0 = GalgasBool::boolFalse ;
     }

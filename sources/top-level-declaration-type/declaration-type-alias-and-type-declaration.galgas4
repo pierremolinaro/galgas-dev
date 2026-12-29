@@ -20,16 +20,18 @@
 //--------------------------------------------------------------------------------------------------
 
 func makeEmbeddedTypeLName (?outer: let @lstring inOuterTypeName,
-                          ?inner: let @lstring inInnerTypeName ) -> @lstring {
-  result = @(makeEmbeddedTypeName (!outer: inOuterTypeName, !inner: inInnerTypeName),
-                  inOuterTypeName.location.union (inInnerTypeName))
+                            ?inner: let @lstring inInnerTypeName ) -> @lstring {
+  result = @(
+    makeEmbeddedTypeName (!outer: inOuterTypeName, !inner: inInnerTypeName),
+    inOuterTypeName.location.union (inInnerTypeName)
+  )
 }
 
 //--------------------------------------------------------------------------------------------------
 
 func makeEmbeddedTypeName (?outer: let @string inOuterTypeName,
                           ?inner: let @string inInnerTypeName ) -> @string {
-  result = inOuterTypeName + "." + inInnerTypeName
+  result = inOuterTypeName + "-" + inInnerTypeName
 }
 
 //--------------------------------------------------------------------------------------------------

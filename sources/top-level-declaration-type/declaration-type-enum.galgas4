@@ -113,6 +113,22 @@ final class @enumDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  override func associatedDeclaration () -> @string? {
+    result = """
+#(for constant in self.mConstantList do
+      if constant.associatedValueTypeList.count > 0 then
+        )#struct @#(!makeEmbeddedTypeName (!outer: self.enumTypeName, !inner: constant.name))# {\n#(
+          for associatedValue in constant.associatedValueTypeList do
+            )#  let @#(!associatedValue.typeName.string)# #(!associatedValue.valueName.string)#\n#(
+          end
+        )#}\n\n#(
+      end
+    end)#
+    """
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
   override proc declareType (?!@unifiedTypeMap ioTypeMap) {
     !?ioTypeMap.declareNewType (
       !typeName: self.enumTypeName,

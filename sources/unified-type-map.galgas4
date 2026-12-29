@@ -144,6 +144,10 @@ struct @unifiedTypeMap {
 
   mutating proc removeAll () {
     println ("Types : " + self.mMapEx.count + " -- " + self.mMap.count)
+    let missingTypes = self.mMapEx.keySet - self.mMap.keySet
+    for t in missingTypes do
+      println (" - " + t)
+    end
     for (*, entry) in self.mMapEx do
       entry.clear ()
     end

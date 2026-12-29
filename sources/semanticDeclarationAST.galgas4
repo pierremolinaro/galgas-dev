@@ -25,6 +25,12 @@ abstract class @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  func associatedDeclaration () -> @string? {
+    result = nil // No additional declaration
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
   proc declareType (?!@unifiedTypeMap _ioTypeMap) {
   }
 

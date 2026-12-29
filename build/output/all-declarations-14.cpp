@@ -45,7 +45,7 @@ void routine_checkDiadicOperator_3F_operatorIsHandled_3F__3F__26__26_ (const GGS
     if (GalgasBool::boolTrue == test_3) {
       test_3 = var_ok_7716.operator_not (SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 189)).boolEnum () ;
       if (GalgasBool::boolTrue == test_3) {
-        const GGS_propertyMap_2E_element var_prop_8206 = extensionGetter_definition (var_rightType_7674, inCompiler COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 189)).readProperty_propertyMap ().readSubscript__3F_ (extensionGetter_definition (var_leftResultType_7238, inCompiler COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 189)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_HERE).unwrappedValue () ;
+        const GGS_propertyMap_2D_element var_prop_8206 = extensionGetter_definition (var_rightType_7674, inCompiler COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 189)).readProperty_propertyMap ().readSubscript__3F_ (extensionGetter_definition (var_leftResultType_7238, inCompiler COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 189)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_HERE).unwrappedValue () ;
         if (!extensionGetter_definition (var_rightType_7674, inCompiler COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 189)).readProperty_propertyMap ().readSubscript__3F_ (extensionGetter_definition (var_leftResultType_7238, inCompiler COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 189)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_HERE).isValuated ()) {
           test_3 = GalgasBool::boolFalse ;
         }
@@ -570,8 +570,8 @@ void routine_emitClassGraphFile_3F__3F_ (const GGS_string constinArgument_inDotD
                 extractedValue_20778_definition_0.readProperty_superType ().getAssociatedValuesFor_element (extractedValue_20980_superType_0) ;
                 GalgasBool test_1 = GalgasBool::boolTrue ;
                 if (GalgasBool::boolTrue == test_1) {
-                  const GGS_typeDefinition_2E_solved_3F_ wrapped_solvedType_21010 = extractedValue_20980_superType_0.readProperty_mDefinition ().getOptional_solved () ;
-                  const GGS_typeDefinition_2E_solved unwrapped_solvedType_21010 = wrapped_solvedType_21010.unwrappedValue () ;
+                  const GGS_typeDefinition_2D_solved_3F_ wrapped_solvedType_21010 = extractedValue_20980_superType_0.readProperty_mDefinition ().getOptional_solved () ;
+                  const GGS_typeDefinition_2D_solved unwrapped_solvedType_21010 = wrapped_solvedType_21010.unwrappedValue () ;
                   if (!wrapped_solvedType_21010.isValuated ()) {
                     test_1 = GalgasBool::boolFalse ;
                   }
@@ -3111,7 +3111,7 @@ void cPtr_lexicalRoutineCallInstructionAST::method_checkLexicalInstruction (GGS_
   const GGS_lexicalRoutineCallInstructionAST temp_12 = this ;
   UpEnumerator__5B_lstring_5D_ enumerator_9788 (temp_12.readProperty_mErrorMessageList ()) ;
   while (enumerator_9788.hasCurrentObject ()) {
-    GGS_lexicalMessageMap_2E_element var_entry_9819 = ioArgument_ioLexiqueAnalysisContext.readProperty_mLexicalMessageMap ().readSubscript__3F_searchKey (enumerator_9788.current (HERE), inCompiler COMMA_HERE) ;
+    GGS_lexicalMessageMap_2D_element var_entry_9819 = ioArgument_ioLexiqueAnalysisContext.readProperty_mLexicalMessageMap ().readSubscript__3F_searchKey (enumerator_9788.current (HERE), inCompiler COMMA_HERE) ;
     var_entry_9819.mProperty_mMessageIsUsed = GGS_bool (true) ;
     {
     ioArgument_ioLexiqueAnalysisContext.mProperty_mLexicalMessageMap.setter_replaceKey (var_entry_9819, inCompiler COMMA_SOURCE_FILE ("lexique-instruction-routine-call.galgas4", 221)) ;
@@ -6960,7 +6960,7 @@ void routine_analyzeConstructorInvocation_3F__26__3F__3F__26__26__3F__3F__3F__21
     GGS__5B_functionSignatureElement_5D_ var_constructorFormalArgumentTypeList_7229 ;
     GalgasBool test_3 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_3) {
-      const GGS_classFunctionMap_2E_element var_entry_7274 = var_classFunctionMap_7101.readSubscript__3F_ (constinArgument_inConstructorName.readProperty_string (), inCompiler COMMA_HERE).unwrappedValue () ;
+      const GGS_classFunctionMap_2D_element var_entry_7274 = var_classFunctionMap_7101.readSubscript__3F_ (constinArgument_inConstructorName.readProperty_string (), inCompiler COMMA_HERE).unwrappedValue () ;
       if (!var_classFunctionMap_7101.readSubscript__3F_ (constinArgument_inConstructorName.readProperty_string (), inCompiler COMMA_HERE).isValuated ()) {
         test_3 = GalgasBool::boolFalse ;
       }
@@ -7181,7 +7181,7 @@ void cPtr_collectionValueAST::method_analyzeSemanticExpression (const GGS_lstrin
       GGS__5B_functionSignatureElement_5D_ var_emptyArgumentList_4983 = GGS__5B_functionSignatureElement_5D_::init (HERE) ;
       GalgasBool test_9 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_9) {
-        const GGS_initializerMap_2E_element var_initializer_5020 = var_initializerMap_4891.readSubscript__3F_ (extensionGetter_initializerSignature (var_emptyArgumentList_4983, inCompiler COMMA_SOURCE_FILE ("expression-primary-collection-value.galgas4", 115)), inCompiler COMMA_HERE).unwrappedValue () ;
+        const GGS_initializerMap_2D_element var_initializer_5020 = var_initializerMap_4891.readSubscript__3F_ (extensionGetter_initializerSignature (var_emptyArgumentList_4983, inCompiler COMMA_SOURCE_FILE ("expression-primary-collection-value.galgas4", 115)), inCompiler COMMA_HERE).unwrappedValue () ;
         if (!var_initializerMap_4891.readSubscript__3F_ (extensionGetter_initializerSignature (var_emptyArgumentList_4983, inCompiler COMMA_SOURCE_FILE ("expression-primary-collection-value.galgas4", 115)), inCompiler COMMA_HERE).isValuated ()) {
           test_9 = GalgasBool::boolFalse ;
         }

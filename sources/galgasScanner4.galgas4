@@ -251,6 +251,8 @@ lexique galgasScanner4 {
     "binaryFileExtension" -> $#binaryFileExtension$,
     "clonable" -> $#clonable$,
     "comparable" -> $#comparable$,
+    "declareWithoutCompilerArgument" -> $#declareWithoutCompilerArgument$,
+    "declareWithCompilerArgument" -> $#declareWithCompilerArgument$,
     "equatable" -> $#equatable$,
     "errorMessage" -> $#errorMessage$,
     "from" -> $#from$,
@@ -535,7 +537,7 @@ lexique galgasScanner4 {
     case 'a'->'z' | 'A'->'Z' | '_' | '0'->'9' :
       repeat
         enterCharacterIntoString (!?tokenString !* )
-      while 'a'->'z' | 'A'->'Z' | '_' | '0'->'9' :
+      while 'a'->'z' | 'A'->'Z' | '-' | '_' | '0'->'9' :
       end
     default
       error incorrectTypeNameError
