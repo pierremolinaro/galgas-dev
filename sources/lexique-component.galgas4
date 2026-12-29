@@ -368,7 +368,9 @@ syntax extension galgas4Syntax {
 
 proc lexicalUnicodeTestFunctionAnalysis (!@stringset outUnicodeTestFunctions) {
   outUnicodeTestFunctions = [
-   "isUnicodeLetter"
+   "isUnicodeLetter",
+   "isLowerCaseUnicodeLetter",
+   "isUpperCaseUnicodeLetter"
 //   "isUnicodeMark",
 //   "isUnicodeNumber",
 //   "isUnicodeDecimalDigit",

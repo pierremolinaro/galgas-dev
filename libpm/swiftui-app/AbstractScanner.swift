@@ -302,6 +302,26 @@ class AbstractScanner {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  final func isLowerCaseUnicodeLetter (_ inUnicodeCharacter : UInt32) -> Bool {
+    if let unicodeScalar = Unicode.Scalar (inUnicodeCharacter) {
+      return unicodeScalar.properties.generalCategory == .lowercaseLetter
+    }else{
+      return false
+    }
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  final func isUpperCaseUnicodeLetter (_ inUnicodeCharacter : UInt32) -> Bool {
+    if let unicodeScalar = Unicode.Scalar (inUnicodeCharacter) {
+      return unicodeScalar.properties.generalCategory == .uppercaseLetter
+    }else{
+      return false
+    }
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
   final func function_toLower (_ inUnicodeCharacter : UInt32) -> UInt32 {
     let c = Unicode.Scalar (inUnicodeCharacter)!
     let chars = String (c).lowercased ().unicodeScalars

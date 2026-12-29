@@ -2376,20 +2376,10 @@ void extensionSetter_removeAll (GGS_unifiedTypeMap & ioObject,
   routine_println_3F_ (GGS_string ("Types : ").add_operation (temp_0.readProperty_mMapEx ().getter_count (SOURCE_FILE ("unified-type-map.galgas4", 146)).getter_string (SOURCE_FILE ("unified-type-map.galgas4", 146)), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 146)).add_operation (GGS_string (" -- "), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 146)).add_operation (temp_1.readProperty_mMap ().getter_count (SOURCE_FILE ("unified-type-map.galgas4", 146)).getter_string (SOURCE_FILE ("unified-type-map.galgas4", 146)), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 146)), inCompiler  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 146)) ;
   }
   const GGS_unifiedTypeMap temp_2 = ioObject ;
-  const GGS_unifiedTypeMap temp_3 = ioObject ;
-  GGS_stringset var_missingTypes_6337 = temp_2.readProperty_mMapEx ().getter_keySet (inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 147)).subtract_operation (temp_3.readProperty_mMap ().getter_keySet (inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 147)), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 147)) ;
-  UpEnumerator_stringset enumerator_6403 (var_missingTypes_6337) ;
-  while (enumerator_6403.hasCurrentObject ()) {
-    {
-    routine_println_3F_ (GGS_string (" - ").add_operation (enumerator_6403.current (HERE), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 149)), inCompiler  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 149)) ;
-    }
-    enumerator_6403.gotoNextObject () ;
-  }
-  const GGS_unifiedTypeMap temp_4 = ioObject ;
-  UpEnumerator_internalTypeMapEx enumerator_6465 (temp_4.readProperty_mMapEx ()) ;
-  while (enumerator_6465.hasCurrentObject ()) {
-    callExtensionMethod_clear ((cPtr_unifiedTypeMapElementClass *) enumerator_6465.current_mElement (HERE).ptr (), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 152)) ;
-    enumerator_6465.gotoNextObject () ;
+  UpEnumerator_internalTypeMapEx enumerator_6473 (temp_2.readProperty_mMapEx ()) ;
+  while (enumerator_6473.hasCurrentObject ()) {
+    callExtensionMethod_clear ((cPtr_unifiedTypeMapElementClass *) enumerator_6473.current_mElement (HERE).ptr (), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 152)) ;
+    enumerator_6473.gotoNextObject () ;
   }
 }
 
@@ -2537,9 +2527,9 @@ GGS_unifiedTypeDefinition cPtr_unifiedTypeMapElementClass::getter_definition (Co
     break ;
   case GGS_typeDefinition::Enumeration::enum_solved:
     {
-      GGS_unifiedTypeDefinition extractedValue_8199_definition_0 ;
-      temp_0.readProperty_mDefinition ().getAssociatedValuesFor_solved (extractedValue_8199_definition_0) ;
-      result = extractedValue_8199_definition_0 ;
+      GGS_unifiedTypeDefinition extractedValue_8207_definition_0 ;
+      temp_0.readProperty_mDefinition ().getAssociatedValuesFor_solved (extractedValue_8207_definition_0) ;
+      result = extractedValue_8207_definition_0 ;
     }
     break ;
   }

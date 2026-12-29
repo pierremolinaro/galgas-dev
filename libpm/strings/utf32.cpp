@@ -157,7 +157,7 @@ bool utf32::isLetter (void) const {
     ok = (0x41 <= mCodePoint) && (mCodePoint <= 0x5A) ;
   }
   if (!ok) {
-    ok = 0xB5 == mCodePoint ;
+    ok = 0xB5 == mCodePoint ; // µ
   }
   if (!ok) {
     ok = (0xC0 <= mCodePoint) && (mCodePoint <= 0xD6) ;
@@ -179,6 +179,62 @@ bool utf32::isLetter (void) const {
   }
   if (!ok) {
     ok = (0x48A <= mCodePoint) && (mCodePoint <= 0x523) ;
+  }
+  return ok ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool utf32::isLowerCaseLetter (void) const {
+  bool ok = (0x61 <= mCodePoint) && (mCodePoint <= 0x7A) ;
+
+  if (!ok) {
+    ok = 0xB5 == mCodePoint ; // µ
+  }
+  if (!ok) {
+    ok = (0xDF <= mCodePoint) && (mCodePoint <= 0xF6) ;
+  }
+  if (!ok) {
+    ok = (0xF8 <= mCodePoint) && (mCodePoint <= 0xFF) ;
+  }
+  if (!ok) {
+    const uint32_t pageIndex = mCodePoint / gNamePageSize ;
+    if (pageIndex <= gLastNamePage) {
+      const uint32_t * page = gNamePages [pageIndex] ;
+      if (page != nullptr) {
+        const uint32_t entry = page [mCodePoint % gNamePageSize] ;
+        if (entry != 0) {
+          const uint32_t category = entry >> 27 ;
+          ok = category == kUnicodeCategory_Ll ;
+        }
+      }
+    }
+  }
+  return ok ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool utf32::isUpperCaseLetter (void) const {
+  bool ok = (0x41 <= mCodePoint) && (mCodePoint <= 0x5A) ;
+  if (!ok) {
+    ok = (0xC0 <= mCodePoint) && (mCodePoint <= 0xD6) ;
+  }
+  if (!ok) {
+    ok = (0xD8 <= mCodePoint) && (mCodePoint <= 0xDE) ;
+  }
+  if (!ok) {
+    const uint32_t pageIndex = mCodePoint / gNamePageSize ;
+    if (pageIndex <= gLastNamePage) {
+      const uint32_t * page = gNamePages [pageIndex] ;
+      if (page != nullptr) {
+        const uint32_t entry = page [mCodePoint % gNamePageSize] ;
+        if (entry != 0) {
+          const uint32_t category = entry >> 27 ;
+          ok = category == kUnicodeCategory_Lu ;
+        }
+      }
+    }
   }
   return ok ;
 }

@@ -299,6 +299,26 @@ bool Lexique::testForChar_isUnicodeLetter (void)  {
 
 //--------------------------------------------------------------------------------------------------
 
+bool Lexique::testForChar_isLowerCaseUnicodeLetter (void)  {
+  const bool ok = mCurrentChar.isLowerCaseLetter () ;
+  if (ok) {
+    advance () ;
+  }
+  return ok ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool Lexique::testForChar_isUpperCaseUnicodeLetter (void)  {
+  const bool ok = mCurrentChar.isUpperCaseLetter () ;
+  if (ok) {
+    advance () ;
+  }
+  return ok ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 bool Lexique::testForInputUTF32String (const std::initializer_list <utf32> & inTestCstring,
                                        const bool inAdvanceOnMatch) {
 //--- Test

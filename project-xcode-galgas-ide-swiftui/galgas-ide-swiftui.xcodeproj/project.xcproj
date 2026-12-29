@@ -960,7 +960,6 @@
                 "galgas4-debug/compile-sources",
               ],
             },
-            { "path": "string_encodings.h" },
             { "path": "String-class.h" },
             {
               "path": "String-class.cpp",

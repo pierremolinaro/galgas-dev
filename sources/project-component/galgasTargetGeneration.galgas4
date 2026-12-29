@@ -647,7 +647,6 @@ proc updateGalgasTargets (?absoluteBuildDir: let @string inAbsoluteBuildDirector
         "String-class-getters.cpp",
         "String-class.cpp",
         "String-class.h",
-        "string_encodings.h",
         "unicode-data.h",
         "utf32.cpp",
         "utf32.h"

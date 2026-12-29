@@ -72,6 +72,8 @@ class utf32 final {
 
 //--- Returns true if unicode letter
   public: bool isLetter (void) const ;
+  public: bool isLowerCaseLetter (void) const ;
+  public: bool isUpperCaseLetter (void) const ;
 
 //--- Returns true if unicode mark
   public: bool isMark (void) const ;
@@ -97,60 +99,6 @@ class utf32 final {
 //--- Returns true if unicode symbol
   public: bool isSymbol (void) const ;
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-//inline bool isUnicodeLetter (const utf32 inUnicodeCharacter) {
-//  return inUnicodeCharacter.isLetter () ;
-//}
-
-//--------------------------------------------------------------------------------------------------
-
-//inline bool isUnicodeMark (const utf32 inUnicodeCharacter) {
-//  return inUnicodeCharacter.isMark () ;
-//}
-
-//--------------------------------------------------------------------------------------------------
-
-//inline bool isUnicodeNumber (const utf32 inUnicodeCharacter)  {
-//  return inUnicodeCharacter.isNumber () ;
-//}
-
-//--------------------------------------------------------------------------------------------------
-
-//inline bool isUnicodeDecimalDigit (const utf32 inUnicodeCharacter)  {
-//  return inUnicodeCharacter.isDecimalDigit () ;
-//}
-
-//--------------------------------------------------------------------------------------------------
-
-//inline bool isUnicodeASCIIHexDigit (const utf32 inUnicodeCharacter)  {
-//  return inUnicodeCharacter.isASCIIHexDigit () ;
-//}
-
-//--------------------------------------------------------------------------------------------------
-
-//inline bool isUnicodeSeparator (const utf32 inUnicodeCharacter) {
-//  return inUnicodeCharacter.isSeparator () ;
-//}
-
-//--------------------------------------------------------------------------------------------------
-
-//inline bool isUnicodeCommand (const utf32 inUnicodeCharacter)  {
-//  return inUnicodeCharacter.isCommand () ;
-//}
-
-//--------------------------------------------------------------------------------------------------
-
-//inline bool isUnicodePunctuation (const utf32 inUnicodeCharacter) {
-//  return inUnicodeCharacter.isPunctuation () ;
-//}
-
-//--------------------------------------------------------------------------------------------------
-
-//inline bool isUnicodeSymbol (const utf32 inUnicodeCharacter)  {
-//  return inUnicodeCharacter.isSymbol () ;
-//}
 
 //--------------------------------------------------------------------------------------------------
 
