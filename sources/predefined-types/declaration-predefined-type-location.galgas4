@@ -1,8 +1,6 @@
 //--------------------------------------------------------------------------------------------------
 //
-//  Generate predefined types
-//
-//  Copyright (C) 2010, ..., 2024 Pierre Molinaro.
+//  Copyright (C) 2010, ..., 2026 Pierre Molinaro.
 //
 //  MIT License
 //
@@ -22,165 +20,281 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-final class @locationPredefinedTypeAST : @predefinedTypeAST {
+private let @lstring LOCATION_TYPE_NAME = "location".nowhere
+
+//--------------------------------------------------------------------------------------------------
+
+final class @locationTypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func getSupportedOperatorFlags () -> @typeFeatures {
-    result = .equatable // | .isComparable
-      | .generateDescriptionGetterDeclaration
+  override proc declareType (?!@unifiedTypeMap ioTypeMap) {
+    !?ioTypeMap.declareNewType (
+      !typeName: LOCATION_TYPE_NAME,
+      !isPredefined: self.isPredefined,
+      !isConcrete: true, // false if abstract class
+      !isFinal: true, // true if not class
+      !typeKind: .valueType,
+      !generateHeaderInSeparateFile: false, // Significant only for classes
+      !headerFileName: "predefined-types",
+      !headerKind: .twoHeaders
+    )
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-//  override func initializers () -> [@initializerDescriptionAST] {
-//    let initializer = [@formalInputParameterAST] [
-//      @("file".nowhere, "string".nowhere, "inFile".nowhere, false, true),
-//      @("start".nowhere, "u32".nowhere, "inStart".nowhere, false, true),
-//      @("length".nowhere, "u32".nowhere, "inLength".nowhere, false, true)
-//    ]
-//    result = [initializer]
-//  }
+  override proc enterDeclarationInGraph
+    (?!@semanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
+    ?!@equatableExtensionMap _ioEquatableExtensionMap,
+    ?!@extensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
+    ?!@extensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
+    ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
+    ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
+    ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
+    let key = @lstring ("@" + LOCATION_TYPE_NAME.string, .nowhere)
+    !?ioSemanticTypePrecedenceGraph.addNode (key, self)
+  }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc getClassFunctionMap (?!@unifiedTypeMap ioUnifiedTypeMap,
-                                      !@classFunctionMap outMap ) {
-    outMap = @()
+  override func keyRepresentation () ->@string {
+    result = "@" + LOCATION_TYPE_NAME
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc enterDeclarationInSemanticContext (?!@equatableExtensionMap _ioEquatableExtensionMap,
+                                   @extensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
+                                   @extensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
+                                   @extensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
+                                   @extensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
+                                   ?!@unifiedTypeMap ioTypeMap,
+                                   ?!@semanticContext ioSemanticContext) {
+  //--- Class func map
+    var @classFunctionMap classFunctionMap = @()
     enterClassFunctionWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?classFunctionMap,
+      !?ioTypeMap,
       !name:"nowhere",
       !resultTypeName:"location",
       !hasLexiqueArg:false
     )
     enterClassFunctionWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?classFunctionMap,
+      !?ioTypeMap,
       !name:"here",
       !resultTypeName:"location",
       !hasLexiqueArg:true
     )
     enterClassFunctionWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?classFunctionMap,
+      !?ioTypeMap,
       !name: "next",
       !resultTypeName: "location",
       !hasLexiqueArg: true
     )
     enterClassFunctionWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?classFunctionMap,
+      !?ioTypeMap,
       !name: "separator",
       !resultTypeName: "location",
       !hasLexiqueArg: true
     )
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  override proc getGetterMap (?!@unifiedTypeMap ioUnifiedTypeMap,
-                               !@getterMap outMap ) {
-    commonGetterMapForAllTypes (!?ioUnifiedTypeMap, ?outMap)
+  //--- Features
+    let features = @typeFeatures.equatable
+      | .generateDescriptionGetterDeclaration
+  //--- Getter map
+    commonGetterMapForAllTypes (!?ioTypeMap, ?var getterMap)
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "startLocationString",
       !returnedTypeName:"string",
       !hasCompilerArgument:true
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "endLocationString",
       !returnedTypeName:"string",
       !hasCompilerArgument:true
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "startLocationIndex",
       !returnedTypeName:"u32",
       !hasCompilerArgument:true
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "endLocationIndex",
       !returnedTypeName:"u32",
       !hasCompilerArgument:true
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "file",
       !returnedTypeName:"string",
       !hasCompilerArgument:true
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "startLine",
       !returnedTypeName:"u32",
       !hasCompilerArgument:true
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "endLine",
       !returnedTypeName:"u32",
       !hasCompilerArgument:true
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "startColumn",
       !returnedTypeName:"u32",
       !hasCompilerArgument:true
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "endColumn",
       !returnedTypeName:"u32",
       !hasCompilerArgument:true
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "isNowhere",
       !returnedTypeName:"bool",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "union",
       !argSelector: "", !argType: "location", !argName: "inOtherLocation",
       !returnedTypeName: "location",
       !hasCompilerArgument: true
     )
     enterBaseGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "advancing",
       !argSelector: "by", !argType: "u32", !argName: "inAmount",
       !returnedTypeName: "location",
       !hasCompilerArgument: false
     )
     enterBaseGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "setting",
       !argSelector: "length", !argType: "u32", !argName: "inLength",
       !returnedTypeName: "location",
       !hasCompilerArgument: false
     )
+  //--- Class Method map
+    let @classMethodMap classMethodMap = @()
+  //--- Setter Map
+    var @setterMap setterMap = @()
+  //--- Instance method map
+    var @instanceMethodMap instanceMethodMap = @()
+  //--- Initializer map
+    var @initializerMap initializerMap = @()
+  //--- Add extensions
+    addExtensions (
+      inExtensionInitializerMapForBuildingContext,
+      inExtensionMethodMapForBuildingContext,
+      inExtensionGetterMapForBuildingContext,
+      inExtensionSetterMapForBuildingContext,
+      !?ioSemanticContext,
+      !?ioTypeMap,
+      LOCATION_TYPE_NAME,
+      !isClass: false,
+      !?initializerMap,
+      !?getterMap,
+      !?setterMap,
+      !?instanceMethodMap,
+      !acceptSetters: true
+    )
+  //--- Enter type in type map
+    let typeDefinition = @unifiedTypeDefinition (
+      !typeName: LOCATION_TYPE_NAME,
+      !isPredefined: self.isPredefined,
+      !isConcrete: true,
+      !isFinal: true,
+      !superType: .null,
+      !typeKind: .valueType,
+      !enumConstantMap: @(),
+      !supportArrayLiteral: false,
+      !allTypedPropertyList: @(),
+      !propertyMap: @(),
+      !currentTypedPropertyList: @(),
+      !initializerMap: initializerMap,
+      !classFunctionMap: classFunctionMap,
+      !getterMap: getterMap,
+      !setterMap: setterMap,
+      !instanceMethodMap: instanceMethodMap,
+      !classMethodMap: classMethodMap,
+      !unwrappedType: .null,
+      !readSubscriptMap: @(),
+      !writeSubscriptMap: @(),
+      !enumerationDescriptorList: @(),
+      !features: features,
+      !generateHeaderInSeparateFile: false,
+      !typeForEnumeratedElement: .null,
+      !headerFileName: "predefined-types",
+      !headerKind: .twoHeaders
+    )
+    !?ioTypeMap.insertType (typeDefinition.typeName, typeDefinition)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func cppDeclarationString () -> @string {
+  override proc semanticAnalysis (?![@lstring] ioUsefulnessRootEntities,
+                                  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
+                                  let @string _inProductDirectory,
+                                  let @semanticContext _inSemanticContext,
+                                  ?!@unifiedTypeMap ioTypeMap,
+                                  let @predefinedTypes _inPredefinedTypes,
+                                  ?![@semanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
+   let selfType = ioTypeMap.typeMapEntryForLKey (LOCATION_TYPE_NAME)
+  //--- Useful entities graph
+    let nameForUsefulness = typeNameForUsefulEntitiesGraph (LOCATION_TYPE_NAME)
+    !?ioUsefulEntitiesGraph.addNode (nameForUsefulness, nameForUsefulness)
+    ioUsefulnessRootEntities ++= nameForUsefulness
+  //--- Useful entities graph for initializers
+    for initializer in selfType.definition.initializerMap do
+      let initializerNameForUsefulness = initializerNameForUsefulEntitiesGraph (
+        LOCATION_TYPE_NAME,
+        initializer.mArgumentTypeList.initializerSignature
+      )
+      !?ioUsefulEntitiesGraph.addNode (initializerNameForUsefulness, initializerNameForUsefulness)
+      ioUsefulnessRootEntities ++= initializerNameForUsefulness
+    end
+  //---
+    ioSemanticDeclarationListForGeneration ++= @primitiveTypeForGeneration (
+      !infoMessage: "Predefined type " + LOCATION_TYPE_NAME,
+      selfType,
+      LOCATION_TYPE_NAME,
+      locationCppDeclarationString (),
+      !isPackage: false
+    )
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
+
+//--------------------------------------------------------------------------------------------------
+
+private func locationCppDeclarationString () -> @string {
     result = """
 //--------------------------------------------------------------------------------------------------
 //   @location type
@@ -221,9 +335,4 @@ class GGS_location {
 """
   }
 
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-}
-
 //--------------------------------------------------------------------------------------------------
-

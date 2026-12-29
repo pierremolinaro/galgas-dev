@@ -6664,31 +6664,28 @@ void callExtensionMethod_semanticAnalysis (class cPtr_semanticDeclarationAST * i
                                            COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @predefinedTypeAST reference class
+// Phase 1: @s_33__32_TypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_predefinedTypeAST : public GGS_semanticDeclarationAST {
+class GGS_s_33__32_TypeDeclarationAST : public GGS_semanticDeclarationAST {
 //--------------------------------- Default constructor
-  public: GGS_predefinedTypeAST (void) ;
+  public: GGS_s_33__32_TypeDeclarationAST (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_predefinedTypeAST (const class cPtr_predefinedTypeAST * inSourcePtr) ;
+  public: GGS_s_33__32_TypeDeclarationAST (const class cPtr_s_33__32_TypeDeclarationAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-  public: class GGS_string readProperty_mPredefinedTypeName (void) const ;
-
 
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_predefinedTypeAST init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
-                                                                 const class GGS_string & inOperand1,
-                                                                 Compiler * inCompiler
-                                                                 COMMA_LOCATION_ARGS) ;
+  public: static GGS_s_33__32_TypeDeclarationAST init_21_isPredefined (const class GGS_bool & inOperand0,
+                                                                       Compiler * inCompiler
+                                                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_predefinedTypeAST & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_s_33__32_TypeDeclarationAST & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -6705,34 +6702,22 @@ class GGS_predefinedTypeAST : public GGS_semanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @predefinedTypeAST class
+// Phase 2: pointer class for @s32TypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_predefinedTypeAST : public cPtr_semanticDeclarationAST {
+class cPtr_s_33__32_TypeDeclarationAST : public cPtr_semanticDeclarationAST {
 
 //--------------------------------- Initializers
-  public: void predefinedTypeAST_init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
-                                                           const class GGS_string & inOperand1,
-                                                           Compiler * inCompiler) ;
+  public: void s_33__32_TypeDeclarationAST_init_21_isPredefined (const class GGS_bool & inOperand0,
+                                                                 Compiler * inCompiler) ;
 
-
-//--- Extension func cppDeclarationString
-  public: virtual class GGS_string getter_cppDeclarationString (Compiler * COMMA_LOCATION_ARGS) const = 0 ;
-
-//--- Extension func getSupportedOperatorFlags
-  public: virtual class GGS_typeFeatures getter_getSupportedOperatorFlags (Compiler * COMMA_LOCATION_ARGS) const ;
-
-//--- Extension func initializers
-  public: virtual class GGS__5B_initializerDescriptionAST_5D_ getter_initializers (Compiler * COMMA_LOCATION_ARGS) const ;
 
 //--- Extension func keyRepresentation
   public: virtual class GGS_string getter_keyRepresentation (Compiler * COMMA_LOCATION_ARGS) const override ;
 
-//--- Extension func supportsCollectionValue
-  public: virtual class GGS_bool getter_supportsCollectionValue (Compiler * COMMA_LOCATION_ARGS) const ;
-
-//--- Extension func typeKind
-  public: virtual class GGS_typeKindEnum getter_typeKind (Compiler * COMMA_LOCATION_ARGS) const ;
+//--- Extension proc declareType
+  public: virtual void method_declareType (class GGS_unifiedTypeMap & arg__ioTypeMap,
+           Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc enterDeclarationInGraph
   public: virtual void method_enterDeclarationInGraph (class GGS_semanticTypePrecedenceGraph & arg_ioSemanticTypePrecedenceGraph,
@@ -6754,36 +6739,114 @@ class cPtr_predefinedTypeAST : public cPtr_semanticDeclarationAST {
            class GGS_semanticContext & arg__ioSemanticContext,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
-//--- Extension proc getClassFunctionMap
-  public: virtual void method_getClassFunctionMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_classFunctionMap & arg_outClassFunctionMap,
-           Compiler * COMMA_LOCATION_ARGS) ;
+//--- Extension proc semanticAnalysis
+  public: virtual void method_semanticAnalysis (class GGS__5B_lstring_5D_ & arg_ioUsefulnessRootEntities,
+           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_string arg_inProductDirectory,
+           const class GGS_semanticContext arg__inSemanticContext,
+           class GGS_unifiedTypeMap & arg__ioTypeMap,
+           const class GGS_predefinedTypes arg__inPredefinedTypes,
+           class GGS__5B_semanticDeclarationForGeneration_5D_ & arg__ioSemanticDeclarationListForGeneration,
+           Compiler * COMMA_LOCATION_ARGS) override ;
 
-//--- Extension proc getClassMethodMap
-  public: virtual void method_getClassMethodMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_classMethodMap & arg_outClassMethodMap,
-           Compiler * COMMA_LOCATION_ARGS) ;
 
-//--- Extension proc getEnumerationList
-  public: virtual void method_getEnumerationList (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS__5B_enumerationDescriptor_5D_ & arg_outEnumerationList,
-           class GGS_string & arg_outEnumeratedType,
-           Compiler * COMMA_LOCATION_ARGS) ;
+//--- Properties
 
-//--- Extension proc getGetterMap
-  public: virtual void method_getGetterMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_getterMap & arg_outGetterMap,
-           Compiler * COMMA_LOCATION_ARGS) ;
 
-//--- Extension proc getInstanceMethodMap
-  public: virtual void method_getInstanceMethodMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_instanceMethodMap & arg_outInstanceMethodMap,
-           Compiler * COMMA_LOCATION_ARGS) ;
+//--- Default constructor
+  public: cPtr_s_33__32_TypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
-//--- Extension proc getSetterMap
-  public: virtual void method_getSetterMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_setterMap & arg_outSetterMap,
-           Compiler * COMMA_LOCATION_ARGS) ;
+//--- Constructor
+  public: cPtr_s_33__32_TypeDeclarationAST (const GGS_bool & in_isPredefined,
+                                            Compiler * inCompiler
+                                            COMMA_LOCATION_ARGS) ;
+
+//--- Duplication
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+
+//--- Description
+  public: virtual const char * internalDescription (void) const override { return "@s32TypeDeclarationAST" ; }
+
+
+
+} ;
+
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @u_38_TypeDeclarationAST reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_u_38_TypeDeclarationAST : public GGS_semanticDeclarationAST {
+//--------------------------------- Default constructor
+  public: GGS_u_38_TypeDeclarationAST (void) ;
+
+//--------------------------------- Constructor from pointer
+  public: GGS_u_38_TypeDeclarationAST (const class cPtr_u_38_TypeDeclarationAST * inSourcePtr) ;
+
+//--------------------------------- Property access
+
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_u_38_TypeDeclarationAST init_21_isPredefined (const class GGS_bool & inOperand0,
+                                                                   Compiler * inCompiler
+                                                                   COMMA_LOCATION_ARGS) ;
+
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_u_38_TypeDeclarationAST & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 2: pointer class for @u8TypeDeclarationAST class
+//--------------------------------------------------------------------------------------------------
+
+class cPtr_u_38_TypeDeclarationAST : public cPtr_semanticDeclarationAST {
+
+//--------------------------------- Initializers
+  public: void u_38_TypeDeclarationAST_init_21_isPredefined (const class GGS_bool & inOperand0,
+                                                             Compiler * inCompiler) ;
+
+
+//--- Extension func keyRepresentation
+  public: virtual class GGS_string getter_keyRepresentation (Compiler * COMMA_LOCATION_ARGS) const override ;
+
+//--- Extension proc declareType
+  public: virtual void method_declareType (class GGS_unifiedTypeMap & arg__ioTypeMap,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc enterDeclarationInGraph
+  public: virtual void method_enterDeclarationInGraph (class GGS_semanticTypePrecedenceGraph & arg_ioSemanticTypePrecedenceGraph,
+           class GGS_equatableExtensionMap & arg_ioEquatableExtensionMap,
+           class GGS_extensionInitializerForBuildingContext & arg_ioExtensionInitializerForBuildingContext,
+           class GGS_extensionMethodMapForBuildingContext & arg_ioExtensionMethodMapForBuildingContext,
+           class GGS_extensionGetterMapForBuildingContext & arg_ioExtensionGetterMapForBuildingContext,
+           class GGS_extensionSetterMapForBuildingContext & arg_ioExtensionSetterMapForBuildingContext,
+           class GGS__5B_semanticDeclarationAST_5D_ & arg_ioExtensionOverrideDefinitionList,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc enterDeclarationInSemanticContext
+  public: virtual void method_enterDeclarationInSemanticContext (class GGS_equatableExtensionMap & arg__ioEquatableExtensionMap,
+           const class GGS_extensionInitializerForBuildingContext arg__inExtensionInitializerMapForBuildingContext,
+           const class GGS_extensionMethodMapForBuildingContext arg__inExtensionMethodMapForBuildingContext,
+           const class GGS_extensionGetterMapForBuildingContext arg__inExtensionGetterMapForBuildingContext,
+           const class GGS_extensionSetterMapForBuildingContext arg__inExtensionSetterMapForBuildingContext,
+           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_semanticContext & arg__ioSemanticContext,
+           Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc semanticAnalysis
   public: virtual void method_semanticAnalysis (class GGS__5B_lstring_5D_ & arg_ioUsefulnessRootEntities,
@@ -6797,456 +6860,21 @@ class cPtr_predefinedTypeAST : public cPtr_semanticDeclarationAST {
 
 
 //--- Properties
-  public: GGS_string mProperty_mPredefinedTypeName ;
 
 
 //--- Default constructor
-  public: cPtr_predefinedTypeAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_u_38_TypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_predefinedTypeAST (const GGS_bool & in_isPredefined,
-                                  const GGS_string & in_mPredefinedTypeName,
-                                  Compiler * inCompiler
-                                  COMMA_LOCATION_ARGS) ;
-
-
-
-} ;
-
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @u_38_PredefinedTypeAST reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_u_38_PredefinedTypeAST : public GGS_predefinedTypeAST {
-//--------------------------------- Default constructor
-  public: GGS_u_38_PredefinedTypeAST (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_u_38_PredefinedTypeAST (const class cPtr_u_38_PredefinedTypeAST * inSourcePtr) ;
-
-//--------------------------------- Property access
-
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_u_38_PredefinedTypeAST init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
-                                                                      const class GGS_string & inOperand1,
-                                                                      Compiler * inCompiler
-                                                                      COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_u_38_PredefinedTypeAST & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subcripts
-
-
-//--------------------------------- Write subcripts
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @u8PredefinedTypeAST class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_u_38_PredefinedTypeAST : public cPtr_predefinedTypeAST {
-
-//--------------------------------- Initializers
-  public: void u_38_PredefinedTypeAST_init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
-                                                                const class GGS_string & inOperand1,
-                                                                Compiler * inCompiler) ;
-
-
-//--- Extension func cppDeclarationString
-  public: virtual class GGS_string getter_cppDeclarationString (Compiler * COMMA_LOCATION_ARGS) const override ;
-
-//--- Extension func getSupportedOperatorFlags
-  public: virtual class GGS_typeFeatures getter_getSupportedOperatorFlags (Compiler * COMMA_LOCATION_ARGS) const override ;
-
-//--- Extension proc getClassFunctionMap
-  public: virtual void method_getClassFunctionMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_classFunctionMap & arg_outClassFunctionMap,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc getClassMethodMap
-  public: virtual void method_getClassMethodMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_classMethodMap & arg_outClassMethodMap,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc getGetterMap
-  public: virtual void method_getGetterMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_getterMap & arg_outGetterMap,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-
-//--- Properties
-
-
-//--- Default constructor
-  public: cPtr_u_38_PredefinedTypeAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_u_38_PredefinedTypeAST (const GGS_bool & in_isPredefined,
-                                       const GGS_string & in_mPredefinedTypeName,
-                                       Compiler * inCompiler
-                                       COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Description
-  public: virtual const char * internalDescription (void) const override { return "@u8PredefinedTypeAST" ; }
-
-
-
-} ;
-
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: [initializerDescriptionAST] array
-//--------------------------------------------------------------------------------------------------
-
-class DownEnumerator__5B_initializerDescriptionAST_5D_ final {
-//--- Constructor
-  public: DownEnumerator__5B_initializerDescriptionAST_5D_ (const class GGS__5B_initializerDescriptionAST_5D_ & inOperand) ;
-
-//--- No copy
-  private: DownEnumerator__5B_initializerDescriptionAST_5D_ (const DownEnumerator__5B_initializerDescriptionAST_5D_ &) = delete ;
-  private: DownEnumerator__5B_initializerDescriptionAST_5D_ & operator = (const DownEnumerator__5B_initializerDescriptionAST_5D_ &) = delete ;
-
-//---
-  public: inline bool hasCurrentObject (void) const { return mCurrent >= 0 ; }
-
-//---
-  public: inline void gotoNextObject (void) { mCurrent -= 1 ; }
-  public: inline int32_t index (void) { return mCurrent ; }
-
-//--- Current element access
-  public: class GGS_initializerDescriptionAST current (LOCATION_ARGS) const ;
-
-//---- Properties
-  private: const GenericArray <GGS_initializerDescriptionAST> mSharedArray ;
-  private: int32_t mCurrent ;
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-class UpEnumerator__5B_initializerDescriptionAST_5D_ final {
-//--- Constructor
-  public: UpEnumerator__5B_initializerDescriptionAST_5D_ (const class GGS__5B_initializerDescriptionAST_5D_ & inOperand) ;
-
-//--- No copy
-  private: UpEnumerator__5B_initializerDescriptionAST_5D_ (const UpEnumerator__5B_initializerDescriptionAST_5D_ &) = delete ;
-  private: UpEnumerator__5B_initializerDescriptionAST_5D_ & operator = (const UpEnumerator__5B_initializerDescriptionAST_5D_ &) = delete ;
-
-//---
-  public: inline bool hasCurrentObject (void) const { return mCurrent < mSharedArray.count () ; }
-
-//---
-  public: inline void gotoNextObject (void) { mCurrent += 1 ; }
-
-//---
-  public: inline void rewind (void) { mCurrent = 0 ; }
-  public: inline int32_t index (void) { return mCurrent ; }
-
-//--- Current element access
-  public: class GGS_initializerDescriptionAST current (LOCATION_ARGS) const ;
-
-//---- Properties
-  private: const GenericArray <GGS_initializerDescriptionAST> mSharedArray ;
-  private: int32_t mCurrent ;
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-class GGS__5B_initializerDescriptionAST_5D_ final {
-//--------------------------------- Private property
-  private: GenericArray <GGS_initializerDescriptionAST> mSharedArray ;
-  private: bool mIsValid ;
-
-//--------------------------------- Default constructor
-  public: GGS__5B_initializerDescriptionAST_5D_ (void) ;
-
-//--------------------------------- Handle copy
-  public: GGS__5B_initializerDescriptionAST_5D_ (const GGS__5B_initializerDescriptionAST_5D_ & inSource) ;
-  public: GGS__5B_initializerDescriptionAST_5D_ & operator = (const GGS__5B_initializerDescriptionAST_5D_ & inSource) ;
-
-//--------------------------------- Friends
- friend class UpEnumerator__5B_initializerDescriptionAST_5D_ ;
- friend class DownEnumerator__5B_initializerDescriptionAST_5D_ ;
-
-//--------------------------------- Direct access
-  public: void removeAll (void) ;
-  public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
-
-//--- Methods that every type should implement
-  public: bool isValid (void) const { return mIsValid ; }
-
-  public: void drop (void) ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS__5B_initializerDescriptionAST_5D_ init (LOCATION_ARGS) ;
-
-//--------------------------------- += operator
-  public: void plusAssignOperation (const GGS__5B_initializerDescriptionAST_5D_ inOperand,
-                                    Compiler * inCompiler
-                                    COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- ++= operator
-  public: void plusPlusAssignOperation (const GGS_initializerDescriptionAST & inOperand
+  public: cPtr_u_38_TypeDeclarationAST (const GGS_bool & in_isPredefined,
+                                        Compiler * inCompiler
                                         COMMA_LOCATION_ARGS) ;
-//--------------------------------- + operator
-  public: GGS__5B_initializerDescriptionAST_5D_ add_operation (const GGS__5B_initializerDescriptionAST_5D_ & inOperand,
-                                                               Compiler * inCompiler
-                                                               COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- 'description' getter
-  public: GGS_string getter_description (LOCATION_ARGS) const ;
-
-
-//--------------------------------- Setters
-  public: void setter_append (class GGS_initializerDescriptionAST constinArgument0,
-                              Compiler * inCompiler
-                              COMMA_LOCATION_ARGS) ;
-
-  public: void setter_insert (class GGS_initializerDescriptionAST constinArgument0,
-                              class GGS_u_33__32_ constinArgument1,
-                              Compiler * inCompiler
-                              COMMA_LOCATION_ARGS) ;
-
-  public: void setter_remove (class GGS_initializerDescriptionAST & outArgument0,
-                              class GGS_u_33__32_ constinArgument1,
-                              Compiler * inCompiler
-                              COMMA_LOCATION_ARGS) ;
-
-  public: void setter_removeAll (Compiler * inCompiler
-                                 COMMA_LOCATION_ARGS) ;
-
-  public: void setter_removeFirst (class GGS_initializerDescriptionAST & outArgument0,
-                                   Compiler * inCompiler
-                                   COMMA_LOCATION_ARGS) ;
-
-  public: void setter_removeLast (class GGS_initializerDescriptionAST & outArgument0,
-                                  Compiler * inCompiler
-                                  COMMA_LOCATION_ARGS) ;
-
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
-
-  public: class GGS_initializerDescriptionAST getter_first (Compiler * inCompiler
-                                                            COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_initializerDescriptionAST getter_last (Compiler * inCompiler
-                                                           COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS__5B_initializerDescriptionAST_5D_ getter_removingFirst (const class GGS_u_33__32_ & constinOperand0,
-                                                                            Compiler * inCompiler
-                                                                            COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS__5B_initializerDescriptionAST_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
-                                                                           Compiler * inCompiler
-                                                                           COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS__5B_initializerDescriptionAST_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
-                                                                      const class GGS_u_33__32_ & constinOperand1,
-                                                                      Compiler * inCompiler
-                                                                      COMMA_LOCATION_ARGS) const ;
-
-
-//--------------------------------- Read subcripts
-  public: class GGS_initializerDescriptionAST readSubscript__3F_ (const class GGS_u_33__32_ & in0,
-                                                                  Compiler * inCompiler
-                                                                  COMMA_LOCATION_ARGS) const ;
-
-
-
-//--------------------------------- Write subcripts
-  public: void writeSubscript__3F_ (const class GGS_u_33__32_ in0,
-                                    const class GGS_initializerDescriptionAST inValue,
-                                    Compiler * inCompiler
-                                    COMMA_LOCATION_ARGS) ;
-
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @initializerDescriptionAST struct
-//--------------------------------------------------------------------------------------------------
-
-class GGS_initializerDescriptionAST final {
-//--------------------------------- Properties
-  public: GGS__5B_formalInputParameterAST_5D_ mProperty_args ;
-  public: inline GGS__5B_formalInputParameterAST_5D_ readProperty_args (void) const {
-    return mProperty_args ;
-  }
-
-  public: GGS_bool mProperty_hasCompilerArg ;
-  public: inline GGS_bool readProperty_hasCompilerArg (void) const {
-    return mProperty_hasCompilerArg ;
-  }
-
-//--------------------------------- Accessors
-  public: bool isValid (void) const ;
-  public: void drop (void) ;
-
-//--------------------------------- Default constructor
-  public: GGS_initializerDescriptionAST (void) ;
-
-//--------------------------------- Property setters
-  public: inline void setter_setArgs (const GGS__5B_formalInputParameterAST_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_args = inValue ;
-  }
-
-  public: inline void setter_setHasCompilerArg (const GGS_bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_hasCompilerArg = inValue ;
-  }
-
-//--------------------------------- Set initialized properties
-  private: void setInitializedProperties (Compiler * inCompiler) ;
-
-//--------------------------------- Native constructor
-  public: GGS_initializerDescriptionAST (const GGS__5B_formalInputParameterAST_5D_ & in_args,
-                                         const GGS_bool & in_hasCompilerArg) ;
-
-//--------------------------------- Copy constructor
-  public: GGS_initializerDescriptionAST (const GGS_initializerDescriptionAST & inSource) ;
-
-//--------------------------------- Assignment operator
-  public: GGS_initializerDescriptionAST & operator = (const GGS_initializerDescriptionAST & inSource) ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_initializerDescriptionAST init_21_args_21_hasCompilerArg (const class GGS__5B_formalInputParameterAST_5D_ & inOperand0,
-                                                                               const class GGS_bool & inOperand1,
-                                                                               Compiler * inCompiler
-                                                                               COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- 'description' getter
-  public: GGS_string getter_description (LOCATION_ARGS) const ;
-
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subcripts
-
-
-//--------------------------------- Write subcripts
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @binarysetPredefinedTypeAST reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_binarysetPredefinedTypeAST : public GGS_predefinedTypeAST {
-//--------------------------------- Default constructor
-  public: GGS_binarysetPredefinedTypeAST (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_binarysetPredefinedTypeAST (const class cPtr_binarysetPredefinedTypeAST * inSourcePtr) ;
-
-//--------------------------------- Property access
-
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_binarysetPredefinedTypeAST init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
-                                                                          const class GGS_string & inOperand1,
-                                                                          Compiler * inCompiler
-                                                                          COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_binarysetPredefinedTypeAST & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subcripts
-
-
-//--------------------------------- Write subcripts
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @binarysetPredefinedTypeAST class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_binarysetPredefinedTypeAST : public cPtr_predefinedTypeAST {
-
-//--------------------------------- Initializers
-  public: void binarysetPredefinedTypeAST_init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
-                                                                    const class GGS_string & inOperand1,
-                                                                    Compiler * inCompiler) ;
-
-
-//--- Extension func cppDeclarationString
-  public: virtual class GGS_string getter_cppDeclarationString (Compiler * COMMA_LOCATION_ARGS) const override ;
-
-//--- Extension func getSupportedOperatorFlags
-  public: virtual class GGS_typeFeatures getter_getSupportedOperatorFlags (Compiler * COMMA_LOCATION_ARGS) const override ;
-
-//--- Extension func initializers
-  public: virtual class GGS__5B_initializerDescriptionAST_5D_ getter_initializers (Compiler * COMMA_LOCATION_ARGS) const override ;
-
-//--- Extension proc getClassFunctionMap
-  public: virtual void method_getClassFunctionMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_classFunctionMap & arg_outClassFunctionMap,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc getClassMethodMap
-  public: virtual void method_getClassMethodMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_classMethodMap & arg_outClassMethodMap,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc getGetterMap
-  public: virtual void method_getGetterMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_getterMap & arg_outGetterMap,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-
-//--- Properties
-
-
-//--- Default constructor
-  public: cPtr_binarysetPredefinedTypeAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_binarysetPredefinedTypeAST (const GGS_bool & in_isPredefined,
-                                           const GGS_string & in_mPredefinedTypeName,
-                                           Compiler * inCompiler
-                                           COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@binarysetPredefinedTypeAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@u8TypeDeclarationAST" ; }
 
 
 
@@ -7254,15 +6882,15 @@ class cPtr_binarysetPredefinedTypeAST : public cPtr_predefinedTypeAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @timerPredefinedTypeAST reference class
+// Phase 1: @binarysetTypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_timerPredefinedTypeAST : public GGS_predefinedTypeAST {
+class GGS_binarysetTypeDeclarationAST : public GGS_semanticDeclarationAST {
 //--------------------------------- Default constructor
-  public: GGS_timerPredefinedTypeAST (void) ;
+  public: GGS_binarysetTypeDeclarationAST (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_timerPredefinedTypeAST (const class cPtr_timerPredefinedTypeAST * inSourcePtr) ;
+  public: GGS_binarysetTypeDeclarationAST (const class cPtr_binarysetTypeDeclarationAST * inSourcePtr) ;
 
 //--------------------------------- Property access
 
@@ -7270,112 +6898,12 @@ class GGS_timerPredefinedTypeAST : public GGS_predefinedTypeAST {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_timerPredefinedTypeAST init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
-                                                                      const class GGS_string & inOperand1,
-                                                                      Compiler * inCompiler
-                                                                      COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_timerPredefinedTypeAST & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subcripts
-
-
-//--------------------------------- Write subcripts
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @timerPredefinedTypeAST class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_timerPredefinedTypeAST : public cPtr_predefinedTypeAST {
-
-//--------------------------------- Initializers
-  public: void timerPredefinedTypeAST_init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
-                                                                const class GGS_string & inOperand1,
-                                                                Compiler * inCompiler) ;
-
-
-//--- Extension func cppDeclarationString
-  public: virtual class GGS_string getter_cppDeclarationString (Compiler * COMMA_LOCATION_ARGS) const override ;
-
-//--- Extension func getSupportedOperatorFlags
-  public: virtual class GGS_typeFeatures getter_getSupportedOperatorFlags (Compiler * COMMA_LOCATION_ARGS) const override ;
-
-//--- Extension func initializers
-  public: virtual class GGS__5B_initializerDescriptionAST_5D_ getter_initializers (Compiler * COMMA_LOCATION_ARGS) const override ;
-
-//--- Extension proc getClassFunctionMap
-  public: virtual void method_getClassFunctionMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_classFunctionMap & arg_outClassFunctionMap,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc getGetterMap
-  public: virtual void method_getGetterMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_getterMap & arg_outGetterMap,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc getSetterMap
-  public: virtual void method_getSetterMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_setterMap & arg_outSetterMap,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-
-//--- Properties
-
-
-//--- Default constructor
-  public: cPtr_timerPredefinedTypeAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_timerPredefinedTypeAST (const GGS_bool & in_isPredefined,
-                                       const GGS_string & in_mPredefinedTypeName,
-                                       Compiler * inCompiler
-                                       COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Description
-  public: virtual const char * internalDescription (void) const override { return "@timerPredefinedTypeAST" ; }
-
-
-
-} ;
-
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @stringPredefinedTypeAST reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_stringPredefinedTypeAST : public GGS_predefinedTypeAST {
-//--------------------------------- Default constructor
-  public: GGS_stringPredefinedTypeAST (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_stringPredefinedTypeAST (const class cPtr_stringPredefinedTypeAST * inSourcePtr) ;
-
-//--------------------------------- Property access
-
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_stringPredefinedTypeAST init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
-                                                                       const class GGS_string & inOperand1,
+  public: static GGS_binarysetTypeDeclarationAST init_21_isPredefined (const class GGS_bool & inOperand0,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_stringPredefinedTypeAST & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_binarysetTypeDeclarationAST & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -7392,53 +6920,273 @@ class GGS_stringPredefinedTypeAST : public GGS_predefinedTypeAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @stringPredefinedTypeAST class
+// Phase 2: pointer class for @binarysetTypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_stringPredefinedTypeAST : public cPtr_predefinedTypeAST {
+class cPtr_binarysetTypeDeclarationAST : public cPtr_semanticDeclarationAST {
 
 //--------------------------------- Initializers
-  public: void stringPredefinedTypeAST_init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
-                                                                 const class GGS_string & inOperand1,
+  public: void binarysetTypeDeclarationAST_init_21_isPredefined (const class GGS_bool & inOperand0,
                                                                  Compiler * inCompiler) ;
 
 
-//--- Extension func cppDeclarationString
-  public: virtual class GGS_string getter_cppDeclarationString (Compiler * COMMA_LOCATION_ARGS) const override ;
+//--- Extension func keyRepresentation
+  public: virtual class GGS_string getter_keyRepresentation (Compiler * COMMA_LOCATION_ARGS) const override ;
 
-//--- Extension func getSupportedOperatorFlags
-  public: virtual class GGS_typeFeatures getter_getSupportedOperatorFlags (Compiler * COMMA_LOCATION_ARGS) const override ;
+//--- Extension proc declareType
+  public: virtual void method_declareType (class GGS_unifiedTypeMap & arg__ioTypeMap,
+           Compiler * COMMA_LOCATION_ARGS) override ;
 
-//--- Extension func initializers
-  public: virtual class GGS__5B_initializerDescriptionAST_5D_ getter_initializers (Compiler * COMMA_LOCATION_ARGS) const override ;
+//--- Extension proc enterDeclarationInGraph
+  public: virtual void method_enterDeclarationInGraph (class GGS_semanticTypePrecedenceGraph & arg_ioSemanticTypePrecedenceGraph,
+           class GGS_equatableExtensionMap & arg_ioEquatableExtensionMap,
+           class GGS_extensionInitializerForBuildingContext & arg_ioExtensionInitializerForBuildingContext,
+           class GGS_extensionMethodMapForBuildingContext & arg_ioExtensionMethodMapForBuildingContext,
+           class GGS_extensionGetterMapForBuildingContext & arg_ioExtensionGetterMapForBuildingContext,
+           class GGS_extensionSetterMapForBuildingContext & arg_ioExtensionSetterMapForBuildingContext,
+           class GGS__5B_semanticDeclarationAST_5D_ & arg_ioExtensionOverrideDefinitionList,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc enterDeclarationInSemanticContext
+  public: virtual void method_enterDeclarationInSemanticContext (class GGS_equatableExtensionMap & arg__ioEquatableExtensionMap,
+           const class GGS_extensionInitializerForBuildingContext arg__inExtensionInitializerMapForBuildingContext,
+           const class GGS_extensionMethodMapForBuildingContext arg__inExtensionMethodMapForBuildingContext,
+           const class GGS_extensionGetterMapForBuildingContext arg__inExtensionGetterMapForBuildingContext,
+           const class GGS_extensionSetterMapForBuildingContext arg__inExtensionSetterMapForBuildingContext,
+           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_semanticContext & arg__ioSemanticContext,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc semanticAnalysis
+  public: virtual void method_semanticAnalysis (class GGS__5B_lstring_5D_ & arg_ioUsefulnessRootEntities,
+           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_string arg_inProductDirectory,
+           const class GGS_semanticContext arg__inSemanticContext,
+           class GGS_unifiedTypeMap & arg__ioTypeMap,
+           const class GGS_predefinedTypes arg__inPredefinedTypes,
+           class GGS__5B_semanticDeclarationForGeneration_5D_ & arg__ioSemanticDeclarationListForGeneration,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+
+//--- Properties
+
+
+//--- Default constructor
+  public: cPtr_binarysetTypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+
+//--- Constructor
+  public: cPtr_binarysetTypeDeclarationAST (const GGS_bool & in_isPredefined,
+                                            Compiler * inCompiler
+                                            COMMA_LOCATION_ARGS) ;
+
+//--- Duplication
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+
+//--- Description
+  public: virtual const char * internalDescription (void) const override { return "@binarysetTypeDeclarationAST" ; }
+
+
+
+} ;
+
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @timerTypeDeclarationAST reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_timerTypeDeclarationAST : public GGS_semanticDeclarationAST {
+//--------------------------------- Default constructor
+  public: GGS_timerTypeDeclarationAST (void) ;
+
+//--------------------------------- Constructor from pointer
+  public: GGS_timerTypeDeclarationAST (const class cPtr_timerTypeDeclarationAST * inSourcePtr) ;
+
+//--------------------------------- Property access
+
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_timerTypeDeclarationAST init_21_isPredefined (const class GGS_bool & inOperand0,
+                                                                   Compiler * inCompiler
+                                                                   COMMA_LOCATION_ARGS) ;
+
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_timerTypeDeclarationAST & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 2: pointer class for @timerTypeDeclarationAST class
+//--------------------------------------------------------------------------------------------------
+
+class cPtr_timerTypeDeclarationAST : public cPtr_semanticDeclarationAST {
+
+//--------------------------------- Initializers
+  public: void timerTypeDeclarationAST_init_21_isPredefined (const class GGS_bool & inOperand0,
+                                                             Compiler * inCompiler) ;
+
+
+//--- Extension func keyRepresentation
+  public: virtual class GGS_string getter_keyRepresentation (Compiler * COMMA_LOCATION_ARGS) const override ;
+
+//--- Extension proc declareType
+  public: virtual void method_declareType (class GGS_unifiedTypeMap & arg__ioTypeMap,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc enterDeclarationInGraph
+  public: virtual void method_enterDeclarationInGraph (class GGS_semanticTypePrecedenceGraph & arg_ioSemanticTypePrecedenceGraph,
+           class GGS_equatableExtensionMap & arg_ioEquatableExtensionMap,
+           class GGS_extensionInitializerForBuildingContext & arg_ioExtensionInitializerForBuildingContext,
+           class GGS_extensionMethodMapForBuildingContext & arg_ioExtensionMethodMapForBuildingContext,
+           class GGS_extensionGetterMapForBuildingContext & arg_ioExtensionGetterMapForBuildingContext,
+           class GGS_extensionSetterMapForBuildingContext & arg_ioExtensionSetterMapForBuildingContext,
+           class GGS__5B_semanticDeclarationAST_5D_ & arg_ioExtensionOverrideDefinitionList,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc enterDeclarationInSemanticContext
+  public: virtual void method_enterDeclarationInSemanticContext (class GGS_equatableExtensionMap & arg__ioEquatableExtensionMap,
+           const class GGS_extensionInitializerForBuildingContext arg__inExtensionInitializerMapForBuildingContext,
+           const class GGS_extensionMethodMapForBuildingContext arg__inExtensionMethodMapForBuildingContext,
+           const class GGS_extensionGetterMapForBuildingContext arg__inExtensionGetterMapForBuildingContext,
+           const class GGS_extensionSetterMapForBuildingContext arg__inExtensionSetterMapForBuildingContext,
+           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_semanticContext & arg__ioSemanticContext,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc semanticAnalysis
+  public: virtual void method_semanticAnalysis (class GGS__5B_lstring_5D_ & arg_ioUsefulnessRootEntities,
+           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_string arg_inProductDirectory,
+           const class GGS_semanticContext arg__inSemanticContext,
+           class GGS_unifiedTypeMap & arg__ioTypeMap,
+           const class GGS_predefinedTypes arg__inPredefinedTypes,
+           class GGS__5B_semanticDeclarationForGeneration_5D_ & arg__ioSemanticDeclarationListForGeneration,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+
+//--- Properties
+
+
+//--- Default constructor
+  public: cPtr_timerTypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+
+//--- Constructor
+  public: cPtr_timerTypeDeclarationAST (const GGS_bool & in_isPredefined,
+                                        Compiler * inCompiler
+                                        COMMA_LOCATION_ARGS) ;
+
+//--- Duplication
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+
+//--- Description
+  public: virtual const char * internalDescription (void) const override { return "@timerTypeDeclarationAST" ; }
+
+
+
+} ;
+
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @stringTypeDeclarationAST reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_stringTypeDeclarationAST : public GGS_semanticDeclarationAST {
+//--------------------------------- Default constructor
+  public: GGS_stringTypeDeclarationAST (void) ;
+
+//--------------------------------- Constructor from pointer
+  public: GGS_stringTypeDeclarationAST (const class cPtr_stringTypeDeclarationAST * inSourcePtr) ;
+
+//--------------------------------- Property access
+
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_stringTypeDeclarationAST init_21_isPredefined (const class GGS_bool & inOperand0,
+                                                                    Compiler * inCompiler
+                                                                    COMMA_LOCATION_ARGS) ;
+
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_stringTypeDeclarationAST & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 2: pointer class for @stringTypeDeclarationAST class
+//--------------------------------------------------------------------------------------------------
+
+class cPtr_stringTypeDeclarationAST : public cPtr_semanticDeclarationAST {
+
+//--------------------------------- Initializers
+  public: void stringTypeDeclarationAST_init_21_isPredefined (const class GGS_bool & inOperand0,
+                                                              Compiler * inCompiler) ;
+
+
+//--- Extension func keyRepresentation
+  public: virtual class GGS_string getter_keyRepresentation (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc addAssociatedElement
   public: virtual void method_addAssociatedElement (class GGS_galgasDeclarationAST & arg__ioDeclarations,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
-//--- Extension proc getClassFunctionMap
-  public: virtual void method_getClassFunctionMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_classFunctionMap & arg_outClassFunctionMap,
+//--- Extension proc declareType
+  public: virtual void method_declareType (class GGS_unifiedTypeMap & arg__ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
-//--- Extension proc getClassMethodMap
-  public: virtual void method_getClassMethodMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_classMethodMap & arg_outClassMethodMap,
+//--- Extension proc enterDeclarationInGraph
+  public: virtual void method_enterDeclarationInGraph (class GGS_semanticTypePrecedenceGraph & arg_ioSemanticTypePrecedenceGraph,
+           class GGS_equatableExtensionMap & arg_ioEquatableExtensionMap,
+           class GGS_extensionInitializerForBuildingContext & arg_ioExtensionInitializerForBuildingContext,
+           class GGS_extensionMethodMapForBuildingContext & arg_ioExtensionMethodMapForBuildingContext,
+           class GGS_extensionGetterMapForBuildingContext & arg_ioExtensionGetterMapForBuildingContext,
+           class GGS_extensionSetterMapForBuildingContext & arg_ioExtensionSetterMapForBuildingContext,
+           class GGS__5B_semanticDeclarationAST_5D_ & arg_ioExtensionOverrideDefinitionList,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
-//--- Extension proc getGetterMap
-  public: virtual void method_getGetterMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_getterMap & arg_outGetterMap,
+//--- Extension proc enterDeclarationInSemanticContext
+  public: virtual void method_enterDeclarationInSemanticContext (class GGS_equatableExtensionMap & arg__ioEquatableExtensionMap,
+           const class GGS_extensionInitializerForBuildingContext arg__inExtensionInitializerMapForBuildingContext,
+           const class GGS_extensionMethodMapForBuildingContext arg__inExtensionMethodMapForBuildingContext,
+           const class GGS_extensionGetterMapForBuildingContext arg__inExtensionGetterMapForBuildingContext,
+           const class GGS_extensionSetterMapForBuildingContext arg__inExtensionSetterMapForBuildingContext,
+           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_semanticContext & arg__ioSemanticContext,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
-//--- Extension proc getInstanceMethodMap
-  public: virtual void method_getInstanceMethodMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_instanceMethodMap & arg_outInstanceMethodMap,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc getSetterMap
-  public: virtual void method_getSetterMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_setterMap & arg_outSetterMap,
+//--- Extension proc semanticAnalysis
+  public: virtual void method_semanticAnalysis (class GGS__5B_lstring_5D_ & arg_ioUsefulnessRootEntities,
+           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_string arg_inProductDirectory,
+           const class GGS_semanticContext arg__inSemanticContext,
+           class GGS_unifiedTypeMap & arg__ioTypeMap,
+           const class GGS_predefinedTypes arg__inPredefinedTypes,
+           class GGS__5B_semanticDeclarationForGeneration_5D_ & arg__ioSemanticDeclarationListForGeneration,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
@@ -7446,19 +7194,18 @@ class cPtr_stringPredefinedTypeAST : public cPtr_predefinedTypeAST {
 
 
 //--- Default constructor
-  public: cPtr_stringPredefinedTypeAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_stringTypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_stringPredefinedTypeAST (const GGS_bool & in_isPredefined,
-                                        const GGS_string & in_mPredefinedTypeName,
-                                        Compiler * inCompiler
-                                        COMMA_LOCATION_ARGS) ;
+  public: cPtr_stringTypeDeclarationAST (const GGS_bool & in_isPredefined,
+                                         Compiler * inCompiler
+                                         COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@stringPredefinedTypeAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@stringTypeDeclarationAST" ; }
 
 
 
@@ -7466,15 +7213,15 @@ class cPtr_stringPredefinedTypeAST : public cPtr_predefinedTypeAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @u_33__32_PredefinedTypeAST reference class
+// Phase 1: @u_33__32_TypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_u_33__32_PredefinedTypeAST : public GGS_predefinedTypeAST {
+class GGS_u_33__32_TypeDeclarationAST : public GGS_semanticDeclarationAST {
 //--------------------------------- Default constructor
-  public: GGS_u_33__32_PredefinedTypeAST (void) ;
+  public: GGS_u_33__32_TypeDeclarationAST (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_u_33__32_PredefinedTypeAST (const class cPtr_u_33__32_PredefinedTypeAST * inSourcePtr) ;
+  public: GGS_u_33__32_TypeDeclarationAST (const class cPtr_u_33__32_TypeDeclarationAST * inSourcePtr) ;
 
 //--------------------------------- Property access
 
@@ -7482,13 +7229,12 @@ class GGS_u_33__32_PredefinedTypeAST : public GGS_predefinedTypeAST {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_u_33__32_PredefinedTypeAST init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
-                                                                          const class GGS_string & inOperand1,
-                                                                          Compiler * inCompiler
-                                                                          COMMA_LOCATION_ARGS) ;
+  public: static GGS_u_33__32_TypeDeclarationAST init_21_isPredefined (const class GGS_bool & inOperand0,
+                                                                       Compiler * inCompiler
+                                                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_u_33__32_PredefinedTypeAST & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_u_33__32_TypeDeclarationAST & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -7505,36 +7251,51 @@ class GGS_u_33__32_PredefinedTypeAST : public GGS_predefinedTypeAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @u32PredefinedTypeAST class
+// Phase 2: pointer class for @u32TypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_u_33__32_PredefinedTypeAST : public cPtr_predefinedTypeAST {
+class cPtr_u_33__32_TypeDeclarationAST : public cPtr_semanticDeclarationAST {
 
 //--------------------------------- Initializers
-  public: void u_33__32_PredefinedTypeAST_init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
-                                                                    const class GGS_string & inOperand1,
-                                                                    Compiler * inCompiler) ;
+  public: void u_33__32_TypeDeclarationAST_init_21_isPredefined (const class GGS_bool & inOperand0,
+                                                                 Compiler * inCompiler) ;
 
 
-//--- Extension func cppDeclarationString
-  public: virtual class GGS_string getter_cppDeclarationString (Compiler * COMMA_LOCATION_ARGS) const override ;
+//--- Extension func keyRepresentation
+  public: virtual class GGS_string getter_keyRepresentation (Compiler * COMMA_LOCATION_ARGS) const override ;
 
-//--- Extension func getSupportedOperatorFlags
-  public: virtual class GGS_typeFeatures getter_getSupportedOperatorFlags (Compiler * COMMA_LOCATION_ARGS) const override ;
-
-//--- Extension proc getClassFunctionMap
-  public: virtual void method_getClassFunctionMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_classFunctionMap & arg_outClassFunctionMap,
+//--- Extension proc declareType
+  public: virtual void method_declareType (class GGS_unifiedTypeMap & arg__ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
-//--- Extension proc getClassMethodMap
-  public: virtual void method_getClassMethodMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_classMethodMap & arg_outClassMethodMap,
+//--- Extension proc enterDeclarationInGraph
+  public: virtual void method_enterDeclarationInGraph (class GGS_semanticTypePrecedenceGraph & arg_ioSemanticTypePrecedenceGraph,
+           class GGS_equatableExtensionMap & arg_ioEquatableExtensionMap,
+           class GGS_extensionInitializerForBuildingContext & arg_ioExtensionInitializerForBuildingContext,
+           class GGS_extensionMethodMapForBuildingContext & arg_ioExtensionMethodMapForBuildingContext,
+           class GGS_extensionGetterMapForBuildingContext & arg_ioExtensionGetterMapForBuildingContext,
+           class GGS_extensionSetterMapForBuildingContext & arg_ioExtensionSetterMapForBuildingContext,
+           class GGS__5B_semanticDeclarationAST_5D_ & arg_ioExtensionOverrideDefinitionList,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
-//--- Extension proc getGetterMap
-  public: virtual void method_getGetterMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_getterMap & arg_outGetterMap,
+//--- Extension proc enterDeclarationInSemanticContext
+  public: virtual void method_enterDeclarationInSemanticContext (class GGS_equatableExtensionMap & arg__ioEquatableExtensionMap,
+           const class GGS_extensionInitializerForBuildingContext arg__inExtensionInitializerMapForBuildingContext,
+           const class GGS_extensionMethodMapForBuildingContext arg__inExtensionMethodMapForBuildingContext,
+           const class GGS_extensionGetterMapForBuildingContext arg__inExtensionGetterMapForBuildingContext,
+           const class GGS_extensionSetterMapForBuildingContext arg__inExtensionSetterMapForBuildingContext,
+           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_semanticContext & arg__ioSemanticContext,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc semanticAnalysis
+  public: virtual void method_semanticAnalysis (class GGS__5B_lstring_5D_ & arg_ioUsefulnessRootEntities,
+           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_string arg_inProductDirectory,
+           const class GGS_semanticContext arg__inSemanticContext,
+           class GGS_unifiedTypeMap & arg__ioTypeMap,
+           const class GGS_predefinedTypes arg__inPredefinedTypes,
+           class GGS__5B_semanticDeclarationForGeneration_5D_ & arg__ioSemanticDeclarationListForGeneration,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
@@ -7542,11 +7303,228 @@ class cPtr_u_33__32_PredefinedTypeAST : public cPtr_predefinedTypeAST {
 
 
 //--- Default constructor
-  public: cPtr_u_33__32_PredefinedTypeAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_u_33__32_TypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_u_33__32_PredefinedTypeAST (const GGS_bool & in_isPredefined,
-                                           const GGS_string & in_mPredefinedTypeName,
+  public: cPtr_u_33__32_TypeDeclarationAST (const GGS_bool & in_isPredefined,
+                                            Compiler * inCompiler
+                                            COMMA_LOCATION_ARGS) ;
+
+//--- Duplication
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+
+//--- Description
+  public: virtual const char * internalDescription (void) const override { return "@u32TypeDeclarationAST" ; }
+
+
+
+} ;
+
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @bigintTypeDeclarationAST reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_bigintTypeDeclarationAST : public GGS_semanticDeclarationAST {
+//--------------------------------- Default constructor
+  public: GGS_bigintTypeDeclarationAST (void) ;
+
+//--------------------------------- Constructor from pointer
+  public: GGS_bigintTypeDeclarationAST (const class cPtr_bigintTypeDeclarationAST * inSourcePtr) ;
+
+//--------------------------------- Property access
+
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_bigintTypeDeclarationAST init_21_isPredefined (const class GGS_bool & inOperand0,
+                                                                    Compiler * inCompiler
+                                                                    COMMA_LOCATION_ARGS) ;
+
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_bigintTypeDeclarationAST & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 2: pointer class for @bigintTypeDeclarationAST class
+//--------------------------------------------------------------------------------------------------
+
+class cPtr_bigintTypeDeclarationAST : public cPtr_semanticDeclarationAST {
+
+//--------------------------------- Initializers
+  public: void bigintTypeDeclarationAST_init_21_isPredefined (const class GGS_bool & inOperand0,
+                                                              Compiler * inCompiler) ;
+
+
+//--- Extension func keyRepresentation
+  public: virtual class GGS_string getter_keyRepresentation (Compiler * COMMA_LOCATION_ARGS) const override ;
+
+//--- Extension proc declareType
+  public: virtual void method_declareType (class GGS_unifiedTypeMap & arg__ioTypeMap,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc enterDeclarationInGraph
+  public: virtual void method_enterDeclarationInGraph (class GGS_semanticTypePrecedenceGraph & arg_ioSemanticTypePrecedenceGraph,
+           class GGS_equatableExtensionMap & arg_ioEquatableExtensionMap,
+           class GGS_extensionInitializerForBuildingContext & arg_ioExtensionInitializerForBuildingContext,
+           class GGS_extensionMethodMapForBuildingContext & arg_ioExtensionMethodMapForBuildingContext,
+           class GGS_extensionGetterMapForBuildingContext & arg_ioExtensionGetterMapForBuildingContext,
+           class GGS_extensionSetterMapForBuildingContext & arg_ioExtensionSetterMapForBuildingContext,
+           class GGS__5B_semanticDeclarationAST_5D_ & arg_ioExtensionOverrideDefinitionList,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc enterDeclarationInSemanticContext
+  public: virtual void method_enterDeclarationInSemanticContext (class GGS_equatableExtensionMap & arg__ioEquatableExtensionMap,
+           const class GGS_extensionInitializerForBuildingContext arg__inExtensionInitializerMapForBuildingContext,
+           const class GGS_extensionMethodMapForBuildingContext arg__inExtensionMethodMapForBuildingContext,
+           const class GGS_extensionGetterMapForBuildingContext arg__inExtensionGetterMapForBuildingContext,
+           const class GGS_extensionSetterMapForBuildingContext arg__inExtensionSetterMapForBuildingContext,
+           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_semanticContext & arg__ioSemanticContext,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc semanticAnalysis
+  public: virtual void method_semanticAnalysis (class GGS__5B_lstring_5D_ & arg_ioUsefulnessRootEntities,
+           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_string arg_inProductDirectory,
+           const class GGS_semanticContext arg__inSemanticContext,
+           class GGS_unifiedTypeMap & arg__ioTypeMap,
+           const class GGS_predefinedTypes arg__inPredefinedTypes,
+           class GGS__5B_semanticDeclarationForGeneration_5D_ & arg__ioSemanticDeclarationListForGeneration,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+
+//--- Properties
+
+
+//--- Default constructor
+  public: cPtr_bigintTypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+
+//--- Constructor
+  public: cPtr_bigintTypeDeclarationAST (const GGS_bool & in_isPredefined,
+                                         Compiler * inCompiler
+                                         COMMA_LOCATION_ARGS) ;
+
+//--- Duplication
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+
+//--- Description
+  public: virtual const char * internalDescription (void) const override { return "@bigintTypeDeclarationAST" ; }
+
+
+
+} ;
+
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @locationTypeDeclarationAST reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_locationTypeDeclarationAST : public GGS_semanticDeclarationAST {
+//--------------------------------- Default constructor
+  public: GGS_locationTypeDeclarationAST (void) ;
+
+//--------------------------------- Constructor from pointer
+  public: GGS_locationTypeDeclarationAST (const class cPtr_locationTypeDeclarationAST * inSourcePtr) ;
+
+//--------------------------------- Property access
+
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_locationTypeDeclarationAST init_21_isPredefined (const class GGS_bool & inOperand0,
+                                                                      Compiler * inCompiler
+                                                                      COMMA_LOCATION_ARGS) ;
+
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_locationTypeDeclarationAST & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 2: pointer class for @locationTypeDeclarationAST class
+//--------------------------------------------------------------------------------------------------
+
+class cPtr_locationTypeDeclarationAST : public cPtr_semanticDeclarationAST {
+
+//--------------------------------- Initializers
+  public: void locationTypeDeclarationAST_init_21_isPredefined (const class GGS_bool & inOperand0,
+                                                                Compiler * inCompiler) ;
+
+
+//--- Extension func keyRepresentation
+  public: virtual class GGS_string getter_keyRepresentation (Compiler * COMMA_LOCATION_ARGS) const override ;
+
+//--- Extension proc declareType
+  public: virtual void method_declareType (class GGS_unifiedTypeMap & arg__ioTypeMap,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc enterDeclarationInGraph
+  public: virtual void method_enterDeclarationInGraph (class GGS_semanticTypePrecedenceGraph & arg_ioSemanticTypePrecedenceGraph,
+           class GGS_equatableExtensionMap & arg_ioEquatableExtensionMap,
+           class GGS_extensionInitializerForBuildingContext & arg_ioExtensionInitializerForBuildingContext,
+           class GGS_extensionMethodMapForBuildingContext & arg_ioExtensionMethodMapForBuildingContext,
+           class GGS_extensionGetterMapForBuildingContext & arg_ioExtensionGetterMapForBuildingContext,
+           class GGS_extensionSetterMapForBuildingContext & arg_ioExtensionSetterMapForBuildingContext,
+           class GGS__5B_semanticDeclarationAST_5D_ & arg_ioExtensionOverrideDefinitionList,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc enterDeclarationInSemanticContext
+  public: virtual void method_enterDeclarationInSemanticContext (class GGS_equatableExtensionMap & arg__ioEquatableExtensionMap,
+           const class GGS_extensionInitializerForBuildingContext arg__inExtensionInitializerMapForBuildingContext,
+           const class GGS_extensionMethodMapForBuildingContext arg__inExtensionMethodMapForBuildingContext,
+           const class GGS_extensionGetterMapForBuildingContext arg__inExtensionGetterMapForBuildingContext,
+           const class GGS_extensionSetterMapForBuildingContext arg__inExtensionSetterMapForBuildingContext,
+           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_semanticContext & arg__ioSemanticContext,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc semanticAnalysis
+  public: virtual void method_semanticAnalysis (class GGS__5B_lstring_5D_ & arg_ioUsefulnessRootEntities,
+           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_string arg_inProductDirectory,
+           const class GGS_semanticContext arg__inSemanticContext,
+           class GGS_unifiedTypeMap & arg__ioTypeMap,
+           const class GGS_predefinedTypes arg__inPredefinedTypes,
+           class GGS__5B_semanticDeclarationForGeneration_5D_ & arg__ioSemanticDeclarationListForGeneration,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+
+//--- Properties
+
+
+//--- Default constructor
+  public: cPtr_locationTypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+
+//--- Constructor
+  public: cPtr_locationTypeDeclarationAST (const GGS_bool & in_isPredefined,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) ;
 
@@ -7554,202 +7532,7 @@ class cPtr_u_33__32_PredefinedTypeAST : public cPtr_predefinedTypeAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@u32PredefinedTypeAST" ; }
-
-
-
-} ;
-
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @bigintPredefinedTypeAST reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_bigintPredefinedTypeAST : public GGS_predefinedTypeAST {
-//--------------------------------- Default constructor
-  public: GGS_bigintPredefinedTypeAST (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_bigintPredefinedTypeAST (const class cPtr_bigintPredefinedTypeAST * inSourcePtr) ;
-
-//--------------------------------- Property access
-
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_bigintPredefinedTypeAST init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
-                                                                       const class GGS_string & inOperand1,
-                                                                       Compiler * inCompiler
-                                                                       COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_bigintPredefinedTypeAST & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subcripts
-
-
-//--------------------------------- Write subcripts
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @bigintPredefinedTypeAST class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_bigintPredefinedTypeAST : public cPtr_predefinedTypeAST {
-
-//--------------------------------- Initializers
-  public: void bigintPredefinedTypeAST_init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
-                                                                 const class GGS_string & inOperand1,
-                                                                 Compiler * inCompiler) ;
-
-
-//--- Extension func cppDeclarationString
-  public: virtual class GGS_string getter_cppDeclarationString (Compiler * COMMA_LOCATION_ARGS) const override ;
-
-//--- Extension func getSupportedOperatorFlags
-  public: virtual class GGS_typeFeatures getter_getSupportedOperatorFlags (Compiler * COMMA_LOCATION_ARGS) const override ;
-
-//--- Extension func initializers
-  public: virtual class GGS__5B_initializerDescriptionAST_5D_ getter_initializers (Compiler * COMMA_LOCATION_ARGS) const override ;
-
-//--- Extension proc getClassFunctionMap
-  public: virtual void method_getClassFunctionMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_classFunctionMap & arg_outClassFunctionMap,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc getGetterMap
-  public: virtual void method_getGetterMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_getterMap & arg_outGetterMap,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc getInstanceMethodMap
-  public: virtual void method_getInstanceMethodMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_instanceMethodMap & arg_outInstanceMethodMap,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc getSetterMap
-  public: virtual void method_getSetterMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_setterMap & arg_outSetterMap,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-
-//--- Properties
-
-
-//--- Default constructor
-  public: cPtr_bigintPredefinedTypeAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_bigintPredefinedTypeAST (const GGS_bool & in_isPredefined,
-                                        const GGS_string & in_mPredefinedTypeName,
-                                        Compiler * inCompiler
-                                        COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Description
-  public: virtual const char * internalDescription (void) const override { return "@bigintPredefinedTypeAST" ; }
-
-
-
-} ;
-
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @locationPredefinedTypeAST reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_locationPredefinedTypeAST : public GGS_predefinedTypeAST {
-//--------------------------------- Default constructor
-  public: GGS_locationPredefinedTypeAST (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_locationPredefinedTypeAST (const class cPtr_locationPredefinedTypeAST * inSourcePtr) ;
-
-//--------------------------------- Property access
-
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_locationPredefinedTypeAST init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
-                                                                         const class GGS_string & inOperand1,
-                                                                         Compiler * inCompiler
-                                                                         COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_locationPredefinedTypeAST & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subcripts
-
-
-//--------------------------------- Write subcripts
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @locationPredefinedTypeAST class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_locationPredefinedTypeAST : public cPtr_predefinedTypeAST {
-
-//--------------------------------- Initializers
-  public: void locationPredefinedTypeAST_init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
-                                                                   const class GGS_string & inOperand1,
-                                                                   Compiler * inCompiler) ;
-
-
-//--- Extension func cppDeclarationString
-  public: virtual class GGS_string getter_cppDeclarationString (Compiler * COMMA_LOCATION_ARGS) const override ;
-
-//--- Extension func getSupportedOperatorFlags
-  public: virtual class GGS_typeFeatures getter_getSupportedOperatorFlags (Compiler * COMMA_LOCATION_ARGS) const override ;
-
-//--- Extension proc getClassFunctionMap
-  public: virtual void method_getClassFunctionMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_classFunctionMap & arg_outClassFunctionMap,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc getGetterMap
-  public: virtual void method_getGetterMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_getterMap & arg_outGetterMap,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-
-//--- Properties
-
-
-//--- Default constructor
-  public: cPtr_locationPredefinedTypeAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_locationPredefinedTypeAST (const GGS_bool & in_isPredefined,
-                                          const GGS_string & in_mPredefinedTypeName,
-                                          Compiler * inCompiler
-                                          COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Description
-  public: virtual const char * internalDescription (void) const override { return "@locationPredefinedTypeAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@locationTypeDeclarationAST" ; }
 
 
 
@@ -7978,15 +7761,15 @@ class cPtr_buildOptionTypeForGeneration : public cPtr_semanticTypeForGeneration 
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @u_31__36_PredefinedTypeAST reference class
+// Phase 1: @u_31__36_TypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_u_31__36_PredefinedTypeAST : public GGS_predefinedTypeAST {
+class GGS_u_31__36_TypeDeclarationAST : public GGS_semanticDeclarationAST {
 //--------------------------------- Default constructor
-  public: GGS_u_31__36_PredefinedTypeAST (void) ;
+  public: GGS_u_31__36_TypeDeclarationAST (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_u_31__36_PredefinedTypeAST (const class cPtr_u_31__36_PredefinedTypeAST * inSourcePtr) ;
+  public: GGS_u_31__36_TypeDeclarationAST (const class cPtr_u_31__36_TypeDeclarationAST * inSourcePtr) ;
 
 //--------------------------------- Property access
 
@@ -7994,13 +7777,12 @@ class GGS_u_31__36_PredefinedTypeAST : public GGS_predefinedTypeAST {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_u_31__36_PredefinedTypeAST init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
-                                                                          const class GGS_string & inOperand1,
-                                                                          Compiler * inCompiler
-                                                                          COMMA_LOCATION_ARGS) ;
+  public: static GGS_u_31__36_TypeDeclarationAST init_21_isPredefined (const class GGS_bool & inOperand0,
+                                                                       Compiler * inCompiler
+                                                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_u_31__36_PredefinedTypeAST & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_u_31__36_TypeDeclarationAST & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -8017,36 +7799,51 @@ class GGS_u_31__36_PredefinedTypeAST : public GGS_predefinedTypeAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @u16PredefinedTypeAST class
+// Phase 2: pointer class for @u16TypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_u_31__36_PredefinedTypeAST : public cPtr_predefinedTypeAST {
+class cPtr_u_31__36_TypeDeclarationAST : public cPtr_semanticDeclarationAST {
 
 //--------------------------------- Initializers
-  public: void u_31__36_PredefinedTypeAST_init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
-                                                                    const class GGS_string & inOperand1,
-                                                                    Compiler * inCompiler) ;
+  public: void u_31__36_TypeDeclarationAST_init_21_isPredefined (const class GGS_bool & inOperand0,
+                                                                 Compiler * inCompiler) ;
 
 
-//--- Extension func cppDeclarationString
-  public: virtual class GGS_string getter_cppDeclarationString (Compiler * COMMA_LOCATION_ARGS) const override ;
+//--- Extension func keyRepresentation
+  public: virtual class GGS_string getter_keyRepresentation (Compiler * COMMA_LOCATION_ARGS) const override ;
 
-//--- Extension func getSupportedOperatorFlags
-  public: virtual class GGS_typeFeatures getter_getSupportedOperatorFlags (Compiler * COMMA_LOCATION_ARGS) const override ;
-
-//--- Extension proc getClassFunctionMap
-  public: virtual void method_getClassFunctionMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_classFunctionMap & arg_outClassFunctionMap,
+//--- Extension proc declareType
+  public: virtual void method_declareType (class GGS_unifiedTypeMap & arg__ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
-//--- Extension proc getClassMethodMap
-  public: virtual void method_getClassMethodMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_classMethodMap & arg_outClassMethodMap,
+//--- Extension proc enterDeclarationInGraph
+  public: virtual void method_enterDeclarationInGraph (class GGS_semanticTypePrecedenceGraph & arg_ioSemanticTypePrecedenceGraph,
+           class GGS_equatableExtensionMap & arg_ioEquatableExtensionMap,
+           class GGS_extensionInitializerForBuildingContext & arg_ioExtensionInitializerForBuildingContext,
+           class GGS_extensionMethodMapForBuildingContext & arg_ioExtensionMethodMapForBuildingContext,
+           class GGS_extensionGetterMapForBuildingContext & arg_ioExtensionGetterMapForBuildingContext,
+           class GGS_extensionSetterMapForBuildingContext & arg_ioExtensionSetterMapForBuildingContext,
+           class GGS__5B_semanticDeclarationAST_5D_ & arg_ioExtensionOverrideDefinitionList,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
-//--- Extension proc getGetterMap
-  public: virtual void method_getGetterMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_getterMap & arg_outGetterMap,
+//--- Extension proc enterDeclarationInSemanticContext
+  public: virtual void method_enterDeclarationInSemanticContext (class GGS_equatableExtensionMap & arg__ioEquatableExtensionMap,
+           const class GGS_extensionInitializerForBuildingContext arg__inExtensionInitializerMapForBuildingContext,
+           const class GGS_extensionMethodMapForBuildingContext arg__inExtensionMethodMapForBuildingContext,
+           const class GGS_extensionGetterMapForBuildingContext arg__inExtensionGetterMapForBuildingContext,
+           const class GGS_extensionSetterMapForBuildingContext arg__inExtensionSetterMapForBuildingContext,
+           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_semanticContext & arg__ioSemanticContext,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc semanticAnalysis
+  public: virtual void method_semanticAnalysis (class GGS__5B_lstring_5D_ & arg_ioUsefulnessRootEntities,
+           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_string arg_inProductDirectory,
+           const class GGS_semanticContext arg__inSemanticContext,
+           class GGS_unifiedTypeMap & arg__ioTypeMap,
+           const class GGS_predefinedTypes arg__inPredefinedTypes,
+           class GGS__5B_semanticDeclarationForGeneration_5D_ & arg__ioSemanticDeclarationListForGeneration,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
@@ -8054,19 +7851,18 @@ class cPtr_u_31__36_PredefinedTypeAST : public cPtr_predefinedTypeAST {
 
 
 //--- Default constructor
-  public: cPtr_u_31__36_PredefinedTypeAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_u_31__36_TypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_u_31__36_PredefinedTypeAST (const GGS_bool & in_isPredefined,
-                                           const GGS_string & in_mPredefinedTypeName,
-                                           Compiler * inCompiler
-                                           COMMA_LOCATION_ARGS) ;
+  public: cPtr_u_31__36_TypeDeclarationAST (const GGS_bool & in_isPredefined,
+                                            Compiler * inCompiler
+                                            COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@u16PredefinedTypeAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@u16TypeDeclarationAST" ; }
 
 
 
@@ -8295,15 +8091,15 @@ class cPtr_buildOptionStringTypeForGeneration : public cPtr_semanticTypeForGener
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @u_36__34_PredefinedTypeAST reference class
+// Phase 1: @u_36__34_TypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_u_36__34_PredefinedTypeAST : public GGS_predefinedTypeAST {
+class GGS_u_36__34_TypeDeclarationAST : public GGS_semanticDeclarationAST {
 //--------------------------------- Default constructor
-  public: GGS_u_36__34_PredefinedTypeAST (void) ;
+  public: GGS_u_36__34_TypeDeclarationAST (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_u_36__34_PredefinedTypeAST (const class cPtr_u_36__34_PredefinedTypeAST * inSourcePtr) ;
+  public: GGS_u_36__34_TypeDeclarationAST (const class cPtr_u_36__34_TypeDeclarationAST * inSourcePtr) ;
 
 //--------------------------------- Property access
 
@@ -8311,13 +8107,12 @@ class GGS_u_36__34_PredefinedTypeAST : public GGS_predefinedTypeAST {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_u_36__34_PredefinedTypeAST init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
-                                                                          const class GGS_string & inOperand1,
-                                                                          Compiler * inCompiler
-                                                                          COMMA_LOCATION_ARGS) ;
+  public: static GGS_u_36__34_TypeDeclarationAST init_21_isPredefined (const class GGS_bool & inOperand0,
+                                                                       Compiler * inCompiler
+                                                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_u_36__34_PredefinedTypeAST & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_u_36__34_TypeDeclarationAST & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -8334,31 +8129,51 @@ class GGS_u_36__34_PredefinedTypeAST : public GGS_predefinedTypeAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @u64PredefinedTypeAST class
+// Phase 2: pointer class for @u64TypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_u_36__34_PredefinedTypeAST : public cPtr_predefinedTypeAST {
+class cPtr_u_36__34_TypeDeclarationAST : public cPtr_semanticDeclarationAST {
 
 //--------------------------------- Initializers
-  public: void u_36__34_PredefinedTypeAST_init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
-                                                                    const class GGS_string & inOperand1,
-                                                                    Compiler * inCompiler) ;
+  public: void u_36__34_TypeDeclarationAST_init_21_isPredefined (const class GGS_bool & inOperand0,
+                                                                 Compiler * inCompiler) ;
 
 
-//--- Extension func cppDeclarationString
-  public: virtual class GGS_string getter_cppDeclarationString (Compiler * COMMA_LOCATION_ARGS) const override ;
+//--- Extension func keyRepresentation
+  public: virtual class GGS_string getter_keyRepresentation (Compiler * COMMA_LOCATION_ARGS) const override ;
 
-//--- Extension func getSupportedOperatorFlags
-  public: virtual class GGS_typeFeatures getter_getSupportedOperatorFlags (Compiler * COMMA_LOCATION_ARGS) const override ;
-
-//--- Extension proc getClassFunctionMap
-  public: virtual void method_getClassFunctionMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_classFunctionMap & arg_outClassFunctionMap,
+//--- Extension proc declareType
+  public: virtual void method_declareType (class GGS_unifiedTypeMap & arg__ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
-//--- Extension proc getGetterMap
-  public: virtual void method_getGetterMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_getterMap & arg_outGetterMap,
+//--- Extension proc enterDeclarationInGraph
+  public: virtual void method_enterDeclarationInGraph (class GGS_semanticTypePrecedenceGraph & arg_ioSemanticTypePrecedenceGraph,
+           class GGS_equatableExtensionMap & arg_ioEquatableExtensionMap,
+           class GGS_extensionInitializerForBuildingContext & arg_ioExtensionInitializerForBuildingContext,
+           class GGS_extensionMethodMapForBuildingContext & arg_ioExtensionMethodMapForBuildingContext,
+           class GGS_extensionGetterMapForBuildingContext & arg_ioExtensionGetterMapForBuildingContext,
+           class GGS_extensionSetterMapForBuildingContext & arg_ioExtensionSetterMapForBuildingContext,
+           class GGS__5B_semanticDeclarationAST_5D_ & arg_ioExtensionOverrideDefinitionList,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc enterDeclarationInSemanticContext
+  public: virtual void method_enterDeclarationInSemanticContext (class GGS_equatableExtensionMap & arg__ioEquatableExtensionMap,
+           const class GGS_extensionInitializerForBuildingContext arg__inExtensionInitializerMapForBuildingContext,
+           const class GGS_extensionMethodMapForBuildingContext arg__inExtensionMethodMapForBuildingContext,
+           const class GGS_extensionGetterMapForBuildingContext arg__inExtensionGetterMapForBuildingContext,
+           const class GGS_extensionSetterMapForBuildingContext arg__inExtensionSetterMapForBuildingContext,
+           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_semanticContext & arg__ioSemanticContext,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc semanticAnalysis
+  public: virtual void method_semanticAnalysis (class GGS__5B_lstring_5D_ & arg_ioUsefulnessRootEntities,
+           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_string arg_inProductDirectory,
+           const class GGS_semanticContext arg__inSemanticContext,
+           class GGS_unifiedTypeMap & arg__ioTypeMap,
+           const class GGS_predefinedTypes arg__inPredefinedTypes,
+           class GGS__5B_semanticDeclarationForGeneration_5D_ & arg__ioSemanticDeclarationListForGeneration,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
@@ -8366,125 +8181,23 @@ class cPtr_u_36__34_PredefinedTypeAST : public cPtr_predefinedTypeAST {
 
 
 //--- Default constructor
-  public: cPtr_u_36__34_PredefinedTypeAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_u_36__34_TypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_u_36__34_PredefinedTypeAST (const GGS_bool & in_isPredefined,
-                                           const GGS_string & in_mPredefinedTypeName,
-                                           Compiler * inCompiler
-                                           COMMA_LOCATION_ARGS) ;
+  public: cPtr_u_36__34_TypeDeclarationAST (const GGS_bool & in_isPredefined,
+                                            Compiler * inCompiler
+                                            COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@u64PredefinedTypeAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@u64TypeDeclarationAST" ; }
 
 
 
 } ;
 
-
-//--------------------------------------------------------------------------------------------------
-//   Extension func @predefinedTypeAST.typeKind
-//--------------------------------------------------------------------------------------------------
-
-class GGS_typeKindEnum callExtensionGetter_typeKind (const cPtr_predefinedTypeAST * inObject,
-                                                     Compiler * inCompiler
-                                                     COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Abstract extension func @predefinedTypeAST.cppDeclarationString
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string callExtensionGetter_cppDeclarationString (const class cPtr_predefinedTypeAST * inObject,
-                                                           Compiler * inCompiler
-                                                           COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Extension func @predefinedTypeAST.initializers
-//--------------------------------------------------------------------------------------------------
-
-class GGS__5B_initializerDescriptionAST_5D_ callExtensionGetter_initializers (const cPtr_predefinedTypeAST * inObject,
-                                                                              Compiler * inCompiler
-                                                                              COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Extension proc @predefinedTypeAST.getClassFunctionMap
-//--------------------------------------------------------------------------------------------------
-
-void callExtensionMethod_getClassFunctionMap (class cPtr_predefinedTypeAST * inObject,
-                                              class GGS_unifiedTypeMap & io__5F_ioUnifiedTypeMap,
-                                              class GGS_classFunctionMap & out_outClassFunctionMap,
-                                              Compiler * inCompiler
-                                              COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Extension proc @predefinedTypeAST.getGetterMap
-//--------------------------------------------------------------------------------------------------
-
-void callExtensionMethod_getGetterMap (class cPtr_predefinedTypeAST * inObject,
-                                       class GGS_unifiedTypeMap & io__5F_ioUnifiedTypeMap,
-                                       class GGS_getterMap & out_outGetterMap,
-                                       Compiler * inCompiler
-                                       COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Extension proc @predefinedTypeAST.getSetterMap
-//--------------------------------------------------------------------------------------------------
-
-void callExtensionMethod_getSetterMap (class cPtr_predefinedTypeAST * inObject,
-                                       class GGS_unifiedTypeMap & io__5F_ioUnifiedTypeMap,
-                                       class GGS_setterMap & out_outSetterMap,
-                                       Compiler * inCompiler
-                                       COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Extension proc @predefinedTypeAST.getInstanceMethodMap
-//--------------------------------------------------------------------------------------------------
-
-void callExtensionMethod_getInstanceMethodMap (class cPtr_predefinedTypeAST * inObject,
-                                               class GGS_unifiedTypeMap & io__5F_ioUnifiedTypeMap,
-                                               class GGS_instanceMethodMap & out_outInstanceMethodMap,
-                                               Compiler * inCompiler
-                                               COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Extension proc @predefinedTypeAST.getClassMethodMap
-//--------------------------------------------------------------------------------------------------
-
-void callExtensionMethod_getClassMethodMap (class cPtr_predefinedTypeAST * inObject,
-                                            class GGS_unifiedTypeMap & io__5F_ioUnifiedTypeMap,
-                                            class GGS_classMethodMap & out_outClassMethodMap,
-                                            Compiler * inCompiler
-                                            COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Extension func @predefinedTypeAST.getSupportedOperatorFlags
-//--------------------------------------------------------------------------------------------------
-
-class GGS_typeFeatures callExtensionGetter_getSupportedOperatorFlags (const cPtr_predefinedTypeAST * inObject,
-                                                                      Compiler * inCompiler
-                                                                      COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Extension func @predefinedTypeAST.supportsCollectionValue
-//--------------------------------------------------------------------------------------------------
-
-class GGS_bool callExtensionGetter_supportsCollectionValue (const cPtr_predefinedTypeAST * inObject,
-                                                            Compiler * inCompiler
-                                                            COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Extension proc @predefinedTypeAST.getEnumerationList
-//--------------------------------------------------------------------------------------------------
-
-void callExtensionMethod_getEnumerationList (class cPtr_predefinedTypeAST * inObject,
-                                             class GGS_unifiedTypeMap & io__5F_ioUnifiedTypeMap,
-                                             class GGS__5B_enumerationDescriptor_5D_ & out_outEnumerationList,
-                                             class GGS_string & out_outEnumeratedType,
-                                             Compiler * inCompiler
-                                             COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [propertyInCollectionAST] array
@@ -8922,15 +8635,15 @@ class GGS_propertyInCollectionAST final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @doublePredefinedTypeAST reference class
+// Phase 1: @f_36__34_TypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_doublePredefinedTypeAST : public GGS_predefinedTypeAST {
+class GGS_f_36__34_TypeDeclarationAST : public GGS_semanticDeclarationAST {
 //--------------------------------- Default constructor
-  public: GGS_doublePredefinedTypeAST (void) ;
+  public: GGS_f_36__34_TypeDeclarationAST (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_doublePredefinedTypeAST (const class cPtr_doublePredefinedTypeAST * inSourcePtr) ;
+  public: GGS_f_36__34_TypeDeclarationAST (const class cPtr_f_36__34_TypeDeclarationAST * inSourcePtr) ;
 
 //--------------------------------- Property access
 
@@ -8938,13 +8651,12 @@ class GGS_doublePredefinedTypeAST : public GGS_predefinedTypeAST {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_doublePredefinedTypeAST init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
-                                                                       const class GGS_string & inOperand1,
+  public: static GGS_f_36__34_TypeDeclarationAST init_21_isPredefined (const class GGS_bool & inOperand0,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_doublePredefinedTypeAST & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_f_36__34_TypeDeclarationAST & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -8961,31 +8673,51 @@ class GGS_doublePredefinedTypeAST : public GGS_predefinedTypeAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @doublePredefinedTypeAST class
+// Phase 2: pointer class for @f64TypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_doublePredefinedTypeAST : public cPtr_predefinedTypeAST {
+class cPtr_f_36__34_TypeDeclarationAST : public cPtr_semanticDeclarationAST {
 
 //--------------------------------- Initializers
-  public: void doublePredefinedTypeAST_init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
-                                                                 const class GGS_string & inOperand1,
+  public: void f_36__34_TypeDeclarationAST_init_21_isPredefined (const class GGS_bool & inOperand0,
                                                                  Compiler * inCompiler) ;
 
 
-//--- Extension func cppDeclarationString
-  public: virtual class GGS_string getter_cppDeclarationString (Compiler * COMMA_LOCATION_ARGS) const override ;
+//--- Extension func keyRepresentation
+  public: virtual class GGS_string getter_keyRepresentation (Compiler * COMMA_LOCATION_ARGS) const override ;
 
-//--- Extension func getSupportedOperatorFlags
-  public: virtual class GGS_typeFeatures getter_getSupportedOperatorFlags (Compiler * COMMA_LOCATION_ARGS) const override ;
-
-//--- Extension proc getClassFunctionMap
-  public: virtual void method_getClassFunctionMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_classFunctionMap & arg_outClassFunctionMap,
+//--- Extension proc declareType
+  public: virtual void method_declareType (class GGS_unifiedTypeMap & arg__ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
-//--- Extension proc getGetterMap
-  public: virtual void method_getGetterMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_getterMap & arg_outGetterMap,
+//--- Extension proc enterDeclarationInGraph
+  public: virtual void method_enterDeclarationInGraph (class GGS_semanticTypePrecedenceGraph & arg_ioSemanticTypePrecedenceGraph,
+           class GGS_equatableExtensionMap & arg_ioEquatableExtensionMap,
+           class GGS_extensionInitializerForBuildingContext & arg_ioExtensionInitializerForBuildingContext,
+           class GGS_extensionMethodMapForBuildingContext & arg_ioExtensionMethodMapForBuildingContext,
+           class GGS_extensionGetterMapForBuildingContext & arg_ioExtensionGetterMapForBuildingContext,
+           class GGS_extensionSetterMapForBuildingContext & arg_ioExtensionSetterMapForBuildingContext,
+           class GGS__5B_semanticDeclarationAST_5D_ & arg_ioExtensionOverrideDefinitionList,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc enterDeclarationInSemanticContext
+  public: virtual void method_enterDeclarationInSemanticContext (class GGS_equatableExtensionMap & arg__ioEquatableExtensionMap,
+           const class GGS_extensionInitializerForBuildingContext arg__inExtensionInitializerMapForBuildingContext,
+           const class GGS_extensionMethodMapForBuildingContext arg__inExtensionMethodMapForBuildingContext,
+           const class GGS_extensionGetterMapForBuildingContext arg__inExtensionGetterMapForBuildingContext,
+           const class GGS_extensionSetterMapForBuildingContext arg__inExtensionSetterMapForBuildingContext,
+           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_semanticContext & arg__ioSemanticContext,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc semanticAnalysis
+  public: virtual void method_semanticAnalysis (class GGS__5B_lstring_5D_ & arg_ioUsefulnessRootEntities,
+           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_string arg_inProductDirectory,
+           const class GGS_semanticContext arg__inSemanticContext,
+           class GGS_unifiedTypeMap & arg__ioTypeMap,
+           const class GGS_predefinedTypes arg__inPredefinedTypes,
+           class GGS__5B_semanticDeclarationForGeneration_5D_ & arg__ioSemanticDeclarationListForGeneration,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
@@ -8993,19 +8725,18 @@ class cPtr_doublePredefinedTypeAST : public cPtr_predefinedTypeAST {
 
 
 //--- Default constructor
-  public: cPtr_doublePredefinedTypeAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_f_36__34_TypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_doublePredefinedTypeAST (const GGS_bool & in_isPredefined,
-                                        const GGS_string & in_mPredefinedTypeName,
-                                        Compiler * inCompiler
-                                        COMMA_LOCATION_ARGS) ;
+  public: cPtr_f_36__34_TypeDeclarationAST (const GGS_bool & in_isPredefined,
+                                            Compiler * inCompiler
+                                            COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@doublePredefinedTypeAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@f64TypeDeclarationAST" ; }
 
 
 
@@ -9013,15 +8744,15 @@ class cPtr_doublePredefinedTypeAST : public cPtr_predefinedTypeAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @s_36__34_PredefinedTypeAST reference class
+// Phase 1: @s_36__34_TypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_s_36__34_PredefinedTypeAST : public GGS_predefinedTypeAST {
+class GGS_s_36__34_TypeDeclarationAST : public GGS_semanticDeclarationAST {
 //--------------------------------- Default constructor
-  public: GGS_s_36__34_PredefinedTypeAST (void) ;
+  public: GGS_s_36__34_TypeDeclarationAST (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_s_36__34_PredefinedTypeAST (const class cPtr_s_36__34_PredefinedTypeAST * inSourcePtr) ;
+  public: GGS_s_36__34_TypeDeclarationAST (const class cPtr_s_36__34_TypeDeclarationAST * inSourcePtr) ;
 
 //--------------------------------- Property access
 
@@ -9029,13 +8760,12 @@ class GGS_s_36__34_PredefinedTypeAST : public GGS_predefinedTypeAST {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_s_36__34_PredefinedTypeAST init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
-                                                                          const class GGS_string & inOperand1,
-                                                                          Compiler * inCompiler
-                                                                          COMMA_LOCATION_ARGS) ;
+  public: static GGS_s_36__34_TypeDeclarationAST init_21_isPredefined (const class GGS_bool & inOperand0,
+                                                                       Compiler * inCompiler
+                                                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_s_36__34_PredefinedTypeAST & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_s_36__34_TypeDeclarationAST & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -9052,31 +8782,51 @@ class GGS_s_36__34_PredefinedTypeAST : public GGS_predefinedTypeAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @s64PredefinedTypeAST class
+// Phase 2: pointer class for @s64TypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_s_36__34_PredefinedTypeAST : public cPtr_predefinedTypeAST {
+class cPtr_s_36__34_TypeDeclarationAST : public cPtr_semanticDeclarationAST {
 
 //--------------------------------- Initializers
-  public: void s_36__34_PredefinedTypeAST_init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
-                                                                    const class GGS_string & inOperand1,
-                                                                    Compiler * inCompiler) ;
+  public: void s_36__34_TypeDeclarationAST_init_21_isPredefined (const class GGS_bool & inOperand0,
+                                                                 Compiler * inCompiler) ;
 
 
-//--- Extension func cppDeclarationString
-  public: virtual class GGS_string getter_cppDeclarationString (Compiler * COMMA_LOCATION_ARGS) const override ;
+//--- Extension func keyRepresentation
+  public: virtual class GGS_string getter_keyRepresentation (Compiler * COMMA_LOCATION_ARGS) const override ;
 
-//--- Extension func getSupportedOperatorFlags
-  public: virtual class GGS_typeFeatures getter_getSupportedOperatorFlags (Compiler * COMMA_LOCATION_ARGS) const override ;
-
-//--- Extension proc getClassFunctionMap
-  public: virtual void method_getClassFunctionMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_classFunctionMap & arg_outClassFunctionMap,
+//--- Extension proc declareType
+  public: virtual void method_declareType (class GGS_unifiedTypeMap & arg__ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
-//--- Extension proc getGetterMap
-  public: virtual void method_getGetterMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_getterMap & arg_outGetterMap,
+//--- Extension proc enterDeclarationInGraph
+  public: virtual void method_enterDeclarationInGraph (class GGS_semanticTypePrecedenceGraph & arg_ioSemanticTypePrecedenceGraph,
+           class GGS_equatableExtensionMap & arg_ioEquatableExtensionMap,
+           class GGS_extensionInitializerForBuildingContext & arg_ioExtensionInitializerForBuildingContext,
+           class GGS_extensionMethodMapForBuildingContext & arg_ioExtensionMethodMapForBuildingContext,
+           class GGS_extensionGetterMapForBuildingContext & arg_ioExtensionGetterMapForBuildingContext,
+           class GGS_extensionSetterMapForBuildingContext & arg_ioExtensionSetterMapForBuildingContext,
+           class GGS__5B_semanticDeclarationAST_5D_ & arg_ioExtensionOverrideDefinitionList,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc enterDeclarationInSemanticContext
+  public: virtual void method_enterDeclarationInSemanticContext (class GGS_equatableExtensionMap & arg__ioEquatableExtensionMap,
+           const class GGS_extensionInitializerForBuildingContext arg__inExtensionInitializerMapForBuildingContext,
+           const class GGS_extensionMethodMapForBuildingContext arg__inExtensionMethodMapForBuildingContext,
+           const class GGS_extensionGetterMapForBuildingContext arg__inExtensionGetterMapForBuildingContext,
+           const class GGS_extensionSetterMapForBuildingContext arg__inExtensionSetterMapForBuildingContext,
+           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_semanticContext & arg__ioSemanticContext,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc semanticAnalysis
+  public: virtual void method_semanticAnalysis (class GGS__5B_lstring_5D_ & arg_ioUsefulnessRootEntities,
+           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_string arg_inProductDirectory,
+           const class GGS_semanticContext arg__inSemanticContext,
+           class GGS_unifiedTypeMap & arg__ioTypeMap,
+           const class GGS_predefinedTypes arg__inPredefinedTypes,
+           class GGS__5B_semanticDeclarationForGeneration_5D_ & arg__ioSemanticDeclarationListForGeneration,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
@@ -9084,19 +8834,18 @@ class cPtr_s_36__34_PredefinedTypeAST : public cPtr_predefinedTypeAST {
 
 
 //--- Default constructor
-  public: cPtr_s_36__34_PredefinedTypeAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_s_36__34_TypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_s_36__34_PredefinedTypeAST (const GGS_bool & in_isPredefined,
-                                           const GGS_string & in_mPredefinedTypeName,
-                                           Compiler * inCompiler
-                                           COMMA_LOCATION_ARGS) ;
+  public: cPtr_s_36__34_TypeDeclarationAST (const GGS_bool & in_isPredefined,
+                                            Compiler * inCompiler
+                                            COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@s64PredefinedTypeAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@s64TypeDeclarationAST" ; }
 
 
 
@@ -9104,15 +8853,15 @@ class cPtr_s_36__34_PredefinedTypeAST : public cPtr_predefinedTypeAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @charPredefinedTypeAST reference class
+// Phase 1: @charTypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_charPredefinedTypeAST : public GGS_predefinedTypeAST {
+class GGS_charTypeDeclarationAST : public GGS_semanticDeclarationAST {
 //--------------------------------- Default constructor
-  public: GGS_charPredefinedTypeAST (void) ;
+  public: GGS_charTypeDeclarationAST (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_charPredefinedTypeAST (const class cPtr_charPredefinedTypeAST * inSourcePtr) ;
+  public: GGS_charTypeDeclarationAST (const class cPtr_charTypeDeclarationAST * inSourcePtr) ;
 
 //--------------------------------- Property access
 
@@ -9120,13 +8869,12 @@ class GGS_charPredefinedTypeAST : public GGS_predefinedTypeAST {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_charPredefinedTypeAST init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
-                                                                     const class GGS_string & inOperand1,
-                                                                     Compiler * inCompiler
-                                                                     COMMA_LOCATION_ARGS) ;
+  public: static GGS_charTypeDeclarationAST init_21_isPredefined (const class GGS_bool & inOperand0,
+                                                                  Compiler * inCompiler
+                                                                  COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_charPredefinedTypeAST & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_charTypeDeclarationAST & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -9143,31 +8891,51 @@ class GGS_charPredefinedTypeAST : public GGS_predefinedTypeAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @charPredefinedTypeAST class
+// Phase 2: pointer class for @charTypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_charPredefinedTypeAST : public cPtr_predefinedTypeAST {
+class cPtr_charTypeDeclarationAST : public cPtr_semanticDeclarationAST {
 
 //--------------------------------- Initializers
-  public: void charPredefinedTypeAST_init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
-                                                               const class GGS_string & inOperand1,
-                                                               Compiler * inCompiler) ;
+  public: void charTypeDeclarationAST_init_21_isPredefined (const class GGS_bool & inOperand0,
+                                                            Compiler * inCompiler) ;
 
 
-//--- Extension func cppDeclarationString
-  public: virtual class GGS_string getter_cppDeclarationString (Compiler * COMMA_LOCATION_ARGS) const override ;
+//--- Extension func keyRepresentation
+  public: virtual class GGS_string getter_keyRepresentation (Compiler * COMMA_LOCATION_ARGS) const override ;
 
-//--- Extension func getSupportedOperatorFlags
-  public: virtual class GGS_typeFeatures getter_getSupportedOperatorFlags (Compiler * COMMA_LOCATION_ARGS) const override ;
-
-//--- Extension proc getClassFunctionMap
-  public: virtual void method_getClassFunctionMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_classFunctionMap & arg_outClassFunctionMap,
+//--- Extension proc declareType
+  public: virtual void method_declareType (class GGS_unifiedTypeMap & arg__ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
-//--- Extension proc getGetterMap
-  public: virtual void method_getGetterMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_getterMap & arg_outGetterMap,
+//--- Extension proc enterDeclarationInGraph
+  public: virtual void method_enterDeclarationInGraph (class GGS_semanticTypePrecedenceGraph & arg_ioSemanticTypePrecedenceGraph,
+           class GGS_equatableExtensionMap & arg_ioEquatableExtensionMap,
+           class GGS_extensionInitializerForBuildingContext & arg_ioExtensionInitializerForBuildingContext,
+           class GGS_extensionMethodMapForBuildingContext & arg_ioExtensionMethodMapForBuildingContext,
+           class GGS_extensionGetterMapForBuildingContext & arg_ioExtensionGetterMapForBuildingContext,
+           class GGS_extensionSetterMapForBuildingContext & arg_ioExtensionSetterMapForBuildingContext,
+           class GGS__5B_semanticDeclarationAST_5D_ & arg_ioExtensionOverrideDefinitionList,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc enterDeclarationInSemanticContext
+  public: virtual void method_enterDeclarationInSemanticContext (class GGS_equatableExtensionMap & arg__ioEquatableExtensionMap,
+           const class GGS_extensionInitializerForBuildingContext arg__inExtensionInitializerMapForBuildingContext,
+           const class GGS_extensionMethodMapForBuildingContext arg__inExtensionMethodMapForBuildingContext,
+           const class GGS_extensionGetterMapForBuildingContext arg__inExtensionGetterMapForBuildingContext,
+           const class GGS_extensionSetterMapForBuildingContext arg__inExtensionSetterMapForBuildingContext,
+           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_semanticContext & arg__ioSemanticContext,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc semanticAnalysis
+  public: virtual void method_semanticAnalysis (class GGS__5B_lstring_5D_ & arg_ioUsefulnessRootEntities,
+           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_string arg_inProductDirectory,
+           const class GGS_semanticContext arg__inSemanticContext,
+           class GGS_unifiedTypeMap & arg__ioTypeMap,
+           const class GGS_predefinedTypes arg__inPredefinedTypes,
+           class GGS__5B_semanticDeclarationForGeneration_5D_ & arg__ioSemanticDeclarationListForGeneration,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
@@ -9175,19 +8943,18 @@ class cPtr_charPredefinedTypeAST : public cPtr_predefinedTypeAST {
 
 
 //--- Default constructor
-  public: cPtr_charPredefinedTypeAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_charTypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_charPredefinedTypeAST (const GGS_bool & in_isPredefined,
-                                      const GGS_string & in_mPredefinedTypeName,
-                                      Compiler * inCompiler
-                                      COMMA_LOCATION_ARGS) ;
+  public: cPtr_charTypeDeclarationAST (const GGS_bool & in_isPredefined,
+                                       Compiler * inCompiler
+                                       COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@charPredefinedTypeAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@charTypeDeclarationAST" ; }
 
 
 
@@ -9195,15 +8962,15 @@ class cPtr_charPredefinedTypeAST : public cPtr_predefinedTypeAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @filewrapperPredefinedTypeAST reference class
+// Phase 1: @filewrapperTypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_filewrapperPredefinedTypeAST : public GGS_predefinedTypeAST {
+class GGS_filewrapperTypeDeclarationAST : public GGS_semanticDeclarationAST {
 //--------------------------------- Default constructor
-  public: GGS_filewrapperPredefinedTypeAST (void) ;
+  public: GGS_filewrapperTypeDeclarationAST (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_filewrapperPredefinedTypeAST (const class cPtr_filewrapperPredefinedTypeAST * inSourcePtr) ;
+  public: GGS_filewrapperTypeDeclarationAST (const class cPtr_filewrapperTypeDeclarationAST * inSourcePtr) ;
 
 //--------------------------------- Property access
 
@@ -9211,13 +8978,12 @@ class GGS_filewrapperPredefinedTypeAST : public GGS_predefinedTypeAST {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_filewrapperPredefinedTypeAST init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
-                                                                            const class GGS_string & inOperand1,
-                                                                            Compiler * inCompiler
-                                                                            COMMA_LOCATION_ARGS) ;
+  public: static GGS_filewrapperTypeDeclarationAST init_21_isPredefined (const class GGS_bool & inOperand0,
+                                                                         Compiler * inCompiler
+                                                                         COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_filewrapperPredefinedTypeAST & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_filewrapperTypeDeclarationAST & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -9234,31 +9000,51 @@ class GGS_filewrapperPredefinedTypeAST : public GGS_predefinedTypeAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @filewrapperPredefinedTypeAST class
+// Phase 2: pointer class for @filewrapperTypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_filewrapperPredefinedTypeAST : public cPtr_predefinedTypeAST {
+class cPtr_filewrapperTypeDeclarationAST : public cPtr_semanticDeclarationAST {
 
 //--------------------------------- Initializers
-  public: void filewrapperPredefinedTypeAST_init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
-                                                                      const class GGS_string & inOperand1,
-                                                                      Compiler * inCompiler) ;
+  public: void filewrapperTypeDeclarationAST_init_21_isPredefined (const class GGS_bool & inOperand0,
+                                                                   Compiler * inCompiler) ;
 
 
-//--- Extension func cppDeclarationString
-  public: virtual class GGS_string getter_cppDeclarationString (Compiler * COMMA_LOCATION_ARGS) const override ;
+//--- Extension func keyRepresentation
+  public: virtual class GGS_string getter_keyRepresentation (Compiler * COMMA_LOCATION_ARGS) const override ;
 
-//--- Extension func getSupportedOperatorFlags
-  public: virtual class GGS_typeFeatures getter_getSupportedOperatorFlags (Compiler * COMMA_LOCATION_ARGS) const override ;
-
-//--- Extension proc getGetterMap
-  public: virtual void method_getGetterMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_getterMap & arg_outGetterMap,
+//--- Extension proc declareType
+  public: virtual void method_declareType (class GGS_unifiedTypeMap & arg__ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
-//--- Extension proc getSetterMap
-  public: virtual void method_getSetterMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_setterMap & arg_outSetterMap,
+//--- Extension proc enterDeclarationInGraph
+  public: virtual void method_enterDeclarationInGraph (class GGS_semanticTypePrecedenceGraph & arg_ioSemanticTypePrecedenceGraph,
+           class GGS_equatableExtensionMap & arg_ioEquatableExtensionMap,
+           class GGS_extensionInitializerForBuildingContext & arg_ioExtensionInitializerForBuildingContext,
+           class GGS_extensionMethodMapForBuildingContext & arg_ioExtensionMethodMapForBuildingContext,
+           class GGS_extensionGetterMapForBuildingContext & arg_ioExtensionGetterMapForBuildingContext,
+           class GGS_extensionSetterMapForBuildingContext & arg_ioExtensionSetterMapForBuildingContext,
+           class GGS__5B_semanticDeclarationAST_5D_ & arg_ioExtensionOverrideDefinitionList,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc enterDeclarationInSemanticContext
+  public: virtual void method_enterDeclarationInSemanticContext (class GGS_equatableExtensionMap & arg__ioEquatableExtensionMap,
+           const class GGS_extensionInitializerForBuildingContext arg__inExtensionInitializerMapForBuildingContext,
+           const class GGS_extensionMethodMapForBuildingContext arg__inExtensionMethodMapForBuildingContext,
+           const class GGS_extensionGetterMapForBuildingContext arg__inExtensionGetterMapForBuildingContext,
+           const class GGS_extensionSetterMapForBuildingContext arg__inExtensionSetterMapForBuildingContext,
+           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_semanticContext & arg__ioSemanticContext,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc semanticAnalysis
+  public: virtual void method_semanticAnalysis (class GGS__5B_lstring_5D_ & arg_ioUsefulnessRootEntities,
+           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_string arg_inProductDirectory,
+           const class GGS_semanticContext arg__inSemanticContext,
+           class GGS_unifiedTypeMap & arg__ioTypeMap,
+           const class GGS_predefinedTypes arg__inPredefinedTypes,
+           class GGS__5B_semanticDeclarationForGeneration_5D_ & arg__ioSemanticDeclarationListForGeneration,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
@@ -9266,19 +9052,18 @@ class cPtr_filewrapperPredefinedTypeAST : public cPtr_predefinedTypeAST {
 
 
 //--- Default constructor
-  public: cPtr_filewrapperPredefinedTypeAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_filewrapperTypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_filewrapperPredefinedTypeAST (const GGS_bool & in_isPredefined,
-                                             const GGS_string & in_mPredefinedTypeName,
-                                             Compiler * inCompiler
-                                             COMMA_LOCATION_ARGS) ;
+  public: cPtr_filewrapperTypeDeclarationAST (const GGS_bool & in_isPredefined,
+                                              Compiler * inCompiler
+                                              COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@filewrapperPredefinedTypeAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@filewrapperTypeDeclarationAST" ; }
 
 
 
@@ -9286,15 +9071,15 @@ class cPtr_filewrapperPredefinedTypeAST : public cPtr_predefinedTypeAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @applicationPredefinedTypeAST reference class
+// Phase 1: @applicationTypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_applicationPredefinedTypeAST : public GGS_predefinedTypeAST {
+class GGS_applicationTypeDeclarationAST : public GGS_semanticDeclarationAST {
 //--------------------------------- Default constructor
-  public: GGS_applicationPredefinedTypeAST (void) ;
+  public: GGS_applicationTypeDeclarationAST (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_applicationPredefinedTypeAST (const class cPtr_applicationPredefinedTypeAST * inSourcePtr) ;
+  public: GGS_applicationTypeDeclarationAST (const class cPtr_applicationTypeDeclarationAST * inSourcePtr) ;
 
 //--------------------------------- Property access
 
@@ -9302,13 +9087,12 @@ class GGS_applicationPredefinedTypeAST : public GGS_predefinedTypeAST {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_applicationPredefinedTypeAST init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
-                                                                            const class GGS_string & inOperand1,
-                                                                            Compiler * inCompiler
-                                                                            COMMA_LOCATION_ARGS) ;
+  public: static GGS_applicationTypeDeclarationAST init_21_isPredefined (const class GGS_bool & inOperand0,
+                                                                         Compiler * inCompiler
+                                                                         COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_applicationPredefinedTypeAST & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_applicationTypeDeclarationAST & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -9325,34 +9109,51 @@ class GGS_applicationPredefinedTypeAST : public GGS_predefinedTypeAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @applicationPredefinedTypeAST class
+// Phase 2: pointer class for @applicationTypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_applicationPredefinedTypeAST : public cPtr_predefinedTypeAST {
+class cPtr_applicationTypeDeclarationAST : public cPtr_semanticDeclarationAST {
 
 //--------------------------------- Initializers
-  public: void applicationPredefinedTypeAST_init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
-                                                                      const class GGS_string & inOperand1,
-                                                                      Compiler * inCompiler) ;
+  public: void applicationTypeDeclarationAST_init_21_isPredefined (const class GGS_bool & inOperand0,
+                                                                   Compiler * inCompiler) ;
 
 
-//--- Extension func cppDeclarationString
-  public: virtual class GGS_string getter_cppDeclarationString (Compiler * COMMA_LOCATION_ARGS) const override ;
+//--- Extension func keyRepresentation
+  public: virtual class GGS_string getter_keyRepresentation (Compiler * COMMA_LOCATION_ARGS) const override ;
 
-//--- Extension func getSupportedOperatorFlags
-  public: virtual class GGS_typeFeatures getter_getSupportedOperatorFlags (Compiler * COMMA_LOCATION_ARGS) const override ;
-
-//--- Extension func typeKind
-  public: virtual class GGS_typeKindEnum getter_typeKind (Compiler * COMMA_LOCATION_ARGS) const override ;
-
-//--- Extension proc getClassFunctionMap
-  public: virtual void method_getClassFunctionMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_classFunctionMap & arg_outClassFunctionMap,
+//--- Extension proc declareType
+  public: virtual void method_declareType (class GGS_unifiedTypeMap & arg__ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
-//--- Extension proc getClassMethodMap
-  public: virtual void method_getClassMethodMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_classMethodMap & arg_outClassMethodMap,
+//--- Extension proc enterDeclarationInGraph
+  public: virtual void method_enterDeclarationInGraph (class GGS_semanticTypePrecedenceGraph & arg_ioSemanticTypePrecedenceGraph,
+           class GGS_equatableExtensionMap & arg_ioEquatableExtensionMap,
+           class GGS_extensionInitializerForBuildingContext & arg_ioExtensionInitializerForBuildingContext,
+           class GGS_extensionMethodMapForBuildingContext & arg_ioExtensionMethodMapForBuildingContext,
+           class GGS_extensionGetterMapForBuildingContext & arg_ioExtensionGetterMapForBuildingContext,
+           class GGS_extensionSetterMapForBuildingContext & arg_ioExtensionSetterMapForBuildingContext,
+           class GGS__5B_semanticDeclarationAST_5D_ & arg_ioExtensionOverrideDefinitionList,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc enterDeclarationInSemanticContext
+  public: virtual void method_enterDeclarationInSemanticContext (class GGS_equatableExtensionMap & arg__ioEquatableExtensionMap,
+           const class GGS_extensionInitializerForBuildingContext arg__inExtensionInitializerMapForBuildingContext,
+           const class GGS_extensionMethodMapForBuildingContext arg__inExtensionMethodMapForBuildingContext,
+           const class GGS_extensionGetterMapForBuildingContext arg__inExtensionGetterMapForBuildingContext,
+           const class GGS_extensionSetterMapForBuildingContext arg__inExtensionSetterMapForBuildingContext,
+           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_semanticContext & arg__ioSemanticContext,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc semanticAnalysis
+  public: virtual void method_semanticAnalysis (class GGS__5B_lstring_5D_ & arg_ioUsefulnessRootEntities,
+           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_string arg_inProductDirectory,
+           const class GGS_semanticContext arg__inSemanticContext,
+           class GGS_unifiedTypeMap & arg__ioTypeMap,
+           const class GGS_predefinedTypes arg__inPredefinedTypes,
+           class GGS__5B_semanticDeclarationForGeneration_5D_ & arg__ioSemanticDeclarationListForGeneration,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
@@ -9360,19 +9161,18 @@ class cPtr_applicationPredefinedTypeAST : public cPtr_predefinedTypeAST {
 
 
 //--- Default constructor
-  public: cPtr_applicationPredefinedTypeAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_applicationTypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_applicationPredefinedTypeAST (const GGS_bool & in_isPredefined,
-                                             const GGS_string & in_mPredefinedTypeName,
-                                             Compiler * inCompiler
-                                             COMMA_LOCATION_ARGS) ;
+  public: cPtr_applicationTypeDeclarationAST (const GGS_bool & in_isPredefined,
+                                              Compiler * inCompiler
+                                              COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@applicationPredefinedTypeAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@applicationTypeDeclarationAST" ; }
 
 
 
@@ -9380,15 +9180,15 @@ class cPtr_applicationPredefinedTypeAST : public cPtr_predefinedTypeAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @boolPredefinedTypeAST reference class
+// Phase 1: @boolTypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_boolPredefinedTypeAST : public GGS_predefinedTypeAST {
+class GGS_boolTypeDeclarationAST : public GGS_semanticDeclarationAST {
 //--------------------------------- Default constructor
-  public: GGS_boolPredefinedTypeAST (void) ;
+  public: GGS_boolTypeDeclarationAST (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_boolPredefinedTypeAST (const class cPtr_boolPredefinedTypeAST * inSourcePtr) ;
+  public: GGS_boolTypeDeclarationAST (const class cPtr_boolTypeDeclarationAST * inSourcePtr) ;
 
 //--------------------------------- Property access
 
@@ -9396,13 +9196,12 @@ class GGS_boolPredefinedTypeAST : public GGS_predefinedTypeAST {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_boolPredefinedTypeAST init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
-                                                                     const class GGS_string & inOperand1,
-                                                                     Compiler * inCompiler
-                                                                     COMMA_LOCATION_ARGS) ;
+  public: static GGS_boolTypeDeclarationAST init_21_isPredefined (const class GGS_bool & inOperand0,
+                                                                  Compiler * inCompiler
+                                                                  COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_boolPredefinedTypeAST & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_boolTypeDeclarationAST & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -9419,26 +9218,51 @@ class GGS_boolPredefinedTypeAST : public GGS_predefinedTypeAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @boolPredefinedTypeAST class
+// Phase 2: pointer class for @boolTypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_boolPredefinedTypeAST : public cPtr_predefinedTypeAST {
+class cPtr_boolTypeDeclarationAST : public cPtr_semanticDeclarationAST {
 
 //--------------------------------- Initializers
-  public: void boolPredefinedTypeAST_init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
-                                                               const class GGS_string & inOperand1,
-                                                               Compiler * inCompiler) ;
+  public: void boolTypeDeclarationAST_init_21_isPredefined (const class GGS_bool & inOperand0,
+                                                            Compiler * inCompiler) ;
 
 
-//--- Extension func cppDeclarationString
-  public: virtual class GGS_string getter_cppDeclarationString (Compiler * COMMA_LOCATION_ARGS) const override ;
+//--- Extension func keyRepresentation
+  public: virtual class GGS_string getter_keyRepresentation (Compiler * COMMA_LOCATION_ARGS) const override ;
 
-//--- Extension func getSupportedOperatorFlags
-  public: virtual class GGS_typeFeatures getter_getSupportedOperatorFlags (Compiler * COMMA_LOCATION_ARGS) const override ;
+//--- Extension proc declareType
+  public: virtual void method_declareType (class GGS_unifiedTypeMap & arg__ioTypeMap,
+           Compiler * COMMA_LOCATION_ARGS) override ;
 
-//--- Extension proc getGetterMap
-  public: virtual void method_getGetterMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_getterMap & arg_outGetterMap,
+//--- Extension proc enterDeclarationInGraph
+  public: virtual void method_enterDeclarationInGraph (class GGS_semanticTypePrecedenceGraph & arg_ioSemanticTypePrecedenceGraph,
+           class GGS_equatableExtensionMap & arg_ioEquatableExtensionMap,
+           class GGS_extensionInitializerForBuildingContext & arg_ioExtensionInitializerForBuildingContext,
+           class GGS_extensionMethodMapForBuildingContext & arg_ioExtensionMethodMapForBuildingContext,
+           class GGS_extensionGetterMapForBuildingContext & arg_ioExtensionGetterMapForBuildingContext,
+           class GGS_extensionSetterMapForBuildingContext & arg_ioExtensionSetterMapForBuildingContext,
+           class GGS__5B_semanticDeclarationAST_5D_ & arg_ioExtensionOverrideDefinitionList,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc enterDeclarationInSemanticContext
+  public: virtual void method_enterDeclarationInSemanticContext (class GGS_equatableExtensionMap & arg__ioEquatableExtensionMap,
+           const class GGS_extensionInitializerForBuildingContext arg__inExtensionInitializerMapForBuildingContext,
+           const class GGS_extensionMethodMapForBuildingContext arg__inExtensionMethodMapForBuildingContext,
+           const class GGS_extensionGetterMapForBuildingContext arg__inExtensionGetterMapForBuildingContext,
+           const class GGS_extensionSetterMapForBuildingContext arg__inExtensionSetterMapForBuildingContext,
+           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_semanticContext & arg__ioSemanticContext,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc semanticAnalysis
+  public: virtual void method_semanticAnalysis (class GGS__5B_lstring_5D_ & arg_ioUsefulnessRootEntities,
+           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_string arg_inProductDirectory,
+           const class GGS_semanticContext arg__inSemanticContext,
+           class GGS_unifiedTypeMap & arg__ioTypeMap,
+           const class GGS_predefinedTypes arg__inPredefinedTypes,
+           class GGS__5B_semanticDeclarationForGeneration_5D_ & arg__ioSemanticDeclarationListForGeneration,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
@@ -9446,19 +9270,18 @@ class cPtr_boolPredefinedTypeAST : public cPtr_predefinedTypeAST {
 
 
 //--- Default constructor
-  public: cPtr_boolPredefinedTypeAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_boolTypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_boolPredefinedTypeAST (const GGS_bool & in_isPredefined,
-                                      const GGS_string & in_mPredefinedTypeName,
-                                      Compiler * inCompiler
-                                      COMMA_LOCATION_ARGS) ;
+  public: cPtr_boolTypeDeclarationAST (const GGS_bool & in_isPredefined,
+                                       Compiler * inCompiler
+                                       COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@boolPredefinedTypeAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@boolTypeDeclarationAST" ; }
 
 
 
@@ -9466,15 +9289,15 @@ class cPtr_boolPredefinedTypeAST : public cPtr_predefinedTypeAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @dataPredefinedTypeAST reference class
+// Phase 1: @dataTypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_dataPredefinedTypeAST : public GGS_predefinedTypeAST {
+class GGS_dataTypeDeclarationAST : public GGS_semanticDeclarationAST {
 //--------------------------------- Default constructor
-  public: GGS_dataPredefinedTypeAST (void) ;
+  public: GGS_dataTypeDeclarationAST (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_dataPredefinedTypeAST (const class cPtr_dataPredefinedTypeAST * inSourcePtr) ;
+  public: GGS_dataTypeDeclarationAST (const class cPtr_dataTypeDeclarationAST * inSourcePtr) ;
 
 //--------------------------------- Property access
 
@@ -9482,13 +9305,12 @@ class GGS_dataPredefinedTypeAST : public GGS_predefinedTypeAST {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_dataPredefinedTypeAST init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
-                                                                     const class GGS_string & inOperand1,
-                                                                     Compiler * inCompiler
-                                                                     COMMA_LOCATION_ARGS) ;
+  public: static GGS_dataTypeDeclarationAST init_21_isPredefined (const class GGS_bool & inOperand0,
+                                                                  Compiler * inCompiler
+                                                                  COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_dataPredefinedTypeAST & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_dataTypeDeclarationAST & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -9505,45 +9327,51 @@ class GGS_dataPredefinedTypeAST : public GGS_predefinedTypeAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @dataPredefinedTypeAST class
+// Phase 2: pointer class for @dataTypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_dataPredefinedTypeAST : public cPtr_predefinedTypeAST {
+class cPtr_dataTypeDeclarationAST : public cPtr_semanticDeclarationAST {
 
 //--------------------------------- Initializers
-  public: void dataPredefinedTypeAST_init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
-                                                               const class GGS_string & inOperand1,
-                                                               Compiler * inCompiler) ;
+  public: void dataTypeDeclarationAST_init_21_isPredefined (const class GGS_bool & inOperand0,
+                                                            Compiler * inCompiler) ;
 
 
-//--- Extension func cppDeclarationString
-  public: virtual class GGS_string getter_cppDeclarationString (Compiler * COMMA_LOCATION_ARGS) const override ;
+//--- Extension func keyRepresentation
+  public: virtual class GGS_string getter_keyRepresentation (Compiler * COMMA_LOCATION_ARGS) const override ;
 
-//--- Extension func getSupportedOperatorFlags
-  public: virtual class GGS_typeFeatures getter_getSupportedOperatorFlags (Compiler * COMMA_LOCATION_ARGS) const override ;
-
-//--- Extension func initializers
-  public: virtual class GGS__5B_initializerDescriptionAST_5D_ getter_initializers (Compiler * COMMA_LOCATION_ARGS) const override ;
-
-//--- Extension proc getEnumerationList
-  public: virtual void method_getEnumerationList (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS__5B_enumerationDescriptor_5D_ & arg_outEnumerationList,
-           class GGS_string & arg_outEnumeratedType,
+//--- Extension proc declareType
+  public: virtual void method_declareType (class GGS_unifiedTypeMap & arg__ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
-//--- Extension proc getGetterMap
-  public: virtual void method_getGetterMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_getterMap & arg_outGetterMap,
+//--- Extension proc enterDeclarationInGraph
+  public: virtual void method_enterDeclarationInGraph (class GGS_semanticTypePrecedenceGraph & arg_ioSemanticTypePrecedenceGraph,
+           class GGS_equatableExtensionMap & arg_ioEquatableExtensionMap,
+           class GGS_extensionInitializerForBuildingContext & arg_ioExtensionInitializerForBuildingContext,
+           class GGS_extensionMethodMapForBuildingContext & arg_ioExtensionMethodMapForBuildingContext,
+           class GGS_extensionGetterMapForBuildingContext & arg_ioExtensionGetterMapForBuildingContext,
+           class GGS_extensionSetterMapForBuildingContext & arg_ioExtensionSetterMapForBuildingContext,
+           class GGS__5B_semanticDeclarationAST_5D_ & arg_ioExtensionOverrideDefinitionList,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
-//--- Extension proc getInstanceMethodMap
-  public: virtual void method_getInstanceMethodMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_instanceMethodMap & arg_outInstanceMethodMap,
+//--- Extension proc enterDeclarationInSemanticContext
+  public: virtual void method_enterDeclarationInSemanticContext (class GGS_equatableExtensionMap & arg__ioEquatableExtensionMap,
+           const class GGS_extensionInitializerForBuildingContext arg__inExtensionInitializerMapForBuildingContext,
+           const class GGS_extensionMethodMapForBuildingContext arg__inExtensionMethodMapForBuildingContext,
+           const class GGS_extensionGetterMapForBuildingContext arg__inExtensionGetterMapForBuildingContext,
+           const class GGS_extensionSetterMapForBuildingContext arg__inExtensionSetterMapForBuildingContext,
+           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_semanticContext & arg__ioSemanticContext,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
-//--- Extension proc getSetterMap
-  public: virtual void method_getSetterMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_setterMap & arg_outSetterMap,
+//--- Extension proc semanticAnalysis
+  public: virtual void method_semanticAnalysis (class GGS__5B_lstring_5D_ & arg_ioUsefulnessRootEntities,
+           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_string arg_inProductDirectory,
+           const class GGS_semanticContext arg__inSemanticContext,
+           class GGS_unifiedTypeMap & arg__ioTypeMap,
+           const class GGS_predefinedTypes arg__inPredefinedTypes,
+           class GGS__5B_semanticDeclarationForGeneration_5D_ & arg__ioSemanticDeclarationListForGeneration,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
@@ -9551,19 +9379,18 @@ class cPtr_dataPredefinedTypeAST : public cPtr_predefinedTypeAST {
 
 
 //--- Default constructor
-  public: cPtr_dataPredefinedTypeAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_dataTypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_dataPredefinedTypeAST (const GGS_bool & in_isPredefined,
-                                      const GGS_string & in_mPredefinedTypeName,
-                                      Compiler * inCompiler
-                                      COMMA_LOCATION_ARGS) ;
+  public: cPtr_dataTypeDeclarationAST (const GGS_bool & in_isPredefined,
+                                       Compiler * inCompiler
+                                       COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@dataPredefinedTypeAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@dataTypeDeclarationAST" ; }
 
 
 
@@ -9571,15 +9398,15 @@ class cPtr_dataPredefinedTypeAST : public cPtr_predefinedTypeAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @stringsetPredefinedTypeAST reference class
+// Phase 1: @stringsetTypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_stringsetPredefinedTypeAST : public GGS_predefinedTypeAST {
+class GGS_stringsetTypeDeclarationAST : public GGS_semanticDeclarationAST {
 //--------------------------------- Default constructor
-  public: GGS_stringsetPredefinedTypeAST (void) ;
+  public: GGS_stringsetTypeDeclarationAST (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_stringsetPredefinedTypeAST (const class cPtr_stringsetPredefinedTypeAST * inSourcePtr) ;
+  public: GGS_stringsetTypeDeclarationAST (const class cPtr_stringsetTypeDeclarationAST * inSourcePtr) ;
 
 //--------------------------------- Property access
 
@@ -9587,13 +9414,12 @@ class GGS_stringsetPredefinedTypeAST : public GGS_predefinedTypeAST {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_stringsetPredefinedTypeAST init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
-                                                                          const class GGS_string & inOperand1,
-                                                                          Compiler * inCompiler
-                                                                          COMMA_LOCATION_ARGS) ;
+  public: static GGS_stringsetTypeDeclarationAST init_21_isPredefined (const class GGS_bool & inOperand0,
+                                                                       Compiler * inCompiler
+                                                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_stringsetPredefinedTypeAST & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_stringsetTypeDeclarationAST & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -9610,43 +9436,51 @@ class GGS_stringsetPredefinedTypeAST : public GGS_predefinedTypeAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @stringsetPredefinedTypeAST class
+// Phase 2: pointer class for @stringsetTypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_stringsetPredefinedTypeAST : public cPtr_predefinedTypeAST {
+class cPtr_stringsetTypeDeclarationAST : public cPtr_semanticDeclarationAST {
 
 //--------------------------------- Initializers
-  public: void stringsetPredefinedTypeAST_init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
-                                                                    const class GGS_string & inOperand1,
-                                                                    Compiler * inCompiler) ;
+  public: void stringsetTypeDeclarationAST_init_21_isPredefined (const class GGS_bool & inOperand0,
+                                                                 Compiler * inCompiler) ;
 
 
-//--- Extension func cppDeclarationString
-  public: virtual class GGS_string getter_cppDeclarationString (Compiler * COMMA_LOCATION_ARGS) const override ;
+//--- Extension func keyRepresentation
+  public: virtual class GGS_string getter_keyRepresentation (Compiler * COMMA_LOCATION_ARGS) const override ;
 
-//--- Extension func getSupportedOperatorFlags
-  public: virtual class GGS_typeFeatures getter_getSupportedOperatorFlags (Compiler * COMMA_LOCATION_ARGS) const override ;
-
-//--- Extension func initializers
-  public: virtual class GGS__5B_initializerDescriptionAST_5D_ getter_initializers (Compiler * COMMA_LOCATION_ARGS) const override ;
-
-//--- Extension func supportsCollectionValue
-  public: virtual class GGS_bool getter_supportsCollectionValue (Compiler * COMMA_LOCATION_ARGS) const override ;
-
-//--- Extension proc getEnumerationList
-  public: virtual void method_getEnumerationList (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS__5B_enumerationDescriptor_5D_ & arg_outEnumerationList,
-           class GGS_string & arg_outEnumeratedType,
+//--- Extension proc declareType
+  public: virtual void method_declareType (class GGS_unifiedTypeMap & arg__ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
-//--- Extension proc getGetterMap
-  public: virtual void method_getGetterMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_getterMap & arg_outGetterMap,
+//--- Extension proc enterDeclarationInGraph
+  public: virtual void method_enterDeclarationInGraph (class GGS_semanticTypePrecedenceGraph & arg_ioSemanticTypePrecedenceGraph,
+           class GGS_equatableExtensionMap & arg_ioEquatableExtensionMap,
+           class GGS_extensionInitializerForBuildingContext & arg_ioExtensionInitializerForBuildingContext,
+           class GGS_extensionMethodMapForBuildingContext & arg_ioExtensionMethodMapForBuildingContext,
+           class GGS_extensionGetterMapForBuildingContext & arg_ioExtensionGetterMapForBuildingContext,
+           class GGS_extensionSetterMapForBuildingContext & arg_ioExtensionSetterMapForBuildingContext,
+           class GGS__5B_semanticDeclarationAST_5D_ & arg_ioExtensionOverrideDefinitionList,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
-//--- Extension proc getSetterMap
-  public: virtual void method_getSetterMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_setterMap & arg_outSetterMap,
+//--- Extension proc enterDeclarationInSemanticContext
+  public: virtual void method_enterDeclarationInSemanticContext (class GGS_equatableExtensionMap & arg__ioEquatableExtensionMap,
+           const class GGS_extensionInitializerForBuildingContext arg__inExtensionInitializerMapForBuildingContext,
+           const class GGS_extensionMethodMapForBuildingContext arg__inExtensionMethodMapForBuildingContext,
+           const class GGS_extensionGetterMapForBuildingContext arg__inExtensionGetterMapForBuildingContext,
+           const class GGS_extensionSetterMapForBuildingContext arg__inExtensionSetterMapForBuildingContext,
+           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_semanticContext & arg__ioSemanticContext,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc semanticAnalysis
+  public: virtual void method_semanticAnalysis (class GGS__5B_lstring_5D_ & arg_ioUsefulnessRootEntities,
+           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_string arg_inProductDirectory,
+           const class GGS_semanticContext arg__inSemanticContext,
+           class GGS_unifiedTypeMap & arg__ioTypeMap,
+           const class GGS_predefinedTypes arg__inPredefinedTypes,
+           class GGS__5B_semanticDeclarationForGeneration_5D_ & arg__ioSemanticDeclarationListForGeneration,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
@@ -9654,19 +9488,18 @@ class cPtr_stringsetPredefinedTypeAST : public cPtr_predefinedTypeAST {
 
 
 //--- Default constructor
-  public: cPtr_stringsetPredefinedTypeAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_stringsetTypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_stringsetPredefinedTypeAST (const GGS_bool & in_isPredefined,
-                                           const GGS_string & in_mPredefinedTypeName,
-                                           Compiler * inCompiler
-                                           COMMA_LOCATION_ARGS) ;
+  public: cPtr_stringsetTypeDeclarationAST (const GGS_bool & in_isPredefined,
+                                            Compiler * inCompiler
+                                            COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@stringsetPredefinedTypeAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@stringsetTypeDeclarationAST" ; }
 
 
 
@@ -12219,6 +12052,497 @@ class cPtr_lexicalStringNotMatchAST : public cPtr_lexicalExpressionAST {
 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@lexicalStringNotMatchAST" ; }
+
+
+
+} ;
+
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: [templateStringAbstractInstructionAST] array
+//--------------------------------------------------------------------------------------------------
+
+class DownEnumerator__5B_templateStringAbstractInstructionAST_5D_ final {
+//--- Constructor
+  public: DownEnumerator__5B_templateStringAbstractInstructionAST_5D_ (const class GGS__5B_templateStringAbstractInstructionAST_5D_ & inOperand) ;
+
+//--- No copy
+  private: DownEnumerator__5B_templateStringAbstractInstructionAST_5D_ (const DownEnumerator__5B_templateStringAbstractInstructionAST_5D_ &) = delete ;
+  private: DownEnumerator__5B_templateStringAbstractInstructionAST_5D_ & operator = (const DownEnumerator__5B_templateStringAbstractInstructionAST_5D_ &) = delete ;
+
+//---
+  public: inline bool hasCurrentObject (void) const { return mCurrent >= 0 ; }
+
+//---
+  public: inline void gotoNextObject (void) { mCurrent -= 1 ; }
+  public: inline int32_t index (void) { return mCurrent ; }
+
+//--- Current element access
+  public: class GGS_templateStringAbstractInstructionAST current (LOCATION_ARGS) const ;
+
+//---- Properties
+  private: const GenericArray <GGS_templateStringAbstractInstructionAST> mSharedArray ;
+  private: int32_t mCurrent ;
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class UpEnumerator__5B_templateStringAbstractInstructionAST_5D_ final {
+//--- Constructor
+  public: UpEnumerator__5B_templateStringAbstractInstructionAST_5D_ (const class GGS__5B_templateStringAbstractInstructionAST_5D_ & inOperand) ;
+
+//--- No copy
+  private: UpEnumerator__5B_templateStringAbstractInstructionAST_5D_ (const UpEnumerator__5B_templateStringAbstractInstructionAST_5D_ &) = delete ;
+  private: UpEnumerator__5B_templateStringAbstractInstructionAST_5D_ & operator = (const UpEnumerator__5B_templateStringAbstractInstructionAST_5D_ &) = delete ;
+
+//---
+  public: inline bool hasCurrentObject (void) const { return mCurrent < mSharedArray.count () ; }
+
+//---
+  public: inline void gotoNextObject (void) { mCurrent += 1 ; }
+
+//---
+  public: inline void rewind (void) { mCurrent = 0 ; }
+  public: inline int32_t index (void) { return mCurrent ; }
+
+//--- Current element access
+  public: class GGS_templateStringAbstractInstructionAST current (LOCATION_ARGS) const ;
+
+//---- Properties
+  private: const GenericArray <GGS_templateStringAbstractInstructionAST> mSharedArray ;
+  private: int32_t mCurrent ;
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class GGS__5B_templateStringAbstractInstructionAST_5D_ final {
+//--------------------------------- Private property
+  private: GenericArray <GGS_templateStringAbstractInstructionAST> mSharedArray ;
+  private: bool mIsValid ;
+
+//--------------------------------- Default constructor
+  public: GGS__5B_templateStringAbstractInstructionAST_5D_ (void) ;
+
+//--------------------------------- Handle copy
+  public: GGS__5B_templateStringAbstractInstructionAST_5D_ (const GGS__5B_templateStringAbstractInstructionAST_5D_ & inSource) ;
+  public: GGS__5B_templateStringAbstractInstructionAST_5D_ & operator = (const GGS__5B_templateStringAbstractInstructionAST_5D_ & inSource) ;
+
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_templateStringAbstractInstructionAST_5D_ ;
+ friend class DownEnumerator__5B_templateStringAbstractInstructionAST_5D_ ;
+
+//--------------------------------- Direct access
+  public: void removeAll (void) ;
+  public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
+
+//--- Methods that every type should implement
+  public: bool isValid (void) const { return mIsValid ; }
+
+  public: void drop (void) ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS__5B_templateStringAbstractInstructionAST_5D_ init (LOCATION_ARGS) ;
+
+//--------------------------------- += operator
+  public: void plusAssignOperation (const GGS__5B_templateStringAbstractInstructionAST_5D_ inOperand,
+                                    Compiler * inCompiler
+                                    COMMA_LOCATION_ARGS) ;
+
+//--------------------------------- ++= operator
+  public: void plusPlusAssignOperation (const GGS_templateStringAbstractInstructionAST & inOperand
+                                        COMMA_LOCATION_ARGS) ;
+//--------------------------------- + operator
+  public: GGS__5B_templateStringAbstractInstructionAST_5D_ add_operation (const GGS__5B_templateStringAbstractInstructionAST_5D_ & inOperand,
+                                                                          Compiler * inCompiler
+                                                                          COMMA_LOCATION_ARGS) const ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
+
+//--------------------------------- Setters
+  public: void setter_append (class GGS_templateStringAbstractInstructionAST constinArgument0,
+                              Compiler * inCompiler
+                              COMMA_LOCATION_ARGS) ;
+
+  public: void setter_insert (class GGS_templateStringAbstractInstructionAST constinArgument0,
+                              class GGS_u_33__32_ constinArgument1,
+                              Compiler * inCompiler
+                              COMMA_LOCATION_ARGS) ;
+
+  public: void setter_remove (class GGS_templateStringAbstractInstructionAST & outArgument0,
+                              class GGS_u_33__32_ constinArgument1,
+                              Compiler * inCompiler
+                              COMMA_LOCATION_ARGS) ;
+
+  public: void setter_removeAll (Compiler * inCompiler
+                                 COMMA_LOCATION_ARGS) ;
+
+  public: void setter_removeFirst (class GGS_templateStringAbstractInstructionAST & outArgument0,
+                                   Compiler * inCompiler
+                                   COMMA_LOCATION_ARGS) ;
+
+  public: void setter_removeLast (class GGS_templateStringAbstractInstructionAST & outArgument0,
+                                  Compiler * inCompiler
+                                  COMMA_LOCATION_ARGS) ;
+
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+
+  public: class GGS_templateStringAbstractInstructionAST getter_first (Compiler * inCompiler
+                                                                       COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_templateStringAbstractInstructionAST getter_last (Compiler * inCompiler
+                                                                      COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_templateStringAbstractInstructionAST_5D_ getter_removingFirst (const class GGS_u_33__32_ & constinOperand0,
+                                                                                       Compiler * inCompiler
+                                                                                       COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_templateStringAbstractInstructionAST_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+                                                                                      Compiler * inCompiler
+                                                                                      COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_templateStringAbstractInstructionAST_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
+                                                                                 const class GGS_u_33__32_ & constinOperand1,
+                                                                                 Compiler * inCompiler
+                                                                                 COMMA_LOCATION_ARGS) const ;
+
+
+//--------------------------------- Read subcripts
+  public: class GGS_templateStringAbstractInstructionAST readSubscript__3F_ (const class GGS_u_33__32_ & in0,
+                                                                             Compiler * inCompiler
+                                                                             COMMA_LOCATION_ARGS) const ;
+
+
+
+//--------------------------------- Write subcripts
+  public: void writeSubscript__3F_ (const class GGS_u_33__32_ in0,
+                                    const class GGS_templateStringAbstractInstructionAST inValue,
+                                    Compiler * inCompiler
+                                    COMMA_LOCATION_ARGS) ;
+
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @templateStringAbstractInstructionAST reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_templateStringAbstractInstructionAST : public AC_GALGAS_reference_class {
+//--------------------------------- Default constructor
+  public: GGS_templateStringAbstractInstructionAST (void) ;
+
+//--------------------------------- Constructor from pointer
+  public: GGS_templateStringAbstractInstructionAST (const class cPtr_templateStringAbstractInstructionAST * inSourcePtr) ;
+
+//--------------------------------- Property access
+
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_templateStringAbstractInstructionAST init (Compiler * inCompiler
+                                                                COMMA_LOCATION_ARGS) ;
+
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_templateStringAbstractInstructionAST & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 2: pointer class for @templateStringAbstractInstructionAST class
+//--------------------------------------------------------------------------------------------------
+
+class cPtr_templateStringAbstractInstructionAST : public AbstractStrongPtrClass {
+
+//--------------------------------- Initializers
+  public: void templateStringAbstractInstructionAST_init (Compiler * inCompiler) ;
+
+
+//--- Extension proc enterExpressionInSemanticContext
+  public: virtual void method_enterExpressionInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
+           Compiler * COMMA_LOCATION_ARGS) = 0 ;
+
+//--- Extension proc templateInstructionAnalysis
+  public: virtual void method_templateInstructionAnalysis (const class GGS_lstring arg_inUsefulnessCallerEntityName,
+           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_analysisContext arg_inAnalysisContext,
+           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_localVarManager & arg_ioVariableMap,
+           class GGS__5B_templateStringInstructionForGeneration_5D_ & arg_ioInstructionList,
+           Compiler * COMMA_LOCATION_ARGS) = 0 ;
+
+
+//--- Properties
+
+
+
+//--- Constructor
+  public: cPtr_templateStringAbstractInstructionAST (Compiler * inCompiler
+                                                     COMMA_LOCATION_ARGS) ;
+
+
+
+} ;
+
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: [templateStringInstructionForGeneration] array
+//--------------------------------------------------------------------------------------------------
+
+class DownEnumerator__5B_templateStringInstructionForGeneration_5D_ final {
+//--- Constructor
+  public: DownEnumerator__5B_templateStringInstructionForGeneration_5D_ (const class GGS__5B_templateStringInstructionForGeneration_5D_ & inOperand) ;
+
+//--- No copy
+  private: DownEnumerator__5B_templateStringInstructionForGeneration_5D_ (const DownEnumerator__5B_templateStringInstructionForGeneration_5D_ &) = delete ;
+  private: DownEnumerator__5B_templateStringInstructionForGeneration_5D_ & operator = (const DownEnumerator__5B_templateStringInstructionForGeneration_5D_ &) = delete ;
+
+//---
+  public: inline bool hasCurrentObject (void) const { return mCurrent >= 0 ; }
+
+//---
+  public: inline void gotoNextObject (void) { mCurrent -= 1 ; }
+  public: inline int32_t index (void) { return mCurrent ; }
+
+//--- Current element access
+  public: class GGS_templateStringInstructionForGeneration current (LOCATION_ARGS) const ;
+
+//---- Properties
+  private: const GenericArray <GGS_templateStringInstructionForGeneration> mSharedArray ;
+  private: int32_t mCurrent ;
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class UpEnumerator__5B_templateStringInstructionForGeneration_5D_ final {
+//--- Constructor
+  public: UpEnumerator__5B_templateStringInstructionForGeneration_5D_ (const class GGS__5B_templateStringInstructionForGeneration_5D_ & inOperand) ;
+
+//--- No copy
+  private: UpEnumerator__5B_templateStringInstructionForGeneration_5D_ (const UpEnumerator__5B_templateStringInstructionForGeneration_5D_ &) = delete ;
+  private: UpEnumerator__5B_templateStringInstructionForGeneration_5D_ & operator = (const UpEnumerator__5B_templateStringInstructionForGeneration_5D_ &) = delete ;
+
+//---
+  public: inline bool hasCurrentObject (void) const { return mCurrent < mSharedArray.count () ; }
+
+//---
+  public: inline void gotoNextObject (void) { mCurrent += 1 ; }
+
+//---
+  public: inline void rewind (void) { mCurrent = 0 ; }
+  public: inline int32_t index (void) { return mCurrent ; }
+
+//--- Current element access
+  public: class GGS_templateStringInstructionForGeneration current (LOCATION_ARGS) const ;
+
+//---- Properties
+  private: const GenericArray <GGS_templateStringInstructionForGeneration> mSharedArray ;
+  private: int32_t mCurrent ;
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class GGS__5B_templateStringInstructionForGeneration_5D_ final {
+//--------------------------------- Private property
+  private: GenericArray <GGS_templateStringInstructionForGeneration> mSharedArray ;
+  private: bool mIsValid ;
+
+//--------------------------------- Default constructor
+  public: GGS__5B_templateStringInstructionForGeneration_5D_ (void) ;
+
+//--------------------------------- Handle copy
+  public: GGS__5B_templateStringInstructionForGeneration_5D_ (const GGS__5B_templateStringInstructionForGeneration_5D_ & inSource) ;
+  public: GGS__5B_templateStringInstructionForGeneration_5D_ & operator = (const GGS__5B_templateStringInstructionForGeneration_5D_ & inSource) ;
+
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_templateStringInstructionForGeneration_5D_ ;
+ friend class DownEnumerator__5B_templateStringInstructionForGeneration_5D_ ;
+
+//--------------------------------- Direct access
+  public: void removeAll (void) ;
+  public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
+
+//--- Methods that every type should implement
+  public: bool isValid (void) const { return mIsValid ; }
+
+  public: void drop (void) ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS__5B_templateStringInstructionForGeneration_5D_ init (LOCATION_ARGS) ;
+
+//--------------------------------- += operator
+  public: void plusAssignOperation (const GGS__5B_templateStringInstructionForGeneration_5D_ inOperand,
+                                    Compiler * inCompiler
+                                    COMMA_LOCATION_ARGS) ;
+
+//--------------------------------- ++= operator
+  public: void plusPlusAssignOperation (const GGS_templateStringInstructionForGeneration & inOperand
+                                        COMMA_LOCATION_ARGS) ;
+//--------------------------------- + operator
+  public: GGS__5B_templateStringInstructionForGeneration_5D_ add_operation (const GGS__5B_templateStringInstructionForGeneration_5D_ & inOperand,
+                                                                            Compiler * inCompiler
+                                                                            COMMA_LOCATION_ARGS) const ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
+
+//--------------------------------- Setters
+  public: void setter_append (class GGS_templateStringInstructionForGeneration constinArgument0,
+                              Compiler * inCompiler
+                              COMMA_LOCATION_ARGS) ;
+
+  public: void setter_insert (class GGS_templateStringInstructionForGeneration constinArgument0,
+                              class GGS_u_33__32_ constinArgument1,
+                              Compiler * inCompiler
+                              COMMA_LOCATION_ARGS) ;
+
+  public: void setter_remove (class GGS_templateStringInstructionForGeneration & outArgument0,
+                              class GGS_u_33__32_ constinArgument1,
+                              Compiler * inCompiler
+                              COMMA_LOCATION_ARGS) ;
+
+  public: void setter_removeAll (Compiler * inCompiler
+                                 COMMA_LOCATION_ARGS) ;
+
+  public: void setter_removeFirst (class GGS_templateStringInstructionForGeneration & outArgument0,
+                                   Compiler * inCompiler
+                                   COMMA_LOCATION_ARGS) ;
+
+  public: void setter_removeLast (class GGS_templateStringInstructionForGeneration & outArgument0,
+                                  Compiler * inCompiler
+                                  COMMA_LOCATION_ARGS) ;
+
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+
+  public: class GGS_templateStringInstructionForGeneration getter_first (Compiler * inCompiler
+                                                                         COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_templateStringInstructionForGeneration getter_last (Compiler * inCompiler
+                                                                        COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_templateStringInstructionForGeneration_5D_ getter_removingFirst (const class GGS_u_33__32_ & constinOperand0,
+                                                                                         Compiler * inCompiler
+                                                                                         COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_templateStringInstructionForGeneration_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+                                                                                        Compiler * inCompiler
+                                                                                        COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_templateStringInstructionForGeneration_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
+                                                                                   const class GGS_u_33__32_ & constinOperand1,
+                                                                                   Compiler * inCompiler
+                                                                                   COMMA_LOCATION_ARGS) const ;
+
+
+//--------------------------------- Read subcripts
+  public: class GGS_templateStringInstructionForGeneration readSubscript__3F_ (const class GGS_u_33__32_ & in0,
+                                                                               Compiler * inCompiler
+                                                                               COMMA_LOCATION_ARGS) const ;
+
+
+
+//--------------------------------- Write subcripts
+  public: void writeSubscript__3F_ (const class GGS_u_33__32_ in0,
+                                    const class GGS_templateStringInstructionForGeneration inValue,
+                                    Compiler * inCompiler
+                                    COMMA_LOCATION_ARGS) ;
+
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @templateStringInstructionForGeneration reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_templateStringInstructionForGeneration : public AC_GALGAS_reference_class {
+//--------------------------------- Default constructor
+  public: GGS_templateStringInstructionForGeneration (void) ;
+
+//--------------------------------- Constructor from pointer
+  public: GGS_templateStringInstructionForGeneration (const class cPtr_templateStringInstructionForGeneration * inSourcePtr) ;
+
+//--------------------------------- Property access
+
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_templateStringInstructionForGeneration init (Compiler * inCompiler
+                                                                  COMMA_LOCATION_ARGS) ;
+
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_templateStringInstructionForGeneration & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 2: pointer class for @templateStringInstructionForGeneration class
+//--------------------------------------------------------------------------------------------------
+
+class cPtr_templateStringInstructionForGeneration : public AbstractStrongPtrClass {
+
+//--------------------------------- Initializers
+  public: void templateStringInstructionForGeneration_init (Compiler * inCompiler) ;
+
+
+//--- Extension proc templateCodeGeneration
+  public: virtual void method_templateCodeGeneration (const class GGS_string arg_inTargetVarCppName,
+           const class GGS_string arg_inColumnVarCppName,
+           class GGS_string & arg_ioGeneratedCode,
+           class GGS_stringset & arg_ioInclusionSet,
+           class GGS_u_33__32_ & arg__ioTemporaryVariableIndex,
+           class GGS_stringset & arg__ioUnusedVariableCppNameSet,
+           class GGS_bool & arg__ioUseColumnMarker,
+           Compiler * COMMA_LOCATION_ARGS) = 0 ;
+
+
+//--- Properties
+
+
+
+//--- Constructor
+  public: cPtr_templateStringInstructionForGeneration (Compiler * inCompiler
+                                                       COMMA_LOCATION_ARGS) ;
 
 
 

@@ -1,8 +1,6 @@
 //--------------------------------------------------------------------------------------------------
 //
-//  Generate predefined types
-//
-//  Copyright (C) 2010, ..., 2023 Pierre Molinaro.
+//  Copyright (C) 2010, ..., 2026 Pierre Molinaro.
 //
 //  MIT License
 //
@@ -22,54 +20,80 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-final class @binarysetPredefinedTypeAST : @predefinedTypeAST {
+private let @lstring BINARY_SET_TYPE_NAME = "binaryset".nowhere
+
+//--------------------------------------------------------------------------------------------------
+
+final class @binarysetTypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func initializers () -> [@initializerDescriptionAST] {
-    let defaultInitializer = @initializerDescriptionAST (!args: [], !hasCompilerArg: false)
-    let initializerFromBit = @initializerDescriptionAST (
-      !args: [@("bit".nowhere, "u32".nowhere, "inBitIndex".nowhere, false, true)],
-      !hasCompilerArg: false
+  override proc declareType (?!@unifiedTypeMap ioTypeMap) {
+    !?ioTypeMap.declareNewType (
+      !typeName: BINARY_SET_TYPE_NAME,
+      !isPredefined: self.isPredefined,
+      !isConcrete: true, // false if abstract class
+      !isFinal: true, // true if not class
+      !typeKind: .valueType,
+      !generateHeaderInSeparateFile: false, // Significant only for classes
+      !headerFileName: "predefined-types",
+      !headerKind: .twoHeaders
     )
-    let initializerFromPredicateString = @initializerDescriptionAST (
-      !args: [@("predicateString".nowhere, "string".nowhere, "inPredicateString".nowhere, false, true)],
-      !hasCompilerArg: true
-    )
-    result = [defaultInitializer, initializerFromBit, initializerFromPredicateString]
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func getSupportedOperatorFlags () -> @typeFeatures {
-    result = .infixAndOperator | .infixOrOperator | .infixXorOperator
+  override proc enterDeclarationInGraph
+    (?!@semanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
+    ?!@equatableExtensionMap _ioEquatableExtensionMap,
+    ?!@extensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
+    ?!@extensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
+    ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
+    ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
+    ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
+    let key = @lstring ("@" + BINARY_SET_TYPE_NAME.string, .nowhere)
+    !?ioSemanticTypePrecedenceGraph.addNode (key, self)
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override func keyRepresentation () ->@string {
+    result = "@" + BINARY_SET_TYPE_NAME
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc enterDeclarationInSemanticContext (?!@equatableExtensionMap _ioEquatableExtensionMap,
+                                   @extensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
+                                   @extensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
+                                   @extensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
+                                   @extensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
+                                   ?!@unifiedTypeMap ioTypeMap,
+                                   ?!@semanticContext ioSemanticContext) {
+  //--- Features
+    let features = @typeFeatures.infixAndOperator | .infixOrOperator | .infixXorOperator
       | .prefixTildeOperator | .infixShiftOperator
       | .equatable
       | .generateDescriptionGetterDeclaration
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  override proc getClassFunctionMap (?!@unifiedTypeMap ioUnifiedTypeMap,
-                                     !@classFunctionMap outMap) {
-    outMap = @()
+  //--- Class func map
+    var @classFunctionMap classFunctionMap = @()
     enterClassFunctionWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?classFunctionMap,
+      !?ioTypeMap,
       !name: "empty",
       !resultTypeName: "binaryset",
       !hasLexiqueArg:false
     )
     enterClassFunctionWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?classFunctionMap,
+      !?ioTypeMap,
       !name: "full",
       !resultTypeName: "binaryset",
       !hasLexiqueArg:false
     )
     enterClassFunctionWith3Arguments (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?classFunctionMap,
+      !?ioTypeMap,
       !name:"setFromNotEqualComparison",
       !label1: "leftFirstIndex",
       !argTypeName1:"u32",
@@ -84,8 +108,8 @@ final class @binarysetPredefinedTypeAST : @predefinedTypeAST {
       !hasLexiqueArg: true
     )
     enterClassFunctionWith3Arguments (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?classFunctionMap,
+      !?ioTypeMap,
       !name:"setFromEqualComparison",
       !label1: "leftFirstIndex",
       !argTypeName1:"u32",
@@ -100,8 +124,8 @@ final class @binarysetPredefinedTypeAST : @predefinedTypeAST {
       !hasLexiqueArg:true
     )
     enterClassFunctionWith3Arguments (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?classFunctionMap,
+      !?ioTypeMap,
       !name:"setFromStrictLowerComparison",
       !label1: "leftFirstIndex",
       !argTypeName1:"u32",
@@ -116,8 +140,8 @@ final class @binarysetPredefinedTypeAST : @predefinedTypeAST {
       !hasLexiqueArg:true
     )
     enterClassFunctionWith3Arguments (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?classFunctionMap,
+      !?ioTypeMap,
       !name:"setFromStrictGreaterComparison",
       !label1: "leftFirstIndex",
       !argTypeName1:"u32",
@@ -132,8 +156,8 @@ final class @binarysetPredefinedTypeAST : @predefinedTypeAST {
       !hasLexiqueArg:true
     )
     enterClassFunctionWith3Arguments (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?classFunctionMap,
+      !?ioTypeMap,
       !name:"setFromLowerOrEqualComparison",
       !label1: "leftFirstIndex",
       !argTypeName1:"u32",
@@ -148,8 +172,8 @@ final class @binarysetPredefinedTypeAST : @predefinedTypeAST {
       !hasLexiqueArg:true
     )
     enterClassFunctionWith3Arguments (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?classFunctionMap,
+      !?ioTypeMap,
       !name:"setFromGreaterOrEqualComparison",
       !label1: "leftFirstIndex",
       !argTypeName1:"u32",
@@ -164,8 +188,8 @@ final class @binarysetPredefinedTypeAST : @predefinedTypeAST {
       !hasLexiqueArg:true
     )
     enterClassFunctionWith3Arguments (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?classFunctionMap,
+      !?ioTypeMap,
       !name:"setFromEqualToConstant",
       !label1: "bitFirstIndex",
       !argTypeName1:"u32",
@@ -180,8 +204,8 @@ final class @binarysetPredefinedTypeAST : @predefinedTypeAST {
       !hasLexiqueArg:true
     )
     enterClassFunctionWith3Arguments (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?classFunctionMap,
+      !?ioTypeMap,
       !name:"setFromNotEqualToConstant",
       !label1: "bitFirstIndex",
       !argTypeName1:"u32",
@@ -196,8 +220,8 @@ final class @binarysetPredefinedTypeAST : @predefinedTypeAST {
       !hasLexiqueArg:true
     )
     enterClassFunctionWith3Arguments (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?classFunctionMap,
+      !?ioTypeMap,
       !name:"setFromStrictLowerThanConstant",
       !label1: "bitFirstIndex",
       !argTypeName1:"u32",
@@ -212,8 +236,8 @@ final class @binarysetPredefinedTypeAST : @predefinedTypeAST {
       !hasLexiqueArg:true
     )
     enterClassFunctionWith3Arguments (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?classFunctionMap,
+      !?ioTypeMap,
       !name:"setFromStrictGreaterThanConstant",
       !label1: "bitFirstIndex",
       !argTypeName1:"u32",
@@ -228,8 +252,8 @@ final class @binarysetPredefinedTypeAST : @predefinedTypeAST {
       !hasLexiqueArg:true
     )
     enterClassFunctionWith3Arguments (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?classFunctionMap,
+      !?ioTypeMap,
       !name:"setFromLowerOrEqualToConstant",
       !label1: "bitFirstIndex",
       !argTypeName1:"u32",
@@ -244,8 +268,8 @@ final class @binarysetPredefinedTypeAST : @predefinedTypeAST {
       !hasLexiqueArg:true
     )
     enterClassFunctionWith3Arguments (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?classFunctionMap,
+      !?ioTypeMap,
       !name:"setFromGreaterOrEqualToConstant",
       !label1: "bitFirstIndex",
       !argTypeName1:"u32",
@@ -259,44 +283,39 @@ final class @binarysetPredefinedTypeAST : @predefinedTypeAST {
       !resultTypeName:"binaryset",
       !hasLexiqueArg:true
     )
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  override proc getGetterMap (?!@unifiedTypeMap ioUnifiedTypeMap,
-                               !@getterMap outMap ) {
-    commonGetterMapForAllTypes (!?ioUnifiedTypeMap, ?outMap)
+  //--- Getter map
+    commonGetterMapForAllTypes (!?ioTypeMap, ?var @getterMap getterMap)
     enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"isFull",
       !returnedTypeName:"bool",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"nodeCount",
       !returnedTypeName:"u64",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"isEmpty",
       !returnedTypeName:"bool",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"significantVariableCount",
       !returnedTypeName:"u32",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWith2Arguments (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"ITE",
       "binaryset", "inTHENoperand",
       "binaryset", "inELSEoperand",
@@ -304,8 +323,8 @@ final class @binarysetPredefinedTypeAST : @predefinedTypeAST {
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWith2Arguments (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"print",
       "[string]", "inVariableList",
        "[u32]", "inBDDCount",
@@ -313,60 +332,60 @@ final class @binarysetPredefinedTypeAST : @predefinedTypeAST {
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"graphvizDump",
       !returnedTypeName:"string",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"graphviz",
       "[string]", "inBitNameList",
       !returnedTypeName:"string",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"transformedBy",
        "[u32]", "inTransformationArray",
       !returnedTypeName:"binaryset",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"forAllOnBitIndex",
       "u32", "inBitIndex",
       !returnedTypeName:"binaryset",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"forAllOnBitIndexAndBeyond", "u32", "inBitIndex",
       !returnedTypeName:"binaryset",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"existOnBitIndex", "u32", "inBitIndex",
       !returnedTypeName:"binaryset",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"existOnBitIndexAndBeyond", "u32", "inBitIndex",
       !returnedTypeName:"binaryset",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"valueCount",
       "u32",
       "inBitCount",
@@ -374,8 +393,8 @@ final class @binarysetPredefinedTypeAST : @predefinedTypeAST {
       !hasCompilerArgument:true
     )
    enterBaseFinalGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"bigValueCount",
       "u32",
       "inBitCount",
@@ -383,208 +402,303 @@ final class @binarysetPredefinedTypeAST : @predefinedTypeAST {
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"compressedValueCount",
       !returnedTypeName:"u64",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"uint64ValueList", "u32", "inBitCount",
       !returnedTypeName:"[u64]",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"stringValueList", "u32", "inBitCount",
       !returnedTypeName:"[string]",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWith2Arguments (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"stringValueListWithNameList", "u32", "inBitCount", "[string]", "inNameList",
       !returnedTypeName:"[string]",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"predicateStringValue",
       !returnedTypeName:"string",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"compressedStringValueList", "u32", "inBitCount",
       !returnedTypeName:"[string]",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWith2Arguments (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"swap10", "u32", "inBitCount1", "u32", "inBitCount2",
       !returnedTypeName:"binaryset",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWith3Arguments (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       "swap021", "u32", "inBitCount1", "u32", "inBitCount2", "u32", "inBitCount3",
       !returnedTypeName:"binaryset",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWith3Arguments (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       "swap102", "u32", "inBitCount1", "u32", "inBitCount2", "u32", "inBitCount3",
       !returnedTypeName:"binaryset",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWith3Arguments (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       "swap120", "u32", "inBitCount1", "u32", "inBitCount2", "u32", "inBitCount3",
       !returnedTypeName:"binaryset",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWith3Arguments (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       "swap201", "u32", "inBitCount1", "u32", "inBitCount2", "u32", "inBitCount3",
       !returnedTypeName:"binaryset",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWith3Arguments (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       "swap210", "u32", "inBitCount1", "u32", "inBitCount2", "u32", "inBitCount3",
       !returnedTypeName:"binaryset",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"transposedBy", "[u32]", "inTransposeVector",
       !returnedTypeName:"binaryset",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"transitiveClosure", "u32", "inBitCount",
       !returnedTypeName:"binaryset",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWith2Arguments (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"accessibleStates", "binaryset", "inInitialStateSet", "u32", "inBitCount",
       !returnedTypeName:"binaryset",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"implies", "binaryset", "inOperand",
       !returnedTypeName:"binaryset",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"equalTo", "binaryset", "inOperand",
       !returnedTypeName:"binaryset",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"notEqualTo", "binaryset", "inOperand",
       !returnedTypeName:"binaryset",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"lowerOrEqualTo", "binaryset", "inOperand",
       !returnedTypeName:"binaryset",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"greaterOrEqualTo", "binaryset", "inOperand",
       !returnedTypeName:"binaryset",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"strictGreaterThan", "binaryset", "inOperand",
       !returnedTypeName:"binaryset",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"strictLowerThan", "binaryset", "inOperand",
       !returnedTypeName:"binaryset",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWith2Arguments (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"binarySetByTranslatingFromIndex", "u32", "inFirstIndexToTranslate", "u32", "inTranslation",
       !returnedTypeName:"binaryset",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWith3Arguments (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       "containsValue", "u64", "inValue", "u32", "inFirstBit", "u32", "inBitCount",
       !returnedTypeName:"bool",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWith2Arguments (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"existsOnBitRange", "u32", "inFirstBit", "u32", "inBitCount",
       !returnedTypeName:"binaryset",
       !hasCompilerArgument:false
     )
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  override proc getClassMethodMap (?!@unifiedTypeMap ioUnifiedTypeMap,
-                                    !@classMethodMap outClassMethodMap ) {
-    outClassMethodMap = @()
+  //--- Class Method map
+    var @classMethodMap classMethodMap = @()
     enterClassMethodWithInputArgument (
-      !?outClassMethodMap,
-      !?ioUnifiedTypeMap,
+      !?classMethodMap,
+      !?ioTypeMap,
       !methodName:"setNodeTableSize",
       !argType:"u32",
       !argName:"inTableSize",
       !compilerArgument:false
     )
     enterClassMethodWithInputArgument (
-      !?outClassMethodMap,
-      !?ioUnifiedTypeMap,
+      !?classMethodMap,
+      !?ioTypeMap,
       !methodName:"setAndTableSize",
       !argType:"u32",
       !argName:"inTableSize",
       !compilerArgument:false
     )
+  //--- Setter Map
+    var @setterMap setterMap = @()
+  //--- Instance method map
+    var @instanceMethodMap instanceMethodMap = @()
+  //--- Initializer map
+    var @initializerMap initializerMap = @()
+    !?initializerMap.enter (!args: [], !hasCompilerArg: false, !?ioTypeMap)
+    !?initializerMap.enter (
+      !args: [@("bit".nowhere, "u32".nowhere, "inBitIndex".nowhere, false, true)],
+      !hasCompilerArg: false,
+      !?ioTypeMap
+    )
+    !?initializerMap.enter (
+      !args: [@("predicateString".nowhere, "string".nowhere, "inPredicateString".nowhere, false, true)],
+      !hasCompilerArg: true,
+      !?ioTypeMap
+    )
+  //--- Add extensions
+    addExtensions (
+      inExtensionInitializerMapForBuildingContext,
+      inExtensionMethodMapForBuildingContext,
+      inExtensionGetterMapForBuildingContext,
+      inExtensionSetterMapForBuildingContext,
+      !?ioSemanticContext,
+      !?ioTypeMap,
+      BINARY_SET_TYPE_NAME,
+      !isClass: false,
+      !?initializerMap,
+      !?getterMap,
+      !?setterMap,
+      !?instanceMethodMap,
+      !acceptSetters: true
+    )
+  //--- Enter type in type map
+    let typeDefinition = @unifiedTypeDefinition (
+      !typeName: BINARY_SET_TYPE_NAME,
+      !isPredefined: self.isPredefined,
+      !isConcrete: true,
+      !isFinal: true,
+      !superType: .null,
+      !typeKind: .valueType,
+      !enumConstantMap: @(),
+      !supportArrayLiteral: false,
+      !allTypedPropertyList: @(),
+      !propertyMap: @(),
+      !currentTypedPropertyList: @(),
+      !initializerMap: initializerMap,
+      !classFunctionMap: classFunctionMap,
+      !getterMap: getterMap,
+      !setterMap: setterMap,
+      !instanceMethodMap: instanceMethodMap,
+      !classMethodMap: classMethodMap,
+      !unwrappedType: .null,
+      !readSubscriptMap: @(),
+      !writeSubscriptMap: @(),
+      !enumerationDescriptorList: @(),
+      !features: features,
+      !generateHeaderInSeparateFile: false,
+      !typeForEnumeratedElement: .null,
+      !headerFileName: "predefined-types",
+      !headerKind: .twoHeaders
+    )
+    !?ioTypeMap.insertType (typeDefinition.typeName, typeDefinition)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func cppDeclarationString () -> @string {
+  override proc semanticAnalysis (?![@lstring] ioUsefulnessRootEntities,
+                                  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
+                                  let @string _inProductDirectory,
+                                  let @semanticContext _inSemanticContext,
+                                  ?!@unifiedTypeMap ioTypeMap,
+                                  let @predefinedTypes _inPredefinedTypes,
+                                  ?![@semanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
+   let selfType = ioTypeMap.typeMapEntryForLKey (BINARY_SET_TYPE_NAME)
+  //--- Useful entities graph
+    let nameForUsefulness = typeNameForUsefulEntitiesGraph (BINARY_SET_TYPE_NAME)
+    !?ioUsefulEntitiesGraph.addNode (nameForUsefulness, nameForUsefulness)
+    ioUsefulnessRootEntities ++= nameForUsefulness
+  //--- Useful entities graph for initializers
+    for initializer in selfType.definition.initializerMap do
+      let initializerNameForUsefulness = initializerNameForUsefulEntitiesGraph (
+        BINARY_SET_TYPE_NAME,
+        initializer.mArgumentTypeList.initializerSignature
+      )
+      !?ioUsefulEntitiesGraph.addNode (initializerNameForUsefulness, initializerNameForUsefulness)
+      ioUsefulnessRootEntities ++= initializerNameForUsefulness
+    end
+  //---
+    ioSemanticDeclarationListForGeneration ++= @primitiveTypeForGeneration (
+      !infoMessage: "Predefined type " + BINARY_SET_TYPE_NAME,
+      selfType,
+      BINARY_SET_TYPE_NAME,
+      binarysetCppDeclarationString (),
+      !isPackage: false
+    )
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
+
+//--------------------------------------------------------------------------------------------------
+
+private func binarysetCppDeclarationString () -> @string {
     result = """
 //--------------------------------------------------------------------------------------------------
 // @binaryset type
@@ -613,9 +727,4 @@ class GGS_binaryset final {
 """
   }
 
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-}
-
 //--------------------------------------------------------------------------------------------------
-

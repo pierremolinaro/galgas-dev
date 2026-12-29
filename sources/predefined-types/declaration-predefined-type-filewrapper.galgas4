@@ -2,7 +2,7 @@
 //
 //  Generate predefined types
 //
-//  Copyright (C) 2010, ..., 2023 Pierre Molinaro.
+//  Copyright (C) 2010, ..., 2026 Pierre Molinaro.
 //
 //  MIT License
 //
@@ -22,17 +22,257 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-final class @filewrapperPredefinedTypeAST : @predefinedTypeAST {
+private let @lstring FILEWRAPPER_TYPE_NAME = "filewrapper".nowhere
+
+//--------------------------------------------------------------------------------------------------
+
+final class @filewrapperTypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func getSupportedOperatorFlags () -> @typeFeatures {
-    result = @()
+  override proc declareType (?!@unifiedTypeMap ioTypeMap) {
+    !?ioTypeMap.declareNewType (
+      !typeName: FILEWRAPPER_TYPE_NAME,
+      !isPredefined: self.isPredefined,
+      !isConcrete: true, // false if abstract class
+      !isFinal: true, // true if not class
+      !typeKind: .valueType,
+      !generateHeaderInSeparateFile: false, // Significant only for classes
+      !headerFileName: "predefined-types",
+      !headerKind: .twoHeaders
+    )
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func cppDeclarationString () -> @string {
+  override proc enterDeclarationInGraph
+    (?!@semanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
+    ?!@equatableExtensionMap _ioEquatableExtensionMap,
+    ?!@extensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
+    ?!@extensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
+    ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
+    ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
+    ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
+    let key = @lstring ("@" + FILEWRAPPER_TYPE_NAME.string, .nowhere)
+    !?ioSemanticTypePrecedenceGraph.addNode (key, self)
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override func keyRepresentation () ->@string {
+    result = "@" + FILEWRAPPER_TYPE_NAME
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc enterDeclarationInSemanticContext (?!@equatableExtensionMap _ioEquatableExtensionMap,
+                                   @extensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
+                                   @extensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
+                                   @extensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
+                                   @extensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
+                                   ?!@unifiedTypeMap ioTypeMap,
+                                   ?!@semanticContext ioSemanticContext) {
+  //--- Features
+    let features = @typeFeatures ()
+  //--- Class func map
+    let @classFunctionMap classFunctionMap = @()
+  //--- Getter map
+    commonGetterMapForAllTypes (!?ioTypeMap, ?var @getterMap getterMap)
+    enterBaseFinalGetterWithoutArgument (
+      !?getterMap,
+      !?ioTypeMap,
+      !getterName: "allTextFilePaths",
+      !returnedTypeName: "[string]",
+      !hasCompilerArgument: false
+    )
+    enterBaseFinalGetterWithoutArgument (
+      !?getterMap,
+      !?ioTypeMap,
+      !getterName:"allBinaryFilePaths",
+      !returnedTypeName: "[string]",
+      !hasCompilerArgument:false
+    )
+    enterBaseFinalGetterWithoutArgument (
+      !?getterMap,
+      !?ioTypeMap,
+      !getterName:"allDirectoryPaths",
+      !returnedTypeName: "[string]",
+      !hasCompilerArgument:false
+    )
+    enterBaseFinalGetterWithoutArgument (
+      !?getterMap,
+      !?ioTypeMap,
+      !getterName: "currentDirectory",
+      !returnedTypeName:"string",
+      !hasCompilerArgument:false
+    )
+    enterBaseFinalGetterWithArgument (
+      !?getterMap,
+      !?ioTypeMap,
+      !getterName: "allFilePathsWithExtension", "string", "inExtension",
+      !returnedTypeName:"[string]",
+      !hasCompilerArgument:false
+    )
+    enterBaseFinalGetterWithArgument (
+      !?getterMap,
+      !?ioTypeMap,
+      !getterName: "directoryExistsAtPath", "string", "inPath",
+      !returnedTypeName:"bool",
+      !hasCompilerArgument:true
+    )
+    enterBaseFinalGetterWithArgument (
+      !?getterMap,
+      !?ioTypeMap,
+      !getterName:"fileExistsAtPath", "string", "inPath",
+      !returnedTypeName:"bool",
+      !hasCompilerArgument:true
+    )
+    enterBaseFinalGetterWithArgument (
+      !?getterMap,
+      !?ioTypeMap,
+      !getterName:"textFileContentsAtPath", "string", "inPath",
+      !returnedTypeName:"string",
+      !hasCompilerArgument:true
+    )
+    enterBaseFinalGetterWithArgument (
+      !?getterMap,
+      !?ioTypeMap,
+      !getterName:"binaryFileContentsAtPath", "string", "inPath",
+      !returnedTypeName:"data",
+      !hasCompilerArgument:true
+    )
+    enterBaseFinalGetterWithArgument (
+      !?getterMap,
+      !?ioTypeMap,
+      !getterName:"absolutePathForPath", "string", "inPath",
+      !returnedTypeName:"string",
+      !hasCompilerArgument:true
+    )
+    enterBaseFinalGetterWithArgument (
+      !?getterMap,
+      !?ioTypeMap,
+      !getterName:"directoriesAtPath", "string", "inPath",
+      !returnedTypeName:"[string]",
+      !hasCompilerArgument:true
+    )
+    enterBaseFinalGetterWithArgument (
+      !?getterMap,
+      !?ioTypeMap,
+      !getterName:"binaryFilesAtPath", "string", "inPath",
+      !returnedTypeName:"[string]",
+      !hasCompilerArgument:true
+    )
+    enterBaseFinalGetterWithArgument (
+      !?getterMap,
+      !?ioTypeMap,
+      !getterName:"textFilesAtPath", "string", "inPath",
+      !returnedTypeName:"[string]",
+      !hasCompilerArgument: true
+    )
+  //--- Class Method map
+    let @classMethodMap classMethodMap = @()
+  //--- Setter Map
+    var @setterMap setterMap = @()
+    enterModifierWithInputArgument (
+      !?setterMap,
+      !?ioTypeMap,
+      !argTypeName:"string",
+      !argName:"inDirectoryPath",
+      !setterName:"setCurrentDirectory",
+      !compilerArg:true
+    )
+  //--- Instance method map
+    var @instanceMethodMap instanceMethodMap = @()
+  //--- Initializer map
+    var @initializerMap initializerMap = @()
+  //--- Add extensions
+    addExtensions (
+      inExtensionInitializerMapForBuildingContext,
+      inExtensionMethodMapForBuildingContext,
+      inExtensionGetterMapForBuildingContext,
+      inExtensionSetterMapForBuildingContext,
+      !?ioSemanticContext,
+      !?ioTypeMap,
+      FILEWRAPPER_TYPE_NAME,
+      !isClass: false,
+      !?initializerMap,
+      !?getterMap,
+      !?setterMap,
+      !?instanceMethodMap,
+      !acceptSetters: true
+    )
+  //--- Enter type in type map
+    let typeDefinition = @unifiedTypeDefinition (
+      !typeName: FILEWRAPPER_TYPE_NAME,
+      !isPredefined: self.isPredefined,
+      !isConcrete: true,
+      !isFinal: true,
+      !superType: .null,
+      !typeKind: .valueType,
+      !enumConstantMap: @(),
+      !supportArrayLiteral: false,
+      !allTypedPropertyList: @(),
+      !propertyMap: @(),
+      !currentTypedPropertyList: @(),
+      !initializerMap: initializerMap,
+      !classFunctionMap: classFunctionMap,
+      !getterMap: getterMap,
+      !setterMap: setterMap,
+      !instanceMethodMap: instanceMethodMap,
+      !classMethodMap: classMethodMap,
+      !unwrappedType: .null,
+      !readSubscriptMap: @(),
+      !writeSubscriptMap: @(),
+      !enumerationDescriptorList: @(),
+      !features: features,
+      !generateHeaderInSeparateFile: false,
+      !typeForEnumeratedElement: .null,
+      !headerFileName: "predefined-types",
+      !headerKind: .twoHeaders
+    )
+    !?ioTypeMap.insertType (typeDefinition.typeName, typeDefinition)
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc semanticAnalysis (?![@lstring] ioUsefulnessRootEntities,
+                                  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
+                                  let @string _inProductDirectory,
+                                  let @semanticContext _inSemanticContext,
+                                  ?!@unifiedTypeMap ioTypeMap,
+                                  let @predefinedTypes _inPredefinedTypes,
+                                  ?![@semanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
+   let selfType = ioTypeMap.typeMapEntryForLKey (FILEWRAPPER_TYPE_NAME)
+  //--- Useful entities graph
+    let nameForUsefulness = typeNameForUsefulEntitiesGraph (FILEWRAPPER_TYPE_NAME)
+    !?ioUsefulEntitiesGraph.addNode (nameForUsefulness, nameForUsefulness)
+    ioUsefulnessRootEntities ++= nameForUsefulness
+  //--- Useful entities graph for initializers
+    for initializer in selfType.definition.initializerMap do
+      let initializerNameForUsefulness = initializerNameForUsefulEntitiesGraph (
+        FILEWRAPPER_TYPE_NAME,
+        initializer.mArgumentTypeList.initializerSignature
+      )
+      !?ioUsefulEntitiesGraph.addNode (initializerNameForUsefulness, initializerNameForUsefulness)
+      ioUsefulnessRootEntities ++= initializerNameForUsefulness
+    end
+  //---
+    ioSemanticDeclarationListForGeneration ++= @primitiveTypeForGeneration (
+      !infoMessage: "Predefined type " + FILEWRAPPER_TYPE_NAME,
+      selfType,
+      FILEWRAPPER_TYPE_NAME,
+      filewrapperCppDeclarationString (),
+      !isPackage: false
+    )
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
+
+//--------------------------------------------------------------------------------------------------
+
+private func filewrapperCppDeclarationString () -> @string {
     result = """
 //--------------------------------------------------------------------------------------------------
 //   filewrapper GGS_filewrapper
@@ -60,122 +300,4 @@ class GGS_filewrapper final {
 """
   }
 
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  override proc getSetterMap (?!@unifiedTypeMap ioUnifiedTypeMap,
-                              !@setterMap outSetterMap ) {
-    outSetterMap = @()
-    enterModifierWithInputArgument (
-      !?outSetterMap,
-      !?ioUnifiedTypeMap,
-      !argTypeName:"string",
-      !argName:"inDirectoryPath",
-      !setterName:"setCurrentDirectory",
-      !compilerArg:true
-    )
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  override proc getGetterMap (?!@unifiedTypeMap ioUnifiedTypeMap,
-                              !@getterMap outMap) {
-    commonGetterMapForAllTypes (!?ioUnifiedTypeMap, ?outMap)
-    enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !getterName: "allTextFilePaths",
-      !returnedTypeName: "[string]",
-      !hasCompilerArgument: false
-    )
-    enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !getterName:"allBinaryFilePaths",
-      !returnedTypeName: "[string]",
-      !hasCompilerArgument:false
-    )
-    enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !getterName:"allDirectoryPaths",
-      !returnedTypeName: "[string]",
-      !hasCompilerArgument:false
-    )
-    enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !getterName: "currentDirectory",
-      !returnedTypeName:"string",
-      !hasCompilerArgument:false
-    )
-    enterBaseFinalGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !getterName: "allFilePathsWithExtension", "string", "inExtension",
-      !returnedTypeName:"[string]",
-      !hasCompilerArgument:false
-    )
-    enterBaseFinalGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !getterName: "directoryExistsAtPath", "string", "inPath",
-      !returnedTypeName:"bool",
-      !hasCompilerArgument:true
-    )
-    enterBaseFinalGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !getterName:"fileExistsAtPath", "string", "inPath",
-      !returnedTypeName:"bool",
-      !hasCompilerArgument:true
-    )
-    enterBaseFinalGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !getterName:"textFileContentsAtPath", "string", "inPath",
-      !returnedTypeName:"string",
-      !hasCompilerArgument:true
-    )
-    enterBaseFinalGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !getterName:"binaryFileContentsAtPath", "string", "inPath",
-      !returnedTypeName:"data",
-      !hasCompilerArgument:true
-    )
-    enterBaseFinalGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !getterName:"absolutePathForPath", "string", "inPath",
-      !returnedTypeName:"string",
-      !hasCompilerArgument:true
-    )
-    enterBaseFinalGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !getterName:"directoriesAtPath", "string", "inPath",
-      !returnedTypeName:"[string]",
-      !hasCompilerArgument:true
-    )
-    enterBaseFinalGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !getterName:"binaryFilesAtPath", "string", "inPath",
-      !returnedTypeName:"[string]",
-      !hasCompilerArgument:true
-    )
-    enterBaseFinalGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !getterName:"textFilesAtPath", "string", "inPath",
-      !returnedTypeName:"[string]",
-      !hasCompilerArgument: true
-    )
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-}
-
 //--------------------------------------------------------------------------------------------------
-

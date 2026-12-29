@@ -203,6 +203,33 @@ void routine_commonGetterMapForAllTypes_26__21_ (class GGS_unifiedTypeMap & ioAr
                                                  COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
+//  Function S32_TYPE_NAME
+//--------------------------------------------------------------------------------------------------
+
+class GGS_lstring function_S_33__32__5F_TYPE_5F_NAME (Compiler * inCompiler
+                                                      COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//   Routine addExtensions????&&??isClass&&&&?acceptSetters
+//--------------------------------------------------------------------------------------------------
+
+void routine_addExtensions_3F__3F__3F__3F__26__26__3F__3F_isClass_26__26__26__26__3F_acceptSetters (const class GGS_extensionInitializerForBuildingContext constinArgument0,
+                                                                                                    const class GGS_extensionMethodMapForBuildingContext constinArgument1,
+                                                                                                    const class GGS_extensionGetterMapForBuildingContext constinArgument2,
+                                                                                                    const class GGS_extensionSetterMapForBuildingContext constinArgument3,
+                                                                                                    class GGS_semanticContext & ioArgument4,
+                                                                                                    class GGS_unifiedTypeMap & ioArgument5,
+                                                                                                    const class GGS_lstring constinArgument6,
+                                                                                                    const class GGS_bool constinArgument7,
+                                                                                                    class GGS_initializerMap & ioArgument8,
+                                                                                                    class GGS_getterMap & ioArgument9,
+                                                                                                    class GGS_setterMap & ioArgument10,
+                                                                                                    class GGS_instanceMethodMap & ioArgument11,
+                                                                                                    const class GGS_bool constinArgument12,
+                                                                                                    Compiler * inCompiler
+                                                                                                    COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
 //   Routine enterClassFunctionWithoutArgument&&?name?resultTypeName?hasLexiqueArg
 //--------------------------------------------------------------------------------------------------
 
@@ -213,6 +240,34 @@ void routine_enterClassFunctionWithoutArgument_26__26__3F_name_3F_resultTypeName
                                                                                                    const class GGS_bool constinArgument4,
                                                                                                    Compiler * inCompiler
                                                                                                    COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function s32CppDeclarationString
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_s_33__32_CppDeclarationString (Compiler * inCompiler
+                                                         COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function U8_TYPE_NAME
+//--------------------------------------------------------------------------------------------------
+
+class GGS_lstring function_U_38__5F_TYPE_5F_NAME (Compiler * inCompiler
+                                                  COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function u8CppDeclarationString
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_u_38_CppDeclarationString (Compiler * inCompiler
+                                                     COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function BINARY_SET_TYPE_NAME
+//--------------------------------------------------------------------------------------------------
+
+class GGS_lstring function_BINARY_5F_SET_5F_TYPE_5F_NAME (Compiler * inCompiler
+                                                          COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //   Routine enterClassFunctionWith3Arguments&&?name?label1?argTypeName1?argName1?label2?argTypeName2?argName2?label3?argTypeName3?argName3?resultTypeName?hasLexiqueArg
@@ -236,6 +291,20 @@ void routine_enterClassFunctionWith_33_Arguments_26__26__3F_name_3F_label_31__3F
                                                                                                                                                                                                                                                   COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
+//  Function binarysetCppDeclarationString
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_binarysetCppDeclarationString (Compiler * inCompiler
+                                                         COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function TIMER_TYPE_NAME
+//--------------------------------------------------------------------------------------------------
+
+class GGS_lstring function_TIMER_5F_TYPE_5F_NAME (Compiler * inCompiler
+                                                  COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
 //   Routine enterModifierWithoutArgument&??compilerArg
 //--------------------------------------------------------------------------------------------------
 
@@ -244,6 +313,20 @@ void routine_enterModifierWithoutArgument_26__3F__3F_compilerArg (class GGS_sett
                                                                   const class GGS_bool constinArgument2,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function timerCppDeclarationString
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_timerCppDeclarationString (Compiler * inCompiler
+                                                     COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function STRING_TYPE_NAME
+//--------------------------------------------------------------------------------------------------
+
+class GGS_lstring function_STRING_5F_TYPE_5F_NAME (Compiler * inCompiler
+                                                   COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //   Routine enterClassFunctionWithArgument&&?name?argTypeName?argName?resultTypeName?hasLexiqueArg
@@ -321,6 +404,55 @@ void routine_enterModifierWith_32_InputArguments_26__26__3F_arg_31_TypeName_3F_a
                                                                                                                                                            COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
+//  Function stringCppDeclarationString
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_stringCppDeclarationString (Compiler * inCompiler
+                                                      COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function U32_TYPE_NAME
+//--------------------------------------------------------------------------------------------------
+
+class GGS_lstring function_U_33__32__5F_TYPE_5F_NAME (Compiler * inCompiler
+                                                      COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function u32CppDeclarationString
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_u_33__32_CppDeclarationString (Compiler * inCompiler
+                                                         COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function BIG_INT_TYPE_NAME
+//--------------------------------------------------------------------------------------------------
+
+class GGS_lstring function_BIG_5F_INT_5F_TYPE_5F_NAME (Compiler * inCompiler
+                                                       COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function bigintCppDeclarationString
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_bigintCppDeclarationString (Compiler * inCompiler
+                                                      COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function LOCATION_TYPE_NAME
+//--------------------------------------------------------------------------------------------------
+
+class GGS_lstring function_LOCATION_5F_TYPE_5F_NAME (Compiler * inCompiler
+                                                     COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function locationCppDeclarationString
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_locationCppDeclarationString (Compiler * inCompiler
+                                                        COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
 //  Function optionTypeHeader1
 //--------------------------------------------------------------------------------------------------
 
@@ -354,6 +486,20 @@ class GGS_string function_optionImplementationSwiftUI (const class GGS__5B_proje
                                                        COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
+//  Function U16_TYPE_NAME
+//--------------------------------------------------------------------------------------------------
+
+class GGS_lstring function_U_31__36__5F_TYPE_5F_NAME (Compiler * inCompiler
+                                                      COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function u16CppDeclarationString
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_u_31__36_CppDeclarationString (Compiler * inCompiler
+                                                         COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
 //  Function buildOptionTypeHeader1
 //--------------------------------------------------------------------------------------------------
 
@@ -372,6 +518,20 @@ class GGS_string function_buildOptionTypeSpecificImplementation (const class GGS
                                                                  const class GGS__5B_projectBuildOption_5D_ & constinArgument3,
                                                                  Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function U64_TYPE_NAME
+//--------------------------------------------------------------------------------------------------
+
+class GGS_lstring function_U_36__34__5F_TYPE_5F_NAME (Compiler * inCompiler
+                                                      COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function u64CppDeclarationString
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_u_36__34_CppDeclarationString (Compiler * inCompiler
+                                                         COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //   Routine appendPredefinedArrayTypeAST&?
@@ -408,24 +568,116 @@ void routine_append_5F_stringString_5F_StructAST_26_ (class GGS__5B_semanticDecl
                                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Routine addExtensions????&&??isClass&&&&?acceptSetters
+//  Function F64_TYPE_NAME
 //--------------------------------------------------------------------------------------------------
 
-void routine_addExtensions_3F__3F__3F__3F__26__26__3F__3F_isClass_26__26__26__26__3F_acceptSetters (const class GGS_extensionInitializerForBuildingContext constinArgument0,
-                                                                                                    const class GGS_extensionMethodMapForBuildingContext constinArgument1,
-                                                                                                    const class GGS_extensionGetterMapForBuildingContext constinArgument2,
-                                                                                                    const class GGS_extensionSetterMapForBuildingContext constinArgument3,
-                                                                                                    class GGS_semanticContext & ioArgument4,
-                                                                                                    class GGS_unifiedTypeMap & ioArgument5,
-                                                                                                    const class GGS_lstring constinArgument6,
-                                                                                                    const class GGS_bool constinArgument7,
-                                                                                                    class GGS_initializerMap & ioArgument8,
-                                                                                                    class GGS_getterMap & ioArgument9,
-                                                                                                    class GGS_setterMap & ioArgument10,
-                                                                                                    class GGS_instanceMethodMap & ioArgument11,
-                                                                                                    const class GGS_bool constinArgument12,
-                                                                                                    Compiler * inCompiler
-                                                                                                    COMMA_LOCATION_ARGS) ;
+class GGS_lstring function_F_36__34__5F_TYPE_5F_NAME (Compiler * inCompiler
+                                                      COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function f64CppDeclarationString
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_f_36__34_CppDeclarationString (Compiler * inCompiler
+                                                         COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function S64_TYPE_NAME
+//--------------------------------------------------------------------------------------------------
+
+class GGS_lstring function_S_36__34__5F_TYPE_5F_NAME (Compiler * inCompiler
+                                                      COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function s64CppDeclarationString
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_s_36__34_CppDeclarationString (Compiler * inCompiler
+                                                         COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function CHAR_TYPE_NAME
+//--------------------------------------------------------------------------------------------------
+
+class GGS_lstring function_CHAR_5F_TYPE_5F_NAME (Compiler * inCompiler
+                                                 COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function charCppDeclarationString
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_charCppDeclarationString (Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function FILEWRAPPER_TYPE_NAME
+//--------------------------------------------------------------------------------------------------
+
+class GGS_lstring function_FILEWRAPPER_5F_TYPE_5F_NAME (Compiler * inCompiler
+                                                        COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function filewrapperCppDeclarationString
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_filewrapperCppDeclarationString (Compiler * inCompiler
+                                                           COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function APPLICATION_TYPE_NAME
+//--------------------------------------------------------------------------------------------------
+
+class GGS_lstring function_APPLICATION_5F_TYPE_5F_NAME (Compiler * inCompiler
+                                                        COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function applicationCppDeclarationString
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_applicationCppDeclarationString (Compiler * inCompiler
+                                                           COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function BOOL_TYPE_NAME
+//--------------------------------------------------------------------------------------------------
+
+class GGS_lstring function_BOOL_5F_TYPE_5F_NAME (Compiler * inCompiler
+                                                 COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function boolCppDeclarationString
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_boolCppDeclarationString (Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function DATA_TYPE_NAME
+//--------------------------------------------------------------------------------------------------
+
+class GGS_lstring function_DATA_5F_TYPE_5F_NAME (Compiler * inCompiler
+                                                 COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function dataCppDeclarationString
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_dataCppDeclarationString (Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function STRING_SET_TYPE_NAME
+//--------------------------------------------------------------------------------------------------
+
+class GGS_lstring function_STRING_5F_SET_5F_TYPE_5F_NAME (Compiler * inCompiler
+                                                          COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function stringsetCppDeclarationString
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_stringsetCppDeclarationString (Compiler * inCompiler
+                                                         COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //   Routine handleNonTerminalDeclarations&?
@@ -517,60 +769,4 @@ void routine_convertBigInt_26__26__3F_fromType (class GGS_bool & ioArgument0,
                                                 const class GGS_unifiedTypeMapEntry constinArgument2,
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Routine checkDiadicOperator?operatorIsHandled??&&
-//--------------------------------------------------------------------------------------------------
-
-void routine_checkDiadicOperator_3F_operatorIsHandled_3F__3F__26__26_ (const class GGS_bool constinArgument0,
-                                                                       const class GGS_string constinArgument1,
-                                                                       const class GGS_location constinArgument2,
-                                                                       class GGS_semanticExpressionForGeneration & ioArgument3,
-                                                                       class GGS_semanticExpressionForGeneration & ioArgument4,
-                                                                       Compiler * inCompiler
-                                                                       COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Routine emitClassGraphFile??
-//--------------------------------------------------------------------------------------------------
-
-void routine_emitClassGraphFile_3F__3F_ (const class GGS_string constinArgument0,
-                                         const class GGS_unifiedTypeMap constinArgument1,
-                                         Compiler * inCompiler
-                                         COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Routine grammarAnalysisAndGeneration??????????!!!
-//--------------------------------------------------------------------------------------------------
-
-void routine_grammarAnalysisAndGeneration_3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__21__21__21_ (const class GGS_lstring constinArgument0,
-                                                                                               const class GGS_lstring constinArgument1,
-                                                                                               const class GGS_u_33__32_ constinArgument2,
-                                                                                               const class GGS_string constinArgument3,
-                                                                                               const class GGS_terminalSymbolsMapForGrammarAnalysis constinArgument4,
-                                                                                               const class GGS__5B_syntaxComponentForGrammarAnalysis_5D_ constinArgument5,
-                                                                                               const class GGS_unusedNonTerminalSymbolMapForGrammarAnalysis constinArgument6,
-                                                                                               const class GGS_string constinArgument7,
-                                                                                               const class GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis constinArgument8,
-                                                                                               const class GGS_string constinArgument9,
-                                                                                               class GGS_string & outArgument10,
-                                                                                               class GGS_string & outArgument11,
-                                                                                               class GGS_string & outArgument12,
-                                                                                               Compiler * inCompiler
-                                                                                               COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Routine analyzeTemplateInstructionListWithoutBranch?&?&?localConstantList?&!
-//--------------------------------------------------------------------------------------------------
-
-void routine_analyzeTemplateInstructionListWithoutBranch_3F__26__3F__26__3F_localConstantList_3F__26__21_ (const class GGS_lstring constinArgument0,
-                                                                                                           class GGS_usefulEntitiesGraph & ioArgument1,
-                                                                                                           const class GGS_analysisContext constinArgument2,
-                                                                                                           class GGS_unifiedTypeMap & ioArgument3,
-                                                                                                           const class GGS__5B_localConstant_5D_ constinArgument4,
-                                                                                                           const class GGS__5B_templateStringAbstractInstructionAST_5D_ constinArgument5,
-                                                                                                           class GGS_localVarManager & ioArgument6,
-                                                                                                           class GGS__5B_templateStringInstructionForGeneration_5D_ & outArgument7,
-                                                                                                           Compiler * inCompiler
-                                                                                                           COMMA_LOCATION_ARGS) ;
 

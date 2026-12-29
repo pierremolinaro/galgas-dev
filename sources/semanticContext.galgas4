@@ -256,12 +256,6 @@ override func @galgas3SyntaxComponentAST.keyRepresentation () -> @string {
 }
 
 //--------------------------------------------------------------------------------------------------
-
-override func @predefinedTypeAST.keyRepresentation () -> @string {
-  result = "predefined type @" + self.mPredefinedTypeName
-}
-
-//--------------------------------------------------------------------------------------------------
 //
 //    E N T E R    T Y P E S
 //

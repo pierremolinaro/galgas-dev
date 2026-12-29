@@ -83,6 +83,22 @@ map @initializerMap { // Key is argument signature
 
   #insertSetter insertKey #errorMessage "the '%K' initializer has been already defined"
   #searchMethod searchKey #errorMessage "the '%K' initializer is not declared"
+
+  mutating proc enter (?args: [@formalInputParameterAST] inFormalArguments,
+                       ?hasCompilerArg: @bool inHasCompilerArg,
+                       ?!@unifiedTypeMap ioTypeMap) {
+   var [@functionSignatureElement] formalParameterList = @()
+    for argument in inFormalArguments do
+      formalParameterList ++= @(
+        argument.mFormalSelector,
+        ioTypeMap.typeMapEntryForLKey (argument.mFormalArgumentTypeName),
+        argument.mFormalArgumentName.string,
+        argument.mIsConstant
+      )
+    end
+    !?self.insertKey (inFormalArguments.initializerSignature.nowhere, formalParameterList, !hasCompilerArgument: inHasCompilerArg)
+  }
+
 }
 
 //--------------------------------------------------------------------------------------------------

@@ -966,6 +966,9 @@ class GGS_u_31__36_ final {
 
 //--------------------------------- Instance Methods
 //--------------------------------- Class Methods
+  public: static void class_method_setRandomSeed (class GGS_u_33__32_ constinArgument0
+                                                  COMMA_LOCATION_ARGS) ;
+
 
 //--------------------------------- Getters
   public: class GGS_bigint getter_bigint (LOCATION_ARGS) const ;
@@ -1042,6 +1045,13 @@ class GGS_bigint final {
 
 //--------------------------------- Initializers
   public: static GGS_bigint init (LOCATION_ARGS) ;
+
+  public: static GGS_bigint init_21_bit (const class GGS_u_33__32_ & inOperand0
+                                         COMMA_LOCATION_ARGS) ;
+
+  public: static GGS_bigint init_21_predicateString (const class GGS_string & inOperand0,
+                                                     Compiler * inCompiler
+                                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- GALGAS class functions
   public: static class GGS_bigint class_func_zero (LOCATION_ARGS) ;

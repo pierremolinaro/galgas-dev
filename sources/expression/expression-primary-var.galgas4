@@ -40,7 +40,7 @@ final class @varInExpressionAST : @semanticExpressionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterExpressionInSemanticContext (?!@unifiedTypeMap _ioTypeMap ) {
+  override proc enterExpressionInSemanticContext (?!@unifiedTypeMap _ioTypeMap) {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -96,7 +96,7 @@ final class @varInExpressionForGeneration : @semanticExpressionForGeneration {
   //--- Global constant ?
     if self.mNameForCheckingFormalParameterUsing == gCompilerCppName then
       ioInclusionSet ++= "func-" + self.mCppVarName.fileNameRepresentation
-      outCppExpression = "function_" + self.mCppVarName + " (inCompiler COMMA_HERE)"
+      outCppExpression = "function_" + self.mCppVarName.identifierRepresentation + " (inCompiler COMMA_HERE)"
     else
       outCppExpression = self.mCppVarName
     end

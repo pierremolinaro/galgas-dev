@@ -1,8 +1,6 @@
 //--------------------------------------------------------------------------------------------------
 //
-//  Generate predefined types
-//
-//  Copyright (C) 2010, ..., 2024 Pierre Molinaro.
+//  Copyright (C) 2010, ..., 2026 Pierre Molinaro.
 //
 //  MIT License
 //
@@ -22,184 +20,70 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-final class @charPredefinedTypeAST : @predefinedTypeAST {
+private let @lstring CHAR_TYPE_NAME = "char".nowhere
+
+//--------------------------------------------------------------------------------------------------
+
+final class @charTypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func getSupportedOperatorFlags () -> @typeFeatures {
-    result = .comparable | .equatable
-      | .generateDescriptionGetterDeclaration
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  override proc getGetterMap (?!@unifiedTypeMap ioUnifiedTypeMap,
-                                !@getterMap outMap) {
-    commonGetterMapForAllTypes (!?ioUnifiedTypeMap, ?outMap)
-    enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !getterName:"string",
-      !returnedTypeName:"string",
-      !hasCompilerArgument:false
-    )
-    enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !getterName:"utf8Length",
-      !returnedTypeName:"u32",
-      !hasCompilerArgument:false
-    )
-    enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !getterName:"utf32CharConstantRepresentation",
-      !returnedTypeName:"string",
-      !hasCompilerArgument:false
-    )
-    enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !getterName:"u32",
-      !returnedTypeName:"u32",
-      !hasCompilerArgument:false
-    )
-    enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !getterName:"isalnum",
-      !returnedTypeName:"bool",
-      !hasCompilerArgument:false
-    )
-    enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !getterName:"isalpha",
-      !returnedTypeName:"bool",
-      !hasCompilerArgument:false
-    )
-    enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !getterName:"iscntrl",
-      !returnedTypeName:"bool",
-      !hasCompilerArgument:false
-    )
-    enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !getterName:"isdigit",
-      !returnedTypeName:"bool",
-      !hasCompilerArgument:false
-    )
-    enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !getterName:"islower",
-      !returnedTypeName:"bool",
-      !hasCompilerArgument:false
-    )
-    enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !getterName:"isupper",
-      !returnedTypeName:"bool",
-      !hasCompilerArgument:false
-    )
-    enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !getterName:"isxdigit",
-      !returnedTypeName:"bool",
-      !hasCompilerArgument:false
-    )
-    enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !getterName:"isUnicodeLetter",
-      !returnedTypeName:"bool",
-      !hasCompilerArgument:false
-    )
-    enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !getterName:"isUnicodeMark",
-      !returnedTypeName:"bool",
-      !hasCompilerArgument:false
-    )
-    enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !getterName:"isUnicodeNumber",
-      !returnedTypeName:"bool",
-      !hasCompilerArgument:false
-    )
-    enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !getterName:"isUnicodeSeparator",
-      !returnedTypeName:"bool",
-      !hasCompilerArgument:false
-    )
-    enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !getterName:"isUnicodeCommand",
-      !returnedTypeName:"bool",
-      !hasCompilerArgument:false
-    )
-    enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !getterName:"isUnicodePunctuation",
-      !returnedTypeName:"bool",
-      !hasCompilerArgument:false
-    )
-    enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !getterName:"isUnicodeSymbol",
-      !returnedTypeName:"bool",
-      !hasCompilerArgument:false
-    )
-    enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !getterName:"unicodeName",
-      !returnedTypeName:"string",
-      !hasCompilerArgument:false
-    )
-    enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !getterName:"unicodeToLower",
-      !returnedTypeName:"char",
-      !hasCompilerArgument:false
-    )
-    enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !getterName:"unicodeToUpper",
-      !returnedTypeName:"char",
-      !hasCompilerArgument:false
+  override proc declareType (?!@unifiedTypeMap ioTypeMap) {
+    !?ioTypeMap.declareNewType (
+      !typeName: CHAR_TYPE_NAME,
+      !isPredefined: self.isPredefined,
+      !isConcrete: true, // false if abstract class
+      !isFinal: true, // true if not class
+      !typeKind: .valueType,
+      !generateHeaderInSeparateFile: false, // Significant only for classes
+      !headerFileName: "predefined-types",
+      !headerKind: .twoHeaders
     )
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc getClassFunctionMap (?!@unifiedTypeMap ioUnifiedTypeMap,
-                                       !@classFunctionMap outMap) {
-    outMap = @()
+  override proc enterDeclarationInGraph
+    (?!@semanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
+    ?!@equatableExtensionMap _ioEquatableExtensionMap,
+    ?!@extensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
+    ?!@extensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
+    ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
+    ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
+    ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
+    let key = @lstring ("@" + CHAR_TYPE_NAME.string, .nowhere)
+    !?ioSemanticTypePrecedenceGraph.addNode (key, self)
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override func keyRepresentation () ->@string {
+    result = "@" + CHAR_TYPE_NAME
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc enterDeclarationInSemanticContext (?!@equatableExtensionMap _ioEquatableExtensionMap,
+                                   @extensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
+                                   @extensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
+                                   @extensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
+                                   @extensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
+                                   ?!@unifiedTypeMap ioTypeMap,
+                                   ?!@semanticContext ioSemanticContext) {
+  //--- Features
+    let features = @typeFeatures.comparable | .equatable | .generateDescriptionGetterDeclaration
+  //--- Class func map
+    var @classFunctionMap classFunctionMap = @()
     enterClassFunctionWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?classFunctionMap,
+      !?ioTypeMap,
       !name:"replacementCharacter",
       !resultTypeName:"char",
       !hasLexiqueArg:false
     )
     enterClassFunctionWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?classFunctionMap,
+      !?ioTypeMap,
       !name:"unicodeCharacterWithUnsigned",
       !argTypeName:"u32",
       !argName:"inValue",
@@ -207,17 +91,257 @@ final class @charPredefinedTypeAST : @predefinedTypeAST {
       !hasLexiqueArg:false
     )
     enterClassFunctionWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?classFunctionMap,
+      !?ioTypeMap,
       !name: "nul",
       !resultTypeName: "char",
       !hasLexiqueArg: false
+    )
+  //--- Getter map
+    commonGetterMapForAllTypes (!?ioTypeMap, ?var @getterMap getterMap)
+    enterBaseFinalGetterWithoutArgument (
+      !?getterMap,
+      !?ioTypeMap,
+      !getterName:"string",
+      !returnedTypeName:"string",
+      !hasCompilerArgument:false
+    )
+    enterBaseFinalGetterWithoutArgument (
+      !?getterMap,
+      !?ioTypeMap,
+      !getterName:"utf8Length",
+      !returnedTypeName:"u32",
+      !hasCompilerArgument:false
+    )
+    enterBaseFinalGetterWithoutArgument (
+      !?getterMap,
+      !?ioTypeMap,
+      !getterName:"utf32CharConstantRepresentation",
+      !returnedTypeName:"string",
+      !hasCompilerArgument:false
+    )
+    enterBaseFinalGetterWithoutArgument (
+      !?getterMap,
+      !?ioTypeMap,
+      !getterName:"u32",
+      !returnedTypeName:"u32",
+      !hasCompilerArgument:false
+    )
+    enterBaseFinalGetterWithoutArgument (
+      !?getterMap,
+      !?ioTypeMap,
+      !getterName:"isalnum",
+      !returnedTypeName:"bool",
+      !hasCompilerArgument:false
+    )
+    enterBaseFinalGetterWithoutArgument (
+      !?getterMap,
+      !?ioTypeMap,
+      !getterName:"isalpha",
+      !returnedTypeName:"bool",
+      !hasCompilerArgument:false
+    )
+    enterBaseFinalGetterWithoutArgument (
+      !?getterMap,
+      !?ioTypeMap,
+      !getterName:"iscntrl",
+      !returnedTypeName:"bool",
+      !hasCompilerArgument:false
+    )
+    enterBaseFinalGetterWithoutArgument (
+      !?getterMap,
+      !?ioTypeMap,
+      !getterName:"isdigit",
+      !returnedTypeName:"bool",
+      !hasCompilerArgument:false
+    )
+    enterBaseFinalGetterWithoutArgument (
+      !?getterMap,
+      !?ioTypeMap,
+      !getterName:"islower",
+      !returnedTypeName:"bool",
+      !hasCompilerArgument:false
+    )
+    enterBaseFinalGetterWithoutArgument (
+      !?getterMap,
+      !?ioTypeMap,
+      !getterName:"isupper",
+      !returnedTypeName:"bool",
+      !hasCompilerArgument:false
+    )
+    enterBaseFinalGetterWithoutArgument (
+      !?getterMap,
+      !?ioTypeMap,
+      !getterName:"isxdigit",
+      !returnedTypeName:"bool",
+      !hasCompilerArgument:false
+    )
+    enterBaseFinalGetterWithoutArgument (
+      !?getterMap,
+      !?ioTypeMap,
+      !getterName:"isUnicodeLetter",
+      !returnedTypeName:"bool",
+      !hasCompilerArgument:false
+    )
+    enterBaseFinalGetterWithoutArgument (
+      !?getterMap,
+      !?ioTypeMap,
+      !getterName:"isUnicodeMark",
+      !returnedTypeName:"bool",
+      !hasCompilerArgument:false
+    )
+    enterBaseFinalGetterWithoutArgument (
+      !?getterMap,
+      !?ioTypeMap,
+      !getterName:"isUnicodeNumber",
+      !returnedTypeName:"bool",
+      !hasCompilerArgument:false
+    )
+    enterBaseFinalGetterWithoutArgument (
+      !?getterMap,
+      !?ioTypeMap,
+      !getterName:"isUnicodeSeparator",
+      !returnedTypeName:"bool",
+      !hasCompilerArgument:false
+    )
+    enterBaseFinalGetterWithoutArgument (
+      !?getterMap,
+      !?ioTypeMap,
+      !getterName:"isUnicodeCommand",
+      !returnedTypeName:"bool",
+      !hasCompilerArgument:false
+    )
+    enterBaseFinalGetterWithoutArgument (
+      !?getterMap,
+      !?ioTypeMap,
+      !getterName:"isUnicodePunctuation",
+      !returnedTypeName:"bool",
+      !hasCompilerArgument:false
+    )
+    enterBaseFinalGetterWithoutArgument (
+      !?getterMap,
+      !?ioTypeMap,
+      !getterName:"isUnicodeSymbol",
+      !returnedTypeName:"bool",
+      !hasCompilerArgument:false
+    )
+    enterBaseFinalGetterWithoutArgument (
+      !?getterMap,
+      !?ioTypeMap,
+      !getterName:"unicodeName",
+      !returnedTypeName:"string",
+      !hasCompilerArgument:false
+    )
+    enterBaseFinalGetterWithoutArgument (
+      !?getterMap,
+      !?ioTypeMap,
+      !getterName:"unicodeToLower",
+      !returnedTypeName:"char",
+      !hasCompilerArgument:false
+    )
+    enterBaseFinalGetterWithoutArgument (
+      !?getterMap,
+      !?ioTypeMap,
+      !getterName:"unicodeToUpper",
+      !returnedTypeName:"char",
+      !hasCompilerArgument:false
+    )
+  //--- Class Method map
+    let @classMethodMap classMethodMap = @()
+  //--- Setter Map
+    var @setterMap setterMap = @()
+  //--- Instance method map
+    var @instanceMethodMap instanceMethodMap = @()
+  //--- Initializer map
+    var @initializerMap initializerMap = @()
+  //--- Add extensions
+    addExtensions (
+      inExtensionInitializerMapForBuildingContext,
+      inExtensionMethodMapForBuildingContext,
+      inExtensionGetterMapForBuildingContext,
+      inExtensionSetterMapForBuildingContext,
+      !?ioSemanticContext,
+      !?ioTypeMap,
+      CHAR_TYPE_NAME,
+      !isClass: false,
+      !?initializerMap,
+      !?getterMap,
+      !?setterMap,
+      !?instanceMethodMap,
+      !acceptSetters: true
+    )
+  //--- Enter type in type map
+    let typeDefinition = @unifiedTypeDefinition (
+      !typeName: CHAR_TYPE_NAME,
+      !isPredefined: self.isPredefined,
+      !isConcrete: true,
+      !isFinal: true,
+      !superType: .null,
+      !typeKind: .valueType,
+      !enumConstantMap: @(),
+      !supportArrayLiteral: false,
+      !allTypedPropertyList: @(),
+      !propertyMap: @(),
+      !currentTypedPropertyList: @(),
+      !initializerMap: initializerMap,
+      !classFunctionMap: classFunctionMap,
+      !getterMap: getterMap,
+      !setterMap: setterMap,
+      !instanceMethodMap: instanceMethodMap,
+      !classMethodMap: classMethodMap,
+      !unwrappedType: .null,
+      !readSubscriptMap: @(),
+      !writeSubscriptMap: @(),
+      !enumerationDescriptorList: @(),
+      !features: features,
+      !generateHeaderInSeparateFile: false,
+      !typeForEnumeratedElement: .null,
+      !headerFileName: "predefined-types",
+      !headerKind: .twoHeaders
+    )
+    !?ioTypeMap.insertType (typeDefinition.typeName, typeDefinition)
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc semanticAnalysis (?![@lstring] ioUsefulnessRootEntities,
+                                  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
+                                  let @string _inProductDirectory,
+                                  let @semanticContext _inSemanticContext,
+                                  ?!@unifiedTypeMap ioTypeMap,
+                                  let @predefinedTypes _inPredefinedTypes,
+                                  ?![@semanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
+   let selfType = ioTypeMap.typeMapEntryForLKey (CHAR_TYPE_NAME)
+  //--- Useful entities graph
+    let nameForUsefulness = typeNameForUsefulEntitiesGraph (CHAR_TYPE_NAME)
+    !?ioUsefulEntitiesGraph.addNode (nameForUsefulness, nameForUsefulness)
+    ioUsefulnessRootEntities ++= nameForUsefulness
+  //--- Useful entities graph for initializers
+    for initializer in selfType.definition.initializerMap do
+      let initializerNameForUsefulness = initializerNameForUsefulEntitiesGraph (
+        CHAR_TYPE_NAME,
+        initializer.mArgumentTypeList.initializerSignature
+      )
+      !?ioUsefulEntitiesGraph.addNode (initializerNameForUsefulness, initializerNameForUsefulness)
+      ioUsefulnessRootEntities ++= initializerNameForUsefulness
+    end
+  //---
+    ioSemanticDeclarationListForGeneration ++= @primitiveTypeForGeneration (
+      !infoMessage: "Predefined type " + CHAR_TYPE_NAME,
+      selfType,
+      CHAR_TYPE_NAME,
+      charCppDeclarationString (),
+      !isPackage: false
     )
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func cppDeclarationString () -> @string {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+private func charCppDeclarationString () -> @string {
     result = """
 //--------------------------------------------------------------------------------------------------
 //   @char type
@@ -242,9 +366,4 @@ class GGS_char final {
 """
   }
 
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-}
-
 //--------------------------------------------------------------------------------------------------
-

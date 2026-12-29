@@ -1,8 +1,6 @@
 //--------------------------------------------------------------------------------------------------
 //
-//  Generate predefined types
-//
-//  Copyright (C) 2010, ..., 2023 Pierre Molinaro.
+//  Copyright (C) 2010, ..., 2026 Pierre Molinaro.
 //
 //  MIT License
 //
@@ -22,19 +20,58 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-final class @bigintPredefinedTypeAST : @predefinedTypeAST {
+private let @lstring BIG_INT_TYPE_NAME = "bigint".nowhere
+
+//--------------------------------------------------------------------------------------------------
+
+final class @bigintTypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func initializers () -> [@initializerDescriptionAST] {
-    let defaultInitializer = @initializerDescriptionAST (!args: [], !hasCompilerArg: false)
-    result = [defaultInitializer]
+  override proc declareType (?!@unifiedTypeMap ioTypeMap) {
+    !?ioTypeMap.declareNewType (
+      !typeName: BIG_INT_TYPE_NAME,
+      !isPredefined: self.isPredefined,
+      !isConcrete: true, // false if abstract class
+      !isFinal: true, // true if not class
+      !typeKind: .valueType,
+      !generateHeaderInSeparateFile: false, // Significant only for classes
+      !headerFileName: "predefined-types",
+      !headerKind: .twoHeaders
+    )
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func getSupportedOperatorFlags () -> @typeFeatures {
-    result = .prefixPlusOperator | .prefixMinusOperator |
+  override proc enterDeclarationInGraph
+    (?!@semanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
+    ?!@equatableExtensionMap _ioEquatableExtensionMap,
+    ?!@extensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
+    ?!@extensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
+    ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
+    ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
+    ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
+    let key = @lstring ("@" + BIG_INT_TYPE_NAME.string, .nowhere)
+    !?ioSemanticTypePrecedenceGraph.addNode (key, self)
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override func keyRepresentation () ->@string {
+    result = "@" + BIG_INT_TYPE_NAME
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc enterDeclarationInSemanticContext (?!@equatableExtensionMap _ioEquatableExtensionMap,
+                                   @extensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
+                                   @extensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
+                                   @extensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
+                                   @extensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
+                                   ?!@unifiedTypeMap ioTypeMap,
+                                   ?!@semanticContext ioSemanticContext) {
+  //--- Features
+    let features = @typeFeatures.prefixPlusOperator | .prefixMinusOperator |
                .infixAddOperator | .infixSubOperator | .infixMulOperator | .infixDivOperator |
                .infixShiftOperator | .infixModOperator |
                .infixAndOperator | .infixOrOperator | .infixXorOperator | .prefixTildeOperator |
@@ -42,127 +79,70 @@ final class @bigintPredefinedTypeAST : @predefinedTypeAST {
                .plusAssignOperatorWithExpression | .minusAssignOperatorWithExpression |
                .mulAssignOperatorWithExpression | .divAssignOperatorWithExpression
       | .generateDescriptionGetterDeclaration
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  override proc getClassFunctionMap (?!@unifiedTypeMap ioUnifiedTypeMap,
-                                     !@classFunctionMap outMap) {
-    outMap = @()
+  //--- Class func map
+    var @classFunctionMap classFunctionMap = @()
     enterClassFunctionWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?classFunctionMap,
+      !?ioTypeMap,
       !name: "zero",
       !resultTypeName: "bigint",
       !hasLexiqueArg: false
     )
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  override proc getInstanceMethodMap (?!@unifiedTypeMap ioUnifiedTypeMap,
-                                      !@instanceMethodMap outInstanceMethodMap ) {
-    outInstanceMethodMap = @()
-  //--- divide, floorDivide, ceilDivide
-    !?ioUnifiedTypeMap.makeEntryFromString ("bigint", ?let bigIntType)
-    var [@formalParameterSignatureElement] argList = @()
-    argList ++= @("".nowhere, bigIntType, .argumentConstantIn, "inDivisor")
-    argList ++= @("quotient".nowhere, bigIntType, .argumentOut, "outQuotient")
-    argList ++= @("remainder".nowhere, bigIntType, .argumentOut, "outRemainder")
-    !?outInstanceMethodMap.insertKey (
-      "divideBy".nowhere,
-      .definedAsMember,
-      argList,
-      .here,
-      true,
-      .isBasic
-    )
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  override proc getSetterMap (?!@unifiedTypeMap ioUnifiedTypeMap,
-                              !@setterMap outSetterMap) {
-    outSetterMap = @()
-    enterModifierWith2InputArguments (
-      !?outSetterMap,
-      !?ioUnifiedTypeMap,
-      !arg1TypeName:"bool",
-      !arg1Name:"inBit",
-      !arg2TypeName:"u32",
-      !arg2Name:"inIndex",
-      !setterName:"setBitAtIndex",
-      !compilerArg:false
-    )
-    enterModifierWithInputArgument (
-      !?outSetterMap,
-      !?ioUnifiedTypeMap,
-      !argTypeName:"u32",
-      !argName:"inIndex",
-      !setterName:"complementBitAtIndex",
-      !compilerArg:false
-    )
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  override proc getGetterMap
-    (?!@unifiedTypeMap ioUnifiedTypeMap,
-    !@getterMap outMap ) {
-    commonGetterMapForAllTypes (!?ioUnifiedTypeMap, ?outMap)
+  //--- Getter map
+    commonGetterMapForAllTypes (!?ioTypeMap, ?var @getterMap getterMap)
     enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"fitsInUInt",
       !returnedTypeName:"bool",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"fitsInSInt",
       !returnedTypeName:"bool",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"fitsInUInt64",
       !returnedTypeName:"bool",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"fitsInSInt64",
       !returnedTypeName:"bool",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"string",
       !returnedTypeName:"string",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"spacedString",
       "u32", "inSeparation",
       !returnedTypeName:"string",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"hexString",
       !returnedTypeName:"string",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWith2Arguments (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"hexStringSeparatedBy",
       "char",
       "inSeparator",
@@ -172,144 +152,277 @@ final class @bigintPredefinedTypeAST : @predefinedTypeAST {
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"xString",
       !returnedTypeName:"string",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"bitCountForSignedRepresentation",
       !returnedTypeName:"u32",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "bitCountForUnsignedRepresentation",
       !returnedTypeName: "u32",
       !hasCompilerArgument: false
     )
     enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "u8",
       !returnedTypeName: "u8",
       !hasCompilerArgument: true
     )
     enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "u16",
       !returnedTypeName: "u16",
       !hasCompilerArgument: true
     )
     enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "u32",
       !returnedTypeName: "u32",
       !hasCompilerArgument: true
     )
     enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"s32",
       !returnedTypeName:"s32",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"u64",
       !returnedTypeName:"u64",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"s64",
       !returnedTypeName:"s64",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"abs",
       !returnedTypeName:"bigint",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"bitAtIndex",
       "u32", "inBitIndex",
       !returnedTypeName:"bool",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"isZero",
       !returnedTypeName:"bool",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"sign",
       !returnedTypeName:"s32",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"extract8ForUnsignedRepresentation",
       !returnedTypeName: "[u32]",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"extract8ForSignedRepresentation",
       !returnedTypeName: "[u32]",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"extract32ForUnsignedRepresentation",
       !returnedTypeName: "[u32]",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"extract32ForSignedRepresentation",
       !returnedTypeName: "[u32]",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"extract64ForUnsignedRepresentation",
       !returnedTypeName:"[u64]",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName:"extract64ForSignedRepresentation",
       !returnedTypeName:"[u64]",
       !hasCompilerArgument:false
+    )
+  //--- Class Method map
+    let @classMethodMap classMethodMap = @()
+  //--- Setter Map
+    var @setterMap setterMap = @()
+    enterModifierWith2InputArguments (
+      !?setterMap,
+      !?ioTypeMap,
+      !arg1TypeName:"bool",
+      !arg1Name:"inBit",
+      !arg2TypeName:"u32",
+      !arg2Name:"inIndex",
+      !setterName:"setBitAtIndex",
+      !compilerArg:false
+    )
+    enterModifierWithInputArgument (
+      !?setterMap,
+      !?ioTypeMap,
+      !argTypeName:"u32",
+      !argName:"inIndex",
+      !setterName:"complementBitAtIndex",
+      !compilerArg:false
+    )
+  //--- Instance method map
+    var @instanceMethodMap instanceMethodMap = @()
+    !?ioTypeMap.makeEntryFromString ("bigint", ?let bigIntType)
+    var [@formalParameterSignatureElement] argList = @()
+    argList ++= @("".nowhere, bigIntType, .argumentConstantIn, "inDivisor")
+    argList ++= @("quotient".nowhere, bigIntType, .argumentOut, "outQuotient")
+    argList ++= @("remainder".nowhere, bigIntType, .argumentOut, "outRemainder")
+    !?instanceMethodMap.insertKey (
+      "divideBy".nowhere,
+      .definedAsMember,
+      argList,
+      .here,
+      true,
+      .isBasic
+    )
+  //--- Initializer map
+    var @initializerMap initializerMap = @()
+    !?initializerMap.enter (!args: [], !hasCompilerArg: false, !?ioTypeMap)
+    !?initializerMap.enter (
+      !args: [@("bit".nowhere, "u32".nowhere, "inBitIndex".nowhere, false, true)],
+      !hasCompilerArg: false,
+      !?ioTypeMap
+    )
+    !?initializerMap.enter (
+      !args: [@("predicateString".nowhere, "string".nowhere, "inPredicateString".nowhere, false, true)],
+      !hasCompilerArg: true,
+      !?ioTypeMap
+    )
+  //--- Add extensions
+    addExtensions (
+      inExtensionInitializerMapForBuildingContext,
+      inExtensionMethodMapForBuildingContext,
+      inExtensionGetterMapForBuildingContext,
+      inExtensionSetterMapForBuildingContext,
+      !?ioSemanticContext,
+      !?ioTypeMap,
+      BIG_INT_TYPE_NAME,
+      !isClass: false,
+      !?initializerMap,
+      !?getterMap,
+      !?setterMap,
+      !?instanceMethodMap,
+      !acceptSetters: true
+    )
+  //--- Enter type in type map
+    let typeDefinition = @unifiedTypeDefinition (
+      !typeName: BIG_INT_TYPE_NAME,
+      !isPredefined: self.isPredefined,
+      !isConcrete: true,
+      !isFinal: true,
+      !superType: .null,
+      !typeKind: .valueType,
+      !enumConstantMap: @(),
+      !supportArrayLiteral: false,
+      !allTypedPropertyList: @(),
+      !propertyMap: @(),
+      !currentTypedPropertyList: @(),
+      !initializerMap: initializerMap,
+      !classFunctionMap: classFunctionMap,
+      !getterMap: getterMap,
+      !setterMap: setterMap,
+      !instanceMethodMap: instanceMethodMap,
+      !classMethodMap: classMethodMap,
+      !unwrappedType: .null,
+      !readSubscriptMap: @(),
+      !writeSubscriptMap: @(),
+      !enumerationDescriptorList: @(),
+      !features: features,
+      !generateHeaderInSeparateFile: false,
+      !typeForEnumeratedElement: .null,
+      !headerFileName: "predefined-types",
+      !headerKind: .twoHeaders
+    )
+    !?ioTypeMap.insertType (typeDefinition.typeName, typeDefinition)
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc semanticAnalysis (?![@lstring] ioUsefulnessRootEntities,
+                                  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
+                                  let @string _inProductDirectory,
+                                  let @semanticContext _inSemanticContext,
+                                  ?!@unifiedTypeMap ioTypeMap,
+                                  let @predefinedTypes _inPredefinedTypes,
+                                  ?![@semanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
+   let selfType = ioTypeMap.typeMapEntryForLKey (BIG_INT_TYPE_NAME)
+  //--- Useful entities graph
+    let nameForUsefulness = typeNameForUsefulEntitiesGraph (BIG_INT_TYPE_NAME)
+    !?ioUsefulEntitiesGraph.addNode (nameForUsefulness, nameForUsefulness)
+    ioUsefulnessRootEntities ++= nameForUsefulness
+  //--- Useful entities graph for initializers
+    for initializer in selfType.definition.initializerMap do
+      let initializerNameForUsefulness = initializerNameForUsefulEntitiesGraph (
+        BIG_INT_TYPE_NAME,
+        initializer.mArgumentTypeList.initializerSignature
+      )
+      !?ioUsefulEntitiesGraph.addNode (initializerNameForUsefulness, initializerNameForUsefulness)
+      ioUsefulnessRootEntities ++= initializerNameForUsefulness
+    end
+  //---
+    ioSemanticDeclarationListForGeneration ++= @primitiveTypeForGeneration (
+      !infoMessage: "Predefined type " + BIG_INT_TYPE_NAME,
+      selfType,
+      BIG_INT_TYPE_NAME,
+      bigintCppDeclarationString (),
+      !isPackage: false
     )
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func cppDeclarationString () -> @string {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+private func bigintCppDeclarationString () -> @string {
     result = """
 //--------------------------------------------------------------------------------------------------
 //   @bigint type
@@ -341,9 +454,4 @@ class GGS_bigint final {
 """
   }
 
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-}
-
 //--------------------------------------------------------------------------------------------------
-

@@ -20,7 +20,26 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-final class @stringPredefinedTypeAST : @predefinedTypeAST {
+private let @lstring STRING_TYPE_NAME = "string".nowhere
+
+//--------------------------------------------------------------------------------------------------
+
+final class @stringTypeDeclarationAST : @semanticDeclarationAST {
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc declareType (?!@unifiedTypeMap ioTypeMap) {
+    !?ioTypeMap.declareNewType (
+      !typeName: STRING_TYPE_NAME,
+      !isPredefined: self.isPredefined,
+      !isConcrete: true, // false if abstract class
+      !isFinal: true, // true if not class
+      !typeKind: .valueType,
+      !generateHeaderInSeparateFile: false, // Significant only for classes
+      !headerFileName: "predefined-types",
+      !headerKind: .twoHeaders
+    )
+  }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -30,54 +49,63 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func getSupportedOperatorFlags () -> @typeFeatures {
-    result = .plusAssignOperatorWithExpression | .infixAddOperator
+  override proc enterDeclarationInGraph
+    (?!@semanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
+    ?!@equatableExtensionMap _ioEquatableExtensionMap,
+    ?!@extensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
+    ?!@extensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
+    ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
+    ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
+    ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
+    let key = @lstring ("@" + STRING_TYPE_NAME.string, .nowhere)
+    !?ioSemanticTypePrecedenceGraph.addNode (key, self)
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override func keyRepresentation () ->@string {
+    result = "@" + STRING_TYPE_NAME
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc enterDeclarationInSemanticContext (?!@equatableExtensionMap _ioEquatableExtensionMap,
+                                   @extensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
+                                   @extensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
+                                   @extensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
+                                   @extensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
+                                   ?!@unifiedTypeMap ioTypeMap,
+                                   ?!@semanticContext ioSemanticContext) {
+  //--- Features
+    let features = @typeFeatures.plusAssignOperatorWithExpression | .infixAddOperator
       | .comparable | .equatable
       | .generateDescriptionGetterDeclaration
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  override func initializers () -> [@initializerDescriptionAST] {
-    let initializer = @initializerDescriptionAST (
-      !args: [
-        @("repeating".nowhere, "string".nowhere, "inString".nowhere, false, true),
-        @("count".nowhere, "u32".nowhere, "inCount".nowhere, false, true)
-      ],
-      !hasCompilerArg: false
-    )
-    result = [initializer]
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  override proc getClassFunctionMap (?!@unifiedTypeMap ioUnifiedTypeMap,
-                                      !@classFunctionMap outMap ) {
-    outMap = @()
+  //--- Class func map
+    var @classFunctionMap classFunctionMap = @()
     enterClassFunctionWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?classFunctionMap,
+      !?ioTypeMap,
       !name:"homeDirectory",
       !resultTypeName:"string",
       !hasLexiqueArg:false
     )
     enterClassFunctionWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?classFunctionMap,
+      !?ioTypeMap,
       !name:"newWithStdIn",
       !resultTypeName:"string",
       !hasLexiqueArg:false
     )
     enterClassFunctionWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?classFunctionMap,
+      !?ioTypeMap,
       !name:"separatorString",
       !resultTypeName:"string",
       !hasLexiqueArg:true
     )
     enterClassFunctionWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?classFunctionMap,
+      !?ioTypeMap,
       !name:"stringWithSymbolicLinkContents",
       !argTypeName:"string",
       !argName:"inPath",
@@ -85,22 +113,22 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       !hasLexiqueArg:true
     )
     enterClassFunctionWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?classFunctionMap,
+      !?ioTypeMap,
       !name:"stringWithSourceFilePath",
       !resultTypeName:"string",
       !hasLexiqueArg:true
     )
     enterClassFunctionWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?classFunctionMap,
+      !?ioTypeMap,
       !name:"stringWithCurrentDirectory",
       !resultTypeName:"string",
       !hasLexiqueArg:false
     )
     enterClassFunctionWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?classFunctionMap,
+      !?ioTypeMap,
       !name:"stringWithContentsOfFile",
       !argTypeName:"string",
       !argName:"inFilePath",
@@ -108,15 +136,15 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       !hasLexiqueArg:true
     )
     enterClassFunctionWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?classFunctionMap,
+      !?ioTypeMap,
       !name:"stringWithCurrentDateTime",
       !resultTypeName:"string",
       !hasLexiqueArg:false
     )
     enterClassFunctionWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?classFunctionMap,
+      !?ioTypeMap,
       !name:"stringWithEnvironmentVariable",
       !argTypeName:"string",
       !argName:"inVariableName",
@@ -124,8 +152,8 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       !hasLexiqueArg:true
     )
     enterClassFunctionWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?classFunctionMap,
+      !?ioTypeMap,
       !name:"stringWithEnvironmentVariableOrEmpty",
       !argTypeName:"string",
       !argName:"inVariableName",
@@ -133,22 +161,22 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       !hasLexiqueArg:false
     )
     enterClassFunctionWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?classFunctionMap,
+      !?ioTypeMap,
       !name:"CppLineComment",
       !resultTypeName:"string",
       !hasLexiqueArg:false
     )
     enterClassFunctionWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?classFunctionMap,
+      !?ioTypeMap,
       !name:"CppSpaceComment",
       !resultTypeName:"string",
       !hasLexiqueArg:false
     )
     enterClassFunctionWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?classFunctionMap,
+      !?ioTypeMap,
       !name:"CppTitleComment",
       !argTypeName:"string",
       !argName:"inString",
@@ -156,8 +184,8 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       !hasLexiqueArg:false
     )
     enterClassFunctionWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?classFunctionMap,
+      !?ioTypeMap,
       !name:"CppString",
       !argTypeName:"string",
       !argName:"inString",
@@ -165,8 +193,8 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       !hasLexiqueArg:false
     )
     enterClassFunctionWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?classFunctionMap,
+      !?ioTypeMap,
       !name:"CppChar",
       !argTypeName:"char",
       !argName:"inChar",
@@ -174,8 +202,8 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       !hasLexiqueArg:false
     )
     enterClassFunctionWith2Arguments (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?classFunctionMap,
+      !?ioTypeMap,
       !name:"componentsJoinedByString",
       !argLabel1: "",
       !argTypeName1:"[string]",
@@ -187,8 +215,8 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       !hasLexiqueArg:false
     )
     enterClassFunctionWith2Arguments (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?classFunctionMap,
+      !?ioTypeMap,
       !name:"stringWithSequenceOfCharacters",
       !argLabel1: "",
       !argTypeName1:"char",
@@ -199,54 +227,47 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       !resultTypeName:"string",
       !hasLexiqueArg:false
     )
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  override proc getClassMethodMap (?!@unifiedTypeMap ioUnifiedTypeMap,
-                                    !@classMethodMap outClassMethodMap ) {
-    outClassMethodMap = @()
+  //--- Class method map
+    var @classMethodMap classMethodMap = @()
     enterClassMethodWithStringInputArgument (
-      !?outClassMethodMap,
-      !?ioUnifiedTypeMap,
+      !?classMethodMap,
+      !?ioTypeMap,
       !classMethod:"deleteFile",
       !argName:"inFilePath",
       !compilerArg:true
     )
     enterClassMethodWithStringInputArgument (
-      !?outClassMethodMap,
-      !?ioUnifiedTypeMap,
+      !?classMethodMap,
+      !?ioTypeMap,
       !classMethod:"deleteFileIfExists",
       !argName:"inFilePath",
       !compilerArg:true
     )
     enterClassMethodWithStringInputArgument (
-      !?outClassMethodMap,
-      !?ioUnifiedTypeMap,
+      !?classMethodMap,
+      !?ioTypeMap,
       !classMethod:"removeEmptyDirectory",
       !argName:"inDirectoryPath",
       !compilerArg:true
     )
     enterClassMethodWithStringInputArgument (
-      !?outClassMethodMap,
-      !?ioUnifiedTypeMap,
+      !?classMethodMap,
+      !?ioTypeMap,
       !classMethod:"removeDirectoryRecursively",
       !argName:"inDirectoryPath",
       !compilerArg:true
     )
-    !?ioUnifiedTypeMap.makeEntryFromString ("string", ?let @unifiedTypeMapEntry stringType)
-    !?ioUnifiedTypeMap.makeEntryFromString ("bool", ?let @unifiedTypeMapEntry boolType)
-  //--- Generate file
+    !?ioTypeMap.makeEntryFromString ("string", ?let @unifiedTypeMapEntry stringType)
+    !?ioTypeMap.makeEntryFromString ("bool", ?let @unifiedTypeMapEntry boolType)
     var [@formalParameterSignatureElement] argList = @()
     argList ++= @("".nowhere, stringType, @formalArgumentPassingModeAST. argumentConstantIn, "inStartPath")
     argList ++= @("".nowhere, stringType, @formalArgumentPassingModeAST. argumentConstantIn, "inFileName")
     argList ++= @("".nowhere, stringType, @formalArgumentPassingModeAST. argumentConstantIn, "inContents")
-    !?outClassMethodMap.insertOrReplace
-      (@("generateFile", .here),
+    !?classMethodMap.insertOrReplace (
+      "generateFile".nowhere,
       argList,
       true
     )
-  //--- Generate file with pattern
     argList = @()
     argList ++= @("startPath".nowhere, stringType, .argumentConstantIn, "inStartPath")
     argList ++= @("fileName".nowhere, stringType, .argumentConstantIn, "inFileName")
@@ -257,171 +278,23 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
     argList ++= @("defaultUserZone2".nowhere, stringType, .argumentConstantIn, "inDefaultUserZone2")
     argList ++= @("generatedZone3".nowhere, stringType, .argumentConstantIn, "inGeneratedZone3")
     argList ++= @("makeExecutable".nowhere, boolType, .argumentConstantIn, "inMakeExecutable")
-    !?outClassMethodMap.insertOrReplace
-      (@lstring ("generateFileWithPattern", @location.here),
+    !?classMethodMap.insertOrReplace (
+      "generateFileWithPattern".nowhere,
       argList,
       true
     )
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  override proc getInstanceMethodMap (?!@unifiedTypeMap ioUnifiedTypeMap,
-                                       !@instanceMethodMap outInstanceMethodMap ) {
-    outInstanceMethodMap = @()
-    enterInstanceMethodWithInputArgument (
-      !?outInstanceMethodMap,
-      !?ioUnifiedTypeMap,
-      !inputArgTypeName:"string",
-      !inputArgName:"inFilePath",
-      !methodName:"writeToFile",
-      true
-    )
-    enterInstanceMethodWithInputArgument (
-      !?outInstanceMethodMap,
-      !?ioUnifiedTypeMap,
-      !inputArgTypeName:"string",
-      !inputArgName:"inFilePath",
-      !methodName:"writeToExecutableFile",
-      true
-    )
-    enterInstanceMethodWithInputArgument (
-      !?outInstanceMethodMap,
-      !?ioUnifiedTypeMap,
-      !inputArgTypeName:"string",
-      !inputArgName:"inFilePath",
-      !methodName:"makeDirectoryAndWriteToFile",
-      true
-    )
-    enterInstanceMethodWithInputArgument (
-      !?outInstanceMethodMap,
-      !?ioUnifiedTypeMap,
-      !inputArgTypeName:"string",
-      !inputArgName:"inFilePath",
-      !methodName:"makeDirectoryAndWriteToExecutableFile",
-      true
-    )
-    enterInstanceMethodWithInputArgument (
-      !?outInstanceMethodMap,
-      !?ioUnifiedTypeMap,
-      !inputArgTypeName:"string",
-      !inputArgName:"inFilePath",
-      !methodName:"makeSymbolicLinkWithPath",
-      true
-    )
-    enterInstanceMethodWithoutArgument (
-      !?outInstanceMethodMap,
-      !methodName:"makeDirectory",
-      true
-    )
-  //--- writeToFileWhenDifferentContents, writeToExecutableFileWhenDifferentContents
-    var [@formalParameterSignatureElement] argList = @()
-    !?ioUnifiedTypeMap.makeEntryFromString ("string", ?@unifiedTypeMapEntry t)
-    argList ++= @("".nowhere, t, @formalArgumentPassingModeAST. argumentConstantIn, "inFilePath")
-    !?ioUnifiedTypeMap.makeEntryFromString ("bool", ?t)
-    argList ++= @("".nowhere, t, @formalArgumentPassingModeAST. argumentOut, "outFileModified")
-    !?outInstanceMethodMap.insertKey
-      (@lstring ("writeToFileWhenDifferentContents", @location.here),
-      @methodKind.definedAsMember,
-      argList,
-      @location.here,
-      true,
-      @methodQualifier.isBasic
-    )
-    !?outInstanceMethodMap.insertKey
-      (@("writeToExecutableFileWhenDifferentContents", .here),
-      @methodKind.definedAsMember,
-      argList,
-      @location.here,
-      true,
-      @methodQualifier.isBasic
-    )
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  override proc getSetterMap (?!@unifiedTypeMap ioUnifiedTypeMap,
-                               !@setterMap outSetterMap ) {
-    outSetterMap = @()
-    enterModifierWithInputArgument (
-      !?outSetterMap,
-      !?ioUnifiedTypeMap,
-      !argTypeName:"u32",
-      !argName:"inCapacity",
-      !setterName:"setCapacity",
-      !compilerArg:true
-    )
-    enterModifierWithInputArgument (
-      !?outSetterMap,
-      !?ioUnifiedTypeMap,
-      !argTypeName:"u32",
-      !argName:"inAmount",
-      !setterName:"incIndentation",
-      !compilerArg:true
-    )
-    enterModifierWithInputArgument (
-      !?outSetterMap,
-      !?ioUnifiedTypeMap,
-      !argTypeName:"u32",
-      !argName:"inAmount",
-      !setterName:"decIndentation",
-      !compilerArg:true
-    )
-    enterModifierWithInputArgument (
-      !?outSetterMap,
-      !?ioUnifiedTypeMap,
-      !argTypeName:"u32",
-      !argName:"inColumnIndex",
-      !setterName:"appendSpacesUntilColumn",
-      !compilerArg:true
-    )
-    enterModifierWith2InputArguments (
-      !?outSetterMap,
-      !?ioUnifiedTypeMap,
-      !arg1TypeName:"char",
-      !arg1Name:"inChar",
-      !arg2TypeName:"u32",
-      !arg2Name:"inIndex",
-      !setterName:"setCharacterAtIndex",
-      !compilerArg:true
-    )
-    enterModifierWith2InputArguments (
-      !?outSetterMap,
-      !?ioUnifiedTypeMap,
-      !arg1TypeName:"char",
-      !arg1Name:"inChar",
-      !arg2TypeName:"u32",
-      !arg2Name:"inIndex",
-      !setterName:"insertCharacterAtIndex",
-      !compilerArg:true
-    )
-    enterModifierWithOutputAndInputArguments (
-      !?outSetterMap,
-      !?ioUnifiedTypeMap,
-      !outputArgTypeName:"char",
-      !outputArgName:"outChar",
-      !inputArgTypeName:"u32",
-      !inputArgName:"inIndex",
-      !setterName:"removeCharacterAtIndex",
-      !compilerArg:true
-    )
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  override proc getGetterMap (?!@unifiedTypeMap ioUnifiedTypeMap,
-                              !@getterMap outMap) {
-    commonGetterMapForAllTypes (!?ioUnifiedTypeMap, ?outMap)
+  //--- Getter map
+    commonGetterMapForAllTypes (!?ioTypeMap, ?var @getterMap getterMap)
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "lastCharacter",
       !returnedTypeName: "char",
       !hasCompilerArgument: true
     )
     enterBaseGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "removingFirst",
       !argSelector: "",
       !argType: "u32",
@@ -430,120 +303,120 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       !hasCompilerArgument: true
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "nowhere",
       !returnedTypeName:"lstring",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "here",
       !returnedTypeName:"lstring",
       !hasCompilerArgument:true
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "doesEnvironmentVariableExist",
       !returnedTypeName:"bool",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "count",
       !returnedTypeName:"u32",
       !hasCompilerArgument: false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "utf8RepresentationWithUnicodeEscaping",
       !returnedTypeName:"string",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "assemblerRepresentation",
       !returnedTypeName:"string",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "fileNameRepresentation",
       !returnedTypeName:"string",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "nameRepresentation",
       !returnedTypeName:"string",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "cStringRepresentation",
       !returnedTypeName:"string",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "identifierRepresentation",
       !returnedTypeName:"string",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "decodedStringFromRepresentation",
       !returnedTypeName:"string",
       !hasCompilerArgument:true
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "HTMLRepresentation",
       !returnedTypeName:"string",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "utf8RepresentationEscapingQuestionMark",
       !returnedTypeName: "string",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "utf8Representation",
       !returnedTypeName: "string",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "utf8RepresentationWithoutDelimiters",
       !returnedTypeName:"string",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "utf8Length",
       !returnedTypeName:"u32",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "utf32Representation",
       !argSelector: "withZeroTerminator",
       !argType: "bool",
@@ -552,15 +425,15 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "trimmingSpaces",
       !returnedTypeName:"string",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "hasPrefix",
       !argSelector: "",
       !argType: "string", !argName: "inPrefix",
@@ -568,8 +441,8 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       !hasCompilerArgument: false
     )
     enterBaseGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "hasSuffix",
       !argSelector: "",
       !argType: "string", !argName: "inSuffix",
@@ -577,246 +450,246 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       !hasCompilerArgument: false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "md5",
       !returnedTypeName: "string",
       !hasCompilerArgument: false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "sha256",
       !returnedTypeName: "string",
       !hasCompilerArgument: false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "decimalUnsignedNumber",
       !returnedTypeName:"u32",
       !hasCompilerArgument:true
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "isDecimalUnsignedNumber",
       !returnedTypeName:"bool",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "decimalUnsigned64Number",
       !returnedTypeName: "u64",
       !hasCompilerArgument:true
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "isDecimalUnsigned64Number",
       !returnedTypeName: "bool",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "decimalSignedNumber",
       !returnedTypeName: "s32",
       !hasCompilerArgument:true
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "isDecimalSignedNumber",
       !returnedTypeName: "bool",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "decimalSigned64Number",
       !returnedTypeName: "s64",
       !hasCompilerArgument:true
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "isDecimalSigned64Number",
       !returnedTypeName: "bool",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "decimalSignedBigInt",
       !returnedTypeName: "bigint",
       !hasCompilerArgument: true
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "bigint",
       !returnedTypeName: "bigint?",
       !hasCompilerArgument: false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "isDecimalSignedBigInt",
       !returnedTypeName: "bool",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "isDoubleNumber",
       !returnedTypeName: "bool",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "doubleNumber",
       !returnedTypeName: "f64",
       !hasCompilerArgument:true
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "capacity",
       !returnedTypeName: "u32",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "isSymbolicLink",
       !returnedTypeName: "bool",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "fileExists",
       !returnedTypeName: "bool",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "directoryExists",
       !returnedTypeName: "bool",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "pathExtension",
       !returnedTypeName:"string",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "nativePathWithUnixPath",
       !returnedTypeName:"string",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "unixPathWithNativePath",
       !returnedTypeName:"string",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "lastPathComponent",
       !returnedTypeName:"string",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "deletingPathExtension",
       !returnedTypeName:"string",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "capitalizingFirstCharacter",
       !returnedTypeName:"string",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "firstCharacterOrNul",
       !returnedTypeName:"char",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "deletingLastPathComponent",
       !returnedTypeName:"string",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "standardizedPath",
       !returnedTypeName:"string",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "lowercased",
       !returnedTypeName:"string",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "uppercased",
       !returnedTypeName:"string",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "reversed",
       !returnedTypeName:"string",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "currentColumn",
       !returnedTypeName:"u32",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "system",
       !returnedTypeName:"s32",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "popen",
       !returnedTypeName:"string",
       !hasCompilerArgument:true
     )
     enterBaseGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "utf8RepresentationEnclosedWithin",
       !argSelector: "",
       !argType: "char", !argName: "inCharacter",
@@ -824,8 +697,8 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       !hasCompilerArgument: false
     )
     enterBaseGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "commandWithArguments",
       !argSelector: "",
       !argType: "[string]", !argName: "inArguments",
@@ -833,8 +706,8 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       !hasCompilerArgument: true
     )
     enterBaseGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "hiddenCommandWithArguments",
       !argSelector: "",
       !argType: "[string]", !argName: "inArguments",
@@ -842,8 +715,8 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       !hasCompilerArgument: true
     )
     enterBaseGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "characterAtIndex",
       !argSelector: "",
       !argType: "u32", !argName: "inIndex",
@@ -851,8 +724,8 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       !hasCompilerArgument:true
     )
     enterBaseGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "containsCharacter",
       !argSelector: "",
       !argType: "char", !argName: "inCharacter",
@@ -860,8 +733,8 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       !hasCompilerArgument:false
     )
     enterBaseGetterWith2Arguments (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "containsCharacterInRange",
       !arg1Selector: "",
       !arg1TypeName: "char",
@@ -873,8 +746,8 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       !hasCompilerArgument:false
    )
     enterBaseGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "removingCharacterAtIndex",
       !argSelector: "",
       !argType: "u32", !argName: "inIndex",
@@ -882,8 +755,8 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       !hasCompilerArgument:true
     )
     enterBaseGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "subStringFromIndex",
       !argSelector: "",
       !argType: "u32", !argName: "inIndex",
@@ -891,8 +764,8 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       !hasCompilerArgument:false
     )
     enterBaseGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "rightSubString",
       !argSelector: "",
       !argType: "u32", !argName: "inLength",
@@ -900,8 +773,8 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       !hasCompilerArgument:false
     )
     enterBaseGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "leftSubString",
       !argSelector: "",
       !argType: "u32", !argName: "inLength",
@@ -909,8 +782,8 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       !hasCompilerArgument:false
     )
     enterBaseGetterWith2Arguments (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "subString",
       !arg1Selector: "", !arg1TypeName: "u32", !arg1Name: "inStart",
       !arg2Selector: "", !arg2TypeName: "u32", !arg2Name: "inLength",
@@ -918,8 +791,8 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       !hasCompilerArgument:false
     )
     enterBaseGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "absolutePathFromPath",
       !argSelector: "",
       !argType: "string", !argName: "inPath",
@@ -927,24 +800,24 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       !hasCompilerArgument:false
     )
     enterBaseGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "relativePathFromPath",
       !argSelector: "", !argType: "string", !argName: "inPath",
       !returnedTypeName:"string",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "componentsSeparatedByString",
       !argSelector: "", !argType: "string", !argName: "inSeparator",
       !returnedTypeName:"[string]",
       !hasCompilerArgument:false
     )
     enterBaseGetterWith2Arguments (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "leftPadding",
       !arg1Selector: "", !arg1TypeName: "u32", !arg1Name: "inPaddedStringLength",
       !arg2Selector: "", !arg2TypeName: "char", !arg2Name: "inPaddingChar",
@@ -952,8 +825,8 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       !hasCompilerArgument:false
     )
     enterBaseGetterWith2Arguments (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "rightPadding",
       !arg1Selector: "", !arg1TypeName: "u32", !arg1Name: "inPaddedStringLength",
       !arg2Selector: "", !arg2TypeName: "char", !arg2Name: "inPaddingChar",
@@ -961,8 +834,8 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       !hasCompilerArgument:false
     )
     enterBaseGetterWith2Arguments (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "leftAndRightPadding",
       !arg1Selector: "", !arg1TypeName: "u32", !arg1Name: "inPaddedStringLength",
       !arg2Selector: "", !arg2TypeName: "char", !arg2Name: "inPaddingChar",
@@ -970,8 +843,8 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       !hasCompilerArgument:false
     )
     enterBaseGetterWith2Arguments (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "replacing",
       !arg1Selector: "", !arg1TypeName: "string", !arg1Name: "inSearchedString",
       !arg2Selector: "by", !arg2TypeName: "string", !arg2Name: "inReplacementString",
@@ -979,8 +852,8 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       !hasCompilerArgument:true
     )
     enterBaseGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "regularFiles",
       !argSelector: "",
       !argType: "bool",
@@ -989,8 +862,8 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       !hasCompilerArgument:false
     )
     enterBaseGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "hiddenFiles",
       !argSelector: "",
       !argType: "bool", !argName: "inRecursiveSearch",
@@ -998,8 +871,8 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       !hasCompilerArgument:false
     )
     enterBaseGetterWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "directories",
       !argSelector: "",
       !argType: "bool", !argName: "inRecursiveSearch",
@@ -1007,8 +880,8 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       !hasCompilerArgument:false
     )
     enterBaseGetterWith2Arguments (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "directoriesWithExtensions",
       !arg1Selector: "", !arg1TypeName: "bool", !arg1Name: "inRecursiveSearch",
       !arg2Selector: "", !arg2TypeName: "[string]", !arg2Name: "inExtensionList",
@@ -1016,19 +889,245 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       !hasCompilerArgument:false
     )
     enterBaseGetterWith2Arguments (
-      !?outMap,
-      !?ioUnifiedTypeMap,
+      !?getterMap,
+      !?ioTypeMap,
       !getterName: "regularFilesWithExtensions",
       !arg1Selector: "recursive", !arg1TypeName: "bool", !arg1Name: "inRecursiveSearch",
       !arg2Selector: "", !arg2TypeName: "[string]", !arg2Name: "inExtensionList",
       !returnedTypeName:"[string]",
       !hasCompilerArgument:false
     )
+  //--- Setter Map
+    var @setterMap setterMap = @()
+    enterModifierWithInputArgument (
+      !?setterMap,
+      !?ioTypeMap,
+      !argTypeName:"u32",
+      !argName:"inCapacity",
+      !setterName:"setCapacity",
+      !compilerArg:true
+    )
+    enterModifierWithInputArgument (
+      !?setterMap,
+      !?ioTypeMap,
+      !argTypeName:"u32",
+      !argName:"inAmount",
+      !setterName:"incIndentation",
+      !compilerArg:true
+    )
+    enterModifierWithInputArgument (
+      !?setterMap,
+      !?ioTypeMap,
+      !argTypeName:"u32",
+      !argName:"inAmount",
+      !setterName:"decIndentation",
+      !compilerArg:true
+    )
+    enterModifierWithInputArgument (
+      !?setterMap,
+      !?ioTypeMap,
+      !argTypeName:"u32",
+      !argName:"inColumnIndex",
+      !setterName:"appendSpacesUntilColumn",
+      !compilerArg:true
+    )
+    enterModifierWith2InputArguments (
+      !?setterMap,
+      !?ioTypeMap,
+      !arg1TypeName:"char",
+      !arg1Name:"inChar",
+      !arg2TypeName:"u32",
+      !arg2Name:"inIndex",
+      !setterName:"setCharacterAtIndex",
+      !compilerArg:true
+    )
+    enterModifierWith2InputArguments (
+      !?setterMap,
+      !?ioTypeMap,
+      !arg1TypeName:"char",
+      !arg1Name:"inChar",
+      !arg2TypeName:"u32",
+      !arg2Name:"inIndex",
+      !setterName:"insertCharacterAtIndex",
+      !compilerArg:true
+    )
+    enterModifierWithOutputAndInputArguments (
+      !?setterMap,
+      !?ioTypeMap,
+      !outputArgTypeName:"char",
+      !outputArgName:"outChar",
+      !inputArgTypeName:"u32",
+      !inputArgName:"inIndex",
+      !setterName:"removeCharacterAtIndex",
+      !compilerArg:true
+    )
+  //--- Instance method map
+    var @instanceMethodMap instanceMethodMap = @()
+    enterInstanceMethodWithInputArgument (
+      !?instanceMethodMap,
+      !?ioTypeMap,
+      !inputArgTypeName:"string",
+      !inputArgName:"inFilePath",
+      !methodName:"writeToFile",
+      true
+    )
+    enterInstanceMethodWithInputArgument (
+      !?instanceMethodMap,
+      !?ioTypeMap,
+      !inputArgTypeName:"string",
+      !inputArgName:"inFilePath",
+      !methodName:"writeToExecutableFile",
+      true
+    )
+    enterInstanceMethodWithInputArgument (
+      !?instanceMethodMap,
+      !?ioTypeMap,
+      !inputArgTypeName:"string",
+      !inputArgName:"inFilePath",
+      !methodName:"makeDirectoryAndWriteToFile",
+      true
+    )
+    enterInstanceMethodWithInputArgument (
+      !?instanceMethodMap,
+      !?ioTypeMap,
+      !inputArgTypeName:"string",
+      !inputArgName:"inFilePath",
+      !methodName:"makeDirectoryAndWriteToExecutableFile",
+      true
+    )
+    enterInstanceMethodWithInputArgument (
+      !?instanceMethodMap,
+      !?ioTypeMap,
+      !inputArgTypeName:"string",
+      !inputArgName:"inFilePath",
+      !methodName:"makeSymbolicLinkWithPath",
+      true
+    )
+    enterInstanceMethodWithoutArgument (
+      !?instanceMethodMap,
+      !methodName:"makeDirectory",
+      true
+    )
+  //--- writeToFileWhenDifferentContents, writeToExecutableFileWhenDifferentContents
+    argList = @()
+    !?ioTypeMap.makeEntryFromString ("string", ?@unifiedTypeMapEntry t)
+    argList ++= @("".nowhere, t, @formalArgumentPassingModeAST. argumentConstantIn, "inFilePath")
+    !?ioTypeMap.makeEntryFromString ("bool", ?t)
+    argList ++= @("".nowhere, t, @formalArgumentPassingModeAST. argumentOut, "outFileModified")
+    !?instanceMethodMap.insertKey (
+      "writeToFileWhenDifferentContents".nowhere,
+      @methodKind.definedAsMember,
+      argList,
+      @location.here,
+      true,
+      @methodQualifier.isBasic
+    )
+    !?instanceMethodMap.insertKey (
+      "writeToExecutableFileWhenDifferentContents".nowhere,
+      @methodKind.definedAsMember,
+      argList,
+      @location.here,
+      true,
+      @methodQualifier.isBasic
+    ) 
+  //--- Initializer map
+    var @initializerMap initializerMap = @()
+    !?initializerMap.enter (
+      !args: [
+        @("repeating".nowhere, "string".nowhere, "inString".nowhere, false, true),
+        @("count".nowhere, "u32".nowhere, "inCount".nowhere, false, true)
+      ],
+      !hasCompilerArg: false,
+      !?ioTypeMap
+    )
+  //--- Add extensions
+    addExtensions (
+      inExtensionInitializerMapForBuildingContext,
+      inExtensionMethodMapForBuildingContext,
+      inExtensionGetterMapForBuildingContext,
+      inExtensionSetterMapForBuildingContext,
+      !?ioSemanticContext,
+      !?ioTypeMap,
+      STRING_TYPE_NAME,
+      !isClass: false,
+      !?initializerMap,
+      !?getterMap,
+      !?setterMap,
+      !?instanceMethodMap,
+      !acceptSetters: true
+    )
+  //--- Enter type in type map
+    let typeDefinition = @unifiedTypeDefinition (
+      !typeName: STRING_TYPE_NAME,
+      !isPredefined: self.isPredefined,
+      !isConcrete: true,
+      !isFinal: true,
+      !superType: .null,
+      !typeKind: .valueType,
+      !enumConstantMap: @(),
+      !supportArrayLiteral: false,
+      !allTypedPropertyList: @(),
+      !propertyMap: @(),
+      !currentTypedPropertyList: @(),
+      !initializerMap: initializerMap,
+      !classFunctionMap: classFunctionMap,
+      !getterMap: getterMap,
+      !setterMap: setterMap,
+      !instanceMethodMap: instanceMethodMap,
+      !classMethodMap: classMethodMap,
+      !unwrappedType: .null,
+      !readSubscriptMap: @(),
+      !writeSubscriptMap: @(),
+      !enumerationDescriptorList: @(),
+      !features: features,
+      !generateHeaderInSeparateFile: false,
+      !typeForEnumeratedElement: .null,
+      !headerFileName: "predefined-types",
+      !headerKind: .twoHeaders
+    )
+    !?ioTypeMap.insertType (typeDefinition.typeName, typeDefinition)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func cppDeclarationString () -> @string {
+  override proc semanticAnalysis (?![@lstring] ioUsefulnessRootEntities,
+                                  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
+                                  let @string _inProductDirectory,
+                                  let @semanticContext _inSemanticContext,
+                                  ?!@unifiedTypeMap ioTypeMap,
+                                  let @predefinedTypes _inPredefinedTypes,
+                                  ?![@semanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
+   let selfType = ioTypeMap.typeMapEntryForLKey (STRING_TYPE_NAME)
+  //--- Useful entities graph
+    let nameForUsefulness = typeNameForUsefulEntitiesGraph (STRING_TYPE_NAME)
+    !?ioUsefulEntitiesGraph.addNode (nameForUsefulness, nameForUsefulness)
+    ioUsefulnessRootEntities ++= nameForUsefulness
+  //--- Useful entities graph for initializers
+    for initializer in selfType.definition.initializerMap do
+      let initializerNameForUsefulness = initializerNameForUsefulEntitiesGraph (
+        STRING_TYPE_NAME,
+        initializer.mArgumentTypeList.initializerSignature
+      )
+      !?ioUsefulEntitiesGraph.addNode (initializerNameForUsefulness, initializerNameForUsefulness)
+      ioUsefulnessRootEntities ++= initializerNameForUsefulness
+    end
+  //---
+    ioSemanticDeclarationListForGeneration ++= @primitiveTypeForGeneration (
+      !infoMessage: "Predefined type " + STRING_TYPE_NAME,
+      selfType,
+      STRING_TYPE_NAME,
+      stringCppDeclarationString (),
+      !isPackage: false
+    )
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
+
+//--------------------------------------------------------------------------------------------------
+
+private func stringCppDeclarationString () -> @string {
     result = """
 //--------------------------------------------------------------------------------------------------
 //   @string type
@@ -1062,9 +1161,4 @@ class GGS_string final {
 """
   }
 
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-}
-
 //--------------------------------------------------------------------------------------------------
-

@@ -77,14 +77,11 @@ final class @abstractExtensionGetterAST : @semanticDeclarationAST {
     !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: @("@" + self.mTypeName, self.mTypeName.location))
   //---
     if not ioExtensionGetterMapForBuildingContext.contains (self.mTypeName.string) then
-      !?ioExtensionGetterMapForBuildingContext.insertKey
-        (self.mTypeName,
-        @()
-      )
+      !?ioExtensionGetterMapForBuildingContext.insertKey (self.mTypeName, @())
     end
     var entry = ioExtensionGetterMapForBuildingContext [!searchKey: self.mTypeName]
-    !?entry.mExtensionGetterMapForType.insertKey
-      (self.mAbstractExtensionGetterName,
+    !?entry.mExtensionGetterMapForType.insertKey (
+      self.mAbstractExtensionGetterName,
       self.mAbstractExtensionGetterReturnedTypeName,
       self.mAbstractExtensionGetterFormalInputParameterList,
       .isVirtualAbstract

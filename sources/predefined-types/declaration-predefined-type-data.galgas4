@@ -22,63 +22,160 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-final class @dataPredefinedTypeAST : @predefinedTypeAST {
+private let @lstring DATA_TYPE_NAME = "data".nowhere
+
+//--------------------------------------------------------------------------------------------------
+
+final class @dataTypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func initializers () -> [@initializerDescriptionAST] {
-    let defaultInitializer = @initializerDescriptionAST (!args: [], !hasCompilerArg: false)
-    let initializerFromString = @initializerDescriptionAST (
-      !args: [
-        @("contentsAtPath".nowhere, "string".nowhere, "inPath".nowhere, false, true)
-      ],
-      !hasCompilerArg: true
+  override proc declareType (?!@unifiedTypeMap ioTypeMap) {
+    !?ioTypeMap.declareNewType (
+      !typeName: DATA_TYPE_NAME,
+      !isPredefined: self.isPredefined,
+      !isConcrete: true, // false if abstract class
+      !isFinal: true, // true if not class
+      !typeKind: .valueType,
+      !generateHeaderInSeparateFile: false, // Significant only for classes
+      !headerFileName: "predefined-types",
+      !headerKind: .twoHeaders
     )
-    result = [defaultInitializer, initializerFromString]
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func getSupportedOperatorFlags () -> @typeFeatures {
-    result = .equatable | .generateDescriptionGetterDeclaration
+  override proc enterDeclarationInGraph
+    (?!@semanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
+    ?!@equatableExtensionMap _ioEquatableExtensionMap,
+    ?!@extensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
+    ?!@extensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
+    ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
+    ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
+    ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
+    let key = @lstring ("@" + DATA_TYPE_NAME.string, .nowhere)
+    !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc getEnumerationList (?!@unifiedTypeMap _ioUnifiedTypeMap,
-                                    ![@enumerationDescriptor] outEnumerationList,
-                                    !@string outEnumeratedTypeName) {
-    outEnumerationList = []
-    outEnumeratedTypeName = "u8"
+  override func keyRepresentation () ->@string {
+    result = "@" + DATA_TYPE_NAME
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc getInstanceMethodMap (?!@unifiedTypeMap ioUnifiedTypeMap,
-                                      !@instanceMethodMap outInstanceMethodMap) {
-    outInstanceMethodMap = @()
+  override proc enterDeclarationInSemanticContext (?!@equatableExtensionMap _ioEquatableExtensionMap,
+                                   @extensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
+                                   @extensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
+                                   @extensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
+                                   @extensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
+                                   ?!@unifiedTypeMap ioTypeMap,
+                                   ?!@semanticContext ioSemanticContext) {
+  //--- Features
+    let features = @typeFeatures.equatable | .generateDescriptionGetterDeclaration
+  //--- Class func map
+    let @classFunctionMap classFunctionMap = @()
+  //--- Getter map
+    commonGetterMapForAllTypes (!?ioTypeMap, ?var @getterMap getterMap)
+    enterBaseFinalGetterWithoutArgument (
+      !?getterMap,
+      !?ioTypeMap,
+      !getterName: "count",
+      !returnedTypeName: "u32",
+      !hasCompilerArgument:false
+    )
+    enterBaseFinalGetterWithoutArgument (
+      !?getterMap,
+      !?ioTypeMap,
+      !getterName: "cStringRepresentation",
+      !returnedTypeName: "string",
+      !hasCompilerArgument: false
+    )
+  //--- Class Method map
+    let @classMethodMap classMethodMap = @()
+  //--- Setter Map
+    var @setterMap setterMap = @()
+    enterModifierWithInputArgument (
+      !?setterMap,
+      !?ioTypeMap,
+      !argTypeName: "u8",
+      !argName: "inValue",
+      !setterName: "appendU8",
+      !compilerArg:true
+    )
+    enterModifierWithInputArgument (
+      !?setterMap,
+      !?ioTypeMap,
+      !argTypeName: "u16",
+      !argName: "inValue",
+      !setterName: "appendU16BE",
+      !compilerArg:true
+    )
+    enterModifierWithInputArgument (
+      !?setterMap,
+      !?ioTypeMap,
+      !argTypeName: "u16",
+      !argName: "inValue",
+      !setterName: "appendU16LE",
+      !compilerArg:true
+    )
+    enterModifierWithInputArgument (
+      !?setterMap,
+      !?ioTypeMap,
+      !argTypeName: "u32",
+      !argName: "inValue",
+      !setterName: "appendUIntBE",
+      !compilerArg:false
+    )
+    enterModifierWithInputArgument (
+      !?setterMap,
+      !?ioTypeMap,
+      !argTypeName: "u32",
+      !argName: "inValue",
+      !setterName: "appendUIntLE",
+      !compilerArg: false
+    )
+    enterModifierWithInputArgument (
+      !?setterMap,
+      !?ioTypeMap,
+      !argTypeName: "string",
+      !argName: "inValue",
+      !setterName: "appendUTF8String",
+      !compilerArg: false
+    )
+    enterModifierWithInputArgument (
+      !?setterMap,
+      !?ioTypeMap,
+      !argTypeName: "data",
+      !argName: "inValue",
+      !setterName: "appendData",
+      !compilerArg: false
+    )
+  //--- Instance method map
+    var @instanceMethodMap instanceMethodMap = @()
     enterInstanceMethodWithInputArgument (
-      !?outInstanceMethodMap,
-      !?ioUnifiedTypeMap,
+      !?instanceMethodMap,
+      !?ioTypeMap,
       !inputArgTypeName: "string",
       !inputArgName: "inFilePath",
       !methodName: "writeToFile",
       true
     )
     enterInstanceMethodWithInputArgument (
-      !?outInstanceMethodMap,
-      !?ioUnifiedTypeMap,
+      !?instanceMethodMap,
+      !?ioTypeMap,
       !inputArgTypeName: "string",
       !inputArgName: "inFilePath",
       !methodName: "writeToExecutableFile",
       true
     )
     var [@formalParameterSignatureElement] argList = @()
-    !?ioUnifiedTypeMap.makeEntryFromString ("string", ?@unifiedTypeMapEntry t)
+    !?ioTypeMap.makeEntryFromString ("string", ?@unifiedTypeMapEntry t)
     argList ++= @("".nowhere, t, @formalArgumentPassingModeAST. argumentConstantIn, "inFilePath")
-    !?ioUnifiedTypeMap.makeEntryFromString ("bool", ?t)
+    !?ioTypeMap.makeEntryFromString ("bool", ?t)
     argList ++= @("".nowhere, t, @formalArgumentPassingModeAST. argumentOut, "outFileModified")
-    !?outInstanceMethodMap.insertKey (
+    !?instanceMethodMap.insertKey (
       "writeToFileWhenDifferentContents".here,
       .definedAsMember,
       argList,
@@ -86,95 +183,110 @@ final class @dataPredefinedTypeAST : @predefinedTypeAST {
       true,
       .isBasic
     )
+  //--- Initializer map
+    var @initializerMap initializerMap = @()
+    !?initializerMap.enter (
+      !args: [],
+      !hasCompilerArg: false,
+      !?ioTypeMap
+    )
+    !?initializerMap.enter (
+      !args: [
+        @("contentsAtPath".nowhere, "string".nowhere, "inPath".nowhere, false, true)
+      ],
+      !hasCompilerArg: true,
+      !?ioTypeMap
+    )
+  //--- Add extensions
+    addExtensions (
+      inExtensionInitializerMapForBuildingContext,
+      inExtensionMethodMapForBuildingContext,
+      inExtensionGetterMapForBuildingContext,
+      inExtensionSetterMapForBuildingContext,
+      !?ioSemanticContext,
+      !?ioTypeMap,
+      DATA_TYPE_NAME,
+      !isClass: false,
+      !?initializerMap,
+      !?getterMap,
+      !?setterMap,
+      !?instanceMethodMap,
+      !acceptSetters: true
+    )
+  //--- Enumeration
+    !?ioTypeMap.makeEntryFromString ("u8", ?let u8Type)
+  //--- Enter type in type map
+    let typeDefinition = @unifiedTypeDefinition (
+      !typeName: DATA_TYPE_NAME,
+      !isPredefined: self.isPredefined,
+      !isConcrete: true,
+      !isFinal: true,
+      !superType: .null,
+      !typeKind: .valueType,
+      !enumConstantMap: @(),
+      !supportArrayLiteral: false,
+      !allTypedPropertyList: @(),
+      !propertyMap: @(),
+      !currentTypedPropertyList: @(),
+      !initializerMap: initializerMap,
+      !classFunctionMap: classFunctionMap,
+      !getterMap: getterMap,
+      !setterMap: setterMap,
+      !instanceMethodMap: instanceMethodMap,
+      !classMethodMap: classMethodMap,
+      !unwrappedType: .null,
+      !readSubscriptMap: @(),
+      !writeSubscriptMap: @(),
+      !enumerationDescriptorList: @(),
+      !features: features,
+      !generateHeaderInSeparateFile: false,
+      !typeForEnumeratedElement: u8Type,
+      !headerFileName: "predefined-types",
+      !headerKind: .twoHeaders
+    )
+    !?ioTypeMap.insertType (typeDefinition.typeName, typeDefinition)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc getGetterMap (?!@unifiedTypeMap ioUnifiedTypeMap,
-                                !@getterMap outMap) {
-    commonGetterMapForAllTypes (!?ioUnifiedTypeMap, ?outMap)
-    enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !getterName: "count",
-      !returnedTypeName: "u32",
-      !hasCompilerArgument:false
-    )
-    enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !getterName: "cStringRepresentation",
-      !returnedTypeName: "string",
-      !hasCompilerArgument: false
-    )
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  override proc getSetterMap (?!@unifiedTypeMap ioUnifiedTypeMap,
-                              !@setterMap outSetterMap) {
-    outSetterMap = @()
-    enterModifierWithInputArgument (
-      !?outSetterMap,
-      !?ioUnifiedTypeMap,
-      !argTypeName: "u8",
-      !argName: "inValue",
-      !setterName: "appendU8",
-      !compilerArg:true
-    )
-    enterModifierWithInputArgument (
-      !?outSetterMap,
-      !?ioUnifiedTypeMap,
-      !argTypeName: "u16",
-      !argName: "inValue",
-      !setterName: "appendU16BE",
-      !compilerArg:true
-    )
-    enterModifierWithInputArgument (
-      !?outSetterMap,
-      !?ioUnifiedTypeMap,
-      !argTypeName: "u16",
-      !argName: "inValue",
-      !setterName: "appendU16LE",
-      !compilerArg:true
-    )
-    enterModifierWithInputArgument (
-      !?outSetterMap,
-      !?ioUnifiedTypeMap,
-      !argTypeName: "u32",
-      !argName: "inValue",
-      !setterName: "appendUIntBE",
-      !compilerArg:false
-    )
-    enterModifierWithInputArgument (
-      !?outSetterMap,
-      !?ioUnifiedTypeMap,
-      !argTypeName: "u32",
-      !argName: "inValue",
-      !setterName: "appendUIntLE",
-      !compilerArg: false
-    )
-    enterModifierWithInputArgument (
-      !?outSetterMap,
-      !?ioUnifiedTypeMap,
-      !argTypeName: "string",
-      !argName: "inValue",
-      !setterName: "appendUTF8String",
-      !compilerArg: false
-    )
-    enterModifierWithInputArgument (
-      !?outSetterMap,
-      !?ioUnifiedTypeMap,
-      !argTypeName: "data",
-      !argName: "inValue",
-      !setterName: "appendData",
-      !compilerArg: false
+  override proc semanticAnalysis (?![@lstring] ioUsefulnessRootEntities,
+                                  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
+                                  let @string _inProductDirectory,
+                                  let @semanticContext _inSemanticContext,
+                                  ?!@unifiedTypeMap ioTypeMap,
+                                  let @predefinedTypes _inPredefinedTypes,
+                                  ?![@semanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
+   let selfType = ioTypeMap.typeMapEntryForLKey (DATA_TYPE_NAME)
+  //--- Useful entities graph
+    let nameForUsefulness = typeNameForUsefulEntitiesGraph (DATA_TYPE_NAME)
+    !?ioUsefulEntitiesGraph.addNode (nameForUsefulness, nameForUsefulness)
+    ioUsefulnessRootEntities ++= nameForUsefulness
+  //--- Useful entities graph for initializers
+    for initializer in selfType.definition.initializerMap do
+      let initializerNameForUsefulness = initializerNameForUsefulEntitiesGraph (
+        DATA_TYPE_NAME,
+        initializer.mArgumentTypeList.initializerSignature
+      )
+      !?ioUsefulEntitiesGraph.addNode (initializerNameForUsefulness, initializerNameForUsefulness)
+      ioUsefulnessRootEntities ++= initializerNameForUsefulness
+    end
+  //---
+    ioSemanticDeclarationListForGeneration ++= @primitiveTypeForGeneration (
+      !infoMessage: "Predefined type " + DATA_TYPE_NAME,
+      selfType,
+      DATA_TYPE_NAME,
+      dataCppDeclarationString (),
+      !isPackage: false
     )
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func cppDeclarationString () -> @string {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+private func dataCppDeclarationString () -> @string {
     result = """
 //--------------------------------------------------------------------------------------------------
 //   Phase 1: @data enumerator
@@ -249,9 +361,4 @@ class GGS_data final {
 """
   }
 
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-}
-
 //--------------------------------------------------------------------------------------------------
-
