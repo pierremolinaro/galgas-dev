@@ -1621,7 +1621,7 @@ GGS_string function_binarysetCppDeclarationString (Compiler * /* inCompiler */
 static GGS_lstring onceFunction_timer_5F_type_5F_name (Compiler * /* inCompiler */
                                                        COMMA_UNUSED_LOCATION_ARGS) {
   GGS_lstring result ; // Returned variable
-  result = GGS_string ("timer").getter_nowhere (SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 25)) ;
+  result = GGS_string ("Timer").getter_nowhere (SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 25)) ;
 //---
   return result ;
 }
@@ -1718,43 +1718,43 @@ void cPtr_timerTypeDeclarationAST::method_enterDeclarationInSemanticContext (GGS
                                                                              COMMA_UNUSED_LOCATION_ARGS) {
   GGS_classFunctionMap var_classFunctionMap_3873 = GGS_classFunctionMap::init (HERE) ;
   {
-  routine_enterClassFunctionWithoutArgument_26__26__3F_name_3F_resultTypeName_3F_hasLexiqueArg (var_classFunctionMap_3873, ioArgument_ioTypeMap, GGS_string ("start"), GGS_string ("timer"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 77)) ;
+  routine_enterClassFunctionWithoutArgument_26__26__3F_name_3F_resultTypeName_3F_hasLexiqueArg (var_classFunctionMap_3873, ioArgument_ioTypeMap, GGS_string ("start"), function_timer_5F_type_5F_name (inCompiler COMMA_HERE).readProperty_string (), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 77)) ;
   }
-  GGS_typeFeatures var_features_4094 = GGS_typeFeatures::class_func_generateDescriptionGetterDeclaration (SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 85)) ;
-  GGS_getterMap var_getterMap_4225 ;
+  GGS_typeFeatures var_features_4109 = GGS_typeFeatures::class_func_generateDescriptionGetterDeclaration (SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 85)) ;
+  GGS_getterMap var_getterMap_4240 ;
   {
-  routine_commonGetterMapForAllTypes_26__21_ (ioArgument_ioTypeMap, var_getterMap_4225, inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 87)) ;
-  }
-  {
-  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4225, ioArgument_ioTypeMap, GGS_string ("msFromStart"), GGS_string ("u32"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 88)) ;
+  routine_commonGetterMapForAllTypes_26__21_ (ioArgument_ioTypeMap, var_getterMap_4240, inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 87)) ;
   }
   {
-  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4225, ioArgument_ioTypeMap, GGS_string ("string"), GGS_string ("string"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 95)) ;
+  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4240, ioArgument_ioTypeMap, GGS_string ("msFromStart"), GGS_string ("u32"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 88)) ;
   }
   {
-  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4225, ioArgument_ioTypeMap, GGS_string ("isRunning"), GGS_string ("bool"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 102)) ;
-  }
-  GGS_classMethodMap var_classMethodMap_4831 = GGS_classMethodMap::init (HERE) ;
-  GGS_setterMap var_setterMap_4890 = GGS_setterMap::init (HERE) ;
-  {
-  routine_enterModifierWithoutArgument_26__3F__3F_compilerArg (var_setterMap_4890, GGS_string ("stop"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 113)) ;
+  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4240, ioArgument_ioTypeMap, GGS_string ("string"), GGS_string ("string"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 95)) ;
   }
   {
-  routine_enterModifierWithoutArgument_26__3F__3F_compilerArg (var_setterMap_4890, GGS_string ("resume"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 118)) ;
+  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4240, ioArgument_ioTypeMap, GGS_string ("isRunning"), GGS_string ("bool"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 102)) ;
   }
-  GGS_instanceMethodMap var_instanceMethodMap_5161 = GGS_instanceMethodMap::init (HERE) ;
-  GGS_initializerMap var_initializerMap_5233 = GGS_initializerMap::init (HERE) ;
+  GGS_classMethodMap var_classMethodMap_4846 = GGS_classMethodMap::init (HERE) ;
+  GGS_setterMap var_setterMap_4905 = GGS_setterMap::init (HERE) ;
+  {
+  routine_enterModifierWithoutArgument_26__3F__3F_compilerArg (var_setterMap_4905, GGS_string ("stop"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 113)) ;
+  }
+  {
+  routine_enterModifierWithoutArgument_26__3F__3F_compilerArg (var_setterMap_4905, GGS_string ("resume"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 118)) ;
+  }
+  GGS_instanceMethodMap var_instanceMethodMap_5176 = GGS_instanceMethodMap::init (HERE) ;
+  GGS_initializerMap var_initializerMap_5248 = GGS_initializerMap::init (HERE) ;
   {
   GGS__5B_formalInputParameterAST_5D_ temp_0 = GGS__5B_formalInputParameterAST_5D_::init (SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 128)) ;
-  extensionSetter_enter (var_initializerMap_5233, temp_0, GGS_bool (false), ioArgument_ioTypeMap, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 127)) ;
+  extensionSetter_enter (var_initializerMap_5248, temp_0, GGS_bool (false), ioArgument_ioTypeMap, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 127)) ;
   }
   {
-  routine_addExtensions_3F__3F__3F__3F__26__26__3F__3F_isClass_26__26__26__26__3F_acceptSetters (constinArgument_inExtensionInitializerMapForBuildingContext, constinArgument_inExtensionMethodMapForBuildingContext, constinArgument_inExtensionGetterMapForBuildingContext, constinArgument_inExtensionSetterMapForBuildingContext, ioArgument_ioSemanticContext, ioArgument_ioTypeMap, function_timer_5F_type_5F_name (inCompiler COMMA_HERE), GGS_bool (false), var_initializerMap_5233, var_getterMap_4225, var_setterMap_4890, var_instanceMethodMap_5161, GGS_bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 133)) ;
+  routine_addExtensions_3F__3F__3F__3F__26__26__3F__3F_isClass_26__26__26__26__3F_acceptSetters (constinArgument_inExtensionInitializerMapForBuildingContext, constinArgument_inExtensionMethodMapForBuildingContext, constinArgument_inExtensionGetterMapForBuildingContext, constinArgument_inExtensionSetterMapForBuildingContext, ioArgument_ioSemanticContext, ioArgument_ioTypeMap, function_timer_5F_type_5F_name (inCompiler COMMA_HERE), GGS_bool (false), var_initializerMap_5248, var_getterMap_4240, var_setterMap_4905, var_instanceMethodMap_5176, GGS_bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 133)) ;
   }
   const GGS_timerTypeDeclarationAST temp_1 = this ;
-  GGS_unifiedTypeDefinition var_typeDefinition_5839 = GGS_unifiedTypeDefinition::init_21_typeName_21_isPredefined_21_isConcrete_21_isFinal_21_superType_21_typeKind_21_enumConstantMap_21_supportArrayLiteral_21_allTypedPropertyList_21_propertyMap_21_currentTypedPropertyList_21_initializerMap_21_classFunctionMap_21_getterMap_21_setterMap_21_instanceMethodMap_21_classMethodMap_21_unwrappedType_21_readSubscriptMap_21_writeSubscriptMap_21_enumerationDescriptorList_21_features_21_generateHeaderInSeparateFile_21_typeForEnumeratedElement_21_headerFileName_21_headerKind (function_timer_5F_type_5F_name (inCompiler COMMA_HERE), temp_1.readProperty_isPredefined (), GGS_bool (true), GGS_bool (true), GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 154)), GGS_typeKindEnum::class_func_valueType (SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 155)), GGS_constantIndexMap::init (HERE), GGS_bool (false), GGS__5B_typedProperty_5D_::init (HERE), GGS_propertyMap::init (HERE), GGS__5B_typedProperty_5D_::init (HERE), var_initializerMap_5233, var_classFunctionMap_3873, var_getterMap_4225, var_setterMap_4890, var_instanceMethodMap_5161, var_classMethodMap_4831, GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 167)), GGS_readSubscriptMap::init (HERE), GGS_writeSubscriptMap::init (HERE), GGS__5B_enumerationDescriptor_5D_::init (HERE), var_features_4094, GGS_bool (false), GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 173)), GGS_string ("predefined-types"), GGS_headerKind::class_func_twoHeaders (SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 175)), inCompiler COMMA_HERE) ;
+  GGS_unifiedTypeDefinition var_typeDefinition_5854 = GGS_unifiedTypeDefinition::init_21_typeName_21_isPredefined_21_isConcrete_21_isFinal_21_superType_21_typeKind_21_enumConstantMap_21_supportArrayLiteral_21_allTypedPropertyList_21_propertyMap_21_currentTypedPropertyList_21_initializerMap_21_classFunctionMap_21_getterMap_21_setterMap_21_instanceMethodMap_21_classMethodMap_21_unwrappedType_21_readSubscriptMap_21_writeSubscriptMap_21_enumerationDescriptorList_21_features_21_generateHeaderInSeparateFile_21_typeForEnumeratedElement_21_headerFileName_21_headerKind (function_timer_5F_type_5F_name (inCompiler COMMA_HERE), temp_1.readProperty_isPredefined (), GGS_bool (true), GGS_bool (true), GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 154)), GGS_typeKindEnum::class_func_valueType (SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 155)), GGS_constantIndexMap::init (HERE), GGS_bool (false), GGS__5B_typedProperty_5D_::init (HERE), GGS_propertyMap::init (HERE), GGS__5B_typedProperty_5D_::init (HERE), var_initializerMap_5248, var_classFunctionMap_3873, var_getterMap_4240, var_setterMap_4905, var_instanceMethodMap_5176, var_classMethodMap_4846, GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 167)), GGS_readSubscriptMap::init (HERE), GGS_writeSubscriptMap::init (HERE), GGS__5B_enumerationDescriptor_5D_::init (HERE), var_features_4109, GGS_bool (false), GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 173)), GGS_string ("predefined-types"), GGS_headerKind::class_func_twoHeaders (SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 175)), inCompiler COMMA_HERE) ;
   {
-  extensionSetter_insertType (ioArgument_ioTypeMap, var_typeDefinition_5839.readProperty_typeName (), var_typeDefinition_5839, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 177)) ;
+  extensionSetter_insertType (ioArgument_ioTypeMap, var_typeDefinition_5854.readProperty_typeName (), var_typeDefinition_5854, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 177)) ;
   }
 }
 
@@ -1771,22 +1771,22 @@ void cPtr_timerTypeDeclarationAST::method_semanticAnalysis (GGS__5B_lstring_5D_ 
                                                             GGS__5B_semanticDeclarationForGeneration_5D_ & ioArgument_ioSemanticDeclarationListForGeneration,
                                                             Compiler * inCompiler
                                                             COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_unifiedTypeMapEntry var_selfType_7491 = extensionGetter_typeMapEntryForLKey (ioArgument_ioTypeMap, function_timer_5F_type_5F_name (inCompiler COMMA_HERE), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 189)) ;
-  GGS_lstring var_nameForUsefulness_7588 = function_typeNameForUsefulEntitiesGraph (function_timer_5F_type_5F_name (inCompiler COMMA_HERE), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 191)) ;
+  GGS_unifiedTypeMapEntry var_selfType_7506 = extensionGetter_typeMapEntryForLKey (ioArgument_ioTypeMap, function_timer_5F_type_5F_name (inCompiler COMMA_HERE), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 189)) ;
+  GGS_lstring var_nameForUsefulness_7603 = function_typeNameForUsefulEntitiesGraph (function_timer_5F_type_5F_name (inCompiler COMMA_HERE), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 191)) ;
   {
-  ioArgument_ioUsefulEntitiesGraph.setter_addNode (var_nameForUsefulness_7588, var_nameForUsefulness_7588, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 192)) ;
+  ioArgument_ioUsefulEntitiesGraph.setter_addNode (var_nameForUsefulness_7603, var_nameForUsefulness_7603, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 192)) ;
   }
-  ioArgument_ioUsefulnessRootEntities.plusPlusAssignOperation (var_nameForUsefulness_7588  COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 193)) ;
-  UpEnumerator_initializerMap enumerator_7873 (extensionGetter_definition (var_selfType_7491, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 195)).readProperty_initializerMap ()) ;
-  while (enumerator_7873.hasCurrentObject ()) {
-    GGS_lstring var_initializerNameForUsefulness_7901 = function_initializerNameForUsefulEntitiesGraph (function_timer_5F_type_5F_name (inCompiler COMMA_HERE), extensionGetter_initializerSignature (enumerator_7873.current (HERE).readProperty_mArgumentTypeList (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 198)), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 196)) ;
+  ioArgument_ioUsefulnessRootEntities.plusPlusAssignOperation (var_nameForUsefulness_7603  COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 193)) ;
+  UpEnumerator_initializerMap enumerator_7888 (extensionGetter_definition (var_selfType_7506, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 195)).readProperty_initializerMap ()) ;
+  while (enumerator_7888.hasCurrentObject ()) {
+    GGS_lstring var_initializerNameForUsefulness_7916 = function_initializerNameForUsefulEntitiesGraph (function_timer_5F_type_5F_name (inCompiler COMMA_HERE), extensionGetter_initializerSignature (enumerator_7888.current (HERE).readProperty_mArgumentTypeList (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 198)), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 196)) ;
     {
-    ioArgument_ioUsefulEntitiesGraph.setter_addNode (var_initializerNameForUsefulness_7901, var_initializerNameForUsefulness_7901, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 200)) ;
+    ioArgument_ioUsefulEntitiesGraph.setter_addNode (var_initializerNameForUsefulness_7916, var_initializerNameForUsefulness_7916, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 200)) ;
     }
-    ioArgument_ioUsefulnessRootEntities.plusPlusAssignOperation (var_initializerNameForUsefulness_7901  COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 201)) ;
-    enumerator_7873.gotoNextObject () ;
+    ioArgument_ioUsefulnessRootEntities.plusPlusAssignOperation (var_initializerNameForUsefulness_7916  COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 201)) ;
+    enumerator_7888.gotoNextObject () ;
   }
-  ioArgument_ioSemanticDeclarationListForGeneration.plusPlusAssignOperation (GGS_primitiveTypeForGeneration::init_21_infoMessage_21__21__21__21_isPackage (GGS_string ("Predefined type ").add_operation (function_timer_5F_type_5F_name (inCompiler COMMA_HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 205)), var_selfType_7491, function_timer_5F_type_5F_name (inCompiler COMMA_HERE).readProperty_string (), function_timerCppDeclarationString (inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 208)), GGS_bool (false), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 204)) ;
+  ioArgument_ioSemanticDeclarationListForGeneration.plusPlusAssignOperation (GGS_primitiveTypeForGeneration::init_21_infoMessage_21__21__21__21_isPackage (GGS_string ("Predefined type ").add_operation (function_timer_5F_type_5F_name (inCompiler COMMA_HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 205)), var_selfType_7506, function_timer_5F_type_5F_name (inCompiler COMMA_HERE).readProperty_string (), function_timerCppDeclarationString (inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 208)), GGS_bool (false), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 204)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1796,7 +1796,7 @@ void cPtr_timerTypeDeclarationAST::method_semanticAnalysis (GGS__5B_lstring_5D_ 
 GGS_string function_timerCppDeclarationString (Compiler * /* inCompiler */
                                                COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
-  result = GGS_string ("//--------------------------------------------------------------------------------------------------\n//   @timer type\n//--------------------------------------------------------------------------------------------------\n\nclass GGS_timer final {\n//--------------------------------- Private properties\n  private: bool mIsValid ;\n  private: Timer mTimer ;\n\n//--------------------------------- Accessors\n  public: inline bool isValid (void) const { return mIsValid ; }\n  public: void drop (void) { mIsValid = false ; }\n\n//--------------------------------- Default constructor\n  public: GGS_timer (void) ;\n") ;
+  result = GGS_string ("//--------------------------------------------------------------------------------------------------\n//   @Timer type\n//--------------------------------------------------------------------------------------------------\n\nclass GGS_Timer final {\n//--------------------------------- Private properties\n  private: bool mIsValid ;\n  private: Timer mTimer ;\n\n//--------------------------------- Accessors\n  public: inline bool isValid (void) const { return mIsValid ; }\n  public: void drop (void) { mIsValid = false ; }\n\n//--------------------------------- Default constructor\n  public: GGS_Timer (void) ;\n") ;
 //---
   return result ;
 }

@@ -2983,10 +2983,10 @@ class GGS_stringset final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   @timer type
+//   @Timer type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_timer final {
+class GGS_Timer final {
 //--------------------------------- Private properties
   private: bool mIsValid ;
   private: Timer mTimer ;
@@ -2996,14 +2996,14 @@ class GGS_timer final {
   public: void drop (void) { mIsValid = false ; }
 
 //--------------------------------- Default constructor
-  public: GGS_timer (void) ;
+  public: GGS_Timer (void) ;
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_timer init (LOCATION_ARGS) ;
+  public: static GGS_Timer init (LOCATION_ARGS) ;
 
 //--------------------------------- GALGAS class functions
-  public: static class GGS_timer class_func_start (LOCATION_ARGS) ;
+  public: static class GGS_Timer class_func_start (LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
   public: GGS_string getter_description (LOCATION_ARGS) const ;

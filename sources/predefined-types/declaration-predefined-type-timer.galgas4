@@ -2,7 +2,7 @@
 //
 //  Generate predefined types
 //
-//  Copyright (C) 2010, ..., 2024 Pierre Molinaro.
+//  Copyright (C) 2010, ..., 2026 Pierre Molinaro.
 //
 //  MIT License
 //
@@ -22,7 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-private let @lstring timer_type_name = "timer".nowhere
+private let @lstring timer_type_name = "Timer".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
@@ -78,7 +78,7 @@ final class @timerTypeDeclarationAST : @semanticDeclarationAST {
       !?classFunctionMap,
       !?ioTypeMap,
       !name: "start",
-      !resultTypeName: "timer",
+      !resultTypeName: timer_type_name.string,
       !hasLexiqueArg: false
     )
   //--- Features
@@ -219,10 +219,10 @@ final class @timerTypeDeclarationAST : @semanticDeclarationAST {
 private func timerCppDeclarationString () -> @string {
     result = """
 //--------------------------------------------------------------------------------------------------
-//   @timer type
+//   @Timer type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_timer final {
+class GGS_Timer final {
 //--------------------------------- Private properties
   private: bool mIsValid ;
   private: Timer mTimer ;
@@ -232,7 +232,7 @@ class GGS_timer final {
   public: void drop (void) { mIsValid = false ; }
 
 //--------------------------------- Default constructor
-  public: GGS_timer (void) ;
+  public: GGS_Timer (void) ;
 
 """
   }
