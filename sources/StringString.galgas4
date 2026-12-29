@@ -4,7 +4,7 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-struct @2string {
+struct @StringString {
   let @string mValue0
   let @string mValue1
 }

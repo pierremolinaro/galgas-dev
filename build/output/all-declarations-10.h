@@ -50,28 +50,28 @@ class GGS_XcodeProjectDescriptor final {
     return mProperty_mAppTargetList ;
   }
 
-  public: GGS__5B__32_string_5D_ mProperty_mCFileList ;
-  public: inline GGS__5B__32_string_5D_ readProperty_mCFileList (void) const {
+  public: GGS__5B_StringString_5D_ mProperty_mCFileList ;
+  public: inline GGS__5B_StringString_5D_ readProperty_mCFileList (void) const {
     return mProperty_mCFileList ;
   }
 
-  public: GGS__5B__32_string_5D_ mProperty_mCppFileList ;
-  public: inline GGS__5B__32_string_5D_ readProperty_mCppFileList (void) const {
+  public: GGS__5B_StringString_5D_ mProperty_mCppFileList ;
+  public: inline GGS__5B_StringString_5D_ readProperty_mCppFileList (void) const {
     return mProperty_mCppFileList ;
   }
 
-  public: GGS__5B__32_string_5D_ mProperty_m_5F_Swift_5F_FileList ;
-  public: inline GGS__5B__32_string_5D_ readProperty_m_5F_Swift_5F_FileList (void) const {
+  public: GGS__5B_StringString_5D_ mProperty_m_5F_Swift_5F_FileList ;
+  public: inline GGS__5B_StringString_5D_ readProperty_m_5F_Swift_5F_FileList (void) const {
     return mProperty_m_5F_Swift_5F_FileList ;
   }
 
-  public: GGS__5B__32_string_5D_ mProperty_mFrameworkFileList ;
-  public: inline GGS__5B__32_string_5D_ readProperty_mFrameworkFileList (void) const {
+  public: GGS__5B_StringString_5D_ mProperty_mFrameworkFileList ;
+  public: inline GGS__5B_StringString_5D_ readProperty_mFrameworkFileList (void) const {
     return mProperty_mFrameworkFileList ;
   }
 
-  public: GGS__5B__32_string_5D_ mProperty_mHeaderFileList ;
-  public: inline GGS__5B__32_string_5D_ readProperty_mHeaderFileList (void) const {
+  public: GGS__5B_StringString_5D_ mProperty_mHeaderFileList ;
+  public: inline GGS__5B_StringString_5D_ readProperty_mHeaderFileList (void) const {
     return mProperty_mHeaderFileList ;
   }
 
@@ -95,23 +95,23 @@ class GGS_XcodeProjectDescriptor final {
     return mProperty_mProjectBuildConfigurationRef ;
   }
 
-  public: GGS__5B__32_string_5D_ mProperty_mInfoPlistFileList ;
-  public: inline GGS__5B__32_string_5D_ readProperty_mInfoPlistFileList (void) const {
+  public: GGS__5B_StringString_5D_ mProperty_mInfoPlistFileList ;
+  public: inline GGS__5B_StringString_5D_ readProperty_mInfoPlistFileList (void) const {
     return mProperty_mInfoPlistFileList ;
   }
 
-  public: GGS__5B__32_string_5D_ mProperty_mXIB_5F_fileList ;
-  public: inline GGS__5B__32_string_5D_ readProperty_mXIB_5F_fileList (void) const {
+  public: GGS__5B_StringString_5D_ mProperty_mXIB_5F_fileList ;
+  public: inline GGS__5B_StringString_5D_ readProperty_mXIB_5F_fileList (void) const {
     return mProperty_mXIB_5F_fileList ;
   }
 
-  public: GGS__5B__32_string_5D_ mProperty_mTIFF_5F_fileList ;
-  public: inline GGS__5B__32_string_5D_ readProperty_mTIFF_5F_fileList (void) const {
+  public: GGS__5B_StringString_5D_ mProperty_mTIFF_5F_fileList ;
+  public: inline GGS__5B_StringString_5D_ readProperty_mTIFF_5F_fileList (void) const {
     return mProperty_mTIFF_5F_fileList ;
   }
 
-  public: GGS__5B__32_string_5D_ mProperty_mICNS_5F_fileList ;
-  public: inline GGS__5B__32_string_5D_ readProperty_mICNS_5F_fileList (void) const {
+  public: GGS__5B_StringString_5D_ mProperty_mICNS_5F_fileList ;
+  public: inline GGS__5B_StringString_5D_ readProperty_mICNS_5F_fileList (void) const {
     return mProperty_mICNS_5F_fileList ;
   }
 
@@ -161,23 +161,23 @@ class GGS_XcodeProjectDescriptor final {
     mProperty_mAppTargetList = inValue ;
   }
 
-  public: inline void setter_setMCFileList (const GGS__5B__32_string_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMCFileList (const GGS__5B_StringString_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mCFileList = inValue ;
   }
 
-  public: inline void setter_setMCppFileList (const GGS__5B__32_string_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMCppFileList (const GGS__5B_StringString_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mCppFileList = inValue ;
   }
 
-  public: inline void setter_setM_5F_Swift_5F_FileList (const GGS__5B__32_string_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setM_5F_Swift_5F_FileList (const GGS__5B_StringString_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_m_5F_Swift_5F_FileList = inValue ;
   }
 
-  public: inline void setter_setMFrameworkFileList (const GGS__5B__32_string_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMFrameworkFileList (const GGS__5B_StringString_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mFrameworkFileList = inValue ;
   }
 
-  public: inline void setter_setMHeaderFileList (const GGS__5B__32_string_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMHeaderFileList (const GGS__5B_StringString_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mHeaderFileList = inValue ;
   }
 
@@ -197,19 +197,19 @@ class GGS_XcodeProjectDescriptor final {
     mProperty_mProjectBuildConfigurationRef = inValue ;
   }
 
-  public: inline void setter_setMInfoPlistFileList (const GGS__5B__32_string_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMInfoPlistFileList (const GGS__5B_StringString_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mInfoPlistFileList = inValue ;
   }
 
-  public: inline void setter_setMXIB_5F_fileList (const GGS__5B__32_string_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMXIB_5F_fileList (const GGS__5B_StringString_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mXIB_5F_fileList = inValue ;
   }
 
-  public: inline void setter_setMTIFF_5F_fileList (const GGS__5B__32_string_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMTIFF_5F_fileList (const GGS__5B_StringString_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mTIFF_5F_fileList = inValue ;
   }
 
-  public: inline void setter_setMICNS_5F_fileList (const GGS__5B__32_string_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMICNS_5F_fileList (const GGS__5B_StringString_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mICNS_5F_fileList = inValue ;
   }
 
@@ -232,19 +232,19 @@ class GGS_XcodeProjectDescriptor final {
                                       const GGS__5B_XCodeGroup_5D_ & in_mGroupList,
                                       const GGS__5B_XCodeToolTarget_5D_ & in_mToolTargetList,
                                       const GGS__5B_XCodeAppTarget_5D_ & in_mAppTargetList,
-                                      const GGS__5B__32_string_5D_ & in_mCFileList,
-                                      const GGS__5B__32_string_5D_ & in_mCppFileList,
-                                      const GGS__5B__32_string_5D_ & in_m_5F_Swift_5F_FileList,
-                                      const GGS__5B__32_string_5D_ & in_mFrameworkFileList,
-                                      const GGS__5B__32_string_5D_ & in_mHeaderFileList,
+                                      const GGS__5B_StringString_5D_ & in_mCFileList,
+                                      const GGS__5B_StringString_5D_ & in_mCppFileList,
+                                      const GGS__5B_StringString_5D_ & in_m_5F_Swift_5F_FileList,
+                                      const GGS__5B_StringString_5D_ & in_mFrameworkFileList,
+                                      const GGS__5B_StringString_5D_ & in_mHeaderFileList,
                                       const GGS__5B_BuildFile_5D_ & in_mBuildFileList,
                                       const GGS_string & in_mDefaultConfigurationRef,
                                       const GGS__5B_string_5D_ & in_mDefaultConfigurationSettingList,
                                       const GGS_string & in_mProjectBuildConfigurationRef,
-                                      const GGS__5B__32_string_5D_ & in_mInfoPlistFileList,
-                                      const GGS__5B__32_string_5D_ & in_mXIB_5F_fileList,
-                                      const GGS__5B__32_string_5D_ & in_mTIFF_5F_fileList,
-                                      const GGS__5B__32_string_5D_ & in_mICNS_5F_fileList,
+                                      const GGS__5B_StringString_5D_ & in_mInfoPlistFileList,
+                                      const GGS__5B_StringString_5D_ & in_mXIB_5F_fileList,
+                                      const GGS__5B_StringString_5D_ & in_mTIFF_5F_fileList,
+                                      const GGS__5B_StringString_5D_ & in_mICNS_5F_fileList,
                                       const GGS_string & in_mApplicationBundleName,
                                       const GGS_string & in_mProjectName) ;
 
@@ -405,7 +405,7 @@ void extensionSetter_addAppTarget (class GGS_XcodeProjectDescriptor & ioObject,
                                    const class GGS__5B_string_5D_ constin_inResourceFileBuildRefs,
                                    const class GGS__5B_string_5D_ constin_inBuildConfigurationSettingList,
                                    const class GGS__5B_string_5D_ constin_inDependentTargetRefList,
-                                   const class GGS__5B__32_string_5D_ constin_inProductCopyList,
+                                   const class GGS__5B_StringString_5D_ constin_inProductCopyList,
                                    class GGS_string & out_outProductFileRef,
                                    Compiler * inCompiler
                                    COMMA_LOCATION_ARGS) ;
@@ -487,15 +487,15 @@ class GGS_string function_xcodeproj (const class GGS_string & constinArgument0,
                                      const class GGS__5B_string_5D_ & constinArgument3,
                                      const class GGS__5B_XCodeToolTarget_5D_ & constinArgument4,
                                      const class GGS__5B_XCodeAppTarget_5D_ & constinArgument5,
-                                     const class GGS__5B__32_string_5D_ & constinArgument6,
-                                     const class GGS__5B__32_string_5D_ & constinArgument7,
-                                     const class GGS__5B__32_string_5D_ & constinArgument8,
-                                     const class GGS__5B__32_string_5D_ & constinArgument9,
-                                     const class GGS__5B__32_string_5D_ & constinArgument10,
-                                     const class GGS__5B__32_string_5D_ & constinArgument11,
-                                     const class GGS__5B__32_string_5D_ & constinArgument12,
-                                     const class GGS__5B__32_string_5D_ & constinArgument13,
-                                     const class GGS__5B__32_string_5D_ & constinArgument14,
+                                     const class GGS__5B_StringString_5D_ & constinArgument6,
+                                     const class GGS__5B_StringString_5D_ & constinArgument7,
+                                     const class GGS__5B_StringString_5D_ & constinArgument8,
+                                     const class GGS__5B_StringString_5D_ & constinArgument9,
+                                     const class GGS__5B_StringString_5D_ & constinArgument10,
+                                     const class GGS__5B_StringString_5D_ & constinArgument11,
+                                     const class GGS__5B_StringString_5D_ & constinArgument12,
+                                     const class GGS__5B_StringString_5D_ & constinArgument13,
+                                     const class GGS__5B_StringString_5D_ & constinArgument14,
                                      const class GGS__5B_BuildFile_5D_ & constinArgument15,
                                      const class GGS_string & constinArgument16,
                                      const class GGS__5B_string_5D_ & constinArgument17,
@@ -1508,7 +1508,7 @@ class GGS_inputActualParameterForGeneration : public GGS_actualParameterForGener
 //--------------------------------- Property access
   public: class GGS_string readProperty_mInputActualCppName (void) const ;
 
-  public: class GGS__5B__32_string_5D_ readProperty_mPoisonedVarNameList (void) const ;
+  public: class GGS__5B_StringString_5D_ readProperty_mPoisonedVarNameList (void) const ;
 
 
 
@@ -1517,7 +1517,7 @@ class GGS_inputActualParameterForGeneration : public GGS_actualParameterForGener
 //--------------------------------- Initializers
   public: static GGS_inputActualParameterForGeneration init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
                                                                          const class GGS_string & inOperand1,
-                                                                         const class GGS__5B__32_string_5D_ & inOperand2,
+                                                                         const class GGS__5B_StringString_5D_ & inOperand2,
                                                                          Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) ;
 
@@ -1547,7 +1547,7 @@ class cPtr_inputActualParameterForGeneration : public cPtr_actualParameterForGen
 //--------------------------------- Initializers
   public: void inputActualParameterForGeneration_init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
                                                                    const class GGS_string & inOperand1,
-                                                                   const class GGS__5B__32_string_5D_ & inOperand2,
+                                                                   const class GGS__5B_StringString_5D_ & inOperand2,
                                                                    Compiler * inCompiler) ;
 
 
@@ -1569,7 +1569,7 @@ class cPtr_inputActualParameterForGeneration : public cPtr_actualParameterForGen
 
 //--- Properties
   public: GGS_string mProperty_mInputActualCppName ;
-  public: GGS__5B__32_string_5D_ mProperty_mPoisonedVarNameList ;
+  public: GGS__5B_StringString_5D_ mProperty_mPoisonedVarNameList ;
 
 
 //--- Default constructor
@@ -1578,7 +1578,7 @@ class cPtr_inputActualParameterForGeneration : public cPtr_actualParameterForGen
 //--- Constructor
   public: cPtr_inputActualParameterForGeneration (const GGS_unifiedTypeMapEntry & in_mFormalArgumentType,
                                                   const GGS_string & in_mInputActualCppName,
-                                                  const GGS__5B__32_string_5D_ & in_mPoisonedVarNameList,
+                                                  const GGS__5B_StringString_5D_ & in_mPoisonedVarNameList,
                                                   Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) ;
 
@@ -1607,7 +1607,7 @@ class GGS_inputJokerParameterForGeneration : public GGS_actualParameterForGenera
 //--------------------------------- Property access
   public: class GGS_string readProperty_mInputActualCppName (void) const ;
 
-  public: class GGS__5B__32_string_5D_ readProperty_mPoisonedVarNameList (void) const ;
+  public: class GGS__5B_StringString_5D_ readProperty_mPoisonedVarNameList (void) const ;
 
 
 
@@ -1616,7 +1616,7 @@ class GGS_inputJokerParameterForGeneration : public GGS_actualParameterForGenera
 //--------------------------------- Initializers
   public: static GGS_inputJokerParameterForGeneration init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
                                                                         const class GGS_string & inOperand1,
-                                                                        const class GGS__5B__32_string_5D_ & inOperand2,
+                                                                        const class GGS__5B_StringString_5D_ & inOperand2,
                                                                         Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) ;
 
@@ -1646,7 +1646,7 @@ class cPtr_inputJokerParameterForGeneration : public cPtr_actualParameterForGene
 //--------------------------------- Initializers
   public: void inputJokerParameterForGeneration_init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
                                                                   const class GGS_string & inOperand1,
-                                                                  const class GGS__5B__32_string_5D_ & inOperand2,
+                                                                  const class GGS__5B_StringString_5D_ & inOperand2,
                                                                   Compiler * inCompiler) ;
 
 
@@ -1668,7 +1668,7 @@ class cPtr_inputJokerParameterForGeneration : public cPtr_actualParameterForGene
 
 //--- Properties
   public: GGS_string mProperty_mInputActualCppName ;
-  public: GGS__5B__32_string_5D_ mProperty_mPoisonedVarNameList ;
+  public: GGS__5B_StringString_5D_ mProperty_mPoisonedVarNameList ;
 
 
 //--- Default constructor
@@ -1677,7 +1677,7 @@ class cPtr_inputJokerParameterForGeneration : public cPtr_actualParameterForGene
 //--- Constructor
   public: cPtr_inputJokerParameterForGeneration (const GGS_unifiedTypeMapEntry & in_mFormalArgumentType,
                                                  const GGS_string & in_mInputActualCppName,
-                                                 const GGS__5B__32_string_5D_ & in_mPoisonedVarNameList,
+                                                 const GGS__5B_StringString_5D_ & in_mPoisonedVarNameList,
                                                  Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) ;
 
@@ -2455,7 +2455,7 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_terminal_5F_instruction_5F_indexing_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_terminal_5F_instruction_5F_indexing_ (GGS__5B__32_lstring_5D_ & outArgument0,
+  public: virtual void nt_terminal_5F_instruction_5F_indexing_ (GGS__5B_LStringLString_5D_ & outArgument0,
                                                                 Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'type_definition' non terminal

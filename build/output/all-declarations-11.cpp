@@ -12,7 +12,7 @@ void extensionSetter_addICNS_5F_file (GGS_XcodeProjectDescriptor & ioObject,
   {
   extensionSetter_getReferenceKey (ioObject, outArgument_outFileRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 24)) ;
   }
-  ioObject.mProperty_mICNS_5F_fileList.plusPlusAssignOperation (GGS__32_string::init_21__21_ (outArgument_outFileRef, constinArgument_inFileName, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 25)) ;
+  ioObject.mProperty_mICNS_5F_fileList.plusPlusAssignOperation (GGS_StringString::init_21__21_ (outArgument_outFileRef, constinArgument_inFileName, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 25)) ;
 }
 
 
@@ -7300,9 +7300,9 @@ void routine_updateGalgasTargets_3F_absoluteBuildDir_3F_buildDirName_3F__3F__3F_
       GGS__5B_string_5D_ temp_55 = GGS__5B_string_5D_::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 833)) ;
       temp_55.plusPlusAssignOperation (var_releaseTargetRef_31531  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 833)) ;
       temp_55.plusPlusAssignOperation (var_debugTargetRef_32249  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 833)) ;
-      GGS__5B__32_string_5D_ temp_56 = GGS__5B__32_string_5D_::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 834)) ;
-      temp_56.plusPlusAssignOperation (GGS__32_string::init_21__21_ (var_releaseProductFileRef_31575, var_inTargetName_4323, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 834)) ;
-      temp_56.plusPlusAssignOperation (GGS__32_string::init_21__21_ (var_debugProductFileRef_32291, var_inTargetName_4323.add_operation (GGS_string ("-debug"), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 834)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 834)) ;
+      GGS__5B_StringString_5D_ temp_56 = GGS__5B_StringString_5D_::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 834)) ;
+      temp_56.plusPlusAssignOperation (GGS_StringString::init_21__21_ (var_releaseProductFileRef_31575, var_inTargetName_4323, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 834)) ;
+      temp_56.plusPlusAssignOperation (GGS_StringString::init_21__21_ (var_debugProductFileRef_32291, var_inTargetName_4323.add_operation (GGS_string ("-debug"), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 834)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 834)) ;
       GGS_string joker_33039 ; // Joker input parameter
       extensionSetter_addAppTarget (var_xcodeProject_10235, var_inTargetName_4323.add_operation (GGS_string (" IDE"), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 827)), var_inTargetName_4323.getter_capitalizingFirstCharacter (SOURCE_FILE ("galgasTargetGeneration.galgas4", 828)).add_operation (GGS_string (" IDE"), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 828)), var_swift_5F_FileRefList_14573, var_frameworksFileRefList_14615, var_resourceFileBuildRefs_14661, var_cocoaConfigurationSettingList_32360, temp_55, temp_56, joker_33039, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 826)) ;
       }

@@ -165,7 +165,7 @@ mutating proc @XcodeProjectDescriptor.addAppTarget
   ?resourceFileRefs:let [@string] inResourceFileBuildRefs,
   ?buildConfigurationSettingList:let [@string] inBuildConfigurationSettingList,
   ?dependantTargetList:let [@string] inDependentTargetRefList,
-  ?productCopyList:let [@2string] inProductCopyList,
+  ?productCopyList:let [@StringString] inProductCopyList,
   !productFileRef:@string outProductFileRef) {
   !?self.getReferenceKey (?ref: outProductFileRef)
   !?self.getReferenceKey (?ref: let buildPhaseRef)
@@ -174,7 +174,7 @@ mutating proc @XcodeProjectDescriptor.addAppTarget
   !?self.getReferenceKey (?ref: let buildConfigurationRef)
   !?self.getReferenceKey (?ref: let frameworkBuildRef)
   !?self.getReferenceKey (?ref: let resourceBuildRef)
-  var [@2string] dependentTargets = @()
+  var [@StringString] dependentTargets = @()
   for entry in inDependentTargetRefList do
     !?self.getReferenceKey (?ref: let dependencyBuildRef)
     dependentTargets ++= @(dependencyBuildRef, entry)
@@ -348,7 +348,7 @@ struct @XCodeAppTarget {
   public let @string mBuildConfigurationRef
   public let [@string] mFrameworksFileRefList
   public let @string mFrameworkBuildPhaseRef
-  public let [@2string] mDependentTargets
+  public let [@StringString] mDependentTargets
   public let @string mResourceBuildRef
   public let [@string] mResourceFileBuildRefs
 }
@@ -383,23 +383,23 @@ struct @XcodeProjectDescriptor {
   public var [@XCodeGroup] mGroupList = @()
   public var [@XCodeToolTarget] mToolTargetList = @()
   public var [@XCodeAppTarget] mAppTargetList = @()
-  public var [@2string] mCFileList = @()
-  public var [@2string] mCppFileList = @()
-  public var [@2string] m_Swift_FileList = @()
-//  public var [@2string] m_M_FileList = @()
-//  public var [@2string] m_MM_FileList = @()
-  public var [@2string] mFrameworkFileList = @()
-  public var [@2string] mHeaderFileList = @()
+  public var [@StringString] mCFileList = @()
+  public var [@StringString] mCppFileList = @()
+  public var [@StringString] m_Swift_FileList = @()
+//  public var [@StringString] m_M_FileList = @()
+//  public var [@StringString] m_MM_FileList = @()
+  public var [@StringString] mFrameworkFileList = @()
+  public var [@StringString] mHeaderFileList = @()
   public var [@BuildFile] mBuildFileList = @()
 //--- Default configuration
   public let @string mDefaultConfigurationRef = ""
   public var [@string] mDefaultConfigurationSettingList = @()
   public let @string mProjectBuildConfigurationRef = ""
 //--- Resource files
-  public var [@2string] mInfoPlistFileList = @()
-  public var [@2string] mXIB_fileList = @()
-  public var [@2string] mTIFF_fileList = @()
-  public var [@2string] mICNS_fileList = @()
+  public var [@StringString] mInfoPlistFileList = @()
+  public var [@StringString] mXIB_fileList = @()
+  public var [@StringString] mTIFF_fileList = @()
+  public var [@StringString] mICNS_fileList = @()
 //--- Project
   public var @string mApplicationBundleName = ""
   public var @string mProjectName = ""
@@ -450,17 +450,17 @@ private func xcodeproj (?@string project_ref,
                         ?[@string] main_group_children_refs,
                         ?[@XCodeToolTarget] tool_target_list,
                         ?[@XCodeAppTarget] app_target_list,
-                        ?[@2string] c_file_list,
-                        ?[@2string] cpp_file_list,
-                        ?[@2string] swift_file_list,
-//                        ?[@2string] M_FILE_LIST,
-//                        ?[@2string] MM_FILE_LIST,
-                        ?[@2string] framework_file_list,
-                        ?[@2string] header_file_list,
-                        ?[@2string] plist_file_list,
-                        ?[@2string] tiff_file_list,
-                        ?[@2string] icns_file_list,
-                        ?[@2string] xib_file_list,
+                        ?[@StringString] c_file_list,
+                        ?[@StringString] cpp_file_list,
+                        ?[@StringString] swift_file_list,
+//                        ?[@StringString] M_FILE_LIST,
+//                        ?[@StringString] MM_FILE_LIST,
+                        ?[@StringString] framework_file_list,
+                        ?[@StringString] header_file_list,
+                        ?[@StringString] plist_file_list,
+                        ?[@StringString] tiff_file_list,
+                        ?[@StringString] icns_file_list,
+                        ?[@StringString] xib_file_list,
                         ?[@BuildFile] build_file_list,
                         ?@string default_configuration_ref,
                         ?[@string] default_configuration_setting_list,

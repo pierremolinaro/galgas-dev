@@ -1951,7 +1951,7 @@ class cParser_galgas_34_Syntax {
 
   protected: virtual void nt_terminal_5F_declaration_indexing (class Lexique_galgasScanner_34_ * inLexique) = 0 ;
 
-  protected: virtual void nt_terminal_5F_instruction_5F_indexing_ (class GGS__5B__32_lstring_5D_ & outArgument0,
+  protected: virtual void nt_terminal_5F_instruction_5F_indexing_ (class GGS__5B_LStringLString_5D_ & outArgument0,
                                                                    class Lexique_galgasScanner_34_ * inLexique) = 0 ;
 
   protected: virtual void nt_terminal_5F_instruction_5F_indexing_indexing (class Lexique_galgasScanner_34_ * inLexique) = 0 ;
@@ -2403,7 +2403,7 @@ class cParser_galgas_34_Syntax {
 
   protected: void rule_galgas_34_Syntax_syntax_5F_instruction_i75_indexing (Lexique_galgasScanner_34_ * inLexique) ;
 
-  protected: void rule_galgas_34_Syntax_terminal_5F_instruction_5F_indexing_i76_ (GGS__5B__32_lstring_5D_ & outArgument0,
+  protected: void rule_galgas_34_Syntax_terminal_5F_instruction_5F_indexing_i76_ (GGS__5B_LStringLString_5D_ & outArgument0,
                                                                                   Lexique_galgasScanner_34_ * inLexique) ;
 
   protected: void rule_galgas_34_Syntax_terminal_5F_instruction_5F_indexing_i76_indexing (Lexique_galgasScanner_34_ * inLexique) ;

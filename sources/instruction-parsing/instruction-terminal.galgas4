@@ -49,7 +49,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <terminal_instruction_indexing> (![@2lstring] outIndexNameList) {
+  rule <terminal_instruction_indexing> (![@LStringLString] outIndexNameList) {
     outIndexNameList = @()
     select
     or
@@ -82,7 +82,7 @@ syntax extension galgas4Syntax {
 final class @terminalCheckInstructionAST : @syntaxInstructionAST {
   private let @lstring mTerminalName
   private let [@actualInputParameterAST] mActualInputParameterList
-  private let [@2lstring] mIndexingKeyList // Empty list if no index
+  private let [@LStringLString] mIndexingKeyList // Empty list if no index
   private let @abstractGrammarInstructionSyntaxDirectedTranslationResult mGrammarInstructionSyntaxDirectedTranslationPreceedingDelimitor
   private let @abstractGrammarInstructionSyntaxDirectedTranslationResult mGrammarInstructionSyntaxDirectedTranslationToken
 
@@ -241,7 +241,7 @@ final class @terminalCheckInstructionForGeneration : @syntaxInstructionForGenera
   private let @lstring mTerminalName
   private let @string mLexiqueIdentifier
   private let [@terminalCheckAssignement] mTerminalCheckAssignementList
-  private let [@2lstring] mIndexingKeyList
+  private let [@LStringLString] mIndexingKeyList
   private let @abstractGrammarInstructionSyntaxDirectedTranslationResult mGrammarInstructionSyntaxDirectedTranslationPreceedingDelimitor
   private let @abstractGrammarInstructionSyntaxDirectedTranslationResult mGrammarInstructionSyntaxDirectedTranslationToken
 }

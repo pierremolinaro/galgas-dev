@@ -334,7 +334,7 @@ proc [@abstractSyntaxInstructionForGrammarAnalysis].tikzNodeForSyntaxInstruction
 //--------------------------------------------------------------------------------------------------
 
 struct @row {
-  public let [@2string] columns // Node name, node definition
+  public let [@StringString] columns // Node name, node definition
 }
 
 //--------------------------------------------------------------------------------------------------

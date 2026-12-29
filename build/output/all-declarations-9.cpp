@@ -3882,7 +3882,7 @@ GGS_row & GGS_row::operator = (const GGS_row & inSource) {
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_row GGS_row::init_21_ (const GGS__5B__32_string_5D_ & in_columns,
+GGS_row GGS_row::init_21_ (const GGS__5B_StringString_5D_ & in_columns,
                            Compiler * inCompiler
                            COMMA_UNUSED_LOCATION_ARGS) {
   GGS_row result ;
@@ -3898,7 +3898,7 @@ void GGS_row::setInitializedProperties (Compiler * /* inCompiler */) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_row::GGS_row (const GGS__5B__32_string_5D_ & inOperand0) :
+GGS_row::GGS_row (const GGS__5B_StringString_5D_ & inOperand0) :
 mProperty_columns (inOperand0) {
 }
 
@@ -3937,8 +3937,8 @@ void extensionMethod_displayRule (const GGS_productionRuleForGrammarAnalysis inO
                                   COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string var_currentNode_7040 = GGS_string ("P0start") ;
   GGS__5B_row_5D_ temp_0 = GGS__5B_row_5D_::init (SOURCE_FILE ("production-rules-in-tex.galgas4", 188)) ;
-  GGS__5B__32_string_5D_ temp_1 = GGS__5B__32_string_5D_::init (SOURCE_FILE ("production-rules-in-tex.galgas4", 188)) ;
-  temp_1.plusPlusAssignOperation (GGS__32_string::init_21__21_ (var_currentNode_7040, GGS_string ("[firstPoint] ()"), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 188)) ;
+  GGS__5B_StringString_5D_ temp_1 = GGS__5B_StringString_5D_::init (SOURCE_FILE ("production-rules-in-tex.galgas4", 188)) ;
+  temp_1.plusPlusAssignOperation (GGS_StringString::init_21__21_ (var_currentNode_7040, GGS_string ("[firstPoint] ()"), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 188)) ;
   temp_0.plusPlusAssignOperation (GGS_row::init_21_ (temp_1, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 188)) ;
   GGS__5B_row_5D_ var_rowArray_7077 = temp_0 ;
   GGS_string var_arrows_7143 = GGS_string::makeEmptyString () ;
@@ -3962,7 +3962,7 @@ void extensionMethod_displayRule (const GGS_productionRuleForGrammarAnalysis inO
   DownEnumerator__5B_row_5D_ enumerator_8201 (var_rowArray_7077) ;
   while (enumerator_8201.hasCurrentObject ()) {
     ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("    "), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 219)) ;
-    UpEnumerator__5B__32_string_5D_ enumerator_8267 (enumerator_8201.current (HERE).readProperty_columns ()) ;
+    UpEnumerator__5B_StringString_5D_ enumerator_8267 (enumerator_8201.current (HERE).readProperty_columns ()) ;
     while (enumerator_8267.hasCurrentObject ()) {
       GalgasBool test_4 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_4) {
@@ -8216,7 +8216,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_instruction_i75_ 
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__24_terminal_24_ COMMA_SOURCE_FILE ("instruction-terminal.galgas4", 26)) ;
   GGS__5B_actualInputParameterAST_5D_ var_actualInputParameterList_1597 ;
   nt_actual_5F_input_5F_parameter_5F_list_ (ioArgument_ioDeclarations, var_actualInputParameterList_1597, inCompiler) ;
-  GGS__5B__32_lstring_5D_ var_indexNameList_1665 ;
+  GGS__5B_LStringLString_5D_ var_indexNameList_1665 ;
   nt_terminal_5F_instruction_5F_indexing_ (var_indexNameList_1665, inCompiler) ;
   GGS_abstractGrammarInstructionSyntaxDirectedTranslationResult var_grammarInstructionSyntaxDirectedTranslationPreceedingDelimitor_1801 ;
   GGS_abstractGrammarInstructionSyntaxDirectedTranslationResult var_grammarInstructionSyntaxDirectedTranslationPreceedingToken_1931 ;
@@ -8258,10 +8258,10 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_syntax_5F_instruction_i75_i
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_terminal_5F_instruction_5F_indexing_i76_ (GGS__5B__32_lstring_5D_ & outArgument_outIndexNameList,
+void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_terminal_5F_instruction_5F_indexing_i76_ (GGS__5B_LStringLString_5D_ & outArgument_outIndexNameList,
                                                                                                Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outIndexNameList.drop () ; // Release 'out' argument
-  outArgument_outIndexNameList = GGS__5B__32_lstring_5D_::init (HERE) ;
+  outArgument_outIndexNameList = GGS__5B_LStringLString_5D_::init (HERE) ;
   switch (select_galgas_34_Syntax_95 (inCompiler)) {
   case 1: {
   } break ;
@@ -8270,22 +8270,22 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_terminal_5F_instruction_5F_
     inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__28_ COMMA_SOURCE_FILE ("instruction-terminal.galgas4", 57)) ;
     bool repeatFlag_0 = true ;
     while (repeatFlag_0) {
-      GGS_lstring var_indexName_3127 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_lstring var_indexName_3133 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->enterIndexing (Lexique_galgasScanner_34_::kIndexing_indexingNameReference, "") ;
       inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("instruction-terminal.galgas4", 59)) ;
-      GGS_lstring var_postfixName_3192 ;
+      GGS_lstring var_postfixName_3198 ;
       switch (select_galgas_34_Syntax_97 (inCompiler)) {
       case 1: {
-        var_postfixName_3192 = GGS_string::makeEmptyString ().getter_nowhere (SOURCE_FILE ("instruction-terminal.galgas4", 62)) ;
+        var_postfixName_3198 = GGS_string::makeEmptyString ().getter_nowhere (SOURCE_FILE ("instruction-terminal.galgas4", 62)) ;
       } break ;
       case 2: {
-        var_postfixName_3192 = inCompiler->synthetizedAttribute_tokenString () ;
+        var_postfixName_3198 = inCompiler->synthetizedAttribute_tokenString () ;
         inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__22_string_22_ COMMA_SOURCE_FILE ("instruction-terminal.galgas4", 64)) ;
       } break ;
       default:
         break ;
       }
-      outArgument_outIndexNameList.plusPlusAssignOperation (GGS__32_lstring::init_21__21_ (var_indexName_3127, var_postfixName_3192, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("instruction-terminal.galgas4", 66)) ;
+      outArgument_outIndexNameList.plusPlusAssignOperation (GGS_LStringLString::init_21__21_ (var_indexName_3133, var_postfixName_3198, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("instruction-terminal.galgas4", 66)) ;
       if (select_galgas_34_Syntax_96 (inCompiler) == 2) {
         inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2C_ COMMA_SOURCE_FILE ("instruction-terminal.galgas4", 68)) ;
       }else{

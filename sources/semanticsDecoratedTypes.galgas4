@@ -125,14 +125,14 @@ final class @outputInputActualParameterForGeneration : @actualParameterForGenera
 
 final class @inputActualParameterForGeneration : @actualParameterForGeneration {
   public let @string mInputActualCppName
-  public let [@2string] mPoisonedVarNameList
+  public let [@StringString] mPoisonedVarNameList
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class @inputJokerParameterForGeneration : @actualParameterForGeneration {
   public let @string mInputActualCppName
-  public let [@2string] mPoisonedVarNameList
+  public let [@StringString] mPoisonedVarNameList
 }
 
 //--------------------------------------------------------------------------------------------------

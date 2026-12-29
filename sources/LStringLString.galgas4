@@ -4,7 +4,7 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-struct @2lstring {
+struct @LStringLString {
   let @lstring mValue0
   let @lstring mValue1
 }
