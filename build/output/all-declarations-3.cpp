@@ -11068,10 +11068,10 @@ GGS_propertyInCollectionAST UpEnumerator__5B_propertyInCollectionAST_5D_::curren
 }
 
 //--------------------------------------------------------------------------------------------------
-// @f_36__34_TypeDeclarationAST reference class
+// @F_36__34_TypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_f_36__34_TypeDeclarationAST::objectCompare (const GGS_f_36__34_TypeDeclarationAST & inOperand) const {
+ComparisonResult GGS_F_36__34_TypeDeclarationAST::objectCompare (const GGS_F_36__34_TypeDeclarationAST & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {
     const size_t myObjectPtr = size_t (mObjectPtr) ;
@@ -11089,49 +11089,49 @@ ComparisonResult GGS_f_36__34_TypeDeclarationAST::objectCompare (const GGS_f_36_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_f_36__34_TypeDeclarationAST::GGS_f_36__34_TypeDeclarationAST (void) :
+GGS_F_36__34_TypeDeclarationAST::GGS_F_36__34_TypeDeclarationAST (void) :
 GGS_semanticDeclarationAST () {
 }
 
 //--- Synthetized initializer ----------------------------------------------------------------------
 
-GGS_f_36__34_TypeDeclarationAST GGS_f_36__34_TypeDeclarationAST::
+GGS_F_36__34_TypeDeclarationAST GGS_F_36__34_TypeDeclarationAST::
 init_21_isPredefined (const GGS_bool & in_isPredefined,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
-  cPtr_f_36__34_TypeDeclarationAST * object = nullptr ;
-  macroMyNew (object, cPtr_f_36__34_TypeDeclarationAST (inCompiler COMMA_THERE)) ;
-  object->f_36__34_TypeDeclarationAST_init_21_isPredefined (in_isPredefined, inCompiler) ;
-  const GGS_f_36__34_TypeDeclarationAST result (object) ;
+  cPtr_F_36__34_TypeDeclarationAST * object = nullptr ;
+  macroMyNew (object, cPtr_F_36__34_TypeDeclarationAST (inCompiler COMMA_THERE)) ;
+  object->F_36__34_TypeDeclarationAST_init_21_isPredefined (in_isPredefined, inCompiler) ;
+  const GGS_F_36__34_TypeDeclarationAST result (object) ;
   macroDetachSharedObject (object) ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_f_36__34_TypeDeclarationAST::
-f_36__34_TypeDeclarationAST_init_21_isPredefined (const GGS_bool & in_isPredefined,
+void cPtr_F_36__34_TypeDeclarationAST::
+F_36__34_TypeDeclarationAST_init_21_isPredefined (const GGS_bool & in_isPredefined,
                                                   Compiler * /* inCompiler */) {
   mProperty_isPredefined = in_isPredefined ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_f_36__34_TypeDeclarationAST::GGS_f_36__34_TypeDeclarationAST (const cPtr_f_36__34_TypeDeclarationAST * inSourcePtr) :
+GGS_F_36__34_TypeDeclarationAST::GGS_F_36__34_TypeDeclarationAST (const cPtr_F_36__34_TypeDeclarationAST * inSourcePtr) :
 GGS_semanticDeclarationAST (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_f_36__34_TypeDeclarationAST) ;
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_F_36__34_TypeDeclarationAST) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @f64TypeDeclarationAST class
+//Pointer class for @F64TypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
-cPtr_f_36__34_TypeDeclarationAST::cPtr_f_36__34_TypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_F_36__34_TypeDeclarationAST::cPtr_F_36__34_TypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
 cPtr_semanticDeclarationAST (inCompiler COMMA_THERE) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_f_36__34_TypeDeclarationAST::cPtr_f_36__34_TypeDeclarationAST (const GGS_bool & in_isPredefined,
+cPtr_F_36__34_TypeDeclarationAST::cPtr_F_36__34_TypeDeclarationAST (const GGS_bool & in_isPredefined,
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) :
 cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE) {
@@ -11140,9 +11140,9 @@ cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE) {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractStrongPtrClass * cPtr_f_36__34_TypeDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+AbstractStrongPtrClass * cPtr_F_36__34_TypeDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
   AbstractStrongPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_f_36__34_TypeDeclarationAST (mProperty_isPredefined, inCompiler COMMA_THERE)) ;
+  macroMyNew (ptr, cPtr_F_36__34_TypeDeclarationAST (mProperty_isPredefined, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
 

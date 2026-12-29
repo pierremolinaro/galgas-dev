@@ -43,7 +43,7 @@ enum @lexicalTypeEnum #equatable {
       case lexicalType_u64    : result = "u64"
       case lexicalType_s32    : result = "s32"
       case lexicalType_s64    : result = "s64"
-      case lexicalType_f64    : result = "f64"
+      case lexicalType_f64    : result = "F64"
       case lexicalType_bigint : result = "bigint"
     end
   }

@@ -91,7 +91,7 @@ lexique galgasScanner4 {
   var @u32 uint32value
   var @char charValue
   var @string tokenString
-  var @f64 floatValue
+  var @F64 floatValue
   var @bigint bigintValue
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

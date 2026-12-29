@@ -950,7 +950,7 @@ void cPtr_s_33__32_TypeDeclarationAST::method_enterDeclarationInSemanticContext 
   routine_commonGetterMapForAllTypes_26__21_ (ioArgument_ioTypeMap, var_getterMap_4967, inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-s32.galgas4", 102)) ;
   }
   {
-  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4967, ioArgument_ioTypeMap, GGS_string ("f64"), GGS_string ("f64"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-s32.galgas4", 103)) ;
+  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4967, ioArgument_ioTypeMap, GGS_string ("f64"), GGS_string ("F64"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-s32.galgas4", 103)) ;
   }
   {
   routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4967, ioArgument_ioTypeMap, GGS_string ("u64"), GGS_string ("u64"), GGS_bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-s32.galgas4", 110)) ;
@@ -1160,7 +1160,7 @@ void cPtr_U_38_TypeDeclarationAST::method_enterDeclarationInSemanticContext (GGS
   routine_commonGetterMapForAllTypes_26__21_ (ioArgument_ioTypeMap, var_getterMap_3749, inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-u8.galgas4", 76)) ;
   }
   {
-  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_3749, ioArgument_ioTypeMap, GGS_string ("f64"), GGS_string ("f64"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-u8.galgas4", 77)) ;
+  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_3749, ioArgument_ioTypeMap, GGS_string ("f64"), GGS_string ("F64"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-u8.galgas4", 77)) ;
   }
   {
   routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_3749, ioArgument_ioTypeMap, GGS_string ("s32"), GGS_string ("s32"), GGS_bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-u8.galgas4", 84)) ;
@@ -2126,7 +2126,7 @@ void cPtr_stringTypeDeclarationAST::method_enterDeclarationInSemanticContext (GG
   routine_enterBaseGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_10866, ioArgument_ioTypeMap, GGS_string ("isDoubleNumber"), GGS_string ("bool"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-string.galgas4", 543)) ;
   }
   {
-  routine_enterBaseGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_10866, ioArgument_ioTypeMap, GGS_string ("doubleNumber"), GGS_string ("f64"), GGS_bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-string.galgas4", 550)) ;
+  routine_enterBaseGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_10866, ioArgument_ioTypeMap, GGS_string ("doubleNumber"), GGS_string ("F64"), GGS_bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-string.galgas4", 550)) ;
   }
   {
   routine_enterBaseGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_10866, ioArgument_ioTypeMap, GGS_string ("capacity"), GGS_string ("u32"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-string.galgas4", 557)) ;
@@ -2492,7 +2492,7 @@ void cPtr_u_33__32_TypeDeclarationAST::method_enterDeclarationInSemanticContext 
   routine_commonGetterMapForAllTypes_26__21_ (ioArgument_ioTypeMap, var_getterMap_5249, inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-u32.galgas4", 114)) ;
   }
   {
-  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_5249, ioArgument_ioTypeMap, GGS_string ("f64"), GGS_string ("f64"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-u32.galgas4", 115)) ;
+  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_5249, ioArgument_ioTypeMap, GGS_string ("f64"), GGS_string ("F64"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-u32.galgas4", 115)) ;
   }
   {
   routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_5249, ioArgument_ioTypeMap, GGS_string ("s32"), GGS_string ("s32"), GGS_bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-u32.galgas4", 122)) ;
@@ -3686,7 +3686,7 @@ void cPtr_U_31__36_TypeDeclarationAST::method_enterDeclarationInSemanticContext 
   routine_commonGetterMapForAllTypes_26__21_ (ioArgument_ioTypeMap, var_getterMap_3631, inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 76)) ;
   }
   {
-  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_3631, ioArgument_ioTypeMap, GGS_string ("f64"), GGS_string ("f64"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 77)) ;
+  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_3631, ioArgument_ioTypeMap, GGS_string ("f64"), GGS_string ("F64"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 77)) ;
   }
   {
   routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_3631, ioArgument_ioTypeMap, GGS_string ("s32"), GGS_string ("s32"), GGS_bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 84)) ;
@@ -4151,7 +4151,7 @@ void cPtr_u_36__34_TypeDeclarationAST::method_enterDeclarationInSemanticContext 
   routine_commonGetterMapForAllTypes_26__21_ (ioArgument_ioTypeMap, var_getterMap_5434, inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-u64.galgas4", 119)) ;
   }
   {
-  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_5434, ioArgument_ioTypeMap, GGS_string ("f64"), GGS_string ("f64"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-u64.galgas4", 120)) ;
+  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_5434, ioArgument_ioTypeMap, GGS_string ("f64"), GGS_string ("F64"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-u64.galgas4", 120)) ;
   }
   {
   routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_5434, ioArgument_ioTypeMap, GGS_string ("bigint"), GGS_string ("bigint"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-u64.galgas4", 127)) ;
@@ -4274,7 +4274,7 @@ void routine_appendPredefinedTypesASTs_26_ (GGS_galgasDeclarationAST & ioArgumen
   ioArgument_ioDeclarations.mProperty_mDeclarationList.plusPlusAssignOperation (GGS_boolTypeDeclarationAST::init_21_isPredefined (GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 37)) ;
   ioArgument_ioDeclarations.mProperty_mDeclarationList.plusPlusAssignOperation (GGS_charTypeDeclarationAST::init_21_isPredefined (GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 38)) ;
   ioArgument_ioDeclarations.mProperty_mDeclarationList.plusPlusAssignOperation (GGS_DataTypeDeclarationAST::init_21_isPredefined (GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 39)) ;
-  ioArgument_ioDeclarations.mProperty_mDeclarationList.plusPlusAssignOperation (GGS_f_36__34_TypeDeclarationAST::init_21_isPredefined (GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 40)) ;
+  ioArgument_ioDeclarations.mProperty_mDeclarationList.plusPlusAssignOperation (GGS_F_36__34_TypeDeclarationAST::init_21_isPredefined (GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 40)) ;
   ioArgument_ioDeclarations.mProperty_mDeclarationList.plusPlusAssignOperation (GGS_filewrapperTypeDeclarationAST::init_21_isPredefined (GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 41)) ;
   ioArgument_ioDeclarations.mProperty_mDeclarationList.plusPlusAssignOperation (GGS_locationTypeDeclarationAST::init_21_isPredefined (GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 42)) ;
   ioArgument_ioDeclarations.mProperty_mDeclarationList.plusPlusAssignOperation (GGS_s_33__32_TypeDeclarationAST::init_21_isPredefined (GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 43)) ;
@@ -4306,7 +4306,7 @@ void routine_appendPredefinedTypesASTs_26_ (GGS_galgasDeclarationAST & ioArgumen
   routine_appendStructASTForTypeWithLocation_26__3F_ (ioArgument_ioDeclarations.mProperty_mDeclarationList, GGS_string ("char"), inCompiler  COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 58)) ;
   }
   {
-  routine_appendStructASTForTypeWithLocation_26__3F_ (ioArgument_ioDeclarations.mProperty_mDeclarationList, GGS_string ("f64"), inCompiler  COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 59)) ;
+  routine_appendStructASTForTypeWithLocation_26__3F_ (ioArgument_ioDeclarations.mProperty_mDeclarationList, GGS_string ("F64"), inCompiler  COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 59)) ;
   }
   {
   routine_appendStructASTForTypeWithLocation_26__3F_ (ioArgument_ioDeclarations.mProperty_mDeclarationList, GGS_string ("s32"), inCompiler  COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 60)) ;
@@ -4349,10 +4349,10 @@ void routine_appendStructASTForTypeWithLocation_26__3F_ (GGS__5B_semanticDeclara
                                                          Compiler * inCompiler
                                                          COMMA_UNUSED_LOCATION_ARGS) {
   GGS__5B_propertyInCollectionAST_5D_ var_propertyList_5042 = GGS__5B_propertyInCollectionAST_5D_::init (HERE) ;
-  var_propertyList_5042.plusPlusAssignOperation (GGS_propertyInCollectionAST::init_21_mutability_21_typeName_21_name_21__21_hasSelector_21_initialization (GGS_propertyMutability::class_func_mutableProperty (SOURCE_FILE ("all-predefined-types.galgas4", 88)), constinArgument_inElementTypeName.getter_here (inCompiler COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 89)), constinArgument_inElementTypeName.getter_here (inCompiler COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 90)), GGS_AccessControlAST::class_func_publicAccess (SOURCE_FILE ("all-predefined-types.galgas4", 91)), GGS_bool (false), GGS_propertyInCollectionInitializationAST::class_func_none (SOURCE_FILE ("all-predefined-types.galgas4", 93)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 87)) ;
+  var_propertyList_5042.plusPlusAssignOperation (GGS_propertyInCollectionAST::init_21_mutability_21_typeName_21_name_21__21_hasSelector_21_initialization (GGS_propertyMutability::class_func_mutableProperty (SOURCE_FILE ("all-predefined-types.galgas4", 88)), constinArgument_inElementTypeName.getter_here (inCompiler COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 89)), constinArgument_inElementTypeName.getter_lowercased (SOURCE_FILE ("all-predefined-types.galgas4", 90)).getter_here (inCompiler COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 90)), GGS_AccessControlAST::class_func_publicAccess (SOURCE_FILE ("all-predefined-types.galgas4", 91)), GGS_bool (false), GGS_propertyInCollectionInitializationAST::class_func_none (SOURCE_FILE ("all-predefined-types.galgas4", 93)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 87)) ;
   var_propertyList_5042.plusPlusAssignOperation (GGS_propertyInCollectionAST::init_21_mutability_21_typeName_21_name_21__21_hasSelector_21_initialization (GGS_propertyMutability::class_func_mutableProperty (SOURCE_FILE ("all-predefined-types.galgas4", 96)), GGS_string ("location").getter_here (inCompiler COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 97)), GGS_string ("location").getter_here (inCompiler COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 98)), GGS_AccessControlAST::class_func_publicAccess (SOURCE_FILE ("all-predefined-types.galgas4", 99)), GGS_bool (false), GGS_propertyInCollectionInitializationAST::class_func_none (SOURCE_FILE ("all-predefined-types.galgas4", 101)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 95)) ;
-  GGS_structDeclarationAST var_type_5491 = GGS_structDeclarationAST::init_21_isPredefined_21__21__21_enumeratedElementTypeName_21_comparison_21_isUsefullStruct (GGS_bool (true), GGS_lstring::init_21__21_ (GGS_string ("l").add_operation (constinArgument_inElementTypeName, inCompiler COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 105)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 105)), inCompiler COMMA_HERE), var_propertyList_5042, GGS_string::makeEmptyString (), GGS_structComparison::class_func_equatable (SOURCE_FILE ("all-predefined-types.galgas4", 108)), GGS_bool (true), inCompiler COMMA_HERE) ;
-  ioArgument_ioDeclarationListASTs.plusPlusAssignOperation (var_type_5491  COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 111)) ;
+  GGS_structDeclarationAST var_type_5502 = GGS_structDeclarationAST::init_21_isPredefined_21__21__21_enumeratedElementTypeName_21_comparison_21_isUsefullStruct (GGS_bool (true), GGS_lstring::init_21__21_ (GGS_string ("l").add_operation (constinArgument_inElementTypeName, inCompiler COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 105)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 105)), inCompiler COMMA_HERE), var_propertyList_5042, GGS_string::makeEmptyString (), GGS_structComparison::class_func_equatable (SOURCE_FILE ("all-predefined-types.galgas4", 108)), GGS_bool (true), inCompiler COMMA_HERE) ;
+  ioArgument_ioDeclarationListASTs.plusPlusAssignOperation (var_type_5502  COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 111)) ;
 }
 
 
@@ -4363,11 +4363,11 @@ void routine_appendStructASTForTypeWithLocation_26__3F_ (GGS__5B_semanticDeclara
 void routine_append_5F_stringString_5F_StructAST_26_ (GGS__5B_semanticDeclarationAST_5D_ & ioArgument_ioDeclarationListASTs,
                                                       Compiler * inCompiler
                                                       COMMA_UNUSED_LOCATION_ARGS) {
-  GGS__5B_propertyInCollectionAST_5D_ var_propertyList_5958 = GGS__5B_propertyInCollectionAST_5D_::init (HERE) ;
-  var_propertyList_5958.plusPlusAssignOperation (GGS_propertyInCollectionAST::init_21_mutability_21_typeName_21_name_21__21_hasSelector_21_initialization (GGS_propertyMutability::class_func_mutableProperty (SOURCE_FILE ("all-predefined-types.galgas4", 119)), GGS_string ("string").getter_here (inCompiler COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 120)), GGS_string ("left").getter_here (inCompiler COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 121)), GGS_AccessControlAST::class_func_publicAccess (SOURCE_FILE ("all-predefined-types.galgas4", 122)), GGS_bool (false), GGS_propertyInCollectionInitializationAST::class_func_none (SOURCE_FILE ("all-predefined-types.galgas4", 124)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 118)) ;
-  var_propertyList_5958.plusPlusAssignOperation (GGS_propertyInCollectionAST::init_21_mutability_21_typeName_21_name_21__21_hasSelector_21_initialization (GGS_propertyMutability::class_func_mutableProperty (SOURCE_FILE ("all-predefined-types.galgas4", 127)), GGS_string ("string").getter_here (inCompiler COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 128)), GGS_string ("right").getter_here (inCompiler COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 129)), GGS_AccessControlAST::class_func_publicAccess (SOURCE_FILE ("all-predefined-types.galgas4", 130)), GGS_bool (false), GGS_propertyInCollectionInitializationAST::class_func_none (SOURCE_FILE ("all-predefined-types.galgas4", 132)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 126)) ;
-  GGS_structDeclarationAST var_type_6382 = GGS_structDeclarationAST::init_21_isPredefined_21__21__21_enumeratedElementTypeName_21_comparison_21_isUsefullStruct (GGS_bool (true), GGS_string ("stringString").getter_here (inCompiler COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 136)), var_propertyList_5958, GGS_string::makeEmptyString (), GGS_structComparison::class_func_equatable (SOURCE_FILE ("all-predefined-types.galgas4", 139)), GGS_bool (true), inCompiler COMMA_HERE) ;
-  ioArgument_ioDeclarationListASTs.plusPlusAssignOperation (var_type_6382  COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 142)) ;
+  GGS__5B_propertyInCollectionAST_5D_ var_propertyList_5960 = GGS__5B_propertyInCollectionAST_5D_::init (HERE) ;
+  var_propertyList_5960.plusPlusAssignOperation (GGS_propertyInCollectionAST::init_21_mutability_21_typeName_21_name_21__21_hasSelector_21_initialization (GGS_propertyMutability::class_func_mutableProperty (SOURCE_FILE ("all-predefined-types.galgas4", 119)), GGS_string ("string").getter_here (inCompiler COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 120)), GGS_string ("left").getter_here (inCompiler COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 121)), GGS_AccessControlAST::class_func_publicAccess (SOURCE_FILE ("all-predefined-types.galgas4", 122)), GGS_bool (false), GGS_propertyInCollectionInitializationAST::class_func_none (SOURCE_FILE ("all-predefined-types.galgas4", 124)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 118)) ;
+  var_propertyList_5960.plusPlusAssignOperation (GGS_propertyInCollectionAST::init_21_mutability_21_typeName_21_name_21__21_hasSelector_21_initialization (GGS_propertyMutability::class_func_mutableProperty (SOURCE_FILE ("all-predefined-types.galgas4", 127)), GGS_string ("string").getter_here (inCompiler COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 128)), GGS_string ("right").getter_here (inCompiler COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 129)), GGS_AccessControlAST::class_func_publicAccess (SOURCE_FILE ("all-predefined-types.galgas4", 130)), GGS_bool (false), GGS_propertyInCollectionInitializationAST::class_func_none (SOURCE_FILE ("all-predefined-types.galgas4", 132)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 126)) ;
+  GGS_structDeclarationAST var_type_6384 = GGS_structDeclarationAST::init_21_isPredefined_21__21__21_enumeratedElementTypeName_21_comparison_21_isUsefullStruct (GGS_bool (true), GGS_string ("stringString").getter_here (inCompiler COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 136)), var_propertyList_5960, GGS_string::makeEmptyString (), GGS_structComparison::class_func_equatable (SOURCE_FILE ("all-predefined-types.galgas4", 139)), GGS_bool (true), inCompiler COMMA_HERE) ;
+  ioArgument_ioDeclarationListASTs.plusPlusAssignOperation (var_type_6384  COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 142)) ;
 }
 
 
@@ -4378,10 +4378,10 @@ void routine_append_5F_stringString_5F_StructAST_26_ (GGS__5B_semanticDeclaratio
 void routine_appendStructASTForRangeType_26_ (GGS__5B_semanticDeclarationAST_5D_ & ioArgument_ioDeclarationListASTs,
                                               Compiler * inCompiler
                                               COMMA_UNUSED_LOCATION_ARGS) {
-  GGS__5B_propertyInCollectionAST_5D_ var_propertyList_6843 = GGS__5B_propertyInCollectionAST_5D_::init (HERE) ;
-  var_propertyList_6843.plusPlusAssignOperation (GGS_propertyInCollectionAST::init_21_mutability_21_typeName_21_name_21__21_hasSelector_21_initialization (GGS_propertyMutability::class_func_mutableProperty (SOURCE_FILE ("all-predefined-types.galgas4", 150)), GGS_string ("u32").getter_here (inCompiler COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 151)), GGS_string ("start").getter_here (inCompiler COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 152)), GGS_AccessControlAST::class_func_publicAccess (SOURCE_FILE ("all-predefined-types.galgas4", 153)), GGS_bool (false), GGS_propertyInCollectionInitializationAST::class_func_none (SOURCE_FILE ("all-predefined-types.galgas4", 155)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 149)) ;
-  var_propertyList_6843.plusPlusAssignOperation (GGS_propertyInCollectionAST::init_21_mutability_21_typeName_21_name_21__21_hasSelector_21_initialization (GGS_propertyMutability::class_func_mutableProperty (SOURCE_FILE ("all-predefined-types.galgas4", 158)), GGS_string ("u32").getter_here (inCompiler COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 159)), GGS_string ("length").getter_here (inCompiler COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 160)), GGS_AccessControlAST::class_func_publicAccess (SOURCE_FILE ("all-predefined-types.galgas4", 161)), GGS_bool (false), GGS_propertyInCollectionInitializationAST::class_func_none (SOURCE_FILE ("all-predefined-types.galgas4", 163)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 157)) ;
-  ioArgument_ioDeclarationListASTs.plusPlusAssignOperation (GGS_structDeclarationAST::init_21_isPredefined_21__21__21_enumeratedElementTypeName_21_comparison_21_isUsefullStruct (GGS_bool (true), GGS_string ("range").getter_here (inCompiler COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 167)), var_propertyList_6843, GGS_string ("u32"), GGS_structComparison::class_func_equatable (SOURCE_FILE ("all-predefined-types.galgas4", 170)), GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 165)) ;
+  GGS__5B_propertyInCollectionAST_5D_ var_propertyList_6845 = GGS__5B_propertyInCollectionAST_5D_::init (HERE) ;
+  var_propertyList_6845.plusPlusAssignOperation (GGS_propertyInCollectionAST::init_21_mutability_21_typeName_21_name_21__21_hasSelector_21_initialization (GGS_propertyMutability::class_func_mutableProperty (SOURCE_FILE ("all-predefined-types.galgas4", 150)), GGS_string ("u32").getter_here (inCompiler COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 151)), GGS_string ("start").getter_here (inCompiler COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 152)), GGS_AccessControlAST::class_func_publicAccess (SOURCE_FILE ("all-predefined-types.galgas4", 153)), GGS_bool (false), GGS_propertyInCollectionInitializationAST::class_func_none (SOURCE_FILE ("all-predefined-types.galgas4", 155)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 149)) ;
+  var_propertyList_6845.plusPlusAssignOperation (GGS_propertyInCollectionAST::init_21_mutability_21_typeName_21_name_21__21_hasSelector_21_initialization (GGS_propertyMutability::class_func_mutableProperty (SOURCE_FILE ("all-predefined-types.galgas4", 158)), GGS_string ("u32").getter_here (inCompiler COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 159)), GGS_string ("length").getter_here (inCompiler COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 160)), GGS_AccessControlAST::class_func_publicAccess (SOURCE_FILE ("all-predefined-types.galgas4", 161)), GGS_bool (false), GGS_propertyInCollectionInitializationAST::class_func_none (SOURCE_FILE ("all-predefined-types.galgas4", 163)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 157)) ;
+  ioArgument_ioDeclarationListASTs.plusPlusAssignOperation (GGS_structDeclarationAST::init_21_isPredefined_21__21__21_enumeratedElementTypeName_21_comparison_21_isUsefullStruct (GGS_bool (true), GGS_string ("range").getter_here (inCompiler COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 167)), var_propertyList_6845, GGS_string ("u32"), GGS_structComparison::class_func_equatable (SOURCE_FILE ("all-predefined-types.galgas4", 170)), GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 165)) ;
 }
 
 
@@ -4396,14 +4396,14 @@ GGS_string function_predefinedTypesImplementation (const GGS_sortedLexicalStyleA
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n\n#include \"all-predefined-types.h\"\n\n//--------------------------------------------------------------------------------------------------\n// Lexical styles\n//--------------------------------------------------------------------------------------------------\n\nString styleNameForIndex (const uint32_t inStyleIndex) {\n  const char * array [") ;
   str0.plusAssignOperation (constinArgument_lexical_5F_style_5F_sorted_5F_array.getter_count (SOURCE_FILE ("all-predefined-types.galgas4", 188)).add_operation (GGS_u_33__32_ (uint32_t (3U)), inCompiler COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 188)).getter_string (SOURCE_FILE ("all-predefined-types.galgas4", 188)), inCompiler COMMA_HERE) ;
   str0.appendCString ("] = {\n    \"\", // 0 (default style is denoted by an empty string)\n") ;
-  UpEnumerator_sortedLexicalStyleArray enumerator_8234 (constinArgument_lexical_5F_style_5F_sorted_5F_array) ;
-  while (enumerator_8234.hasCurrentObject ()) {
+  UpEnumerator_sortedLexicalStyleArray enumerator_8236 (constinArgument_lexical_5F_style_5F_sorted_5F_array) ;
+  while (enumerator_8236.hasCurrentObject ()) {
   str0.appendCString ("    ") ;
-  str0.plusAssignOperation (enumerator_8234.current (HERE).readProperty_name ().getter_cStringRepresentation (SOURCE_FILE ("all-predefined-types.galgas4", 192)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_8236.current (HERE).readProperty_name ().getter_cStringRepresentation (SOURCE_FILE ("all-predefined-types.galgas4", 192)), inCompiler COMMA_HERE) ;
   str0.appendCString (", // ") ;
-  str0.plusAssignOperation (enumerator_8234.current (HERE).readProperty_index ().getter_string (SOURCE_FILE ("all-predefined-types.galgas4", 192)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_8236.current (HERE).readProperty_index ().getter_string (SOURCE_FILE ("all-predefined-types.galgas4", 192)), inCompiler COMMA_HERE) ;
   str0.appendCString ("\n") ;
-    enumerator_8234.gotoNextObject () ;
+    enumerator_8236.gotoNextObject () ;
   }
   str0.appendCString ("    \"LexicalError\", // ") ;
   str0.plusAssignOperation (constinArgument_lexical_5F_style_5F_sorted_5F_array.getter_count (SOURCE_FILE ("all-predefined-types.galgas4", 194)).add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 194)).getter_string (SOURCE_FILE ("all-predefined-types.galgas4", 194)), inCompiler COMMA_HERE) ;
@@ -4440,7 +4440,7 @@ GGS_string function_primitiveTypesHeaderPrologue (Compiler * /* inCompiler */
 static GGS_lstring onceFunction_f_36__34__5F_type_5F_name (Compiler * /* inCompiler */
                                                            COMMA_UNUSED_LOCATION_ARGS) {
   GGS_lstring result ; // Returned variable
-  result = GGS_string ("f64").getter_nowhere (SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 25)) ;
+  result = GGS_string ("F64").getter_nowhere (SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 25)) ;
 //---
   return result ;
 }
@@ -4477,23 +4477,23 @@ PrologueEpilogue gEpilogueForOnceFunction_f_36__34__5F_type_5F_name (nullptr,
                                                                      releaseOnceFunctionResult_f_36__34__5F_type_5F_name) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @f64TypeDeclarationAST.declareType
+//   Overriding extension proc @F64TypeDeclarationAST.declareType
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_f_36__34_TypeDeclarationAST::method_declareType (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
+void cPtr_F_36__34_TypeDeclarationAST::method_declareType (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
                                                            Compiler * inCompiler
                                                            COMMA_UNUSED_LOCATION_ARGS) {
   {
-  const GGS_f_36__34_TypeDeclarationAST temp_0 = this ;
+  const GGS_F_36__34_TypeDeclarationAST temp_0 = this ;
   extensionSetter_declareNewType (ioArgument_ioTypeMap, function_f_36__34__5F_type_5F_name (inCompiler COMMA_HERE), temp_0.readProperty_isPredefined (), GGS_bool (true), GGS_bool (true), GGS_typeKindEnum::class_func_valueType (SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 39)), GGS_bool (false), GGS_string ("predefined-types"), GGS_headerKind::class_func_twoHeaders (SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 42)), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 34)) ;
   }
 }
 
 //--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @f64TypeDeclarationAST.enterDeclarationInGraph
+//   Overriding extension proc @F64TypeDeclarationAST.enterDeclarationInGraph
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_f_36__34_TypeDeclarationAST::method_enterDeclarationInGraph (GGS_semanticTypePrecedenceGraph & ioArgument_ioSemanticTypePrecedenceGraph,
+void cPtr_F_36__34_TypeDeclarationAST::method_enterDeclarationInGraph (GGS_semanticTypePrecedenceGraph & ioArgument_ioSemanticTypePrecedenceGraph,
                                                                        GGS_equatableExtensionMap & /* ioArgument__5F_ioEquatableExtensionMap */,
                                                                        GGS_extensionInitializerForBuildingContext & /* ioArgument__5F_ioExtensionInitializerForBuildingContext */,
                                                                        GGS_extensionMethodMapForBuildingContext & /* ioArgument__5F_ioExtensionMethodMapForBuildingContext */,
@@ -4504,16 +4504,16 @@ void cPtr_f_36__34_TypeDeclarationAST::method_enterDeclarationInGraph (GGS_seman
                                                                        COMMA_UNUSED_LOCATION_ARGS) {
   GGS_lstring var_key_2831 = GGS_lstring::init_21__21_ (GGS_string ("@").add_operation (function_f_36__34__5F_type_5F_name (inCompiler COMMA_HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 56)), GGS_location::class_func_nowhere (SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 56)), inCompiler COMMA_HERE) ;
   {
-  const GGS_f_36__34_TypeDeclarationAST temp_0 = this ;
+  const GGS_F_36__34_TypeDeclarationAST temp_0 = this ;
   ioArgument_ioSemanticTypePrecedenceGraph.setter_addNode (var_key_2831, temp_0, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 57)) ;
   }
 }
 
 //--------------------------------------------------------------------------------------------------
-//   Overriding extension func @f64TypeDeclarationAST.keyRepresentation
+//   Overriding extension func @F64TypeDeclarationAST.keyRepresentation
 //--------------------------------------------------------------------------------------------------
 
-GGS_string cPtr_f_36__34_TypeDeclarationAST::getter_keyRepresentation (Compiler * inCompiler
+GGS_string cPtr_F_36__34_TypeDeclarationAST::getter_keyRepresentation (Compiler * inCompiler
                                                                        COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_string result ; // Returned variable
   result = GGS_string ("@").add_operation (function_f_36__34__5F_type_5F_name (inCompiler COMMA_HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 63)) ;
@@ -4523,10 +4523,10 @@ GGS_string cPtr_f_36__34_TypeDeclarationAST::getter_keyRepresentation (Compiler 
 
 
 //--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @f64TypeDeclarationAST.enterDeclarationInSemanticContext
+//   Overriding extension proc @F64TypeDeclarationAST.enterDeclarationInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_f_36__34_TypeDeclarationAST::method_enterDeclarationInSemanticContext (GGS_equatableExtensionMap & /* ioArgument__5F_ioEquatableExtensionMap */,
+void cPtr_F_36__34_TypeDeclarationAST::method_enterDeclarationInSemanticContext (GGS_equatableExtensionMap & /* ioArgument__5F_ioEquatableExtensionMap */,
                                                                                  const GGS_extensionInitializerForBuildingContext constinArgument_inExtensionInitializerMapForBuildingContext,
                                                                                  const GGS_extensionMethodMapForBuildingContext constinArgument_inExtensionMethodMapForBuildingContext,
                                                                                  const GGS_extensionGetterMapForBuildingContext constinArgument_inExtensionGetterMapForBuildingContext,
@@ -4538,10 +4538,10 @@ void cPtr_f_36__34_TypeDeclarationAST::method_enterDeclarationInSemanticContext 
   GGS_typeFeatures var_features_3962 = GGS_typeFeatures::class_func_infixAddOperator (SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 76)).operator_or (GGS_typeFeatures::class_func_infixSubOperator (SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 76)) COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 76)).operator_or (GGS_typeFeatures::class_func_infixMulOperator (SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 76)) COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 76)).operator_or (GGS_typeFeatures::class_func_infixDivOperator (SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 76)) COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 76)).operator_or (GGS_typeFeatures::class_func_prefixPlusOperator (SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 77)) COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 76)).operator_or (GGS_typeFeatures::class_func_prefixMinusOperator (SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 77)) COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 77)).operator_or (GGS_typeFeatures::class_func_infixModOperator (SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 77)) COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 77)).operator_or (GGS_typeFeatures::class_func_infixDivOperatorNoOVF (SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 77)) COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 77)).operator_or (GGS_typeFeatures::class_func_comparable (SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 78)) COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 77)).operator_or (GGS_typeFeatures::class_func_equatable (SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 78)) COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 78)).operator_or (GGS_typeFeatures::class_func_plusAssignOperatorWithExpression (SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 79)) COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 78)).operator_or (GGS_typeFeatures::class_func_minusAssignOperatorWithExpression (SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 79)) COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 79)).operator_or (GGS_typeFeatures::class_func_mulAssignOperatorWithExpression (SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 80)) COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 79)).operator_or (GGS_typeFeatures::class_func_divAssignOperatorWithExpression (SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 80)) COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 80)).operator_or (GGS_typeFeatures::class_func_generateDescriptionGetterDeclaration (SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 81)) COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 80)) ;
   GGS_classFunctionMap var_classFunctionMap_4443 = GGS_classFunctionMap::init (HERE) ;
   {
-  routine_enterClassFunctionWithoutArgument_26__26__3F_name_3F_resultTypeName_3F_hasLexiqueArg (var_classFunctionMap_4443, ioArgument_ioTypeMap, GGS_string ("pi"), GGS_string ("f64"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 84)) ;
+  routine_enterClassFunctionWithoutArgument_26__26__3F_name_3F_resultTypeName_3F_hasLexiqueArg (var_classFunctionMap_4443, ioArgument_ioTypeMap, GGS_string ("pi"), GGS_string ("F64"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 84)) ;
   }
   {
-  routine_enterClassFunctionWithArgument_26__26__3F_name_3F_argTypeName_3F_argName_3F_resultTypeName_3F_hasLexiqueArg (var_classFunctionMap_4443, ioArgument_ioTypeMap, GGS_string ("doubleWithBinaryImage"), GGS_string ("u64"), GGS_string ("inBinaryImage"), GGS_string ("f64"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 91)) ;
+  routine_enterClassFunctionWithArgument_26__26__3F_name_3F_argTypeName_3F_argName_3F_resultTypeName_3F_hasLexiqueArg (var_classFunctionMap_4443, ioArgument_ioTypeMap, GGS_string ("doubleWithBinaryImage"), GGS_string ("u64"), GGS_string ("inBinaryImage"), GGS_string ("F64"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 91)) ;
   }
   GGS_getterMap var_getterMap_4953 ;
   {
@@ -4563,40 +4563,40 @@ void cPtr_f_36__34_TypeDeclarationAST::method_enterDeclarationInSemanticContext 
   routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4953, ioArgument_ioTypeMap, GGS_string ("s64"), GGS_string ("s64"), GGS_bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 130)) ;
   }
   {
-  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4953, ioArgument_ioTypeMap, GGS_string ("cos"), GGS_string ("f64"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 137)) ;
+  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4953, ioArgument_ioTypeMap, GGS_string ("cos"), GGS_string ("F64"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 137)) ;
   }
   {
-  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4953, ioArgument_ioTypeMap, GGS_string ("sin"), GGS_string ("f64"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 144)) ;
+  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4953, ioArgument_ioTypeMap, GGS_string ("sin"), GGS_string ("F64"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 144)) ;
   }
   {
-  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4953, ioArgument_ioTypeMap, GGS_string ("tan"), GGS_string ("f64"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 151)) ;
+  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4953, ioArgument_ioTypeMap, GGS_string ("tan"), GGS_string ("F64"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 151)) ;
   }
   {
-  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4953, ioArgument_ioTypeMap, GGS_string ("log10"), GGS_string ("f64"), GGS_bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 158)) ;
+  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4953, ioArgument_ioTypeMap, GGS_string ("log10"), GGS_string ("F64"), GGS_bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 158)) ;
   }
   {
-  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4953, ioArgument_ioTypeMap, GGS_string ("log2"), GGS_string ("f64"), GGS_bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 165)) ;
+  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4953, ioArgument_ioTypeMap, GGS_string ("log2"), GGS_string ("F64"), GGS_bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 165)) ;
   }
   {
-  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4953, ioArgument_ioTypeMap, GGS_string ("logn"), GGS_string ("f64"), GGS_bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 172)) ;
+  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4953, ioArgument_ioTypeMap, GGS_string ("logn"), GGS_string ("F64"), GGS_bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 172)) ;
   }
   {
-  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4953, ioArgument_ioTypeMap, GGS_string ("exp"), GGS_string ("f64"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 179)) ;
+  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4953, ioArgument_ioTypeMap, GGS_string ("exp"), GGS_string ("F64"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 179)) ;
   }
   {
-  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4953, ioArgument_ioTypeMap, GGS_string ("cosDegree"), GGS_string ("f64"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 186)) ;
+  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4953, ioArgument_ioTypeMap, GGS_string ("cosDegree"), GGS_string ("F64"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 186)) ;
   }
   {
-  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4953, ioArgument_ioTypeMap, GGS_string ("sinDegree"), GGS_string ("f64"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 193)) ;
+  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4953, ioArgument_ioTypeMap, GGS_string ("sinDegree"), GGS_string ("F64"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 193)) ;
   }
   {
-  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4953, ioArgument_ioTypeMap, GGS_string ("tanDegree"), GGS_string ("f64"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 200)) ;
+  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4953, ioArgument_ioTypeMap, GGS_string ("tanDegree"), GGS_string ("F64"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 200)) ;
   }
   {
-  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4953, ioArgument_ioTypeMap, GGS_string ("sqrt"), GGS_string ("f64"), GGS_bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 207)) ;
+  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4953, ioArgument_ioTypeMap, GGS_string ("sqrt"), GGS_string ("F64"), GGS_bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 207)) ;
   }
   {
-  routine_enterBaseFinalGetterWithArgument_26__26__3F_getterName_3F__3F__3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4953, ioArgument_ioTypeMap, GGS_string ("power"), GGS_string ("f64"), GGS_string ("inExponant"), GGS_string ("f64"), GGS_bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 214)) ;
+  routine_enterBaseFinalGetterWithArgument_26__26__3F_getterName_3F__3F__3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4953, ioArgument_ioTypeMap, GGS_string ("power"), GGS_string ("F64"), GGS_string ("inExponant"), GGS_string ("F64"), GGS_bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 214)) ;
   }
   {
   routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4953, ioArgument_ioTypeMap, GGS_string ("binaryImage"), GGS_string ("u64"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 221)) ;
@@ -4608,7 +4608,7 @@ void cPtr_f_36__34_TypeDeclarationAST::method_enterDeclarationInSemanticContext 
   {
   routine_addExtensions_3F__3F__3F__3F__26__26__3F__3F_isClass_26__26__26__26__3F_acceptSetters (constinArgument_inExtensionInitializerMapForBuildingContext, constinArgument_inExtensionMethodMapForBuildingContext, constinArgument_inExtensionGetterMapForBuildingContext, constinArgument_inExtensionSetterMapForBuildingContext, ioArgument_ioSemanticContext, ioArgument_ioTypeMap, function_f_36__34__5F_type_5F_name (inCompiler COMMA_HERE), GGS_bool (false), var_initializerMap_8425, var_getterMap_4953, var_setterMap_8282, var_instanceMethodMap_8353, GGS_bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 237)) ;
   }
-  const GGS_f_36__34_TypeDeclarationAST temp_0 = this ;
+  const GGS_F_36__34_TypeDeclarationAST temp_0 = this ;
   GGS_unifiedTypeDefinition var_typeDefinition_8929 = GGS_unifiedTypeDefinition::init_21_typeName_21_isPredefined_21_isConcrete_21_isFinal_21_superType_21_typeKind_21_enumConstantMap_21_supportArrayLiteral_21_allTypedPropertyList_21_propertyMap_21_currentTypedPropertyList_21_initializerMap_21_classFunctionMap_21_getterMap_21_setterMap_21_instanceMethodMap_21_classMethodMap_21_unwrappedType_21_readSubscriptMap_21_writeSubscriptMap_21_enumerationDescriptorList_21_features_21_generateHeaderInSeparateFile_21_typeForEnumeratedElement_21_headerFileName_21_headerKind (function_f_36__34__5F_type_5F_name (inCompiler COMMA_HERE), temp_0.readProperty_isPredefined (), GGS_bool (true), GGS_bool (true), GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 258)), GGS_typeKindEnum::class_func_valueType (SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 259)), GGS_constantIndexMap::init (HERE), GGS_bool (false), GGS__5B_typedProperty_5D_::init (HERE), GGS_propertyMap::init (HERE), GGS__5B_typedProperty_5D_::init (HERE), var_initializerMap_8425, var_classFunctionMap_4443, var_getterMap_4953, var_setterMap_8282, var_instanceMethodMap_8353, var_classMethodMap_8223, GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 271)), GGS_readSubscriptMap::init (HERE), GGS_writeSubscriptMap::init (HERE), GGS__5B_enumerationDescriptor_5D_::init (HERE), var_features_3962, GGS_bool (false), GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 277)), GGS_string ("predefined-types"), GGS_headerKind::class_func_twoHeaders (SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 279)), inCompiler COMMA_HERE) ;
   {
   extensionSetter_insertType (ioArgument_ioTypeMap, var_typeDefinition_8929.readProperty_typeName (), var_typeDefinition_8929, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-f64.galgas4", 281)) ;
@@ -4616,10 +4616,10 @@ void cPtr_f_36__34_TypeDeclarationAST::method_enterDeclarationInSemanticContext 
 }
 
 //--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @f64TypeDeclarationAST.semanticAnalysis
+//   Overriding extension proc @F64TypeDeclarationAST.semanticAnalysis
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_f_36__34_TypeDeclarationAST::method_semanticAnalysis (GGS__5B_lstring_5D_ & ioArgument_ioUsefulnessRootEntities,
+void cPtr_F_36__34_TypeDeclarationAST::method_semanticAnalysis (GGS__5B_lstring_5D_ & ioArgument_ioUsefulnessRootEntities,
                                                                 GGS_usefulEntitiesGraph & ioArgument_ioUsefulEntitiesGraph,
                                                                 const GGS_string /* constinArgument__5F_inProductDirectory */,
                                                                 const GGS_semanticContext /* constinArgument__5F_inSemanticContext */,
@@ -4653,7 +4653,7 @@ void cPtr_f_36__34_TypeDeclarationAST::method_semanticAnalysis (GGS__5B_lstring_
 GGS_string function_f_36__34_CppDeclarationString (Compiler * /* inCompiler */
                                                    COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
-  result = GGS_string ("//--------------------------------------------------------------------------------------------------\n//  @f64 type\n//--------------------------------------------------------------------------------------------------\n\nclass GGS_f_36__34_ final {\n//--------------------------------- Private data members\n  private: bool mIsValid ;\n  private: double mF64 ;\n\n//--------------------------------- Accessors\n  public: inline bool isValid (void) const { return mIsValid ; }\n  public: inline void drop (void) { mIsValid = false ; }\n  public: inline double f64 (void) const { return mF64 ; }\n\n//--------------------------------- Default constructor\n  public: GGS_f_36__34_ (void) ;\n\n//--------------------------------- Native constructor\n  public: GGS_f_36__34_ (const double inValue) ;\n") ;
+  result = GGS_string ("//--------------------------------------------------------------------------------------------------\n//  F64 type\n//--------------------------------------------------------------------------------------------------\n\nclass GGS_F_36__34_ final {\n//--------------------------------- Private data members\n  private: bool mIsValid ;\n  private: double mF64 ;\n\n//--------------------------------- Accessors\n  public: inline bool isValid (void) const { return mIsValid ; }\n  public: inline void drop (void) { mIsValid = false ; }\n  public: inline double f64 (void) const { return mF64 ; }\n\n//--------------------------------- Default constructor\n  public: GGS_F_36__34_ (void) ;\n\n//--------------------------------- Native constructor\n  public: GGS_F_36__34_ (const double inValue) ;\n") ;
 //---
   return result ;
 }
@@ -4776,7 +4776,7 @@ void cPtr_s_36__34_TypeDeclarationAST::method_enterDeclarationInSemanticContext 
   routine_commonGetterMapForAllTypes_26__21_ (ioArgument_ioTypeMap, var_getterMap_4967, inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-s64.galgas4", 102)) ;
   }
   {
-  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4967, ioArgument_ioTypeMap, GGS_string ("f64"), GGS_string ("f64"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-s64.galgas4", 103)) ;
+  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4967, ioArgument_ioTypeMap, GGS_string ("f64"), GGS_string ("F64"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-s64.galgas4", 103)) ;
   }
   {
   routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4967, ioArgument_ioTypeMap, GGS_string ("u64"), GGS_string ("u64"), GGS_bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-s64.galgas4", 110)) ;

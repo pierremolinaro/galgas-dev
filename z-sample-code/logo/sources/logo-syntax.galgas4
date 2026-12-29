@@ -84,9 +84,9 @@ syntax logo_syntax : logo_lexique {
     $.$
   //--- Compute SVG instructions
     var @bool pendown = false
-    var @f64 x = 0.0
-    var @f64 y = 0.0
-    var @f64 angle = 0.0 // Angle en degrés
+    var @F64 x = 0.0
+    var @F64 y = 0.0
+    var @F64 angle = 0.0 // Angle en degrés
     var @string svg = ""
     for i in instructions do
       i.codeDisplay (!?pendown, !?x, !?y, !?angle, !?svg)

@@ -2412,21 +2412,21 @@ GGS_string GGS_lchar::getter_description (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lf_36__34_::GGS_lf_36__34_ (void) :
+GGS_lF_36__34_::GGS_lF_36__34_ (void) :
 mProperty_f_36__34_ (),
 mProperty_location () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lf_36__34_::GGS_lf_36__34_ (const GGS_lf_36__34_ & inSource) :
+GGS_lF_36__34_::GGS_lF_36__34_ (const GGS_lF_36__34_ & inSource) :
 mProperty_f_36__34_ (inSource.mProperty_f_36__34_),
 mProperty_location (inSource.mProperty_location) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lf_36__34_ & GGS_lf_36__34_::operator = (const GGS_lf_36__34_ & inSource) {
+GGS_lF_36__34_ & GGS_lF_36__34_::operator = (const GGS_lF_36__34_ & inSource) {
   mProperty_f_36__34_ = inSource.mProperty_f_36__34_ ;
   mProperty_location = inSource.mProperty_location ;
   return *this ;
@@ -2434,11 +2434,11 @@ GGS_lf_36__34_ & GGS_lf_36__34_::operator = (const GGS_lf_36__34_ & inSource) {
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_lf_36__34_ GGS_lf_36__34_::init_21__21_ (const GGS_f_36__34_ & in_f_36__34_,
+GGS_lF_36__34_ GGS_lF_36__34_::init_21__21_ (const GGS_F_36__34_ & in_f_36__34_,
                                              const GGS_location & in_location,
                                              Compiler * inCompiler
                                              COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_lf_36__34_ result ;
+  GGS_lF_36__34_ result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_f_36__34_ = in_f_36__34_ ;
   result.mProperty_location = in_location ;
@@ -2447,12 +2447,12 @@ GGS_lf_36__34_ GGS_lf_36__34_::init_21__21_ (const GGS_f_36__34_ & in_f_36__34_,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_lf_36__34_::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_lF_36__34_::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lf_36__34_::GGS_lf_36__34_ (const GGS_f_36__34_ & inOperand0,
+GGS_lF_36__34_::GGS_lF_36__34_ (const GGS_F_36__34_ & inOperand0,
                                 const GGS_location & inOperand1) :
 mProperty_f_36__34_ (inOperand0),
 mProperty_location (inOperand1) {
@@ -2460,7 +2460,7 @@ mProperty_location (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_lf_36__34_::objectCompare (const GGS_lf_36__34_ & inOperand) const {
+ComparisonResult GGS_lF_36__34_::objectCompare (const GGS_lF_36__34_ & inOperand) const {
    ComparisonResult result = ComparisonResult::operandEqual ;
   if (result == ComparisonResult::operandEqual) {
     result = mProperty_f_36__34_.objectCompare (inOperand.mProperty_f_36__34_) ;
@@ -2473,25 +2473,25 @@ ComparisonResult GGS_lf_36__34_::objectCompare (const GGS_lf_36__34_ & inOperand
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_lf_36__34_::isValid (void) const {
+bool GGS_lF_36__34_::isValid (void) const {
   return mProperty_f_36__34_.isValid () && mProperty_location.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_lf_36__34_::drop (void) {
+void GGS_lF_36__34_::drop (void) {
   mProperty_f_36__34_.drop () ;
   mProperty_location.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_lf_36__34_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_string GGS_lF_36__34_::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@lf64" ;
+    s = "@lF64" ;
   }
   return GGS_string (s) ;
 }

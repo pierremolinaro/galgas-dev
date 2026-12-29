@@ -9,9 +9,9 @@ extern @complex {
   "  private : double mReal ;\n"
   "  private : double mImaginary ;\n"
 }{
-  init (@f64 real, @f64 imaginary)
-  func real () -> @f64
-  func imaginary () -> @f64
+  init (@F64 real, @F64 imaginary)
+  func real () -> @F64
+  func imaginary () -> @F64
 }
 
 //--------------------------------------------------------------------------*

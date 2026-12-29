@@ -78,7 +78,7 @@ final class @U16TypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "f64",
-      !returnedTypeName: "f64",
+      !returnedTypeName: "F64",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (

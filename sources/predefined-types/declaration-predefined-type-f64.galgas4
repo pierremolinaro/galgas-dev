@@ -22,11 +22,11 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-private let @lstring f64_type_name = "f64".nowhere
+private let @lstring f64_type_name = "F64".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
-final class @f64TypeDeclarationAST : @semanticDeclarationAST {
+final class @F64TypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -85,7 +85,7 @@ final class @f64TypeDeclarationAST : @semanticDeclarationAST {
       !?classFunctionMap,
       !?ioTypeMap,
       !name: "pi",
-      !resultTypeName: "f64",
+      !resultTypeName: "F64",
       !hasLexiqueArg:false
     )
     enterClassFunctionWithArgument (
@@ -94,7 +94,7 @@ final class @f64TypeDeclarationAST : @semanticDeclarationAST {
       !name:"doubleWithBinaryImage",
       !argTypeName:"u64",
       !argName:"inBinaryImage",
-      !resultTypeName: "f64",
+      !resultTypeName: "F64",
       !hasLexiqueArg:false
     )
   //--- Getter map
@@ -138,84 +138,84 @@ final class @f64TypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"cos",
-      !returnedTypeName: "f64",
+      !returnedTypeName: "F64",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"sin",
-      !returnedTypeName: "f64",
+      !returnedTypeName: "F64",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"tan",
-      !returnedTypeName: "f64",
+      !returnedTypeName: "F64",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"log10",
-      !returnedTypeName: "f64",
+      !returnedTypeName: "F64",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"log2",
-      !returnedTypeName: "f64",
+      !returnedTypeName: "F64",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"logn",
-      !returnedTypeName: "f64",
+      !returnedTypeName: "F64",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"exp",
-      !returnedTypeName: "f64",
+      !returnedTypeName: "F64",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"cosDegree",
-      !returnedTypeName: "f64",
+      !returnedTypeName: "F64",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"sinDegree",
-      !returnedTypeName: "f64",
+      !returnedTypeName: "F64",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"tanDegree",
-      !returnedTypeName: "f64",
+      !returnedTypeName: "F64",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"sqrt",
-      !returnedTypeName: "f64",
+      !returnedTypeName: "F64",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
-      !getterName:"power", "f64", "inExponant",
-      !returnedTypeName: "f64",
+      !getterName:"power", "F64", "inExponant",
+      !returnedTypeName: "F64",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWithoutArgument (
@@ -323,10 +323,10 @@ final class @f64TypeDeclarationAST : @semanticDeclarationAST {
 private func f64CppDeclarationString () -> @string {
     result = """
 //--------------------------------------------------------------------------------------------------
-//  @f64 type
+//  F64 type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_f_36__34_ final {
+class GGS_F_36__34_ final {
 //--------------------------------- Private data members
   private: bool mIsValid ;
   private: double mF64 ;
@@ -337,10 +337,10 @@ class GGS_f_36__34_ final {
   public: inline double f64 (void) const { return mF64 ; }
 
 //--------------------------------- Default constructor
-  public: GGS_f_36__34_ (void) ;
+  public: GGS_F_36__34_ (void) ;
 
 //--------------------------------- Native constructor
-  public: GGS_f_36__34_ (const double inValue) ;
+  public: GGS_F_36__34_ (const double inValue) ;
 
 """
   }

@@ -90,10 +90,10 @@ GGS_s_36__34_ GGS_s_33__32_::getter_s_36__34_ (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_f_36__34_ GGS_s_33__32_::getter_f_36__34_ (UNUSED_LOCATION_ARGS) const {
-  GGS_f_36__34_ result ;
+GGS_F_36__34_ GGS_s_33__32_::getter_f_36__34_ (UNUSED_LOCATION_ARGS) const {
+  GGS_F_36__34_ result ;
   if (isValid ()) {
-    result = GGS_f_36__34_ (double (mS32)) ;
+    result = GGS_F_36__34_ (double (mS32)) ;
   }
   return result ;
 }

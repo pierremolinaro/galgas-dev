@@ -27,9 +27,9 @@ map @routineMap {
 abstract class @instruction {
 
   abstract proc codeDisplay (?!@bool ioPenDown,
-                             ?!@f64 _ioX,
-                             ?!@f64 _ioY,
-                             ?!@f64 _ioAngle,
+                             ?!@F64 _ioX,
+                             ?!@F64 _ioY,
+                             ?!@F64 _ioAngle,
                              ?!@string _SVG)
 
 }
@@ -43,9 +43,9 @@ final class @penUp : @instruction {
 
 override proc @penUp.codeDisplay
   (?!@bool ioPenDown,
-  ?!@f64 _ioX,
-  ?!@f64 _ioY,
-  ?!@f64 _ioAngle,
+  ?!@F64 _ioX,
+  ?!@F64 _ioY,
+  ?!@F64 _ioAngle,
   ?!@string _SVG
 ) {
   ioPenDown = false
@@ -60,9 +60,9 @@ final class @penDown : @instruction {
 
 override proc @penDown.codeDisplay
   (?!@bool ioPenDown,
-  ?!@f64 _ioX,
-  ?!@f64 _ioY,
-  ?!@f64 _ioAngle,
+  ?!@F64 _ioX,
+  ?!@F64 _ioY,
+  ?!@F64 _ioAngle,
   ?!@string _SVG
 ) {
   ioPenDown = true
@@ -78,9 +78,9 @@ final class @rotate : @instruction {
 
 override proc @rotate.codeDisplay
   (?!@bool _ioPenDown,
-  ?!@f64 _ioX,
-  ?!@f64 _ioY,
-  ?!@f64 ioAngle,
+  ?!@F64 _ioX,
+  ?!@F64 _ioY,
+  ?!@F64 ioAngle,
   ?!@string _SVG
 ) {
   ioAngle = ioAngle + self.mAngle.u32.f64
@@ -96,13 +96,13 @@ final class @forward : @instruction {
 
 override proc @forward.codeDisplay
   (?!@bool ioPenDown,
-  ?!@f64 ioX,
-  ?!@f64 ioY,
-  ?!@f64 ioAngle,
+  ?!@F64 ioX,
+  ?!@F64 ioY,
+  ?!@F64 ioAngle,
   ?!@string svg
 ) {
-  let @f64 x = ioX + self.mLength.f64 () * ioAngle.cosDegree
-  let @f64 y = ioY + self.mLength.f64 () * ioAngle.sinDegree
+  let @F64 x = ioX + self.mLength.f64 () * ioAngle.cosDegree
+  let @F64 y = ioY + self.mLength.f64 () * ioAngle.sinDegree
   if ioPenDown then
     svg += "<line x1=\"" + ioX + "\" y1=\"" + ioY + "\" x2=\"" + x + "\" y2=\""
         + y + "\" style=\"stroke:#1F56D2\" stroke-linecap=\"round\" />\n"

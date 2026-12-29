@@ -551,7 +551,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "doubleNumber",
-      !returnedTypeName: "f64",
+      !returnedTypeName: "F64",
       !hasCompilerArgument:true
     )
     enterBaseGetterWithoutArgument (

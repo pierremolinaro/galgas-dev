@@ -37,7 +37,7 @@ proc appendPredefinedTypesASTs (?!@galgasDeclarationAST ioDeclarations) {
   ioDeclarations.mDeclarationList ++= @boolTypeDeclarationAST (!isPredefined: true)
   ioDeclarations.mDeclarationList ++= @charTypeDeclarationAST (!isPredefined: true)
   ioDeclarations.mDeclarationList ++= @DataTypeDeclarationAST (!isPredefined: true)
-  ioDeclarations.mDeclarationList ++= @f64TypeDeclarationAST (!isPredefined: true)
+  ioDeclarations.mDeclarationList ++= @F64TypeDeclarationAST (!isPredefined: true)
   ioDeclarations.mDeclarationList ++= @filewrapperTypeDeclarationAST (!isPredefined: true)
   ioDeclarations.mDeclarationList ++= @locationTypeDeclarationAST (!isPredefined: true)
   ioDeclarations.mDeclarationList ++= @s32TypeDeclarationAST (!isPredefined: true)
@@ -56,7 +56,7 @@ proc appendPredefinedTypesASTs (?!@galgasDeclarationAST ioDeclarations) {
   appendStructASTForTypeWithLocation (!?ioDeclarations.mDeclarationList, "bool")
   appendStructASTForTypeWithLocation (!?ioDeclarations.mDeclarationList, "bigint")
   appendStructASTForTypeWithLocation (!?ioDeclarations.mDeclarationList, "char")
-  appendStructASTForTypeWithLocation (!?ioDeclarations.mDeclarationList, "f64")
+  appendStructASTForTypeWithLocation (!?ioDeclarations.mDeclarationList, "F64")
   appendStructASTForTypeWithLocation (!?ioDeclarations.mDeclarationList, "s32")
   appendStructASTForTypeWithLocation (!?ioDeclarations.mDeclarationList, "s64")
   appendStructASTForTypeWithLocation (!?ioDeclarations.mDeclarationList, "u32")
@@ -87,7 +87,7 @@ private proc appendStructASTForTypeWithLocation (?![@semanticDeclarationAST] ioD
   propertyList ++= @(
     !mutability: .mutableProperty,
     !typeName: inElementTypeName.here,
-    !name: inElementTypeName.here,
+    !name: inElementTypeName.lowercased.here,
     .publicAccess,
     !hasSelector: false,
     !initialization: .none
@@ -102,7 +102,7 @@ private proc appendStructASTForTypeWithLocation (?![@semanticDeclarationAST] ioD
   )
   let type = @structDeclarationAST (
     !isPredefined: true,
-    @lstring ("l" + inElementTypeName, @location.here),
+    @lstring ("l" + inElementTypeName, .here),
     propertyList,
     !enumeratedElementTypeName: "",
     !comparison: .equatable,

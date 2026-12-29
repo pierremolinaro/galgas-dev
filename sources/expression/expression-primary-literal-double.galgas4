@@ -21,7 +21,7 @@
 //--------------------------------------------------------------------------------------------------
 
 final class @literalDoubleExpressionAST : @semanticExpressionAST {
-  private let @lf64 mValue
+  private let @lF64 mValue
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -34,7 +34,7 @@ syntax extension galgas4Syntax {
 
   rule <primary> (?!@galgasDeclarationAST _ioDeclarations,
                  !@semanticExpressionAST outExpression ) {
-    $literalDouble$ (?let @lf64 literalDouble)
+    $literalDouble$ (?let @lF64 literalDouble)
     outExpression = @literalDoubleExpressionAST (literalDouble)
   }
 
@@ -75,7 +75,7 @@ override proc @literalDoubleExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 final class @literalDoubleExpressionForGeneration : @semanticExpressionForGeneration {
-  private let @f64 mValue
+  private let @F64 mValue
 }
 
 //································································································
@@ -86,7 +86,7 @@ override proc @literalDoubleExpressionForGeneration.generateExpression
   ?!@u32 _ioTemporaryVariableIndex,
   ?!@StringSet _ioUnusedVariableCppNameSet,
   !@string outCppExpression ) {
-  outCppExpression = "GGS_f_36__34_ (" + self.mValue.string + ")"
+  outCppExpression = "GGS_F_36__34_ (" + self.mValue.string + ")"
 }
 
 

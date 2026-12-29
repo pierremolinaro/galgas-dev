@@ -11566,7 +11566,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i148_ (GGS_galgasDe
                                                                     GGS_semanticExpressionAST & outArgument_outExpression,
                                                                     Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
-  GGS_lf_36__34_ var_literalDouble_1898 = inCompiler->synthetizedAttribute_floatValue () ;
+  GGS_lF_36__34_ var_literalDouble_1898 = inCompiler->synthetizedAttribute_floatValue () ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_literalDouble COMMA_SOURCE_FILE ("expression-primary-literal-double.galgas4", 37)) ;
   outArgument_outExpression = GGS_literalDoubleExpressionAST::init_21_ (var_literalDouble_1898, inCompiler COMMA_HERE) ;
 }
