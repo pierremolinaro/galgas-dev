@@ -99,7 +99,7 @@ final class @DataTypeDeclarationAST : @semanticDeclarationAST {
     enterModifierWithInputArgument (
       !?setterMap,
       !?ioTypeMap,
-      !argTypeName: "u8",
+      !argTypeName: "U8",
       !argName: "inValue",
       !setterName: "appendU8",
       !compilerArg:true
@@ -214,7 +214,7 @@ final class @DataTypeDeclarationAST : @semanticDeclarationAST {
       !acceptSetters: true
     )
   //--- Enumeration
-    !?ioTypeMap.makeEntryFromString ("u8", ?let u8Type)
+    !?ioTypeMap.makeEntryFromString ("U8", ?let u8Type)
   //--- Enter type in type map
     let typeDefinition = @unifiedTypeDefinition (
       !typeName: data_type_name,
@@ -300,7 +300,7 @@ class UpEnumerator_Data final {
   public: void gotoNextObject (void) { mIndex += 1 ; }
 
 //--- Current element access
-  public: class GGS_u_38_ current (LOCATION_ARGS) const ;
+  public: class GGS_U_38_ current (LOCATION_ARGS) const ;
 
 //--- Private properties
   private: U8Data mArray ;
@@ -322,7 +322,7 @@ class DownEnumerator_Data final {
   public: void gotoNextObject (void) { mIndex -= 1 ; }
 
 //--- Current element access
-  public: class GGS_u_38_ current (LOCATION_ARGS) const ;
+  public: class GGS_U_38_ current (LOCATION_ARGS) const ;
 
 //--- Private properties
   private: U8Data mArray ;

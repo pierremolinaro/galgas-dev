@@ -237,10 +237,10 @@ private proc convertBigInt (?!@bool ioHandled,
                             ?!@semanticExpressionForGeneration ioExpression,
                             ?fromType: @unifiedTypeMapEntry inType) {
   if not ioHandled, let bigIntSource = ioExpression as? @literalBigIntExpressionForGeneration then
-    if "u8" == inType.definition.typeName then
+    if "U8" == inType.definition.typeName then
       let bigIntValue = bigIntSource.mValue
-      if (bigIntValue < 0) | (bigIntValue > @u8.max) then
-        error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an @u8"
+      if (bigIntValue < 0) | (bigIntValue > @U8.max) then
+        error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an @U8"
       end
       ioExpression = @literalU8ExpressionForGeneration (inType, ioExpression.mLocation, bigIntValue.u8)
       ioHandled = true

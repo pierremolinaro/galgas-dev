@@ -29,7 +29,7 @@ proc appendPredefinedTypesASTs (?!@galgasDeclarationAST ioDeclarations) {
   append_stringString_StructAST (!?ioDeclarations.mDeclarationList)
   appendPredefinedArrayTypeAST (!?ioDeclarations, "stringString")
 
-  ioDeclarations.mDeclarationList ++= @u8TypeDeclarationAST (!isPredefined: true)
+  ioDeclarations.mDeclarationList ++= @U8TypeDeclarationAST (!isPredefined: true)
 
   ioDeclarations.mDeclarationList ++= @u16TypeDeclarationAST (!isPredefined: true)
   ioDeclarations.mDeclarationList ++= @bigintTypeDeclarationAST (!isPredefined: true)

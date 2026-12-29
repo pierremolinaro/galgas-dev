@@ -671,10 +671,10 @@ class GGS_string final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//  @u8 type
+//  U8 type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_u_38_ final {
+class GGS_U_38_ final {
 //--------------------------------- Private data members
   private: bool mIsValid ;
   private: uint8_t mU8 ;
@@ -685,103 +685,103 @@ class GGS_u_38_ final {
   public: inline uint8_t u8 (void) const { return mU8 ; }
 
 //--------------------------------- Default constructor
-  public: GGS_u_38_ (void) ;
+  public: GGS_U_38_ (void) ;
 
 //--------------------------------- Native constructor
-  public: GGS_u_38_ (const uint8_t inValue) ;
-  public: GGS_u_38_ (const bool inValid, const uint8_t inValue) ;
+  public: GGS_U_38_ (const uint8_t inValue) ;
+  public: GGS_U_38_ (const bool inValid, const uint8_t inValue) ;
 //-- Start of type generic part
 
 //--------------------------------- Initializers
 //--------------------------------- GALGAS class functions
-  public: static class GGS_u_38_ class_func_max (LOCATION_ARGS) ;
+  public: static class GGS_U_38_ class_func_max (LOCATION_ARGS) ;
 
 //--------------------------------- << and >> shift operators
-  public: GGS_u_38_ left_shift_operation (const class GGS_u_33__32_ inShiftOperand,
+  public: GGS_U_38_ left_shift_operation (const class GGS_u_33__32_ inShiftOperand,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) const ;
 
-  public: GGS_u_38_ left_shift_operation (const class GGS_bigint inShiftOperand,
+  public: GGS_U_38_ left_shift_operation (const class GGS_bigint inShiftOperand,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) const ;
 
-  public: GGS_u_38_ right_shift_operation (const class GGS_u_33__32_ inShiftOperand,
+  public: GGS_U_38_ right_shift_operation (const class GGS_u_33__32_ inShiftOperand,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) const ;
 
-  public: GGS_u_38_ right_shift_operation (const class GGS_bigint inShiftOperand,
+  public: GGS_U_38_ right_shift_operation (const class GGS_bigint inShiftOperand,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- += operator
-  public: void plusAssignOperation (const GGS_u_38_ inOperand,
+  public: void plusAssignOperation (const GGS_U_38_ inOperand,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- -= operator
-  public: void minusAssignOperation (const GGS_u_38_ inOperand,
+  public: void minusAssignOperation (const GGS_U_38_ inOperand,
                                      Compiler * inCompiler
                                      COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- *= operator
-  public: void mulAssignOperation (const GGS_u_38_ inOperand,
+  public: void mulAssignOperation (const GGS_U_38_ inOperand,
                                    Compiler * inCompiler
                                    COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- /= operator
-  public: void divAssignOperation (const GGS_u_38_ inOperand,
+  public: void divAssignOperation (const GGS_U_38_ inOperand,
                                    Compiler * inCompiler
                                    COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- & operator
-  public: GGS_u_38_ operator_and (const GGS_u_38_ & inOperand
+  public: GGS_U_38_ operator_and (const GGS_U_38_ & inOperand
                                   COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- | operator
-  public: GGS_u_38_ operator_or (const GGS_u_38_ & inOperand
+  public: GGS_U_38_ operator_or (const GGS_U_38_ & inOperand
                                  COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- ^ operator
-  public: GGS_u_38_ operator_xor (const GGS_u_38_ & inOperand
+  public: GGS_U_38_ operator_xor (const GGS_U_38_ & inOperand
                                   COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- ~ operator
-  public: GGS_u_38_ operator_tilde (LOCATION_ARGS) const ;
+  public: GGS_U_38_ operator_tilde (LOCATION_ARGS) const ;
 
 //--------------------------------- + operator
-  public: GGS_u_38_ add_operation (const GGS_u_38_ & inOperand,
+  public: GGS_U_38_ add_operation (const GGS_U_38_ & inOperand,
                                    Compiler * inCompiler
                                    COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- &+ operator
-  public: GGS_u_38_ wrapping_add_operation (const GGS_u_38_ & inOperand) const ;
+  public: GGS_U_38_ wrapping_add_operation (const GGS_U_38_ & inOperand) const ;
 
 //--------------------------------- &- operator
-  public: GGS_u_38_ wrapping_subtract_operation (const GGS_u_38_ & inOperand) const ;
+  public: GGS_U_38_ wrapping_subtract_operation (const GGS_U_38_ & inOperand) const ;
 
 //--------------------------------- - operator
-  public: GGS_u_38_ subtract_operation (const GGS_u_38_ & inOperand,
+  public: GGS_U_38_ subtract_operation (const GGS_U_38_ & inOperand,
                                         Compiler * inCompiler
                                         COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- * operator
-  public: GGS_u_38_ multiply_operation (const GGS_u_38_ & inOperand,
+  public: GGS_U_38_ multiply_operation (const GGS_U_38_ & inOperand,
                                         Compiler * inCompiler
                                         COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- &* operator
-  public: GGS_u_38_ wrapping_multiply_operation (const GGS_u_38_ & inOperand) const ;
+  public: GGS_U_38_ wrapping_multiply_operation (const GGS_U_38_ & inOperand) const ;
 
 //--------------------------------- / operator
-  public: GGS_u_38_ divide_operation (const GGS_u_38_ & inOperand,
+  public: GGS_U_38_ divide_operation (const GGS_U_38_ & inOperand,
                                       Compiler * inCompiler
                                       COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- &/ operator
-  public: GGS_u_38_ wrapping_divide_operation (const GGS_u_38_ & inOperand) const ;
+  public: GGS_U_38_ wrapping_divide_operation (const GGS_U_38_ & inOperand) const ;
 
 //--------------------------------- mod operator
-  public: GGS_u_38_ modulo_operation (const GGS_u_38_ & inOperand,
+  public: GGS_U_38_ modulo_operation (const GGS_U_38_ & inOperand,
                                       Compiler * inCompiler
                                       COMMA_LOCATION_ARGS) const ;
 
@@ -789,7 +789,7 @@ class GGS_u_38_ final {
   public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_u_38_ & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_U_38_ & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -799,33 +799,33 @@ class GGS_u_38_ final {
 //--------------------------------- Getters
   public: class GGS_bigint getter_bigint (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_canAdd (const class GGS_u_38_ & constinOperand0
+  public: class GGS_bool getter_canAdd (const class GGS_U_38_ & constinOperand0
                                         COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_canDivide (const class GGS_u_38_ & constinOperand0
+  public: class GGS_bool getter_canDivide (const class GGS_U_38_ & constinOperand0
                                            COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_canMultiply (const class GGS_u_38_ & constinOperand0
+  public: class GGS_bool getter_canMultiply (const class GGS_U_38_ & constinOperand0
                                              COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_canSubstract (const class GGS_u_38_ & constinOperand0
+  public: class GGS_bool getter_canSubstract (const class GGS_U_38_ & constinOperand0
                                               COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_f_36__34_ getter_f_36__34_ (LOCATION_ARGS) const ;
 
   public: class GGS_string getter_hexString (LOCATION_ARGS) const ;
 
-  public: class GGS_u_38_ getter_lsbIndex (Compiler * inCompiler
+  public: class GGS_U_38_ getter_lsbIndex (Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_u_38_ getter_oneBitCount (LOCATION_ARGS) const ;
+  public: class GGS_U_38_ getter_oneBitCount (LOCATION_ARGS) const ;
 
   public: class GGS_s_33__32_ getter_s_33__32_ (Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_s_36__34_ getter_s_36__34_ (LOCATION_ARGS) const ;
 
-  public: class GGS_u_38_ getter_significantBitCount (LOCATION_ARGS) const ;
+  public: class GGS_U_38_ getter_significantBitCount (LOCATION_ARGS) const ;
 
   public: class GGS_string getter_string (LOCATION_ARGS) const ;
 
@@ -1222,7 +1222,7 @@ class GGS_bigint final {
   public: class GGS_u_36__34_ getter_u_36__34_ (Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_u_38_ getter_u_38_ (Compiler * inCompiler
+  public: class GGS_U_38_ getter_u_38_ (Compiler * inCompiler
                                         COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_string getter_xString (LOCATION_ARGS) const ;
@@ -1728,7 +1728,7 @@ class UpEnumerator_Data final {
   public: void gotoNextObject (void) { mIndex += 1 ; }
 
 //--- Current element access
-  public: class GGS_u_38_ current (LOCATION_ARGS) const ;
+  public: class GGS_U_38_ current (LOCATION_ARGS) const ;
 
 //--- Private properties
   private: U8Data mArray ;
@@ -1750,7 +1750,7 @@ class DownEnumerator_Data final {
   public: void gotoNextObject (void) { mIndex -= 1 ; }
 
 //--- Current element access
-  public: class GGS_u_38_ current (LOCATION_ARGS) const ;
+  public: class GGS_U_38_ current (LOCATION_ARGS) const ;
 
 //--- Private properties
   private: U8Data mArray ;
@@ -1812,7 +1812,7 @@ class GGS_Data final {
                                          Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) ;
 
-  public: void setter_appendU_38_ (class GGS_u_38_ constinArgument0,
+  public: void setter_appendU_38_ (class GGS_U_38_ constinArgument0,
                                    Compiler * inCompiler
                                    COMMA_LOCATION_ARGS) ;
 

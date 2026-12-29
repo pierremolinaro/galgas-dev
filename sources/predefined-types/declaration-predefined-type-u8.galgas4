@@ -4,11 +4,11 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-private let @lstring u8_type_name = "u8".nowhere
+private let @lstring u8_type_name = "U8".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
-final class @u8TypeDeclarationAST : @semanticDeclarationAST {
+final class @U8TypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -60,7 +60,7 @@ final class @u8TypeDeclarationAST : @semanticDeclarationAST {
       !?classFunctionMap,
       !?ioTypeMap,
       !name: "max",
-      !resultTypeName: "u8",
+      !resultTypeName: "U8",
       !hasLexiqueArg:false
     )
   //--- Features
@@ -113,21 +113,21 @@ final class @u8TypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"lsbIndex",
-      !returnedTypeName:"u8",
+      !returnedTypeName:"U8",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"significantBitCount",
-      !returnedTypeName:"u8",
+      !returnedTypeName:"U8",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"oneBitCount",
-      !returnedTypeName:"u8",
+      !returnedTypeName:"U8",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
@@ -154,28 +154,28 @@ final class @u8TypeDeclarationAST : @semanticDeclarationAST {
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
-      !getterName:"canAdd", "u8", "inOperand",
+      !getterName:"canAdd", "U8", "inOperand",
       !returnedTypeName:"bool",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
-      !getterName:"canSubstract", "u8", "inOperand",
+      !getterName:"canSubstract", "U8", "inOperand",
       !returnedTypeName:"bool",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
-      !getterName:"canMultiply", "u8", "inOperand",
+      !getterName:"canMultiply", "U8", "inOperand",
       !returnedTypeName:"bool",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
-      !getterName:"canDivide", "u8", "inOperand",
+      !getterName:"canDivide", "U8", "inOperand",
       !returnedTypeName:"bool",
       !hasCompilerArgument:false
     )
@@ -277,10 +277,10 @@ final class @u8TypeDeclarationAST : @semanticDeclarationAST {
 private func u8CppDeclarationString () -> @string {
     result = """
 //--------------------------------------------------------------------------------------------------
-//  @u8 type
+//  U8 type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_u_38_ final {
+class GGS_U_38_ final {
 //--------------------------------- Private data members
   private: bool mIsValid ;
   private: uint8_t mU8 ;
@@ -291,11 +291,11 @@ class GGS_u_38_ final {
   public: inline uint8_t u8 (void) const { return mU8 ; }
 
 //--------------------------------- Default constructor
-  public: GGS_u_38_ (void) ;
+  public: GGS_U_38_ (void) ;
 
 //--------------------------------- Native constructor
-  public: GGS_u_38_ (const uint8_t inValue) ;
-  public: GGS_u_38_ (const bool inValid, const uint8_t inValue) ;
+  public: GGS_U_38_ (const uint8_t inValue) ;
+  public: GGS_U_38_ (const bool inValid, const uint8_t inValue) ;
 
 """
   }

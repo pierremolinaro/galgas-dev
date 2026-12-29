@@ -115,7 +115,7 @@ GGS_string GGS_Data::getter_cStringRepresentation (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_Data::setter_appendU_38_ (GGS_u_38_ inByte,
+void GGS_Data::setter_appendU_38_ (GGS_U_38_ inByte,
                                    Compiler *
                                    COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid () && inByte.isValid ()) {
@@ -352,8 +352,8 @@ mIndex (0) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_38_ UpEnumerator_Data::current (LOCATION_ARGS) const {
-  return GGS_u_38_ (mArray (mIndex COMMA_THERE)) ;
+GGS_U_38_ UpEnumerator_Data::current (LOCATION_ARGS) const {
+  return GGS_U_38_ (mArray (mIndex COMMA_THERE)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -365,8 +365,8 @@ mIndex (inOperand.isValid () ? (inOperand.mData.count () - 1) : -1) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_38_ DownEnumerator_Data::current (LOCATION_ARGS) const {
-  return GGS_u_38_ (mArray (mIndex COMMA_THERE)) ;
+GGS_U_38_ DownEnumerator_Data::current (LOCATION_ARGS) const {
+  return GGS_U_38_ (mArray (mIndex COMMA_THERE)) ;
 }
 
 //--------------------------------------------------------------------------------------------------

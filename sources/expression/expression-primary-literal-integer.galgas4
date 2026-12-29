@@ -106,7 +106,7 @@ final class @literalU64ExpressionForGeneration : @semanticExpressionForGeneratio
 //--------------------------------------------------------------------------------------------------
 
 final class @literalU8ExpressionForGeneration : @semanticExpressionForGeneration {
-  private let @u8 mValue
+  private let @U8 mValue
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
@@ -115,7 +115,7 @@ final class @literalU8ExpressionForGeneration : @semanticExpressionForGeneration
                                     ?!@u32 _ioTemporaryVariableIndex,
                                     ?!@StringSet _ioUnusedVariableCppNameSet,
                                     !@string outCppExpression) {
-    outCppExpression = "GGS_u_38_ (" + self.mValue.string + ")"
+    outCppExpression = "GGS_U_38_ (" + self.mValue.string + ")"
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
