@@ -265,17 +265,17 @@ private proc convertBigInt (?!@bool ioHandled,
       end
       ioExpression = @literalS32ExpressionForGeneration (inType, ioExpression.mLocation, bigIntValue.s32)
       ioHandled = true
-    elsif "u64" == inType.definition.typeName then
+    elsif "U64" == inType.definition.typeName then
       let bigIntValue = bigIntSource.mValue
-      if (bigIntValue < 0) | (bigIntValue >= (1 << 64)) then
-        error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an @u64"
+      if (bigIntValue < 0) | (bigIntValue > @U64.max) then
+        error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an U64"
       end
       ioExpression = @literalU64ExpressionForGeneration (inType, ioExpression.mLocation, bigIntValue.u64)
       ioHandled = true
-    elsif "s64" == inType.definition.typeName then
+    elsif "S64" == inType.definition.typeName then
       let bigIntValue = bigIntSource.mValue
-      if (bigIntValue < -(1 << 63)) | (bigIntValue >= (1 << 63)) then
-        error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an @s64"
+      if (bigIntValue < @S64.min) | (bigIntValue > @S64.max) then
+        error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an S64"
       end
       ioExpression = @literalS64ExpressionForGeneration (inType, ioExpression.mLocation, bigIntValue.s64)
       ioHandled = true

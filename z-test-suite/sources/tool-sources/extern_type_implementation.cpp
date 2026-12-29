@@ -40,8 +40,8 @@ GGS_string GGS_complex::getter_description (UNUSED_LOCATION_ARGS) const {
 
 //----------------------------------------------------------------------------------------
 
-GGS_complex GGS_complex::init_21__21_ (const GGS_f_36__34_ & inReal,
-                                       const GGS_f_36__34_ & inImaginary,
+GGS_complex GGS_complex::init_21__21_ (const GGS_F_36__34_ & inReal,
+                                       const GGS_F_36__34_ & inImaginary,
                                        Compiler * /* inCompiler */
                                        COMMA_UNUSED_LOCATION_ARGS) {
   GGS_complex result ;
@@ -55,22 +55,22 @@ GGS_complex GGS_complex::init_21__21_ (const GGS_f_36__34_ & inReal,
 
 //----------------------------------------------------------------------------------------
 
-GGS_f_36__34_ GGS_complex::getter_real (Compiler * /* inCompiler */
+GGS_F_36__34_ GGS_complex::getter_real (Compiler * /* inCompiler */
                                      COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_f_36__34_ result ;
+  GGS_F_36__34_ result ;
   if (isValid ()) {
-    result = GGS_f_36__34_ (mReal) ;
+    result = GGS_F_36__34_ (mReal) ;
   }
   return result ;
 }
 
 //----------------------------------------------------------------------------------------
 
-GGS_f_36__34_ GGS_complex::getter_imaginary (Compiler * /* inCompiler */
+GGS_F_36__34_ GGS_complex::getter_imaginary (Compiler * /* inCompiler */
                                           COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_f_36__34_ result ;
+  GGS_F_36__34_ result ;
   if (isValid ()) {
-    result = GGS_f_36__34_ (mImaginary) ;
+    result = GGS_F_36__34_ (mImaginary) ;
   }
   return result ;
 }

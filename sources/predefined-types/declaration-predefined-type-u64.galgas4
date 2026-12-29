@@ -20,11 +20,11 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-private let @lstring u64_type_name = "u64".nowhere
+private let @lstring u64_type_name = "U64".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
-final class @u64TypeDeclarationAST : @semanticDeclarationAST {
+final class @U64TypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -76,7 +76,7 @@ final class @u64TypeDeclarationAST : @semanticDeclarationAST {
       !?classFunctionMap,
       !?ioTypeMap,
       !name:"max",
-      !resultTypeName:"u64",
+      !resultTypeName:"U64",
       !hasLexiqueArg:false
     )
     enterClassFunctionWithArgument (
@@ -85,7 +85,7 @@ final class @u64TypeDeclarationAST : @semanticDeclarationAST {
       !name:"uint64MaskWithCompressedBitString",
       !argTypeName:"string",
       !argName:"inBitString",
-      !resultTypeName:"u64",
+      !resultTypeName:"U64",
       !hasLexiqueArg:true
     )
     enterClassFunctionWithArgument (
@@ -94,7 +94,7 @@ final class @u64TypeDeclarationAST : @semanticDeclarationAST {
       !name:"uint64BaseValueWithCompressedBitString",
       !argTypeName:"string",
       !argName:"inBitString",
-      !resultTypeName:"u64",
+      !resultTypeName:"U64",
       !hasLexiqueArg:true
     )
     enterClassFunctionWithArgument (
@@ -103,7 +103,7 @@ final class @u64TypeDeclarationAST : @semanticDeclarationAST {
       !name:"uint64WithBitString",
       !argTypeName:"string",
       !argName:"inBitString",
-      !resultTypeName:"u64",
+      !resultTypeName:"U64",
       !hasLexiqueArg:true
     )
   //--- Features
@@ -141,7 +141,7 @@ final class @u64TypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"s64",
-      !returnedTypeName:"s64",
+      !returnedTypeName:"S64",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWithoutArgument (
@@ -195,28 +195,28 @@ final class @u64TypeDeclarationAST : @semanticDeclarationAST {
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
-      !getterName:"canAdd", "u64", "inOperand",
+      !getterName:"canAdd", "U64", "inOperand",
       !returnedTypeName:"bool",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
-      !getterName:"canSubstract", "u64", "inOperand",
+      !getterName:"canSubstract", "U64", "inOperand",
       !returnedTypeName:"bool",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
-      !getterName:"canMultiply", "u64", "inOperand",
+      !getterName:"canMultiply", "U64", "inOperand",
       !returnedTypeName:"bool",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
-      !getterName:"canDivide", "u64", "inOperand",
+      !getterName:"canDivide", "U64", "inOperand",
       !returnedTypeName:"bool",
       !hasCompilerArgument:false
     )
@@ -318,10 +318,10 @@ final class @u64TypeDeclarationAST : @semanticDeclarationAST {
 private func u64CppDeclarationString () -> @string {
     result = """
 //--------------------------------------------------------------------------------------------------
-//  @u64 type
+//  U64 type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_u_36__34_ final {
+class GGS_U_36__34_ final {
 //--------------------------------- Private data members
   private: bool mIsValid ;
   private: uint64_t mU64 ;
@@ -332,10 +332,10 @@ class GGS_u_36__34_ final {
   public: inline uint64_t u64 (void) const { return mU64 ; }
 
 //--------------------------------- Default constructor
-  public: GGS_u_36__34_ (void) ;
+  public: GGS_U_36__34_ (void) ;
 
 //--------------------------------- Native constructor
-  public: GGS_u_36__34_ (const uint64_t inValue) ;
+  public: GGS_U_36__34_ (const uint64_t inValue) ;
 
 """
   }

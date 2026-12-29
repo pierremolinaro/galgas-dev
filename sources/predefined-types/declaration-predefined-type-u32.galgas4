@@ -130,7 +130,7 @@ final class @u32TypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"s64",
-      !returnedTypeName:"s64",
+      !returnedTypeName:"S64",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
@@ -144,7 +144,7 @@ final class @u32TypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"u64",
-      !returnedTypeName:"u64",
+      !returnedTypeName:"U64",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (

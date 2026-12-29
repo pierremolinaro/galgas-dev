@@ -183,15 +183,15 @@ void routine_convertBigInt_26__26__3F_fromType (GGS_bool & ioArgument_ioHandled,
               if (GalgasBool::boolFalse == test_10) {
                 GalgasBool test_13 = GalgasBool::boolTrue ;
                 if (GalgasBool::boolTrue == test_13) {
-                  test_13 = GGS_bool (ComparisonKind::equal, GGS_string ("u64").objectCompare (extensionGetter_definition (constinArgument_inType, inCompiler COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 268)).readProperty_typeName ().readProperty_string ())).boolEnum () ;
+                  test_13 = GGS_bool (ComparisonKind::equal, GGS_string ("U64").objectCompare (extensionGetter_definition (constinArgument_inType, inCompiler COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 268)).readProperty_typeName ().readProperty_string ())).boolEnum () ;
                   if (GalgasBool::boolTrue == test_13) {
                     GGS_bigint var_bigIntValue_12039 = var_bigIntSource_10324.readProperty_mValue () ;
                     GalgasBool test_14 = GalgasBool::boolTrue ;
                     if (GalgasBool::boolTrue == test_14) {
-                      test_14 = GGS_bool (ComparisonKind::lowerThan, var_bigIntValue_12039.objectCompare (GGS_bigint::bigintFromU64 (0UL))).operator_or (GGS_bool (ComparisonKind::greaterOrEqual, var_bigIntValue_12039.objectCompare (GGS_bigint ("18446744073709551616", inCompiler  COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 270)))) COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 270)).boolEnum () ;
+                      test_14 = GGS_bool (ComparisonKind::lowerThan, var_bigIntValue_12039.objectCompare (GGS_bigint::bigintFromU64 (0UL))).operator_or (GGS_bool (ComparisonKind::greaterThan, var_bigIntValue_12039.objectCompare (GGS_U_36__34_::class_func_max (SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 270)).getter_bigint (SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 270)))) COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 270)).boolEnum () ;
                       if (GalgasBool::boolTrue == test_14) {
                         GenericArray <FixItDescription> fixItArray15 ;
-                        inCompiler->emitSemanticError (ioArgument_ioExpression.readProperty_mLocation (), GGS_string ("literal value (").add_operation (var_bigIntValue_12039.getter_string (SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 271)), inCompiler COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 271)).add_operation (GGS_string (") does not fit in an @u64"), inCompiler COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 271)), fixItArray15  COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 271)) ;
+                        inCompiler->emitSemanticError (ioArgument_ioExpression.readProperty_mLocation (), GGS_string ("literal value (").add_operation (var_bigIntValue_12039.getter_string (SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 271)), inCompiler COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 271)).add_operation (GGS_string (") does not fit in an U64"), inCompiler COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 271)), fixItArray15  COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 271)) ;
                       }
                     }
                     ioArgument_ioExpression = GGS_literalU_36__34_ExpressionForGeneration::init_21__21__21_ (constinArgument_inType, ioArgument_ioExpression.readProperty_mLocation (), var_bigIntValue_12039.getter_u_36__34_ (inCompiler COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 273)), inCompiler COMMA_HERE) ;
@@ -201,18 +201,18 @@ void routine_convertBigInt_26__26__3F_fromType (GGS_bool & ioArgument_ioHandled,
                 if (GalgasBool::boolFalse == test_13) {
                   GalgasBool test_16 = GalgasBool::boolTrue ;
                   if (GalgasBool::boolTrue == test_16) {
-                    test_16 = GGS_bool (ComparisonKind::equal, GGS_string ("s64").objectCompare (extensionGetter_definition (constinArgument_inType, inCompiler COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 275)).readProperty_typeName ().readProperty_string ())).boolEnum () ;
+                    test_16 = GGS_bool (ComparisonKind::equal, GGS_string ("S64").objectCompare (extensionGetter_definition (constinArgument_inType, inCompiler COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 275)).readProperty_typeName ().readProperty_string ())).boolEnum () ;
                     if (GalgasBool::boolTrue == test_16) {
-                      GGS_bigint var_bigIntValue_12435 = var_bigIntSource_10324.readProperty_mValue () ;
+                      GGS_bigint var_bigIntValue_12432 = var_bigIntSource_10324.readProperty_mValue () ;
                       GalgasBool test_17 = GalgasBool::boolTrue ;
                       if (GalgasBool::boolTrue == test_17) {
-                        test_17 = GGS_bool (ComparisonKind::lowerThan, var_bigIntValue_12435.objectCompare (GGS_bigint::bigintS64Min ())).operator_or (GGS_bool (ComparisonKind::greaterOrEqual, var_bigIntValue_12435.objectCompare (GGS_bigint::bigintFromU64 (9223372036854775808UL))) COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 277)).boolEnum () ;
+                        test_17 = GGS_bool (ComparisonKind::lowerThan, var_bigIntValue_12432.objectCompare (GGS_S_36__34_::class_func_min (SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 277)).getter_bigint (SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 277)))).operator_or (GGS_bool (ComparisonKind::greaterThan, var_bigIntValue_12432.objectCompare (GGS_S_36__34_::class_func_max (SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 277)).getter_bigint (SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 277)))) COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 277)).boolEnum () ;
                         if (GalgasBool::boolTrue == test_17) {
                           GenericArray <FixItDescription> fixItArray18 ;
-                          inCompiler->emitSemanticError (ioArgument_ioExpression.readProperty_mLocation (), GGS_string ("literal value (").add_operation (var_bigIntValue_12435.getter_string (SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 278)), inCompiler COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 278)).add_operation (GGS_string (") does not fit in an @s64"), inCompiler COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 278)), fixItArray18  COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 278)) ;
+                          inCompiler->emitSemanticError (ioArgument_ioExpression.readProperty_mLocation (), GGS_string ("literal value (").add_operation (var_bigIntValue_12432.getter_string (SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 278)), inCompiler COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 278)).add_operation (GGS_string (") does not fit in an S64"), inCompiler COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 278)), fixItArray18  COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 278)) ;
                         }
                       }
-                      ioArgument_ioExpression = GGS_literalS_36__34_ExpressionForGeneration::init_21__21__21_ (constinArgument_inType, ioArgument_ioExpression.readProperty_mLocation (), var_bigIntValue_12435.getter_s_36__34_ (inCompiler COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 280)), inCompiler COMMA_HERE) ;
+                      ioArgument_ioExpression = GGS_literalS_36__34_ExpressionForGeneration::init_21__21__21_ (constinArgument_inType, ioArgument_ioExpression.readProperty_mLocation (), var_bigIntValue_12432.getter_s_36__34_ (inCompiler COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 280)), inCompiler COMMA_HERE) ;
                       ioArgument_ioHandled = GGS_bool (true) ;
                     }
                   }
@@ -2378,13 +2378,13 @@ static GGS_lexicalTypeMap onceFunction_gLexicalTypeMap (Compiler * inCompiler
   result.setter_insertKey (GGS_string ("u32").getter_nowhere (SOURCE_FILE ("lexiqueTypesForAST.galgas4", 167)), GGS_lexicalTypeEnum::class_func_lexicalType_5F_u_33__32_ (SOURCE_FILE ("lexiqueTypesForAST.galgas4", 167)), inCompiler COMMA_SOURCE_FILE ("lexiqueTypesForAST.galgas4", 167)) ;
   }
   {
-  result.setter_insertKey (GGS_string ("u64").getter_nowhere (SOURCE_FILE ("lexiqueTypesForAST.galgas4", 168)), GGS_lexicalTypeEnum::class_func_lexicalType_5F_u_36__34_ (SOURCE_FILE ("lexiqueTypesForAST.galgas4", 168)), inCompiler COMMA_SOURCE_FILE ("lexiqueTypesForAST.galgas4", 168)) ;
+  result.setter_insertKey (GGS_string ("U64").getter_nowhere (SOURCE_FILE ("lexiqueTypesForAST.galgas4", 168)), GGS_lexicalTypeEnum::class_func_lexicalType_5F_u_36__34_ (SOURCE_FILE ("lexiqueTypesForAST.galgas4", 168)), inCompiler COMMA_SOURCE_FILE ("lexiqueTypesForAST.galgas4", 168)) ;
   }
   {
   result.setter_insertKey (GGS_string ("S32").getter_nowhere (SOURCE_FILE ("lexiqueTypesForAST.galgas4", 169)), GGS_lexicalTypeEnum::class_func_lexicalType_5F_s_33__32_ (SOURCE_FILE ("lexiqueTypesForAST.galgas4", 169)), inCompiler COMMA_SOURCE_FILE ("lexiqueTypesForAST.galgas4", 169)) ;
   }
   {
-  result.setter_insertKey (GGS_string ("s64").getter_nowhere (SOURCE_FILE ("lexiqueTypesForAST.galgas4", 170)), GGS_lexicalTypeEnum::class_func_lexicalType_5F_s_36__34_ (SOURCE_FILE ("lexiqueTypesForAST.galgas4", 170)), inCompiler COMMA_SOURCE_FILE ("lexiqueTypesForAST.galgas4", 170)) ;
+  result.setter_insertKey (GGS_string ("S64").getter_nowhere (SOURCE_FILE ("lexiqueTypesForAST.galgas4", 170)), GGS_lexicalTypeEnum::class_func_lexicalType_5F_s_36__34_ (SOURCE_FILE ("lexiqueTypesForAST.galgas4", 170)), inCompiler COMMA_SOURCE_FILE ("lexiqueTypesForAST.galgas4", 170)) ;
   }
   {
   result.setter_insertKey (GGS_string ("F64").getter_nowhere (SOURCE_FILE ("lexiqueTypesForAST.galgas4", 171)), GGS_lexicalTypeEnum::class_func_lexicalType_5F_f_36__34_ (SOURCE_FILE ("lexiqueTypesForAST.galgas4", 171)), inCompiler COMMA_SOURCE_FILE ("lexiqueTypesForAST.galgas4", 171)) ;
@@ -7563,7 +7563,7 @@ void cPtr_literalU_36__34_ExpressionForGeneration::method_generateExpression (GG
                                                                               Compiler * inCompiler
                                                                               COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_literalU_36__34_ExpressionForGeneration temp_0 = this ;
-  outArgument_outCppExpression = GGS_string ("GGS_u_36__34_ (uint64_t (").add_operation (temp_0.readProperty_mValue ().getter_string (SOURCE_FILE ("expression-primary-literal-integer.galgas4", 99)), inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-integer.galgas4", 99)).add_operation (GGS_string ("ULL))"), inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-integer.galgas4", 99)) ;
+  outArgument_outCppExpression = GGS_string ("GGS_U_36__34_ (uint64_t (").add_operation (temp_0.readProperty_mValue ().getter_string (SOURCE_FILE ("expression-primary-literal-integer.galgas4", 99)), inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-integer.galgas4", 99)).add_operation (GGS_string ("ULL))"), inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-integer.galgas4", 99)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7623,7 +7623,7 @@ void cPtr_literalS_36__34_ExpressionForGeneration::method_generateExpression (GG
                                                                               Compiler * inCompiler
                                                                               COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_literalS_36__34_ExpressionForGeneration temp_0 = this ;
-  outArgument_outCppExpression = GGS_string ("GGS_s_36__34_ (int64_t (").add_operation (temp_0.readProperty_mValue ().getter_string (SOURCE_FILE ("expression-primary-literal-integer.galgas4", 175)), inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-integer.galgas4", 175)).add_operation (GGS_string ("LL))"), inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-integer.galgas4", 175)) ;
+  outArgument_outCppExpression = GGS_string ("GGS_S_36__34_ (int64_t (").add_operation (temp_0.readProperty_mValue ().getter_string (SOURCE_FILE ("expression-primary-literal-integer.galgas4", 175)), inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-integer.galgas4", 175)).add_operation (GGS_string ("LL))"), inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-integer.galgas4", 175)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7643,7 +7643,7 @@ void cPtr_literalBigIntExpressionForGeneration::method_generateExpression (GGS_s
     test_0 = GGS_bool (ComparisonKind::greaterOrEqual, temp_1.readProperty_mValue ().objectCompare (GGS_bigint::bigintFromU64 (0UL))).boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
       const GGS_literalBigIntExpressionForGeneration temp_2 = this ;
-      test_0 = GGS_bool (ComparisonKind::lowerOrEqual, temp_2.readProperty_mValue ().objectCompare (GGS_u_36__34_::class_func_max (SOURCE_FILE ("expression-primary-literal-integer.galgas4", 194)).getter_bigint (SOURCE_FILE ("expression-primary-literal-integer.galgas4", 194)))).boolEnum () ;
+      test_0 = GGS_bool (ComparisonKind::lowerOrEqual, temp_2.readProperty_mValue ().objectCompare (GGS_U_36__34_::class_func_max (SOURCE_FILE ("expression-primary-literal-integer.galgas4", 194)).getter_bigint (SOURCE_FILE ("expression-primary-literal-integer.galgas4", 194)))).boolEnum () ;
       if (GalgasBool::boolTrue == test_0) {
         const GGS_literalBigIntExpressionForGeneration temp_3 = this ;
         outArgument_outCppExpression = GGS_string ("GGS_bigint::bigintFromU64 (").add_operation (temp_3.readProperty_mValue ().getter_string (SOURCE_FILE ("expression-primary-literal-integer.galgas4", 195)), inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-integer.galgas4", 195)).add_operation (GGS_string ("UL)"), inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-integer.galgas4", 195)) ;
@@ -7654,7 +7654,7 @@ void cPtr_literalBigIntExpressionForGeneration::method_generateExpression (GGS_s
     GalgasBool test_4 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_4) {
       const GGS_literalBigIntExpressionForGeneration temp_5 = this ;
-      test_4 = GGS_bool (ComparisonKind::equal, temp_5.readProperty_mValue ().objectCompare (GGS_s_36__34_::class_func_min (SOURCE_FILE ("expression-primary-literal-integer.galgas4", 196)).getter_bigint (SOURCE_FILE ("expression-primary-literal-integer.galgas4", 196)))).boolEnum () ;
+      test_4 = GGS_bool (ComparisonKind::equal, temp_5.readProperty_mValue ().objectCompare (GGS_S_36__34_::class_func_min (SOURCE_FILE ("expression-primary-literal-integer.galgas4", 196)).getter_bigint (SOURCE_FILE ("expression-primary-literal-integer.galgas4", 196)))).boolEnum () ;
       if (GalgasBool::boolTrue == test_4) {
         outArgument_outCppExpression = GGS_string ("GGS_bigint::bigintS64Min ()") ;
       }
@@ -7663,10 +7663,10 @@ void cPtr_literalBigIntExpressionForGeneration::method_generateExpression (GGS_s
       GalgasBool test_6 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_6) {
         const GGS_literalBigIntExpressionForGeneration temp_7 = this ;
-        test_6 = GGS_bool (ComparisonKind::greaterThan, temp_7.readProperty_mValue ().objectCompare (GGS_s_36__34_::class_func_min (SOURCE_FILE ("expression-primary-literal-integer.galgas4", 198)).getter_bigint (SOURCE_FILE ("expression-primary-literal-integer.galgas4", 198)))).boolEnum () ;
+        test_6 = GGS_bool (ComparisonKind::greaterThan, temp_7.readProperty_mValue ().objectCompare (GGS_S_36__34_::class_func_min (SOURCE_FILE ("expression-primary-literal-integer.galgas4", 198)).getter_bigint (SOURCE_FILE ("expression-primary-literal-integer.galgas4", 198)))).boolEnum () ;
         if (GalgasBool::boolTrue == test_6) {
           const GGS_literalBigIntExpressionForGeneration temp_8 = this ;
-          test_6 = GGS_bool (ComparisonKind::lowerOrEqual, temp_8.readProperty_mValue ().objectCompare (GGS_s_36__34_::class_func_max (SOURCE_FILE ("expression-primary-literal-integer.galgas4", 198)).getter_bigint (SOURCE_FILE ("expression-primary-literal-integer.galgas4", 198)))).boolEnum () ;
+          test_6 = GGS_bool (ComparisonKind::lowerOrEqual, temp_8.readProperty_mValue ().objectCompare (GGS_S_36__34_::class_func_max (SOURCE_FILE ("expression-primary-literal-integer.galgas4", 198)).getter_bigint (SOURCE_FILE ("expression-primary-literal-integer.galgas4", 198)))).boolEnum () ;
           if (GalgasBool::boolTrue == test_6) {
             const GGS_literalBigIntExpressionForGeneration temp_9 = this ;
             outArgument_outCppExpression = GGS_string ("GGS_bigint::bigintFromS64 (").add_operation (temp_9.readProperty_mValue ().getter_string (SOURCE_FILE ("expression-primary-literal-integer.galgas4", 199)), inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-integer.galgas4", 199)).add_operation (GGS_string ("L)"), inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-integer.galgas4", 199)) ;

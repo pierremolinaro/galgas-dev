@@ -10,7 +10,7 @@ proc testsuite_type_categories() {
   !?aList.append (4)
   print ("Sum 1 + 2 + 3 + 4 = ") ; println (aList.sum.description)
   print ("Hello !") ; println (@lstring ("Hello", .here).op.description)
-  let @u64 v
+  let @U64 v
   let cst = 7
   cst.u64.square (?v)
   println (v.description)
@@ -25,12 +25,12 @@ proc testsuite_type_categories() {
   println (ls.description)
   !?aList.appendSquare (9)
   println (aList.description)
-  var aList64 = [@u64] [7]
+  var aList64 = [@U64] [7]
   !?aList64.prependSquare (5)
 }
 
 //---------- Extension readers
-func @u64.square() -> @u64 {
+func @U64.square() -> @U64 {
   result = self * self
 }
 
@@ -46,7 +46,7 @@ func @lstring.op() -> @string {
 }
 
 //----------- Extension methods
-proc @u64.square (!@u64 outResult) {
+proc @U64.square (!@U64 outResult) {
   outResult = self * self
 }
 
@@ -70,7 +70,7 @@ mutating proc [@u32].appendSquare (@u32 inValue) {
   !?self.append (inValue * inValue)
 }
 
-mutating proc [@u64].prependSquare (let @u64 inValue) {
+mutating proc [@U64].prependSquare (let @U64 inValue) {
   !?self.insert (inValue.square, !at: 0)
 }
 
@@ -80,7 +80,7 @@ mutating proc @string.concatList (let [@string] inList) {
   end
 }
 
-mutating proc @u64.increment() {
+mutating proc @U64.increment() {
   self += 1
 }
 

@@ -40,9 +40,9 @@ enum @lexicalTypeEnum #equatable {
       case lexicalType_string : result = "string"
       case lexicalType_char   : result = "char"
       case lexicalType_u32    : result = "u32"
-      case lexicalType_u64    : result = "u64"
+      case lexicalType_u64    : result = "U64"
       case lexicalType_s32    : result = "S32"
-      case lexicalType_s64    : result = "s64"
+      case lexicalType_s64    : result = "S64"
       case lexicalType_f64    : result = "F64"
       case lexicalType_bigint : result = "bigint"
     end

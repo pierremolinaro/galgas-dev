@@ -22,11 +22,11 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-private let @lstring s64_type_name = "s64".nowhere
+private let @lstring s64_type_name = "S64".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
-final class @s64TypeDeclarationAST : @semanticDeclarationAST {
+final class @S64TypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -78,14 +78,14 @@ final class @s64TypeDeclarationAST : @semanticDeclarationAST {
       !?classFunctionMap,
       !?ioTypeMap,
       !name:"max",
-      !resultTypeName:"s64",
+      !resultTypeName:"S64",
       !hasLexiqueArg:false
     )
     enterClassFunctionWithoutArgument (
       !?classFunctionMap,
       !?ioTypeMap,
       !name:"min",
-      !resultTypeName:"s64",
+      !resultTypeName:"S64",
       !hasLexiqueArg:false
     )
   //--- Features
@@ -111,7 +111,7 @@ final class @s64TypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"u64",
-      !returnedTypeName:"u64",
+      !returnedTypeName:"U64",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWithoutArgument (
@@ -171,28 +171,28 @@ final class @s64TypeDeclarationAST : @semanticDeclarationAST {
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
-      !getterName:"canAdd", "s64", "inOperand",
+      !getterName:"canAdd", "S64", "inOperand",
       !returnedTypeName:"bool",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
-      !getterName:"canSubstract", "s64", "inOperand",
+      !getterName:"canSubstract", "S64", "inOperand",
       !returnedTypeName:"bool",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
-      !getterName:"canMultiply", "s64", "inOperand",
+      !getterName:"canMultiply", "S64", "inOperand",
       !returnedTypeName:"bool",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
-      !getterName:"canDivide", "s64", "inOperand",
+      !getterName:"canDivide", "S64", "inOperand",
       !returnedTypeName:"bool",
       !hasCompilerArgument:false
     )
@@ -294,10 +294,10 @@ final class @s64TypeDeclarationAST : @semanticDeclarationAST {
 private func s64CppDeclarationString () -> @string {
     result = """
 //--------------------------------------------------------------------------------------------------
-//   @s64 type
+//   S64 type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_s_36__34_ final {
+class GGS_S_36__34_ final {
 //--------------------------------- Private data members
   private: bool mIsValid ;
   private: int64_t mS64 ;
@@ -308,10 +308,10 @@ class GGS_s_36__34_ final {
   public: inline int64_t s64 (void) const { return mS64 ; }
 
 //--------------------------------- Default constructor
-  public: GGS_s_36__34_ (void) ;
+  public: GGS_S_36__34_ (void) ;
 
 //--------------------------------- Native constructor
-  public: GGS_s_36__34_ (const int64_t inValue) ;
+  public: GGS_S_36__34_ (const int64_t inValue) ;
 
 """
   }

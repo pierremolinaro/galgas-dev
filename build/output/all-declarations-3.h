@@ -8162,15 +8162,15 @@ class cPtr_buildOptionStringTypeForGeneration : public cPtr_semanticTypeForGener
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @u_36__34_TypeDeclarationAST reference class
+// Phase 1: @U_36__34_TypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_u_36__34_TypeDeclarationAST : public GGS_semanticDeclarationAST {
+class GGS_U_36__34_TypeDeclarationAST : public GGS_semanticDeclarationAST {
 //--------------------------------- Default constructor
-  public: GGS_u_36__34_TypeDeclarationAST (void) ;
+  public: GGS_U_36__34_TypeDeclarationAST (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_u_36__34_TypeDeclarationAST (const class cPtr_u_36__34_TypeDeclarationAST * inSourcePtr) ;
+  public: GGS_U_36__34_TypeDeclarationAST (const class cPtr_U_36__34_TypeDeclarationAST * inSourcePtr) ;
 
 //--------------------------------- Property access
 
@@ -8178,12 +8178,12 @@ class GGS_u_36__34_TypeDeclarationAST : public GGS_semanticDeclarationAST {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_u_36__34_TypeDeclarationAST init_21_isPredefined (const class GGS_bool & inOperand0,
+  public: static GGS_U_36__34_TypeDeclarationAST init_21_isPredefined (const class GGS_bool & inOperand0,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_u_36__34_TypeDeclarationAST & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_U_36__34_TypeDeclarationAST & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -8200,13 +8200,13 @@ class GGS_u_36__34_TypeDeclarationAST : public GGS_semanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @u64TypeDeclarationAST class
+// Phase 2: pointer class for @U64TypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_u_36__34_TypeDeclarationAST : public cPtr_semanticDeclarationAST {
+class cPtr_U_36__34_TypeDeclarationAST : public cPtr_semanticDeclarationAST {
 
 //--------------------------------- Initializers
-  public: void u_36__34_TypeDeclarationAST_init_21_isPredefined (const class GGS_bool & inOperand0,
+  public: void U_36__34_TypeDeclarationAST_init_21_isPredefined (const class GGS_bool & inOperand0,
                                                                  Compiler * inCompiler) ;
 
 
@@ -8252,10 +8252,10 @@ class cPtr_u_36__34_TypeDeclarationAST : public cPtr_semanticDeclarationAST {
 
 
 //--- Default constructor
-  public: cPtr_u_36__34_TypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_U_36__34_TypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_u_36__34_TypeDeclarationAST (const GGS_bool & in_isPredefined,
+  public: cPtr_U_36__34_TypeDeclarationAST (const GGS_bool & in_isPredefined,
                                             Compiler * inCompiler
                                             COMMA_LOCATION_ARGS) ;
 
@@ -8263,7 +8263,7 @@ class cPtr_u_36__34_TypeDeclarationAST : public cPtr_semanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@u64TypeDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@U64TypeDeclarationAST" ; }
 
 
 
@@ -8815,15 +8815,15 @@ class cPtr_F_36__34_TypeDeclarationAST : public cPtr_semanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @s_36__34_TypeDeclarationAST reference class
+// Phase 1: @S_36__34_TypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_s_36__34_TypeDeclarationAST : public GGS_semanticDeclarationAST {
+class GGS_S_36__34_TypeDeclarationAST : public GGS_semanticDeclarationAST {
 //--------------------------------- Default constructor
-  public: GGS_s_36__34_TypeDeclarationAST (void) ;
+  public: GGS_S_36__34_TypeDeclarationAST (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_s_36__34_TypeDeclarationAST (const class cPtr_s_36__34_TypeDeclarationAST * inSourcePtr) ;
+  public: GGS_S_36__34_TypeDeclarationAST (const class cPtr_S_36__34_TypeDeclarationAST * inSourcePtr) ;
 
 //--------------------------------- Property access
 
@@ -8831,12 +8831,12 @@ class GGS_s_36__34_TypeDeclarationAST : public GGS_semanticDeclarationAST {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_s_36__34_TypeDeclarationAST init_21_isPredefined (const class GGS_bool & inOperand0,
+  public: static GGS_S_36__34_TypeDeclarationAST init_21_isPredefined (const class GGS_bool & inOperand0,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_s_36__34_TypeDeclarationAST & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_S_36__34_TypeDeclarationAST & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -8853,13 +8853,13 @@ class GGS_s_36__34_TypeDeclarationAST : public GGS_semanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @s64TypeDeclarationAST class
+// Phase 2: pointer class for @S64TypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_s_36__34_TypeDeclarationAST : public cPtr_semanticDeclarationAST {
+class cPtr_S_36__34_TypeDeclarationAST : public cPtr_semanticDeclarationAST {
 
 //--------------------------------- Initializers
-  public: void s_36__34_TypeDeclarationAST_init_21_isPredefined (const class GGS_bool & inOperand0,
+  public: void S_36__34_TypeDeclarationAST_init_21_isPredefined (const class GGS_bool & inOperand0,
                                                                  Compiler * inCompiler) ;
 
 
@@ -8905,10 +8905,10 @@ class cPtr_s_36__34_TypeDeclarationAST : public cPtr_semanticDeclarationAST {
 
 
 //--- Default constructor
-  public: cPtr_s_36__34_TypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_S_36__34_TypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_s_36__34_TypeDeclarationAST (const GGS_bool & in_isPredefined,
+  public: cPtr_S_36__34_TypeDeclarationAST (const GGS_bool & in_isPredefined,
                                             Compiler * inCompiler
                                             COMMA_LOCATION_ARGS) ;
 
@@ -8916,7 +8916,7 @@ class cPtr_s_36__34_TypeDeclarationAST : public cPtr_semanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@s64TypeDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@S64TypeDeclarationAST" ; }
 
 
 

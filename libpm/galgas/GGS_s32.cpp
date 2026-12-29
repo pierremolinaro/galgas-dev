@@ -65,14 +65,14 @@ GGS_u_33__32_ GGS_S_33__32_::getter_u_33__32_ (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_36__34_ GGS_S_33__32_::getter_u_36__34_ (Compiler * inCompiler
+GGS_U_36__34_ GGS_S_33__32_::getter_u_36__34_ (Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const {
-  GGS_u_36__34_ result ;
+  GGS_U_36__34_ result ;
   if (isValid ()) {
     if (mS32 < 0) {
       inCompiler->onTheFlyRunTimeError ("cannot convert a negative @s32 into unsigned value" COMMA_THERE) ;
     }else{
-      result = GGS_u_36__34_ ((uint64_t) mS32) ;
+      result = GGS_U_36__34_ ((uint64_t) mS32) ;
     }
   }
   return result ;
@@ -80,10 +80,10 @@ GGS_u_36__34_ GGS_S_33__32_::getter_u_36__34_ (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_s_36__34_ GGS_S_33__32_::getter_s_36__34_ (UNUSED_LOCATION_ARGS) const {
-  GGS_s_36__34_ result ;
+GGS_S_36__34_ GGS_S_33__32_::getter_s_36__34_ (UNUSED_LOCATION_ARGS) const {
+  GGS_S_36__34_ result ;
   if (isValid ()) {
-    result = GGS_s_36__34_ (mS32) ;
+    result = GGS_S_36__34_ (mS32) ;
   }
   return result ;
 }

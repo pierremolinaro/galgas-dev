@@ -92,7 +92,7 @@ final class @F64TypeDeclarationAST : @semanticDeclarationAST {
       !?classFunctionMap,
       !?ioTypeMap,
       !name:"doubleWithBinaryImage",
-      !argTypeName:"u64",
+      !argTypeName:"U64",
       !argName:"inBinaryImage",
       !resultTypeName: "F64",
       !hasLexiqueArg:false
@@ -124,14 +124,14 @@ final class @F64TypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"u64",
-      !returnedTypeName:"u64",
+      !returnedTypeName:"U64",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"s64",
-      !returnedTypeName:"s64",
+      !returnedTypeName:"S64",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWithoutArgument (
@@ -222,7 +222,7 @@ final class @F64TypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"binaryImage",
-      !returnedTypeName:"u64",
+      !returnedTypeName:"U64",
       !hasCompilerArgument:false
     )
   //--- Class Method map

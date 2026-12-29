@@ -176,7 +176,6 @@ proc compileProgramComponentGalgas3 (?![@lstring] ioUsefulnessRootEntities,
     beforeAfterRulesString += code
   end
   for prgmRule in buildRuleGenerationArray do
-    println ("Grammar '" + prgmRule.mGrammarName + "'")
     inclusionSet ++= "grammar-" + prgmRule.mGrammarName.fileNameRepresentation
     inclusionSet ++= "proc-" + prgmRule.mRoutineMangledName.fileNameRepresentation
     for argument in prgmRule.mStartSymbolFormalArguments do

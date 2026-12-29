@@ -198,7 +198,7 @@ final class @BinarySetTypeDeclarationAST : @semanticDeclarationAST {
       !argTypeName2:"u32",
       !argName2:"inBitCount",
       !label3: "constant",
-      !argTypeName3:"u64",
+      !argTypeName3:"U64",
       !argName3:"inConstant",
       !resultTypeName:"BinarySet",
       !hasLexiqueArg:true
@@ -214,7 +214,7 @@ final class @BinarySetTypeDeclarationAST : @semanticDeclarationAST {
       !argTypeName2:"u32",
       !argName2:"inBitCount",
       !label3: "constant",
-      !argTypeName3:"u64",
+      !argTypeName3:"U64",
       !argName3:"inConstant",
       !resultTypeName:"BinarySet",
       !hasLexiqueArg:true
@@ -230,7 +230,7 @@ final class @BinarySetTypeDeclarationAST : @semanticDeclarationAST {
       !argTypeName2:"u32",
       !argName2:"inBitCount",
       !label3: "constant",
-      !argTypeName3:"u64",
+      !argTypeName3:"U64",
       !argName3:"inConstant",
       !resultTypeName:"BinarySet",
       !hasLexiqueArg:true
@@ -246,7 +246,7 @@ final class @BinarySetTypeDeclarationAST : @semanticDeclarationAST {
       !argTypeName2:"u32",
       !argName2:"inBitCount",
       !label3: "constant",
-      !argTypeName3:"u64",
+      !argTypeName3:"U64",
       !argName3:"inConstant",
       !resultTypeName:"BinarySet",
       !hasLexiqueArg:true
@@ -262,7 +262,7 @@ final class @BinarySetTypeDeclarationAST : @semanticDeclarationAST {
       !argTypeName2:"u32",
       !argName2:"inBitCount",
       !label3: "constant",
-      !argTypeName3:"u64",
+      !argTypeName3:"U64",
       !argName3:"inConstant",
       !resultTypeName:"BinarySet",
       !hasLexiqueArg:true
@@ -278,7 +278,7 @@ final class @BinarySetTypeDeclarationAST : @semanticDeclarationAST {
       !argTypeName2:"u32",
       !argName2:"inBitCount",
       !label3: "constant",
-      !argTypeName3:"u64",
+      !argTypeName3:"U64",
       !argName3:"inConstant",
       !resultTypeName:"BinarySet",
       !hasLexiqueArg:true
@@ -296,7 +296,7 @@ final class @BinarySetTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"nodeCount",
-      !returnedTypeName:"u64",
+      !returnedTypeName:"U64",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
@@ -389,7 +389,7 @@ final class @BinarySetTypeDeclarationAST : @semanticDeclarationAST {
       !getterName:"valueCount",
       "u32",
       "inBitCount",
-      !returnedTypeName:"u64",
+      !returnedTypeName:"U64",
       !hasCompilerArgument:true
     )
    enterBaseFinalGetterWithArgument (
@@ -405,14 +405,14 @@ final class @BinarySetTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"compressedValueCount",
-      !returnedTypeName:"u64",
+      !returnedTypeName:"U64",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"uint64ValueList", "u32", "inBitCount",
-      !returnedTypeName:"[u64]",
+      !returnedTypeName:"[U64]",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
@@ -565,7 +565,7 @@ final class @BinarySetTypeDeclarationAST : @semanticDeclarationAST {
     enterBaseFinalGetterWith3Arguments (
       !?getterMap,
       !?ioTypeMap,
-      "containsValue", "u64", "inValue", "u32", "inFirstBit", "u32", "inBitCount",
+      "containsValue", "U64", "inValue", "u32", "inFirstBit", "u32", "inBitCount",
       !returnedTypeName:"bool",
       !hasCompilerArgument:false
     )

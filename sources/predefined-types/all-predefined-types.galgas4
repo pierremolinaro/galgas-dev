@@ -23,8 +23,8 @@
 //--------------------------------------------------------------------------------------------------
 
 proc appendPredefinedTypesASTs (?!@galgasDeclarationAST ioDeclarations) {
-  ioDeclarations.mDeclarationList ++= @u64TypeDeclarationAST (!isPredefined: true)
-  appendPredefinedArrayTypeAST (!?ioDeclarations, "u64")
+  ioDeclarations.mDeclarationList ++= @U64TypeDeclarationAST (!isPredefined: true)
+  appendPredefinedArrayTypeAST (!?ioDeclarations, "U64")
 
   append_stringString_StructAST (!?ioDeclarations.mDeclarationList)
   appendPredefinedArrayTypeAST (!?ioDeclarations, "stringString")
@@ -41,7 +41,7 @@ proc appendPredefinedTypesASTs (?!@galgasDeclarationAST ioDeclarations) {
   ioDeclarations.mDeclarationList ++= @filewrapperTypeDeclarationAST (!isPredefined: true)
   ioDeclarations.mDeclarationList ++= @locationTypeDeclarationAST (!isPredefined: true)
   ioDeclarations.mDeclarationList ++= @S32TypeDeclarationAST (!isPredefined: true)
-  ioDeclarations.mDeclarationList ++= @s64TypeDeclarationAST (!isPredefined: true)
+  ioDeclarations.mDeclarationList ++= @S64TypeDeclarationAST (!isPredefined: true)
   ioDeclarations.mDeclarationList ++= @stringTypeDeclarationAST (!isPredefined: true)
   appendPredefinedArrayTypeAST (!?ioDeclarations, "string")
   appendStructASTForTypeWithLocation (!?ioDeclarations.mDeclarationList, "string")
@@ -58,9 +58,9 @@ proc appendPredefinedTypesASTs (?!@galgasDeclarationAST ioDeclarations) {
   appendStructASTForTypeWithLocation (!?ioDeclarations.mDeclarationList, "char")
   appendStructASTForTypeWithLocation (!?ioDeclarations.mDeclarationList, "F64")
   appendStructASTForTypeWithLocation (!?ioDeclarations.mDeclarationList, "S32")
-  appendStructASTForTypeWithLocation (!?ioDeclarations.mDeclarationList, "s64")
+  appendStructASTForTypeWithLocation (!?ioDeclarations.mDeclarationList, "S64")
   appendStructASTForTypeWithLocation (!?ioDeclarations.mDeclarationList, "u32")
-  appendStructASTForTypeWithLocation (!?ioDeclarations.mDeclarationList, "u64")
+  appendStructASTForTypeWithLocation (!?ioDeclarations.mDeclarationList, "U64")
 
   appendStructASTForRangeType (!?ioDeclarations.mDeclarationList)
 }

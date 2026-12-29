@@ -801,7 +801,7 @@
                 "galgas4-debug/compile-sources",
               ],
             }, {
-              "path": "GGS_stringset.cpp",
+              "path": "GGS_StringSet.cpp",
               "target-membership": [
                 "galgas4/compile-sources",
                 "galgas4-debug/compile-sources",

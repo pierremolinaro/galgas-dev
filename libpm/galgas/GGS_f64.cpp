@@ -36,7 +36,7 @@ GGS_F_36__34_ GGS_F_36__34_::class_func_pi (UNUSED_LOCATION_ARGS) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_F_36__34_ GGS_F_36__34_::class_func_doubleWithBinaryImage (const GGS_u_36__34_ & inImage
+GGS_F_36__34_ GGS_F_36__34_::class_func_doubleWithBinaryImage (const GGS_U_36__34_ & inImage
                                                          COMMA_UNUSED_LOCATION_ARGS) {
   GGS_F_36__34_ result ;
   if (inImage.isValid ()) {
@@ -52,15 +52,15 @@ GGS_F_36__34_ GGS_F_36__34_::class_func_doubleWithBinaryImage (const GGS_u_36__3
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_36__34_ GGS_F_36__34_::getter_binaryImage (UNUSED_LOCATION_ARGS) const {
-  GGS_u_36__34_ result ;
+GGS_U_36__34_ GGS_F_36__34_::getter_binaryImage (UNUSED_LOCATION_ARGS) const {
+  GGS_U_36__34_ result ;
   if (isValid ()) {
     union {
       uint64_t unsignedIntegerValue ;
       double theDoubleValue ;
     } ;
     theDoubleValue = mF64 ;
-    result = GGS_u_36__34_ (unsignedIntegerValue) ;
+    result = GGS_U_36__34_ (unsignedIntegerValue) ;
   }
   return result ;
 }
@@ -230,16 +230,16 @@ GGS_u_33__32_ GGS_F_36__34_::getter_u_33__32_ (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_36__34_ GGS_F_36__34_::getter_u_36__34_ (Compiler * inCompiler
+GGS_U_36__34_ GGS_F_36__34_::getter_u_36__34_ (Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const {
-  GGS_u_36__34_ result ;
+  GGS_U_36__34_ result ;
   if ((mF64 > double (UINT64_MAX)) || (mF64 < 0.0)) {
     String s = "Cannot convert @f64 (" ;
     s.appendDouble (mF64) ;
     s.appendCString (") to @u64") ;
     inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;
   }else{
-    result = GGS_u_36__34_ ((uint64_t) lround (mF64)) ;
+    result = GGS_U_36__34_ ((uint64_t) lround (mF64)) ;
   }
   return result ;
 }
@@ -262,16 +262,16 @@ GGS_S_33__32_ GGS_F_36__34_::getter_s_33__32_ (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_s_36__34_ GGS_F_36__34_::getter_s_36__34_ (Compiler * inCompiler
+GGS_S_36__34_ GGS_F_36__34_::getter_s_36__34_ (Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const {
-  GGS_s_36__34_ result ;
+  GGS_S_36__34_ result ;
   if ((mF64 > double (INT64_MAX)) || (mF64 < double (INT64_MIN))) {
     String s = "Cannot convert @f64 (" ;
     s.appendDouble (mF64) ;
     s.appendCString (") to @sint64") ;
     inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;
   }else{
-    result = GGS_s_36__34_ (lround (mF64)) ;
+    result = GGS_S_36__34_ (lround (mF64)) ;
   }
   return result ;
 }

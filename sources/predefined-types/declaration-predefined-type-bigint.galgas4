@@ -204,14 +204,14 @@ final class @bigintTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"u64",
-      !returnedTypeName:"u64",
+      !returnedTypeName:"U64",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"s64",
-      !returnedTypeName:"s64",
+      !returnedTypeName:"S64",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWithoutArgument (
@@ -275,14 +275,14 @@ final class @bigintTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"extract64ForUnsignedRepresentation",
-      !returnedTypeName:"[u64]",
+      !returnedTypeName:"[U64]",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"extract64ForSignedRepresentation",
-      !returnedTypeName:"[u64]",
+      !returnedTypeName:"[U64]",
       !hasCompilerArgument:false
     )
   //--- Class Method map

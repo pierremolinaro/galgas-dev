@@ -143,20 +143,20 @@ GGS_S_33__32_ GGS_U_31__36_::getter_s_33__32_ (Compiler *
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_s_36__34_ GGS_U_31__36_::getter_s_36__34_ (UNUSED_LOCATION_ARGS) const {
-  GGS_s_36__34_ result ;
+GGS_S_36__34_ GGS_U_31__36_::getter_s_36__34_ (UNUSED_LOCATION_ARGS) const {
+  GGS_S_36__34_ result ;
   if (isValid ()) {
-    result = GGS_s_36__34_ (int64_t (mU16)) ;
+    result = GGS_S_36__34_ (int64_t (mU16)) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_36__34_ GGS_U_31__36_::getter_u_36__34_ (UNUSED_LOCATION_ARGS) const {
-  GGS_u_36__34_ result ;
+GGS_U_36__34_ GGS_U_31__36_::getter_u_36__34_ (UNUSED_LOCATION_ARGS) const {
+  GGS_U_36__34_ result ;
   if (isValid ()) {
-    result = GGS_u_36__34_ (mU16) ;
+    result = GGS_U_36__34_ (mU16) ;
   }
   return result ;
 }

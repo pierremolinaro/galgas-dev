@@ -181,20 +181,20 @@ GGS_S_33__32_ GGS_bool::getter_s_33__32_ (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_36__34_ GGS_bool::getter_u_36__34_ (UNUSED_LOCATION_ARGS) const {
-  GGS_u_36__34_ result ;
+GGS_U_36__34_ GGS_bool::getter_u_36__34_ (UNUSED_LOCATION_ARGS) const {
+  GGS_U_36__34_ result ;
   if (isValid ()) {
-    result = GGS_u_36__34_ (mBoolValue ? 1 : 0) ;
+    result = GGS_U_36__34_ (mBoolValue ? 1 : 0) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_s_36__34_ GGS_bool::getter_s_36__34_ (UNUSED_LOCATION_ARGS) const {
-  GGS_s_36__34_ result ;
+GGS_S_36__34_ GGS_bool::getter_s_36__34_ (UNUSED_LOCATION_ARGS) const {
+  GGS_S_36__34_ result ;
   if (isValid ()) {
-    result = GGS_s_36__34_ (mBoolValue ? 1 : 0) ;
+    result = GGS_S_36__34_ (mBoolValue ? 1 : 0) ;
   }
   return result ;
 }

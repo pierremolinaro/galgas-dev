@@ -481,7 +481,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "decimalUnsigned64Number",
-      !returnedTypeName: "u64",
+      !returnedTypeName: "U64",
       !hasCompilerArgument:true
     )
     enterBaseGetterWithoutArgument (
@@ -509,7 +509,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "decimalSigned64Number",
-      !returnedTypeName: "s64",
+      !returnedTypeName: "S64",
       !hasCompilerArgument:true
     )
     enterBaseGetterWithoutArgument (
