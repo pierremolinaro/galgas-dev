@@ -184,13 +184,13 @@ ComparisonResult GGS_u_33__32_::objectCompare (const GGS_u_33__32_ & inOperand) 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_s_33__32_ GGS_u_33__32_::getter_s_33__32_ (Compiler * inCompiler
+GGS_S_33__32_ GGS_u_33__32_::getter_s_33__32_ (Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) const {
-  GGS_s_33__32_ result ;
+  GGS_S_33__32_ result ;
   if (mU32 > (uint32_t (INT32_MAX))) {
     inCompiler->onTheFlyRunTimeError ("@u32 to signed value conversion overflow" COMMA_THERE) ;
   }else{
-    result = GGS_s_33__32_ ((int32_t) mU32) ;
+    result = GGS_S_33__32_ ((int32_t) mU32) ;
   }
   return result ;
 }

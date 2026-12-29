@@ -82,15 +82,15 @@ GGS_u_33__32_ GGS_s_36__34_::getter_u_33__32_ (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_s_33__32_ GGS_s_36__34_::getter_s_33__32_ (Compiler * inCompiler
+GGS_S_33__32_ GGS_s_36__34_::getter_s_33__32_ (Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const {
-  GGS_s_33__32_ result ;
+  GGS_S_33__32_ result ;
   if (mS64 < INT32_MIN) {
     inCompiler->onTheFlyRunTimeError ("conversion from 64-bit signed value to 32-bit signed value overflow" COMMA_THERE) ;
   }else if (mS64 > INT32_MAX) {
     inCompiler->onTheFlyRunTimeError ("conversion from 64-bit signed value to 32-bit signed value overflow" COMMA_THERE) ;
   }else{
-    result = GGS_s_33__32_ ((int32_t) (mS64 & UINT32_MAX)) ;
+    result = GGS_S_33__32_ ((int32_t) (mS64 & UINT32_MAX)) ;
   }
   return result ;
 }

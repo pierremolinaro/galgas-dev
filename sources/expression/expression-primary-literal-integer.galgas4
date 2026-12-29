@@ -144,7 +144,7 @@ final class @literalU16ExpressionForGeneration : @semanticExpressionForGeneratio
 //--------------------------------------------------------------------------------------------------
 
 final class @literalS32ExpressionForGeneration : @semanticExpressionForGeneration {
-  private let @s32 mValue
+  private let @S32 mValue
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -153,7 +153,7 @@ final class @literalS32ExpressionForGeneration : @semanticExpressionForGeneratio
                                     ?!@u32 _ioTemporaryVariableIndex,
                                     ?!@StringSet _ioUnusedVariableCppNameSet,
                                     !@string outCppExpression) {
-    outCppExpression = "GGS_s_33__32_ (int32_t (" + self.mValue.string + "L))"
+    outCppExpression = "GGS_S_33__32_ (int32_t (" + self.mValue.string + "L))"
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

@@ -194,10 +194,10 @@ GGS_bool GGS_bigint::getter_isZero (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_s_33__32_ GGS_bigint::getter_sign (UNUSED_LOCATION_ARGS) const {
-  GGS_s_33__32_ result ;
+GGS_S_33__32_ GGS_bigint::getter_sign (UNUSED_LOCATION_ARGS) const {
+  GGS_S_33__32_ result ;
   if (isValid ()) {
-    result = GGS_s_33__32_ (mValue.sign ()) ;
+    result = GGS_S_33__32_ (mValue.sign ()) ;
   }
   return result ;
 }
@@ -504,12 +504,12 @@ GGS_u_33__32_ GGS_bigint::getter_u_33__32_ (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_s_33__32_ GGS_bigint::getter_s_33__32_ (Compiler * inCompiler
+GGS_S_33__32_ GGS_bigint::getter_s_33__32_ (Compiler * inCompiler
                                             COMMA_LOCATION_ARGS) const {
-  GGS_s_33__32_ result ;
+  GGS_S_33__32_ result ;
   if (isValid ()) {
     if (mValue.fitsInSInt32 ()) {
-      result = GGS_s_33__32_ (mValue.s32 ()) ;
+      result = GGS_S_33__32_ (mValue.s32 ()) ;
     }else{
       inCompiler->onTheFlyRunTimeError ("@bigint to @sint conversion overflow" COMMA_THERE) ;
     }

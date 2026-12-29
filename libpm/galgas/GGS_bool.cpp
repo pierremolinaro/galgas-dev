@@ -171,10 +171,10 @@ GGS_bigint GGS_bool::getter_bigint (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_s_33__32_ GGS_bool::getter_s_33__32_ (UNUSED_LOCATION_ARGS) const {
-  GGS_s_33__32_ result ;
+GGS_S_33__32_ GGS_bool::getter_s_33__32_ (UNUSED_LOCATION_ARGS) const {
+  GGS_S_33__32_ result ;
   if (isValid ()) {
-    result = GGS_s_33__32_ (mBoolValue ? 1 : 0) ;
+    result = GGS_S_33__32_ (mBoolValue ? 1 : 0) ;
   }
   return result ;
 }

@@ -165,7 +165,7 @@ void routine_convertBigInt_26__26__3F_fromType (GGS_bool & ioArgument_ioHandled,
             if (GalgasBool::boolFalse == test_7) {
               GalgasBool test_10 = GalgasBool::boolTrue ;
               if (GalgasBool::boolTrue == test_10) {
-                test_10 = GGS_bool (ComparisonKind::equal, GGS_string ("s32").objectCompare (extensionGetter_definition (constinArgument_inType, inCompiler COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 261)).readProperty_typeName ().readProperty_string ())).boolEnum () ;
+                test_10 = GGS_bool (ComparisonKind::equal, GGS_string ("S32").objectCompare (extensionGetter_definition (constinArgument_inType, inCompiler COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 261)).readProperty_typeName ().readProperty_string ())).boolEnum () ;
                 if (GalgasBool::boolTrue == test_10) {
                   GGS_bigint var_bigIntValue_11634 = var_bigIntSource_10324.readProperty_mValue () ;
                   GalgasBool test_11 = GalgasBool::boolTrue ;
@@ -173,7 +173,7 @@ void routine_convertBigInt_26__26__3F_fromType (GGS_bool & ioArgument_ioHandled,
                     test_11 = GGS_bool (ComparisonKind::lowerThan, var_bigIntValue_11634.objectCompare (GGS_bigint::bigintFromS64 (-2147483648L))).operator_or (GGS_bool (ComparisonKind::greaterOrEqual, var_bigIntValue_11634.objectCompare (GGS_bigint::bigintFromU64 (2147483648UL))) COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 263)).boolEnum () ;
                     if (GalgasBool::boolTrue == test_11) {
                       GenericArray <FixItDescription> fixItArray12 ;
-                      inCompiler->emitSemanticError (ioArgument_ioExpression.readProperty_mLocation (), GGS_string ("literal value (").add_operation (var_bigIntValue_11634.getter_string (SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 264)), inCompiler COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 264)).add_operation (GGS_string (") does not fit in an @s32"), inCompiler COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 264)), fixItArray12  COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 264)) ;
+                      inCompiler->emitSemanticError (ioArgument_ioExpression.readProperty_mLocation (), GGS_string ("literal value (").add_operation (var_bigIntValue_11634.getter_string (SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 264)), inCompiler COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 264)).add_operation (GGS_string (") does not fit in an @S32"), inCompiler COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 264)), fixItArray12  COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 264)) ;
                     }
                   }
                   ioArgument_ioExpression = GGS_literalS_33__32_ExpressionForGeneration::init_21__21__21_ (constinArgument_inType, ioArgument_ioExpression.readProperty_mLocation (), var_bigIntValue_11634.getter_s_33__32_ (inCompiler COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 266)), inCompiler COMMA_HERE) ;
@@ -2381,7 +2381,7 @@ static GGS_lexicalTypeMap onceFunction_gLexicalTypeMap (Compiler * inCompiler
   result.setter_insertKey (GGS_string ("u64").getter_nowhere (SOURCE_FILE ("lexiqueTypesForAST.galgas4", 168)), GGS_lexicalTypeEnum::class_func_lexicalType_5F_u_36__34_ (SOURCE_FILE ("lexiqueTypesForAST.galgas4", 168)), inCompiler COMMA_SOURCE_FILE ("lexiqueTypesForAST.galgas4", 168)) ;
   }
   {
-  result.setter_insertKey (GGS_string ("s32").getter_nowhere (SOURCE_FILE ("lexiqueTypesForAST.galgas4", 169)), GGS_lexicalTypeEnum::class_func_lexicalType_5F_s_33__32_ (SOURCE_FILE ("lexiqueTypesForAST.galgas4", 169)), inCompiler COMMA_SOURCE_FILE ("lexiqueTypesForAST.galgas4", 169)) ;
+  result.setter_insertKey (GGS_string ("S32").getter_nowhere (SOURCE_FILE ("lexiqueTypesForAST.galgas4", 169)), GGS_lexicalTypeEnum::class_func_lexicalType_5F_s_33__32_ (SOURCE_FILE ("lexiqueTypesForAST.galgas4", 169)), inCompiler COMMA_SOURCE_FILE ("lexiqueTypesForAST.galgas4", 169)) ;
   }
   {
   result.setter_insertKey (GGS_string ("s64").getter_nowhere (SOURCE_FILE ("lexiqueTypesForAST.galgas4", 170)), GGS_lexicalTypeEnum::class_func_lexicalType_5F_s_36__34_ (SOURCE_FILE ("lexiqueTypesForAST.galgas4", 170)), inCompiler COMMA_SOURCE_FILE ("lexiqueTypesForAST.galgas4", 170)) ;
@@ -7608,7 +7608,7 @@ void cPtr_literalS_33__32_ExpressionForGeneration::method_generateExpression (GG
                                                                               Compiler * inCompiler
                                                                               COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_literalS_33__32_ExpressionForGeneration temp_0 = this ;
-  outArgument_outCppExpression = GGS_string ("GGS_s_33__32_ (int32_t (").add_operation (temp_0.readProperty_mValue ().getter_string (SOURCE_FILE ("expression-primary-literal-integer.galgas4", 156)), inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-integer.galgas4", 156)).add_operation (GGS_string ("L))"), inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-integer.galgas4", 156)) ;
+  outArgument_outCppExpression = GGS_string ("GGS_S_33__32_ (int32_t (").add_operation (temp_0.readProperty_mValue ().getter_string (SOURCE_FILE ("expression-primary-literal-integer.galgas4", 156)), inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-integer.galgas4", 156)).add_operation (GGS_string ("L))"), inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-integer.galgas4", 156)) ;
 }
 
 //--------------------------------------------------------------------------------------------------

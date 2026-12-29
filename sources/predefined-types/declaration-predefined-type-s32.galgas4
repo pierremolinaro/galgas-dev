@@ -22,11 +22,11 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-private let @lstring s32_type_name = "s32".nowhere
+private let @lstring s32_type_name = "S32".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
-final class @s32TypeDeclarationAST : @semanticDeclarationAST {
+final class @S32TypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -78,14 +78,14 @@ final class @s32TypeDeclarationAST : @semanticDeclarationAST {
       !?classFunctionMap,
       !?ioTypeMap,
       !name:"max",
-      !resultTypeName:"s32",
+      !resultTypeName:"S32",
       !hasLexiqueArg:false
     )
     enterClassFunctionWithoutArgument (
       !?classFunctionMap,
       !?ioTypeMap,
       !name:"min",
-      !resultTypeName:"s32",
+      !resultTypeName:"S32",
       !hasLexiqueArg:false
     )
   //--- Features
@@ -171,28 +171,28 @@ final class @s32TypeDeclarationAST : @semanticDeclarationAST {
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
-      !getterName:"canAdd", "s32", "inOperand",
+      !getterName:"canAdd", "S32", "inOperand",
       !returnedTypeName:"bool",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
-      !getterName:"canSubstract", "s32", "inOperand",
+      !getterName:"canSubstract", "S32", "inOperand",
       !returnedTypeName:"bool",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
-      !getterName:"canMultiply", "s32", "inOperand",
+      !getterName:"canMultiply", "S32", "inOperand",
       !returnedTypeName:"bool",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
-      !getterName:"canDivide", "s32", "inOperand",
+      !getterName:"canDivide", "S32", "inOperand",
       !returnedTypeName:"bool",
       !hasCompilerArgument:false
     )
@@ -294,10 +294,10 @@ final class @s32TypeDeclarationAST : @semanticDeclarationAST {
 private func s32CppDeclarationString () -> @string {
     result = """
 //--------------------------------------------------------------------------------------------------
-//   @s32 type
+//   S32 type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_s_33__32_ final {
+class GGS_S_33__32_ final {
 //--------------------------------- Private data members
   private: bool mIsValid ;
   private: int32_t mS32 ;
@@ -308,10 +308,10 @@ class GGS_s_33__32_ final {
   public: inline int32_t s32 (void) const { return mS32 ; }
 
 //--------------------------------- Default constructor
-  public: GGS_s_33__32_ (void) ;
+  public: GGS_S_33__32_ (void) ;
 
 //--------------------------------- Native constructor
-  public: GGS_s_33__32_ (const int32_t inValue) ;
+  public: GGS_S_33__32_ (const int32_t inValue) ;
 
 """
   }

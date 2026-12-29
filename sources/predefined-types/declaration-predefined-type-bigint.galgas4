@@ -197,7 +197,7 @@ final class @bigintTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"s32",
-      !returnedTypeName:"s32",
+      !returnedTypeName:"S32",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWithoutArgument (
@@ -240,7 +240,7 @@ final class @bigintTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"sign",
-      !returnedTypeName:"s32",
+      !returnedTypeName:"S32",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (

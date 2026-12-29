@@ -132,11 +132,11 @@ ComparisonResult GGS_U_31__36_::objectCompare (const GGS_U_31__36_ & inOperand) 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_s_33__32_ GGS_U_31__36_::getter_s_33__32_ (Compiler *
+GGS_S_33__32_ GGS_U_31__36_::getter_s_33__32_ (Compiler *
                                                COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_s_33__32_ result ;
+  GGS_S_33__32_ result ;
   if (isValid ()) {
-    result = GGS_s_33__32_ (int32_t (mU16)) ;
+    result = GGS_S_33__32_ (int32_t (mU16)) ;
   }
   return result ;
 }

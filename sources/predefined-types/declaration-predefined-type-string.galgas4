@@ -495,7 +495,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "decimalSignedNumber",
-      !returnedTypeName: "s32",
+      !returnedTypeName: "S32",
       !hasCompilerArgument:true
     )
     enterBaseGetterWithoutArgument (
@@ -677,7 +677,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "system",
-      !returnedTypeName:"s32",
+      !returnedTypeName:"S32",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
@@ -702,7 +702,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !getterName: "commandWithArguments",
       !argSelector: "",
       !argType: "[string]", !argName: "inArguments",
-      !returnedTypeName: "s32",
+      !returnedTypeName: "S32",
       !hasCompilerArgument: true
     )
     enterBaseGetterWithArgument (

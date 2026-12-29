@@ -258,10 +258,10 @@ private proc convertBigInt (?!@bool ioHandled,
       end
       ioExpression = @literalU32ExpressionForGeneration (inType, ioExpression.mLocation, bigIntValue.u32)
       ioHandled = true
-    elsif "s32" == inType.definition.typeName then
+    elsif "S32" == inType.definition.typeName then
       let bigIntValue = bigIntSource.mValue
       if (bigIntValue < -(1 << 31)) | (bigIntValue >= (1 << 31)) then
-        error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an @s32"
+        error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an @S32"
       end
       ioExpression = @literalS32ExpressionForGeneration (inType, ioExpression.mLocation, bigIntValue.s32)
       ioHandled = true
