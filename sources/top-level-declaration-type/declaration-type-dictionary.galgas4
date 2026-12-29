@@ -309,7 +309,7 @@ final class @dictionaryTypeForGeneration : @semanticTypeForGeneration {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendDeclaration1 (?!@stringset ioInclusionSet,
+  override proc appendDeclaration1 (?!@StringSet ioInclusionSet,
                                      !@string outHeader ) {
     self.valueType.addHeaderFileName1 (!?ioInclusionSet)
     self.optionalValueType.addHeaderFileName1 (!?ioInclusionSet)
@@ -340,7 +340,7 @@ final class @dictionaryTypeForGeneration : @semanticTypeForGeneration {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc appendSpecificImplementation (let @unifiedTypeMap _inTypeMap,
-                                              ?!@stringset ioInclusionSet,
+                                              ?!@StringSet ioInclusionSet,
                                               !@string outImplementation ) {
     self.mSelfTypeEntry.addHeaderFileName (!?ioInclusionSet)
     let selfTypeDefinition = self.mSelfTypeEntry.definition

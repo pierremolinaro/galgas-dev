@@ -165,7 +165,7 @@ final class @switchInstructionAST : @semanticInstructionAST {
     if switchExpression.mResultType.definition.typeKind is enumType then
       let enumConstantMap = switchExpression.mResultType.definition.enumConstantMap
     //--- Enum constant map
-      var @stringset constantsNamedInSwitchInstruction = @()
+      var @StringSet constantsNamedInSwitchInstruction = @()
     //--- Analyze branches
       !?ioVariableMap.openOverrideForSelectBlock ()
       var [@switchBranchForGeneration] switchBranchesForGeneration = @()
@@ -316,9 +316,9 @@ final class @switchInstructionForGeneration : @semanticInstructionForGeneration 
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateInstruction (?!@stringset ioInclusionSet,
+  override proc generateInstruction (?!@StringSet ioInclusionSet,
                                        ?!@u32 ioTemporaryVariableIndex,
-                                       ?!@stringset ioUnusedVariableCppNameSet,
+                                       ?!@StringSet ioUnusedVariableCppNameSet,
                                        let @bool inGenerateSyntaxDirectedTranslationString,
                                        ?!@string ioGeneratedCode) {
   //--- Switch expression

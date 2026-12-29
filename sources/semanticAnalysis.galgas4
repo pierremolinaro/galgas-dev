@@ -343,7 +343,7 @@ override proc @galgas3SyntaxComponentAST.semanticAnalysis
     ?3*
   )
 //-------------------------------------- Build "indexing" set
-  var @stringset indexNameSet = @()
+  var @StringSet indexNameSet = @()
   for entry in indexingListAST do
     indexNameSet ++= entry.mIndexName.string
   end
@@ -399,7 +399,7 @@ func buildPredefinedTypes (?let @unifiedTypeMap inTypeMap) -> @predefinedTypes {
     inTypeMap.typeMapEntryForLKey ("lf64".here),
     inTypeMap.typeMapEntryForLKey ("lbigint".here),
     inTypeMap.typeMapEntryForLKey ("bigint".here),
-    inTypeMap.typeMapEntryForLKey ("stringset".here),
+    inTypeMap.typeMapEntryForLKey ("StringSet".here),
     inTypeMap.typeMapEntryForLKey ("[string]".here),
     inTypeMap.typeMapEntryForLKey ("[lstring]".here)
   )
@@ -456,9 +456,9 @@ proc enterNonterminalNonTerminalInMapAndCheck
   let @nonterminalLabelMap inNonterminalLabelMap,
   ?!@nonterminalMap ioNonterminalDeclarationMap ) {
   if let entry = ioNonterminalDeclarationMap [inNonTerminalName.string] then
-    let @stringset firstDeclarationLabelSet = entry.mLabelMap.keySet
-    let @stringset reDeclarationLabelSet = inNonterminalLabelMap.keySet
-    let @stringset missingLabelSet = firstDeclarationLabelSet - reDeclarationLabelSet
+    let @StringSet firstDeclarationLabelSet = entry.mLabelMap.keySet
+    let @StringSet reDeclarationLabelSet = inNonterminalLabelMap.keySet
+    let @StringSet missingLabelSet = firstDeclarationLabelSet - reDeclarationLabelSet
     if missingLabelSet.count > 0 then
       var @string s = ""
       for key in missingLabelSet do
@@ -467,7 +467,7 @@ proc enterNonterminalNonTerminalInMapAndCheck
       error inNonTerminalName
       : "the '" + inNonTerminalName + "' nonterminal is redeclared without the following label(s):" + s
     end
-    let @stringset newLabelSet = reDeclarationLabelSet - firstDeclarationLabelSet
+    let @StringSet newLabelSet = reDeclarationLabelSet - firstDeclarationLabelSet
     if newLabelSet.count > 0 then
       var s = ""
       for key in newLabelSet do
@@ -536,7 +536,7 @@ override proc @semanticInstructionAST.analyzeSyntaxInstruction
   let @string _inLexiqueName,
   let @nonterminalMap _inNonterminalMap,
   let @string _inComponentName,
-  let @stringset _inIndexNameSet,
+  let @StringSet _inIndexNameSet,
   ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
   ?!@localVarManager ioVariableMap,
   ?!@u32 _ioSelectMethodCount
@@ -771,7 +771,7 @@ override proc @grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst.
 override proc @grammarInstructionSyntaxDirectedTranslationResultNone.generateCode
   (let @bool inGenerateSyntaxDirectedTranslationString,
   let @string inAccessMethodName,
-  ?!@stringset ioUnusedVariableCppNameSet,
+  ?!@StringSet ioUnusedVariableCppNameSet,
   ?!@string ioGeneratedCode ) {
   if inGenerateSyntaxDirectedTranslationString then
     ioGeneratedCode += gSyntaxDirectedTranslationResultVarName + ".appendString (" + inAccessMethodName + ") ;\n"
@@ -784,7 +784,7 @@ override proc @grammarInstructionSyntaxDirectedTranslationResultNone.generateCod
 override proc @grammarInstructionSyntaxDirectedTranslationDropResult.generateCode
   (let @bool _inGenerateSyntaxDirectedTranslationString,
   let @string _inAccessMethodName,
-  ?!@stringset _ioUnusedVariableCppNameSet,
+  ?!@StringSet _ioUnusedVariableCppNameSet,
   ?!@string _ioGeneratedCode ) {
 }
 
@@ -793,7 +793,7 @@ override proc @grammarInstructionSyntaxDirectedTranslationDropResult.generateCod
 override proc @grammarInstructionSyntaxDirectedTranslationResultInVar.generateCode
   (let @bool _inGenerateSyntaxDirectedTranslationString,
   let @string inAccessMethodName,
-  ?!@stringset _ioUnusedVariableCppNameSet,
+  ?!@StringSet _ioUnusedVariableCppNameSet,
   ?!@string ioGeneratedCode ) {
   let cppName = "var_" + self.mActualParameterName.string.identifierRepresentation + "_" + self.mActualParameterName.location.startLocationIndex
   ioGeneratedCode += cppName + " = GGS_string (" + inAccessMethodName + ") ;\n"
@@ -804,7 +804,7 @@ override proc @grammarInstructionSyntaxDirectedTranslationResultInVar.generateCo
 override proc @grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar.generateCode
   (let @bool _inGenerateSyntaxDirectedTranslationString,
   let @string inAccessMethodName,
-  ?!@stringset _ioUnusedVariableCppNameSet,
+  ?!@StringSet _ioUnusedVariableCppNameSet,
   ?!@string ioGeneratedCode ) {
   let cppName = "var_" + self.mActualParameterName.string.identifierRepresentation + "_" + self.mActualParameterName.location.startLocationIndex
   ioGeneratedCode += "GGS_string " + cppName + " (" + inAccessMethodName + ") ;\n"
@@ -815,7 +815,7 @@ override proc @grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar.ge
 override proc @grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst.generateCode
   (let @bool _inGenerateSyntaxDirectedTranslationString,
   let @string inAccessMethodName,
-  ?!@stringset _ioUnusedVariableCppNameSet,
+  ?!@StringSet _ioUnusedVariableCppNameSet,
   ?!@string ioGeneratedCode ) {
   let cppName = "var_" + self.mActualParameterName.string.identifierRepresentation + "_" + self.mActualParameterName.location.startLocationIndex
   ioGeneratedCode += "const GGS_string " + cppName + " (" + inAccessMethodName + ") ;\n"
@@ -835,7 +835,7 @@ proc analyzeSyntaxInstructionList
   let @string  inComponentName,
   let [@syntaxInstructionAST] inSyntaxInstructionListAST,
   let @location inEndOfBranchLocation,
-  let @stringset inIndexNameSet,
+  let @StringSet inIndexNameSet,
   ?!@localVarManager ioVariableMap,
   ?!@u32 ioSelectMethodCount,
   ![@semanticInstructionForGeneration] outInstructionListForGeneration ) {
@@ -883,7 +883,7 @@ proc semanticAnalysisOfRuleLabel
   let @nonterminalMap inNonterminalMap,
   let @string inComponentName,
   let @location inEndOfInstructionList,
-  let @stringset inIndexNameSet,
+  let @StringSet inIndexNameSet,
   ?!@u32 ioSelectMethodCount,
   ![@formalParameterForGeneration] outSignatureForGeneration,
   ![@formalParameterSignatureElement] outSignature,
@@ -942,7 +942,7 @@ private proc semanticAnalysisOfSyntaxComponent
                                 ?!@unifiedTypeMap ioTypeMap,
   let @predefinedTypes inPredefinedTypes,
   let @terminalMap inTerminalMap,
-  let @stringset inIndexNameSet,
+  let @StringSet inIndexNameSet,
   let @bool inHasIndexing,
   let @bool inHasTranslateFeature,
   !@syntaxDeclarationForGeneration outSyntaxDeclarationForGeneration

@@ -566,9 +566,9 @@ final class @forInstructionForGeneration : @semanticInstructionForGeneration {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateInstruction (?!@stringset ioInclusionSet,
+  override proc generateInstruction (?!@StringSet ioInclusionSet,
                                      ?!@u32 ioTemporaryVariableIndex,
-                                     ?!@stringset ioUnusedVariableCppNameSet,
+                                     ?!@StringSet ioUnusedVariableCppNameSet,
                                      let @bool inGenerateSyntaxDirectedTranslationString,
                                      ?!@string ioGeneratedCode) {
     var [@string] enumerationVarCppNameList = @()

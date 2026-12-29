@@ -3510,9 +3510,9 @@ GGS_fixitElementForGeneration UpEnumerator__5B_fixitElementForGeneration_5D_::cu
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_generateFixIt (const GGS__5B_fixitElementForGeneration_5D_ inObject,
-                                    GGS_stringset & ioArgument_ioInclusionSet,
+                                    GGS_StringSet & ioArgument_ioInclusionSet,
                                     GGS_u_33__32_ & ioArgument_ioTemporaryVariableIndex,
-                                    GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                    GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                     const GGS_bool /* constinArgument__5F_inGenerateSyntaxDirectedTranslationString */,
                                     GGS_string & ioArgument_ioGeneratedCode,
                                     GGS_string & outArgument_outFixItArrayCppName,

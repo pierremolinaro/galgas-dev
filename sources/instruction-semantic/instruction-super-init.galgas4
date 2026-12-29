@@ -145,9 +145,9 @@ final class @superInitInstructionForGeneration : @semanticInstructionForGenerati
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateInstruction (?!@stringset ioInclusionSet,
+  override proc generateInstruction (?!@StringSet ioInclusionSet,
                                        ?!@u32 ioTemporaryVariableIndex,
-                                       ?!@stringset ioUnusedVariableCppNameSet,
+                                       ?!@StringSet ioUnusedVariableCppNameSet,
                                        let @bool _inGenerateSyntaxDirectedTranslationString,
                                        ?!@string ioGeneratedCode) {
     var [@string] getterArgumentCppNameList = @()

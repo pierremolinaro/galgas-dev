@@ -119,7 +119,7 @@ final class @terminalCheckInstructionAST : @syntaxInstructionAST {
     let @string inLexiqueName,
     let @nonterminalMap _inNonterminalMap,
     let @string _inComponentName,
-    let @stringset inIndexNameSet,
+    let @StringSet inIndexNameSet,
     ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
     ?!@localVarManager ioVariableMap,
     ?!@u32 _ioSelectMethodCount) {
@@ -294,9 +294,9 @@ override func @terminalCheckInstructionForGeneration.compareInstructionSyntaxSig
 //! CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-override proc @terminalCheckInstructionForGeneration.generateInstruction (?!@stringset _ioInclusionSet,
+override proc @terminalCheckInstructionForGeneration.generateInstruction (?!@StringSet _ioInclusionSet,
                                        ?!@u32 _ioTemporaryVariableIndex,
-                                       ?!@stringset ioUnusedVariableCppNameSet,
+                                       ?!@StringSet ioUnusedVariableCppNameSet,
                                        let @bool inGenerateSyntaxDirectedTranslationString,
                                        ?!@string ioGeneratedCode) {
 //--- Get synthetized attributes

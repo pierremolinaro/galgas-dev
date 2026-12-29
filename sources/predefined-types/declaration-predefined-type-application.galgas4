@@ -135,7 +135,7 @@ final class @ApplicationTypeDeclarationAST : @semanticDeclarationAST {
       !?classFunctionMap,
       !?ioTypeMap,
       !name:"keywordIdentifierSet",
-      !resultTypeName:"stringset",
+      !resultTypeName:"StringSet",
       !hasLexiqueArg:false
     )
     enterClassFunctionWithArgument (

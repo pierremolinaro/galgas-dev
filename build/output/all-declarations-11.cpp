@@ -986,9 +986,9 @@ void cPtr_superMethodCallInstructionAST::method_analyzeSemanticInstruction (cons
 //   Overriding extension proc @superMethodCallInstructionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_superMethodCallInstructionForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
+void cPtr_superMethodCallInstructionForGeneration::method_generateInstruction (GGS_StringSet & ioArgument_ioInclusionSet,
                                                                                GGS_u_33__32_ & ioArgument_ioTemporaryVariableIndex,
-                                                                               GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                                                               GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                                                                const GGS_bool /* constinArgument__5F_inGenerateSyntaxDirectedTranslationString */,
                                                                                GGS_string & ioArgument_ioGeneratedCode,
                                                                                Compiler * inCompiler
@@ -1089,7 +1089,7 @@ void cPtr_syntaxSendInstructionAST::method_analyzeSyntaxInstruction (const GGS_l
                                                                      const GGS_string /* constinArgument__5F_inLexiqueName */,
                                                                      const GGS_nonterminalMap /* constinArgument__5F_inNonterminalMap */,
                                                                      const GGS_string /* constinArgument__5F_inComponentName */,
-                                                                     const GGS_stringset /* constinArgument__5F_inIndexNameSet */,
+                                                                     const GGS_StringSet /* constinArgument__5F_inIndexNameSet */,
                                                                      GGS__5B_semanticInstructionForGeneration_5D_ & ioArgument_ioInstructionListForGeneration,
                                                                      GGS_localVarManager & ioArgument_ioVariableMap,
                                                                      GGS_u_33__32_ & /* ioArgument__5F_ioSelectMethodCount */,
@@ -1124,9 +1124,9 @@ void cPtr_syntaxSendInstructionAST::method_analyzeSyntaxInstruction (const GGS_l
 //   Overriding extension proc @syntaxSendInstructionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_syntaxSendInstructionForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
+void cPtr_syntaxSendInstructionForGeneration::method_generateInstruction (GGS_StringSet & ioArgument_ioInclusionSet,
                                                                           GGS_u_33__32_ & ioArgument_ioTemporaryVariableIndex,
-                                                                          GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                                                          GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                                                           const GGS_bool /* constinArgument__5F_inGenerateSyntaxDirectedTranslationString */,
                                                                           GGS_string & ioArgument_ioGeneratedCode,
                                                                           Compiler * inCompiler
@@ -1220,7 +1220,7 @@ void routine_analyzeErrorOrWarningInstruction_3F__26__3F__26__3F__3F__3F__3F__3F
           test_0 = test_3.boolEnum () ;
           if (GalgasBool::boolTrue == test_0) {
             GenericArray <FixItDescription> fixItArray4 ;
-            inCompiler->emitSemanticError (extractedValue_8060_errorLocation_1, GGS_string ("expression type is @").add_operation (extensionGetter_definition (var_expression_8377.readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 217)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 217)).add_operation (GGS_string (", it should be an @string, @stringset, [@string] or [@lstring]"), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 217)), fixItArray4  COMMA_SOURCE_FILE ("instruction-error.galgas4", 217)) ;
+            inCompiler->emitSemanticError (extractedValue_8060_errorLocation_1, GGS_string ("expression type is @").add_operation (extensionGetter_definition (var_expression_8377.readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 217)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 217)).add_operation (GGS_string (", it should be an @string, @StringSet, [@string] or [@lstring]"), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 217)), fixItArray4  COMMA_SOURCE_FILE ("instruction-error.galgas4", 217)) ;
           }
         }
         outArgument_outFixitListForGeneration.plusPlusAssignOperation (GGS_fixitElementForGeneration::class_func_fixItReplace (var_expression_8377  COMMA_SOURCE_FILE ("instruction-error.galgas4", 221))  COMMA_SOURCE_FILE ("instruction-error.galgas4", 221)) ;
@@ -1250,7 +1250,7 @@ void routine_analyzeErrorOrWarningInstruction_3F__26__3F__26__3F__3F__3F__3F__3F
           test_5 = test_8.boolEnum () ;
           if (GalgasBool::boolTrue == test_5) {
             GenericArray <FixItDescription> fixItArray9 ;
-            inCompiler->emitSemanticError (extractedValue_9051_errorLocation_1, GGS_string ("expression type is @").add_operation (extensionGetter_definition (var_expression_9368.readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 236)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 236)).add_operation (GGS_string (", it should be an @string, @stringset, [@string] or [@lstring]"), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 236)), fixItArray9  COMMA_SOURCE_FILE ("instruction-error.galgas4", 236)) ;
+            inCompiler->emitSemanticError (extractedValue_9051_errorLocation_1, GGS_string ("expression type is @").add_operation (extensionGetter_definition (var_expression_9368.readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 236)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 236)).add_operation (GGS_string (", it should be an @string, @StringSet, [@string] or [@lstring]"), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 236)), fixItArray9  COMMA_SOURCE_FILE ("instruction-error.galgas4", 236)) ;
           }
         }
         outArgument_outFixitListForGeneration.plusPlusAssignOperation (GGS_fixitElementForGeneration::class_func_fixItInsertBefore (var_expression_9368  COMMA_SOURCE_FILE ("instruction-error.galgas4", 240))  COMMA_SOURCE_FILE ("instruction-error.galgas4", 240)) ;
@@ -1280,7 +1280,7 @@ void routine_analyzeErrorOrWarningInstruction_3F__26__3F__26__3F__3F__3F__3F__3F
           test_10 = test_13.boolEnum () ;
           if (GalgasBool::boolTrue == test_10) {
             GenericArray <FixItDescription> fixItArray14 ;
-            inCompiler->emitSemanticError (extractedValue_10046_errorLocation_1, GGS_string ("expression type is @").add_operation (extensionGetter_definition (var_expression_10363.readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 255)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 255)).add_operation (GGS_string (", it should be an @string, @stringset, [@string] or [@lstring]"), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 255)), fixItArray14  COMMA_SOURCE_FILE ("instruction-error.galgas4", 255)) ;
+            inCompiler->emitSemanticError (extractedValue_10046_errorLocation_1, GGS_string ("expression type is @").add_operation (extensionGetter_definition (var_expression_10363.readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 255)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 255)).add_operation (GGS_string (", it should be an @string, @StringSet, [@string] or [@lstring]"), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 255)), fixItArray14  COMMA_SOURCE_FILE ("instruction-error.galgas4", 255)) ;
           }
         }
         outArgument_outFixitListForGeneration.plusPlusAssignOperation (GGS_fixitElementForGeneration::class_func_fixItInsertAfter (var_expression_10363  COMMA_SOURCE_FILE ("instruction-error.galgas4", 259))  COMMA_SOURCE_FILE ("instruction-error.galgas4", 259)) ;
@@ -1343,9 +1343,9 @@ void cPtr_errorInstructionAST::method_analyzeSemanticInstruction (const GGS_lstr
 //   Overriding extension proc @errorInstructionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_errorInstructionForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
+void cPtr_errorInstructionForGeneration::method_generateInstruction (GGS_StringSet & ioArgument_ioInclusionSet,
                                                                      GGS_u_33__32_ & ioArgument_ioTemporaryVariableIndex,
-                                                                     GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                                                     GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                                                      const GGS_bool constinArgument_inGenerateSyntaxDirectedTranslationString,
                                                                      GGS_string & ioArgument_ioGeneratedCode,
                                                                      Compiler * inCompiler
@@ -1441,9 +1441,9 @@ void cPtr_procCallInstructionAST::method_analyzeSemanticInstruction (const GGS_l
 //   Overriding extension proc @procCallInstructionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_procCallInstructionForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
+void cPtr_procCallInstructionForGeneration::method_generateInstruction (GGS_StringSet & ioArgument_ioInclusionSet,
                                                                         GGS_u_33__32_ & ioArgument_ioTemporaryVariableIndex,
-                                                                        GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                                                        GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                                                         const GGS_bool /* constinArgument__5F_inGenerateSyntaxDirectedTranslationString */,
                                                                         GGS_string & ioArgument_ioGeneratedCode,
                                                                         Compiler * inCompiler
@@ -2080,9 +2080,9 @@ void cPtr_plusPlusEqualElementInstructionAST::method_analyzeSemanticInstruction 
 //   Overriding extension proc @opAssignInstructionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_opAssignInstructionForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
+void cPtr_opAssignInstructionForGeneration::method_generateInstruction (GGS_StringSet & ioArgument_ioInclusionSet,
                                                                         GGS_u_33__32_ & ioArgument_ioTemporaryVariableIndex,
-                                                                        GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                                                        GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                                                         const GGS_bool /* constinArgument__5F_inGenerateSyntaxDirectedTranslationString */,
                                                                         GGS_string & ioArgument_ioGeneratedCode,
                                                                         Compiler * inCompiler
@@ -2122,9 +2122,9 @@ void cPtr_opAssignInstructionForGeneration::method_generateInstruction (GGS_stri
 //   Overriding extension proc @plusPlusAssignInstructionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_plusPlusAssignInstructionForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
+void cPtr_plusPlusAssignInstructionForGeneration::method_generateInstruction (GGS_StringSet & ioArgument_ioInclusionSet,
                                                                               GGS_u_33__32_ & ioArgument_ioTemporaryVariableIndex,
-                                                                              GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                                                              GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                                                               const GGS_bool /* constinArgument__5F_inGenerateSyntaxDirectedTranslationString */,
                                                                               GGS_string & ioArgument_ioGeneratedCode,
                                                                               Compiler * inCompiler
@@ -2200,9 +2200,9 @@ void cPtr_warningInstructionAST::method_analyzeSemanticInstruction (const GGS_ls
 //   Overriding extension proc @warningInstructionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_warningInstructionForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
+void cPtr_warningInstructionForGeneration::method_generateInstruction (GGS_StringSet & ioArgument_ioInclusionSet,
                                                                        GGS_u_33__32_ & ioArgument_ioTemporaryVariableIndex,
-                                                                       GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                                                       GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                                                        const GGS_bool constinArgument_inGenerateSyntaxDirectedTranslationString,
                                                                        GGS_string & ioArgument_ioGeneratedCode,
                                                                        Compiler * inCompiler
@@ -2379,9 +2379,9 @@ void cPtr_grammarInStringInstructionAST::method_analyzeSemanticInstruction (cons
 //   Overriding extension proc @grammarInstructionWithSourceFileForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_grammarInstructionWithSourceFileForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
+void cPtr_grammarInstructionWithSourceFileForGeneration::method_generateInstruction (GGS_StringSet & ioArgument_ioInclusionSet,
                                                                                      GGS_u_33__32_ & ioArgument_ioTemporaryVariableIndex,
-                                                                                     GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                                                                     GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                                                                      const GGS_bool /* constinArgument__5F_inGenerateSyntaxDirectedTranslationString */,
                                                                                      GGS_string & ioArgument_ioGeneratedCode,
                                                                                      Compiler * inCompiler
@@ -2452,9 +2452,9 @@ void cPtr_grammarInstructionWithSourceFileForGeneration::method_generateInstruct
 //   Overriding extension proc @grammarInstructionWithSourceExpressionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_grammarInstructionWithSourceExpressionForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
+void cPtr_grammarInstructionWithSourceExpressionForGeneration::method_generateInstruction (GGS_StringSet & ioArgument_ioInclusionSet,
                                                                                            GGS_u_33__32_ & ioArgument_ioTemporaryVariableIndex,
-                                                                                           GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                                                                           GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                                                                            const GGS_bool /* constinArgument__5F_inGenerateSyntaxDirectedTranslationString */,
                                                                                            GGS_string & ioArgument_ioGeneratedCode,
                                                                                            Compiler * inCompiler
@@ -2624,9 +2624,9 @@ void cPtr_methodCallInstructionAST::method_analyzeSemanticInstruction (const GGS
 //   Overriding extension proc @methodCallInstructionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_methodCallInstructionForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
+void cPtr_methodCallInstructionForGeneration::method_generateInstruction (GGS_StringSet & ioArgument_ioInclusionSet,
                                                                           GGS_u_33__32_ & ioArgument_ioTemporaryVariableIndex,
-                                                                          GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                                                          GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                                                           const GGS_bool /* constinArgument__5F_inGenerateSyntaxDirectedTranslationString */,
                                                                           GGS_string & ioArgument_ioGeneratedCode,
                                                                           Compiler * inCompiler
@@ -2808,9 +2808,9 @@ void cPtr_ifInstructionAST::method_analyzeSemanticInstruction (const GGS_lstring
 //   Overriding extension proc @ifInstructionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_ifInstructionForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
+void cPtr_ifInstructionForGeneration::method_generateInstruction (GGS_StringSet & ioArgument_ioInclusionSet,
                                                                   GGS_u_33__32_ & ioArgument_ioTemporaryVariableIndex,
-                                                                  GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                                                  GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                                                   const GGS_bool constinArgument_inGenerateSyntaxDirectedTranslationString,
                                                                   GGS_string & ioArgument_ioGeneratedCode,
                                                                   Compiler * inCompiler
@@ -2905,9 +2905,9 @@ void cPtr_loopInstructionWithoutVariantAST::method_analyzeSemanticInstruction (c
 //   Overriding extension proc @loopInstructionWithoutVariantForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_loopInstructionWithoutVariantForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
+void cPtr_loopInstructionWithoutVariantForGeneration::method_generateInstruction (GGS_StringSet & ioArgument_ioInclusionSet,
                                                                                   GGS_u_33__32_ & ioArgument_ioTemporaryVariableIndex,
-                                                                                  GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                                                                  GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                                                                   const GGS_bool constinArgument_inGenerateSyntaxDirectedTranslationString,
                                                                                   GGS_string & ioArgument_ioGeneratedCode,
                                                                                   Compiler * inCompiler
@@ -3330,9 +3330,9 @@ void cPtr_forInstructionAST::method_analyzeSemanticInstruction (const GGS_lstrin
 //   Overriding extension proc @forInstructionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_forInstructionForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
+void cPtr_forInstructionForGeneration::method_generateInstruction (GGS_StringSet & ioArgument_ioInclusionSet,
                                                                    GGS_u_33__32_ & ioArgument_ioTemporaryVariableIndex,
-                                                                   GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                                                   GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                                                    const GGS_bool constinArgument_inGenerateSyntaxDirectedTranslationString,
                                                                    GGS_string & ioArgument_ioGeneratedCode,
                                                                    Compiler * inCompiler
@@ -3602,7 +3602,7 @@ void cPtr_switchInstructionAST::method_analyzeSemanticInstruction (const GGS_lst
     test_1 = extensionGetter_definition (var_switchExpression_6474.readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 165)).readProperty_typeKind ().is (GGS_typeKindEnum::Enumeration::enum_enumType).boolEnum () ;
     if (GalgasBool::boolTrue == test_1) {
       GGS_constantIndexMap var_enumConstantMap_6638 = extensionGetter_definition (var_switchExpression_6474.readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 166)).readProperty_enumConstantMap () ;
-      GGS_stringset var_constantsNamedInSwitchInstruction_6761 = GGS_stringset::init (HERE) ;
+      GGS_StringSet var_constantsNamedInSwitchInstruction_6761 = GGS_StringSet::init (HERE) ;
       {
       extensionSetter_openOverrideForSelectBlock (ioArgument_ioVariableMap, inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 170)) ;
       }
@@ -3735,13 +3735,13 @@ void cPtr_switchInstructionAST::method_analyzeSemanticInstruction (const GGS_lst
       const GGS_switchInstructionAST temp_20 = this ;
       extensionSetter_closeOverride (ioArgument_ioVariableMap, temp_20.readProperty_mEndOf_5F_switch_5F_instruction (), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 260)) ;
       }
-      GGS_stringset var_forgottenConstants_11211 = var_enumConstantMap_6638.getter_keySet (inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 262)).subtract_operation (var_constantsNamedInSwitchInstruction_6761, inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 262)) ;
+      GGS_StringSet var_forgottenConstants_11211 = var_enumConstantMap_6638.getter_keySet (inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 262)).subtract_operation (var_constantsNamedInSwitchInstruction_6761, inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 262)) ;
       GalgasBool test_21 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_21) {
         test_21 = GGS_bool (ComparisonKind::greaterThan, var_forgottenConstants_11211.getter_count (SOURCE_FILE ("instruction-switch.galgas4", 263)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
         if (GalgasBool::boolTrue == test_21) {
           GGS_string var_s_11354 = GGS_string::makeEmptyString () ;
-          UpEnumerator_stringset enumerator_11380 (var_forgottenConstants_11211) ;
+          UpEnumerator_StringSet enumerator_11380 (var_forgottenConstants_11211) ;
           while (enumerator_11380.hasCurrentObject ()) {
             var_s_11354.plusAssignOperation(GGS_string ("\n  - ").add_operation (enumerator_11380.current (HERE), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 266)), inCompiler  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 266)) ;
             enumerator_11380.gotoNextObject () ;
@@ -3765,9 +3765,9 @@ void cPtr_switchInstructionAST::method_analyzeSemanticInstruction (const GGS_lst
 //   Overriding extension proc @switchInstructionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_switchInstructionForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
+void cPtr_switchInstructionForGeneration::method_generateInstruction (GGS_StringSet & ioArgument_ioInclusionSet,
                                                                       GGS_u_33__32_ & ioArgument_ioTemporaryVariableIndex,
-                                                                      GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                                                      GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                                                       const GGS_bool constinArgument_inGenerateSyntaxDirectedTranslationString,
                                                                       GGS_string & ioArgument_ioGeneratedCode,
                                                                       Compiler * inCompiler
@@ -4102,9 +4102,9 @@ void cPtr_selfSetterCallInstructionAST::method_analyzeSemanticInstruction (const
 //   Overriding extension proc @setterCallInstructionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_setterCallInstructionForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
+void cPtr_setterCallInstructionForGeneration::method_generateInstruction (GGS_StringSet & ioArgument_ioInclusionSet,
                                                                           GGS_u_33__32_ & ioArgument_ioTemporaryVariableIndex,
-                                                                          GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                                                          GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                                                           const GGS_bool /* constinArgument__5F_inGenerateSyntaxDirectedTranslationString */,
                                                                           GGS_string & ioArgument_ioGeneratedCode,
                                                                           Compiler * inCompiler
@@ -4229,9 +4229,9 @@ void cPtr_setterCallInstructionForGeneration::method_generateInstruction (GGS_st
 //   Overriding extension proc @selfSetterCallInstructionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_selfSetterCallInstructionForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
+void cPtr_selfSetterCallInstructionForGeneration::method_generateInstruction (GGS_StringSet & ioArgument_ioInclusionSet,
                                                                               GGS_u_33__32_ & ioArgument_ioTemporaryVariableIndex,
-                                                                              GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                                                              GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                                                               const GGS_bool /* constinArgument__5F_inGenerateSyntaxDirectedTranslationString */,
                                                                               GGS_string & ioArgument_ioGeneratedCode,
                                                                               Compiler * inCompiler
@@ -4480,9 +4480,9 @@ void cPtr_localVariableOrConstantDeclarationWithAssignmentAST::method_analyzeSem
 //   Overriding extension proc @undefinedLocalConstantDeclarationForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_undefinedLocalConstantDeclarationForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
+void cPtr_undefinedLocalConstantDeclarationForGeneration::method_generateInstruction (GGS_StringSet & ioArgument_ioInclusionSet,
                                                                                       GGS_u_33__32_ & /* ioArgument__5F_ioTemporaryVariableIndex */,
-                                                                                      GGS_stringset & /* ioArgument__5F_ioUnusedVariableCppNameSet */,
+                                                                                      GGS_StringSet & /* ioArgument__5F_ioUnusedVariableCppNameSet */,
                                                                                       const GGS_bool /* constinArgument__5F_inGenerateSyntaxDirectedTranslationString */,
                                                                                       GGS_string & ioArgument_ioGeneratedCode,
                                                                                       Compiler * inCompiler
@@ -4498,9 +4498,9 @@ void cPtr_undefinedLocalConstantDeclarationForGeneration::method_generateInstruc
 //   Overriding extension proc @localVariableOrConstantDeclarationWithSourceExpressionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_localVariableOrConstantDeclarationWithSourceExpressionForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
+void cPtr_localVariableOrConstantDeclarationWithSourceExpressionForGeneration::method_generateInstruction (GGS_StringSet & ioArgument_ioInclusionSet,
                                                                                                            GGS_u_33__32_ & ioArgument_ioTemporaryVariableIndex,
-                                                                                                           GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                                                                                           GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                                                                                            const GGS_bool /* constinArgument__5F_inGenerateSyntaxDirectedTranslationString */,
                                                                                                            GGS_string & ioArgument_ioGeneratedCode,
                                                                                                            Compiler * inCompiler
@@ -4624,9 +4624,9 @@ void cPtr_localVariableDeclarationNoAssignmentAST::method_analyzeSemanticInstruc
 //   Overriding extension proc @localVariableDeclarationForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_localVariableDeclarationForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
+void cPtr_localVariableDeclarationForGeneration::method_generateInstruction (GGS_StringSet & ioArgument_ioInclusionSet,
                                                                              GGS_u_33__32_ & /* ioArgument__5F_ioTemporaryVariableIndex */,
-                                                                             GGS_stringset & /* ioArgument__5F_ioUnusedVariableCppNameSet */,
+                                                                             GGS_StringSet & /* ioArgument__5F_ioUnusedVariableCppNameSet */,
                                                                              const GGS_bool /* constinArgument__5F_inGenerateSyntaxDirectedTranslationString */,
                                                                              GGS_string & ioArgument_ioGeneratedCode,
                                                                              Compiler * inCompiler
@@ -4897,9 +4897,9 @@ void cPtr_superInitInstructionAST::method_analyzeSemanticInstruction (const GGS_
 //   Overriding extension proc @superInitInstructionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_superInitInstructionForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
+void cPtr_superInitInstructionForGeneration::method_generateInstruction (GGS_StringSet & ioArgument_ioInclusionSet,
                                                                          GGS_u_33__32_ & ioArgument_ioTemporaryVariableIndex,
-                                                                         GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                                                         GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                                                          const GGS_bool /* constinArgument__5F_inGenerateSyntaxDirectedTranslationString */,
                                                                          GGS_string & ioArgument_ioGeneratedCode,
                                                                          Compiler * inCompiler
@@ -4976,9 +4976,9 @@ void cPtr_typeMethodCallInstructionAST::method_analyzeSemanticInstruction (const
 //   Overriding extension proc @typeMethodCallInstructionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_typeMethodCallInstructionForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
+void cPtr_typeMethodCallInstructionForGeneration::method_generateInstruction (GGS_StringSet & ioArgument_ioInclusionSet,
                                                                               GGS_u_33__32_ & ioArgument_ioTemporaryVariableIndex,
-                                                                              GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                                                              GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                                                               const GGS_bool /* constinArgument__5F_inGenerateSyntaxDirectedTranslationString */,
                                                                               GGS_string & ioArgument_ioGeneratedCode,
                                                                               Compiler * inCompiler
@@ -5343,9 +5343,9 @@ void cPtr_selfPropertyAssignmentInstructionAST::method_analyzeSemanticInstructio
 //   Overriding extension proc @assignmentInstructionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_assignmentInstructionForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
+void cPtr_assignmentInstructionForGeneration::method_generateInstruction (GGS_StringSet & ioArgument_ioInclusionSet,
                                                                           GGS_u_33__32_ & ioArgument_ioTemporaryVariableIndex,
-                                                                          GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                                                          GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                                                           const GGS_bool /* constinArgument__5F_inGenerateSyntaxDirectedTranslationString */,
                                                                           GGS_string & ioArgument_ioGeneratedCode,
                                                                           Compiler * inCompiler
@@ -5433,11 +5433,11 @@ void cPtr_assignmentInstructionForGeneration::method_generateInstruction (GGS_st
 //   Routine lexicalUnicodeTestFunctionAnalysis!
 //--------------------------------------------------------------------------------------------------
 
-void routine_lexicalUnicodeTestFunctionAnalysis_21_ (GGS_stringset & outArgument_outUnicodeTestFunctions,
+void routine_lexicalUnicodeTestFunctionAnalysis_21_ (GGS_StringSet & outArgument_outUnicodeTestFunctions,
                                                      Compiler * /* inCompiler */
                                                      COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outUnicodeTestFunctions.drop () ; // Release 'out' argument
-  GGS_stringset temp_0 = GGS_stringset::init (SOURCE_FILE ("lexique-component.galgas4", 373)) ;
+  GGS_StringSet temp_0 = GGS_StringSet::init (SOURCE_FILE ("lexique-component.galgas4", 373)) ;
   temp_0.plusPlusAssignOperation (GGS_string ("isUnicodeLetter")  COMMA_SOURCE_FILE ("lexique-component.galgas4", 371)) ;
   temp_0.plusPlusAssignOperation (GGS_string ("isLowerCaseUnicodeLetter")  COMMA_SOURCE_FILE ("lexique-component.galgas4", 372)) ;
   temp_0.plusPlusAssignOperation (GGS_string ("isUpperCaseUnicodeLetter")  COMMA_SOURCE_FILE ("lexique-component.galgas4", 373)) ;
@@ -5574,12 +5574,12 @@ void cPtr_lexiqueComponentAST::method_semanticAnalysis (GGS__5B_lstring_5D_ & /*
   {
   routine_buildLexicalFunctionMap_21_ (var_lexicalFunctionMap_18893, inCompiler  COMMA_SOURCE_FILE ("lexique-component.galgas4", 482)) ;
   }
-  GGS_stringset var_unicodeTestFunctions_19024 ;
+  GGS_StringSet var_unicodeTestFunctions_19024 ;
   {
   routine_lexicalUnicodeTestFunctionAnalysis_21_ (var_unicodeTestFunctions_19024, inCompiler  COMMA_SOURCE_FILE ("lexique-component.galgas4", 484)) ;
   }
   const GGS_lexiqueComponentAST temp_1 = this ;
-  GGS_lexiqueAnalysisContext var_lexiqueAnalysisContext_19121 = GGS_lexiqueAnalysisContext::init_21__21__21__21__21__21__21__21__21__21_ (temp_1.readProperty_mLexiqueComponentName ().readProperty_string (), var_lexicalRoutineMap_18770, var_lexicalFunctionMap_18893, GGS_lexicalMessageMap::init (HERE), GGS_terminalMap::init (HERE), GGS__5B_terminalAST_5D_::init (HERE), GGS_lexicalAttributeMap::init (HERE), GGS_lexicalExplicitTokenListMapMap::init (HERE), GGS_stringset::init (HERE), var_unicodeTestFunctions_19024, inCompiler COMMA_HERE) ;
+  GGS_lexiqueAnalysisContext var_lexiqueAnalysisContext_19121 = GGS_lexiqueAnalysisContext::init_21__21__21__21__21__21__21__21__21__21_ (temp_1.readProperty_mLexiqueComponentName ().readProperty_string (), var_lexicalRoutineMap_18770, var_lexicalFunctionMap_18893, GGS_lexicalMessageMap::init (HERE), GGS_terminalMap::init (HERE), GGS__5B_terminalAST_5D_::init (HERE), GGS_lexicalAttributeMap::init (HERE), GGS_lexicalExplicitTokenListMapMap::init (HERE), GGS_StringSet::init (HERE), var_unicodeTestFunctions_19024, inCompiler COMMA_HERE) ;
   {
   const GGS_lexiqueComponentAST temp_2 = this ;
   routine_buildLexicalPropertyMap_3F__3F__26_ (var_lexicalTypeMap_18635, temp_2.readProperty_mLexicalPropertyListAST (), var_lexiqueAnalysisContext_19121.mProperty_mLexicalAttributeMap, inCompiler  COMMA_SOURCE_FILE ("lexique-component.galgas4", 499)) ;
@@ -5848,7 +5848,7 @@ GGS_string function_implementationZone_32_Galgas_33_ (const GGS_string & constin
                                                       const GGS_lexicalMessageMap & constinArgument_lexical_5F_message_5F_map,
                                                       const GGS__5B_terminalAST_5D_ & constinArgument_terminal_5F_list,
                                                       const GGS_lexicalExplicitTokenListMapMap & constinArgument_lexical_5F_token_5F_list_5F_map,
-                                                      const GGS_stringset & constinArgument_strings_5F_in_5F_explicit_5F_rules,
+                                                      const GGS_StringSet & constinArgument_strings_5F_in_5F_explicit_5F_rules,
                                                       const GGS__5B_abstractLexicalRuleAST_5D_ & constinArgument_lexical_5F_rule_5F_list,
                                                       const GGS__5B_lexicalRoutineAST_5D_ & constinArgument_lexical_5F_routine_5F_list,
                                                       const GGS_lexiqueAnalysisContext & constinArgument_lexique_5F_analysis_5F_context,
@@ -5926,7 +5926,7 @@ GGS_string function_implementationZone_32_Galgas_33_ (const GGS_string & constin
     enumerator_33382.gotoNextObject () ;
   }
   str0.appendCString ("\n    } ;\n    result = syntaxErrorMessageArray [inTerminalIndex] ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n//                      U N I C O D E    S T R I N G S\n//--------------------------------------------------------------------------------------------------\n") ;
-  UpEnumerator_stringset enumerator_33859 (constinArgument_strings_5F_in_5F_explicit_5F_rules) ;
+  UpEnumerator_StringSet enumerator_33859 (constinArgument_strings_5F_in_5F_explicit_5F_rules) ;
   while (enumerator_33859.hasCurrentObject ()) {
   GalgasBool test_2 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_2) {
@@ -6546,12 +6546,12 @@ void routine_updateGalgasTargets_3F_absoluteBuildDir_3F_buildDirName_3F__3F__3F_
                                                                                                                                                        const GGS__5B_string_5D_ constinArgument_inSwiftAppProductFileList,
                                                                                                                                                        const GGS__5B_string_5D_ constinArgument_inHandCodedSourceToolFileList,
                                                                                                                                                        const GGS_string constinArgument_inHandCodedSourceDirectory,
-                                                                                                                                                       const GGS_stringset constinArgument_inHandledExtensionSet,
-                                                                                                                                                       GGS_stringset & ioArgument_ioAllProductFileSet,
+                                                                                                                                                       const GGS_StringSet constinArgument_inHandledExtensionSet,
+                                                                                                                                                       GGS_StringSet & ioArgument_ioAllProductFileSet,
                                                                                                                                                        Compiler * inCompiler
                                                                                                                                                        COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string var_versionString_2380 = constinArgument_inProjectSettings.readProperty_majorVersion ().getter_bigint (SOURCE_FILE ("galgasTargetGeneration.galgas4", 43)).getter_string (SOURCE_FILE ("galgasTargetGeneration.galgas4", 43)).add_operation (GGS_string ("."), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 43)).add_operation (constinArgument_inProjectSettings.readProperty_minorVersion ().getter_bigint (SOURCE_FILE ("galgasTargetGeneration.galgas4", 44)).getter_string (SOURCE_FILE ("galgasTargetGeneration.galgas4", 44)), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 44)).add_operation (GGS_string ("."), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 44)).add_operation (constinArgument_inProjectSettings.readProperty_revision ().getter_bigint (SOURCE_FILE ("galgasTargetGeneration.galgas4", 45)).getter_string (SOURCE_FILE ("galgasTargetGeneration.galgas4", 45)), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 45)) ;
-  ioArgument_ioAllProductFileSet.plusAssignOperation(GGS_stringset::init_21_array (constinArgument_inSwiftAppProductFileList COMMA_HERE), inCompiler  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 46)) ;
+  ioArgument_ioAllProductFileSet.plusAssignOperation(GGS_StringSet::init_21_array (constinArgument_inSwiftAppProductFileList COMMA_HERE), inCompiler  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 46)) ;
   GGS_string var_projectDirectory_2605 = constinArgument_inProjectSourceFilePath.getter_deletingLastPathComponent (SOURCE_FILE ("galgasTargetGeneration.galgas4", 47)) ;
   GGS_string var_s_31__2708 = function_project_5F_header (var_versionString_2380, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 49)) ;
   GGS_bool joker_2847 ; // Joker input parameter
@@ -6708,7 +6708,7 @@ void routine_updateGalgasTargets_3F_absoluteBuildDir_3F_buildDirName_3F__3F__3F_
     }
     enumerator_6531.gotoNextObject () ;
   }
-  GGS_stringset var_handCodedSourceDirectorySet_6685 = GGS_stringset::init (HERE) ;
+  GGS_StringSet var_handCodedSourceDirectorySet_6685 = GGS_StringSet::init (HERE) ;
   UpEnumerator__5B_string_5D_ enumerator_6749 (constinArgument_inHandCodedSourceToolFileList) ;
   while (enumerator_6749.hasCurrentObject ()) {
     GGS_string var_subDir_6790 = enumerator_6749.current (HERE).getter_deletingLastPathComponent (SOURCE_FILE ("galgasTargetGeneration.galgas4", 148)) ;
@@ -6897,7 +6897,7 @@ void routine_updateGalgasTargets_3F_absoluteBuildDir_3F_buildDirName_3F__3F__3F_
         if (GalgasBool::boolTrue == test_26) {
           GGS_string var_groupRef_15257 ;
           {
-          extensionSetter_addGroupWithFiles (var_xcodeProject_10235, GGS_string ("Hand Coded Sources (Tool)"), GGS_string ("../sources/tool-sources/"), GGS_stringset::init_21_array (constinArgument_inHandCodedSourceToolFileList COMMA_HERE), var_buildCFileRefListForTool_14473, var_buildCppFileRefListForTool_14522, var_swift_5F_FileRefList_14573, var_frameworksFileRefList_14615, var_resourceFileBuildRefs_14661, var_groupRef_15257, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 328)) ;
+          extensionSetter_addGroupWithFiles (var_xcodeProject_10235, GGS_string ("Hand Coded Sources (Tool)"), GGS_string ("../sources/tool-sources/"), GGS_StringSet::init_21_array (constinArgument_inHandCodedSourceToolFileList COMMA_HERE), var_buildCFileRefListForTool_14473, var_buildCppFileRefListForTool_14522, var_swift_5F_FileRefList_14573, var_frameworksFileRefList_14615, var_resourceFileBuildRefs_14661, var_groupRef_15257, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 328)) ;
           }
           {
           extensionSetter_placeGroupAsMainGroup (var_xcodeProject_10235, var_groupRef_15257, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 339)) ;
@@ -6910,14 +6910,14 @@ void routine_updateGalgasTargets_3F_absoluteBuildDir_3F_buildDirName_3F__3F__3F_
       var_outputGroupFileList_15394.plusAssignOperation(constinArgument_inSwiftAppProductFileList.add_operation (temp_27, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 343)), inCompiler  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 343)) ;
       GGS_string var_groupRef_16012 ;
       {
-      extensionSetter_addGroupWithFiles (var_xcodeProject_10235, GGS_string ("Generated by GALGAS"), GGS_string ("../").add_operation (constinArgument_inBuildDirectoryName, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 346)).add_operation (GGS_string ("/output"), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 346)), GGS_stringset::init_21_array (var_outputGroupFileList_15394 COMMA_HERE), var_buildCFileRefListForTool_14473, var_buildCppFileRefListForTool_14522, var_swift_5F_FileRefList_14573, var_frameworksFileRefList_14615, var_resourceFileBuildRefs_14661, var_groupRef_16012, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 344)) ;
+      extensionSetter_addGroupWithFiles (var_xcodeProject_10235, GGS_string ("Generated by GALGAS"), GGS_string ("../").add_operation (constinArgument_inBuildDirectoryName, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 346)).add_operation (GGS_string ("/output"), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 346)), GGS_StringSet::init_21_array (var_outputGroupFileList_15394 COMMA_HERE), var_buildCFileRefListForTool_14473, var_buildCppFileRefListForTool_14522, var_swift_5F_FileRefList_14573, var_frameworksFileRefList_14615, var_resourceFileBuildRefs_14661, var_groupRef_16012, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 344)) ;
       }
       {
       extensionSetter_placeGroupAsMainGroup (var_xcodeProject_10235, var_groupRef_16012, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 355)) ;
       }
       GGS__5B_string_5D_ var_libpmReferenceGroupList_16107 = GGS__5B_string_5D_::init (HERE) ;
       {
-      GGS_stringset temp_28 = GGS_stringset::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 370)) ;
+      GGS_StringSet temp_28 = GGS_StringSet::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 370)) ;
       temp_28.plusPlusAssignOperation (GGS_string ("BinaryDecisionDiagramRelationConfiguration.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 362)) ;
       temp_28.plusPlusAssignOperation (GGS_string ("BinaryDecisionDiagramRelationConfiguration.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 363)) ;
       temp_28.plusPlusAssignOperation (GGS_string ("BinaryDecisionDiagramRelation.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 364)) ;
@@ -6931,7 +6931,7 @@ void routine_updateGalgasTargets_3F_absoluteBuildDir_3F_buildDirName_3F__3F__3F_
       }
       var_libpmReferenceGroupList_16107.plusPlusAssignOperation (var_groupRef_16012  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 379)) ;
       {
-      GGS_stringset temp_29 = GGS_stringset::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 421)) ;
+      GGS_StringSet temp_29 = GGS_StringSet::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 421)) ;
       temp_29.plusPlusAssignOperation (GGS_string ("BigSigned-add.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 385)) ;
       temp_29.plusPlusAssignOperation (GGS_string ("BigSigned-bit.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 386)) ;
       temp_29.plusPlusAssignOperation (GGS_string ("BigSigned-chunk-operations.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 387)) ;
@@ -6973,7 +6973,7 @@ void routine_updateGalgasTargets_3F_absoluteBuildDir_3F_buildDirName_3F__3F__3F_
       }
       var_libpmReferenceGroupList_16107.plusPlusAssignOperation (var_groupRef_16012  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 430)) ;
       {
-      GGS_stringset temp_30 = GGS_stringset::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 474)) ;
+      GGS_StringSet temp_30 = GGS_StringSet::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 474)) ;
       temp_30.plusPlusAssignOperation (GGS_string ("AbstractScanner.swift")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 436)) ;
       temp_30.plusPlusAssignOperation (GGS_string ("AllocationDebugView.swift")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 437)) ;
       temp_30.plusPlusAssignOperation (GGS_string ("Application.swift")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 438)) ;
@@ -7017,7 +7017,7 @@ void routine_updateGalgasTargets_3F_absoluteBuildDir_3F_buildDirName_3F__3F__3F_
       }
       var_libpmReferenceGroupList_16107.plusPlusAssignOperation (var_groupRef_16012  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 483)) ;
       {
-      GGS_stringset temp_31 = GGS_stringset::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 491)) ;
+      GGS_StringSet temp_31 = GGS_StringSet::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 491)) ;
       temp_31.plusPlusAssignOperation (GGS_string ("GenericArray.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 489)) ;
       temp_31.plusPlusAssignOperation (GGS_string ("GenericUniqueArray.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 490)) ;
       temp_31.plusPlusAssignOperation (GGS_string ("GenericUniqueMatrix.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 491)) ;
@@ -7025,7 +7025,7 @@ void routine_updateGalgasTargets_3F_absoluteBuildDir_3F_buildDirName_3F__3F__3F_
       }
       var_libpmReferenceGroupList_16107.plusPlusAssignOperation (var_groupRef_16012  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 500)) ;
       {
-      GGS_stringset temp_32 = GGS_stringset::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 517)) ;
+      GGS_StringSet temp_32 = GGS_StringSet::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 517)) ;
       temp_32.plusPlusAssignOperation (GGS_string ("F_mainForLIBPM.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 506)) ;
       temp_32.plusPlusAssignOperation (GGS_string ("F_mainForLIBPM.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 507)) ;
       temp_32.plusPlusAssignOperation (GGS_string ("analyzeCommandLineOptions.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 508)) ;
@@ -7042,7 +7042,7 @@ void routine_updateGalgasTargets_3F_absoluteBuildDir_3F_buildDirName_3F__3F__3F_
       }
       var_libpmReferenceGroupList_16107.plusPlusAssignOperation (var_groupRef_16012  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 526)) ;
       {
-      GGS_stringset temp_33 = GGS_stringset::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 541)) ;
+      GGS_StringSet temp_33 = GGS_StringSet::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 541)) ;
       temp_33.plusPlusAssignOperation (GGS_string ("FileManager.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 532)) ;
       temp_33.plusPlusAssignOperation (GGS_string ("FileManager.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 533)) ;
       temp_33.plusPlusAssignOperation (GGS_string ("AbstractFileHandle.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 534)) ;
@@ -7057,7 +7057,7 @@ void routine_updateGalgasTargets_3F_absoluteBuildDir_3F_buildDirName_3F__3F__3F_
       }
       var_libpmReferenceGroupList_16107.plusPlusAssignOperation (var_groupRef_16012  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 550)) ;
       {
-      GGS_stringset temp_34 = GGS_stringset::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 612)) ;
+      GGS_StringSet temp_34 = GGS_StringSet::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 612)) ;
       temp_34.plusPlusAssignOperation (GGS_string ("AC_GALGAS_reference_class.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 556)) ;
       temp_34.plusPlusAssignOperation (GGS_string ("AC_GALGAS_reference_class.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 557)) ;
       temp_34.plusPlusAssignOperation (GGS_string ("AbstractStrongPtrClass.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 558)) ;
@@ -7102,7 +7102,7 @@ void routine_updateGalgasTargets_3F_absoluteBuildDir_3F_buildDirName_3F__3F__3F_
       temp_34.plusPlusAssignOperation (GGS_string ("GGS_s64.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 597)) ;
       temp_34.plusPlusAssignOperation (GGS_string ("GGS_string.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 598)) ;
       temp_34.plusPlusAssignOperation (GGS_string ("GGS_string-getters.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 599)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("GGS_stringset.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 600)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("GGS_StringSet.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 600)) ;
       temp_34.plusPlusAssignOperation (GGS_string ("GGS_timer.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 601)) ;
       temp_34.plusPlusAssignOperation (GGS_string ("GGS_u8.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 602)) ;
       temp_34.plusPlusAssignOperation (GGS_string ("GGS_u16.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 603)) ;
@@ -7119,7 +7119,7 @@ void routine_updateGalgasTargets_3F_absoluteBuildDir_3F_buildDirName_3F__3F__3F_
       }
       var_libpmReferenceGroupList_16107.plusPlusAssignOperation (var_groupRef_16012  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 621)) ;
       {
-      GGS_stringset temp_35 = GGS_stringset::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 632)) ;
+      GGS_StringSet temp_35 = GGS_StringSet::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 632)) ;
       temp_35.plusPlusAssignOperation (GGS_string ("AbstractOutputStream.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 627)) ;
       temp_35.plusPlusAssignOperation (GGS_string ("AbstractOutputStream.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 628)) ;
       temp_35.plusPlusAssignOperation (GGS_string ("ConsoleOut.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 629)) ;
@@ -7130,7 +7130,7 @@ void routine_updateGalgasTargets_3F_absoluteBuildDir_3F_buildDirName_3F__3F__3F_
       }
       var_libpmReferenceGroupList_16107.plusPlusAssignOperation (var_groupRef_16012  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 641)) ;
       {
-      GGS_stringset temp_36 = GGS_stringset::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 652)) ;
+      GGS_StringSet temp_36 = GGS_StringSet::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 652)) ;
       temp_36.plusPlusAssignOperation (GGS_string ("String-class-getters.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 647)) ;
       temp_36.plusPlusAssignOperation (GGS_string ("String-class.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 648)) ;
       temp_36.plusPlusAssignOperation (GGS_string ("String-class.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 649)) ;
@@ -7141,7 +7141,7 @@ void routine_updateGalgasTargets_3F_absoluteBuildDir_3F_buildDirName_3F__3F__3F_
       }
       var_libpmReferenceGroupList_16107.plusPlusAssignOperation (var_groupRef_16012  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 661)) ;
       {
-      GGS_stringset temp_37 = GGS_stringset::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 670)) ;
+      GGS_StringSet temp_37 = GGS_StringSet::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 670)) ;
       temp_37.plusPlusAssignOperation (GGS_string ("DateTime.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 667)) ;
       temp_37.plusPlusAssignOperation (GGS_string ("DateTime.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 668)) ;
       temp_37.plusPlusAssignOperation (GGS_string ("Timer.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 669)) ;
@@ -7150,7 +7150,7 @@ void routine_updateGalgasTargets_3F_absoluteBuildDir_3F_buildDirName_3F__3F__3F_
       }
       var_libpmReferenceGroupList_16107.plusPlusAssignOperation (var_groupRef_16012  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 679)) ;
       {
-      GGS_stringset temp_38 = GGS_stringset::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 714)) ;
+      GGS_StringSet temp_38 = GGS_StringSet::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 714)) ;
       temp_38.plusPlusAssignOperation (GGS_string ("basic-allocation.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 685)) ;
       temp_38.plusPlusAssignOperation (GGS_string ("basic-allocation.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 686)) ;
       temp_38.plusPlusAssignOperation (GGS_string ("U8Data.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 687)) ;
@@ -7193,7 +7193,7 @@ void routine_updateGalgasTargets_3F_absoluteBuildDir_3F_buildDirName_3F__3F__3F_
       }
       GGS_string var_resourcesGroupRef_28702 ;
       {
-      GGS_stringset temp_39 = GGS_stringset::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 731)) ;
+      GGS_StringSet temp_39 = GGS_StringSet::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 731)) ;
       temp_39.plusPlusAssignOperation (GGS_string ("Info.plist")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 731)) ;
       extensionSetter_addGroupWithFiles (var_xcodeProject_10235, GGS_string ("Resources"), GGS_string ("."), temp_39, var_buildCFileRefListForTool_14473, var_buildCppFileRefListForTool_14522, var_swift_5F_FileRefList_14573, var_frameworksFileRefList_14615, var_resourceFileBuildRefs_14661, var_resourcesGroupRef_28702, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 728)) ;
       }
@@ -7202,14 +7202,14 @@ void routine_updateGalgasTargets_3F_absoluteBuildDir_3F_buildDirName_3F__3F__3F_
       }
       GGS_string var_userResourcesGroupRef_29250 ;
       {
-      extensionSetter_addGroupWithFiles (var_xcodeProject_10235, GGS_string ("User Resources"), GGS_string ("userResources"), GGS_stringset::init_21_array (var_resourceFiles_9868 COMMA_HERE), var_buildCFileRefListForTool_14473, var_buildCppFileRefListForTool_14522, var_swift_5F_FileRefList_14573, var_frameworksFileRefList_14615, var_resourceFileBuildRefs_14661, var_userResourcesGroupRef_29250, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 741)) ;
+      extensionSetter_addGroupWithFiles (var_xcodeProject_10235, GGS_string ("User Resources"), GGS_string ("userResources"), GGS_StringSet::init_21_array (var_resourceFiles_9868 COMMA_HERE), var_buildCFileRefListForTool_14473, var_buildCppFileRefListForTool_14522, var_swift_5F_FileRefList_14573, var_frameworksFileRefList_14615, var_resourceFileBuildRefs_14661, var_userResourcesGroupRef_29250, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 741)) ;
       }
       {
       extensionSetter_placeGroupAsMainGroup (var_xcodeProject_10235, var_userResourcesGroupRef_29250, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 752)) ;
       }
       GGS_string var_frameworkGroupRef_29864 ;
       {
-      GGS_stringset temp_40 = GGS_stringset::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 759)) ;
+      GGS_StringSet temp_40 = GGS_StringSet::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 759)) ;
       temp_40.plusPlusAssignOperation (GGS_string ("AppKit.framework")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 758)) ;
       temp_40.plusPlusAssignOperation (GGS_string ("Cocoa.framework")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 759)) ;
       extensionSetter_addGroupWithFiles (var_xcodeProject_10235, GGS_string ("Frameworks for App"), GGS_string ("/System/Library/Frameworks"), temp_40, var_buildCFileRefListForTool_14473, var_buildCppFileRefListForTool_14522, var_swift_5F_FileRefList_14573, var_frameworksFileRefList_14615, var_resourceFileBuildRefs_14661, var_frameworkGroupRef_29864, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 754)) ;
@@ -7504,7 +7504,7 @@ GGS_string function_project_5F_header (const GGS_string & constinArgument_versio
 GGS_string function_makefile_5F_info_5F_plist (const GGS_string & constinArgument_project_5F_name,
                                                const GGS_string & constinArgument_application_5F_bundle_5F_base,
                                                const GGS_string & constinArgument_version_5F_string,
-                                               const GGS_stringset & constinArgument_handled_5F_extension_5F_set,
+                                               const GGS_StringSet & constinArgument_handled_5F_extension_5F_set,
                                                const GGS_string & constinArgument_macosx_5F_deployment_5F_target,
                                                Compiler * inCompiler
                                                COMMA_UNUSED_LOCATION_ARGS) {
@@ -7518,7 +7518,7 @@ GGS_string function_makefile_5F_info_5F_plist (const GGS_string & constinArgumen
   str0.appendCString ("</string>\n <key>CFBundleShortVersionString</key>\n <string>") ;
   str0.plusAssignOperation (constinArgument_version_5F_string, inCompiler COMMA_HERE) ;
   str0.appendCString ("</string>\n <key>NSMainNibFile</key>\n <string>MainMenu</string>\n <key>NSPrincipalClass</key>\n <string>NSApplication</string>\n <key>CFBundleDocumentTypes</key>\n <array>\n") ;
-  UpEnumerator_stringset enumerator_48399 (constinArgument_handled_5F_extension_5F_set) ;
+  UpEnumerator_StringSet enumerator_48399 (constinArgument_handled_5F_extension_5F_set) ;
   while (enumerator_48399.hasCurrentObject ()) {
   str0.appendCString ("  <dict>\n			<key>CFBundleTypeIconFile</key>\n			<string>") ;
   str0.plusAssignOperation (enumerator_48399.current (HERE), inCompiler COMMA_HERE) ;
@@ -7530,7 +7530,7 @@ GGS_string function_makefile_5F_info_5F_plist (const GGS_string & constinArgumen
     enumerator_48399.gotoNextObject () ;
   }
   str0.appendCString ("\n </array>\n <key>UTExportedTypeDeclarations</key>\n <array>\n") ;
-  UpEnumerator_stringset enumerator_48996 (constinArgument_handled_5F_extension_5F_set) ;
+  UpEnumerator_StringSet enumerator_48996 (constinArgument_handled_5F_extension_5F_set) ;
   while (enumerator_48996.hasCurrentObject ()) {
   str0.appendCString ("  <dict>\n    <key>UTTypeConformsTo</key>\n    <array>\n      <string>public.text</string>\n    </array>\n    <key>UTTypeDescription</key>\n    <string>") ;
   str0.plusAssignOperation (enumerator_48996.current (HERE), inCompiler COMMA_HERE) ;
@@ -7554,7 +7554,7 @@ GGS_string function_makefile_5F_info_5F_plist (const GGS_string & constinArgumen
 //   Function json_file_list
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_json_5F_file_5F_list (const GGS_stringset & constinArgument_hand_5F_coded_5F_source_5F_dir_5F_set,
+GGS_string function_json_5F_file_5F_list (const GGS_StringSet & constinArgument_hand_5F_coded_5F_source_5F_dir_5F_set,
                                           const GGS__5B_string_5D_ & constinArgument_hand_5F_coded_5F_source_5F_file_5F_list,
                                           const GGS__5B_string_5D_ & constinArgument_makefile_5F_file_5F_list,
                                           const GGS__5B_string_5D_ & constinArgument_tool_5F_link_5F_list,
@@ -7590,7 +7590,7 @@ GGS_string function_json_5F_file_5F_list (const GGS_stringset & constinArgument_
   str0.appendCString ("/time\",\n     \"") ;
   str0.plusAssignOperation (constinArgument_libpm_5F_directory_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/utilities\"") ;
-  UpEnumerator_stringset enumerator_50737 (constinArgument_hand_5F_coded_5F_source_5F_dir_5F_set) ;
+  UpEnumerator_StringSet enumerator_50737 (constinArgument_hand_5F_coded_5F_source_5F_dir_5F_set) ;
   while (enumerator_50737.hasCurrentObject ()) {
   str0.appendCString (",\n         \"") ;
   str0.plusAssignOperation (enumerator_50737.current (HERE), inCompiler COMMA_HERE) ;
@@ -7612,7 +7612,7 @@ GGS_string function_json_5F_file_5F_list (const GGS_stringset & constinArgument_
   str0.appendCString ("\",\n") ;
     enumerator_50915.gotoNextObject () ;
   }
-  str0.appendCString ("    \"AbstractCommandLineOption.cpp\",\n    \"BoolCommandLineOption.cpp\",\n    \"UIntCommandLineOption.cpp\",\n    \"StringCommandLineOption.cpp\",\n    \"analyzeCommandLineOptions.cpp\",\n    \"F_mainForLIBPM.cpp\",\n    \"BinaryDecisionDiagram.cpp\",\n    \"BinaryDecisionDiagramRelationSingleType.cpp\",\n    \"BinaryDecisionDiagramRelationConfiguration.cpp\",\n    \"BinaryDecisionDiagramRelation.cpp\",\n    \"FileManager.cpp\",\n    \"AbstractFileHandle.cpp\",\n    \"TextFileWrite.cpp\",\n    \"HTMLFileWrite.cpp\",\n    \"BinaryFileWrite.cpp\",\n    \"AbstractOutputStream.cpp\",\n    \"ColoredConsole.cpp\",\n    \"ConsoleOut.cpp\",\n    \"utf32.cpp\",\n    \"String-class-getters.cpp\",\n    \"String-class.cpp\",\n    \"HTMLString.cpp\",\n    \"GALGAS_print.cpp\",\n    \"Timer.cpp\",\n    \"DateTime.cpp\",\n    \"PrologueEpilogue.cpp\",\n    \"SharedObject.cpp\",\n    \"BigSigned-add.cpp\",\n    \"BigSigned-bit.cpp\",\n    \"BigSigned-chunk-operations.cpp\",\n    \"BigSigned-constructors.cpp\",\n    \"BigSigned-conversions.cpp\",\n    \"BigSigned-divide.cpp\",\n    \"BigSigned-logic-operations.cpp\",\n    \"BigSigned-multiply.cpp\",\n    \"BigSigned-print.cpp\",\n    \"BigSigned-shifts.cpp\",\n    \"BigSigned-subtract.cpp\",\n    \"BigSigned-utilities.cpp\",\n    \"BigSigned.cpp\",\n    \"BigUnsigned-add.cpp\",\n    \"BigUnsigned-bit.cpp\",\n    \"BigUnsigned-chunk-operations.cpp\",\n    \"BigUnsigned-constructors.cpp\",\n    \"BigUnsigned-conversions.cpp\",\n    \"BigUnsigned-divide-naive.cpp\",\n    \"BigUnsigned-divide.cpp\",\n    \"BigUnsigned-logic-operations.cpp\",\n    \"BigUnsigned-multiply.cpp\",\n    \"BigUnsigned-print.cpp\",\n    \"BigUnsigned-shifts.cpp\",\n    \"BigUnsigned-subtract.cpp\",\n    \"BigUnsigned-utilities.cpp\",\n    \"ChunkSharedArray.cpp\",\n    \"UInt128.cpp\",\n    \"U8Data.cpp\",\n    \"F_DisplayException.cpp\",\n    \"macroAssert.cpp\",\n    \"F_GetPrime.cpp\",\n    \"MF_MemoryControl.cpp\",\n    \"cpp-allocation.cpp\",\n    \"basic-allocation.cpp\",\n    \"UInt32Set.cpp\",\n    \"DirectedGraph.cpp\",\n    \"md5.cpp\",\n    \"SHA256.cpp\",\n    \"galgas-random.cpp\",\n    \"execution-mode.cpp\",\n    \"filewrapper-utilities.cpp\",\n    \"Compiler.cpp\",\n    \"Lexique.cpp\",\n    \"Lexique-parsing.cpp\",\n    \"LocationInSource.cpp\",\n    \"SourceTextInString.cpp\",\n    \"galgas-input-output.cpp\",\n    \"IssueWithFixIt.cpp\",\n    \"Enumerator_range.cpp\",\n    \"IndexingDictionary.cpp\",\n    \"IssueDescriptor.cpp\",\n    \"LexiqueIntrospection.cpp\",\n    \"AC_GALGAS_reference_class.cpp\",\n    \"AbstractStrongPtrClass.cpp\",\n    \"GGS_application.cpp\",\n    \"GGS_bigint.cpp\",\n    \"GGS_binaryset.cpp\",\n    \"GGS_bool.cpp\",\n    \"GGS_char.cpp\",\n    \"GGS_data.cpp\",\n    \"GGS_f64.cpp\",\n    \"GGS_filewrapper.cpp\",\n    \"GGS_location.cpp\",\n    \"GGS_s32.cpp\",\n    \"GGS_s64.cpp\",\n    \"GGS_string.cpp\",\n    \"GGS_string-getters.cpp\",\n    \"GGS_stringset.cpp\",\n    \"GGS_timer.cpp\",\n    \"GGS_u8.cpp\",\n    \"GGS_u16.cpp\",\n    \"GGS_u32.cpp\",\n    \"GGS_u64.cpp\"\n  ],\n  \"USER_LINK_OPTIONS\" : [") ;
+  str0.appendCString ("    \"AbstractCommandLineOption.cpp\",\n    \"BoolCommandLineOption.cpp\",\n    \"UIntCommandLineOption.cpp\",\n    \"StringCommandLineOption.cpp\",\n    \"analyzeCommandLineOptions.cpp\",\n    \"F_mainForLIBPM.cpp\",\n    \"BinaryDecisionDiagram.cpp\",\n    \"BinaryDecisionDiagramRelationSingleType.cpp\",\n    \"BinaryDecisionDiagramRelationConfiguration.cpp\",\n    \"BinaryDecisionDiagramRelation.cpp\",\n    \"FileManager.cpp\",\n    \"AbstractFileHandle.cpp\",\n    \"TextFileWrite.cpp\",\n    \"HTMLFileWrite.cpp\",\n    \"BinaryFileWrite.cpp\",\n    \"AbstractOutputStream.cpp\",\n    \"ColoredConsole.cpp\",\n    \"ConsoleOut.cpp\",\n    \"utf32.cpp\",\n    \"String-class-getters.cpp\",\n    \"String-class.cpp\",\n    \"HTMLString.cpp\",\n    \"GALGAS_print.cpp\",\n    \"Timer.cpp\",\n    \"DateTime.cpp\",\n    \"PrologueEpilogue.cpp\",\n    \"SharedObject.cpp\",\n    \"BigSigned-add.cpp\",\n    \"BigSigned-bit.cpp\",\n    \"BigSigned-chunk-operations.cpp\",\n    \"BigSigned-constructors.cpp\",\n    \"BigSigned-conversions.cpp\",\n    \"BigSigned-divide.cpp\",\n    \"BigSigned-logic-operations.cpp\",\n    \"BigSigned-multiply.cpp\",\n    \"BigSigned-print.cpp\",\n    \"BigSigned-shifts.cpp\",\n    \"BigSigned-subtract.cpp\",\n    \"BigSigned-utilities.cpp\",\n    \"BigSigned.cpp\",\n    \"BigUnsigned-add.cpp\",\n    \"BigUnsigned-bit.cpp\",\n    \"BigUnsigned-chunk-operations.cpp\",\n    \"BigUnsigned-constructors.cpp\",\n    \"BigUnsigned-conversions.cpp\",\n    \"BigUnsigned-divide-naive.cpp\",\n    \"BigUnsigned-divide.cpp\",\n    \"BigUnsigned-logic-operations.cpp\",\n    \"BigUnsigned-multiply.cpp\",\n    \"BigUnsigned-print.cpp\",\n    \"BigUnsigned-shifts.cpp\",\n    \"BigUnsigned-subtract.cpp\",\n    \"BigUnsigned-utilities.cpp\",\n    \"ChunkSharedArray.cpp\",\n    \"UInt128.cpp\",\n    \"U8Data.cpp\",\n    \"F_DisplayException.cpp\",\n    \"macroAssert.cpp\",\n    \"F_GetPrime.cpp\",\n    \"MF_MemoryControl.cpp\",\n    \"cpp-allocation.cpp\",\n    \"basic-allocation.cpp\",\n    \"UInt32Set.cpp\",\n    \"DirectedGraph.cpp\",\n    \"md5.cpp\",\n    \"SHA256.cpp\",\n    \"galgas-random.cpp\",\n    \"execution-mode.cpp\",\n    \"filewrapper-utilities.cpp\",\n    \"Compiler.cpp\",\n    \"Lexique.cpp\",\n    \"Lexique-parsing.cpp\",\n    \"LocationInSource.cpp\",\n    \"SourceTextInString.cpp\",\n    \"galgas-input-output.cpp\",\n    \"IssueWithFixIt.cpp\",\n    \"Enumerator_range.cpp\",\n    \"IndexingDictionary.cpp\",\n    \"IssueDescriptor.cpp\",\n    \"LexiqueIntrospection.cpp\",\n    \"AC_GALGAS_reference_class.cpp\",\n    \"AbstractStrongPtrClass.cpp\",\n    \"GGS_application.cpp\",\n    \"GGS_bigint.cpp\",\n    \"GGS_binaryset.cpp\",\n    \"GGS_bool.cpp\",\n    \"GGS_char.cpp\",\n    \"GGS_data.cpp\",\n    \"GGS_f64.cpp\",\n    \"GGS_filewrapper.cpp\",\n    \"GGS_location.cpp\",\n    \"GGS_s32.cpp\",\n    \"GGS_s64.cpp\",\n    \"GGS_string.cpp\",\n    \"GGS_string-getters.cpp\",\n    \"GGS_StringSet.cpp\",\n    \"GGS_timer.cpp\",\n    \"GGS_u8.cpp\",\n    \"GGS_u16.cpp\",\n    \"GGS_u32.cpp\",\n    \"GGS_u64.cpp\"\n  ],\n  \"USER_LINK_OPTIONS\" : [") ;
   UpEnumerator__5B_string_5D_ enumerator_53810 (constinArgument_tool_5F_link_5F_list) ;
   while (enumerator_53810.hasCurrentObject ()) {
   str0.appendCString ("\n    \"") ;

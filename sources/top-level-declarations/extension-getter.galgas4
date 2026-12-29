@@ -263,7 +263,7 @@ final class @extensionGetterForGeneration : @semanticDeclarationWithHeaderForGen
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendDeclaration1 (?!@stringset _ioInclusionSet,
+  override proc appendDeclaration1 (?!@StringSet _ioInclusionSet,
                                       !@string outHeader) {
     if self.mImplementedAsFunction then
       outHeader = extensionGetterAsFunctionDeclaration (
@@ -285,7 +285,7 @@ final class @extensionGetterForGeneration : @semanticDeclarationWithHeaderForGen
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc appendSpecificImplementation (let @unifiedTypeMap _inTypeMap,
-                                              ?!@stringset ioInclusionSet,
+                                              ?!@StringSet ioInclusionSet,
                                               !@string outImplementation) {
     for entry in self.mExtensionGetterFormalParameterList do
       entry.mFormalArgumentType.addHeaderFileName (!?ioInclusionSet)

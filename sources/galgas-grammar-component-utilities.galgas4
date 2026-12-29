@@ -114,7 +114,7 @@ proc checkLabelMap (let @location inNonTerminalLocation,
                     let [@nonTerminalLabelAST] inLabels,
                     let @location inOriginalNonTerminalLocation,
                     let @nonterminalSymbolLabelMapForGrammarAnalysis inNonterminalSymbolLabelMapForGrammarAnalysis) {
-  var @stringset labelStringSet = @()
+  var @StringSet labelStringSet = @()
   for aLabel in inLabels do
     labelStringSet ++= aLabel.mLabelName.string
     inNonterminalSymbolLabelMapForGrammarAnalysis.searchKey (aLabel.mLabelName, ?let formalParametersList)

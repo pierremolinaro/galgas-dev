@@ -217,9 +217,9 @@ final class @getterCallExpressionForGeneration : @semanticExpressionForGeneratio
 
   override proc generateExpression
     (?!@string ioGeneratedCode,
-    ?!@stringset ioInclusionSet,
+    ?!@StringSet ioInclusionSet,
     ?!@u32 ioTemporaryVariableIndex,
-    ?!@stringset ioUnusedVariableCppNameSet,
+    ?!@StringSet ioUnusedVariableCppNameSet,
     !@string outCppExpression
   ) {
   //--- Add return type header

@@ -214,7 +214,7 @@ abstract class @syntaxInstructionAST {
                                           let @string inLexiqueName,
                                           let @nonterminalMap inNonterminalMap,
                                           let @string inComponentName,
-                                          let @stringset inIndexNameSet,
+                                          let @StringSet inIndexNameSet,
                                           ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
                                           ?!@localVarManager ioVariableMap,
                                           ?!@u32 ioSelectMethodCount)
@@ -354,7 +354,7 @@ struct @prologueEpilogueAST {
 
 struct @galgasDeclarationAST {
   public var [@semanticDeclarationAST] mDeclarationList = @()
-  public var @stringset implicitTypeDeclarationSet = @()
+  public var @StringSet implicitTypeDeclarationSet = @()
   public var [@syntaxComponentAST] mSyntaxComponentList = @()
   public var @syntaxExtensions mSyntaxExtensions = @()
   public var [@galgasGUIComponentAST] mGUIComponentList = @()

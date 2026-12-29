@@ -193,9 +193,9 @@ final class @ifExpressionForGeneration : @semanticExpressionForGeneration {
 
 override proc @ifExpressionForGeneration.generateExpression
   (?!@string ioGeneratedCode,
-  ?!@stringset ioInclusionSet,
+  ?!@StringSet ioInclusionSet,
   ?!@u32 ioTemporaryVariableIndex,
-  ?!@stringset ioUnusedVariableCppNameSet,
+  ?!@StringSet ioUnusedVariableCppNameSet,
   !@string outCppExpression
 ) {
 //--- 'if' expression

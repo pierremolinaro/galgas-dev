@@ -80,7 +80,7 @@ final class @nonterminalCallInstruction : @syntaxInstructionAST {
                                             let @string _inLexiqueName,
                                             let @nonterminalMap inNonterminalMap,
                                             let @string _inComponentName,
-                                            let @stringset _inIndexNameSet,
+                                            let @StringSet _inIndexNameSet,
                                             ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
                                             ?!@localVarManager ioVariableMap,
                                             ?!@u32 _ioSelectMethodCount ) {
@@ -180,9 +180,9 @@ override func @nonterminalInstructionForGeneration.compareInstructionSyntaxSigna
 //! CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-override proc @nonterminalInstructionForGeneration.generateInstruction (?!@stringset ioInclusionSet,
+override proc @nonterminalInstructionForGeneration.generateInstruction (?!@StringSet ioInclusionSet,
                             ?!@u32 ioTemporaryVariableIndex,
-                            ?!@stringset ioUnusedVariableCppNameSet,
+                            ?!@StringSet ioUnusedVariableCppNameSet,
                             let @bool inGenerateSyntaxDirectedTranslationString,
                             ?!@string ioGeneratedCode) {
 //--- Parameters

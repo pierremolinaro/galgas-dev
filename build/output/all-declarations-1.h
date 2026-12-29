@@ -3426,25 +3426,25 @@ class cPtr_semanticDeclarationForGeneration : public AbstractStrongPtrClass {
   public: virtual class GGS_bool getter_isPredefined (Compiler * COMMA_LOCATION_ARGS) const = 0 ;
 
 //--- Extension proc appendDeclaration1
-  public: virtual void method_appendDeclaration_31_ (class GGS_stringset & arg__ioInclusionSet,
+  public: virtual void method_appendDeclaration_31_ (class GGS_StringSet & arg__ioInclusionSet,
            class GGS_string & arg_outHeader,
            Compiler * COMMA_LOCATION_ARGS) ;
 
 //--- Extension proc appendDeclaration2
   public: virtual void method_appendDeclaration_32_ (const class GGS_string arg__inOutputDirectory,
-           class GGS_stringset & arg__ioInclusionSet,
+           class GGS_StringSet & arg__ioInclusionSet,
            class GGS_string & arg_outHeader,
            Compiler * COMMA_LOCATION_ARGS) ;
 
 //--- Extension proc appendSpecificFiles
   public: virtual void method_appendSpecificFiles (const class GGS_string arg__inProductDirectory,
-           class GGS_stringset & arg__ioAllProductFileSet,
+           class GGS_StringSet & arg__ioAllProductFileSet,
            class GGS__5B_string_5D_ & arg__ioSwiftAppProductFileList,
            Compiler * COMMA_LOCATION_ARGS) ;
 
 //--- Extension proc appendSpecificImplementation
   public: virtual void method_appendSpecificImplementation (const class GGS_unifiedTypeMap arg__inUnifiedTypeMap,
-           class GGS_stringset & arg__ioInclusionSet,
+           class GGS_StringSet & arg__ioInclusionSet,
            class GGS_string & arg_outImplementation,
            Compiler * COMMA_LOCATION_ARGS) ;
 
@@ -6064,7 +6064,7 @@ class GGS_constantIndexMap final {
 
   public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
 
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+  public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
@@ -6568,7 +6568,7 @@ class GGS_propertyMap final {
 
   public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
 
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+  public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
@@ -6997,7 +6997,7 @@ class GGS_initializerMap final {
 
   public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
 
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+  public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
@@ -7501,7 +7501,7 @@ class GGS_classFunctionMap final {
 
   public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
 
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+  public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
@@ -7876,7 +7876,7 @@ class GGS_getterMap final {
 
   public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
 
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+  public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
@@ -8339,7 +8339,7 @@ class GGS_setterMap final {
 
   public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
 
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+  public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
@@ -8715,7 +8715,7 @@ class GGS_instanceMethodMap final {
 
   public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
 
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+  public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
@@ -9068,7 +9068,7 @@ class GGS_classMethodMap final {
 
   public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
 
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+  public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
@@ -9383,7 +9383,7 @@ class GGS_readSubscriptMap final {
 
   public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
 
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+  public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
@@ -9698,7 +9698,7 @@ class GGS_writeSubscriptMap final {
 
   public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
 
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+  public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,

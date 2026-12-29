@@ -48,7 +48,7 @@ proc appendPredefinedTypesASTs (?!@galgasDeclarationAST ioDeclarations) {
   appendPredefinedArrayTypeAST (!?ioDeclarations, "lstring")
   ioDeclarations.mDeclarationList ++= @u32TypeDeclarationAST (!isPredefined: true)
   appendPredefinedArrayTypeAST (!?ioDeclarations, "u32")
-  ioDeclarations.mDeclarationList ++= @stringsetTypeDeclarationAST (!isPredefined: true)
+  ioDeclarations.mDeclarationList ++= @StringSetTypeDeclarationAST (!isPredefined: true)
   ioDeclarations.mDeclarationList ++= @timerTypeDeclarationAST (!isPredefined: true)
 
   ioDeclarations.mDeclarationList ++= @ApplicationTypeDeclarationAST (!isPredefined: true)

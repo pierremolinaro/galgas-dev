@@ -161,7 +161,7 @@ final class @buildOptionTypeForGeneration : @semanticTypeForGeneration {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendDeclaration1 (?!@stringset _ioInclusionSet,
+  override proc appendDeclaration1 (?!@StringSet _ioInclusionSet,
                                     !@string outHeader) {
     let selfTypeDefinition = self.mSelfTypeEntry.definition
     outHeader = optionTypeHeader1 (
@@ -180,7 +180,7 @@ final class @buildOptionTypeForGeneration : @semanticTypeForGeneration {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc appendSpecificImplementation (let @unifiedTypeMap _inTypeMap,
-                                              ?!@stringset ioInclusionSet,
+                                              ?!@StringSet ioInclusionSet,
                                               !@string outImplementation) {
     self.mSelfTypeEntry.addHeaderFileName (!?ioInclusionSet)
     let selfTypeDefinition = self.mSelfTypeEntry.definition
@@ -195,7 +195,7 @@ final class @buildOptionTypeForGeneration : @semanticTypeForGeneration {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc appendSpecificFiles (let @string inProductDirectory,
-                                     ?!@stringset ioAllProductFileSet,
+                                     ?!@StringSet ioAllProductFileSet,
                                      ?!swift: [@string] ioSwiftAppProductFileList) {
   //--- Generate Cocoa header
     if @Application.errorCount == 0 then // , not self.mIsPredefined then

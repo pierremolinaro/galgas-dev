@@ -91,9 +91,9 @@ final class @procCallInstructionForGeneration : @semanticInstructionForGeneratio
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateInstruction (?!@stringset ioInclusionSet,
+  override proc generateInstruction (?!@StringSet ioInclusionSet,
                                      ?!@u32 ioTemporaryVariableIndex,
-                                     ?!@stringset ioUnusedVariableCppNameSet,
+                                     ?!@StringSet ioUnusedVariableCppNameSet,
                                      @bool _inGenerateSyntaxDirectedTranslationString,
                                      ?!@string ioGeneratedCode) {
     ioInclusionSet ++= "proc-" + self.routineMangledName.string.fileNameRepresentation

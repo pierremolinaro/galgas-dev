@@ -295,9 +295,9 @@ final class @selfSetterCallInstructionForGeneration : @semanticInstructionForGen
 
 //································································································*
 
-override proc @setterCallInstructionForGeneration.generateInstruction (?!@stringset ioInclusionSet,
+override proc @setterCallInstructionForGeneration.generateInstruction (?!@StringSet ioInclusionSet,
   ?!@u32 ioTemporaryVariableIndex,
-  ?!@stringset ioUnusedVariableCppNameSet,
+  ?!@StringSet ioUnusedVariableCppNameSet,
   let @bool _inGenerateSyntaxDirectedTranslationString,
   ?!@string ioGeneratedCode) {
   ioGeneratedCode += "{\n"
@@ -363,9 +363,9 @@ override proc @setterCallInstructionForGeneration.generateInstruction (?!@string
 
 //································································································*
 
-override proc @selfSetterCallInstructionForGeneration.generateInstruction (?!@stringset ioInclusionSet,
+override proc @selfSetterCallInstructionForGeneration.generateInstruction (?!@StringSet ioInclusionSet,
   ?!@u32 ioTemporaryVariableIndex,
-  ?!@stringset ioUnusedVariableCppNameSet,
+  ?!@StringSet ioUnusedVariableCppNameSet,
   let @bool _inGenerateSyntaxDirectedTranslationString,
   ?!@string ioGeneratedCode) {
   ioGeneratedCode += "{\n"

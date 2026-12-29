@@ -213,7 +213,7 @@ final class @globalConstantDeclarationForGeneration : @semanticDeclarationWithHe
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendDeclaration1 (?!@stringset _ioInclusionSet,
+  override proc appendDeclaration1 (?!@StringSet _ioInclusionSet,
                                    !@string outHeader) {
     outHeader = functionDeclarationGeneration (
       self.mFunctionName,
@@ -225,7 +225,7 @@ final class @globalConstantDeclarationForGeneration : @semanticDeclarationWithHe
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc appendSpecificImplementation (let @unifiedTypeMap _inTypeMap,
-                                              ?!@stringset ioInclusionSet,
+                                              ?!@StringSet ioInclusionSet,
                                               !@string outImplementation) {
     ioInclusionSet ++= "func-" + self.mFunctionName.fileNameRepresentation
     generateFunction (

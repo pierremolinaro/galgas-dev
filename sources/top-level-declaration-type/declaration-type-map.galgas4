@@ -323,7 +323,7 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"keySet",
-      !returnedTypeName: "stringset",
+      !returnedTypeName: "StringSet",
       !hasCompilerArgument: true
     )
     enterBaseGetterWithoutArgument (
@@ -762,7 +762,7 @@ proc check_K_L_escapeCharacters (let @lstring inString) {  //--- Check escape se
 
 //--------------------------------------------------------------------------------------------------
 
-private let @stringset kForbiddenKeysForMap = ["lkey", "description", "object"]
+private let @StringSet kForbiddenKeysForMap = ["lkey", "description", "object"]
 
 //--------------------------------------------------------------------------------------------------
 //   CODE GENERATION
@@ -784,7 +784,7 @@ final class @mapTypeForGeneration : @semanticTypeForGeneration {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendDeclaration1 (?!@stringset _ioInclusionSet,
+  override proc appendDeclaration1 (?!@StringSet _ioInclusionSet,
                                     !@string outHeader) {
     let selfTypeDefinition = self.mSelfTypeEntry.definition
     outHeader = mapTypeHeader1 (
@@ -814,7 +814,7 @@ final class @mapTypeForGeneration : @semanticTypeForGeneration {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc appendSpecificImplementation (let @unifiedTypeMap _inTypeMap,
-                                               ?!@stringset ioInclusionSet,
+                                               ?!@StringSet ioInclusionSet,
                                                !@string outImplementation ) {
     self.mElementTypeEntry.addHeaderFileName (!?ioInclusionSet)
     self.mOptionalElementTypeEntry.addHeaderFileName (!?ioInclusionSet)
@@ -1217,11 +1217,11 @@ GGS_#(!type_identifier)#::sortedInfoArray (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_#(!type_identifier)#::getter_keySet (#(?^)#Compiler * inCompiler
+GGS_StringSet GGS_#(!type_identifier)#::getter_keySet (#(?^)#Compiler * inCompiler
         #(!^)#COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   if (isValid ()) {
-    result = GGS_stringset::init (THERE) ;
+    result = GGS_StringSet::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;

@@ -70,8 +70,8 @@ void appendFixItActions (GenericArray <FixItDescription> & ioArray,
 
 void appendFixItActions (GenericArray <FixItDescription> & ioArray,
                          const EnumFixItKind inKind,
-                         const GGS_stringset & inStringSet) {
-  UpEnumerator_stringset enumerator (inStringSet) ;
+                         const GGS_StringSet & inStringSet) {
+  UpEnumerator_StringSet enumerator (inStringSet) ;
   while (enumerator.hasCurrentObject ()) {
     const String s = enumerator.current_key (HERE).stringValue () ;
     ioArray.appendObject (FixItDescription (inKind, s)) ;

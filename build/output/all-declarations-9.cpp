@@ -8566,7 +8566,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_grammar_5F_start_5F_symbol_
                                                                                                const GGS_lstring constinArgument_inLabelName,
                                                                                                GGS__5B_nonTerminalLabelAST_5D_ & ioArgument_ioLabelList,
                                                                                                Lexique_galgasScanner_34_ * inCompiler) {
-  GGS_stringset var_argumentNameSet_3569 = GGS_stringset::init (HERE) ;
+  GGS_StringSet var_argumentNameSet_3569 = GGS_StringSet::init (HERE) ;
   GGS__5B_formalParameterAST_5D_ var_formalParameterList_3621 = GGS__5B_formalParameterAST_5D_::init (HERE) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__28_ COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 94)) ;
   switch (select_galgas_34_Syntax_104 (inCompiler)) {

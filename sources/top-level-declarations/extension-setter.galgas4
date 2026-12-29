@@ -252,7 +252,7 @@ override func @extensionSetterForGeneration.headerKind () -> @headerKind {
 
 //································································································
 
-override proc @extensionSetterForGeneration.appendDeclaration1 (?!@stringset _ioInclusionSet,
+override proc @extensionSetterForGeneration.appendDeclaration1 (?!@StringSet _ioInclusionSet,
                                                                 !@string outHeader) {
   outHeader = extensionSetterAsFunctionDeclaration (
     self.mReceiverType.definition.typeName.string,
@@ -265,7 +265,7 @@ override proc @extensionSetterForGeneration.appendDeclaration1 (?!@stringset _io
 
 override proc @extensionSetterForGeneration.appendSpecificImplementation (
                        let @unifiedTypeMap _inTypeMap,
-                       ?!@stringset ioInclusionSet,
+                       ?!@StringSet ioInclusionSet,
                        !@string outImplementation) {
   for entry in self.mExtensionSetterFormalParameterList do
     entry.mFormalArgumentType.addHeaderFileName (!?ioInclusionSet)

@@ -148,9 +148,9 @@ final class @filewrapperStaticPathInExpressionForGeneration : @semanticExpressio
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc generateExpression (?!@string _ioGeneratedCode,
-                                    ?!@stringset ioInclusionSet,
+                                    ?!@StringSet ioInclusionSet,
                                     ?!@u32 _ioTemporaryVariableIndex,
-                                    ?!@stringset _ioUnusedVariableCppNameSet,
+                                    ?!@StringSet _ioUnusedVariableCppNameSet,
                                     !@string outCppExpression) {
   //---
     self.filewrapperType.addHeaderFileName (!?ioInclusionSet)

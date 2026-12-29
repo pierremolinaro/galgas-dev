@@ -215,7 +215,7 @@ proc analyzeErrorOrWarningInstruction (let @lstring inUsefulnessCallerEntityName
        && (expression.mResultType != inAnalysisContext.predefinedTypes.mStringSetType)
        && (expression.mResultType != inAnalysisContext.predefinedTypes.mStringType) then
         error errorLocation : "expression type is @" + expression.mResultType.definition.typeName.string
-         + ", it should be an @string, @stringset, [@string] or [@lstring]"
+         + ", it should be an @string, @StringSet, [@string] or [@lstring]"
         
       end
       outFixitListForGeneration ++= .fixItReplace (!exp:expression)
@@ -234,7 +234,7 @@ proc analyzeErrorOrWarningInstruction (let @lstring inUsefulnessCallerEntityName
        && (expression.mResultType != inAnalysisContext.predefinedTypes.mStringSetType)
        && (expression.mResultType != inAnalysisContext.predefinedTypes.mStringType) then
         error errorLocation : "expression type is @" + expression.mResultType.definition.typeName.string
-         + ", it should be an @string, @stringset, [@string] or [@lstring]"
+         + ", it should be an @string, @StringSet, [@string] or [@lstring]"
         
       end
       outFixitListForGeneration ++= .fixItInsertBefore (!exp:expression)
@@ -253,7 +253,7 @@ proc analyzeErrorOrWarningInstruction (let @lstring inUsefulnessCallerEntityName
        && (expression.mResultType != inAnalysisContext.predefinedTypes.mStringSetType)
        && (expression.mResultType != inAnalysisContext.predefinedTypes.mStringType) then
         error errorLocation : "expression type is @" + expression.mResultType.definition.typeName.string
-         + ", it should be an @string, @stringset, [@string] or [@lstring]"
+         + ", it should be an @string, @StringSet, [@string] or [@lstring]"
         
       end
       outFixitListForGeneration ++= .fixItInsertAfter (!exp:expression)
@@ -313,9 +313,9 @@ override proc @errorInstructionAST.analyzeSemanticInstruction (
 //! GENERATION
 //--------------------------------------------------------------------------------------------------
 
-proc [@fixitElementForGeneration].generateFixIt (?!@stringset ioInclusionSet,
+proc [@fixitElementForGeneration].generateFixIt (?!@StringSet ioInclusionSet,
   ?!@u32 ioTemporaryVariableIndex,
-  ?!@stringset ioUnusedVariableCppNameSet,
+  ?!@StringSet ioUnusedVariableCppNameSet,
   let @bool _inGenerateSyntaxDirectedTranslationString,
   ?!@string ioGeneratedCode,
   !@string outFixItArrayCppName) {
@@ -369,9 +369,9 @@ final class @errorInstructionForGeneration : @semanticInstructionForGeneration {
 
 //································································································*
 
-override proc @errorInstructionForGeneration.generateInstruction (?!@stringset ioInclusionSet,
+override proc @errorInstructionForGeneration.generateInstruction (?!@StringSet ioInclusionSet,
   ?!@u32 ioTemporaryVariableIndex,
-  ?!@stringset ioUnusedVariableCppNameSet,
+  ?!@StringSet ioUnusedVariableCppNameSet,
   let @bool inGenerateSyntaxDirectedTranslationString,
   ?!@string ioGeneratedCode) {
 //--- Receiver expression

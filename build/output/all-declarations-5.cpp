@@ -190,11 +190,11 @@ GGS_extensionGetterMapForBuildingContext::sortedInfoArray (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_extensionGetterMapForBuildingContext::getter_keySet (Compiler * inCompiler
+GGS_StringSet GGS_extensionGetterMapForBuildingContext::getter_keySet (Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   if (isValid ()) {
-    result = GGS_stringset::init (THERE) ;
+    result = GGS_StringSet::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -516,7 +516,7 @@ class SharedGraph_semanticTypePrecedenceGraph : public SharedObject {
 
   public: void subGraph (GGS_semanticTypePrecedenceGraph & outResultingGraph,
                          const GGS__5B_lstring_5D_ & inStartNodes,
-                         const GGS_stringset & inNodesToExclude,
+                         const GGS_StringSet & inNodesToExclude,
                          Compiler * inCompiler
                          COMMA_LOCATION_ARGS) const ;
 
@@ -929,7 +929,7 @@ GGS__5B_semanticDeclarationAST_5D_ GGS_semanticTypePrecedenceGraph::graph (void)
 
 void SharedGraph_semanticTypePrecedenceGraph::subGraph (GGS_semanticTypePrecedenceGraph & outResultingGraph,
                             const GGS__5B_lstring_5D_ & inStartNodes,
-                            const GGS_stringset & inNodesToExclude,
+                            const GGS_StringSet & inNodesToExclude,
                             Compiler * inCompiler
                             COMMA_LOCATION_ARGS) const {
 //--- Build start node set
@@ -954,7 +954,7 @@ void SharedGraph_semanticTypePrecedenceGraph::subGraph (GGS_semanticTypePreceden
   }
 //--- Build node to exclude set
   UInt32Set nodesToExcludeSet ;
-  UpEnumerator_stringset enumerator2 (inNodesToExclude) ;
+  UpEnumerator_StringSet enumerator2 (inNodesToExclude) ;
   while (enumerator2.hasCurrentObject ()) {
     const GraphNode_semanticTypePrecedenceGraph * nodePtr = findNode (enumerator2.current_key (THERE).stringValue(), root()) ;
     if (nullptr == nodePtr) {
@@ -1009,7 +1009,7 @@ void SharedGraph_semanticTypePrecedenceGraph::subGraph (GGS_semanticTypePreceden
 
 void GGS_semanticTypePrecedenceGraph::subGraph (GGS_semanticTypePrecedenceGraph & outResultingGraph,
                                 const GGS__5B_lstring_5D_ & inStartNodes,
-                                const GGS_stringset & inNodesToExclude,
+                                const GGS_StringSet & inNodesToExclude,
                                 Compiler * inCompiler
                                 COMMA_LOCATION_ARGS) const {
   if (isValid () && inStartNodes.isValid () && inNodesToExclude.isValid ()) {
@@ -1882,7 +1882,7 @@ void GGS_semanticTypePrecedenceGraph::method_nodesWithNoPredecessor (GGS__5B_sem
 //--------------------------------------------------------------------------------------------------
 
 GGS_semanticTypePrecedenceGraph GGS_semanticTypePrecedenceGraph::getter_subgraphFromNodes (const GGS__5B_lstring_5D_ & inStartKeyList,
-                                                                                           const GGS_stringset & inKeysToExclude,
+                                                                                           const GGS_StringSet & inKeysToExclude,
                                                                                            Compiler * inCompiler
                                                                                            COMMA_LOCATION_ARGS) const {
   GGS_semanticTypePrecedenceGraph result ;
@@ -1903,7 +1903,7 @@ GGS__5B_semanticDeclarationAST_5D_ GGS_semanticTypePrecedenceGraph::getter_nodeL
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_lstring_5D_ GGS_semanticTypePrecedenceGraph::getter_accessibleNodesFrom (const GGS__5B_lstring_5D_ & inStartKeyList,
-                                                                                 const GGS_stringset & inNodesToExclude,
+                                                                                 const GGS_StringSet & inNodesToExclude,
                                                                                  Compiler * inCompiler
                                                                                  COMMA_LOCATION_ARGS) const {
   GGS__5B_lstring_5D_ result ;
@@ -3100,11 +3100,11 @@ GGS_scopeLocalVarMap::sortedInfoArray (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_scopeLocalVarMap::getter_keySet (Compiler * inCompiler
+GGS_StringSet GGS_scopeLocalVarMap::getter_keySet (Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   if (isValid ()) {
-    result = GGS_stringset::init (THERE) ;
+    result = GGS_StringSet::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -4858,11 +4858,11 @@ GGS_internalTypeMap::sortedInfoArray (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_internalTypeMap::getter_keySet (Compiler * inCompiler
+GGS_StringSet GGS_internalTypeMap::getter_keySet (Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   if (isValid ()) {
-    result = GGS_stringset::init (THERE) ;
+    result = GGS_StringSet::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -5175,11 +5175,11 @@ GGS_internalTypeMapEx::sortedInfoArray (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_internalTypeMapEx::getter_keySet (Compiler * inCompiler
+GGS_StringSet GGS_internalTypeMapEx::getter_keySet (Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   if (isValid ()) {
-    result = GGS_stringset::init (THERE) ;
+    result = GGS_StringSet::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -5529,7 +5529,7 @@ GGS_unifiedTypeMapEntry extensionGetter_baseType (const GGS_unifiedTypeMapEntry 
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_addHeaderFileName (const GGS_unifiedTypeMapEntry inObject,
-                                        GGS_stringset & ioArgument_ioInclusions,
+                                        GGS_StringSet & ioArgument_ioInclusions,
                                         Compiler * inCompiler
                                         COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_unifiedTypeMapEntry temp_0 = inObject ;
@@ -5552,7 +5552,7 @@ void extensionMethod_addHeaderFileName (const GGS_unifiedTypeMapEntry inObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_addHeaderFileName_31_ (const GGS_unifiedTypeMapEntry inObject,
-                                            GGS_stringset & ioArgument_ioInclusions,
+                                            GGS_StringSet & ioArgument_ioInclusions,
                                             Compiler * inCompiler
                                             COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_unifiedTypeMapEntry temp_0 = inObject ;
@@ -6253,11 +6253,11 @@ GGS_internalRoutineMap::sortedInfoArray (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_internalRoutineMap::getter_keySet (Compiler * inCompiler
+GGS_StringSet GGS_internalRoutineMap::getter_keySet (Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   if (isValid ()) {
-    result = GGS_stringset::init (THERE) ;
+    result = GGS_StringSet::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -6605,11 +6605,11 @@ GGS_routineArgumentMap::sortedInfoArray (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_routineArgumentMap::getter_keySet (Compiler * inCompiler
+GGS_StringSet GGS_routineArgumentMap::getter_keySet (Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   if (isValid ()) {
-    result = GGS_stringset::init (THERE) ;
+    result = GGS_StringSet::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -8201,7 +8201,7 @@ void callExtensionMethod_analyzeSyntaxInstruction (cPtr_syntaxInstructionAST * i
                                                    const GGS_string constin_inLexiqueName,
                                                    const GGS_nonterminalMap constin_inNonterminalMap,
                                                    const GGS_string constin_inComponentName,
-                                                   const GGS_stringset constin_inIndexNameSet,
+                                                   const GGS_StringSet constin_inIndexNameSet,
                                                    GGS__5B_semanticInstructionForGeneration_5D_ & io_ioInstructionListForGeneration,
                                                    GGS_localVarManager & io_ioVariableMap,
                                                    GGS_u_33__32_ & io_ioSelectMethodCount,
@@ -8959,7 +8959,7 @@ GGS_galgasDeclarationAST GGS_galgasDeclarationAST::init (Compiler * inCompiler
 
 void GGS_galgasDeclarationAST::setInitializedProperties (Compiler * inCompiler) {
   mProperty_mDeclarationList = GGS__5B_semanticDeclarationAST_5D_::init (HERE) ;
-  mProperty_implicitTypeDeclarationSet = GGS_stringset::init (HERE) ;
+  mProperty_implicitTypeDeclarationSet = GGS_StringSet::init (HERE) ;
   mProperty_mSyntaxComponentList = GGS__5B_syntaxComponentAST_5D_::init (HERE) ;
   mProperty_mSyntaxExtensions = GGS_syntaxExtensions::init (inCompiler COMMA_HERE) ;
   mProperty_mGUIComponentList = GGS__5B_galgasGUIComponentAST_5D_::init (HERE) ;
@@ -8969,7 +8969,7 @@ void GGS_galgasDeclarationAST::setInitializedProperties (Compiler * inCompiler) 
 //--------------------------------------------------------------------------------------------------
 
 GGS_galgasDeclarationAST::GGS_galgasDeclarationAST (const GGS__5B_semanticDeclarationAST_5D_ & inOperand0,
-                                                    const GGS_stringset & inOperand1,
+                                                    const GGS_StringSet & inOperand1,
                                                     const GGS__5B_syntaxComponentAST_5D_ & inOperand2,
                                                     const GGS_syntaxExtensions & inOperand3,
                                                     const GGS__5B_galgasGUIComponentAST_5D_ & inOperand4,
@@ -9609,11 +9609,11 @@ GGS_nonTerminalSymbolMapForGrammarAnalysis::sortedInfoArray (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_nonTerminalSymbolMapForGrammarAnalysis::getter_keySet (Compiler * inCompiler
+GGS_StringSet GGS_nonTerminalSymbolMapForGrammarAnalysis::getter_keySet (Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   if (isValid ()) {
-    result = GGS_stringset::init (THERE) ;
+    result = GGS_StringSet::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -10556,11 +10556,11 @@ GGS_unusedNonTerminalSymbolMapForGrammarAnalysis::sortedInfoArray (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_unusedNonTerminalSymbolMapForGrammarAnalysis::getter_keySet (Compiler * inCompiler
+GGS_StringSet GGS_unusedNonTerminalSymbolMapForGrammarAnalysis::getter_keySet (Compiler * inCompiler
                                                                                COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   if (isValid ()) {
-    result = GGS_stringset::init (THERE) ;
+    result = GGS_StringSet::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -10873,11 +10873,11 @@ GGS_nonterminalSymbolLabelMapForGrammarAnalysis::sortedInfoArray (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_nonterminalSymbolLabelMapForGrammarAnalysis::getter_keySet (Compiler * inCompiler
+GGS_StringSet GGS_nonterminalSymbolLabelMapForGrammarAnalysis::getter_keySet (Compiler * inCompiler
                                                                               COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   if (isValid ()) {
-    result = GGS_stringset::init (THERE) ;
+    result = GGS_StringSet::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -11564,11 +11564,11 @@ GGS_terminalSymbolsMapForGrammarAnalysis::sortedInfoArray (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_terminalSymbolsMapForGrammarAnalysis::getter_keySet (Compiler * inCompiler
+GGS_StringSet GGS_terminalSymbolsMapForGrammarAnalysis::getter_keySet (Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   if (isValid ()) {
-    result = GGS_stringset::init (THERE) ;
+    result = GGS_StringSet::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -12746,9 +12746,9 @@ void extensionMethod_analyzeSemanticExpressionList (const GGS__5B_CommaSeparated
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_generateInstruction (const GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_ inObject,
-                                          GGS_stringset & ioArgument_ioInclusionSet,
+                                          GGS_StringSet & ioArgument_ioInclusionSet,
                                           GGS_u_33__32_ & ioArgument_ioTemporaryVariableIndex,
-                                          GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                          GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                           GGS_string & ioArgument_ioGeneratedCode,
                                           GGS_string & outArgument_outTestVar,
                                           Compiler * inCompiler

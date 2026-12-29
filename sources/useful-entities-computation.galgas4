@@ -36,7 +36,7 @@ map @uselessEntityLocationMap {
 
 //--------------------------------------------------------------------------------------------------
 
-func stringSetFrom (?lstringArray: [@lstring] inArray) -> @stringset {
+func stringSetFrom (?lstringArray: [@lstring] inArray) -> @StringSet {
   result = @()
   for e in inArray do
     result ++= e.string
@@ -61,7 +61,7 @@ proc checkUsefulEntities (let @usefulEntitiesGraph inUsefulEntitiesGraph,
     //--- No undefined node, compute usefull entities
       let usefullEntityList = inUsefulEntitiesGraph.accessibleNodesFrom (inRootEntities, @())
       let usefullEntitySet = stringSetFrom (!lstringArray: usefullEntityList)
-      let allEntitySet = @stringset (!array: inUsefulEntitiesGraph.keyList)
+      let allEntitySet = @StringSet (!array: inUsefulEntitiesGraph.keyList)
       let unusedEntities = allEntitySet - usefullEntitySet
       var @uselessEntityLocationMap uselessEntityLocationMap = @()
       for key in unusedEntities do

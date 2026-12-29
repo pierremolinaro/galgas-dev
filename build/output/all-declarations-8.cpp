@@ -2049,7 +2049,7 @@ GGS_headerCompositionMap_2D_element & GGS_headerCompositionMap_2D_element::opera
 //---Synthetized initializer -----------------------------------------------------------------------
 
 GGS_headerCompositionMap_2D_element GGS_headerCompositionMap_2D_element::init_21__21__21_ (const GGS_lstring & in_lkey,
-                                                                                           const GGS_stringset & in_mInclusion,
+                                                                                           const GGS_StringSet & in_mInclusion,
                                                                                            const GGS_string & in_mHeaderString,
                                                                                            Compiler * inCompiler
                                                                                            COMMA_UNUSED_LOCATION_ARGS) {
@@ -2069,7 +2069,7 @@ void GGS_headerCompositionMap_2D_element::setInitializedProperties (Compiler * /
 //--------------------------------------------------------------------------------------------------
 
 GGS_headerCompositionMap_2D_element::GGS_headerCompositionMap_2D_element (const GGS_lstring & inOperand0,
-                                                                          const GGS_stringset & inOperand1,
+                                                                          const GGS_StringSet & inOperand1,
                                                                           const GGS_string & inOperand2) :
 mProperty_lkey (inOperand0),
 mProperty_mInclusion (inOperand1),
@@ -15402,7 +15402,7 @@ AbstractStrongPtrClass * cPtr_warningInstructionAST::duplicate (Compiler * inCom
 void callExtensionMethod_generateCode (cPtr_abstractGrammarInstructionSyntaxDirectedTranslationResult * inObject,
                                        const GGS_bool constin_inGenerateSyntaxDirectedTranslationString,
                                        const GGS_string constin_inAccessMethodName,
-                                       GGS_stringset & io_ioUnusedVariableCppNameSet,
+                                       GGS_StringSet & io_ioUnusedVariableCppNameSet,
                                        GGS_string & io_ioGeneratedCode,
                                        Compiler * inCompiler
                                        COMMA_LOCATION_ARGS) {

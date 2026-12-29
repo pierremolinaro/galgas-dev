@@ -240,7 +240,7 @@ override func @extensionMethodForGeneration.headerKind () ->@headerKind {
 
 //································································································
 
-override proc @extensionMethodForGeneration.appendDeclaration1 (?!@stringset _ioInclusionSet,
+override proc @extensionMethodForGeneration.appendDeclaration1 (?!@StringSet _ioInclusionSet,
                                                                   !@string outHeader) {
   if self.mImplementedAsFunction then
     outHeader = extensionMethodAsFunctionDeclaration (
@@ -260,7 +260,7 @@ override proc @extensionMethodForGeneration.appendDeclaration1 (?!@stringset _io
 //································································································
 
 override proc @extensionMethodForGeneration.appendSpecificImplementation (let @unifiedTypeMap _inTypeMap,
-                                                    ?!@stringset ioInclusionSet,
+                                                    ?!@StringSet ioInclusionSet,
                                                     !@string outImplementation) {
   if self.mImplementedAsFunction then
     var [@formalParameterForGeneration] extensionMethodFormalParameterList = self.mExtensionMethodFormalParameterList

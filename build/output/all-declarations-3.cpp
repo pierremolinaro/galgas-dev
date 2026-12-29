@@ -2528,11 +2528,11 @@ GGS_extensionMap::sortedInfoArray (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_extensionMap::getter_keySet (Compiler * inCompiler
+GGS_StringSet GGS_extensionMap::getter_keySet (Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   if (isValid ()) {
-    result = GGS_stringset::init (THERE) ;
+    result = GGS_StringSet::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -4946,11 +4946,11 @@ GGS_optionComponentMapForGeneration::sortedInfoArray (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_optionComponentMapForGeneration::getter_keySet (Compiler * inCompiler
+GGS_StringSet GGS_optionComponentMapForGeneration::getter_keySet (Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   if (isValid ()) {
-    result = GGS_stringset::init (THERE) ;
+    result = GGS_StringSet::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -11621,10 +11621,10 @@ AbstractStrongPtrClass * cPtr_DataTypeDeclarationAST::duplicate (Compiler * inCo
 }
 
 //--------------------------------------------------------------------------------------------------
-// @stringsetTypeDeclarationAST reference class
+// @StringSetTypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_stringsetTypeDeclarationAST::objectCompare (const GGS_stringsetTypeDeclarationAST & inOperand) const {
+ComparisonResult GGS_StringSetTypeDeclarationAST::objectCompare (const GGS_StringSetTypeDeclarationAST & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {
     const size_t myObjectPtr = size_t (mObjectPtr) ;
@@ -11642,49 +11642,49 @@ ComparisonResult GGS_stringsetTypeDeclarationAST::objectCompare (const GGS_strin
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringsetTypeDeclarationAST::GGS_stringsetTypeDeclarationAST (void) :
+GGS_StringSetTypeDeclarationAST::GGS_StringSetTypeDeclarationAST (void) :
 GGS_semanticDeclarationAST () {
 }
 
 //--- Synthetized initializer ----------------------------------------------------------------------
 
-GGS_stringsetTypeDeclarationAST GGS_stringsetTypeDeclarationAST::
+GGS_StringSetTypeDeclarationAST GGS_StringSetTypeDeclarationAST::
 init_21_isPredefined (const GGS_bool & in_isPredefined,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
-  cPtr_stringsetTypeDeclarationAST * object = nullptr ;
-  macroMyNew (object, cPtr_stringsetTypeDeclarationAST (inCompiler COMMA_THERE)) ;
-  object->stringsetTypeDeclarationAST_init_21_isPredefined (in_isPredefined, inCompiler) ;
-  const GGS_stringsetTypeDeclarationAST result (object) ;
+  cPtr_StringSetTypeDeclarationAST * object = nullptr ;
+  macroMyNew (object, cPtr_StringSetTypeDeclarationAST (inCompiler COMMA_THERE)) ;
+  object->StringSetTypeDeclarationAST_init_21_isPredefined (in_isPredefined, inCompiler) ;
+  const GGS_StringSetTypeDeclarationAST result (object) ;
   macroDetachSharedObject (object) ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_stringsetTypeDeclarationAST::
-stringsetTypeDeclarationAST_init_21_isPredefined (const GGS_bool & in_isPredefined,
+void cPtr_StringSetTypeDeclarationAST::
+StringSetTypeDeclarationAST_init_21_isPredefined (const GGS_bool & in_isPredefined,
                                                   Compiler * /* inCompiler */) {
   mProperty_isPredefined = in_isPredefined ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringsetTypeDeclarationAST::GGS_stringsetTypeDeclarationAST (const cPtr_stringsetTypeDeclarationAST * inSourcePtr) :
+GGS_StringSetTypeDeclarationAST::GGS_StringSetTypeDeclarationAST (const cPtr_StringSetTypeDeclarationAST * inSourcePtr) :
 GGS_semanticDeclarationAST (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_stringsetTypeDeclarationAST) ;
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_StringSetTypeDeclarationAST) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @stringsetTypeDeclarationAST class
+//Pointer class for @StringSetTypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
-cPtr_stringsetTypeDeclarationAST::cPtr_stringsetTypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_StringSetTypeDeclarationAST::cPtr_StringSetTypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
 cPtr_semanticDeclarationAST (inCompiler COMMA_THERE) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_stringsetTypeDeclarationAST::cPtr_stringsetTypeDeclarationAST (const GGS_bool & in_isPredefined,
+cPtr_StringSetTypeDeclarationAST::cPtr_StringSetTypeDeclarationAST (const GGS_bool & in_isPredefined,
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) :
 cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE) {
@@ -11693,9 +11693,9 @@ cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE) {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractStrongPtrClass * cPtr_stringsetTypeDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+AbstractStrongPtrClass * cPtr_StringSetTypeDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
   AbstractStrongPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_stringsetTypeDeclarationAST (mProperty_isPredefined, inCompiler COMMA_THERE)) ;
+  macroMyNew (ptr, cPtr_StringSetTypeDeclarationAST (mProperty_isPredefined, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
 

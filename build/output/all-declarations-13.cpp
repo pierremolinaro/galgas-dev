@@ -46,7 +46,7 @@ void cPtr_repeatInstruction::method_analyzeSyntaxInstruction (const GGS_lstring 
                                                               const GGS_string constinArgument_inLexiqueName,
                                                               const GGS_nonterminalMap constinArgument_inNonterminalMap,
                                                               const GGS_string constinArgument_inComponentName,
-                                                              const GGS_stringset constinArgument_inIndexNameSet,
+                                                              const GGS_StringSet constinArgument_inIndexNameSet,
                                                               GGS__5B_semanticInstructionForGeneration_5D_ & ioArgument_ioInstructionListForGeneration,
                                                               GGS_localVarManager & ioArgument_ioVariableMap,
                                                               GGS_u_33__32_ & ioArgument_ioSelectMethodCount,
@@ -189,9 +189,9 @@ GGS_bool cPtr_repeatInstructionForGeneration::getter_compareInstructionSyntaxSig
 //   Overriding extension proc @repeatInstructionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_repeatInstructionForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
+void cPtr_repeatInstructionForGeneration::method_generateInstruction (GGS_StringSet & ioArgument_ioInclusionSet,
                                                                       GGS_u_33__32_ & ioArgument_ioTemporaryVariableIndex,
-                                                                      GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                                                      GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                                                       const GGS_bool constinArgument_inGenerateSyntaxDirectedTranslationString,
                                                                       GGS_string & ioArgument_ioGeneratedCode,
                                                                       Compiler * inCompiler
@@ -641,12 +641,12 @@ void routine_commonGetterMapForAllTypes_26__21_ (GGS_unifiedTypeMap & ioArgument
 //   Overriding extension proc @outputActualParameterForGeneration.generateActualParameter
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_outputActualParameterForGeneration::method_generateActualParameter (GGS_stringset & ioArgument_ioInclusionSet,
+void cPtr_outputActualParameterForGeneration::method_generateActualParameter (GGS_StringSet & ioArgument_ioInclusionSet,
                                                                               GGS_u_33__32_ & ioArgument_ioTemporaryVariableIndex,
                                                                               GGS_string & ioArgument_ioImplementation,
                                                                               GGS__5B_string_5D_ & /* ioArgument__5F_ioJokerParametersToReleaseList */,
                                                                               GGS__5B_string_5D_ & /* ioArgument__5F_ioOutputVariableList */,
-                                                                              GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                                                              GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                                                               GGS_string & outArgument_outCppName,
                                                                               Compiler * inCompiler
                                                                               COMMA_UNUSED_LOCATION_ARGS) {
@@ -660,12 +660,12 @@ void cPtr_outputActualParameterForGeneration::method_generateActualParameter (GG
 //   Overriding extension proc @outputInputActualParameterForGeneration.generateActualParameter
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_outputInputActualParameterForGeneration::method_generateActualParameter (GGS_stringset & ioArgument_ioInclusionSet,
+void cPtr_outputInputActualParameterForGeneration::method_generateActualParameter (GGS_StringSet & ioArgument_ioInclusionSet,
                                                                                    GGS_u_33__32_ & /* ioArgument__5F_ioTemporaryVariableIndex */,
                                                                                    GGS_string & /* ioArgument__5F_ioImplementation */,
                                                                                    GGS__5B_string_5D_ & /* ioArgument__5F_ioJokerParametersToReleaseList */,
                                                                                    GGS__5B_string_5D_ & /* ioArgument__5F_ioOutputVariableList */,
-                                                                                   GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                                                                   GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                                                                    GGS_string & outArgument_outCppName,
                                                                                    Compiler * inCompiler
                                                                                    COMMA_UNUSED_LOCATION_ARGS) {
@@ -693,12 +693,12 @@ void cPtr_outputInputActualParameterForGeneration::method_generateActualParamete
 //   Overriding extension proc @inputActualParameterForGeneration.generateActualParameter
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_inputActualParameterForGeneration::method_generateActualParameter (GGS_stringset & /* ioArgument__5F_ioInclusionSet */,
+void cPtr_inputActualParameterForGeneration::method_generateActualParameter (GGS_StringSet & /* ioArgument__5F_ioInclusionSet */,
                                                                              GGS_u_33__32_ & /* ioArgument__5F_ioTemporaryVariableIndex */,
                                                                              GGS_string & /* ioArgument__5F_ioImplementation */,
                                                                              GGS__5B_string_5D_ & /* ioArgument__5F_ioJokerParametersToReleaseList */,
                                                                              GGS__5B_string_5D_ & ioArgument_ioOutputVariableList,
-                                                                             GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                                                             GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                                                              GGS_string & outArgument_outCppName,
                                                                              Compiler * /* inCompiler */
                                                                              COMMA_UNUSED_LOCATION_ARGS) {
@@ -715,12 +715,12 @@ void cPtr_inputActualParameterForGeneration::method_generateActualParameter (GGS
 //   Overriding extension proc @inputJokerParameterForGeneration.generateActualParameter
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_inputJokerParameterForGeneration::method_generateActualParameter (GGS_stringset & ioArgument_ioInclusionSet,
+void cPtr_inputJokerParameterForGeneration::method_generateActualParameter (GGS_StringSet & ioArgument_ioInclusionSet,
                                                                             GGS_u_33__32_ & /* ioArgument__5F_ioTemporaryVariableIndex */,
                                                                             GGS_string & ioArgument_ioImplementation,
                                                                             GGS__5B_string_5D_ & ioArgument_ioJokerParametersToReleaseList,
                                                                             GGS__5B_string_5D_ & ioArgument_ioOutputVariableList,
-                                                                            GGS_stringset & /* ioArgument__5F_ioUnusedVariableCppNameSet */,
+                                                                            GGS_StringSet & /* ioArgument__5F_ioUnusedVariableCppNameSet */,
                                                                             GGS_string & outArgument_outCppName,
                                                                             Compiler * inCompiler
                                                                             COMMA_UNUSED_LOCATION_ARGS) {
@@ -740,9 +740,9 @@ void cPtr_inputJokerParameterForGeneration::method_generateActualParameter (GGS_
 //   Overriding extension proc @semanticBlockInstructionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_semanticBlockInstructionForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
+void cPtr_semanticBlockInstructionForGeneration::method_generateInstruction (GGS_StringSet & ioArgument_ioInclusionSet,
                                                                              GGS_u_33__32_ & ioArgument_ioTemporaryVariableIndex,
-                                                                             GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                                                             GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                                                              const GGS_bool constinArgument_inGenerateSyntaxDirectedTranslationString,
                                                                              GGS_string & ioArgument_ioGeneratedCode,
                                                                              Compiler * inCompiler
@@ -760,7 +760,7 @@ void cPtr_semanticBlockInstructionForGeneration::method_generateInstruction (GGS
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_outputInputActualParameterForGeneration::method_generatePoisonedVariables (GGS_string & /* ioArgument__5F_ioImplementation */,
-                                                                                     GGS_stringset & /* ioArgument__5F_ioUnusedVariableCppNameSet */,
+                                                                                     GGS_StringSet & /* ioArgument__5F_ioUnusedVariableCppNameSet */,
                                                                                      Compiler * /* inCompiler */
                                                                                      COMMA_UNUSED_LOCATION_ARGS) {
 }
@@ -770,7 +770,7 @@ void cPtr_outputInputActualParameterForGeneration::method_generatePoisonedVariab
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_outputActualParameterForGeneration::method_generatePoisonedVariables (GGS_string & /* ioArgument__5F_ioImplementation */,
-                                                                                GGS_stringset & /* ioArgument__5F_ioUnusedVariableCppNameSet */,
+                                                                                GGS_StringSet & /* ioArgument__5F_ioUnusedVariableCppNameSet */,
                                                                                 Compiler * /* inCompiler */
                                                                                 COMMA_UNUSED_LOCATION_ARGS) {
 }
@@ -780,7 +780,7 @@ void cPtr_outputActualParameterForGeneration::method_generatePoisonedVariables (
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_inputJokerParameterForGeneration::method_generatePoisonedVariables (GGS_string & ioArgument_ioImplementation,
-                                                                              GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                                                              GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                                                               Compiler * inCompiler
                                                                               COMMA_UNUSED_LOCATION_ARGS) {
   GalgasBool test_0 = GalgasBool::boolTrue ;
@@ -809,7 +809,7 @@ void cPtr_inputJokerParameterForGeneration::method_generatePoisonedVariables (GG
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_inputActualParameterForGeneration::method_generatePoisonedVariables (GGS_string & ioArgument_ioImplementation,
-                                                                               GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                                                               GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                                                                Compiler * inCompiler
                                                                                COMMA_UNUSED_LOCATION_ARGS) {
   GalgasBool test_0 = GalgasBool::boolTrue ;
@@ -3241,7 +3241,7 @@ void cPtr_buildOptionValueDeclarationAST::method_semanticAnalysis (GGS__5B_lstri
 //   Overriding extension proc @buildOptionTypeForGeneration.appendDeclaration1
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_buildOptionTypeForGeneration::method_appendDeclaration_31_ (GGS_stringset & /* ioArgument__5F_ioInclusionSet */,
+void cPtr_buildOptionTypeForGeneration::method_appendDeclaration_31_ (GGS_StringSet & /* ioArgument__5F_ioInclusionSet */,
                                                                       GGS_string & outArgument_outHeader,
                                                                       Compiler * inCompiler
                                                                       COMMA_UNUSED_LOCATION_ARGS) {
@@ -3259,7 +3259,7 @@ void cPtr_buildOptionTypeForGeneration::method_appendDeclaration_31_ (GGS_string
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_buildOptionTypeForGeneration::method_appendSpecificImplementation (const GGS_unifiedTypeMap /* constinArgument__5F_inTypeMap */,
-                                                                             GGS_stringset & ioArgument_ioInclusionSet,
+                                                                             GGS_StringSet & ioArgument_ioInclusionSet,
                                                                              GGS_string & outArgument_outImplementation,
                                                                              Compiler * inCompiler
                                                                              COMMA_UNUSED_LOCATION_ARGS) {
@@ -3278,7 +3278,7 @@ void cPtr_buildOptionTypeForGeneration::method_appendSpecificImplementation (con
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_buildOptionTypeForGeneration::method_appendSpecificFiles (const GGS_string constinArgument_inProductDirectory,
-                                                                    GGS_stringset & ioArgument_ioAllProductFileSet,
+                                                                    GGS_StringSet & ioArgument_ioAllProductFileSet,
                                                                     GGS__5B_string_5D_ & ioArgument_ioSwiftAppProductFileList,
                                                                     Compiler * inCompiler
                                                                     COMMA_UNUSED_LOCATION_ARGS) {
@@ -3925,7 +3925,7 @@ void cPtr_buildOptionInvocationStringDeclarationAST::method_semanticAnalysis (GG
 //   Overriding extension proc @buildOptionStringTypeForGeneration.appendDeclaration1
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_buildOptionStringTypeForGeneration::method_appendDeclaration_31_ (GGS_stringset & /* ioArgument__5F_ioInclusionSet */,
+void cPtr_buildOptionStringTypeForGeneration::method_appendDeclaration_31_ (GGS_StringSet & /* ioArgument__5F_ioInclusionSet */,
                                                                             GGS_string & outArgument_outHeader,
                                                                             Compiler * inCompiler
                                                                             COMMA_UNUSED_LOCATION_ARGS) {
@@ -3940,7 +3940,7 @@ void cPtr_buildOptionStringTypeForGeneration::method_appendDeclaration_31_ (GGS_
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_buildOptionStringTypeForGeneration::method_appendSpecificImplementation (const GGS_unifiedTypeMap /* constinArgument__5F_inTypeMap */,
-                                                                                   GGS_stringset & ioArgument_ioInclusionSet,
+                                                                                   GGS_StringSet & ioArgument_ioInclusionSet,
                                                                                    GGS_string & outArgument_outImplementation,
                                                                                    Compiler * inCompiler
                                                                                    COMMA_UNUSED_LOCATION_ARGS) {
@@ -4293,7 +4293,7 @@ void routine_appendPredefinedTypesASTs_26_ (GGS_galgasDeclarationAST & ioArgumen
   {
   routine_appendPredefinedArrayTypeAST_26__3F_ (ioArgument_ioDeclarations, GGS_string ("u32"), inCompiler  COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 50)) ;
   }
-  ioArgument_ioDeclarations.mProperty_mDeclarationList.plusPlusAssignOperation (GGS_stringsetTypeDeclarationAST::init_21_isPredefined (GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 51)) ;
+  ioArgument_ioDeclarations.mProperty_mDeclarationList.plusPlusAssignOperation (GGS_StringSetTypeDeclarationAST::init_21_isPredefined (GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 51)) ;
   ioArgument_ioDeclarations.mProperty_mDeclarationList.plusPlusAssignOperation (GGS_timerTypeDeclarationAST::init_21_isPredefined (GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 52)) ;
   ioArgument_ioDeclarations.mProperty_mDeclarationList.plusPlusAssignOperation (GGS_ApplicationTypeDeclarationAST::init_21_isPredefined (GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 54)) ;
   {
@@ -5453,7 +5453,7 @@ void cPtr_ApplicationTypeDeclarationAST::method_enterDeclarationInSemanticContex
   routine_enterClassFunctionWithoutArgument_26__26__3F_name_3F_resultTypeName_3F_hasLexiqueArg (var_classFunctionMap_4054, ioArgument_ioTypeMap, GGS_string ("galgasVersionString"), GGS_string ("string"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-application.galgas4", 126)) ;
   }
   {
-  routine_enterClassFunctionWithoutArgument_26__26__3F_name_3F_resultTypeName_3F_hasLexiqueArg (var_classFunctionMap_4054, ioArgument_ioTypeMap, GGS_string ("keywordIdentifierSet"), GGS_string ("stringset"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-application.galgas4", 134)) ;
+  routine_enterClassFunctionWithoutArgument_26__26__3F_name_3F_resultTypeName_3F_hasLexiqueArg (var_classFunctionMap_4054, ioArgument_ioTypeMap, GGS_string ("keywordIdentifierSet"), GGS_string ("StringSet"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-application.galgas4", 134)) ;
   }
   {
   routine_enterClassFunctionWithArgument_26__26__3F_name_3F_argTypeName_3F_argName_3F_resultTypeName_3F_hasLexiqueArg (var_classFunctionMap_4054, ioArgument_ioTypeMap, GGS_string ("keywordListForIdentifier"), GGS_string ("string"), GGS_string ("inIdentifier"), GGS_string ("[string]"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-application.galgas4", 141)) ;
@@ -5942,7 +5942,7 @@ GGS_string function_dataCppDeclarationString (Compiler * /* inCompiler */
 static GGS_lstring onceFunction_string_5F_set_5F_type_5F_name (Compiler * /* inCompiler */
                                                                COMMA_UNUSED_LOCATION_ARGS) {
   GGS_lstring result ; // Returned variable
-  result = GGS_string ("stringset").getter_nowhere (SOURCE_FILE ("declaration-predefined-type-stringset.galgas4", 25)) ;
+  result = GGS_string ("StringSet").getter_nowhere (SOURCE_FILE ("declaration-predefined-type-stringset.galgas4", 25)) ;
 //---
   return result ;
 }
@@ -5979,23 +5979,23 @@ PrologueEpilogue gEpilogueForOnceFunction_string_5F_set_5F_type_5F_name (nullptr
                                                                          releaseOnceFunctionResult_string_5F_set_5F_type_5F_name) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @stringsetTypeDeclarationAST.declareType
+//   Overriding extension proc @StringSetTypeDeclarationAST.declareType
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_stringsetTypeDeclarationAST::method_declareType (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
+void cPtr_StringSetTypeDeclarationAST::method_declareType (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
                                                            Compiler * inCompiler
                                                            COMMA_UNUSED_LOCATION_ARGS) {
   {
-  const GGS_stringsetTypeDeclarationAST temp_0 = this ;
+  const GGS_StringSetTypeDeclarationAST temp_0 = this ;
   extensionSetter_declareNewType (ioArgument_ioTypeMap, function_string_5F_set_5F_type_5F_name (inCompiler COMMA_HERE), temp_0.readProperty_isPredefined (), GGS_bool (true), GGS_bool (true), GGS_typeKindEnum::class_func_valueType (SOURCE_FILE ("declaration-predefined-type-stringset.galgas4", 39)), GGS_bool (false), GGS_string ("predefined-types"), GGS_headerKind::class_func_twoHeaders (SOURCE_FILE ("declaration-predefined-type-stringset.galgas4", 42)), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-stringset.galgas4", 34)) ;
   }
 }
 
 //--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @stringsetTypeDeclarationAST.enterDeclarationInGraph
+//   Overriding extension proc @StringSetTypeDeclarationAST.enterDeclarationInGraph
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_stringsetTypeDeclarationAST::method_enterDeclarationInGraph (GGS_semanticTypePrecedenceGraph & ioArgument_ioSemanticTypePrecedenceGraph,
+void cPtr_StringSetTypeDeclarationAST::method_enterDeclarationInGraph (GGS_semanticTypePrecedenceGraph & ioArgument_ioSemanticTypePrecedenceGraph,
                                                                        GGS_equatableExtensionMap & /* ioArgument__5F_ioEquatableExtensionMap */,
                                                                        GGS_extensionInitializerForBuildingContext & /* ioArgument__5F_ioExtensionInitializerForBuildingContext */,
                                                                        GGS_extensionMethodMapForBuildingContext & /* ioArgument__5F_ioExtensionMethodMapForBuildingContext */,
@@ -6006,16 +6006,16 @@ void cPtr_stringsetTypeDeclarationAST::method_enterDeclarationInGraph (GGS_seman
                                                                        COMMA_UNUSED_LOCATION_ARGS) {
   GGS_lstring var_key_2857 = GGS_lstring::init_21__21_ (GGS_string ("@").add_operation (function_string_5F_set_5F_type_5F_name (inCompiler COMMA_HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-stringset.galgas4", 56)), GGS_location::class_func_nowhere (SOURCE_FILE ("declaration-predefined-type-stringset.galgas4", 56)), inCompiler COMMA_HERE) ;
   {
-  const GGS_stringsetTypeDeclarationAST temp_0 = this ;
+  const GGS_StringSetTypeDeclarationAST temp_0 = this ;
   ioArgument_ioSemanticTypePrecedenceGraph.setter_addNode (var_key_2857, temp_0, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-stringset.galgas4", 57)) ;
   }
 }
 
 //--------------------------------------------------------------------------------------------------
-//   Overriding extension func @stringsetTypeDeclarationAST.keyRepresentation
+//   Overriding extension func @StringSetTypeDeclarationAST.keyRepresentation
 //--------------------------------------------------------------------------------------------------
 
-GGS_string cPtr_stringsetTypeDeclarationAST::getter_keyRepresentation (Compiler * inCompiler
+GGS_string cPtr_StringSetTypeDeclarationAST::getter_keyRepresentation (Compiler * inCompiler
                                                                        COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_string result ; // Returned variable
   result = GGS_string ("@").add_operation (function_string_5F_set_5F_type_5F_name (inCompiler COMMA_HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-stringset.galgas4", 63)) ;
@@ -6025,10 +6025,10 @@ GGS_string cPtr_stringsetTypeDeclarationAST::getter_keyRepresentation (Compiler 
 
 
 //--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @stringsetTypeDeclarationAST.enterDeclarationInSemanticContext
+//   Overriding extension proc @StringSetTypeDeclarationAST.enterDeclarationInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_stringsetTypeDeclarationAST::method_enterDeclarationInSemanticContext (GGS_equatableExtensionMap & /* ioArgument__5F_ioEquatableExtensionMap */,
+void cPtr_StringSetTypeDeclarationAST::method_enterDeclarationInSemanticContext (GGS_equatableExtensionMap & /* ioArgument__5F_ioEquatableExtensionMap */,
                                                                                  const GGS_extensionInitializerForBuildingContext constinArgument_inExtensionInitializerMapForBuildingContext,
                                                                                  const GGS_extensionMethodMapForBuildingContext constinArgument_inExtensionMethodMapForBuildingContext,
                                                                                  const GGS_extensionGetterMapForBuildingContext constinArgument_inExtensionGetterMapForBuildingContext,
@@ -6088,7 +6088,7 @@ void cPtr_stringsetTypeDeclarationAST::method_enterDeclarationInSemanticContext 
   {
   routine_addExtensions_3F__3F__3F__3F__26__26__3F__3F_isClass_26__26__26__26__3F_acceptSetters (constinArgument_inExtensionInitializerMapForBuildingContext, constinArgument_inExtensionMethodMapForBuildingContext, constinArgument_inExtensionGetterMapForBuildingContext, constinArgument_inExtensionSetterMapForBuildingContext, ioArgument_ioSemanticContext, ioArgument_ioTypeMap, function_string_5F_set_5F_type_5F_name (inCompiler COMMA_HERE), GGS_bool (false), var_initializerMap_5721, var_getterMap_4226, var_setterMap_5090, var_instanceMethodMap_5649, GGS_bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-stringset.galgas4", 157)) ;
   }
-  const GGS_stringsetTypeDeclarationAST temp_4 = this ;
+  const GGS_StringSetTypeDeclarationAST temp_4 = this ;
   GGS_unifiedTypeDefinition var_typeDefinition_6723 = GGS_unifiedTypeDefinition::init_21_typeName_21_isPredefined_21_isConcrete_21_isFinal_21_superType_21_typeKind_21_enumConstantMap_21_supportArrayLiteral_21_allTypedPropertyList_21_propertyMap_21_currentTypedPropertyList_21_initializerMap_21_classFunctionMap_21_getterMap_21_setterMap_21_instanceMethodMap_21_classMethodMap_21_unwrappedType_21_readSubscriptMap_21_writeSubscriptMap_21_enumerationDescriptorList_21_features_21_generateHeaderInSeparateFile_21_typeForEnumeratedElement_21_headerFileName_21_headerKind (function_string_5F_set_5F_type_5F_name (inCompiler COMMA_HERE), temp_4.readProperty_isPredefined (), GGS_bool (true), GGS_bool (true), GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("declaration-predefined-type-stringset.galgas4", 178)), GGS_typeKindEnum::class_func_valueType (SOURCE_FILE ("declaration-predefined-type-stringset.galgas4", 179)), GGS_constantIndexMap::init (HERE), GGS_bool (true), GGS__5B_typedProperty_5D_::init (HERE), GGS_propertyMap::init (HERE), GGS__5B_typedProperty_5D_::init (HERE), var_initializerMap_5721, var_classFunctionMap_3901, var_getterMap_4226, var_setterMap_5090, var_instanceMethodMap_5649, var_classMethodMap_5031, GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("declaration-predefined-type-stringset.galgas4", 191)), GGS_readSubscriptMap::init (HERE), GGS_writeSubscriptMap::init (HERE), GGS__5B_enumerationDescriptor_5D_::init (HERE), var_features_3949, GGS_bool (false), var_stringType_5158, GGS_string ("predefined-types"), GGS_headerKind::class_func_twoHeaders (SOURCE_FILE ("declaration-predefined-type-stringset.galgas4", 199)), inCompiler COMMA_HERE) ;
   {
   extensionSetter_insertType (ioArgument_ioTypeMap, var_typeDefinition_6723.readProperty_typeName (), var_typeDefinition_6723, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-stringset.galgas4", 201)) ;
@@ -6096,10 +6096,10 @@ void cPtr_stringsetTypeDeclarationAST::method_enterDeclarationInSemanticContext 
 }
 
 //--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @stringsetTypeDeclarationAST.semanticAnalysis
+//   Overriding extension proc @StringSetTypeDeclarationAST.semanticAnalysis
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_stringsetTypeDeclarationAST::method_semanticAnalysis (GGS__5B_lstring_5D_ & ioArgument_ioUsefulnessRootEntities,
+void cPtr_StringSetTypeDeclarationAST::method_semanticAnalysis (GGS__5B_lstring_5D_ & ioArgument_ioUsefulnessRootEntities,
                                                                 GGS_usefulEntitiesGraph & ioArgument_ioUsefulEntitiesGraph,
                                                                 const GGS_string /* constinArgument__5F_inProductDirectory */,
                                                                 const GGS_semanticContext /* constinArgument__5F_inSemanticContext */,
@@ -6133,7 +6133,7 @@ void cPtr_stringsetTypeDeclarationAST::method_semanticAnalysis (GGS__5B_lstring_
 GGS_string function_stringsetCppDeclarationString (Compiler * /* inCompiler */
                                                    COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
-  result = GGS_string ("//--------------------------------------------------------------------------------------------------\n// Phase 1: @stringset\n//--------------------------------------------------------------------------------------------------\n//  SharedStringMapNode\n//--------------------------------------------------------------------------------------------------\n\nclass SharedStringMapNode final : public SharedObject {\n\n  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n\n  private: OptionalSharedRef <SharedStringMapNode> mInfPtr ;\n  private: OptionalSharedRef <SharedStringMapNode> mSupPtr ;\n  private: int32_t mBalance ;\n  public: const String mKey ;\n\n  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n\n  public: SharedStringMapNode (const String & inKey\n                               COMMA_LOCATION_ARGS) ;\n\n  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n\n  public: virtual ~SharedStringMapNode (void) = default ;\n\n  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n\n  public: SharedStringMapNode (const OptionalSharedRef <SharedStringMapNode> & inNodePtr\n                               COMMA_LOCATION_ARGS) ;\n\n  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n  // No copy\n  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n\n  private: SharedStringMapNode (const SharedStringMapNode &) = delete ;\n  private: SharedStringMapNode & operator = (const SharedStringMapNode &) = delete ;\n\n  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n\n  private: static void populateStringArray (const OptionalSharedRef <SharedStringMapNode> & inNode,\n                                            GenericArray <String> & ioStringArray) ;\n\n  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n\n  friend class SharedStringMapRoot ;\n\n  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n\n} ;\n\n//--------------------------------------------------------------------------------------------------\n//  SharedStringMap\n//--------------------------------------------------------------------------------------------------\n\nclass SharedStringMapRoot ;\n\n//--------------------------------------------------------------------------------------------------\n\nclass SharedStringMap final {\n//--------------------------------- Private data members\n  private: OptionalSharedRef <SharedStringMapRoot> mSharedRoot ;\n\n//--------------------------------- Build\n  public: static SharedStringMap build (LOCATION_ARGS) ;\n\n//--------------------------------- Accessors\n  public: inline bool isValid (void) const { return mSharedRoot.isNotNil () ; }\n\n//--------------------------------- Drop\n  public: void drop (void) ;\n\n//--------------------------------- Default constructor\n  public: SharedStringMap () ;\n\n//--------------------------------- Destructor\n  public: ~ SharedStringMap (void) ;\n\n//--------------------------------- Insulate\n  private: void insulate (LOCATION_ARGS) ;\n\n//--------------------------------- Handle copy\n  public: SharedStringMap (const SharedStringMap & inSource) ;\n  public: SharedStringMap & operator = (const SharedStringMap & inSource) ;\n\n//--------------------------------- Insert\n  public: void insert (OptionalSharedRef <SharedStringMapNode> & ioObject\n                       COMMA_LOCATION_ARGS) ;\n\n  public: void removeAndReturnRemovedNode (const String & inKey,\n                           OptionalSharedRef <SharedStringMapNode> & outRemovedNode\n                           COMMA_LOCATION_ARGS) ;\n\n  public: bool contains (const String & inKey) const ;\n\n  public: int32_t count (void) const ;\n\n  public: String rootNodeKey (void) const ;\n\n  public: GenericArray <String> sortedKeyArray (void) const ;\n} ;\n\n//--------------------------------------------------------------------------------------------------\n\nclass UpEnumerator_stringset final {\n  public: UpEnumerator_stringset (const class GGS_stringset & inEnumeratedObject) ;\n\n  public: bool hasCurrentObject (void) const { return mIndex < mStringArray.count () ; }\n\n  public: void gotoNextObject (void) { mIndex += 1 ; }\n\n//--- Current element access\n  public: class GGS_string current_key (LOCATION_ARGS) const ;\n  public: class GGS_string current (LOCATION_ARGS) const ;\n\n//--- Private properties\n  private: const GenericArray <String> mStringArray ;\n  private: int32_t mIndex ;\n\n//--- No copy\n  private: UpEnumerator_stringset (const UpEnumerator_stringset &) = delete ;\n  private: UpEnumerator_stringset & operator = (const UpEnumerator_stringset &) = delete ;\n} ;\n\n//--------------------------------------------------------------------------------------------------\n\nclass DownEnumerator_stringset final {\n\n  public: DownEnumerator_stringset (const class GGS_stringset & inEnumeratedObject) ;\n\n  public: bool hasCurrentObject (void) const { return mIndex >= 0 ; }\n\n  public: void gotoNextObject (void) { mIndex -= 1 ; }\n\n//--- Current element access\n  public: class GGS_string current_key (LOCATION_ARGS) const ;\n  public: class GGS_string current (LOCATION_ARGS) const ;\n\n//--- Private properties\n  private: const GenericArray <String> mStringArray ;\n  private: int32_t mIndex ;\n\n//--- No copy\n  private: DownEnumerator_stringset (const DownEnumerator_stringset &) = delete ;\n  private: DownEnumerator_stringset & operator = (const DownEnumerator_stringset &) = delete ;\n} ;\n\n//--------------------------------------------------------------------------------------------------\n//   @stringset type\n//--------------------------------------------------------------------------------------------------\n\nclass GGS_stringset final {\n//--------------------------------- Private data members\n  private: SharedStringMap mSharedMap ;\n\n//--------------------------------- Accessors\n  public: inline bool isValid (void) const { return mSharedMap.isValid () ; }\n  public: void drop (void) { mSharedMap.drop () ; }\n\n//--------------------------------- Default constructor\n  public: GGS_stringset (void) ;\n\n//--------------------------------- Handle copy\n  public: GGS_stringset (const GGS_stringset & inSource) ;\n  public: GGS_stringset & operator = (const GGS_stringset & inSource) ;\n\n//--------------------------------- Virtual constructor\n  public: ~ GGS_stringset (void) = default ;\n\n//--------------------------------- Friends\n  friend class DownEnumerator_stringset ;\n  friend class UpEnumerator_stringset ;\n") ;
+  result = GGS_string ("//--------------------------------------------------------------------------------------------------\n// Phase 1: @StringSet\n//--------------------------------------------------------------------------------------------------\n//  SharedStringMapNode\n//--------------------------------------------------------------------------------------------------\n\nclass SharedStringMapNode final : public SharedObject {\n\n  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n\n  private: OptionalSharedRef <SharedStringMapNode> mInfPtr ;\n  private: OptionalSharedRef <SharedStringMapNode> mSupPtr ;\n  private: int32_t mBalance ;\n  public: const String mKey ;\n\n  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n\n  public: SharedStringMapNode (const String & inKey\n                               COMMA_LOCATION_ARGS) ;\n\n  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n\n  public: virtual ~SharedStringMapNode (void) = default ;\n\n  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n\n  public: SharedStringMapNode (const OptionalSharedRef <SharedStringMapNode> & inNodePtr\n                               COMMA_LOCATION_ARGS) ;\n\n  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n  // No copy\n  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n\n  private: SharedStringMapNode (const SharedStringMapNode &) = delete ;\n  private: SharedStringMapNode & operator = (const SharedStringMapNode &) = delete ;\n\n  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n\n  private: static void populateStringArray (const OptionalSharedRef <SharedStringMapNode> & inNode,\n                                            GenericArray <String> & ioStringArray) ;\n\n  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n\n  friend class SharedStringMapRoot ;\n\n  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n\n} ;\n\n//--------------------------------------------------------------------------------------------------\n//  SharedStringMap\n//--------------------------------------------------------------------------------------------------\n\nclass SharedStringMapRoot ;\n\n//--------------------------------------------------------------------------------------------------\n\nclass SharedStringMap final {\n//--------------------------------- Private data members\n  private: OptionalSharedRef <SharedStringMapRoot> mSharedRoot ;\n\n//--------------------------------- Build\n  public: static SharedStringMap build (LOCATION_ARGS) ;\n\n//--------------------------------- Accessors\n  public: inline bool isValid (void) const { return mSharedRoot.isNotNil () ; }\n\n//--------------------------------- Drop\n  public: void drop (void) ;\n\n//--------------------------------- Default constructor\n  public: SharedStringMap () ;\n\n//--------------------------------- Destructor\n  public: ~ SharedStringMap (void) ;\n\n//--------------------------------- Insulate\n  private: void insulate (LOCATION_ARGS) ;\n\n//--------------------------------- Handle copy\n  public: SharedStringMap (const SharedStringMap & inSource) ;\n  public: SharedStringMap & operator = (const SharedStringMap & inSource) ;\n\n//--------------------------------- Insert\n  public: void insert (OptionalSharedRef <SharedStringMapNode> & ioObject\n                       COMMA_LOCATION_ARGS) ;\n\n  public: void removeAndReturnRemovedNode (const String & inKey,\n                           OptionalSharedRef <SharedStringMapNode> & outRemovedNode\n                           COMMA_LOCATION_ARGS) ;\n\n  public: bool contains (const String & inKey) const ;\n\n  public: int32_t count (void) const ;\n\n  public: String rootNodeKey (void) const ;\n\n  public: GenericArray <String> sortedKeyArray (void) const ;\n} ;\n\n//--------------------------------------------------------------------------------------------------\n\nclass UpEnumerator_StringSet final {\n  public: UpEnumerator_StringSet (const class GGS_StringSet & inEnumeratedObject) ;\n\n  public: bool hasCurrentObject (void) const { return mIndex < mStringArray.count () ; }\n\n  public: void gotoNextObject (void) { mIndex += 1 ; }\n\n//--- Current element access\n  public: class GGS_string current_key (LOCATION_ARGS) const ;\n  public: class GGS_string current (LOCATION_ARGS) const ;\n\n//--- Private properties\n  private: const GenericArray <String> mStringArray ;\n  private: int32_t mIndex ;\n\n//--- No copy\n  private: UpEnumerator_StringSet (const UpEnumerator_StringSet &) = delete ;\n  private: UpEnumerator_StringSet & operator = (const UpEnumerator_StringSet &) = delete ;\n} ;\n\n//--------------------------------------------------------------------------------------------------\n\nclass DownEnumerator_StringSet final {\n\n  public: DownEnumerator_StringSet (const class GGS_StringSet & inEnumeratedObject) ;\n\n  public: bool hasCurrentObject (void) const { return mIndex >= 0 ; }\n\n  public: void gotoNextObject (void) { mIndex -= 1 ; }\n\n//--- Current element access\n  public: class GGS_string current_key (LOCATION_ARGS) const ;\n  public: class GGS_string current (LOCATION_ARGS) const ;\n\n//--- Private properties\n  private: const GenericArray <String> mStringArray ;\n  private: int32_t mIndex ;\n\n//--- No copy\n  private: DownEnumerator_StringSet (const DownEnumerator_StringSet &) = delete ;\n  private: DownEnumerator_StringSet & operator = (const DownEnumerator_StringSet &) = delete ;\n} ;\n\n//--------------------------------------------------------------------------------------------------\n//   @StringSet type\n//--------------------------------------------------------------------------------------------------\n\nclass GGS_StringSet final {\n//--------------------------------- Private data members\n  private: SharedStringMap mSharedMap ;\n\n//--------------------------------- Accessors\n  public: inline bool isValid (void) const { return mSharedMap.isValid () ; }\n  public: void drop (void) { mSharedMap.drop () ; }\n\n//--------------------------------- Default constructor\n  public: GGS_StringSet (void) ;\n\n//--------------------------------- Handle copy\n  public: GGS_StringSet (const GGS_StringSet & inSource) ;\n  public: GGS_StringSet & operator = (const GGS_StringSet & inSource) ;\n\n//--------------------------------- Virtual constructor\n  public: ~ GGS_StringSet (void) = default ;\n\n//--------------------------------- Friends\n  friend class DownEnumerator_StringSet ;\n  friend class UpEnumerator_StringSet ;\n") ;
 //---
   return result ;
 }
@@ -6249,7 +6249,7 @@ void routine_checkLabelMap_3F__3F__3F__3F_ (const GGS_location constinArgument_i
                                             const GGS_nonterminalSymbolLabelMapForGrammarAnalysis constinArgument_inNonterminalSymbolLabelMapForGrammarAnalysis,
                                             Compiler * inCompiler
                                             COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_stringset var_labelStringSet_5356 = GGS_stringset::init (HERE) ;
+  GGS_StringSet var_labelStringSet_5356 = GGS_StringSet::init (HERE) ;
   UpEnumerator__5B_nonTerminalLabelAST_5D_ enumerator_5393 (constinArgument_inLabels) ;
   while (enumerator_5393.hasCurrentObject ()) {
     var_labelStringSet_5356.plusPlusAssignOperation (enumerator_5393.current (HERE).readProperty_mLabelName ().readProperty_string ()  COMMA_SOURCE_FILE ("galgas-grammar-component-utilities.galgas4", 119)) ;
@@ -6372,7 +6372,7 @@ void routine_compileProgramComponentGalgas_33__26__26__3F__3F__3F__26__3F__21_ (
   }
   GGS__5B_buildRuleGeneration_5D_ temp_0 = GGS__5B_buildRuleGeneration_5D_::init (SOURCE_FILE ("programComponentCompilation.galgas4", 114)) ;
   GGS__5B_buildRuleGeneration_5D_ var_buildRuleGenerationArray_4984 = temp_0 ;
-  GGS_stringset var_sourceExtensions_5031 = GGS_stringset::init (HERE) ;
+  GGS_StringSet var_sourceExtensions_5031 = GGS_StringSet::init (HERE) ;
   GalgasBool test_1 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_1) {
     test_1 = GGS_bool (ComparisonKind::equal, GGS_Application::class_func_errorCount (SOURCE_FILE ("programComponentCompilation.galgas4", 116)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
@@ -6445,7 +6445,7 @@ void routine_compileProgramComponentGalgas_33__26__26__3F__3F__3F__26__3F__21_ (
       }
     }
   }
-  GGS_stringset var_inclusionSet_7525 = GGS_stringset::init (HERE) ;
+  GGS_StringSet var_inclusionSet_7525 = GGS_StringSet::init (HERE) ;
   GGS_string var_beforeAfterRulesString_7550 = GGS_string::makeEmptyString () ;
   UpEnumerator__5B_semanticDeclarationForGeneration_5D_ enumerator_7593 (var_decoratedDeclarationListForGeneration_4681) ;
   while (enumerator_7593.hasCurrentObject ()) {

@@ -277,9 +277,9 @@ final class @isInstanceOfClassInExpressionForGeneration : @semanticExpressionFor
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc generateExpression (?!@string ioGeneratedCode,
-                                    ?!@stringset ioInclusionSet,
+                                    ?!@StringSet ioInclusionSet,
                                     ?!@u32 ioTemporaryVariableIndex,
-                                    ?!@stringset ioUnusedVariableCppNameSet,
+                                    ?!@StringSet ioUnusedVariableCppNameSet,
                                     !@string outCppExpression) {
     let typeNameRepresentation = self.mCastType.definition.typeName.string.identifierRepresentation
   //--- Receiver expression
@@ -311,9 +311,9 @@ final class @isInstanceOfEnumInExpressionForGeneration : @semanticExpressionForG
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc generateExpression (?!@string ioGeneratedCode,
-                                    ?!@stringset ioInclusionSet,
+                                    ?!@StringSet ioInclusionSet,
                                     ?!@u32 ioTemporaryVariableIndex,
-                                    ?!@stringset ioUnusedVariableCppNameSet,
+                                    ?!@StringSet ioUnusedVariableCppNameSet,
                                     !@string outCppExpression) {
   //--- Receiver expression
     self.mReceiverExpression.generateExpression (
@@ -341,9 +341,9 @@ final class @asClassCastingInExpressionForGeneration : @semanticExpressionForGen
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc generateExpression (?!@string ioGeneratedCode,
-                                    ?!@stringset ioInclusionSet,
+                                    ?!@StringSet ioInclusionSet,
                                     ?!@u32 ioTemporaryVariableIndex,
-                                    ?!@stringset ioUnusedVariableCppNameSet,
+                                    ?!@StringSet ioUnusedVariableCppNameSet,
                                     !@string outCppExpression) {
     self.mCastType.addHeaderFileName (!?ioInclusionSet)
     outCppExpression = "temp_" + ioTemporaryVariableIndex.string

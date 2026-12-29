@@ -606,8 +606,8 @@ class GGS_galgasDeclarationAST final {
     return mProperty_mDeclarationList ;
   }
 
-  public: GGS_stringset mProperty_implicitTypeDeclarationSet ;
-  public: inline GGS_stringset readProperty_implicitTypeDeclarationSet (void) const {
+  public: GGS_StringSet mProperty_implicitTypeDeclarationSet ;
+  public: inline GGS_StringSet readProperty_implicitTypeDeclarationSet (void) const {
     return mProperty_implicitTypeDeclarationSet ;
   }
 
@@ -643,7 +643,7 @@ class GGS_galgasDeclarationAST final {
     mProperty_mDeclarationList = inValue ;
   }
 
-  public: inline void setter_setImplicitTypeDeclarationSet (const GGS_stringset & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setImplicitTypeDeclarationSet (const GGS_StringSet & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_implicitTypeDeclarationSet = inValue ;
   }
 
@@ -668,7 +668,7 @@ class GGS_galgasDeclarationAST final {
 
 //--------------------------------- Native constructor
   public: GGS_galgasDeclarationAST (const GGS__5B_semanticDeclarationAST_5D_ & in_mDeclarationList,
-                                    const GGS_stringset & in_implicitTypeDeclarationSet,
+                                    const GGS_StringSet & in_implicitTypeDeclarationSet,
                                     const GGS__5B_syntaxComponentAST_5D_ & in_mSyntaxComponentList,
                                     const GGS_syntaxExtensions & in_mSyntaxExtensions,
                                     const GGS__5B_galgasGUIComponentAST_5D_ & in_mGUIComponentList,
@@ -2380,7 +2380,7 @@ class GGS_unifiedTypeMapEntry extensionGetter_baseType (const class GGS_unifiedT
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_addHeaderFileName (const class GGS_unifiedTypeMapEntry inObject,
-                                        class GGS_stringset & io_ioInclusions,
+                                        class GGS_StringSet & io_ioInclusions,
                                         Compiler * inCompiler
                                         COMMA_LOCATION_ARGS) ;
 
@@ -2389,7 +2389,7 @@ void extensionMethod_addHeaderFileName (const class GGS_unifiedTypeMapEntry inOb
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_addHeaderFileName_31_ (const class GGS_unifiedTypeMapEntry inObject,
-                                            class GGS_stringset & io_ioInclusions,
+                                            class GGS_StringSet & io_ioInclusions,
                                             Compiler * inCompiler
                                             COMMA_LOCATION_ARGS) ;
 
@@ -2787,7 +2787,7 @@ class GGS_routineArgumentMap final {
 
   public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
 
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+  public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
@@ -3601,7 +3601,7 @@ void callExtensionMethod_analyzeSyntaxInstruction (class cPtr_syntaxInstructionA
                                                    const class GGS_string constin_inLexiqueName,
                                                    const class GGS_nonterminalMap constin_inNonterminalMap,
                                                    const class GGS_string constin_inComponentName,
-                                                   const class GGS_stringset constin_inIndexNameSet,
+                                                   const class GGS_StringSet constin_inIndexNameSet,
                                                    class GGS__5B_semanticInstructionForGeneration_5D_ & io_ioInstructionListForGeneration,
                                                    class GGS_localVarManager & io_ioVariableMap,
                                                    class GGS_u_33__32_ & io_ioSelectMethodCount,
@@ -3770,7 +3770,7 @@ class GGS_nonTerminalSymbolMapForGrammarAnalysis final {
 
   public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
 
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+  public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
@@ -3932,7 +3932,7 @@ class GGS_terminalSymbolsMapForGrammarAnalysis final {
 
   public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
 
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+  public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
@@ -4415,7 +4415,7 @@ class GGS_nonterminalSymbolLabelMapForGrammarAnalysis final {
 
   public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
 
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+  public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
@@ -5213,7 +5213,7 @@ class GGS_unusedNonTerminalSymbolMapForGrammarAnalysis final {
 
   public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
 
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+  public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
@@ -5972,9 +5972,9 @@ void routine_checkExpressionIsBoolean_3F__3F__3F__21_ (const class GGS_analysisC
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_generateInstruction (const class GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_ inObject,
-                                          class GGS_stringset & io_ioInclusionSet,
+                                          class GGS_StringSet & io_ioInclusionSet,
                                           class GGS_u_33__32_ & io_ioTemporaryVariableIndex,
-                                          class GGS_stringset & io_ioUnusedVariableCppNameSet,
+                                          class GGS_StringSet & io_ioUnusedVariableCppNameSet,
                                           class GGS_string & io_ioGeneratedCode,
                                           class GGS_string & out_outTestVar,
                                           Compiler * inCompiler
@@ -6154,9 +6154,9 @@ class cPtr_classFuncExpressionForGeneration : public cPtr_semanticExpressionForG
 
 //--- Extension proc generateExpression
   public: virtual void method_generateExpression (class GGS_string & arg_ioGeneratedCode,
-           class GGS_stringset & arg_ioInclusionSet,
+           class GGS_StringSet & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
-           class GGS_stringset & arg_ioUnusedVariableCppNameSet,
+           class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            class GGS_string & arg_outCppExpression,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -6600,9 +6600,9 @@ class cPtr_expressionCollectionForGeneration : public cPtr_semanticExpressionFor
 
 //--- Extension proc generateExpression
   public: virtual void method_generateExpression (class GGS_string & arg_ioGeneratedCode,
-           class GGS_stringset & arg_ioInclusionSet,
+           class GGS_StringSet & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
-           class GGS_stringset & arg_ioUnusedVariableCppNameSet,
+           class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            class GGS_string & arg_outCppExpression,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -6784,9 +6784,9 @@ class cPtr_varInExpressionForGeneration : public cPtr_semanticExpressionForGener
 
 //--- Extension proc generateExpression
   public: virtual void method_generateExpression (class GGS_string & arg_ioGeneratedCode,
-           class GGS_stringset & arg_ioInclusionSet,
+           class GGS_StringSet & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
-           class GGS_stringset & arg_ioUnusedVariableCppNameSet,
+           class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            class GGS_string & arg_outCppExpression,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -6989,9 +6989,9 @@ class cPtr_multiLineLiteralStringExpressionForGeneration : public cPtr_semanticE
 
 //--- Extension proc generateExpression
   public: virtual void method_generateExpression (class GGS_string & arg_ioGeneratedCode,
-           class GGS_stringset & arg_ioInclusionSet,
+           class GGS_StringSet & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
-           class GGS_stringset & arg_ioUnusedVariableCppNameSet,
+           class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            class GGS_string & arg_outCppExpression,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -7167,9 +7167,9 @@ class cPtr_literalCharExpressionForGeneration : public cPtr_semanticExpressionFo
 
 //--- Extension proc generateExpression
   public: virtual void method_generateExpression (class GGS_string & arg_ioGeneratedCode,
-           class GGS_stringset & arg_ioInclusionSet,
+           class GGS_StringSet & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
-           class GGS_stringset & arg_ioUnusedVariableCppNameSet,
+           class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            class GGS_string & arg_outCppExpression,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -7345,9 +7345,9 @@ class cPtr_literalU_33__32_ExpressionForGeneration : public cPtr_semanticExpress
 
 //--- Extension proc generateExpression
   public: virtual void method_generateExpression (class GGS_string & arg_ioGeneratedCode,
-           class GGS_stringset & arg_ioInclusionSet,
+           class GGS_StringSet & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
-           class GGS_stringset & arg_ioUnusedVariableCppNameSet,
+           class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            class GGS_string & arg_outCppExpression,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -7434,9 +7434,9 @@ class cPtr_literalU_36__34_ExpressionForGeneration : public cPtr_semanticExpress
 
 //--- Extension proc generateExpression
   public: virtual void method_generateExpression (class GGS_string & arg_ioGeneratedCode,
-           class GGS_stringset & arg_ioInclusionSet,
+           class GGS_StringSet & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
-           class GGS_stringset & arg_ioUnusedVariableCppNameSet,
+           class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            class GGS_string & arg_outCppExpression,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -7523,9 +7523,9 @@ class cPtr_literalU_38_ExpressionForGeneration : public cPtr_semanticExpressionF
 
 //--- Extension proc generateExpression
   public: virtual void method_generateExpression (class GGS_string & arg_ioGeneratedCode,
-           class GGS_stringset & arg_ioInclusionSet,
+           class GGS_StringSet & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
-           class GGS_stringset & arg_ioUnusedVariableCppNameSet,
+           class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            class GGS_string & arg_outCppExpression,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -7612,9 +7612,9 @@ class cPtr_literalU_31__36_ExpressionForGeneration : public cPtr_semanticExpress
 
 //--- Extension proc generateExpression
   public: virtual void method_generateExpression (class GGS_string & arg_ioGeneratedCode,
-           class GGS_stringset & arg_ioInclusionSet,
+           class GGS_StringSet & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
-           class GGS_stringset & arg_ioUnusedVariableCppNameSet,
+           class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            class GGS_string & arg_outCppExpression,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -7701,9 +7701,9 @@ class cPtr_literalS_33__32_ExpressionForGeneration : public cPtr_semanticExpress
 
 //--- Extension proc generateExpression
   public: virtual void method_generateExpression (class GGS_string & arg_ioGeneratedCode,
-           class GGS_stringset & arg_ioInclusionSet,
+           class GGS_StringSet & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
-           class GGS_stringset & arg_ioUnusedVariableCppNameSet,
+           class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            class GGS_string & arg_outCppExpression,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -7790,9 +7790,9 @@ class cPtr_literalS_36__34_ExpressionForGeneration : public cPtr_semanticExpress
 
 //--- Extension proc generateExpression
   public: virtual void method_generateExpression (class GGS_string & arg_ioGeneratedCode,
-           class GGS_stringset & arg_ioInclusionSet,
+           class GGS_StringSet & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
-           class GGS_stringset & arg_ioUnusedVariableCppNameSet,
+           class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            class GGS_string & arg_outCppExpression,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -7879,9 +7879,9 @@ class cPtr_literalBigIntExpressionForGeneration : public cPtr_semanticExpression
 
 //--- Extension proc generateExpression
   public: virtual void method_generateExpression (class GGS_string & arg_ioGeneratedCode,
-           class GGS_stringset & arg_ioInclusionSet,
+           class GGS_StringSet & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
-           class GGS_stringset & arg_ioUnusedVariableCppNameSet,
+           class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            class GGS_string & arg_outCppExpression,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -8063,9 +8063,9 @@ class cPtr_literalStringExpressionForGeneration : public cPtr_semanticExpression
 
 //--- Extension proc generateExpression
   public: virtual void method_generateExpression (class GGS_string & arg_ioGeneratedCode,
-           class GGS_stringset & arg_ioInclusionSet,
+           class GGS_StringSet & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
-           class GGS_stringset & arg_ioUnusedVariableCppNameSet,
+           class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            class GGS_string & arg_outCppExpression,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -8247,9 +8247,9 @@ class cPtr_unaryMinusExpressionForGeneration : public cPtr_semanticExpressionFor
 
 //--- Extension proc generateExpression
   public: virtual void method_generateExpression (class GGS_string & arg_ioGeneratedCode,
-           class GGS_stringset & arg_ioInclusionSet,
+           class GGS_StringSet & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
-           class GGS_stringset & arg_ioUnusedVariableCppNameSet,
+           class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            class GGS_string & arg_outCppExpression,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -8431,9 +8431,9 @@ class cPtr_notExpressionForGeneration : public cPtr_semanticExpressionForGenerat
 
 //--- Extension proc generateExpression
   public: virtual void method_generateExpression (class GGS_string & arg_ioGeneratedCode,
-           class GGS_stringset & arg_ioInclusionSet,
+           class GGS_StringSet & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
-           class GGS_stringset & arg_ioUnusedVariableCppNameSet,
+           class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            class GGS_string & arg_outCppExpression,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -8615,9 +8615,9 @@ class cPtr_unaryWrappingMinusExpressionForGeneration : public cPtr_semanticExpre
 
 //--- Extension proc generateExpression
   public: virtual void method_generateExpression (class GGS_string & arg_ioGeneratedCode,
-           class GGS_stringset & arg_ioInclusionSet,
+           class GGS_StringSet & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
-           class GGS_stringset & arg_ioUnusedVariableCppNameSet,
+           class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            class GGS_string & arg_outCppExpression,
            Compiler * COMMA_LOCATION_ARGS) override ;
 

@@ -132,9 +132,9 @@ syntax projectComponentSyntax : projectComponentScanner {
     )
   //---
     var [@projectBuildSource] projectBuildSourceArray = []
-    var @stringset optionInvocationStringSet = @()
-    var @stringset optionInvocationCharSet = @()
-    var @stringset optionIdentifierSet = @()
+    var @StringSet optionInvocationStringSet = @()
+    var @StringSet optionInvocationCharSet = @()
+    var @StringSet optionIdentifierSet = @()
     for boolOption in boolBuildOptionArray do
       optionIdentifierSet ++= boolOption.mIdentifier
       optionInvocationStringSet ++= boolOption.mInvocationString

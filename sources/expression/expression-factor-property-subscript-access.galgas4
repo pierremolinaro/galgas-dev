@@ -169,9 +169,9 @@ final class @propertyAccessExpressionForGeneration : @semanticExpressionForGener
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc generateExpression (?!@string ioGeneratedCode,
-                                      ?!@stringset ioInclusionSet,
+                                      ?!@StringSet ioInclusionSet,
                                       ?!@u32 ioTemporaryVariableIndex,
-                                      ?!@stringset ioUnusedVariableCppNameSet,
+                                      ?!@StringSet ioUnusedVariableCppNameSet,
                                       !@string outCppExpression ) {
     self.mResultType.addHeaderFileName (!?ioInclusionSet)
   //--- Operand
@@ -289,9 +289,9 @@ final class @subcriptReadAccessExpressionForGeneration : @semanticExpressionForG
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc generateExpression (?!@string ioGeneratedCode,
-                                      ?!@stringset ioInclusionSet,
+                                      ?!@StringSet ioInclusionSet,
                                       ?!@u32 ioTemporaryVariableIndex,
-                                      ?!@stringset ioUnusedVariableCppNameSet,
+                                      ?!@StringSet ioUnusedVariableCppNameSet,
                                       !@string outCppExpression ) {
     self.mResultType.addHeaderFileName (!?ioInclusionSet)
   //--- Operand

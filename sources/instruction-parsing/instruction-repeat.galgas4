@@ -117,7 +117,7 @@ override proc @repeatInstruction.analyzeSyntaxInstruction
   let @string inLexiqueName,
   let @nonterminalMap inNonterminalMap,
   let @string inComponentName,
-  let @stringset inIndexNameSet,
+  let @StringSet inIndexNameSet,
   ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
   ?!@localVarManager ioVariableMap,
   ?!@u32 ioSelectMethodCount
@@ -254,9 +254,9 @@ override func @repeatInstructionForGeneration.compareInstructionSyntaxSignature
 //! CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-override proc @repeatInstructionForGeneration.generateInstruction (?!@stringset ioInclusionSet,
+override proc @repeatInstructionForGeneration.generateInstruction (?!@StringSet ioInclusionSet,
                             ?!@u32 ioTemporaryVariableIndex,
-                            ?!@stringset ioUnusedVariableCppNameSet,
+                            ?!@StringSet ioUnusedVariableCppNameSet,
                             let @bool inGenerateSyntaxDirectedTranslationString,
                             ?!@string ioGeneratedCode) {
   let @string repeatFlagCppName = "repeatFlag_" + ioTemporaryVariableIndex.string

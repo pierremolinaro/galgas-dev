@@ -509,7 +509,7 @@ final class @classTypeForGeneration : @semanticTypeForGeneration {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendDeclaration1 (?!@stringset ioInclusionSet,
+  override proc appendDeclaration1 (?!@StringSet ioInclusionSet,
                                      !@string outHeader) {
     if self.mSuperClass != .null then
       self.mSuperClass.addHeaderFileName (!?ioInclusionSet)
@@ -540,7 +540,7 @@ final class @classTypeForGeneration : @semanticTypeForGeneration {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc appendDeclaration2 (let @string inOutputDirectory,
-                                     ?!@stringset ioInclusionSet,
+                                     ?!@StringSet ioInclusionSet,
                                      !@string outHeader) {
     for property in self.mCurrentTypedAttributeList do
       property.typeEntry.addHeaderFileName (!?ioInclusionSet)
@@ -597,7 +597,7 @@ final class @classTypeForGeneration : @semanticTypeForGeneration {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc appendSpecificImplementation (let @unifiedTypeMap _inTypeMap,
-                                               ?!@stringset ioInclusionSet,
+                                               ?!@StringSet ioInclusionSet,
                                                !@string outImplementation) {
     self.mSelfTypeEntry.addHeaderFileName (!?ioInclusionSet)
     let selfTypeDefinition = self.mSelfTypeEntry.definition

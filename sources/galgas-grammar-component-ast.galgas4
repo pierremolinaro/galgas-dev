@@ -89,7 +89,7 @@ syntax extension galgas4Syntax {
   rule <grammar_start_symbol_label> (?!@galgasDeclarationAST ioDeclarations,
                                      let @lstring inLabelName,
                                      ?![@nonTerminalLabelAST] ioLabelList) {
-    var @stringset argumentNameSet = @()
+    var @StringSet argumentNameSet = @()
     var [@formalParameterAST] formalParameterList = @()
     $($
     select
@@ -405,7 +405,7 @@ final class @galgas3GrammarComponentAST : @semanticDeclarationAST {
     //--------------------------------------------------------- Header of implementation file
   //  Loop throuht all rules for detecting input arguments: as the generated C++ code uses a copy constructor
   // for these arguments, we need to include the corresponding type declaration.
-    var @stringset implementationFileHeader = @()
+    var @StringSet implementationFileHeader = @()
     for nonTerminal in nonTerminalMapForGrammarAnalysis do
       for parameterList in nonTerminal.mNonterminalSymbolParametersMap do
         for formal in parameterList.mFormalParametersList do

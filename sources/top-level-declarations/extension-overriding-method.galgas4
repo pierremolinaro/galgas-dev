@@ -281,7 +281,7 @@ override func @overridingExtensionMethodForGeneration.headerKind () ->@headerKin
 
 override proc @overridingExtensionMethodForGeneration.appendSpecificImplementation (
                                                             let @unifiedTypeMap _inTypeMap,
-                                                            ?!@stringset ioInclusionSet,
+                                                            ?!@StringSet ioInclusionSet,
                                                             !@string outImplementation) {
   generateExtensionMethodNew (
     self.mReceiverType,

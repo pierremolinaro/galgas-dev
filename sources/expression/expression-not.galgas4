@@ -124,9 +124,9 @@ final class @notExpressionForGeneration : @semanticExpressionForGeneration {
 
 override proc @notExpressionForGeneration.generateExpression
   (?!@string ioGeneratedCode,
-  ?!@stringset ioInclusionSet,
+  ?!@StringSet ioInclusionSet,
   ?!@u32 ioTemporaryVariableIndex,
-  ?!@stringset ioUnusedVariableCppNameSet,
+  ?!@StringSet ioUnusedVariableCppNameSet,
   !@string outCppExpression ) {
   self.mExpression.mResultType.addHeaderFileName (!?ioInclusionSet)
 //--- Operand

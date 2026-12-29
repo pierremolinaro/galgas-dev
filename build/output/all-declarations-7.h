@@ -420,7 +420,7 @@ class GGS_propertyIndexMap final {
 
   public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
 
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+  public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
@@ -1019,13 +1019,13 @@ class cPtr_arrayTypeForGeneration : public cPtr_semanticTypeForGeneration {
 
 
 //--- Extension proc appendDeclaration1
-  public: virtual void method_appendDeclaration_31_ (class GGS_stringset & arg__ioInclusionSet,
+  public: virtual void method_appendDeclaration_31_ (class GGS_StringSet & arg__ioInclusionSet,
            class GGS_string & arg_outHeader,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc appendSpecificImplementation
   public: virtual void method_appendSpecificImplementation (const class GGS_unifiedTypeMap arg__inUnifiedTypeMap,
-           class GGS_stringset & arg__ioInclusionSet,
+           class GGS_StringSet & arg__ioInclusionSet,
            class GGS_string & arg_outImplementation,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -1256,13 +1256,13 @@ class cPtr_dictionaryTypeForGeneration : public cPtr_semanticTypeForGeneration {
 
 
 //--- Extension proc appendDeclaration1
-  public: virtual void method_appendDeclaration_31_ (class GGS_stringset & arg__ioInclusionSet,
+  public: virtual void method_appendDeclaration_31_ (class GGS_StringSet & arg__ioInclusionSet,
            class GGS_string & arg_outHeader,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc appendSpecificImplementation
   public: virtual void method_appendSpecificImplementation (const class GGS_unifiedTypeMap arg__inUnifiedTypeMap,
-           class GGS_stringset & arg__ioInclusionSet,
+           class GGS_StringSet & arg__ioInclusionSet,
            class GGS_string & arg_outImplementation,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -1570,13 +1570,13 @@ class cPtr_structTypeForGeneration : public cPtr_semanticTypeForGeneration {
 
 
 //--- Extension proc appendDeclaration1
-  public: virtual void method_appendDeclaration_31_ (class GGS_stringset & arg__ioInclusionSet,
+  public: virtual void method_appendDeclaration_31_ (class GGS_StringSet & arg__ioInclusionSet,
            class GGS_string & arg_outHeader,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc appendSpecificImplementation
   public: virtual void method_appendSpecificImplementation (const class GGS_unifiedTypeMap arg__inUnifiedTypeMap,
-           class GGS_stringset & arg__ioInclusionSet,
+           class GGS_StringSet & arg__ioInclusionSet,
            class GGS_string & arg_outImplementation,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -1624,7 +1624,7 @@ void extensionMethod_buildPropertyInitializationCode (const class GGS__5B_proper
                                                       const class GGS_predefinedTypes constin_inPredefinedTypes,
                                                       class GGS_usefulEntitiesGraph & io_ioUsefulEntitiesGraph,
                                                       class GGS_unifiedTypeMap & io_ioTypeMap,
-                                                      class GGS_stringset & out_outUnusedVariableCppNameSet,
+                                                      class GGS_StringSet & out_outUnusedVariableCppNameSet,
                                                       class GGS_string & out_outInitializationCode,
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) ;
@@ -2573,13 +2573,13 @@ class cPtr_enumTypeForGeneration : public cPtr_semanticTypeForGeneration {
 
 
 //--- Extension proc appendDeclaration1
-  public: virtual void method_appendDeclaration_31_ (class GGS_stringset & arg__ioInclusionSet,
+  public: virtual void method_appendDeclaration_31_ (class GGS_StringSet & arg__ioInclusionSet,
            class GGS_string & arg_outHeader,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc appendSpecificImplementation
   public: virtual void method_appendSpecificImplementation (const class GGS_unifiedTypeMap arg__inUnifiedTypeMap,
-           class GGS_stringset & arg__ioInclusionSet,
+           class GGS_StringSet & arg__ioInclusionSet,
            class GGS_string & arg_outImplementation,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -2798,13 +2798,13 @@ class cPtr_optionSetTypeForGeneration : public cPtr_semanticTypeForGeneration {
 
 
 //--- Extension proc appendDeclaration1
-  public: virtual void method_appendDeclaration_31_ (class GGS_stringset & arg__ioInclusionSet,
+  public: virtual void method_appendDeclaration_31_ (class GGS_StringSet & arg__ioInclusionSet,
            class GGS_string & arg_outHeader,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc appendSpecificImplementation
   public: virtual void method_appendSpecificImplementation (const class GGS_unifiedTypeMap arg__inUnifiedTypeMap,
-           class GGS_stringset & arg__ioInclusionSet,
+           class GGS_StringSet & arg__ioInclusionSet,
            class GGS_string & arg_outImplementation,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -3285,13 +3285,13 @@ class cPtr_graphDeclarationForGeneration : public cPtr_semanticTypeForGeneration
 
 
 //--- Extension proc appendDeclaration1
-  public: virtual void method_appendDeclaration_31_ (class GGS_stringset & arg__ioInclusionSet,
+  public: virtual void method_appendDeclaration_31_ (class GGS_StringSet & arg__ioInclusionSet,
            class GGS_string & arg_outHeader,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc appendSpecificImplementation
   public: virtual void method_appendSpecificImplementation (const class GGS_unifiedTypeMap arg__inUnifiedTypeMap,
-           class GGS_stringset & arg__ioInclusionSet,
+           class GGS_StringSet & arg__ioInclusionSet,
            class GGS_string & arg_outImplementation,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -3520,13 +3520,13 @@ class cPtr_optionalTypeForGeneration : public cPtr_semanticTypeForGeneration {
 
 
 //--- Extension proc appendDeclaration1
-  public: virtual void method_appendDeclaration_31_ (class GGS_stringset & arg__ioInclusionSet,
+  public: virtual void method_appendDeclaration_31_ (class GGS_StringSet & arg__ioInclusionSet,
            class GGS_string & arg_outHeader,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc appendSpecificImplementation
   public: virtual void method_appendSpecificImplementation (const class GGS_unifiedTypeMap arg__inUnifiedTypeMap,
-           class GGS_stringset & arg__ioInclusionSet,
+           class GGS_StringSet & arg__ioInclusionSet,
            class GGS_string & arg_outImplementation,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -4356,7 +4356,7 @@ class GGS_insertMethodMap final {
 
   public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
 
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+  public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
@@ -4625,7 +4625,7 @@ class GGS_searchMethodMap final {
 
   public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
 
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+  public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
@@ -5210,13 +5210,13 @@ class cPtr_mapTypeForGeneration : public cPtr_semanticTypeForGeneration {
 
 
 //--- Extension proc appendDeclaration1
-  public: virtual void method_appendDeclaration_31_ (class GGS_stringset & arg__ioInclusionSet,
+  public: virtual void method_appendDeclaration_31_ (class GGS_StringSet & arg__ioInclusionSet,
            class GGS_string & arg_outHeader,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc appendSpecificImplementation
   public: virtual void method_appendSpecificImplementation (const class GGS_unifiedTypeMap arg__inUnifiedTypeMap,
-           class GGS_stringset & arg__ioInclusionSet,
+           class GGS_StringSet & arg__ioInclusionSet,
            class GGS_string & arg_outImplementation,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -5711,7 +5711,7 @@ class GGS_wrapperExtensionMap final {
 
   public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
 
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+  public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
@@ -6059,13 +6059,13 @@ class cPtr_filewrapperTypeForGeneration : public cPtr_semanticTypeForGeneration 
 
 
 //--- Extension proc appendDeclaration1
-  public: virtual void method_appendDeclaration_31_ (class GGS_stringset & arg__ioInclusionSet,
+  public: virtual void method_appendDeclaration_31_ (class GGS_StringSet & arg__ioInclusionSet,
            class GGS_string & arg_outHeader,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc appendSpecificImplementation
   public: virtual void method_appendSpecificImplementation (const class GGS_unifiedTypeMap arg__inUnifiedTypeMap,
-           class GGS_stringset & arg__ioInclusionSet,
+           class GGS_StringSet & arg__ioInclusionSet,
            class GGS_string & arg_outImplementation,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -6787,13 +6787,13 @@ class cPtr_sortedArrayTypeForGeneration : public cPtr_semanticTypeForGeneration 
 
 
 //--- Extension proc appendDeclaration1
-  public: virtual void method_appendDeclaration_31_ (class GGS_stringset & arg__ioInclusionSet,
+  public: virtual void method_appendDeclaration_31_ (class GGS_StringSet & arg__ioInclusionSet,
            class GGS_string & arg_outHeader,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc appendSpecificImplementation
   public: virtual void method_appendSpecificImplementation (const class GGS_unifiedTypeMap arg__inUnifiedTypeMap,
-           class GGS_stringset & arg__ioInclusionSet,
+           class GGS_StringSet & arg__ioInclusionSet,
            class GGS_string & arg_outImplementation,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -7072,19 +7072,19 @@ class cPtr_classTypeForGeneration : public cPtr_semanticTypeForGeneration {
 
 
 //--- Extension proc appendDeclaration1
-  public: virtual void method_appendDeclaration_31_ (class GGS_stringset & arg__ioInclusionSet,
+  public: virtual void method_appendDeclaration_31_ (class GGS_StringSet & arg__ioInclusionSet,
            class GGS_string & arg_outHeader,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc appendDeclaration2
   public: virtual void method_appendDeclaration_32_ (const class GGS_string arg__inOutputDirectory,
-           class GGS_stringset & arg__ioInclusionSet,
+           class GGS_StringSet & arg__ioInclusionSet,
            class GGS_string & arg_outHeader,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc appendSpecificImplementation
   public: virtual void method_appendSpecificImplementation (const class GGS_unifiedTypeMap arg__inUnifiedTypeMap,
-           class GGS_stringset & arg__ioInclusionSet,
+           class GGS_StringSet & arg__ioInclusionSet,
            class GGS_string & arg_outImplementation,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -8539,7 +8539,7 @@ class cPtr_externTypeDeclarationForGeneration : public cPtr_semanticTypeForGener
 
 
 //--- Extension proc appendDeclaration1
-  public: virtual void method_appendDeclaration_31_ (class GGS_stringset & arg__ioInclusionSet,
+  public: virtual void method_appendDeclaration_31_ (class GGS_StringSet & arg__ioInclusionSet,
            class GGS_string & arg_outHeader,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -9265,7 +9265,7 @@ class GGS_extensionMethodMapForGlobalCheckings final {
 
   public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
 
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+  public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
@@ -9534,7 +9534,7 @@ class GGS_extensionSetterMapForGlobalCheckings final {
 
   public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
 
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+  public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
@@ -9803,7 +9803,7 @@ class GGS_extensionGetterMapForGlobalCheckings final {
 
   public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
 
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+  public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
@@ -9951,9 +9951,9 @@ class GGS_extensionGetterMapForGlobalCheckings_2D_element_3F_ {
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_generateInstruction (class cPtr_semanticInstructionForGeneration * inObject,
-                                              class GGS_stringset & io_ioInclusionSet,
+                                              class GGS_StringSet & io_ioInclusionSet,
                                               class GGS_u_33__32_ & io_ioTemporaryVariableIndex,
-                                              class GGS_stringset & io_ioUnusedVariableCppNameSet,
+                                              class GGS_StringSet & io_ioUnusedVariableCppNameSet,
                                               const class GGS_bool constin_inGenerateSyntaxDirectedTranslationString,
                                               class GGS_string & io_ioGeneratedCode,
                                               Compiler * inCompiler
@@ -10011,9 +10011,9 @@ class cPtr_semanticBlockInstructionForGeneration : public cPtr_semanticInstructi
 
 
 //--- Extension proc generateInstruction
-  public: virtual void method_generateInstruction (class GGS_stringset & arg_ioInclusionSet,
+  public: virtual void method_generateInstruction (class GGS_StringSet & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
-           class GGS_stringset & arg_ioUnusedVariableCppNameSet,
+           class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            const class GGS_bool arg_inGenerateSyntaxDirectedTranslationString,
            class GGS_string & arg_ioGeneratedCode,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -10087,7 +10087,7 @@ class GGS_string callExtensionGetter_appendPrimitiveTypeDeclaration (const cPtr_
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_appendDeclaration_31_ (class cPtr_semanticDeclarationForGeneration * inObject,
-                                                class GGS_stringset & io__5F_ioInclusionSet,
+                                                class GGS_StringSet & io__5F_ioInclusionSet,
                                                 class GGS_string & out_outHeader,
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) ;
@@ -10098,7 +10098,7 @@ void callExtensionMethod_appendDeclaration_31_ (class cPtr_semanticDeclarationFo
 
 void callExtensionMethod_appendDeclaration_32_ (class cPtr_semanticDeclarationForGeneration * inObject,
                                                 const class GGS_string constin__5F_inOutputDirectory,
-                                                class GGS_stringset & io__5F_ioInclusionSet,
+                                                class GGS_StringSet & io__5F_ioInclusionSet,
                                                 class GGS_string & out_outHeader,
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) ;
@@ -10117,7 +10117,7 @@ class GGS_string callExtensionGetter_appendTypeGenericImplementation (const cPtr
 
 void callExtensionMethod_appendSpecificImplementation (class cPtr_semanticDeclarationForGeneration * inObject,
                                                        const class GGS_unifiedTypeMap constin__5F_inUnifiedTypeMap,
-                                                       class GGS_stringset & io__5F_ioInclusionSet,
+                                                       class GGS_StringSet & io__5F_ioInclusionSet,
                                                        class GGS_string & out_outImplementation,
                                                        Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) ;
@@ -10128,7 +10128,7 @@ void callExtensionMethod_appendSpecificImplementation (class cPtr_semanticDeclar
 
 void callExtensionMethod_appendSpecificFiles (class cPtr_semanticDeclarationForGeneration * inObject,
                                               const class GGS_string constin__5F_inProductDirectory,
-                                              class GGS_stringset & io__5F_ioAllProductFileSet,
+                                              class GGS_StringSet & io__5F_ioAllProductFileSet,
                                               class GGS__5B_string_5D_ & io__5F_ioSwiftAppProductFileList,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) ;
@@ -10145,7 +10145,7 @@ class GGS_programComponentForGeneration : public GGS_semanticDeclarationWithHead
   public: GGS_programComponentForGeneration (const class cPtr_programComponentForGeneration * inSourcePtr) ;
 
 //--------------------------------- Property access
-  public: class GGS_stringset readProperty_mInclusionSet (void) const ;
+  public: class GGS_StringSet readProperty_mInclusionSet (void) const ;
 
   public: class GGS_string readProperty_mImplementationString (void) const ;
 
@@ -10157,7 +10157,7 @@ class GGS_programComponentForGeneration : public GGS_semanticDeclarationWithHead
   public: static GGS_programComponentForGeneration init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21_ (const class GGS_string & inOperand0,
                                                                                                                                const class GGS_bool & inOperand1,
                                                                                                                                const class GGS_string & inOperand2,
-                                                                                                                               const class GGS_stringset & inOperand3,
+                                                                                                                               const class GGS_StringSet & inOperand3,
                                                                                                                                const class GGS_string & inOperand4,
                                                                                                                                Compiler * inCompiler
                                                                                                                                COMMA_LOCATION_ARGS) ;
@@ -10189,7 +10189,7 @@ class cPtr_programComponentForGeneration : public cPtr_semanticDeclarationWithHe
   public: void programComponentForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21_ (const class GGS_string & inOperand0,
                                                                                                                          const class GGS_bool & inOperand1,
                                                                                                                          const class GGS_string & inOperand2,
-                                                                                                                         const class GGS_stringset & inOperand3,
+                                                                                                                         const class GGS_StringSet & inOperand3,
                                                                                                                          const class GGS_string & inOperand4,
                                                                                                                          Compiler * inCompiler) ;
 
@@ -10199,13 +10199,13 @@ class cPtr_programComponentForGeneration : public cPtr_semanticDeclarationWithHe
 
 //--- Extension proc appendSpecificImplementation
   public: virtual void method_appendSpecificImplementation (const class GGS_unifiedTypeMap arg__inUnifiedTypeMap,
-           class GGS_stringset & arg__ioInclusionSet,
+           class GGS_StringSet & arg__ioInclusionSet,
            class GGS_string & arg_outImplementation,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
 //--- Properties
-  public: GGS_stringset mProperty_mInclusionSet ;
+  public: GGS_StringSet mProperty_mInclusionSet ;
   public: GGS_string mProperty_mImplementationString ;
 
 
@@ -10216,7 +10216,7 @@ class cPtr_programComponentForGeneration : public cPtr_semanticDeclarationWithHe
   public: cPtr_programComponentForGeneration (const GGS_string & in_infoMessage,
                                               const GGS_bool & in_generateHeader,
                                               const GGS_string & in_implementationCppFileName,
-                                              const GGS_stringset & in_mInclusionSet,
+                                              const GGS_StringSet & in_mInclusionSet,
                                               const GGS_string & in_mImplementationString,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) ;

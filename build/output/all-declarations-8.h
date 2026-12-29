@@ -77,9 +77,9 @@ class cPtr_superMethodCallInstructionForGeneration : public cPtr_semanticInstruc
 
 
 //--- Extension proc generateInstruction
-  public: virtual void method_generateInstruction (class GGS_stringset & arg_ioInclusionSet,
+  public: virtual void method_generateInstruction (class GGS_StringSet & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
-           class GGS_stringset & arg_ioUnusedVariableCppNameSet,
+           class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            const class GGS_bool arg_inGenerateSyntaxDirectedTranslationString,
            class GGS_string & arg_ioGeneratedCode,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -179,7 +179,7 @@ class cPtr_syntaxSendInstructionAST : public cPtr_syntaxInstructionAST {
            const class GGS_string arg_inLexiqueName,
            const class GGS_nonterminalMap arg_inNonterminalMap,
            const class GGS_string arg_inComponentName,
-           const class GGS_stringset arg_inIndexNameSet,
+           const class GGS_StringSet arg_inIndexNameSet,
            class GGS__5B_semanticInstructionForGeneration_5D_ & arg_ioInstructionListForGeneration,
            class GGS_localVarManager & arg_ioVariableMap,
            class GGS_u_33__32_ & arg_ioSelectMethodCount,
@@ -271,9 +271,9 @@ class cPtr_syntaxSendInstructionForGeneration : public cPtr_syntaxInstructionFor
 
 
 //--- Extension proc generateInstruction
-  public: virtual void method_generateInstruction (class GGS_stringset & arg_ioInclusionSet,
+  public: virtual void method_generateInstruction (class GGS_StringSet & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
-           class GGS_stringset & arg_ioUnusedVariableCppNameSet,
+           class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            const class GGS_bool arg_inGenerateSyntaxDirectedTranslationString,
            class GGS_string & arg_ioGeneratedCode,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -1306,7 +1306,7 @@ class cPtr_warningInstructionAST : public cPtr_semanticInstructionAST {
 void callExtensionMethod_generateCode (class cPtr_abstractGrammarInstructionSyntaxDirectedTranslationResult * inObject,
                                        const class GGS_bool constin_inGenerateSyntaxDirectedTranslationString,
                                        const class GGS_string constin_inAccessMethodName,
-                                       class GGS_stringset & io_ioUnusedVariableCppNameSet,
+                                       class GGS_StringSet & io_ioUnusedVariableCppNameSet,
                                        class GGS_string & io_ioGeneratedCode,
                                        Compiler * inCompiler
                                        COMMA_LOCATION_ARGS) ;
@@ -1748,9 +1748,9 @@ class cPtr_methodCallInstructionForGeneration : public cPtr_semanticInstructionF
 
 
 //--- Extension proc generateInstruction
-  public: virtual void method_generateInstruction (class GGS_stringset & arg_ioInclusionSet,
+  public: virtual void method_generateInstruction (class GGS_StringSet & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
-           class GGS_stringset & arg_ioUnusedVariableCppNameSet,
+           class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            const class GGS_bool arg_inGenerateSyntaxDirectedTranslationString,
            class GGS_string & arg_ioGeneratedCode,
            Compiler * COMMA_LOCATION_ARGS) override ;

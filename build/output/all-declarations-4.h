@@ -172,9 +172,9 @@ class cPtr_templateStringBlockInstructionForGeneration : public cPtr_templateStr
   public: virtual void method_templateCodeGeneration (const class GGS_string arg_inTargetVarCppName,
            const class GGS_string arg_inColumnVarCppName,
            class GGS_string & arg_ioGeneratedCode,
-           class GGS_stringset & arg_ioInclusionSet,
+           class GGS_StringSet & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg__ioTemporaryVariableIndex,
-           class GGS_stringset & arg__ioUnusedVariableCppNameSet,
+           class GGS_StringSet & arg__ioUnusedVariableCppNameSet,
            class GGS_bool & arg__ioUseColumnMarker,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -1511,9 +1511,9 @@ class cPtr_templateStringForInstructionForGeneration : public cPtr_templateStrin
   public: virtual void method_templateCodeGeneration (const class GGS_string arg_inTargetVarCppName,
            const class GGS_string arg_inColumnVarCppName,
            class GGS_string & arg_ioGeneratedCode,
-           class GGS_stringset & arg_ioInclusionSet,
+           class GGS_StringSet & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg__ioTemporaryVariableIndex,
-           class GGS_stringset & arg__ioUnusedVariableCppNameSet,
+           class GGS_StringSet & arg__ioUnusedVariableCppNameSet,
            class GGS_bool & arg__ioUseColumnMarker,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -2323,9 +2323,9 @@ class cPtr_templateStringInstructionSwitchForGeneration : public cPtr_templateSt
   public: virtual void method_templateCodeGeneration (const class GGS_string arg_inTargetVarCppName,
            const class GGS_string arg_inColumnVarCppName,
            class GGS_string & arg_ioGeneratedCode,
-           class GGS_stringset & arg_ioInclusionSet,
+           class GGS_StringSet & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg__ioTemporaryVariableIndex,
-           class GGS_stringset & arg__ioUnusedVariableCppNameSet,
+           class GGS_StringSet & arg__ioUnusedVariableCppNameSet,
            class GGS_bool & arg__ioUseColumnMarker,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -2506,9 +2506,9 @@ class cPtr_templateEmitExpressionForGeneration : public cPtr_templateStringInstr
   public: virtual void method_templateCodeGeneration (const class GGS_string arg_inTargetVarCppName,
            const class GGS_string arg_inColumnVarCppName,
            class GGS_string & arg_ioGeneratedCode,
-           class GGS_stringset & arg_ioInclusionSet,
+           class GGS_StringSet & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg__ioTemporaryVariableIndex,
-           class GGS_stringset & arg__ioUnusedVariableCppNameSet,
+           class GGS_StringSet & arg__ioUnusedVariableCppNameSet,
            class GGS_bool & arg__ioUseColumnMarker,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -2702,9 +2702,9 @@ class cPtr_templateStringExpressionForGeneration : public cPtr_semanticExpressio
 
 //--- Extension proc generateExpression
   public: virtual void method_generateExpression (class GGS_string & arg_ioGeneratedCode,
-           class GGS_stringset & arg_ioInclusionSet,
+           class GGS_StringSet & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
-           class GGS_stringset & arg_ioUnusedVariableCppNameSet,
+           class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            class GGS_string & arg_outCppExpression,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -2769,9 +2769,9 @@ void callExtensionMethod_templateCodeGeneration (class cPtr_templateStringInstru
                                                  const class GGS_string constin_inTargetVarCppName,
                                                  const class GGS_string constin_inColumnVarCppName,
                                                  class GGS_string & io_ioGeneratedCode,
-                                                 class GGS_stringset & io_ioInclusionSet,
+                                                 class GGS_StringSet & io_ioInclusionSet,
                                                  class GGS_u_33__32_ & io__5F_ioTemporaryVariableIndex,
-                                                 class GGS_stringset & io__5F_ioUnusedVariableCppNameSet,
+                                                 class GGS_StringSet & io__5F_ioUnusedVariableCppNameSet,
                                                  class GGS_bool & io__5F_ioUseColumnMarker,
                                                  Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) ;
@@ -2784,9 +2784,9 @@ void extensionMethod_generateTemplateCode (const class GGS__5B_templateStringIns
                                            const class GGS_string constin_inTargetVarCppName,
                                            const class GGS_string constin_inColumnVarCppName,
                                            class GGS_string & io_ioGeneratedCode,
-                                           class GGS_stringset & io_ioInclusionSet,
+                                           class GGS_StringSet & io_ioInclusionSet,
                                            class GGS_u_33__32_ & io_ioTemporaryVariableIndex,
-                                           class GGS_stringset & io_ioUnusedVariableCppNameSet,
+                                           class GGS_StringSet & io_ioUnusedVariableCppNameSet,
                                            class GGS_bool & io_ioUseColumnMarker,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) ;
@@ -2922,9 +2922,9 @@ class cPtr_templateStringInstructionAcquireColumnForGeneration : public cPtr_tem
   public: virtual void method_templateCodeGeneration (const class GGS_string arg_inTargetVarCppName,
            const class GGS_string arg_inColumnVarCppName,
            class GGS_string & arg_ioGeneratedCode,
-           class GGS_stringset & arg_ioInclusionSet,
+           class GGS_StringSet & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg__ioTemporaryVariableIndex,
-           class GGS_stringset & arg__ioUnusedVariableCppNameSet,
+           class GGS_StringSet & arg__ioUnusedVariableCppNameSet,
            class GGS_bool & arg__ioUseColumnMarker,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -3079,9 +3079,9 @@ class cPtr_templateStringInstructionApplyColumnForGeneration : public cPtr_templ
   public: virtual void method_templateCodeGeneration (const class GGS_string arg_inTargetVarCppName,
            const class GGS_string arg_inColumnVarCppName,
            class GGS_string & arg_ioGeneratedCode,
-           class GGS_stringset & arg_ioInclusionSet,
+           class GGS_StringSet & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg__ioTemporaryVariableIndex,
-           class GGS_stringset & arg__ioUnusedVariableCppNameSet,
+           class GGS_StringSet & arg__ioUnusedVariableCppNameSet,
            class GGS_bool & arg__ioUseColumnMarker,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -3284,9 +3284,9 @@ class cPtr_templateStringIfInstructionForGeneration : public cPtr_templateString
   public: virtual void method_templateCodeGeneration (const class GGS_string arg_inTargetVarCppName,
            const class GGS_string arg_inColumnVarCppName,
            class GGS_string & arg_ioGeneratedCode,
-           class GGS_stringset & arg_ioInclusionSet,
+           class GGS_StringSet & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg__ioTemporaryVariableIndex,
-           class GGS_stringset & arg__ioUnusedVariableCppNameSet,
+           class GGS_StringSet & arg__ioUnusedVariableCppNameSet,
            class GGS_bool & arg__ioUseColumnMarker,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -3463,9 +3463,9 @@ class cPtr_templateStringEmitStringForGeneration : public cPtr_templateStringIns
   public: virtual void method_templateCodeGeneration (const class GGS_string arg_inTargetVarCppName,
            const class GGS_string arg_inColumnVarCppName,
            class GGS_string & arg_ioGeneratedCode,
-           class GGS_stringset & arg_ioInclusionSet,
+           class GGS_StringSet & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg__ioTemporaryVariableIndex,
-           class GGS_stringset & arg__ioUnusedVariableCppNameSet,
+           class GGS_StringSet & arg__ioUnusedVariableCppNameSet,
            class GGS_bool & arg__ioUseColumnMarker,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -5025,7 +5025,7 @@ class GGS_lexicalTypeMap final {
 
   public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
 
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+  public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
@@ -7643,7 +7643,7 @@ class GGS_grammarLabelMap final {
 
   public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
 
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+  public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
@@ -8749,7 +8749,7 @@ class GGS_wrapperDirectoryMap final {
 
   public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
 
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+  public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
@@ -8941,7 +8941,7 @@ class GGS_wrapperFileMap final {
 
   public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
 
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+  public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
@@ -9274,7 +9274,7 @@ class GGS_extensionInitializerMapForType final {
 
   public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
 
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+  public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
@@ -9704,7 +9704,7 @@ class GGS_extensionMethodMapForType final {
 
   public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
 
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+  public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
@@ -10136,7 +10136,7 @@ class GGS_extensionSetterMapForType final {
 
   public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
 
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+  public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
@@ -10575,7 +10575,7 @@ class GGS_extensionGetterMapForType final {
 
   public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
 
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+  public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,

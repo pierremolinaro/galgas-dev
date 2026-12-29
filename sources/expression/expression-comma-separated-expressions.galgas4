@@ -358,9 +358,9 @@ enum @CommaSeparatedExpressionElementForGeneration {
 
 //--------------------------------------------------------------------------------------------------
 
-proc [@CommaSeparatedExpressionElementForGeneration].generateInstruction (?!@stringset ioInclusionSet,
+proc [@CommaSeparatedExpressionElementForGeneration].generateInstruction (?!@StringSet ioInclusionSet,
                             ?!@u32 ioTemporaryVariableIndex,
-                            ?!@stringset ioUnusedVariableCppNameSet,
+                            ?!@StringSet ioUnusedVariableCppNameSet,
                             ?!@string ioGeneratedCode,
                             !@string outTestVar) {
 //--- Generate test expression

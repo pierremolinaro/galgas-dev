@@ -136,8 +136,8 @@ GGS_lexiqueAnalysisContext GGS_lexiqueAnalysisContext::init_21__21__21__21__21__
                                                                                                      const GGS__5B_terminalAST_5D_ & in_mTerminalList,
                                                                                                      const GGS_lexicalAttributeMap & in_mLexicalAttributeMap,
                                                                                                      const GGS_lexicalExplicitTokenListMapMap & in_mLexicalTokenListMap,
-                                                                                                     const GGS_stringset & in_mUnicodeStringToGenerate,
-                                                                                                     const GGS_stringset & in_mUnicodeTestFunctions,
+                                                                                                     const GGS_StringSet & in_mUnicodeStringToGenerate,
+                                                                                                     const GGS_StringSet & in_mUnicodeTestFunctions,
                                                                                                      Compiler * inCompiler
                                                                                                      COMMA_UNUSED_LOCATION_ARGS) {
   GGS_lexiqueAnalysisContext result ;
@@ -170,8 +170,8 @@ GGS_lexiqueAnalysisContext::GGS_lexiqueAnalysisContext (const GGS_string & inOpe
                                                         const GGS__5B_terminalAST_5D_ & inOperand5,
                                                         const GGS_lexicalAttributeMap & inOperand6,
                                                         const GGS_lexicalExplicitTokenListMapMap & inOperand7,
-                                                        const GGS_stringset & inOperand8,
-                                                        const GGS_stringset & inOperand9) :
+                                                        const GGS_StringSet & inOperand8,
+                                                        const GGS_StringSet & inOperand9) :
 mProperty_mLexiqueName (inOperand0),
 mProperty_mLexicalRoutineMap (inOperand1),
 mProperty_mLexicalFunctionMap (inOperand2),
@@ -748,7 +748,7 @@ void extensionSetter_addGroup (GGS_XcodeProjectDescriptor & ioObject,
 void extensionSetter_addGroupWithFiles (GGS_XcodeProjectDescriptor & ioObject,
                                         const GGS_string constinArgument_inGroupName,
                                         const GGS_string constinArgument_inGroupPath,
-                                        const GGS_stringset constinArgument_inFileNames,
+                                        const GGS_StringSet constinArgument_inFileNames,
                                         GGS__5B_string_5D_ & ioArgument_ioCFileBuildRefs,
                                         GGS__5B_string_5D_ & ioArgument_ioCppFileBuildRefs,
                                         GGS__5B_string_5D_ & ioArgument_ioSwiftFileBuildRefs,
@@ -792,7 +792,7 @@ void extensionSetter_addGroupWithFiles (GGS_XcodeProjectDescriptor & ioObject,
   extensionSetter_getReferenceKey (ioObject, outArgument_outGroupRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 246)) ;
   }
   GGS__5B_string_5D_ var_childrenRefs_9777 = GGS__5B_string_5D_::init (HERE) ;
-  UpEnumerator_stringset enumerator_9809 (constinArgument_inFileNames) ;
+  UpEnumerator_StringSet enumerator_9809 (constinArgument_inFileNames) ;
   while (enumerator_9809.hasCurrentObject ()) {
     GalgasBool test_6 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_6) {
@@ -3758,12 +3758,12 @@ void extensionSetter_insertKey (GGS_descendantClassListMap & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_generateActualParameter (cPtr_actualParameterForGeneration * inObject,
-                                                  GGS_stringset & io_ioInclusionSet,
+                                                  GGS_StringSet & io_ioInclusionSet,
                                                   GGS_u_33__32_ & io_ioTemporaryVariableIndex,
                                                   GGS_string & io_ioImplementation,
                                                   GGS__5B_string_5D_ & io_ioJokerParametersToReleaseList,
                                                   GGS__5B_string_5D_ & io_ioOutputVariableList,
-                                                  GGS_stringset & io__5F_ioUnusedVariableCppNameSet,
+                                                  GGS_StringSet & io__5F_ioUnusedVariableCppNameSet,
                                                   GGS_string & out_outCppName,
                                                   Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) {
@@ -3782,7 +3782,7 @@ void callExtensionMethod_generateActualParameter (cPtr_actualParameterForGenerat
 
 void callExtensionMethod_generatePoisonedVariables (cPtr_actualParameterForGeneration * inObject,
                                                     GGS_string & io_ioImplementation,
-                                                    GGS_stringset & io_ioUnusedVariableCppNameSet,
+                                                    GGS_StringSet & io_ioUnusedVariableCppNameSet,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) {
 //--- Drop output arguments

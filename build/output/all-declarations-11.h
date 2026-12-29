@@ -378,10 +378,10 @@ void routine_analyzeSemanticInstructionList_3F__26__3F__26__3F_localConstantList
 //   Routine generateInstructionList&?&&?&
 //--------------------------------------------------------------------------------------------------
 
-void routine_generateInstructionList_26__3F__26__26__3F__26_ (class GGS_stringset & ioArgument0,
+void routine_generateInstructionList_26__3F__26__26__3F__26_ (class GGS_StringSet & ioArgument0,
                                                               const class GGS__5B_semanticInstructionForGeneration_5D_ constinArgument1,
                                                               class GGS_u_33__32_ & ioArgument2,
-                                                              class GGS_stringset & ioArgument3,
+                                                              class GGS_StringSet & ioArgument3,
                                                               const class GGS_bool constinArgument4,
                                                               class GGS_string & ioArgument5,
                                                               Compiler * inCompiler
@@ -391,7 +391,7 @@ void routine_generateInstructionList_26__3F__26__26__3F__26_ (class GGS_stringse
 //   Routine lexicalUnicodeTestFunctionAnalysis!
 //--------------------------------------------------------------------------------------------------
 
-void routine_lexicalUnicodeTestFunctionAnalysis_21_ (class GGS_stringset & outArgument0,
+void routine_lexicalUnicodeTestFunctionAnalysis_21_ (class GGS_StringSet & outArgument0,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
 
@@ -434,7 +434,7 @@ class GGS_string function_implementationZone_32_Galgas_33_ (const class GGS_stri
                                                             const class GGS_lexicalMessageMap & constinArgument3,
                                                             const class GGS__5B_terminalAST_5D_ & constinArgument4,
                                                             const class GGS_lexicalExplicitTokenListMapMap & constinArgument5,
-                                                            const class GGS_stringset & constinArgument6,
+                                                            const class GGS_StringSet & constinArgument6,
                                                             const class GGS__5B_abstractLexicalRuleAST_5D_ & constinArgument7,
                                                             const class GGS__5B_lexicalRoutineAST_5D_ & constinArgument8,
                                                             const class GGS_lexiqueAnalysisContext & constinArgument9,
@@ -501,8 +501,8 @@ void routine_updateGalgasTargets_3F_absoluteBuildDir_3F_buildDirName_3F__3F__3F_
                                                                                                                                                        const class GGS__5B_string_5D_ constinArgument7,
                                                                                                                                                        const class GGS__5B_string_5D_ constinArgument8,
                                                                                                                                                        const class GGS_string constinArgument9,
-                                                                                                                                                       const class GGS_stringset constinArgument10,
-                                                                                                                                                       class GGS_stringset & ioArgument11,
+                                                                                                                                                       const class GGS_StringSet constinArgument10,
+                                                                                                                                                       class GGS_StringSet & ioArgument11,
                                                                                                                                                        Compiler * inCompiler
                                                                                                                                                        COMMA_LOCATION_ARGS) ;
 
@@ -510,7 +510,7 @@ void routine_updateGalgasTargets_3F_absoluteBuildDir_3F_buildDirName_3F__3F__3F_
 //  Function json_file_list
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_json_5F_file_5F_list (const class GGS_stringset & constinArgument0,
+class GGS_string function_json_5F_file_5F_list (const class GGS_StringSet & constinArgument0,
                                                 const class GGS__5B_string_5D_ & constinArgument1,
                                                 const class GGS__5B_string_5D_ & constinArgument2,
                                                 const class GGS__5B_string_5D_ & constinArgument3,
@@ -526,7 +526,7 @@ class GGS_string function_json_5F_file_5F_list (const class GGS_stringset & cons
 class GGS_string function_makefile_5F_info_5F_plist (const class GGS_string & constinArgument0,
                                                      const class GGS_string & constinArgument1,
                                                      const class GGS_string & constinArgument2,
-                                                     const class GGS_stringset & constinArgument3,
+                                                     const class GGS_StringSet & constinArgument3,
                                                      const class GGS_string & constinArgument4,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;

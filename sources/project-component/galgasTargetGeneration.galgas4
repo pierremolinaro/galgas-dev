@@ -38,8 +38,8 @@ proc updateGalgasTargets (?absoluteBuildDir: let @string inAbsoluteBuildDirector
                           ?swiftAppProductFileList: let [@string] inSwiftAppProductFileList,
                           let [@string] inHandCodedSourceToolFileList,
                           let @string inHandCodedSourceDirectory,
-                          let @stringset inHandledExtensionSet,
-                          ?!@stringset ioAllProductFileSet) {
+                          let @StringSet inHandledExtensionSet,
+                          ?!@StringSet ioAllProductFileSet) {
   let versionString = inProjectSettings.majorVersion.bigint.string
     + "." + inProjectSettings.minorVersion.bigint
     + "." + inProjectSettings.revision.bigint
@@ -143,7 +143,7 @@ proc updateGalgasTargets (?absoluteBuildDir: let @string inAbsoluteBuildDirector
       handCodedSourceToolFileList ++= value.lastPathComponent
     end
   end
-  var handCodedSourceDirectorySet = @stringset ()
+  var handCodedSourceDirectorySet = @StringSet ()
   for sourcePath in inHandCodedSourceToolFileList do
     let subDir = sourcePath.deletingLastPathComponent
     if subDir == "" then
@@ -597,7 +597,7 @@ proc updateGalgasTargets (?absoluteBuildDir: let @string inAbsoluteBuildDirector
         "GGS_s64.cpp",
         "GGS_string.cpp",
         "GGS_string-getters.cpp",
-        "GGS_stringset.cpp",
+        "GGS_StringSet.cpp",
         "GGS_timer.cpp",
         "GGS_u8.cpp",
         "GGS_u16.cpp",
@@ -1182,7 +1182,7 @@ private func project_header (?@string version_string) -> @string {
 private func makefile_info_plist (@string project_name,
                                   @string application_bundle_base,
                                   @string version_string,
-                                  @stringset handled_extension_set,
+                                  @StringSet handled_extension_set,
                                   @string macosx_deployment_target) -> @string {
   result = """
 <?xml version="1.0" encoding="UTF-8"?>
@@ -1266,7 +1266,7 @@ private func makefile_info_plist (@string project_name,
 
 //--------------------------------------------------------------------------------------------------
 
-private func json_file_list (@stringset hand_coded_source_dir_set,
+private func json_file_list (@StringSet hand_coded_source_dir_set,
                              [@string] hand_coded_source_file_list,
                              [@string] makefile_file_list,
                              [@string] tool_link_list,
@@ -1395,7 +1395,7 @@ end
     "GGS_s64.cpp",
     "GGS_string.cpp",
     "GGS_string-getters.cpp",
-    "GGS_stringset.cpp",
+    "GGS_StringSet.cpp",
     "GGS_timer.cpp",
     "GGS_u8.cpp",
     "GGS_u16.cpp",

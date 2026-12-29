@@ -22,11 +22,11 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-private let @lstring string_set_type_name = "stringset".nowhere
+private let @lstring string_set_type_name = "StringSet".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
-final class @stringsetTypeDeclarationAST : @semanticDeclarationAST {
+final class @StringSetTypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -243,7 +243,7 @@ final class @stringsetTypeDeclarationAST : @semanticDeclarationAST {
 private func stringsetCppDeclarationString () -> @string {
     result = """
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @stringset
+// Phase 1: @StringSet
 //--------------------------------------------------------------------------------------------------
 //  SharedStringMapNode
 //--------------------------------------------------------------------------------------------------
@@ -344,8 +344,8 @@ class SharedStringMap final {
 
 //--------------------------------------------------------------------------------------------------
 
-class UpEnumerator_stringset final {
-  public: UpEnumerator_stringset (const class GGS_stringset & inEnumeratedObject) ;
+class UpEnumerator_StringSet final {
+  public: UpEnumerator_StringSet (const class GGS_StringSet & inEnumeratedObject) ;
 
   public: bool hasCurrentObject (void) const { return mIndex < mStringArray.count () ; }
 
@@ -360,15 +360,15 @@ class UpEnumerator_stringset final {
   private: int32_t mIndex ;
 
 //--- No copy
-  private: UpEnumerator_stringset (const UpEnumerator_stringset &) = delete ;
-  private: UpEnumerator_stringset & operator = (const UpEnumerator_stringset &) = delete ;
+  private: UpEnumerator_StringSet (const UpEnumerator_StringSet &) = delete ;
+  private: UpEnumerator_StringSet & operator = (const UpEnumerator_StringSet &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator_stringset final {
+class DownEnumerator_StringSet final {
 
-  public: DownEnumerator_stringset (const class GGS_stringset & inEnumeratedObject) ;
+  public: DownEnumerator_StringSet (const class GGS_StringSet & inEnumeratedObject) ;
 
   public: bool hasCurrentObject (void) const { return mIndex >= 0 ; }
 
@@ -383,15 +383,15 @@ class DownEnumerator_stringset final {
   private: int32_t mIndex ;
 
 //--- No copy
-  private: DownEnumerator_stringset (const DownEnumerator_stringset &) = delete ;
-  private: DownEnumerator_stringset & operator = (const DownEnumerator_stringset &) = delete ;
+  private: DownEnumerator_StringSet (const DownEnumerator_StringSet &) = delete ;
+  private: DownEnumerator_StringSet & operator = (const DownEnumerator_StringSet &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   @stringset type
+//   @StringSet type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_stringset final {
+class GGS_StringSet final {
 //--------------------------------- Private data members
   private: SharedStringMap mSharedMap ;
 
@@ -400,18 +400,18 @@ class GGS_stringset final {
   public: void drop (void) { mSharedMap.drop () ; }
 
 //--------------------------------- Default constructor
-  public: GGS_stringset (void) ;
+  public: GGS_StringSet (void) ;
 
 //--------------------------------- Handle copy
-  public: GGS_stringset (const GGS_stringset & inSource) ;
-  public: GGS_stringset & operator = (const GGS_stringset & inSource) ;
+  public: GGS_StringSet (const GGS_StringSet & inSource) ;
+  public: GGS_StringSet & operator = (const GGS_StringSet & inSource) ;
 
 //--------------------------------- Virtual constructor
-  public: ~ GGS_stringset (void) = default ;
+  public: ~ GGS_StringSet (void) = default ;
 
 //--------------------------------- Friends
-  friend class DownEnumerator_stringset ;
-  friend class UpEnumerator_stringset ;
+  friend class DownEnumerator_StringSet ;
+  friend class UpEnumerator_StringSet ;
 
 """
   }

@@ -171,7 +171,7 @@
    <Unit filename="../build/libpm/galgas/GGS_s64.cpp" />
    <Unit filename="../build/libpm/galgas/GGS_string.cpp" />
    <Unit filename="../build/libpm/galgas/GGS_string-getters.cpp" />
-   <Unit filename="../build/libpm/galgas/GGS_stringset.cpp" />
+   <Unit filename="../build/libpm/galgas/GGS_StringSet.cpp" />
    <Unit filename="../build/libpm/galgas/GGS_timer.cpp" />
    <Unit filename="../build/libpm/galgas/GGS_u8.cpp" />
    <Unit filename="../build/libpm/galgas/GGS_u16.cpp" />

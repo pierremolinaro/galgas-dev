@@ -112,9 +112,9 @@ final class @warningInstructionForGeneration : @semanticInstructionForGeneration
 
 //·································································································
 
-override proc @warningInstructionForGeneration.generateInstruction (?!@stringset ioInclusionSet,
+override proc @warningInstructionForGeneration.generateInstruction (?!@StringSet ioInclusionSet,
                                      ?!@u32 ioTemporaryVariableIndex,
-                                     ?!@stringset ioUnusedVariableCppNameSet,
+                                     ?!@StringSet ioUnusedVariableCppNameSet,
                                      let @bool inGenerateSyntaxDirectedTranslationString,
                                      ?!@string ioGeneratedCode) {
 //--- Receiver expression

@@ -223,7 +223,7 @@ extern proc #usefull print (let @string inString)
 //----------------------------------- Build an HTML file that contains all declared types
   let typeDumpFilePath = productDirectory + "/../helpers/" + inProjectSourceFilePath.string.lastPathComponent + ".html"
   if @buildOptionValue.outputHTMLTypeListFile then
-    var @stringset firstLetterSet = @()
+    var @StringSet firstLetterSet = @()
     for entry in typeMap.mMapEx do
       firstLetterSet ++= entry.lkey.string.characterAtIndex(0).string
     end
@@ -292,7 +292,7 @@ private proc projectGeneration (let @unifiedTypeMap inTypeMap,
   if not @buildOptionValue.quiet then
     println ("*** Generating files")
   end
-  var @stringset allProductFileSet = @()
+  var @StringSet allProductFileSet = @()
 //--------------------------------- Create build/user-headers if does not exist
   let userHeadersDir = inAbsoluteBuildDirectory + "/user-headers"
   userHeadersDir.makeDirectory ()
@@ -348,7 +348,7 @@ private proc projectGeneration (let @unifiedTypeMap inTypeMap,
 //--------------------------------- Update targets
 //  message "*** update targets\n" ;
   if 0 == @Application.errorCount then
-    var @stringset handledExtensionSet = @()
+    var @StringSet handledExtensionSet = @()
     for aRule in inProjectSettings.projectBuildSourceArray do
       handledExtensionSet ++= aRule.mSourceExtension.string
     end
@@ -369,7 +369,7 @@ private proc projectGeneration (let @unifiedTypeMap inTypeMap,
   end
 //--------------------------------- Remove useless files
   if 0 == @Application.errorCount then
-    var @stringset allActualFileSet = @()
+    var @StringSet allActualFileSet = @()
     for value in productDirectory.regularFiles (false) do
       allActualFileSet ++= value
     end
@@ -390,7 +390,7 @@ func linkForType (?let @string inTypeName ) -> @string {
 
 private func typeDump (@string project_name,
                        ?@unifiedTypeMap unified_type_map,
-                       ?@stringset first_letter_set,
+                       ?@StringSet first_letter_set,
                        ?@string table_of_types_string) -> @string {
   result = """
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">

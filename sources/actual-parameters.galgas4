@@ -39,7 +39,7 @@ proc [@actualParameterAST].analyzeRoutineArguments (let @lstring inUsefulnessCal
     spoil outActualParameterListForGeneration
   else
     outActualParameterListForGeneration = @()
-    var @stringset exclusiveVariableSet = @()
+    var @StringSet exclusiveVariableSet = @()
     for formalArgument in inRoutineSignature, actualParameter in self do
       actualParameter.checkAgainstFormalArgument (
         inUsefulnessCallerEntityName,
@@ -87,7 +87,7 @@ abstract class @actualParameterAST {
     let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
     ?!@localVarManager ioVariableMap,
     ?![@actualParameterForGeneration] ioActualParameterListForGeneration,
-    ?!@stringset ioExclusiveVariableSet,
+    ?!@StringSet ioExclusiveVariableSet,
     ?![@semanticInstructionForGeneration] ioInstructionListForGeneration)
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -139,7 +139,7 @@ final class @outputActualParameterAST : @actualParameterAST {
                                   let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
                                   ?!@localVarManager ioVariableMap,
                                   ?![@actualParameterForGeneration] ioActualParameterListForGeneration,
-                                  ?!@stringset _ioExclusiveVariableSet,
+                                  ?!@StringSet _ioExclusiveVariableSet,
                                   ?![@semanticInstructionForGeneration] _ioInstructionListForGeneration) {
     if (inFormalArgumentPassingMode != .argumentVarIn)
      & (inFormalArgumentPassingMode != .argumentConstantIn) then
@@ -220,7 +220,7 @@ final class @outputInputActualParameterAST : @actualParameterAST {
                               let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
                               ?!@localVarManager ioVariableMap,
                               ?![@actualParameterForGeneration] ioActualParameterListForGeneration,
-                              ?!@stringset ioExclusiveVariableSet,
+                              ?!@StringSet ioExclusiveVariableSet,
                               ?![@semanticInstructionForGeneration] _ioInstructionListForGeneration) {
     if inFormalArgumentPassingMode != .argumentInOut then
       error self.mActualSelector
@@ -319,7 +319,7 @@ final class @outputInputJokerParameterAST : @actualParameterAST {
                                   let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
                                   ?!@localVarManager ioVariableMap,
                                   ?![@actualParameterForGeneration] ioActualParameterListForGeneration,
-                                  ?!@stringset _ioExclusiveVariableSet,
+                                  ?!@StringSet _ioExclusiveVariableSet,
                                   ?![@semanticInstructionForGeneration] ioInstructionListForGeneration) {
     if inFormalArgumentPassingMode != .argumentInOut then
       error self.mActualSelector
@@ -405,7 +405,7 @@ final class @outputInputSelfParameterAST : @actualParameterAST {
                             let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
                             ?!@localVarManager _ioVariableMap,
                             ?![@actualParameterForGeneration] ioActualParameterListForGeneration,
-                            ?!@stringset _ioExclusiveVariableSet,
+                            ?!@StringSet _ioExclusiveVariableSet,
                             ?![@semanticInstructionForGeneration] _ioInstructionListForGeneration) {
     if inFormalArgumentPassingMode != .argumentInOut then
       error self.mActualSelector
@@ -483,7 +483,7 @@ final class @inputActualExistingVariableParameterAST : @actualParameterAST {
     let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
     ?!@localVarManager ioVariableMap,
     ?![@actualParameterForGeneration] ioActualParameterListForGeneration,
-    ?!@stringset ioExclusiveVariableSet,
+    ?!@StringSet ioExclusiveVariableSet,
     ?![@semanticInstructionForGeneration] _ioInstructionListForGeneration) {
     if inFormalArgumentPassingMode != .argumentOut then
       error self.mActualSelector
@@ -573,7 +573,7 @@ final class @inputActualSelfPropertyParameterAST : @actualParameterAST {
     let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
     ?!@localVarManager ioVariableMap,
     ?![@actualParameterForGeneration] ioActualParameterListForGeneration,
-    ?!@stringset _ioExclusiveVariableSet,
+    ?!@StringSet _ioExclusiveVariableSet,
     ?![@semanticInstructionForGeneration] _ioInstructionListForGeneration)
   {
     if inFormalArgumentPassingMode != .argumentOut then
@@ -664,7 +664,7 @@ final class @inputActualSelfParameterAST : @actualParameterAST {
     let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
     ?!@localVarManager ioVariableMap,
     ?![@actualParameterForGeneration] ioActualParameterListForGeneration,
-    ?!@stringset _ioExclusiveVariableSet,
+    ?!@StringSet _ioExclusiveVariableSet,
     ?![@semanticInstructionForGeneration] _ioInstructionListForGeneration) {
     if inFormalArgumentPassingMode != .argumentOut then
       error self.mActualSelector
@@ -753,7 +753,7 @@ final class @inputActualNewVariableParameterAST : @actualParameterAST {
     let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
     ?!@localVarManager ioVariableMap,
     ?![@actualParameterForGeneration] ioActualParameterListForGeneration,
-    ?!@stringset ioExclusiveVariableSet,
+    ?!@StringSet ioExclusiveVariableSet,
     ?![@semanticInstructionForGeneration] ioInstructionListForGeneration) {
   //--- Check passing mode
     if inFormalArgumentPassingMode != @formalArgumentPassingModeAST.argumentOut then
@@ -859,7 +859,7 @@ final class @inputActualNewConstantParameterAST : @actualParameterAST {
     let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
     ?!@localVarManager ioVariableMap,
     ?![@actualParameterForGeneration] ioActualParameterListForGeneration,
-    ?!@stringset ioExclusiveVariableSet,
+    ?!@StringSet ioExclusiveVariableSet,
     ?![@semanticInstructionForGeneration] ioInstructionListForGeneration) {
   //--- Check passing mode
     if inFormalArgumentPassingMode != @formalArgumentPassingModeAST. argumentOut then
@@ -969,7 +969,7 @@ final class @inputSingleJokerActualParameterAST : @actualParameterAST {
                                   let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
                                   ?!@localVarManager ioVariableMap,
                                   ?![@actualParameterForGeneration] ioActualParameterListForGeneration,
-                                  ?!@stringset _ioExclusiveVariableSet,
+                                  ?!@StringSet _ioExclusiveVariableSet,
                                   ?![@semanticInstructionForGeneration] _ioInstructionListForGeneration) {
     if inFormalArgumentPassingMode != @formalArgumentPassingModeAST. argumentOut then
       error self.mActualSelector
@@ -1039,7 +1039,7 @@ final class @inputJokerActualParameterAST : @actualParameterAST {
                                               let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
      				    		   ?!@localVarManager _ioVariableMap,
                            ?![@actualParameterForGeneration] ioActualParameterListForGeneration,
-                           ?!@stringset _ioExclusiveVariableSet,
+                           ?!@StringSet _ioExclusiveVariableSet,
     							  ?![@semanticInstructionForGeneration] _ioInstructionListForGeneration) {
     if inFormalArgumentPassingMode != @formalArgumentPassingModeAST.argumentOut then
       error self.mQualifierLocation

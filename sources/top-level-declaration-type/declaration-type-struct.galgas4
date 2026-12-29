@@ -59,7 +59,7 @@ syntax extension galgas4Syntax {
 
 //--------------------------------------------------------------------------------------------------
 
-private let @stringset kForbiddenKeysForStruct = ["description", "object", "dynamicType"]
+private let @StringSet kForbiddenKeysForStruct = ["description", "object", "dynamicType"]
 
 //--------------------------------------------------------------------------------------------------
 
@@ -363,7 +363,7 @@ final class @structTypeForGeneration : @semanticTypeForGeneration {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendDeclaration1 (?!@stringset ioInclusionSet, !@string outHeader) {
+  override proc appendDeclaration1 (?!@StringSet ioInclusionSet, !@string outHeader) {
     for property in self.mTypedPropertyList do
       property.typeEntry.addHeaderFileName1 (!?ioInclusionSet)
     end
@@ -394,7 +394,7 @@ final class @structTypeForGeneration : @semanticTypeForGeneration {
 
   override proc appendSpecificImplementation
     (let @unifiedTypeMap _inTypeMap,
-    ?!@stringset ioInclusionSet,
+    ?!@StringSet ioInclusionSet,
     !@string outImplementation) {
     self.mSelfTypeEntry.addHeaderFileName (!?ioInclusionSet)
     let selfTypeDefinition = self.mSelfTypeEntry.definition

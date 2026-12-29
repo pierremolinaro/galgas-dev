@@ -132,9 +132,9 @@ final class @templateStringBlockInstructionForGeneration : @templateStringInstru
   override proc templateCodeGeneration (@string inTargetVarCppName,
                                         @string inColumnVarCppName,
                                         ?!@string ioGeneratedCode,
-                                        ?!@stringset ioInclusionSet,
+                                        ?!@StringSet ioInclusionSet,
                                         ?!@u32 ioTemporaryVariableIndex,
-                                        ?!@stringset ioUnusedVariableCppNameSet,
+                                        ?!@StringSet ioUnusedVariableCppNameSet,
                                         ?!@bool ioUseColumnMarker) {
   //--- Expression
     self.mExpression.generateExpression (!?ioGeneratedCode, !?ioInclusionSet, !?ioTemporaryVariableIndex, !?ioUnusedVariableCppNameSet, ?let indendationVarCppName)

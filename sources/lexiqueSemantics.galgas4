@@ -112,8 +112,8 @@ struct @lexiqueAnalysisContext {
   public var [@terminalAST] mTerminalList
   public var @lexicalAttributeMap mLexicalAttributeMap
   public var @lexicalExplicitTokenListMapMap mLexicalTokenListMap
-  public var @stringset mUnicodeStringToGenerate
-  public let @stringset mUnicodeTestFunctions
+  public var @StringSet mUnicodeStringToGenerate
+  public let @StringSet mUnicodeTestFunctions
 }
 
 //--------------------------------------------------------------------------------------------------

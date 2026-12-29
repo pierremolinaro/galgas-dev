@@ -34,7 +34,7 @@ final class @grammarForGeneration : @semanticDeclarationWithHeaderForGeneration 
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendDeclaration1 (?!@stringset ioInclusionSet,
+  override proc appendDeclaration1 (?!@StringSet ioInclusionSet,
                                      !@string outHeader ) {
     for entry in self.mSyntaxComponents do
       ioInclusionSet ++= "syntax-" + entry.string.fileNameRepresentation
@@ -53,7 +53,7 @@ final class @grammarForGeneration : @semanticDeclarationWithHeaderForGeneration 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc appendSpecificImplementation (let @unifiedTypeMap inUnifiedTypeMap,
-                                              ?!@stringset ioInclusionSet,
+                                              ?!@StringSet ioInclusionSet,
                                               !@string outImplementation) {
     ioInclusionSet ++= "grammar-" + self.mGrammarName.fileNameRepresentation
     for nonTerminal in self.mNonTerminalMapForGrammarAnalysis do

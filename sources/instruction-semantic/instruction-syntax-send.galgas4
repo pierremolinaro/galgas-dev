@@ -63,7 +63,7 @@ final class @syntaxSendInstructionAST : @syntaxInstructionAST {
                                   let @string _inLexiqueName,
                                   let @nonterminalMap _inNonterminalMap,
                                   let @string _inComponentName,
-                                  let @stringset _inIndexNameSet,
+                                  let @StringSet _inIndexNameSet,
                                   ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
                                   ?!@localVarManager ioVariableMap,
                                   ?!@u32 _ioSelectMethodCount) {
@@ -106,9 +106,9 @@ final class @syntaxSendInstructionForGeneration : @syntaxInstructionForGeneratio
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateInstruction (?!@stringset ioInclusionSet,
+  override proc generateInstruction (?!@StringSet ioInclusionSet,
                                        ?!@u32 ioTemporaryVariableIndex,
-                                       ?!@stringset ioUnusedVariableCppNameSet,
+                                       ?!@StringSet ioUnusedVariableCppNameSet,
                                        let @bool _inGenerateSyntaxDirectedTranslationString,
                                        ?!@string ioGeneratedCode) {
     self.mExpression.generateExpression

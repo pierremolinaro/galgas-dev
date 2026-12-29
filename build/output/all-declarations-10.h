@@ -429,7 +429,7 @@ void extensionSetter_addGroup (class GGS_XcodeProjectDescriptor & ioObject,
 void extensionSetter_addGroupWithFiles (class GGS_XcodeProjectDescriptor & ioObject,
                                         const class GGS_string constin_inGroupName,
                                         const class GGS_string constin_inGroupPath,
-                                        const class GGS_stringset constin_inFileNames,
+                                        const class GGS_StringSet constin_inFileNames,
                                         class GGS__5B_string_5D_ & io_ioCFileBuildRefs,
                                         class GGS__5B_string_5D_ & io_ioCppFileBuildRefs,
                                         class GGS__5B_string_5D_ & io_ioSwiftFileBuildRefs,
@@ -959,13 +959,13 @@ class cPtr_grammarForGeneration : public cPtr_semanticDeclarationWithHeaderForGe
   public: virtual class GGS_bool getter_isPredefined (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc appendDeclaration1
-  public: virtual void method_appendDeclaration_31_ (class GGS_stringset & arg__ioInclusionSet,
+  public: virtual void method_appendDeclaration_31_ (class GGS_StringSet & arg__ioInclusionSet,
            class GGS_string & arg_outHeader,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc appendSpecificImplementation
   public: virtual void method_appendSpecificImplementation (const class GGS_unifiedTypeMap arg__inUnifiedTypeMap,
-           class GGS_stringset & arg__ioInclusionSet,
+           class GGS_StringSet & arg__ioInclusionSet,
            class GGS_string & arg_outImplementation,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -1276,12 +1276,12 @@ void extensionSetter_insertKey (class GGS_descendantClassListMap & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_generateActualParameter (class cPtr_actualParameterForGeneration * inObject,
-                                                  class GGS_stringset & io_ioInclusionSet,
+                                                  class GGS_StringSet & io_ioInclusionSet,
                                                   class GGS_u_33__32_ & io_ioTemporaryVariableIndex,
                                                   class GGS_string & io_ioImplementation,
                                                   class GGS__5B_string_5D_ & io_ioJokerParametersToReleaseList,
                                                   class GGS__5B_string_5D_ & io_ioOutputVariableList,
-                                                  class GGS_stringset & io__5F_ioUnusedVariableCppNameSet,
+                                                  class GGS_StringSet & io__5F_ioUnusedVariableCppNameSet,
                                                   class GGS_string & out_outCppName,
                                                   Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) ;
@@ -1292,7 +1292,7 @@ void callExtensionMethod_generateActualParameter (class cPtr_actualParameterForG
 
 void callExtensionMethod_generatePoisonedVariables (class cPtr_actualParameterForGeneration * inObject,
                                                     class GGS_string & io_ioImplementation,
-                                                    class GGS_stringset & io_ioUnusedVariableCppNameSet,
+                                                    class GGS_StringSet & io_ioUnusedVariableCppNameSet,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) ;
 
@@ -1350,18 +1350,18 @@ class cPtr_outputActualParameterForGeneration : public cPtr_actualParameterForGe
 
 
 //--- Extension proc generateActualParameter
-  public: virtual void method_generateActualParameter (class GGS_stringset & arg_ioInclusionSet,
+  public: virtual void method_generateActualParameter (class GGS_StringSet & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
            class GGS_string & arg_ioImplementation,
            class GGS__5B_string_5D_ & arg_ioJokerParametersToReleaseList,
            class GGS__5B_string_5D_ & arg_ioOutputVariableList,
-           class GGS_stringset & arg__ioUnusedVariableCppNameSet,
+           class GGS_StringSet & arg__ioUnusedVariableCppNameSet,
            class GGS_string & arg_outCppName,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc generatePoisonedVariables
   public: virtual void method_generatePoisonedVariables (class GGS_string & arg_ioImplementation,
-           class GGS_stringset & arg_ioUnusedVariableCppNameSet,
+           class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
@@ -1451,18 +1451,18 @@ class cPtr_outputInputActualParameterForGeneration : public cPtr_actualParameter
 
 
 //--- Extension proc generateActualParameter
-  public: virtual void method_generateActualParameter (class GGS_stringset & arg_ioInclusionSet,
+  public: virtual void method_generateActualParameter (class GGS_StringSet & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
            class GGS_string & arg_ioImplementation,
            class GGS__5B_string_5D_ & arg_ioJokerParametersToReleaseList,
            class GGS__5B_string_5D_ & arg_ioOutputVariableList,
-           class GGS_stringset & arg__ioUnusedVariableCppNameSet,
+           class GGS_StringSet & arg__ioUnusedVariableCppNameSet,
            class GGS_string & arg_outCppName,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc generatePoisonedVariables
   public: virtual void method_generatePoisonedVariables (class GGS_string & arg_ioImplementation,
-           class GGS_stringset & arg_ioUnusedVariableCppNameSet,
+           class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
@@ -1552,18 +1552,18 @@ class cPtr_inputActualParameterForGeneration : public cPtr_actualParameterForGen
 
 
 //--- Extension proc generateActualParameter
-  public: virtual void method_generateActualParameter (class GGS_stringset & arg_ioInclusionSet,
+  public: virtual void method_generateActualParameter (class GGS_StringSet & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
            class GGS_string & arg_ioImplementation,
            class GGS__5B_string_5D_ & arg_ioJokerParametersToReleaseList,
            class GGS__5B_string_5D_ & arg_ioOutputVariableList,
-           class GGS_stringset & arg__ioUnusedVariableCppNameSet,
+           class GGS_StringSet & arg__ioUnusedVariableCppNameSet,
            class GGS_string & arg_outCppName,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc generatePoisonedVariables
   public: virtual void method_generatePoisonedVariables (class GGS_string & arg_ioImplementation,
-           class GGS_stringset & arg_ioUnusedVariableCppNameSet,
+           class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
@@ -1651,18 +1651,18 @@ class cPtr_inputJokerParameterForGeneration : public cPtr_actualParameterForGene
 
 
 //--- Extension proc generateActualParameter
-  public: virtual void method_generateActualParameter (class GGS_stringset & arg_ioInclusionSet,
+  public: virtual void method_generateActualParameter (class GGS_StringSet & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
            class GGS_string & arg_ioImplementation,
            class GGS__5B_string_5D_ & arg_ioJokerParametersToReleaseList,
            class GGS__5B_string_5D_ & arg_ioOutputVariableList,
-           class GGS_stringset & arg__ioUnusedVariableCppNameSet,
+           class GGS_StringSet & arg__ioUnusedVariableCppNameSet,
            class GGS_string & arg_outCppName,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc generatePoisonedVariables
   public: virtual void method_generatePoisonedVariables (class GGS_string & arg_ioImplementation,
-           class GGS_stringset & arg_ioUnusedVariableCppNameSet,
+           class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 

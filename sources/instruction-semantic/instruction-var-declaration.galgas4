@@ -168,9 +168,9 @@ final class @localVariableDeclarationForGeneration : @semanticInstructionForGene
 
 //································································································
 
-override proc @localVariableDeclarationForGeneration.generateInstruction (?!@stringset ioInclusionSet,
+override proc @localVariableDeclarationForGeneration.generateInstruction (?!@StringSet ioInclusionSet,
   ?!@u32 _ioTemporaryVariableIndex,
-  ?!@stringset _ioUnusedVariableCppNameSet,
+  ?!@StringSet _ioUnusedVariableCppNameSet,
   let @bool _inGenerateSyntaxDirectedTranslationString,
   ?!@string ioGeneratedCode) {
   self.mVariableType.addHeaderFileName (!?ioInclusionSet)

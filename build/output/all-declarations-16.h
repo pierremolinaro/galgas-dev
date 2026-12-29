@@ -23,7 +23,7 @@ void routine_semanticAnalysisOfSyntaxComponent_3F__26__3F__3F__3F__3F__3F__26__3
                                                                                                         class GGS_unifiedTypeMap & ioArgument7,
                                                                                                         const class GGS_predefinedTypes constinArgument8,
                                                                                                         const class GGS_terminalMap constinArgument9,
-                                                                                                        const class GGS_stringset constinArgument10,
+                                                                                                        const class GGS_StringSet constinArgument10,
                                                                                                         const class GGS_bool constinArgument11,
                                                                                                         const class GGS_bool constinArgument12,
                                                                                                         class GGS_syntaxDeclarationForGeneration & outArgument13,
@@ -67,7 +67,7 @@ void routine_semanticAnalysisOfRuleLabel_3F__26__3F__3F__3F__26__3F__3F__3F__3F_
                                                                                                               const class GGS_nonterminalMap constinArgument9,
                                                                                                               const class GGS_string constinArgument10,
                                                                                                               const class GGS_location constinArgument11,
-                                                                                                              const class GGS_stringset constinArgument12,
+                                                                                                              const class GGS_StringSet constinArgument12,
                                                                                                               class GGS_u_33__32_ & ioArgument13,
                                                                                                               class GGS__5B_formalParameterForGeneration_5D_ & outArgument14,
                                                                                                               class GGS__5B_formalParameterSignatureElement_5D_ & outArgument15,
@@ -131,7 +131,7 @@ class GGS_string function_dictTypeSpecificImplementation (const class GGS_string
 //  Function kForbiddenKeysForStruct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_stringset function_kForbiddenKeysForStruct (Compiler * inCompiler
+class GGS_StringSet function_kForbiddenKeysForStruct (Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
@@ -296,7 +296,7 @@ class GGS_lstring function_makeEmbeddedElementTypeLName (const class GGS_lstring
 //  Function kForbiddenKeysForMap
 //--------------------------------------------------------------------------------------------------
 
-class GGS_stringset function_kForbiddenKeysForMap (Compiler * inCompiler
+class GGS_StringSet function_kForbiddenKeysForMap (Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------

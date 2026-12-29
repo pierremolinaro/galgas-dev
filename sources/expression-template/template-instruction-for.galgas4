@@ -576,9 +576,9 @@ final class @templateStringForInstructionForGeneration : @templateStringInstruct
   override proc templateCodeGeneration (@string inTargetVarCppName,
                                         @string inColumnVarCppName,
                                         ?!@string ioGeneratedCode,
-                                        ?!@stringset ioInclusionSet,
+                                        ?!@StringSet ioInclusionSet,
                                         ?!@u32 ioTemporaryVariableIndex,
-                                        ?!@stringset ioUnusedVariableCppNameSet,
+                                        ?!@StringSet ioUnusedVariableCppNameSet,
                                         ?!@bool ioUseColumnMarker) {
     var [@string] enumerationVarCppNameList = @()
     for entry in self.mEnumeratedObjectList do

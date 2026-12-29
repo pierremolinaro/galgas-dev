@@ -2744,7 +2744,7 @@ class GGS_u_33__32_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @stringset
+// Phase 1: @StringSet
 //--------------------------------------------------------------------------------------------------
 //  SharedStringMapNode
 //--------------------------------------------------------------------------------------------------
@@ -2845,8 +2845,8 @@ class SharedStringMap final {
 
 //--------------------------------------------------------------------------------------------------
 
-class UpEnumerator_stringset final {
-  public: UpEnumerator_stringset (const class GGS_stringset & inEnumeratedObject) ;
+class UpEnumerator_StringSet final {
+  public: UpEnumerator_StringSet (const class GGS_StringSet & inEnumeratedObject) ;
 
   public: bool hasCurrentObject (void) const { return mIndex < mStringArray.count () ; }
 
@@ -2861,15 +2861,15 @@ class UpEnumerator_stringset final {
   private: int32_t mIndex ;
 
 //--- No copy
-  private: UpEnumerator_stringset (const UpEnumerator_stringset &) = delete ;
-  private: UpEnumerator_stringset & operator = (const UpEnumerator_stringset &) = delete ;
+  private: UpEnumerator_StringSet (const UpEnumerator_StringSet &) = delete ;
+  private: UpEnumerator_StringSet & operator = (const UpEnumerator_StringSet &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator_stringset final {
+class DownEnumerator_StringSet final {
 
-  public: DownEnumerator_stringset (const class GGS_stringset & inEnumeratedObject) ;
+  public: DownEnumerator_StringSet (const class GGS_StringSet & inEnumeratedObject) ;
 
   public: bool hasCurrentObject (void) const { return mIndex >= 0 ; }
 
@@ -2884,15 +2884,15 @@ class DownEnumerator_stringset final {
   private: int32_t mIndex ;
 
 //--- No copy
-  private: DownEnumerator_stringset (const DownEnumerator_stringset &) = delete ;
-  private: DownEnumerator_stringset & operator = (const DownEnumerator_stringset &) = delete ;
+  private: DownEnumerator_StringSet (const DownEnumerator_StringSet &) = delete ;
+  private: DownEnumerator_StringSet & operator = (const DownEnumerator_StringSet &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   @stringset type
+//   @StringSet type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_stringset final {
+class GGS_StringSet final {
 //--------------------------------- Private data members
   private: SharedStringMap mSharedMap ;
 
@@ -2901,31 +2901,31 @@ class GGS_stringset final {
   public: void drop (void) { mSharedMap.drop () ; }
 
 //--------------------------------- Default constructor
-  public: GGS_stringset (void) ;
+  public: GGS_StringSet (void) ;
 
 //--------------------------------- Handle copy
-  public: GGS_stringset (const GGS_stringset & inSource) ;
-  public: GGS_stringset & operator = (const GGS_stringset & inSource) ;
+  public: GGS_StringSet (const GGS_StringSet & inSource) ;
+  public: GGS_StringSet & operator = (const GGS_StringSet & inSource) ;
 
 //--------------------------------- Virtual constructor
-  public: ~ GGS_stringset (void) = default ;
+  public: ~ GGS_StringSet (void) = default ;
 
 //--------------------------------- Friends
-  friend class DownEnumerator_stringset ;
-  friend class UpEnumerator_stringset ;
+  friend class DownEnumerator_StringSet ;
+  friend class UpEnumerator_StringSet ;
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_stringset init (LOCATION_ARGS) ;
+  public: static GGS_StringSet init (LOCATION_ARGS) ;
 
-  public: static GGS_stringset init_21_array (const class GGS__5B_string_5D_ & inOperand0
+  public: static GGS_StringSet init_21_array (const class GGS__5B_string_5D_ & inOperand0
                                               COMMA_LOCATION_ARGS) ;
 
-  public: static GGS_stringset init_21_string (const class GGS_string & inOperand0
+  public: static GGS_StringSet init_21_string (const class GGS_string & inOperand0
                                                COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- += operator
-  public: void plusAssignOperation (const GGS_stringset inOperand,
+  public: void plusAssignOperation (const GGS_StringSet inOperand,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
@@ -2933,15 +2933,15 @@ class GGS_stringset final {
   public: void plusPlusAssignOperation (const GGS_string & inOperand
                                         COMMA_LOCATION_ARGS) ;
 //--------------------------------- & operator
-  public: GGS_stringset operator_and (const GGS_stringset & inOperand
+  public: GGS_StringSet operator_and (const GGS_StringSet & inOperand
                                       COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- | operator
-  public: GGS_stringset operator_or (const GGS_stringset & inOperand
+  public: GGS_StringSet operator_or (const GGS_StringSet & inOperand
                                      COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- - operator
-  public: GGS_stringset subtract_operation (const GGS_stringset & inOperand,
+  public: GGS_StringSet subtract_operation (const GGS_StringSet & inOperand,
                                             Compiler * inCompiler
                                             COMMA_LOCATION_ARGS) const ;
 
@@ -2949,7 +2949,7 @@ class GGS_stringset final {
   public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_stringset & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_StringSet & inOperand) const ;
 
 //--------------------------------- Setters
   public: void setter_insert (class GGS_string constinArgument0,
@@ -3047,7 +3047,7 @@ class GGS_Application final {
 
   public: static class GGS_string class_func_galgasVersionString (LOCATION_ARGS) ;
 
-  public: static class GGS_stringset class_func_keywordIdentifierSet (LOCATION_ARGS) ;
+  public: static class GGS_StringSet class_func_keywordIdentifierSet (LOCATION_ARGS) ;
 
   public: static class GGS__5B_string_5D_ class_func_keywordListForIdentifier (const class GGS_string & inOperand0
                                                                                COMMA_LOCATION_ARGS) ;

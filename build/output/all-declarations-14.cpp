@@ -439,7 +439,7 @@ void cPtr_galgas_33_GrammarComponentAST::method_semanticAnalysis (GGS__5B_lstrin
     GGS_string::class_method_deleteFileIfExists (var_dotDocumentFilePath_16795, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 403)) ;
     }
   }
-  GGS_stringset var_implementationFileHeader_17375 = GGS_stringset::init (HERE) ;
+  GGS_StringSet var_implementationFileHeader_17375 = GGS_StringSet::init (HERE) ;
   UpEnumerator_nonTerminalSymbolMapForGrammarAnalysis enumerator_17429 (var_nonTerminalMapForGrammarAnalysis_12073) ;
   while (enumerator_17429.hasCurrentObject ()) {
     UpEnumerator_nonterminalSymbolLabelMapForGrammarAnalysis enumerator_17504 (enumerator_17429.current (HERE).readProperty_mNonterminalSymbolParametersMap ()) ;
@@ -470,7 +470,7 @@ void cPtr_galgas_33_GrammarComponentAST::method_semanticAnalysis (GGS__5B_lstrin
   if (GalgasBool::boolTrue == test_25) {
     test_25 = GGS_buildOptionValue::class_func_generateOneHeader (SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 421)).boolEnum () ;
     if (GalgasBool::boolTrue == test_25) {
-      var_implementationFileHeader_17375 = GGS_stringset::init (HERE) ;
+      var_implementationFileHeader_17375 = GGS_StringSet::init (HERE) ;
     }
   }
   const GGS_galgas_33_GrammarComponentAST temp_26 = this ;
@@ -968,9 +968,9 @@ void cPtr_templateStringBlockInstructionAST::method_templateInstructionAnalysis 
 void cPtr_templateStringBlockInstructionForGeneration::method_templateCodeGeneration (const GGS_string constinArgument_inTargetVarCppName,
                                                                                       const GGS_string constinArgument_inColumnVarCppName,
                                                                                       GGS_string & ioArgument_ioGeneratedCode,
-                                                                                      GGS_stringset & ioArgument_ioInclusionSet,
+                                                                                      GGS_StringSet & ioArgument_ioInclusionSet,
                                                                                       GGS_u_33__32_ & ioArgument_ioTemporaryVariableIndex,
-                                                                                      GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                                                                      GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                                                                       GGS_bool & ioArgument_ioUseColumnMarker,
                                                                                       Compiler * inCompiler
                                                                                       COMMA_UNUSED_LOCATION_ARGS) {
@@ -1370,9 +1370,9 @@ void cPtr_templateStringForInstructionAST::method_templateInstructionAnalysis (c
 void cPtr_templateStringForInstructionForGeneration::method_templateCodeGeneration (const GGS_string constinArgument_inTargetVarCppName,
                                                                                     const GGS_string constinArgument_inColumnVarCppName,
                                                                                     GGS_string & ioArgument_ioGeneratedCode,
-                                                                                    GGS_stringset & ioArgument_ioInclusionSet,
+                                                                                    GGS_StringSet & ioArgument_ioInclusionSet,
                                                                                     GGS_u_33__32_ & ioArgument_ioTemporaryVariableIndex,
-                                                                                    GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                                                                    GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                                                                     GGS_bool & ioArgument_ioUseColumnMarker,
                                                                                     Compiler * inCompiler
                                                                                     COMMA_UNUSED_LOCATION_ARGS) {
@@ -1623,7 +1623,7 @@ void cPtr_templateStringInstructionSwitchAST::method_templateInstructionAnalysis
     test_1 = extensionGetter_definition (var_switchExpression_6033.readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 146)).readProperty_typeKind ().is (GGS_typeKindEnum::Enumeration::enum_enumType).boolEnum () ;
     if (GalgasBool::boolTrue == test_1) {
       GGS_constantIndexMap var_enumConstantMap_6139 = extensionGetter_definition (var_switchExpression_6033.readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 147)).readProperty_enumConstantMap () ;
-      GGS_stringset var_constantsNamedInSwitchInstruction_6234 = GGS_stringset::init (HERE) ;
+      GGS_StringSet var_constantsNamedInSwitchInstruction_6234 = GGS_StringSet::init (HERE) ;
       GGS__5B_templateStringInstructionSwitchBranchForGeneration_5D_ var_templateInstructionSwitchBranchList_6365 = GGS__5B_templateStringInstructionSwitchBranchForGeneration_5D_::init (HERE) ;
       const GGS_templateStringInstructionSwitchAST temp_2 = this ;
       UpEnumerator__5B_templateStringInstructionSwitchBranchAST_5D_ enumerator_6457 (temp_2.readProperty_templateInstructionSwitchBranchList ()) ;
@@ -1743,13 +1743,13 @@ void cPtr_templateStringInstructionSwitchAST::method_templateInstructionAnalysis
         var_templateInstructionSwitchBranchList_6365.plusPlusAssignOperation (GGS_templateStringInstructionSwitchBranchForGeneration::init_21__21__21__21_ (enumerator_6457.current (HERE).readProperty_constantList (), var_extractedAssociatedValuesForGeneration_6549, enumerator_6457.current (HERE).readProperty_endOfBranch ().getter_startLocationIndex (inCompiler COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 223)), var_instructionListIR_10202, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 220)) ;
         enumerator_6457.gotoNextObject () ;
       }
-      GGS_stringset var_forgottenConstants_10565 = var_enumConstantMap_6139.getter_keySet (inCompiler COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 228)).subtract_operation (var_constantsNamedInSwitchInstruction_6234, inCompiler COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 228)) ;
+      GGS_StringSet var_forgottenConstants_10565 = var_enumConstantMap_6139.getter_keySet (inCompiler COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 228)).subtract_operation (var_constantsNamedInSwitchInstruction_6234, inCompiler COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 228)) ;
       GalgasBool test_20 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_20) {
         test_20 = GGS_bool (ComparisonKind::greaterThan, var_forgottenConstants_10565.getter_count (SOURCE_FILE ("template-switch-instruction.galgas4", 229)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
         if (GalgasBool::boolTrue == test_20) {
           GGS_string var_s_10708 = GGS_string::makeEmptyString () ;
-          UpEnumerator_stringset enumerator_10734 (var_forgottenConstants_10565) ;
+          UpEnumerator_StringSet enumerator_10734 (var_forgottenConstants_10565) ;
           while (enumerator_10734.hasCurrentObject ()) {
             var_s_10708.plusAssignOperation(GGS_string ("\n  - ").add_operation (enumerator_10734.current (HERE), inCompiler COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 232)), inCompiler  COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 232)) ;
             enumerator_10734.gotoNextObject () ;
@@ -1775,9 +1775,9 @@ void cPtr_templateStringInstructionSwitchAST::method_templateInstructionAnalysis
 void cPtr_templateStringInstructionSwitchForGeneration::method_templateCodeGeneration (const GGS_string constinArgument_inTargetVarCppName,
                                                                                        const GGS_string constinArgument_inColumnVarCppName,
                                                                                        GGS_string & ioArgument_ioGeneratedCode,
-                                                                                       GGS_stringset & ioArgument_ioInclusionSet,
+                                                                                       GGS_StringSet & ioArgument_ioInclusionSet,
                                                                                        GGS_u_33__32_ & ioArgument_ioTemporaryVariableIndex,
-                                                                                       GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                                                                       GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                                                                        GGS_bool & ioArgument_ioUseColumnMarker,
                                                                                        Compiler * inCompiler
                                                                                        COMMA_UNUSED_LOCATION_ARGS) {
@@ -1898,9 +1898,9 @@ void cPtr_templateEmitExpressionAST::method_templateInstructionAnalysis (const G
 void cPtr_templateEmitExpressionForGeneration::method_templateCodeGeneration (const GGS_string constinArgument_inTargetVarCppName,
                                                                               const GGS_string /* constinArgument__5F_inColumnVarCppName */,
                                                                               GGS_string & ioArgument_ioGeneratedCode,
-                                                                              GGS_stringset & ioArgument_ioInclusionSet,
+                                                                              GGS_StringSet & ioArgument_ioInclusionSet,
                                                                               GGS_u_33__32_ & ioArgument_ioTemporaryVariableIndex,
-                                                                              GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                                                              GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                                                               GGS_bool & /* ioArgument__5F_ioUseColumnMarker */,
                                                                               Compiler * inCompiler
                                                                               COMMA_UNUSED_LOCATION_ARGS) {
@@ -1984,9 +1984,9 @@ void cPtr_templateStringExpressionAST::method_analyzeSemanticExpression (const G
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateStringExpressionForGeneration::method_generateExpression (GGS_string & ioArgument_ioGeneratedCode,
-                                                                            GGS_stringset & ioArgument_ioInclusionSet,
+                                                                            GGS_StringSet & ioArgument_ioInclusionSet,
                                                                             GGS_u_33__32_ & ioArgument_ioTemporaryVariableIndex,
-                                                                            GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                                                            GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                                                             GGS_string & outArgument_outCppExpression,
                                                                             Compiler * inCompiler
                                                                             COMMA_UNUSED_LOCATION_ARGS) {
@@ -2087,9 +2087,9 @@ void cPtr_templateStringInstructionAcquireColumnAST::method_templateInstructionA
 void cPtr_templateStringInstructionAcquireColumnForGeneration::method_templateCodeGeneration (const GGS_string constinArgument_inTargetVarCppName,
                                                                                               const GGS_string constinArgument_inColumnVarCppName,
                                                                                               GGS_string & ioArgument_ioGeneratedCode,
-                                                                                              GGS_stringset & /* ioArgument__5F_ioInclusionSet */,
+                                                                                              GGS_StringSet & /* ioArgument__5F_ioInclusionSet */,
                                                                                               GGS_u_33__32_ & /* ioArgument__5F_ioTemporaryVariableIndex */,
-                                                                                              GGS_stringset & /* ioArgument__5F_ioUnusedVariableCppNameSet */,
+                                                                                              GGS_StringSet & /* ioArgument__5F_ioUnusedVariableCppNameSet */,
                                                                                               GGS_bool & ioArgument_ioUseColumnMarker,
                                                                                               Compiler * inCompiler
                                                                                               COMMA_UNUSED_LOCATION_ARGS) {
@@ -2128,9 +2128,9 @@ void cPtr_templateStringInstructionApplyColumnAST::method_templateInstructionAna
 void cPtr_templateStringInstructionApplyColumnForGeneration::method_templateCodeGeneration (const GGS_string constinArgument_inTargetVarCppName,
                                                                                             const GGS_string constinArgument_inColumnVarCppName,
                                                                                             GGS_string & ioArgument_ioGeneratedCode,
-                                                                                            GGS_stringset & /* ioArgument__5F_ioInclusionSet */,
+                                                                                            GGS_StringSet & /* ioArgument__5F_ioInclusionSet */,
                                                                                             GGS_u_33__32_ & /* ioArgument__5F_ioTemporaryVariableIndex */,
-                                                                                            GGS_stringset & /* ioArgument__5F_ioUnusedVariableCppNameSet */,
+                                                                                            GGS_StringSet & /* ioArgument__5F_ioUnusedVariableCppNameSet */,
                                                                                             GGS_bool & ioArgument_ioUseColumnMarker,
                                                                                             Compiler * inCompiler
                                                                                             COMMA_UNUSED_LOCATION_ARGS) {
@@ -2211,9 +2211,9 @@ void cPtr_templateStringIfInstructionAST::method_templateInstructionAnalysis (co
 void cPtr_templateStringIfInstructionForGeneration::method_templateCodeGeneration (const GGS_string constinArgument_inTargetVarCppName,
                                                                                    const GGS_string constinArgument_inColumnVarCppName,
                                                                                    GGS_string & ioArgument_ioGeneratedCode,
-                                                                                   GGS_stringset & ioArgument_ioInclusionSet,
+                                                                                   GGS_StringSet & ioArgument_ioInclusionSet,
                                                                                    GGS_u_33__32_ & ioArgument_ioTemporaryVariableIndex,
-                                                                                   GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                                                                   GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                                                                    GGS_bool & ioArgument_ioUseColumnMarker,
                                                                                    Compiler * inCompiler
                                                                                    COMMA_UNUSED_LOCATION_ARGS) {
@@ -2278,9 +2278,9 @@ void cPtr_templateStringEmitStringAST::method_templateInstructionAnalysis (const
 void cPtr_templateStringEmitStringForGeneration::method_templateCodeGeneration (const GGS_string constinArgument_inTargetVarCppName,
                                                                                 const GGS_string /* constinArgument__5F_inColumnVarCppName */,
                                                                                 GGS_string & ioArgument_ioGeneratedCode,
-                                                                                GGS_stringset & /* ioArgument__5F_ioInclusionSet */,
+                                                                                GGS_StringSet & /* ioArgument__5F_ioInclusionSet */,
                                                                                 GGS_u_33__32_ & /* ioArgument__5F_ioTemporaryVariableIndex */,
-                                                                                GGS_stringset & /* ioArgument__5F_ioUnusedVariableCppNameSet */,
+                                                                                GGS_StringSet & /* ioArgument__5F_ioUnusedVariableCppNameSet */,
                                                                                 GGS_bool & /* ioArgument__5F_ioUseColumnMarker */,
                                                                                 Compiler * inCompiler
                                                                                 COMMA_UNUSED_LOCATION_ARGS) {
@@ -2477,7 +2477,7 @@ void routine_groupSyntaxComponentsGalgas_33__3F__3F__26_ (const GGS__5B_syntaxCo
                                                           GGS__5B_semanticDeclarationAST_5D_ & ioArgument_ioDeclarationList,
                                                           Compiler * inCompiler
                                                           COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_stringset var_componentNameSet_1613 = GGS_stringset::init (HERE) ;
+  GGS_StringSet var_componentNameSet_1613 = GGS_StringSet::init (HERE) ;
   UpEnumerator__5B_syntaxComponentAST_5D_ enumerator_1655 (constinArgument_inAllSyntaxComponents) ;
   while (enumerator_1655.hasCurrentObject ()) {
     var_componentNameSet_1613.plusPlusAssignOperation (enumerator_1655.current (HERE).readProperty_mSyntaxComponentName ().readProperty_string ()  COMMA_SOURCE_FILE ("syntaxCompilation.galgas4", 33)) ;
@@ -5549,7 +5549,7 @@ void routine_printPredefinedLexicalActions (Compiler * inCompiler
 //   Overriding extension proc @grammarForGeneration.appendDeclaration1
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_grammarForGeneration::method_appendDeclaration_31_ (GGS_stringset & ioArgument_ioInclusionSet,
+void cPtr_grammarForGeneration::method_appendDeclaration_31_ (GGS_StringSet & ioArgument_ioInclusionSet,
                                                               GGS_string & outArgument_outHeader,
                                                               Compiler * inCompiler
                                                               COMMA_UNUSED_LOCATION_ARGS) {
@@ -5574,7 +5574,7 @@ void cPtr_grammarForGeneration::method_appendDeclaration_31_ (GGS_stringset & io
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_grammarForGeneration::method_appendSpecificImplementation (const GGS_unifiedTypeMap constinArgument_inUnifiedTypeMap,
-                                                                     GGS_stringset & ioArgument_ioInclusionSet,
+                                                                     GGS_StringSet & ioArgument_ioInclusionSet,
                                                                      GGS_string & outArgument_outImplementation,
                                                                      Compiler * inCompiler
                                                                      COMMA_UNUSED_LOCATION_ARGS) {
@@ -6358,7 +6358,7 @@ GGS_string function_codeblocks_5F_project (const GGS_string & constinArgument_pr
   str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/GGS_string-getters.cpp\" />\n   <Unit filename=\"") ;
   str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
-  str0.appendCString ("/galgas/GGS_stringset.cpp\" />\n   <Unit filename=\"") ;
+  str0.appendCString ("/galgas/GGS_StringSet.cpp\" />\n   <Unit filename=\"") ;
   str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/GGS_timer.cpp\" />\n   <Unit filename=\"") ;
   str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
@@ -7039,9 +7039,9 @@ void routine_analyzeConstructorInvocation_3F__26__3F__3F__26__26__3F__3F__3F__21
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_classFuncExpressionForGeneration::method_generateExpression (GGS_string & ioArgument_ioGeneratedCode,
-                                                                       GGS_stringset & ioArgument_ioInclusionSet,
+                                                                       GGS_StringSet & ioArgument_ioInclusionSet,
                                                                        GGS_u_33__32_ & ioArgument_ioTemporaryVariableIndex,
-                                                                       GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                                                       GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                                                        GGS_string & outArgument_outCppExpression,
                                                                        Compiler * inCompiler
                                                                        COMMA_UNUSED_LOCATION_ARGS) {
@@ -7228,9 +7228,9 @@ void cPtr_collectionValueAST::method_analyzeSemanticExpression (const GGS_lstrin
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_expressionCollectionForGeneration::method_generateExpression (GGS_string & ioArgument_ioGeneratedCode,
-                                                                        GGS_stringset & ioArgument_ioInclusionSet,
+                                                                        GGS_StringSet & ioArgument_ioInclusionSet,
                                                                         GGS_u_33__32_ & ioArgument_ioTemporaryVariableIndex,
-                                                                        GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                                                        GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                                                         GGS_string & outArgument_outCppExpression,
                                                                         Compiler * inCompiler
                                                                         COMMA_UNUSED_LOCATION_ARGS) {
@@ -7319,9 +7319,9 @@ void cPtr_varInExpressionAST::method_analyzeSemanticExpression (const GGS_lstrin
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_varInExpressionForGeneration::method_generateExpression (GGS_string & /* ioArgument__5F_ioGeneratedCode */,
-                                                                   GGS_stringset & ioArgument_ioInclusionSet,
+                                                                   GGS_StringSet & ioArgument_ioInclusionSet,
                                                                    GGS_u_33__32_ & /* ioArgument__5F_ioTemporaryVariableIndex */,
-                                                                   GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                                                   GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                                                    GGS_string & outArgument_outCppExpression,
                                                                    Compiler * inCompiler
                                                                    COMMA_UNUSED_LOCATION_ARGS) {
@@ -7438,9 +7438,9 @@ void cPtr_multiLineLiteralStringExpressionAST::method_analyzeSemanticExpression 
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_multiLineLiteralStringExpressionForGeneration::method_generateExpression (GGS_string & /* ioArgument__5F_ioGeneratedCode */,
-                                                                                    GGS_stringset & /* ioArgument__5F_ioInclusionSet */,
+                                                                                    GGS_StringSet & /* ioArgument__5F_ioInclusionSet */,
                                                                                     GGS_u_33__32_ & /* ioArgument__5F_ioTemporaryVariableIndex */,
-                                                                                    GGS_stringset & /* ioArgument__5F_ioUnusedVariableCppNameSet */,
+                                                                                    GGS_StringSet & /* ioArgument__5F_ioUnusedVariableCppNameSet */,
                                                                                     GGS_string & outArgument_outCppExpression,
                                                                                     Compiler * inCompiler
                                                                                     COMMA_UNUSED_LOCATION_ARGS) {
@@ -7499,9 +7499,9 @@ void cPtr_literalCharExpressionAST::method_analyzeSemanticExpression (const GGS_
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_literalCharExpressionForGeneration::method_generateExpression (GGS_string & /* ioArgument__5F_ioGeneratedCode */,
-                                                                         GGS_stringset & /* ioArgument__5F_ioInclusionSet */,
+                                                                         GGS_StringSet & /* ioArgument__5F_ioInclusionSet */,
                                                                          GGS_u_33__32_ & /* ioArgument__5F_ioTemporaryVariableIndex */,
-                                                                         GGS_stringset & /* ioArgument__5F_ioUnusedVariableCppNameSet */,
+                                                                         GGS_StringSet & /* ioArgument__5F_ioUnusedVariableCppNameSet */,
                                                                          GGS_string & outArgument_outCppExpression,
                                                                          Compiler * inCompiler
                                                                          COMMA_UNUSED_LOCATION_ARGS) {
@@ -7541,9 +7541,9 @@ void cPtr_literalBigIntExpressionAST::method_analyzeSemanticExpression (const GG
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_literalU_33__32_ExpressionForGeneration::method_generateExpression (GGS_string & /* ioArgument__5F_ioGeneratedCode */,
-                                                                              GGS_stringset & /* ioArgument__5F_ioInclusionSet */,
+                                                                              GGS_StringSet & /* ioArgument__5F_ioInclusionSet */,
                                                                               GGS_u_33__32_ & /* ioArgument__5F_ioTemporaryVariableIndex */,
-                                                                              GGS_stringset & /* ioArgument__5F_ioUnusedVariableCppNameSet */,
+                                                                              GGS_StringSet & /* ioArgument__5F_ioUnusedVariableCppNameSet */,
                                                                               GGS_string & outArgument_outCppExpression,
                                                                               Compiler * inCompiler
                                                                               COMMA_UNUSED_LOCATION_ARGS) {
@@ -7556,9 +7556,9 @@ void cPtr_literalU_33__32_ExpressionForGeneration::method_generateExpression (GG
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_literalU_36__34_ExpressionForGeneration::method_generateExpression (GGS_string & /* ioArgument__5F_ioGeneratedCode */,
-                                                                              GGS_stringset & /* ioArgument__5F_ioInclusionSet */,
+                                                                              GGS_StringSet & /* ioArgument__5F_ioInclusionSet */,
                                                                               GGS_u_33__32_ & /* ioArgument__5F_ioTemporaryVariableIndex */,
-                                                                              GGS_stringset & /* ioArgument__5F_ioUnusedVariableCppNameSet */,
+                                                                              GGS_StringSet & /* ioArgument__5F_ioUnusedVariableCppNameSet */,
                                                                               GGS_string & outArgument_outCppExpression,
                                                                               Compiler * inCompiler
                                                                               COMMA_UNUSED_LOCATION_ARGS) {
@@ -7571,9 +7571,9 @@ void cPtr_literalU_36__34_ExpressionForGeneration::method_generateExpression (GG
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_literalU_38_ExpressionForGeneration::method_generateExpression (GGS_string & /* ioArgument__5F_ioGeneratedCode */,
-                                                                          GGS_stringset & /* ioArgument__5F_ioInclusionSet */,
+                                                                          GGS_StringSet & /* ioArgument__5F_ioInclusionSet */,
                                                                           GGS_u_33__32_ & /* ioArgument__5F_ioTemporaryVariableIndex */,
-                                                                          GGS_stringset & /* ioArgument__5F_ioUnusedVariableCppNameSet */,
+                                                                          GGS_StringSet & /* ioArgument__5F_ioUnusedVariableCppNameSet */,
                                                                           GGS_string & outArgument_outCppExpression,
                                                                           Compiler * inCompiler
                                                                           COMMA_UNUSED_LOCATION_ARGS) {
@@ -7586,9 +7586,9 @@ void cPtr_literalU_38_ExpressionForGeneration::method_generateExpression (GGS_st
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_literalU_31__36_ExpressionForGeneration::method_generateExpression (GGS_string & /* ioArgument__5F_ioGeneratedCode */,
-                                                                              GGS_stringset & /* ioArgument__5F_ioInclusionSet */,
+                                                                              GGS_StringSet & /* ioArgument__5F_ioInclusionSet */,
                                                                               GGS_u_33__32_ & /* ioArgument__5F_ioTemporaryVariableIndex */,
-                                                                              GGS_stringset & /* ioArgument__5F_ioUnusedVariableCppNameSet */,
+                                                                              GGS_StringSet & /* ioArgument__5F_ioUnusedVariableCppNameSet */,
                                                                               GGS_string & outArgument_outCppExpression,
                                                                               Compiler * inCompiler
                                                                               COMMA_UNUSED_LOCATION_ARGS) {
@@ -7601,9 +7601,9 @@ void cPtr_literalU_31__36_ExpressionForGeneration::method_generateExpression (GG
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_literalS_33__32_ExpressionForGeneration::method_generateExpression (GGS_string & /* ioArgument__5F_ioGeneratedCode */,
-                                                                              GGS_stringset & /* ioArgument__5F_ioInclusionSet */,
+                                                                              GGS_StringSet & /* ioArgument__5F_ioInclusionSet */,
                                                                               GGS_u_33__32_ & /* ioArgument__5F_ioTemporaryVariableIndex */,
-                                                                              GGS_stringset & /* ioArgument__5F_ioUnusedVariableCppNameSet */,
+                                                                              GGS_StringSet & /* ioArgument__5F_ioUnusedVariableCppNameSet */,
                                                                               GGS_string & outArgument_outCppExpression,
                                                                               Compiler * inCompiler
                                                                               COMMA_UNUSED_LOCATION_ARGS) {
@@ -7616,9 +7616,9 @@ void cPtr_literalS_33__32_ExpressionForGeneration::method_generateExpression (GG
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_literalS_36__34_ExpressionForGeneration::method_generateExpression (GGS_string & /* ioArgument__5F_ioGeneratedCode */,
-                                                                              GGS_stringset & /* ioArgument__5F_ioInclusionSet */,
+                                                                              GGS_StringSet & /* ioArgument__5F_ioInclusionSet */,
                                                                               GGS_u_33__32_ & /* ioArgument__5F_ioTemporaryVariableIndex */,
-                                                                              GGS_stringset & /* ioArgument__5F_ioUnusedVariableCppNameSet */,
+                                                                              GGS_StringSet & /* ioArgument__5F_ioUnusedVariableCppNameSet */,
                                                                               GGS_string & outArgument_outCppExpression,
                                                                               Compiler * inCompiler
                                                                               COMMA_UNUSED_LOCATION_ARGS) {
@@ -7631,9 +7631,9 @@ void cPtr_literalS_36__34_ExpressionForGeneration::method_generateExpression (GG
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_literalBigIntExpressionForGeneration::method_generateExpression (GGS_string & /* ioArgument__5F_ioGeneratedCode */,
-                                                                           GGS_stringset & /* ioArgument__5F_ioInclusionSet */,
+                                                                           GGS_StringSet & /* ioArgument__5F_ioInclusionSet */,
                                                                            GGS_u_33__32_ & /* ioArgument__5F_ioTemporaryVariableIndex */,
-                                                                           GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                                                           GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                                                            GGS_string & outArgument_outCppExpression,
                                                                            Compiler * inCompiler
                                                                            COMMA_UNUSED_LOCATION_ARGS) {
@@ -7725,9 +7725,9 @@ void cPtr_literalStringExpressionAST::method_analyzeSemanticExpression (const GG
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_literalStringExpressionForGeneration::method_generateExpression (GGS_string & /* ioArgument__5F_ioGeneratedCode */,
-                                                                           GGS_stringset & /* ioArgument__5F_ioInclusionSet */,
+                                                                           GGS_StringSet & /* ioArgument__5F_ioInclusionSet */,
                                                                            GGS_u_33__32_ & /* ioArgument__5F_ioTemporaryVariableIndex */,
-                                                                           GGS_stringset & /* ioArgument__5F_ioUnusedVariableCppNameSet */,
+                                                                           GGS_StringSet & /* ioArgument__5F_ioUnusedVariableCppNameSet */,
                                                                            GGS_string & outArgument_outCppExpression,
                                                                            Compiler * inCompiler
                                                                            COMMA_UNUSED_LOCATION_ARGS) {

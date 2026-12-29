@@ -107,9 +107,9 @@ final class @templateStringExpressionForGeneration : @semanticExpressionForGener
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc generateExpression (?!@string ioGeneratedCode,
-                                    ?!@stringset ioInclusionSet,
+                                    ?!@StringSet ioInclusionSet,
                                     ?!@u32 ioTemporaryVariableIndex,
-                                    ?!@stringset ioUnusedVariableCppNameSet,
+                                    ?!@StringSet ioUnusedVariableCppNameSet,
                                     !@string outCppExpression) {
     !?ioUnusedVariableCppNameSet.removeKey (gCompilerCppName)
     let varName = "str" + ioTemporaryVariableIndex.string

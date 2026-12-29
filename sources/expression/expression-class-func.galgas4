@@ -236,9 +236,9 @@ final class @classFuncExpressionForGeneration : @semanticExpressionForGeneration
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc generateExpression (?!@string ioGeneratedCode,
-                                    ?!@stringset ioInclusionSet,
+                                    ?!@StringSet ioInclusionSet,
                                     ?!@u32 ioTemporaryVariableIndex,
-                                    ?!@stringset ioUnusedVariableCppNameSet,
+                                    ?!@StringSet ioUnusedVariableCppNameSet,
                                     !@string outCppExpression) {
     self.classFuncType.addHeaderFileName (!?ioInclusionSet)
     self.mResultType.addHeaderFileName (!?ioInclusionSet)

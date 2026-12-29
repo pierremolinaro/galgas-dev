@@ -23,7 +23,7 @@ abstract class @abstractGrammarInstructionSyntaxDirectedTranslationResult {
 
   abstract proc generateCode (let @bool inGenerateSyntaxDirectedTranslationString,
                               let @string inAccessMethodName,
-                              ?!@stringset ioUnusedVariableCppNameSet,
+                              ?!@StringSet ioUnusedVariableCppNameSet,
                               ?!@string ioGeneratedCode)
 
   abstract proc analyzeSDT (let @analysisContext inAnalysisContext,
@@ -403,9 +403,9 @@ override proc @grammarInStringInstructionAST.analyzeSemanticInstruction (
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc @grammarInstructionWithSourceFileForGeneration.generateInstruction (?!@stringset ioInclusionSet,
+  override proc @grammarInstructionWithSourceFileForGeneration.generateInstruction (?!@StringSet ioInclusionSet,
     ?!@u32 ioTemporaryVariableIndex,
-    ?!@stringset ioUnusedVariableCppNameSet,
+    ?!@StringSet ioUnusedVariableCppNameSet,
     let @bool _inGenerateSyntaxDirectedTranslationString,
     ?!@string ioGeneratedCode) {
     ioInclusionSet ++= "grammar-" + self.mGrammarName.fileNameRepresentation
@@ -472,9 +472,9 @@ final class @grammarInstructionWithSourceExpressionForGeneration : @semanticInst
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateInstruction (?!@stringset ioInclusionSet,
+  override proc generateInstruction (?!@StringSet ioInclusionSet,
                                      ?!@u32 ioTemporaryVariableIndex,
-                                     ?!@stringset ioUnusedVariableCppNameSet,
+                                     ?!@StringSet ioUnusedVariableCppNameSet,
                                      @bool _inGenerateSyntaxDirectedTranslationString,
                                      ?!@string ioGeneratedCode) {
     ioInclusionSet ++= "grammar-" + self.mGrammarName.fileNameRepresentation

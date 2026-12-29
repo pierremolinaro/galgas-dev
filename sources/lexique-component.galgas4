@@ -366,7 +366,7 @@ syntax extension galgas4Syntax {
 
 //--------------------------------------------------------------------------------------------------
 
-proc lexicalUnicodeTestFunctionAnalysis (!@stringset outUnicodeTestFunctions) {
+proc lexicalUnicodeTestFunctionAnalysis (!@StringSet outUnicodeTestFunctions) {
   outUnicodeTestFunctions = [
    "isUnicodeLetter",
    "isLowerCaseUnicodeLetter",
@@ -743,7 +743,7 @@ private func implementationZone2Galgas3 (?@string lexique_identifier,
                                          ?@lexicalMessageMap lexical_message_map,
                                          ?[@terminalAST] terminal_list,
                                          ?@lexicalExplicitTokenListMapMap lexical_token_list_map,
-                                         ?@stringset strings_in_explicit_rules,
+                                         ?@StringSet strings_in_explicit_rules,
                                          ?[@abstractLexicalRuleAST] lexical_rule_list,
                                          ?[@lexicalRoutineAST] lexical_routine_list,
                                          ?@lexiqueAnalysisContext lexique_analysis_context,

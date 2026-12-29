@@ -195,9 +195,9 @@ final class @templateStringIfInstructionForGeneration : @templateStringInstructi
   override proc templateCodeGeneration (@string inTargetVarCppName,
                                         @string inColumnVarCppName,
                                         ?!@string ioGeneratedCode,
-                                        ?!@stringset ioInclusionSet,
+                                        ?!@StringSet ioInclusionSet,
                                         ?!@u32 ioTemporaryVariableIndex,
-                                        ?!@stringset ioUnusedVariableCppNameSet,
+                                        ?!@StringSet ioUnusedVariableCppNameSet,
                                         ?!@bool ioUseColumnMarker) {
   //--- Generate test expression
     self.mExpressions.generateInstruction (

@@ -77,9 +77,9 @@ final class @nilExpressionForGeneration : @semanticExpressionForGeneration {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc generateExpression (?!@string _ioGeneratedCode,
-                                      ?!@stringset _ioInclusionSet,
+                                      ?!@StringSet _ioInclusionSet,
                                       ?!@u32 _ioTemporaryVariableIndex,
-                                      ?!@stringset _ioUnusedVariableCppNameSet,
+                                      ?!@StringSet _ioUnusedVariableCppNameSet,
                                       !@string outCppExpression ) {
     outCppExpression = "GGS_" + self.mResultType.identifierRepresentation + "::init_nil ()"
   }

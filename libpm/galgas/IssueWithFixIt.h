@@ -17,7 +17,7 @@
 class GGS__5B_lstring_5D_ ;
 class GGS__5B_string_5D_ ;
 class GGS_string ;
-class GGS_stringset ;
+class GGS_StringSet ;
 
 //--------------------------------------------------------------------------------------------------
 
@@ -86,6 +86,6 @@ void appendFixItActions (GenericArray <FixItDescription> & ioArray,
 
 void appendFixItActions (GenericArray <FixItDescription> & ioArray,
                          const EnumFixItKind inKind,
-                         const GGS_stringset & inStringSet) ;
+                         const GGS_StringSet & inStringSet) ;
 
 //--------------------------------------------------------------------------------------------------

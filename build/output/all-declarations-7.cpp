@@ -772,11 +772,11 @@ GGS_propertyIndexMap::sortedInfoArray (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_propertyIndexMap::getter_keySet (Compiler * inCompiler
+GGS_StringSet GGS_propertyIndexMap::getter_keySet (Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   if (isValid ()) {
-    result = GGS_stringset::init (THERE) ;
+    result = GGS_StringSet::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -1112,11 +1112,11 @@ GGS_nonterminalLabelMap::sortedInfoArray (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_nonterminalLabelMap::getter_keySet (Compiler * inCompiler
+GGS_StringSet GGS_nonterminalLabelMap::getter_keySet (Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   if (isValid ()) {
-    result = GGS_stringset::init (THERE) ;
+    result = GGS_StringSet::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -2850,16 +2850,16 @@ void extensionMethod_buildPropertyInitializationCode (const GGS__5B_propertyInCo
                                                       const GGS_predefinedTypes constinArgument_inPredefinedTypes,
                                                       GGS_usefulEntitiesGraph & ioArgument_ioUsefulEntitiesGraph,
                                                       GGS_unifiedTypeMap & ioArgument_ioTypeMap,
-                                                      GGS_stringset & outArgument_outUnusedVariableCppNameSet,
+                                                      GGS_StringSet & outArgument_outUnusedVariableCppNameSet,
                                                       GGS_string & outArgument_outInitializationCode,
                                                       Compiler * inCompiler
                                                       COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outUnusedVariableCppNameSet.drop () ; // Release 'out' argument
   outArgument_outInitializationCode.drop () ; // Release 'out' argument
   outArgument_outInitializationCode = GGS_string::makeEmptyString () ;
-  GGS_stringset var_inclusionSet_4290 = GGS_stringset::init (HERE) ;
+  GGS_StringSet var_inclusionSet_4290 = GGS_StringSet::init (HERE) ;
   GGS_u_33__32_ var_temporaryVariableIndex_4330 = GGS_u_33__32_ (uint32_t (0U)) ;
-  GGS_stringset temp_0 = GGS_stringset::init (SOURCE_FILE ("declaration-property.galgas4", 106)) ;
+  GGS_StringSet temp_0 = GGS_StringSet::init (SOURCE_FILE ("declaration-property.galgas4", 106)) ;
   temp_0.plusPlusAssignOperation (function_gCompilerCppName (inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("declaration-property.galgas4", 106)) ;
   outArgument_outUnusedVariableCppNameSet = temp_0 ;
   const GGS__5B_propertyInCollectionAST_5D_ temp_1 = inObject ;
@@ -7415,11 +7415,11 @@ GGS_insertMethodMap::sortedInfoArray (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_insertMethodMap::getter_keySet (Compiler * inCompiler
+GGS_StringSet GGS_insertMethodMap::getter_keySet (Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   if (isValid ()) {
-    result = GGS_stringset::init (THERE) ;
+    result = GGS_StringSet::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -7698,11 +7698,11 @@ GGS_searchMethodMap::sortedInfoArray (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_searchMethodMap::getter_keySet (Compiler * inCompiler
+GGS_StringSet GGS_searchMethodMap::getter_keySet (Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   if (isValid ()) {
-    result = GGS_stringset::init (THERE) ;
+    result = GGS_StringSet::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -8950,11 +8950,11 @@ GGS_wrapperFileMap::sortedInfoArray (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_wrapperFileMap::getter_keySet (Compiler * inCompiler
+GGS_StringSet GGS_wrapperFileMap::getter_keySet (Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   if (isValid ()) {
-    result = GGS_stringset::init (THERE) ;
+    result = GGS_StringSet::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -9401,11 +9401,11 @@ GGS_wrapperDirectoryMap::sortedInfoArray (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_wrapperDirectoryMap::getter_keySet (Compiler * inCompiler
+GGS_StringSet GGS_wrapperDirectoryMap::getter_keySet (Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   if (isValid ()) {
-    result = GGS_stringset::init (THERE) ;
+    result = GGS_StringSet::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -9815,11 +9815,11 @@ GGS_wrapperExtensionMap::sortedInfoArray (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_wrapperExtensionMap::getter_keySet (Compiler * inCompiler
+GGS_StringSet GGS_wrapperExtensionMap::getter_keySet (Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   if (isValid ()) {
-    result = GGS_stringset::init (THERE) ;
+    result = GGS_StringSet::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -15485,11 +15485,11 @@ GGS_extensionMethodMapForGlobalCheckings::sortedInfoArray (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_extensionMethodMapForGlobalCheckings::getter_keySet (Compiler * inCompiler
+GGS_StringSet GGS_extensionMethodMapForGlobalCheckings::getter_keySet (Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   if (isValid ()) {
-    result = GGS_stringset::init (THERE) ;
+    result = GGS_StringSet::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -15768,11 +15768,11 @@ GGS_extensionSetterMapForGlobalCheckings::sortedInfoArray (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_extensionSetterMapForGlobalCheckings::getter_keySet (Compiler * inCompiler
+GGS_StringSet GGS_extensionSetterMapForGlobalCheckings::getter_keySet (Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   if (isValid ()) {
-    result = GGS_stringset::init (THERE) ;
+    result = GGS_StringSet::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -16051,11 +16051,11 @@ GGS_extensionGetterMapForGlobalCheckings::sortedInfoArray (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_extensionGetterMapForGlobalCheckings::getter_keySet (Compiler * inCompiler
+GGS_StringSet GGS_extensionGetterMapForGlobalCheckings::getter_keySet (Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   if (isValid ()) {
-    result = GGS_stringset::init (THERE) ;
+    result = GGS_StringSet::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -16149,9 +16149,9 @@ GGS_lstring UpEnumerator_extensionGetterMapForGlobalCheckings::current_lkey (LOC
 
 void callExtensionMethod_generateExpression (cPtr_semanticExpressionForGeneration * inObject,
                                              GGS_string & io_ioGeneratedCode,
-                                             GGS_stringset & io_ioInclusionSet,
+                                             GGS_StringSet & io_ioInclusionSet,
                                              GGS_u_33__32_ & io_ioTemporaryVariableIndex,
-                                             GGS_stringset & io_ioUnusedVariableCppNameSet,
+                                             GGS_StringSet & io_ioUnusedVariableCppNameSet,
                                              GGS_string & out_outCppExpression,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) {
@@ -16169,9 +16169,9 @@ void callExtensionMethod_generateExpression (cPtr_semanticExpressionForGeneratio
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_generateInstruction (cPtr_semanticInstructionForGeneration * inObject,
-                                              GGS_stringset & io_ioInclusionSet,
+                                              GGS_StringSet & io_ioInclusionSet,
                                               GGS_u_33__32_ & io_ioTemporaryVariableIndex,
-                                              GGS_stringset & io_ioUnusedVariableCppNameSet,
+                                              GGS_StringSet & io_ioUnusedVariableCppNameSet,
                                               const GGS_bool constin_inGenerateSyntaxDirectedTranslationString,
                                               GGS_string & io_ioGeneratedCode,
                                               Compiler * inCompiler
@@ -16363,7 +16363,7 @@ GGS_string callExtensionGetter_appendPrimitiveTypeDeclaration (const cPtr_semant
 //   Extension proc @semanticDeclarationForGeneration.appendDeclaration1
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_semanticDeclarationForGeneration::method_appendDeclaration_31_ (GGS_stringset & /* ioArgument__5F_ioInclusionSet */,
+void cPtr_semanticDeclarationForGeneration::method_appendDeclaration_31_ (GGS_StringSet & /* ioArgument__5F_ioInclusionSet */,
                                                                           GGS_string & outArgument_outHeader,
                                                                           Compiler * /* inCompiler */
                                                                           COMMA_UNUSED_LOCATION_ARGS) {
@@ -16373,7 +16373,7 @@ void cPtr_semanticDeclarationForGeneration::method_appendDeclaration_31_ (GGS_st
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_appendDeclaration_31_ (cPtr_semanticDeclarationForGeneration * inObject,
-                                                GGS_stringset & io__5F_ioInclusionSet,
+                                                GGS_StringSet & io__5F_ioInclusionSet,
                                                 GGS_string & out_outHeader,
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) {
@@ -16389,7 +16389,7 @@ void callExtensionMethod_appendDeclaration_31_ (cPtr_semanticDeclarationForGener
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_semanticDeclarationForGeneration::method_appendDeclaration_32_ (const GGS_string /* constinArgument__5F_inOutputDirectory */,
-                                                                          GGS_stringset & /* ioArgument__5F_ioInclusionSet */,
+                                                                          GGS_StringSet & /* ioArgument__5F_ioInclusionSet */,
                                                                           GGS_string & outArgument_outHeader,
                                                                           Compiler * /* inCompiler */
                                                                           COMMA_UNUSED_LOCATION_ARGS) {
@@ -16400,7 +16400,7 @@ void cPtr_semanticDeclarationForGeneration::method_appendDeclaration_32_ (const 
 
 void callExtensionMethod_appendDeclaration_32_ (cPtr_semanticDeclarationForGeneration * inObject,
                                                 const GGS_string constin__5F_inOutputDirectory,
-                                                GGS_stringset & io__5F_ioInclusionSet,
+                                                GGS_StringSet & io__5F_ioInclusionSet,
                                                 GGS_string & out_outHeader,
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) {
@@ -16442,7 +16442,7 @@ GGS_string callExtensionGetter_appendTypeGenericImplementation (const cPtr_seman
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_semanticDeclarationForGeneration::method_appendSpecificImplementation (const GGS_unifiedTypeMap /* constinArgument__5F_inUnifiedTypeMap */,
-                                                                                 GGS_stringset & /* ioArgument__5F_ioInclusionSet */,
+                                                                                 GGS_StringSet & /* ioArgument__5F_ioInclusionSet */,
                                                                                  GGS_string & outArgument_outImplementation,
                                                                                  Compiler * /* inCompiler */
                                                                                  COMMA_UNUSED_LOCATION_ARGS) {
@@ -16453,7 +16453,7 @@ void cPtr_semanticDeclarationForGeneration::method_appendSpecificImplementation 
 
 void callExtensionMethod_appendSpecificImplementation (cPtr_semanticDeclarationForGeneration * inObject,
                                                        const GGS_unifiedTypeMap constin__5F_inUnifiedTypeMap,
-                                                       GGS_stringset & io__5F_ioInclusionSet,
+                                                       GGS_StringSet & io__5F_ioInclusionSet,
                                                        GGS_string & out_outImplementation,
                                                        Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) {
@@ -16469,7 +16469,7 @@ void callExtensionMethod_appendSpecificImplementation (cPtr_semanticDeclarationF
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_semanticDeclarationForGeneration::method_appendSpecificFiles (const GGS_string /* constinArgument__5F_inProductDirectory */,
-                                                                        GGS_stringset & /* ioArgument__5F_ioAllProductFileSet */,
+                                                                        GGS_StringSet & /* ioArgument__5F_ioAllProductFileSet */,
                                                                         GGS__5B_string_5D_ & /* ioArgument__5F_ioSwiftAppProductFileList */,
                                                                         Compiler * /* inCompiler */
                                                                         COMMA_UNUSED_LOCATION_ARGS) {
@@ -16479,7 +16479,7 @@ void cPtr_semanticDeclarationForGeneration::method_appendSpecificFiles (const GG
 
 void callExtensionMethod_appendSpecificFiles (cPtr_semanticDeclarationForGeneration * inObject,
                                               const GGS_string constin__5F_inProductDirectory,
-                                              GGS_stringset & io__5F_ioAllProductFileSet,
+                                              GGS_StringSet & io__5F_ioAllProductFileSet,
                                               GGS__5B_string_5D_ & io__5F_ioSwiftAppProductFileList,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) {
@@ -16521,7 +16521,7 @@ GGS_programComponentForGeneration GGS_programComponentForGeneration::
 init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21_ (const GGS_string & in_infoMessage,
                                                                             const GGS_bool & in_generateHeader,
                                                                             const GGS_string & in_implementationCppFileName,
-                                                                            const GGS_stringset & in_mInclusionSet,
+                                                                            const GGS_StringSet & in_mInclusionSet,
                                                                             const GGS_string & in_mImplementationString,
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) {
@@ -16539,7 +16539,7 @@ void cPtr_programComponentForGeneration::
 programComponentForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21_ (const GGS_string & in_infoMessage,
                                                                                                           const GGS_bool & in_generateHeader,
                                                                                                           const GGS_string & in_implementationCppFileName,
-                                                                                                          const GGS_stringset & in_mInclusionSet,
+                                                                                                          const GGS_StringSet & in_mInclusionSet,
                                                                                                           const GGS_string & in_mImplementationString,
                                                                                                           Compiler * /* inCompiler */) {
   mProperty_infoMessage = in_infoMessage ;
@@ -16557,9 +16557,9 @@ GGS_semanticDeclarationWithHeaderForGeneration (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_programComponentForGeneration::readProperty_mInclusionSet (void) const {
+GGS_StringSet GGS_programComponentForGeneration::readProperty_mInclusionSet (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_stringset () ;
+    return GGS_StringSet () ;
   }else{
     cPtr_programComponentForGeneration * p = (cPtr_programComponentForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_programComponentForGeneration) ;
@@ -16594,7 +16594,7 @@ mProperty_mImplementationString () {
 cPtr_programComponentForGeneration::cPtr_programComponentForGeneration (const GGS_string & in_infoMessage,
                                                                         const GGS_bool & in_generateHeader,
                                                                         const GGS_string & in_implementationCppFileName,
-                                                                        const GGS_stringset & in_mInclusionSet,
+                                                                        const GGS_StringSet & in_mInclusionSet,
                                                                         const GGS_string & in_mImplementationString,
                                                                         Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) :

@@ -293,7 +293,7 @@ override func @overrideExtensionGetterForGeneration.headerKind () ->@headerKind 
 
 override proc @overrideExtensionGetterForGeneration.appendSpecificImplementation (
                                                               let @unifiedTypeMap _inTypeMap,
-                                                              ?!@stringset ioInclusionSet,
+                                                              ?!@StringSet ioInclusionSet,
                                                               !@string outImplementation) {
   ioInclusionSet ++= "class-" + self.mReceiverType.definition.typeName.string.fileNameRepresentation
   generateExtensionGetter (

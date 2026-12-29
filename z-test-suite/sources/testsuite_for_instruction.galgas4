@@ -77,7 +77,7 @@ proc testsuite_for_instruction() {
   end
 
   println ("--- begin of for instruction test 7")
-  var @stringset set = []
+  var @StringSet set = []
   set ++= "A"
   set ++= "B"
   set ++= "C"

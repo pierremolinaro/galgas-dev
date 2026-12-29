@@ -227,7 +227,7 @@ mutating proc @XcodeProjectDescriptor.addGroup
 mutating proc @XcodeProjectDescriptor.addGroupWithFiles
   (?groupName:let @string inGroupName,
   ?groupPath:let @string inGroupPath,
-  ?fileNames:let @stringset inFileNames,
+  ?fileNames:let @StringSet inFileNames,
   ?!cFileRefs:[@string] ioCFileBuildRefs,
   ?!cppFileRefs:[@string] ioCppFileBuildRefs,
   ?!swiftFileRefs:[@string] ioSwiftFileBuildRefs,

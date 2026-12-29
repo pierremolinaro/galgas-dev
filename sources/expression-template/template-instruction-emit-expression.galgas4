@@ -90,9 +90,9 @@ final class @templateEmitExpressionForGeneration : @templateStringInstructionFor
   override proc templateCodeGeneration (@string inTargetVarCppName,
                                         @string _inColumnVarCppName,
                                         ?!@string ioGeneratedCode,
-                                        ?!@stringset ioInclusionSet,
+                                        ?!@StringSet ioInclusionSet,
                                         ?!@u32 ioTemporaryVariableIndex,
-                                        ?!@stringset ioUnusedVariableCppNameSet,
+                                        ?!@StringSet ioUnusedVariableCppNameSet,
                                         ?!@bool _ioUseColumnMarker) {
     self.mExpression.generateExpression (
       !?ioGeneratedCode,

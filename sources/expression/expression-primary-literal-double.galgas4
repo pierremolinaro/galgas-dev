@@ -82,9 +82,9 @@ final class @literalDoubleExpressionForGeneration : @semanticExpressionForGenera
 
 override proc @literalDoubleExpressionForGeneration.generateExpression
   (?!@string _ioGeneratedCode,
-  ?!@stringset _ioInclusionSet,
+  ?!@StringSet _ioInclusionSet,
   ?!@u32 _ioTemporaryVariableIndex,
-  ?!@stringset _ioUnusedVariableCppNameSet,
+  ?!@StringSet _ioUnusedVariableCppNameSet,
   !@string outCppExpression ) {
   outCppExpression = "GGS_f_36__34_ (" + self.mValue.string + ")"
 }

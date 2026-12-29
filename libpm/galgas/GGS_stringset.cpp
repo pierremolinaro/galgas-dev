@@ -8,29 +8,29 @@
 #include "MF_MemoryControl.h"
 
 //--------------------------------------------------------------------------------------------------
-//  GGS_stringset
+//  GGS_StringSet
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset::GGS_stringset (void) :
+GGS_StringSet::GGS_StringSet (void) :
 mSharedMap () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset::GGS_stringset (const GGS_stringset & inSource) :
+GGS_StringSet::GGS_StringSet (const GGS_StringSet & inSource) :
 mSharedMap (inSource.mSharedMap) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset & GGS_stringset::operator = (const GGS_stringset & inSource) {
+GGS_StringSet & GGS_StringSet::operator = (const GGS_StringSet & inSource) {
   mSharedMap = inSource.mSharedMap ;
   return * this ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_stringset::setter_insert (const GGS_string inKey,
+void GGS_StringSet::setter_insert (const GGS_string inKey,
                                    Compiler * /* inCompiler */
                                    COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid () && (inKey.isValid ())) {
@@ -41,7 +41,7 @@ void GGS_stringset::setter_insert (const GGS_string inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_stringset::setter_removeKey (GGS_string inKey
+void GGS_StringSet::setter_removeKey (GGS_string inKey
                                       COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
     OptionalSharedRef <SharedStringMapNode> removedNode ;
@@ -53,11 +53,11 @@ void GGS_stringset::setter_removeKey (GGS_string inKey
 //    I N T E R S E C T I O N
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_stringset::operator_and (const GGS_stringset & inOperand
+GGS_StringSet GGS_StringSet::operator_and (const GGS_StringSet & inOperand
                                            COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   if (isValid () && inOperand.isValid ()) {
-    result = GGS_stringset::init (THERE) ;
+    result = GGS_StringSet::init (THERE) ;
     const GenericArray <String> array1 = mSharedMap.sortedKeyArray () ;
     const GenericArray <String> array2 = inOperand.mSharedMap.sortedKeyArray () ;
     int32_t idx1 = 0 ;
@@ -82,9 +82,9 @@ GGS_stringset GGS_stringset::operator_and (const GGS_stringset & inOperand
 //    U N I O N
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_stringset::operator_or (const GGS_stringset & inOperand
+GGS_StringSet GGS_StringSet::operator_or (const GGS_StringSet & inOperand
                                           COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   if (isValid () && inOperand.isValid ()) {
     result = *this ;
     const GenericArray <String> array2 = inOperand.mSharedMap.sortedKeyArray () ;
@@ -99,7 +99,7 @@ GGS_stringset GGS_stringset::operator_or (const GGS_stringset & inOperand
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_stringset::plusAssignOperation (const GGS_stringset inOperand,
+void GGS_StringSet::plusAssignOperation (const GGS_StringSet inOperand,
                                          Compiler *
                                          COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid () && inOperand.isValid ()) {
@@ -116,10 +116,10 @@ void GGS_stringset::plusAssignOperation (const GGS_stringset inOperand,
 //    D I F F E R E N C E
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_stringset::subtract_operation (const GGS_stringset & inOperand,
+GGS_StringSet GGS_StringSet::subtract_operation (const GGS_StringSet & inOperand,
                                                   Compiler * /* inCompiler */
                                                   COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   if (isValid () && inOperand.isValid ()) {
     result = *this ;
     const GenericArray <String> array2 = inOperand.mSharedMap.sortedKeyArray () ;
@@ -133,7 +133,7 @@ GGS_stringset GGS_stringset::subtract_operation (const GGS_stringset & inOperand
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_stringset::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_string GGS_StringSet::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s.appendCString ("<not built>") ;
@@ -150,7 +150,7 @@ GGS_string GGS_stringset::getter_description (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_string_5D_ GGS_stringset::getter_array (LOCATION_ARGS) const {
+GGS__5B_string_5D_ GGS_StringSet::getter_array (LOCATION_ARGS) const {
   GGS__5B_string_5D_ result ;
   if (isValid ()) {
     result = GGS__5B_string_5D_::init (THERE) ;
@@ -164,7 +164,7 @@ GGS__5B_string_5D_ GGS_stringset::getter_array (LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_stringset::getter_contains (const GGS_string & inKey
+GGS_bool GGS_StringSet::getter_contains (const GGS_string & inKey
                                          COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_bool result ;
   if (isValid () && inKey.isValid ()) {
@@ -175,7 +175,7 @@ GGS_bool GGS_stringset::getter_contains (const GGS_string & inKey
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_stringset::getter_count (UNUSED_LOCATION_ARGS) const {
+GGS_u_33__32_ GGS_StringSet::getter_count (UNUSED_LOCATION_ARGS) const {
   GGS_u_33__32_ result ;
   if (isValid ()) {
     result = GGS_u_33__32_ (uint32_t (mSharedMap.count ())) ;
@@ -185,7 +185,7 @@ GGS_u_33__32_ GGS_stringset::getter_count (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_stringset::getter_any (Compiler * inCompiler
+GGS_string GGS_StringSet::getter_any (Compiler * inCompiler
                                       COMMA_LOCATION_ARGS) const {
   GGS_string result ;
   if (isValid ()) {
@@ -203,7 +203,7 @@ GGS_string GGS_stringset::getter_any (Compiler * inCompiler
 //    C O M P A R I S O N
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_stringset::objectCompare (const GGS_stringset & inOperand) const {
+ComparisonResult GGS_StringSet::objectCompare (const GGS_StringSet & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {
     const GenericArray <String> array1 = mSharedMap.sortedKeyArray () ;
@@ -233,17 +233,17 @@ ComparisonResult GGS_stringset::objectCompare (const GGS_stringset & inOperand) 
 //MARK: Constructors
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_stringset::init (LOCATION_ARGS) {
-  GGS_stringset result ;
+GGS_StringSet GGS_StringSet::init (LOCATION_ARGS) {
+  GGS_StringSet result ;
   result.mSharedMap = SharedStringMap::build (THERE) ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_stringset::init_21_string (const GGS_string & inString
+GGS_StringSet GGS_StringSet::init_21_string (const GGS_string & inString
                                              COMMA_LOCATION_ARGS) {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   result.mSharedMap = SharedStringMap::build (THERE) ;
   result.plusPlusAssignOperation (inString COMMA_HERE) ;
   return result ;
@@ -251,9 +251,9 @@ GGS_stringset GGS_stringset::init_21_string (const GGS_string & inString
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_stringset::init_21_array (const GGS__5B_string_5D_ & inStringArray
+GGS_StringSet GGS_StringSet::init_21_array (const GGS__5B_string_5D_ & inStringArray
                                             COMMA_LOCATION_ARGS) {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   result.mSharedMap = SharedStringMap::build (THERE) ;
   UpEnumerator__5B_string_5D_ iterator (inStringArray) ;
   while (iterator.hasCurrentObject ()) {
@@ -265,7 +265,7 @@ GGS_stringset GGS_stringset::init_21_array (const GGS__5B_string_5D_ & inStringA
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_stringset::plusPlusAssignOperation (const GGS_string & inValue
+void GGS_StringSet::plusPlusAssignOperation (const GGS_string & inValue
                                              COMMA_LOCATION_ARGS) {
   if (isValid () && (inValue.isValid ())) {
     auto newNode = OptionalSharedRef <SharedStringMapNode>::make (inValue.stringValue () COMMA_HERE) ;
@@ -275,26 +275,26 @@ void GGS_stringset::plusPlusAssignOperation (const GGS_string & inValue
 
 //--------------------------------------------------------------------------------------------------
 
-UpEnumerator_stringset::UpEnumerator_stringset (const GGS_stringset & inOperand) :
+UpEnumerator_StringSet::UpEnumerator_StringSet (const GGS_StringSet & inOperand) :
 mStringArray (inOperand.mSharedMap.sortedKeyArray ()),
 mIndex (0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string UpEnumerator_stringset::current_key (UNUSED_LOCATION_ARGS) const {
+GGS_string UpEnumerator_StringSet::current_key (UNUSED_LOCATION_ARGS) const {
   return GGS_string (mStringArray (mIndex COMMA_HERE)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string UpEnumerator_stringset::current (UNUSED_LOCATION_ARGS) const {
+GGS_string UpEnumerator_StringSet::current (UNUSED_LOCATION_ARGS) const {
   return GGS_string (mStringArray (mIndex COMMA_HERE)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-DownEnumerator_stringset::DownEnumerator_stringset (const GGS_stringset & inOperand) :
+DownEnumerator_StringSet::DownEnumerator_StringSet (const GGS_StringSet & inOperand) :
 mStringArray (inOperand.mSharedMap.sortedKeyArray ()),
 mIndex (0) {
   mIndex = mStringArray.count () - 1 ;
@@ -302,13 +302,13 @@ mIndex (0) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string DownEnumerator_stringset::current_key (UNUSED_LOCATION_ARGS) const {
+GGS_string DownEnumerator_StringSet::current_key (UNUSED_LOCATION_ARGS) const {
   return GGS_string (mStringArray (mIndex COMMA_HERE)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string DownEnumerator_stringset::current (UNUSED_LOCATION_ARGS) const {
+GGS_string DownEnumerator_StringSet::current (UNUSED_LOCATION_ARGS) const {
   return GGS_string (mStringArray (mIndex COMMA_HERE)) ;
 }
 

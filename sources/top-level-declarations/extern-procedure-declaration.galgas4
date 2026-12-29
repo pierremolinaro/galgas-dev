@@ -170,7 +170,7 @@ class @routinePrototypeDeclarationForGeneration : @semanticDeclarationWithHeader
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendDeclaration1 (?!@stringset _ioInclusionSet,
+  override proc appendDeclaration1 (?!@StringSet _ioInclusionSet,
                                     !@string outHeader) {
 //    outHeader = @semanticComponentGenerationTemplate.routineDeclaration (
 //      self.routineMangledName,

@@ -185,7 +185,7 @@ final class @abstractExtensionGetterForGeneration : @semanticDeclarationWithHead
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendDeclaration1 (?!@stringset _ioInclusionSet,
+  override proc appendDeclaration1 (?!@StringSet _ioInclusionSet,
                                       !@string outHeader) {
     outHeader = abstractExtensionGetterDeclaration (
       self.mReceiverType.definition.typeName.string,
@@ -198,7 +198,7 @@ final class @abstractExtensionGetterForGeneration : @semanticDeclarationWithHead
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc appendSpecificImplementation (let @unifiedTypeMap _inTypeMap,
-                                                ?!@stringset ioInclusionSet,
+                                                ?!@StringSet ioInclusionSet,
                                                 !@string outImplementation) {
     ioInclusionSet ++= "func-"
       + self.mReceiverType.definition.typeName.string.fileNameRepresentation

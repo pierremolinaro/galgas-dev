@@ -25,10 +25,10 @@
 //--------------------------------------------------------------------------------------------------
 
 proc generateInstructionList
-  (?!@stringset ioInclusionSet,
+  (?!@StringSet ioInclusionSet,
   let [@semanticInstructionForGeneration] inInstructionList,
   ?!@u32 ioTemporaryVariableIndex,
-  ?!@stringset ioUnusedVariableCppNameSet,
+  ?!@StringSet ioUnusedVariableCppNameSet,
   let @bool inGenerateSyntaxDirectedTranslationString,
   ?!@string ioGeneratedCode
 ) {
@@ -52,9 +52,9 @@ abstract class @semanticExpressionForGeneration {
   public let @location mLocation
   
   abstract proc generateExpression (?!@string ioGeneratedCode,
-                                    ?!@stringset ioInclusionSet,
+                                    ?!@StringSet ioInclusionSet,
                                     ?!@u32 ioTemporaryVariableIndex,
-                                    ?!@stringset ioUnusedVariableCppNameSet,
+                                    ?!@StringSet ioUnusedVariableCppNameSet,
                                     !@string outCppExpression)
 }
 
@@ -95,16 +95,16 @@ struct @formalInputParameterForGeneration {
 abstract class @actualParameterForGeneration {
   public let @unifiedTypeMapEntry mFormalArgumentType
   
-  abstract proc generateActualParameter (?!@stringset ioInclusionSet,
+  abstract proc generateActualParameter (?!@StringSet ioInclusionSet,
                                          ?!@u32 ioTemporaryVariableIndex,
                                          ?!@string ioImplementation,
                                          ?![@string] ioJokerParametersToReleaseList,
                                          ?![@string] ioOutputVariableList,
-                                         ?!@stringset _ioUnusedVariableCppNameSet,
+                                         ?!@StringSet _ioUnusedVariableCppNameSet,
                                          !@string outCppName)
 
   abstract proc generatePoisonedVariables (?!@string ioImplementation,
-                                           ?!@stringset ioUnusedVariableCppNameSet)
+                                           ?!@StringSet ioUnusedVariableCppNameSet)
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -139,9 +139,9 @@ final class @inputJokerParameterForGeneration : @actualParameterForGeneration {
 
 abstract class @semanticInstructionForGeneration {
   
-  abstract proc generateInstruction (?!@stringset ioInclusionSet,
+  abstract proc generateInstruction (?!@StringSet ioInclusionSet,
                                      ?!@u32 ioTemporaryVariableIndex,
-                                     ?!@stringset ioUnusedVariableCppNameSet,
+                                     ?!@StringSet ioUnusedVariableCppNameSet,
                                      let @bool inGenerateSyntaxDirectedTranslationString,
                                      ?!@string ioGeneratedCode)
 
@@ -181,7 +181,7 @@ abstract class @semanticDeclarationForGeneration {
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  proc appendDeclaration1 (?!@stringset _ioInclusionSet,
+  proc appendDeclaration1 (?!@StringSet _ioInclusionSet,
                            !@string outHeader) {
     outHeader = ""
   }
@@ -189,7 +189,7 @@ abstract class @semanticDeclarationForGeneration {
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
   proc appendDeclaration2 (let @string _inOutputDirectory,
-                           ?!@stringset _ioInclusionSet,
+                           ?!@StringSet _ioInclusionSet,
                            !@string outHeader) {
     outHeader = ""
   }
@@ -203,7 +203,7 @@ abstract class @semanticDeclarationForGeneration {
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
   proc appendSpecificImplementation (let @unifiedTypeMap _inUnifiedTypeMap,
-                                     ?!@stringset _ioInclusionSet,
+                                     ?!@StringSet _ioInclusionSet,
                                      !@string outImplementation) {
     outImplementation = ""
   }
@@ -211,7 +211,7 @@ abstract class @semanticDeclarationForGeneration {
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
   proc appendSpecificFiles (let @string _inProductDirectory,
-                            ?!@stringset _ioAllProductFileSet,
+                            ?!@StringSet _ioAllProductFileSet,
                             ?!swift: [@string] _ioSwiftAppProductFileList) {
   }
 }
@@ -347,7 +347,7 @@ abstract class @syntaxInstructionForGeneration : @semanticInstructionForGenerati
 //--------------------------------------------------------------------------------------------------
 
 final class @programComponentForGeneration : @semanticDeclarationWithHeaderForGeneration {
-  public let @stringset mInclusionSet
+  public let @StringSet mInclusionSet
   public let @string mImplementationString
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -359,7 +359,7 @@ final class @programComponentForGeneration : @semanticDeclarationWithHeaderForGe
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc appendSpecificImplementation (@unifiedTypeMap _inTypeMap,
-                                              ?!@stringset ioInclusionSet,
+                                              ?!@StringSet ioInclusionSet,
                                               !@string outImplementation) {
     ioInclusionSet += self.mInclusionSet
     outImplementation = self.mImplementationString

@@ -322,7 +322,7 @@ final class @arrayTypeForGeneration : @semanticTypeForGeneration {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendDeclaration1 (?!@stringset _ioInclusionSet,
+  override proc appendDeclaration1 (?!@StringSet _ioInclusionSet,
                                      !@string outHeader) {
     let selfTypeDefinition = self.mSelfTypeEntry.definition
     outHeader = arrayTypeHeader1 (
@@ -350,7 +350,7 @@ final class @arrayTypeForGeneration : @semanticTypeForGeneration {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc appendSpecificImplementation  (let @unifiedTypeMap _inTypeMap,
-                                          ?!@stringset ioInclusionSet,
+                                          ?!@StringSet ioInclusionSet,
                                           !@string outImplementation) {
     self.elementType.addHeaderFileName (!?ioInclusionSet)
     self.mSelfTypeEntry.addHeaderFileName (!?ioInclusionSet)

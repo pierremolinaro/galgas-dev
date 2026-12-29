@@ -98,12 +98,12 @@ proc [@propertyInCollectionAST].buildPropertyInitializationCode (let @lstring in
                                         let @predefinedTypes inPredefinedTypes,
                                         ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                         ?!@unifiedTypeMap ioTypeMap,
-                                        !@stringset outUnusedVariableCppNameSet,
+                                        !@StringSet outUnusedVariableCppNameSet,
                                         !@string outInitializationCode) {
   outInitializationCode = ""
-  var inclusionSet = @stringset ()
+  var inclusionSet = @StringSet ()
   var @u32 temporaryVariableIndex = 0
-  outUnusedVariableCppNameSet = @stringset [gCompilerCppName]
+  outUnusedVariableCppNameSet = @StringSet [gCompilerCppName]
   for property in self do
    switch property.initialization
     case none :

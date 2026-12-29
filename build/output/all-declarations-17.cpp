@@ -246,7 +246,7 @@ void cPtr_filewrapperDeclarationAST::method_semanticAnalysis (GGS__5B_lstring_5D
 //   Overriding extension proc @filewrapperTypeForGeneration.appendDeclaration1
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_filewrapperTypeForGeneration::method_appendDeclaration_31_ (GGS_stringset & /* ioArgument__5F_ioInclusionSet */,
+void cPtr_filewrapperTypeForGeneration::method_appendDeclaration_31_ (GGS_StringSet & /* ioArgument__5F_ioInclusionSet */,
                                                                       GGS_string & outArgument_outHeader,
                                                                       Compiler * inCompiler
                                                                       COMMA_UNUSED_LOCATION_ARGS) {
@@ -320,7 +320,7 @@ void cPtr_filewrapperTypeForGeneration::method_appendDeclaration_31_ (GGS_string
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_filewrapperTypeForGeneration::method_appendSpecificImplementation (const GGS_unifiedTypeMap /* constinArgument__5F_inTypeMap */,
-                                                                             GGS_stringset & ioArgument_ioInclusionSet,
+                                                                             GGS_StringSet & ioArgument_ioInclusionSet,
                                                                              GGS_string & outArgument_outImplementation,
                                                                              Compiler * inCompiler
                                                                              COMMA_UNUSED_LOCATION_ARGS) {
@@ -823,7 +823,7 @@ void cPtr_sortedArrayTypeDeclarationAST::method_semanticAnalysis (GGS__5B_lstrin
 //   Overriding extension proc @sortedArrayTypeForGeneration.appendDeclaration1
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_sortedArrayTypeForGeneration::method_appendDeclaration_31_ (GGS_stringset & ioArgument_ioInclusionSet,
+void cPtr_sortedArrayTypeForGeneration::method_appendDeclaration_31_ (GGS_StringSet & ioArgument_ioInclusionSet,
                                                                       GGS_string & outArgument_outHeader,
                                                                       Compiler * inCompiler
                                                                       COMMA_UNUSED_LOCATION_ARGS) {
@@ -842,7 +842,7 @@ void cPtr_sortedArrayTypeForGeneration::method_appendDeclaration_31_ (GGS_string
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_sortedArrayTypeForGeneration::method_appendSpecificImplementation (const GGS_unifiedTypeMap /* constinArgument__5F_inTypeMap */,
-                                                                             GGS_stringset & ioArgument_ioInclusionSet,
+                                                                             GGS_StringSet & ioArgument_ioInclusionSet,
                                                                              GGS_string & outArgument_outImplementation,
                                                                              Compiler * inCompiler
                                                                              COMMA_UNUSED_LOCATION_ARGS) {
@@ -1629,7 +1629,7 @@ void cPtr_classDeclarationAST::method_semanticAnalysis (GGS__5B_lstring_5D_ & io
     }
     enumerator_17558.gotoNextObject () ;
   }
-  GGS_stringset var_unusedVariableCppNameSet_18058 ;
+  GGS_StringSet var_unusedVariableCppNameSet_18058 ;
   GGS_string var_initializationCode_18095 ;
   const GGS_classDeclarationAST temp_19 = this ;
   extensionMethod_buildPropertyInitializationCode (temp_19.readProperty_mPropertyList (), var_classTypeNameForUsefulness_14700, constinArgument_inSemanticContext, constinArgument_inPredefinedTypes, ioArgument_ioUsefulEntitiesGraph, ioArgument_ioTypeMap, var_unusedVariableCppNameSet_18058, var_initializationCode_18095, inCompiler COMMA_SOURCE_FILE ("declaration-type-class.galgas4", 445)) ;
@@ -1681,7 +1681,7 @@ void cPtr_classDeclarationAST::method_semanticAnalysis (GGS__5B_lstring_5D_ & io
 //   Overriding extension proc @classTypeForGeneration.appendDeclaration1
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_classTypeForGeneration::method_appendDeclaration_31_ (GGS_stringset & ioArgument_ioInclusionSet,
+void cPtr_classTypeForGeneration::method_appendDeclaration_31_ (GGS_StringSet & ioArgument_ioInclusionSet,
                                                                 GGS_string & outArgument_outHeader,
                                                                 Compiler * inCompiler
                                                                 COMMA_UNUSED_LOCATION_ARGS) {
@@ -1717,7 +1717,7 @@ void cPtr_classTypeForGeneration::method_appendDeclaration_31_ (GGS_stringset & 
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_classTypeForGeneration::method_appendDeclaration_32_ (const GGS_string constinArgument_inOutputDirectory,
-                                                                GGS_stringset & ioArgument_ioInclusionSet,
+                                                                GGS_StringSet & ioArgument_ioInclusionSet,
                                                                 GGS_string & outArgument_outHeader,
                                                                 Compiler * inCompiler
                                                                 COMMA_UNUSED_LOCATION_ARGS) {
@@ -1789,7 +1789,7 @@ void cPtr_classTypeForGeneration::method_appendDeclaration_32_ (const GGS_string
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_classTypeForGeneration::method_appendSpecificImplementation (const GGS_unifiedTypeMap /* constinArgument__5F_inTypeMap */,
-                                                                       GGS_stringset & ioArgument_ioInclusionSet,
+                                                                       GGS_StringSet & ioArgument_ioInclusionSet,
                                                                        GGS_string & outArgument_outImplementation,
                                                                        Compiler * inCompiler
                                                                        COMMA_UNUSED_LOCATION_ARGS) {
@@ -2865,7 +2865,7 @@ void cPtr_externTypeDeclarationAST::method_semanticAnalysis (GGS__5B_lstring_5D_
 //   Overriding extension proc @externTypeDeclarationForGeneration.appendDeclaration1
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_externTypeDeclarationForGeneration::method_appendDeclaration_31_ (GGS_stringset & /* ioArgument__5F_ioInclusionSet */,
+void cPtr_externTypeDeclarationForGeneration::method_appendDeclaration_31_ (GGS_StringSet & /* ioArgument__5F_ioInclusionSet */,
                                                                             GGS_string & outArgument_outHeader,
                                                                             Compiler * inCompiler
                                                                             COMMA_UNUSED_LOCATION_ARGS) {
@@ -3326,10 +3326,10 @@ void routine_performGalgas_33_ProjectGlobalCheckings_26__3F_ (GGS_unifiedTypeMap
 //   Routine generateInstructionList&?&&?&
 //--------------------------------------------------------------------------------------------------
 
-void routine_generateInstructionList_26__3F__26__26__3F__26_ (GGS_stringset & ioArgument_ioInclusionSet,
+void routine_generateInstructionList_26__3F__26__26__3F__26_ (GGS_StringSet & ioArgument_ioInclusionSet,
                                                               const GGS__5B_semanticInstructionForGeneration_5D_ constinArgument_inInstructionList,
                                                               GGS_u_33__32_ & ioArgument_ioTemporaryVariableIndex,
-                                                              GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                                              GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                                               const GGS_bool constinArgument_inGenerateSyntaxDirectedTranslationString,
                                                               GGS_string & ioArgument_ioGeneratedCode,
                                                               Compiler * inCompiler
@@ -3475,7 +3475,7 @@ GGS_headerKind cPtr_programComponentForGeneration::getter_headerKind (Compiler *
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_programComponentForGeneration::method_appendSpecificImplementation (const GGS_unifiedTypeMap /* constinArgument__5F_inTypeMap */,
-                                                                              GGS_stringset & ioArgument_ioInclusionSet,
+                                                                              GGS_StringSet & ioArgument_ioInclusionSet,
                                                                               GGS_string & outArgument_outImplementation,
                                                                               Compiler * inCompiler
                                                                               COMMA_UNUSED_LOCATION_ARGS) {

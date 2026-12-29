@@ -114,7 +114,7 @@ final class @optionSetDeclarationAST : @semanticDeclarationAST {
     ?!@unifiedTypeMap ioTypeMap,
     ?!@semanticContext ioSemanticContext) {
   //--- Check unicity of slot names
-    var @stringset slotNameSet = @()
+    var @StringSet slotNameSet = @()
     for slotName in self.mFlagList do
       if slotNameSet.contains (slotName) then
         error slotName : "duplicated slot name"
@@ -276,7 +276,7 @@ final class @optionSetTypeForGeneration : @semanticTypeForGeneration {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendDeclaration1 (?!@stringset _ioInclusionSet,
+  override proc appendDeclaration1 (?!@StringSet _ioInclusionSet,
                                     !@string outHeader) {
     let selfTypeDefinition = self.mSelfTypeEntry.definition
     outHeader = optionSetTypeHeader1 (
@@ -303,7 +303,7 @@ final class @optionSetTypeForGeneration : @semanticTypeForGeneration {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc appendSpecificImplementation (let @unifiedTypeMap _inTypeMap,
-                                              ?!@stringset ioInclusionSet,
+                                              ?!@StringSet ioInclusionSet,
                                               !@string outImplementation) {
     self.mSelfTypeEntry.addHeaderFileName (!?ioInclusionSet)
     outImplementation = optionSetTypeSpecificImplementation (

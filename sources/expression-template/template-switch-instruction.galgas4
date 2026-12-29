@@ -145,7 +145,7 @@ final class @templateStringInstructionSwitchAST : @templateStringAbstractInstruc
     )
     if switchExpression.mResultType.definition.typeKind is enumType then
       let enumConstantMap = switchExpression.mResultType.definition.enumConstantMap
-      var @stringset constantsNamedInSwitchInstruction = @()
+      var @StringSet constantsNamedInSwitchInstruction = @()
     //--- Analyze branches
       var [@templateStringInstructionSwitchBranchForGeneration] templateInstructionSwitchBranchList = @()
       for templateInstructionSwitchBranch in self.templateInstructionSwitchBranchList do
@@ -273,9 +273,9 @@ final class @templateStringInstructionSwitchForGeneration : @templateStringInstr
   override proc templateCodeGeneration (@string inTargetVarCppName,
                                         @string inColumnVarCppName,
                                         ?!@string ioGeneratedCode,
-                                        ?!@stringset ioInclusionSet,
+                                        ?!@StringSet ioInclusionSet,
                                         ?!@u32 ioTemporaryVariableIndex,
-                                        ?!@stringset ioUnusedVariableCppNameSet,
+                                        ?!@StringSet ioUnusedVariableCppNameSet,
                                         ?!@bool ioUseColumnMarker) {
   //--- Expression
     self.mSwitchExpression.generateExpression (

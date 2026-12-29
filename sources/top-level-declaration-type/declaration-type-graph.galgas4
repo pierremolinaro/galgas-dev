@@ -336,7 +336,7 @@ final class @graphDeclarationAST : @semanticDeclarationAST {
       !arg1TypeName: "[lstring]",
       !arg1Name: "inStartNodeLStringList",
       !arg2Selector: "",
-      !arg2TypeName: "stringset",
+      !arg2TypeName: "StringSet",
       !arg2Name: "inNodesToExclude",
       !returnedTypeName: self.mGraphTypeName.string,
       !hasCompilerArgument: true // has compiler argument
@@ -347,7 +347,7 @@ final class @graphDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap,
       !getterName: "accessibleNodesFrom",
       !arg1Selector: "", !arg1TypeName: "[lstring]", !arg1Name: "inStartNodeStringList",
-      !arg2Selector: "", !arg2TypeName: "stringset", !arg2Name: "inNodesToExclude",
+      !arg2Selector: "", !arg2TypeName: "StringSet", !arg2Name: "inNodesToExclude",
       !returnedTypeName: "[lstring]",
       !hasCompilerArgument: true // has compiler argument
     )
@@ -519,7 +519,7 @@ final class @graphDeclarationAST : @semanticDeclarationAST {
     let lstringArrayTypeEntry = ioTypeMap.typeMapEntryForLKey (makeArrayTypeLName ("lstring".nowhere))
     let stringArrayTypeEntry = ioTypeMap.typeMapEntryForLKey (makeArrayTypeLName ("string".nowhere))
   //--- Analyze insert methods
-    let @stringset reservedModifierNames = ["noteNode", "addArc"]
+    let @StringSet reservedModifierNames = ["noteNode", "addArc"]
     for insertSetter in self.mInsertModifierList do
       if reservedModifierNames.contains (insertSetter.mInsertModifierName.string) then
         error insertSetter.mInsertModifierName
@@ -556,7 +556,7 @@ final class @graphDeclarationForGeneration : @semanticTypeForGeneration {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendDeclaration1 (?!@stringset ioInclusionSet,
+  override proc appendDeclaration1 (?!@StringSet ioInclusionSet,
                                     !@string outHeader) {
     let selfTypeDefinition = self.mSelfTypeEntry.definition
     self.mAssociatedArrayTypeEntry.addHeaderFileName1 (!?ioInclusionSet)
@@ -590,7 +590,7 @@ final class @graphDeclarationForGeneration : @semanticTypeForGeneration {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc appendSpecificImplementation (let @unifiedTypeMap _inTypeMap,
-                                              ?!@stringset ioInclusionSet,
+                                              ?!@StringSet ioInclusionSet,
                                               !@string outImplementation) {
     self.mSelfTypeEntry.addHeaderFileName (!?ioInclusionSet)
     self.mAssociatedArrayTypeEntry.addHeaderFileName (!?ioInclusionSet)
@@ -692,7 +692,7 @@ class GGS_#(!type_identifier)# final {
 
   protected: void subGraph (GGS_#(!type_identifier)# & outResultingGraph,
                             const class GGS_#(!lstring_array_type.identifierRepresentation)# & inStartNodes,
-                            const class GGS_stringset & inNodesToExclude,
+                            const class GGS_StringSet & inNodesToExclude,
                             Compiler * inCompiler
                             COMMA_LOCATION_ARGS) const ;
 
@@ -872,7 +872,7 @@ class SharedGraph_#(!type_identifier)# : public SharedObject {
 
   public: void subGraph (GGS_#(!type_identifier)# & outResultingGraph,
                          const GGS_#(!lstring_array_type.identifierRepresentation)# & inStartNodes,
-                         const GGS_stringset & inNodesToExclude,
+                         const GGS_StringSet & inNodesToExclude,
                          Compiler * inCompiler
                          COMMA_LOCATION_ARGS) const ;
 
@@ -1285,7 +1285,7 @@ GGS_#(!associated_array_type.identifierRepresentation)# GGS_#(!type_identifier)#
 
 void SharedGraph_#(!type_identifier)#::subGraph (GGS_#(!type_identifier)# & outResultingGraph,
                             const GGS_#(!lstring_array_type.identifierRepresentation)# & inStartNodes,
-                            const GGS_stringset & inNodesToExclude,
+                            const GGS_StringSet & inNodesToExclude,
                             Compiler * inCompiler
                             COMMA_LOCATION_ARGS) const {
 //--- Build start node set
@@ -1310,7 +1310,7 @@ void SharedGraph_#(!type_identifier)#::subGraph (GGS_#(!type_identifier)# & outR
   }
 //--- Build node to exclude set
   UInt32Set nodesToExcludeSet ;
-  UpEnumerator_stringset enumerator2 (inNodesToExclude) ;
+  UpEnumerator_StringSet enumerator2 (inNodesToExclude) ;
   while (enumerator2.hasCurrentObject ()) {
     const GraphNode_#(!type_identifier)# * nodePtr = findNode (enumerator2.current_key (THERE).stringValue(), root()) ;
     if (nullptr == nodePtr) {
@@ -1365,7 +1365,7 @@ void SharedGraph_#(!type_identifier)#::subGraph (GGS_#(!type_identifier)# & outR
 
 void GGS_#(!type_identifier)#::subGraph (GGS_#(!type_identifier)# & outResultingGraph,
                                 const GGS_#(!lstring_array_type.identifierRepresentation)# & inStartNodes,
-                                const GGS_stringset & inNodesToExclude,
+                                const GGS_StringSet & inNodesToExclude,
                                 Compiler * inCompiler
                                 COMMA_LOCATION_ARGS) const {
   if (isValid () && inStartNodes.isValid () && inNodesToExclude.isValid ()) {
@@ -2241,7 +2241,7 @@ void GGS_#(!type_identifier)#::method_nodesWithNoPredecessor (#(?^)#GGS_#(!assoc
 //--------------------------------------------------------------------------------------------------
 
 GGS_#(!type_identifier)# GGS_#(!type_identifier)#::getter_subgraphFromNodes (#(?^)#const GGS_#(!lstring_array_type.identifierRepresentation)# & inStartKeyList,
-                                        #(!^)#const GGS_stringset & inKeysToExclude,
+                                        #(!^)#const GGS_StringSet & inKeysToExclude,
                                         #(!^)#Compiler * inCompiler
                                         #(!^)#COMMA_LOCATION_ARGS) const {
   GGS_#(!type_identifier)# result ;
@@ -2262,7 +2262,7 @@ GGS_#(!associated_array_type.identifierRepresentation)# GGS_#(!type_identifier)#
 //--------------------------------------------------------------------------------------------------
 
 GGS_#(!lstring_array_type.identifierRepresentation)# GGS_#(!type_identifier)#::getter_accessibleNodesFrom (#(?^)#const GGS_#(!lstring_array_type.identifierRepresentation)# & inStartKeyList,
-                                        #(!^)#const GGS_stringset & inNodesToExclude,
+                                        #(!^)#const GGS_StringSet & inNodesToExclude,
                                         #(!^)#Compiler * inCompiler
                                         #(!^)#COMMA_LOCATION_ARGS) const {
   GGS_#(!lstring_array_type.identifierRepresentation)# result ;
