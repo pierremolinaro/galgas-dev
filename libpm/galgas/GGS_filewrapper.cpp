@@ -294,10 +294,10 @@ GGS_string GGS_filewrapper::getter_textFileContentsAtPath (const GGS_string & in
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_data GGS_filewrapper::getter_binaryFileContentsAtPath (const GGS_string & inPath,
+GGS_Data GGS_filewrapper::getter_binaryFileContentsAtPath (const GGS_string & inPath,
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) const {
-  GGS_data result ;
+  GGS_Data result ;
   if (isValid () && inPath.isValid ()) {
     const GGS_string path = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;
     if (path.isValid ()) {
@@ -314,7 +314,7 @@ GGS_data GGS_filewrapper::getter_binaryFileContentsAtPath (const GGS_string & in
         const uint32_t sourceLength = file->mFileLength ;
         U8Data data ;
         data.appendDataFromPointer (sourcePtr, (int32_t) sourceLength) ;
-        result = GGS_data (data) ;
+        result = GGS_Data (data) ;
       }
     }
   }

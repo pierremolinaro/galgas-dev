@@ -1717,11 +1717,11 @@ class GGS_char final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   Phase 1: @data enumerator
+//   Phase 1: @Data enumerator
 //--------------------------------------------------------------------------------------------------
 
-class UpEnumerator_data final {
-  public: UpEnumerator_data (const class GGS_data & inEnumeratedObject) ;
+class UpEnumerator_Data final {
+  public: UpEnumerator_Data (const class GGS_Data & inEnumeratedObject) ;
 
   public: bool hasCurrentObject (void) const { return mIndex < mArray.count () ; }
 
@@ -1735,15 +1735,15 @@ class UpEnumerator_data final {
   private: int32_t mIndex ;
 
 //--- No copy
-  private: UpEnumerator_data (const UpEnumerator_data &) = delete ;
-  private: UpEnumerator_data & operator = (const UpEnumerator_data &) = delete ;
+  private: UpEnumerator_Data (const UpEnumerator_Data &) = delete ;
+  private: UpEnumerator_Data & operator = (const UpEnumerator_Data &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator_data final {
+class DownEnumerator_Data final {
 
-  public: DownEnumerator_data (const class GGS_data & inEnumeratedObject) ;
+  public: DownEnumerator_Data (const class GGS_Data & inEnumeratedObject) ;
 
   public: bool hasCurrentObject (void) const { return mIndex >= 0 ; }
 
@@ -1757,19 +1757,19 @@ class DownEnumerator_data final {
   private: int32_t mIndex ;
 
 //--- No copy
-  private: DownEnumerator_data (const DownEnumerator_data &) = delete ;
-  private: DownEnumerator_data & operator = (const DownEnumerator_data &) = delete ;
+  private: DownEnumerator_Data (const DownEnumerator_Data &) = delete ;
+  private: DownEnumerator_Data & operator = (const DownEnumerator_Data &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   @data type
+//   @Data type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_data final {
+class GGS_Data final {
 
 //--------------------------------- Friends
-  friend class UpEnumerator_data ;
-  friend class DownEnumerator_data ;
+  friend class UpEnumerator_Data ;
+  friend class DownEnumerator_Data ;
 
 //--------------------------------- Private data members
   private: bool mIsValid ;
@@ -1781,16 +1781,16 @@ class GGS_data final {
   public: inline U8Data dataValue (void) const { return mData ; }
 
 //--------------------------------- Default constructor
-  public: GGS_data (void) ;
+  public: GGS_Data (void) ;
 
 //--------------------------------- Native constructor
-  public: GGS_data (const U8Data & inData) ;
+  public: GGS_Data (const U8Data & inData) ;
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_data init (LOCATION_ARGS) ;
+  public: static GGS_Data init (LOCATION_ARGS) ;
 
-  public: static GGS_data init_21_contentsAtPath (const class GGS_string & inOperand0,
+  public: static GGS_Data init_21_contentsAtPath (const class GGS_string & inOperand0,
                                                   Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) ;
 
@@ -1798,10 +1798,10 @@ class GGS_data final {
   public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_data & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_Data & inOperand) const ;
 
 //--------------------------------- Setters
-  public: void setter_appendData (class GGS_data constinArgument0
+  public: void setter_appendData (class GGS_Data constinArgument0
                                   COMMA_LOCATION_ARGS) ;
 
   public: void setter_appendU_31__36_BE (class GGS_u_31__36_ constinArgument0,
@@ -2050,7 +2050,7 @@ class GGS_filewrapper final {
 
   public: class GGS__5B_string_5D_ getter_allTextFilePaths (LOCATION_ARGS) const ;
 
-  public: class GGS_data getter_binaryFileContentsAtPath (const class GGS_string & constinOperand0,
+  public: class GGS_Data getter_binaryFileContentsAtPath (const class GGS_string & constinOperand0,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) const ;
 

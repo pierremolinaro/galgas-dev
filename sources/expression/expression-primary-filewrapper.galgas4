@@ -121,7 +121,7 @@ final class @filewrapperInExpressionAST : @semanticExpressionAST {
     outExpression = @filewrapperStaticPathInExpressionForGeneration (
       if isTextFile
         then inAnalysisContext.predefinedTypes.mStringType
-        else ioTypeMap.typeMapEntryForLKey ("data".here)
+        else ioTypeMap.typeMapEntryForLKey ("Data".here)
        end,
       self.mFilewrapperName.location,
       fileWrapperType,

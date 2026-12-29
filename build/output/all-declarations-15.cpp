@@ -366,7 +366,7 @@ void cPtr_filewrapperInExpressionAST::method_analyzeSemanticExpression (const GG
   if (GalgasBool::boolTrue == test_28) {
     temp_27 = constinArgument_inAnalysisContext.readProperty_predefinedTypes ().readProperty_mStringType () ;
   }else if (GalgasBool::boolFalse == test_28) {
-    temp_27 = extensionGetter_typeMapEntryForLKey (ioArgument_ioTypeMap, GGS_string ("data").getter_here (inCompiler COMMA_SOURCE_FILE ("expression-primary-filewrapper.galgas4", 124)), inCompiler COMMA_SOURCE_FILE ("expression-primary-filewrapper.galgas4", 124)) ;
+    temp_27 = extensionGetter_typeMapEntryForLKey (ioArgument_ioTypeMap, GGS_string ("Data").getter_here (inCompiler COMMA_SOURCE_FILE ("expression-primary-filewrapper.galgas4", 124)), inCompiler COMMA_SOURCE_FILE ("expression-primary-filewrapper.galgas4", 124)) ;
   }
   const GGS_filewrapperInExpressionAST temp_29 = this ;
   const GGS_filewrapperInExpressionAST temp_30 = this ;

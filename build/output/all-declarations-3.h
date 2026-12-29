@@ -9360,15 +9360,15 @@ class cPtr_boolTypeDeclarationAST : public cPtr_semanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @dataTypeDeclarationAST reference class
+// Phase 1: @DataTypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_dataTypeDeclarationAST : public GGS_semanticDeclarationAST {
+class GGS_DataTypeDeclarationAST : public GGS_semanticDeclarationAST {
 //--------------------------------- Default constructor
-  public: GGS_dataTypeDeclarationAST (void) ;
+  public: GGS_DataTypeDeclarationAST (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_dataTypeDeclarationAST (const class cPtr_dataTypeDeclarationAST * inSourcePtr) ;
+  public: GGS_DataTypeDeclarationAST (const class cPtr_DataTypeDeclarationAST * inSourcePtr) ;
 
 //--------------------------------- Property access
 
@@ -9376,12 +9376,12 @@ class GGS_dataTypeDeclarationAST : public GGS_semanticDeclarationAST {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_dataTypeDeclarationAST init_21_isPredefined (const class GGS_bool & inOperand0,
+  public: static GGS_DataTypeDeclarationAST init_21_isPredefined (const class GGS_bool & inOperand0,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_dataTypeDeclarationAST & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_DataTypeDeclarationAST & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -9398,13 +9398,13 @@ class GGS_dataTypeDeclarationAST : public GGS_semanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @dataTypeDeclarationAST class
+// Phase 2: pointer class for @DataTypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_dataTypeDeclarationAST : public cPtr_semanticDeclarationAST {
+class cPtr_DataTypeDeclarationAST : public cPtr_semanticDeclarationAST {
 
 //--------------------------------- Initializers
-  public: void dataTypeDeclarationAST_init_21_isPredefined (const class GGS_bool & inOperand0,
+  public: void DataTypeDeclarationAST_init_21_isPredefined (const class GGS_bool & inOperand0,
                                                             Compiler * inCompiler) ;
 
 
@@ -9450,10 +9450,10 @@ class cPtr_dataTypeDeclarationAST : public cPtr_semanticDeclarationAST {
 
 
 //--- Default constructor
-  public: cPtr_dataTypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_DataTypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_dataTypeDeclarationAST (const GGS_bool & in_isPredefined,
+  public: cPtr_DataTypeDeclarationAST (const GGS_bool & in_isPredefined,
                                        Compiler * inCompiler
                                        COMMA_LOCATION_ARGS) ;
 
@@ -9461,7 +9461,7 @@ class cPtr_dataTypeDeclarationAST : public cPtr_semanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@dataTypeDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@DataTypeDeclarationAST" ; }
 
 
 

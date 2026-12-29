@@ -9,38 +9,38 @@
 #include "BinaryFileWrite.h"
 
 //--------------------------------------------------------------------------------------------------
-//   GGS_data
+//   GGS_Data
 //--------------------------------------------------------------------------------------------------
 
-GGS_data::GGS_data (void) :
+GGS_Data::GGS_Data (void) :
 mIsValid (false),
 mData () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_data::GGS_data (const U8Data & inData) :
+GGS_Data::GGS_Data (const U8Data & inData) :
 mIsValid (true),
 mData (inData) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_data GGS_data::init (UNUSED_LOCATION_ARGS) {
-  return GGS_data (U8Data ()) ;
+GGS_Data GGS_Data::init (UNUSED_LOCATION_ARGS) {
+  return GGS_Data (U8Data ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_data GGS_data::init_21_contentsAtPath (const GGS_string & inFilePath,
+GGS_Data GGS_Data::init_21_contentsAtPath (const GGS_string & inFilePath,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) {
-  GGS_data result ;
+  GGS_Data result ;
   if (inFilePath.isValid ()) {
     U8Data binaryData ;
     const bool ok = FileManager::binaryDataWithContentOfFile (inFilePath.stringValue (), binaryData) ;
     if (ok) {
-      result = GGS_data (binaryData) ;
+      result = GGS_Data (binaryData) ;
     }else{
       String s = "cannot read binary file at path '" ;
       s.appendString (inFilePath.stringValue ()) ;
@@ -53,7 +53,7 @@ GGS_data GGS_data::init_21_contentsAtPath (const GGS_string & inFilePath,
 
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_data::objectCompare (const GGS_data & inOperand) const {
+ComparisonResult GGS_Data::objectCompare (const GGS_Data & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {
     const int32_t r = mData.compareWithData (inOperand.mData) ;
@@ -70,7 +70,7 @@ ComparisonResult GGS_data::objectCompare (const GGS_data & inOperand) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_data::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_string GGS_Data::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (isValid ()) {
     s.appendSigned (mData.count ()) ;
@@ -86,7 +86,7 @@ GGS_string GGS_data::getter_description (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_data::getter_count (UNUSED_LOCATION_ARGS) const {
+GGS_u_33__32_ GGS_Data::getter_count (UNUSED_LOCATION_ARGS) const {
   GGS_u_33__32_ result ;
   if (isValid ()) {
     result = GGS_u_33__32_ (uint32_t (mData.count ())) ;
@@ -96,7 +96,7 @@ GGS_u_33__32_ GGS_data::getter_count (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_data::getter_cStringRepresentation (UNUSED_LOCATION_ARGS) const {
+GGS_string GGS_Data::getter_cStringRepresentation (UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   if (isValid ()) {
     String s ;
@@ -115,7 +115,7 @@ GGS_string GGS_data::getter_cStringRepresentation (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_data::setter_appendU_38_ (GGS_u_38_ inByte,
+void GGS_Data::setter_appendU_38_ (GGS_u_38_ inByte,
                                    Compiler *
                                    COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid () && inByte.isValid ()) {
@@ -125,7 +125,7 @@ void GGS_data::setter_appendU_38_ (GGS_u_38_ inByte,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_data::setter_appendU_31__36_BE (GGS_u_31__36_ inArgument0,
+void GGS_Data::setter_appendU_31__36_BE (GGS_u_31__36_ inArgument0,
                                          Compiler *
                                          COMMA_UNUSED_LOCATION_ARGS) {
   if (inArgument0.isValid ()) {
@@ -137,7 +137,7 @@ void GGS_data::setter_appendU_31__36_BE (GGS_u_31__36_ inArgument0,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_data::setter_appendU_31__36_LE (GGS_u_31__36_ inArgument0,
+void GGS_Data::setter_appendU_31__36_LE (GGS_u_31__36_ inArgument0,
                                          Compiler *
                                          COMMA_UNUSED_LOCATION_ARGS) {
   if (inArgument0.isValid ()) {
@@ -149,7 +149,7 @@ void GGS_data::setter_appendU_31__36_LE (GGS_u_31__36_ inArgument0,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_data::setter_appendUIntBE (GGS_u_33__32_ inArgument0
+void GGS_Data::setter_appendUIntBE (GGS_u_33__32_ inArgument0
                                     COMMA_UNUSED_LOCATION_ARGS) {
   if (inArgument0.isValid ()) {
     const uint32_t value = inArgument0.u32 () ;
@@ -162,7 +162,7 @@ void GGS_data::setter_appendUIntBE (GGS_u_33__32_ inArgument0
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_data::setter_appendUIntLE (GGS_u_33__32_ inArgument0
+void GGS_Data::setter_appendUIntLE (GGS_u_33__32_ inArgument0
                                     COMMA_UNUSED_LOCATION_ARGS) {
   if (inArgument0.isValid ()) {
     const uint32_t value = inArgument0.u32 () ;
@@ -175,7 +175,7 @@ void GGS_data::setter_appendUIntLE (GGS_u_33__32_ inArgument0
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_data::setter_appendUTF_38_String (GGS_string inString
+void GGS_Data::setter_appendUTF_38_String (GGS_string inString
                                            COMMA_UNUSED_LOCATION_ARGS) {
   if (inString.isValid ()) {
     const String s = inString.stringValue () ;
@@ -193,7 +193,7 @@ void GGS_data::setter_appendUTF_38_String (GGS_string inString
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_data::setter_appendData (GGS_data inData
+void GGS_Data::setter_appendData (GGS_Data inData
                                   COMMA_UNUSED_LOCATION_ARGS) {
   if (inData.isValid ()) {
     mData.appendData (inData.mData) ;
@@ -202,7 +202,7 @@ void GGS_data::setter_appendData (GGS_data inData
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_data::method_writeToFileWhenDifferentContents (GGS_string inFilePath,
+void GGS_Data::method_writeToFileWhenDifferentContents (GGS_string inFilePath,
                                                         GGS_bool & outFileWritten,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) const {
@@ -252,7 +252,7 @@ void GGS_data::method_writeToFileWhenDifferentContents (GGS_string inFilePath,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_data::method_writeToFile (GGS_string inFilePath,
+void GGS_Data::method_writeToFile (GGS_string inFilePath,
                                    Compiler * inCompiler
                                    COMMA_LOCATION_ARGS) const {
   if (inFilePath.isValid ()) {
@@ -293,7 +293,7 @@ void GGS_data::method_writeToFile (GGS_string inFilePath,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_data::method_writeToExecutableFile (GGS_string inFilePath,
+void GGS_Data::method_writeToExecutableFile (GGS_string inFilePath,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const {
   if (inFilePath.isValid ()) {
@@ -345,27 +345,27 @@ void GGS_data::method_writeToExecutableFile (GGS_string inFilePath,
 
 //--------------------------------------------------------------------------------------------------
 
-UpEnumerator_data::UpEnumerator_data (const GGS_data & inOperand) :
+UpEnumerator_Data::UpEnumerator_Data (const GGS_Data & inOperand) :
 mArray (inOperand.isValid () ? inOperand.mData : U8Data ()),
 mIndex (0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_38_ UpEnumerator_data::current (LOCATION_ARGS) const {
+GGS_u_38_ UpEnumerator_Data::current (LOCATION_ARGS) const {
   return GGS_u_38_ (mArray (mIndex COMMA_THERE)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-DownEnumerator_data::DownEnumerator_data (const GGS_data & inOperand) :
+DownEnumerator_Data::DownEnumerator_Data (const GGS_Data & inOperand) :
 mArray (inOperand.isValid () ? inOperand.mData : U8Data ()),
 mIndex (inOperand.isValid () ? (inOperand.mData.count () - 1) : -1) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_38_ DownEnumerator_data::current (LOCATION_ARGS) const {
+GGS_u_38_ DownEnumerator_Data::current (LOCATION_ARGS) const {
   return GGS_u_38_ (mArray (mIndex COMMA_THERE)) ;
 }
 
