@@ -3,18 +3,18 @@
 //   Function extensionMethodAsFunctionImplementation
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_extensionMethodAsFunctionImplementation (const GGS_string & constinArgument_TYPE_5F_NAME,
-                                                             const GGS_string & constinArgument_METHOD_5F_NAME,
-                                                             const GGS_string & constinArgument_METHOD_5F_IMPLEMENTATION,
+GGS_string function_extensionMethodAsFunctionImplementation (const GGS_string & constinArgument_type_5F_name,
+                                                             const GGS_string & constinArgument_method_5F_name,
+                                                             const GGS_string & constinArgument_method_5F_implementation,
                                                              Compiler * inCompiler
                                                              COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//   Extension proc @") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString (".") ;
-  str0.plusAssignOperation (constinArgument_METHOD_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_method_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\n") ;
-  str0.plusAssignOperation (constinArgument_METHOD_5F_IMPLEMENTATION, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_method_5F_implementation, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n") ;
   result = str0 ;
 //---
@@ -1685,68 +1685,68 @@ void cPtr_arrayTypeForGeneration::method_appendSpecificImplementation (const GGS
 //   Function arrayTypeHeader1
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_arrayTypeHeader_31_ (const GGS_string & constinArgument_TYPE_5F_NAME,
-                                         const GGS_string & constinArgument_TYPE_5F_IDENTIFIER,
-                                         const GGS_string & constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER,
+GGS_string function_arrayTypeHeader_31_ (const GGS_string & constinArgument_type_5F_name,
+                                         const GGS_string & constinArgument_type_5F_identifier,
+                                         const GGS_string & constinArgument_element_5F_type_5F_identifier,
                                          Compiler * inCompiler
                                          COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//") ;
-  str0.plusAssignOperation (GGS_string (" Phase 1: ").add_operation (constinArgument_TYPE_5F_NAME, inCompiler COMMA_SOURCE_FILE ("declaration-type-array.galgas4", 376)).add_operation (GGS_string (" array"), inCompiler COMMA_SOURCE_FILE ("declaration-type-array.galgas4", 376)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (GGS_string (" Phase 1: ").add_operation (constinArgument_type_5F_name, inCompiler COMMA_SOURCE_FILE ("declaration-type-array.galgas4", 376)).add_operation (GGS_string (" array"), inCompiler COMMA_SOURCE_FILE ("declaration-type-array.galgas4", 376)), inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\nclass DownEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" final {\n//--- Constructor\n  public: DownEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (const class GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inOperand) ;\n\n//--- No copy\n  private: DownEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (const DownEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" &) = delete ;\n  private: DownEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & operator = (const DownEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" &) = delete ;\n\n//---\n  public: inline bool hasCurrentObject (void) const { return mCurrent >= 0 ; }\n\n//---\n  public: inline void gotoNextObject (void) { mCurrent -= 1 ; }\n  public: inline int32_t index (void) { return mCurrent ; }\n\n//--- Current element access\n  public: class GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" current (LOCATION_ARGS) const ;\n\n//---- Properties\n  private: const GenericArray <GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("> mSharedArray ;\n  private: int32_t mCurrent ;\n} ;\n\n//--------------------------------------------------------------------------------------------------\n\nclass UpEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" final {\n//--- Constructor\n  public: UpEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (const class GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inOperand) ;\n\n//--- No copy\n  private: UpEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (const UpEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" &) = delete ;\n  private: UpEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & operator = (const UpEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" &) = delete ;\n\n//---\n  public: inline bool hasCurrentObject (void) const { return mCurrent < mSharedArray.count () ; }\n\n//---\n  public: inline void gotoNextObject (void) { mCurrent += 1 ; }\n\n//---\n  public: inline void rewind (void) { mCurrent = 0 ; }\n  public: inline int32_t index (void) { return mCurrent ; }\n\n//--- Current element access\n  public: class GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" current (LOCATION_ARGS) const ;\n\n//---- Properties\n  private: const GenericArray <GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("> mSharedArray ;\n  private: int32_t mCurrent ;\n} ;\n\n//--------------------------------------------------------------------------------------------------\n\nclass GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" final {\n//--------------------------------- Private property\n  private: GenericArray <GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("> mSharedArray ;\n  private: bool mIsValid ;\n\n//--------------------------------- Default constructor\n  public: GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (void) ;\n\n//--------------------------------- Handle copy\n  public: GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inSource) ;\n  public: GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & operator = (const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inSource) ;\n\n//--------------------------------- Friends\n friend class UpEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" ;\n friend class DownEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" ;\n\n//--------------------------------- Direct access\n  public: void removeAll (void) ;\n  public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }\n\n//--- Methods that every type should implement\n  public: bool isValid (void) const { return mIsValid ; }\n\n  public: void drop (void) ;\n\n") ;
   result = str0 ;
 //---
@@ -1758,99 +1758,99 @@ GGS_string function_arrayTypeHeader_31_ (const GGS_string & constinArgument_TYPE
 //   Function arrayTypeSpecificImplementation
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_arrayTypeSpecificImplementation (const GGS_string & constinArgument_TYPE_5F_IDENTIFIER,
-                                                     const GGS_string & constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER,
-                                                     const GGS_bool & constinArgument_GENERATE_5F_COMPARISON,
+GGS_string function_arrayTypeSpecificImplementation (const GGS_string & constinArgument_type_5F_identifier,
+                                                     const GGS_string & constinArgument_element_5F_type_5F_identifier,
+                                                     const GGS_bool & constinArgument_generate_5F_comparison,
                                                      Compiler * inCompiler
                                                      COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   uint32_t column0 = 0 ; 
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//") ;
-  str0.plusAssignOperation (GGS_string ("Class for element of '@").add_operation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_SOURCE_FILE ("declaration-type-array.galgas4", 467)).add_operation (GGS_string ("' array"), inCompiler COMMA_SOURCE_FILE ("declaration-type-array.galgas4", 467)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (GGS_string ("Class for element of '@").add_operation (constinArgument_type_5F_identifier, inCompiler COMMA_SOURCE_FILE ("declaration-type-array.galgas4", 467)).add_operation (GGS_string ("' array"), inCompiler COMMA_SOURCE_FILE ("declaration-type-array.galgas4", 467)), inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (void) :\nmSharedArray (),\nmIsValid (false) {\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inSource) :\nmSharedArray (inSource.mSharedArray),\nmIsValid (inSource.mIsValid) {\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::operator = (const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inSource)  {\n  mSharedArray = inSource.mSharedArray ;\n  mIsValid = inSource.mIsValid ;\n  return *this ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::init (UNUSED_LOCATION_ARGS) {\n  GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" result ;\n  result.mIsValid = true ;\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::drop (void) {\n  mSharedArray.removeAll () ;\n  mIsValid = false ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::removeAll (void) {\n  mSharedArray.removeAll () ;\n  mIsValid = true ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::plusPlusAssignOperation (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inValue\n      ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_UNUSED_LOCATION_ARGS) {\n  if (isValid ()) {\n    mSharedArray.appendObject (inValue) ;\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_string GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::getter_description (UNUSED_LOCATION_ARGS) const {\n  String s ;\n  if (!isValid ()) {\n    s = \"<not built>\" ;\n  }else{\n    const int32_t n = mSharedArray.count () ;\n    s.appendSigned (n) ;\n    s.appendCString (\" element\") ;\n    if (n > 1) {\n      s.appendCString (\"s\") ;\n    }\n  }\n  return GGS_string (s) ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_u_33__32_ GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::getter_count (UNUSED_LOCATION_ARGS) const {\n  GGS_u_33__32_ result ;\n  if (isValid ()) {\n    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::add_operation (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inOperand,\n      ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("Compiler * /* inCompiler */\n      ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_UNUSED_LOCATION_ARGS) const {\n  GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" result ;\n  if (isValid () && inOperand.isValid ()) {\n    result = *this ;\n    result.mSharedArray.appendDataFromPointer (\n      inOperand.mSharedArray.unsafeArrayPointer (),\n      inOperand.mSharedArray.count ()\n    ) ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::plusAssignOperation (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" inOperand,\n            ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("Compiler * /* inCompiler */\n            ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_UNUSED_LOCATION_ARGS) {\n  if (isValid () && inOperand.isValid ()) {\n    mSharedArray.appendDataFromPointer (\n      inOperand.mSharedArray.unsafeArrayPointer (),\n      inOperand.mSharedArray.count ()\n    ) ;\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::setter_append (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" inValue,\n      ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("Compiler * /* inCompiler */\n      ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_UNUSED_LOCATION_ARGS) {\n  if (isValid ()) {\n    mSharedArray.appendObject (inValue) ;\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::setter_removeAll (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("Compiler * /* inCompiler */\n                                               ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_UNUSED_LOCATION_ARGS) {\n  removeAll () ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::setter_insert (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" inValue,\n      ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("const GGS_u_33__32_ inInsertionIndex,\n      ") ;
@@ -1858,11 +1858,11 @@ GGS_string function_arrayTypeSpecificImplementation (const GGS_string & constinA
   str0.appendCString ("Compiler * inCompiler\n      ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_LOCATION_ARGS) {\n  if (isValid () && inInsertionIndex.isValid ()) {\n    const int32_t idx = int32_t (inInsertionIndex.u32 ()) ;\n    if (idx > mSharedArray.count ()) {\n      String errorMessage = \"'insert' setter call with index \" ;\n      errorMessage.appendSigned (idx) ;\n      errorMessage.appendCString (\" too large (array size is\") ;\n      errorMessage.appendSigned (mSharedArray.count ()) ;\n      errorMessage.appendCString (\")\") ;\n      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;\n    }else{\n      mSharedArray.insertObjectAtIndex (inValue, idx COMMA_THERE) ;\n    }\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::setter_remove (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & outValue,\n      ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("const GGS_u_33__32_ inRemoveIndex,\n      ") ;
@@ -1870,29 +1870,29 @@ GGS_string function_arrayTypeSpecificImplementation (const GGS_string & constinA
   str0.appendCString ("Compiler * inCompiler\n      ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_LOCATION_ARGS) {\n  outValue.drop () ;\n  if (isValid () && inRemoveIndex.isValid ()) {\n    const int32_t idx = int32_t (inRemoveIndex.u32 ()) ;\n    if (idx >= mSharedArray.count ()) {\n      String errorMessage = \"'remove' setter call with index \" ;\n      errorMessage.appendSigned (idx) ;\n      errorMessage.appendCString (\" too large (array size is\") ;\n      errorMessage.appendSigned (mSharedArray.count ()) ;\n      errorMessage.appendCString (\")\") ;\n      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;\n    }else{\n      outValue = mSharedArray (idx COMMA_THERE) ;\n      mSharedArray.removeObjectAtIndex (idx COMMA_THERE) ;\n    }\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::setter_removeFirst (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & outValue,\n      ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("Compiler * inCompiler\n      ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_LOCATION_ARGS) {\n  if (!isValid ()) {\n    outValue.drop () ;\n  }else if (count () == 0) {\n    const String errorMessage = \"'removeFirst' setter call on an empty array\" ;\n    inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;\n    outValue.drop () ;\n  }else{\n    outValue = mSharedArray (0 COMMA_THERE) ;\n    mSharedArray.removeObjectAtIndex (0 COMMA_THERE) ;\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::setter_removeLast (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & outValue,\n      ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("Compiler * inCompiler\n      ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_LOCATION_ARGS) {\n  if (!isValid ()) {\n    outValue.drop () ;\n  }else if (count () == 0) {\n    const String errorMessage = \"'removeLast' setter call on an empty array\" ;\n    inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;\n    outValue.drop () ;\n  }else{\n    outValue = mSharedArray (mSharedArray.count () - 1 COMMA_THERE) ;\n    mSharedArray.removeLastObject (THERE) ;\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::getter_removingFirst (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const GGS_u_33__32_ & inCount,\n        ") ;
@@ -1900,15 +1900,15 @@ GGS_string function_arrayTypeSpecificImplementation (const GGS_string & constinA
   str0.appendCString ("Compiler * inCompiler\n        ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_LOCATION_ARGS) const {\n  GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" result ;\n  if (isValid () && inCount.isValid ()) {\n    const int32_t n = int32_t (inCount.u32 ()) ;\n    const int32_t arrayLength = int32_t (count ()) ;\n    if (n == 0) {\n      result = *this ;\n    }else if (n < arrayLength) {\n      result = GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::init (THERE) ;\n      result.mSharedArray = mSharedArray.subList (n, arrayLength - 1) ;\n    }else if (n == int32_t (count ())) {\n      result = GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::init (THERE) ;\n    }else{\n      String errorMessage ;\n      errorMessage.appendCString (\"'removingFirst' getter call with argument \") ;\n      errorMessage.appendSigned (n) ;\n      errorMessage.appendCString (\" too large (array size is\") ;\n      errorMessage.appendSigned (arrayLength) ;\n      errorMessage.appendCString (\")\") ;\n      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;\n    }\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::getter_removingLast (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const GGS_u_33__32_ & inCount,\n        ") ;
@@ -1916,15 +1916,15 @@ GGS_string function_arrayTypeSpecificImplementation (const GGS_string & constinA
   str0.appendCString ("Compiler * inCompiler\n        ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_LOCATION_ARGS) const {\n  GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" result ;\n  if (isValid () && inCount.isValid ()) {\n    const int32_t n = int32_t (inCount.u32 ()) ;\n    const int32_t arrayLength = int32_t (count ()) ;\n    if (n == 0) {\n      result = *this ;\n    }else if (n < arrayLength) {\n      result = GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::init (THERE) ;\n      result.mSharedArray = mSharedArray.subList (0, arrayLength - n - 1) ;\n    }else if (n == arrayLength) {\n      result = GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::init (THERE) ;\n    }else{\n      String errorMessage ;\n      errorMessage.appendCString (\"'removingLast' getter call with argument \") ;\n      errorMessage.appendSigned (n) ;\n      errorMessage.appendCString (\" too large (array size is\") ;\n      errorMessage.appendSigned (mSharedArray.count ()) ;\n      errorMessage.appendCString (\")\") ;\n      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;\n    }\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::getter_sublist (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const GGS_u_33__32_ & inStartIndex,\n        ") ;
@@ -1934,35 +1934,35 @@ GGS_string function_arrayTypeSpecificImplementation (const GGS_string & constinA
   str0.appendCString ("Compiler * inCompiler\n        ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_LOCATION_ARGS) const {\n  GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" result ;\n  if (isValid () && inStartIndex.isValid () && inLength.isValid ()) {\n    const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;\n    const int32_t length = int32_t (inLength.u32 ()) ;\n    if ((startIndex == 0) && (length == 0) && (count () == 0)) {\n      result = GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::init (THERE) ;\n    }else if (startIndex >= int32_t (count ())) {\n      String errorMessage ;\n      errorMessage.appendCString (\"'sublist' getter call with start index \") ;\n      errorMessage.appendSigned (startIndex) ;\n      errorMessage.appendCString (\" too large (array size is\") ;\n      errorMessage.appendSigned (mSharedArray.count ()) ;\n      errorMessage.appendCString (\")\") ;\n      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;\n    }else{\n      const int32_t lastIndex = startIndex + length - 1 ;\n      if (lastIndex >= int32_t (count ())) {\n        String errorMessage ;\n        errorMessage.appendCString (\"'sublist' getter call with last index \") ;\n        errorMessage.appendSigned (lastIndex) ;\n        errorMessage.appendCString (\" too large (array size is\") ;\n        errorMessage.appendSigned (mSharedArray.count ()) ;\n        errorMessage.appendCString (\")\") ;\n        inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;\n      }else{\n        result = GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::init (THERE) ;\n        result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;\n      }\n    }\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::getter_first (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("Compiler * inCompiler\n                                               ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_LOCATION_ARGS) const {\n  GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" result ;\n  if (!isValid ()) {\n  }else if (mSharedArray.count () == 0) {\n    const String errorMessage = \"'first' getter call on an empty array'\" ;\n    inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;\n  }else{\n    result = mSharedArray (0 COMMA_THERE) ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::getter_last (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("Compiler * inCompiler\n                                               ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_LOCATION_ARGS) const {\n  GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" result ;\n  if (!isValid ()) {\n  }else if (mSharedArray.count () == 0) {\n    const String errorMessage = \"'last' getter call on an empty array'\" ;\n    inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;\n  }else{\n    result = mSharedArray.lastObject (THERE) ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::readSubscript__3F_ (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const GGS_u_33__32_ & inIndex,\n      ") ;
@@ -1970,15 +1970,15 @@ GGS_string function_arrayTypeSpecificImplementation (const GGS_string & constinA
   str0.appendCString ("Compiler * inCompiler\n      ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_LOCATION_ARGS) const {\n  GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" result ;\n  if (isValid () && inIndex.isValid ()) {\n    const uint32_t idx = inIndex.u32 () ;\n    if (idx < uint32_t (mSharedArray.count ())) {\n      result = mSharedArray (int32_t (idx) COMMA_HERE) ;\n    }else{\n      String errorMessage = \"read subscript call with index \" ;\n      errorMessage.appendUnsigned (idx) ;\n      errorMessage.appendCString (\") too large (array size is\") ;\n      errorMessage.appendSigned (mSharedArray.count ()) ;\n      errorMessage.appendCString (\")\") ;\n      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;\n    }\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::writeSubscript__3F_ (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const GGS_u_33__32_ inIndex,\n      ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" inValue,\n      ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("Compiler * inCompiler\n      ") ;
@@ -1986,45 +1986,45 @@ GGS_string function_arrayTypeSpecificImplementation (const GGS_string & constinA
   str0.appendCString ("COMMA_LOCATION_ARGS) {\n  if (isValid () && inIndex.isValid ()) {\n    const int32_t idx = int32_t (inIndex.u32 ()) ;\n    if (idx >= mSharedArray.count ()) {\n      String errorMessage = \"write subscript call with index \" ;\n      errorMessage.appendSigned (idx) ;\n      errorMessage.appendCString (\" too large (array size is\") ;\n      errorMessage.appendSigned (mSharedArray.count ()) ;\n      errorMessage.appendCString (\")\") ;\n      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;\n    }else{\n      mSharedArray (idx COMMA_THERE) = inValue ;\n    }\n  }\n}\n\n") ;
   GalgasBool test_1 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_1) {
-    test_1 = constinArgument_GENERATE_5F_COMPARISON.boolEnum () ;
+    test_1 = constinArgument_generate_5F_comparison.boolEnum () ;
     if (GalgasBool::boolTrue == test_1) {
     str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\nComparisonResult GGS_") ;
-    str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString ("::objectCompare (const GGS_") ;
-    str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString (" & inOperand) const {\n  ComparisonResult result = ComparisonResult::invalid ;\n  if (isValid () && inOperand.isValid ()) {\n    if (count () < inOperand.count ()) {\n      result = ComparisonResult::firstOperandLowerThanSecond ;\n    }else if (count () > inOperand.count ()) {\n      result = ComparisonResult::firstOperandGreaterThanSecond ;\n    }else{\n      result = ComparisonResult::operandEqual ;\n      for (uint32_t i = 0 ; (i < count ()) && (result == ComparisonResult::operandEqual) ; i++) {\n        const GGS_") ;
-    str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString (" left = mSharedArray (int32_t (i) COMMA_HERE) ;\n        const GGS_") ;
-    str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString (" right = inOperand.mSharedArray (int32_t (i) COMMA_HERE) ;\n        result = left.objectCompare (right) ;\n      }\n    }\n  }\n  return result ;\n}\n\n") ;
     }
   }
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n// Down Enumerator for @") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\nDownEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::DownEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inOperand) :\nmSharedArray (inOperand.mSharedArray),\nmCurrent (inOperand.mSharedArray.count () - 1) {\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" DownEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::current (LOCATION_ARGS) const {\n  return mSharedArray (mCurrent COMMA_THERE) ;\n}\n\n//--------------------------------------------------------------------------------------------------\n// Up Enumerator for @") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\nUpEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::UpEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inOperand) :\nmSharedArray (inOperand.mSharedArray),\nmCurrent (0) {\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" UpEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::current (LOCATION_ARGS) const {\n  return mSharedArray (mCurrent COMMA_THERE) ;\n}\n\n") ;
   result = str0 ;
 //---
@@ -2384,52 +2384,52 @@ void cPtr_dictionaryTypeForGeneration::method_appendSpecificImplementation (cons
 //   Function dictTypeHeader1
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_dictTypeHeader_31_ (const GGS_string & constinArgument_TYPE_5F_IDENTIFIER,
-                                        const GGS__5B_enumerationDescriptor_5D_ & constinArgument_ENUMERATION_5F_DESCRIPTOR_5F_LIST,
-                                        const GGS_string & constinArgument_KEY_5F_TYPE_5F_IDENTIFIER,
-                                        const GGS_string & constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER,
+GGS_string function_dictTypeHeader_31_ (const GGS_string & constinArgument_type_5F_identifier,
+                                        const GGS__5B_enumerationDescriptor_5D_ & constinArgument_enumeration_5F_descriptor_5F_list,
+                                        const GGS_string & constinArgument_key_5F_type_5F_identifier,
+                                        const GGS_string & constinArgument_element_5F_type_5F_identifier,
                                         Compiler * inCompiler
                                         COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   uint32_t column0 = 0 ; 
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//") ;
-  str0.plusAssignOperation (GGS_string (" Phase 1: @").add_operation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_SOURCE_FILE ("declaration-type-dictionary.galgas4", 368)).add_operation (GGS_string (" dictionary"), inCompiler COMMA_SOURCE_FILE ("declaration-type-dictionary.galgas4", 368)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (GGS_string (" Phase 1: @").add_operation (constinArgument_type_5F_identifier, inCompiler COMMA_SOURCE_FILE ("declaration-type-dictionary.galgas4", 368)).add_operation (GGS_string (" dictionary"), inCompiler COMMA_SOURCE_FILE ("declaration-type-dictionary.galgas4", 368)), inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\nclass Node_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" final {\n  public : GGS_") ;
-  str0.plusAssignOperation (constinArgument_KEY_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_key_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" mProperty_key ;\n  public : GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" mProperty_value ;\n\n  public: Node_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (void) :\n  mProperty_key (),\n  mProperty_value () {\n  }\n\n  public: Node_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (constinArgument_KEY_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_key_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inKey,\n                                       ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inValue) :\n  mProperty_key (inKey),\n  mProperty_value (inValue) {\n  }\n\n  public: Node_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const Node_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inSource) :\n  mProperty_key (inSource.mProperty_key),\n  mProperty_value (inSource.mProperty_value) {\n  }\n\n  public: Node_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & operator = (const Node_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inSource) {\n    mProperty_key = inSource.mProperty_key ;\n    mProperty_value = inSource.mProperty_value ;\n    return *this ;\n  }\n\n} ;\n\n//--------------------------------------------------------------------------------------------------\n\nclass DownEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" final {\n  public: DownEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (const class GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inOperand) ;\n\n  public: inline bool hasCurrentObject (void) const { return mIndex >= 0 ; }\n\n  public: inline void gotoNextObject (void) { mIndex -= 1 ; }\n\n") ;
-  UpEnumerator__5B_enumerationDescriptor_5D_ enumerator_17629 (constinArgument_ENUMERATION_5F_DESCRIPTOR_5F_LIST) ;
+  UpEnumerator__5B_enumerationDescriptor_5D_ enumerator_17629 (constinArgument_enumeration_5F_descriptor_5F_list) ;
   while (enumerator_17629.hasCurrentObject ()) {
   str0.appendCString ("  public: class GGS_") ;
   str0.plusAssignOperation (extensionGetter_identifierRepresentation (enumerator_17629.current (HERE).readProperty_mEnumeratedType (), inCompiler COMMA_SOURCE_FILE ("declaration-type-dictionary.galgas4", 410)), inCompiler COMMA_HERE) ;
@@ -2439,23 +2439,23 @@ GGS_string function_dictTypeHeader_31_ (const GGS_string & constinArgument_TYPE_
     enumerator_17629.gotoNextObject () ;
   }
   str0.appendCString ("\n//--- Private properties\n  private: GenericArray <SharedGenericPtrWithValueSemantics <Node_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (">> mArray ;\n  private: int32_t mIndex ;\n\n//--- No copy\n  private: DownEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (const DownEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" &) = delete ;\n  private: DownEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & operator = (const DownEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" &) = delete ;\n} ;\n\n//--------------------------------------------------------------------------------------------------\n\nclass UpEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" final {\n  public: UpEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (const class GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inOperand)  ;\n\n  public: inline bool hasCurrentObject (void) const { return mIndex < mArray.count () ; }\n\n  public: inline void gotoNextObject (void) { mIndex += 1 ; }\n\n") ;
-  UpEnumerator__5B_enumerationDescriptor_5D_ enumerator_18652 (constinArgument_ENUMERATION_5F_DESCRIPTOR_5F_LIST) ;
+  UpEnumerator__5B_enumerationDescriptor_5D_ enumerator_18652 (constinArgument_enumeration_5F_descriptor_5F_list) ;
   while (enumerator_18652.hasCurrentObject ()) {
   str0.appendCString ("  public: class GGS_") ;
   str0.plusAssignOperation (extensionGetter_identifierRepresentation (enumerator_18652.current (HERE).readProperty_mEnumeratedType (), inCompiler COMMA_SOURCE_FILE ("declaration-type-dictionary.galgas4", 435)), inCompiler COMMA_HERE) ;
@@ -2465,25 +2465,25 @@ GGS_string function_dictTypeHeader_31_ (const GGS_string & constinArgument_TYPE_
     enumerator_18652.gotoNextObject () ;
   }
   str0.appendCString ("//--- Private properties\n  private: GenericArray <SharedGenericPtrWithValueSemantics <Node_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (">> mArray ;\n  private: int32_t mIndex ;\n\n//--- No copy\n  private: UpEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (const UpEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" &) = delete ;\n  private: UpEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & operator = (const UpEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" &) = delete ;\n} ;\n\n//--------------------------------------------------------------------------------------------------\n\nclass GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" final : public GenericDictionary <GGS_") ;
-  str0.plusAssignOperation (constinArgument_KEY_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_key_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (", Node_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("> {\n\n//--------------------------------- Virtual destructor\n  public: virtual ~ GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (void) = default ;\n\n//--------------------------------- Build\n  protected: static GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" buildEmptyDictionary (LOCATION_ARGS) ;\n\n") ;
   result = str0 ;
 //---
@@ -2495,157 +2495,157 @@ GGS_string function_dictTypeHeader_31_ (const GGS_string & constinArgument_TYPE_
 //   Function dictTypeSpecificImplementation
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_dictTypeSpecificImplementation (const GGS_string & constinArgument_TYPE_5F_IDENTIFIER,
-                                                    const GGS__5B_enumerationDescriptor_5D_ & constinArgument_ENUMERATION_5F_DESCRIPTOR_5F_LIST,
-                                                    const GGS_string & constinArgument_KEY_5F_TYPE_5F_IDENTIFIER,
-                                                    const GGS_string & constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER,
-                                                    const GGS_string & constinArgument_OPTIONAL_5F_ELEMENT_5F_TYPE_5F_IDENTIFIER,
+GGS_string function_dictTypeSpecificImplementation (const GGS_string & constinArgument_type_5F_identifier,
+                                                    const GGS__5B_enumerationDescriptor_5D_ & constinArgument_enumeration_5F_descriptor_5F_list,
+                                                    const GGS_string & constinArgument_key_5F_type_5F_identifier,
+                                                    const GGS_string & constinArgument_element_5F_type_5F_identifier,
+                                                    const GGS_string & constinArgument_optional_5F_element_5F_type_5F_identifier,
                                                     Compiler * inCompiler
                                                     COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   uint32_t column0 = 0 ; 
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::buildEmptyDictionary (LOCATION_ARGS) {\n  GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" result ;\n  result.build (THERE) ;\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::init (Compiler * COMMA_LOCATION_ARGS) {\n  return GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::buildEmptyDictionary (THERE) ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_string GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::getter_description (UNUSED_LOCATION_ARGS) const {\n  String s ;\n  if (!isValid ()) {\n    s = \"<not built>\" ;\n  }else{\n    const int32_t n = count () ;\n    s.appendSigned (n) ;\n    s.appendCString (\" element\") ;\n    if (n > 1) {\n      s.appendCString (\"s\") ;\n    }\n  }\n  return GGS_string (s) ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_u_33__32_ GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::getter_count (UNUSED_LOCATION_ARGS) const {\n  GGS_u_33__32_ result ;\n  if (isValid ()) {\n    result = GGS_u_33__32_ (uint32_t (count ())) ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_OPTIONAL_5F_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_optional_5F_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::readSubscript__3F_ (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (constinArgument_KEY_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_key_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inKey,\n                    ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("Compiler * /* inCompiler */\n                    ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_UNUSED_LOCATION_ARGS) const {\n  GGS_") ;
-  str0.plusAssignOperation (constinArgument_OPTIONAL_5F_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_optional_5F_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" result ;\n  if (isValid () && inKey.isValid ()) {\n    const SharedGenericPtrWithValueSemantics <Node_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("> object = infoForKey (inKey) ;\n    if (object.isNotNil ()) {\n      result = GGS_") ;
-  str0.plusAssignOperation (constinArgument_OPTIONAL_5F_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_optional_5F_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (object->mProperty_value) ;\n    }else{\n      result = GGS_") ;
-  str0.plusAssignOperation (constinArgument_OPTIONAL_5F_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_optional_5F_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::init_nil () ;\n    }\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::readSubscript__3F__3F_default (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (constinArgument_KEY_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_key_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inKey,\n                    ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inDefaultValue,\n                    ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("Compiler * /* inCompiler */\n                    ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_UNUSED_LOCATION_ARGS) const {\n  GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" result ;\n  if (isValid () && inKey.isValid ()) {\n    const SharedGenericPtrWithValueSemantics <Node_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("> object = infoForKey (inKey) ;\n    if (object.isNotNil ()) {\n      result = GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (object->mProperty_value) ;\n    }else{\n      result = inDefaultValue ;\n    }\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::readSubscript__3F_unwrap (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (constinArgument_KEY_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_key_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inKey,\n       ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("Compiler * inCompiler\n       ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_LOCATION_ARGS) const {\n  GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" result ;\n  if (isValid () && inKey.isValid ()) {\n    const SharedGenericPtrWithValueSemantics <Node_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("> object = infoForKey (inKey) ;\n    if (object.isNil ()) {\n    //--- Build error message\n     const String message = \"unknown dictionary key\" ;\n//      String message = \"dictionary does not contains the '\" ;\n//      message.appendString (inKey.stringValue ()) ;\n//      message.appendString (\"' key\") ;\n    //--- Emit error message\n      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;\n    }else{\n      result = object->mProperty_value ;\n    }\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::writeSubscript__3F_ (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (constinArgument_KEY_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_key_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" inKey") ;
   str0.appendCString (",\n") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" inValue,\n     ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("Compiler *\n     ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_LOCATION_ARGS) {\n  if (isValid () && inKey.isValid ()) {\n    const Node_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" object (inKey, inValue) ;\n    insertOrReplace (inKey, object COMMA_THERE) ;\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::writeSubscript__3F_unique (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (constinArgument_KEY_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_key_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" inKey,\n     ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" inValue,\n     ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("Compiler * inCompiler\n     ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_LOCATION_ARGS) {\n  if (isValid () && inKey.isValid ()) {\n    const Node_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" object (inKey, inValue) ;\n    const bool overwrite = insertOrReplace (inKey, object COMMA_THERE) ;\n    if (overwrite) {\n    //--- Build error message\n     const String message = \"dictionary key overwrite\" ;\n//     String message = \"dictionary '\" ;\n//     message.appendString (inKey.stringValue ()) ;\n//     message.appendString (\"' key overwrite\") ;\n    //--- Emit error message\n      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;\n    }\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_bool GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::getter_contains (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (constinArgument_KEY_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_key_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inKey\n           ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_UNUSED_LOCATION_ARGS) const {\n  GGS_bool result ;\n  if (isValid () && inKey.isValid ()) {\n    result = GGS_bool (hasKey (inKey)) ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::setter_remove (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("GGS_") ;
-  str0.plusAssignOperation (constinArgument_KEY_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_key_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" inKey,\n        ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("Compiler * inCompiler\n        ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_LOCATION_ARGS) {\n  if (isValid () && inKey.isValid ()) {\n    const SharedGenericPtrWithValueSemantics <Node_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("> removedObject\n                    = removeAndReturnRemovedInfo (inKey COMMA_THERE) ;\n    if (removedObject.isNil ()) { // Not found\n    //--- Build error message\n      const String message = \"cannot remove in dict: the key does not exist\" ;\n    //--- Emit error message\n      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;\n    }\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n// Up Enumerator for @") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\nUpEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::UpEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inOperand) :\nmArray (inOperand.sortedInfoArray ()),\nmIndex (0) {\n}\n\n") ;
-  UpEnumerator__5B_enumerationDescriptor_5D_ enumerator_26971 (constinArgument_ENUMERATION_5F_DESCRIPTOR_5F_LIST) ;
+  UpEnumerator__5B_enumerationDescriptor_5D_ enumerator_26971 (constinArgument_enumeration_5F_descriptor_5F_list) ;
   while (enumerator_26971.hasCurrentObject ()) {
   str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
   str0.plusAssignOperation (extensionGetter_identifierRepresentation (enumerator_26971.current (HERE).readProperty_mEnumeratedType (), inCompiler COMMA_SOURCE_FILE ("declaration-type-dictionary.galgas4", 641)), inCompiler COMMA_HERE) ;
   str0.appendCString (" UpEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::current_") ;
   str0.plusAssignOperation (enumerator_26971.current (HERE).readProperty_mEnumerationName ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-dictionary.galgas4", 641)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (UNUSED_LOCATION_ARGS) const {\n  return mArray (mIndex COMMA_HERE)->mProperty_") ;
@@ -2654,20 +2654,20 @@ GGS_string function_dictTypeSpecificImplementation (const GGS_string & constinAr
     enumerator_26971.gotoNextObject () ;
   }
   str0.appendCString ("//--------------------------------------------------------------------------------------------------\n// Down Enumerator for @") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\nDownEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::DownEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inOperand) :\nmArray (inOperand.sortedInfoArray ()),\nmIndex () {\n  mIndex = mArray.count () - 1 ;\n}\n\n") ;
-  UpEnumerator__5B_enumerationDescriptor_5D_ enumerator_27877 (constinArgument_ENUMERATION_5F_DESCRIPTOR_5F_LIST) ;
+  UpEnumerator__5B_enumerationDescriptor_5D_ enumerator_27877 (constinArgument_enumeration_5F_descriptor_5F_list) ;
   while (enumerator_27877.hasCurrentObject ()) {
   str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
   str0.plusAssignOperation (extensionGetter_identifierRepresentation (enumerator_27877.current (HERE).readProperty_mEnumeratedType (), inCompiler COMMA_SOURCE_FILE ("declaration-type-dictionary.galgas4", 660)), inCompiler COMMA_HERE) ;
   str0.appendCString (" DownEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::current_") ;
   str0.plusAssignOperation (enumerator_27877.current (HERE).readProperty_mEnumerationName ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-dictionary.galgas4", 660)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (UNUSED_LOCATION_ARGS) const {\n  return mArray (mIndex COMMA_HERE)->mProperty_") ;
@@ -3111,19 +3111,19 @@ void cPtr_structTypeForGeneration::method_appendSpecificImplementation (const GG
 //   Function structTypeHeader1
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_structTypeHeader_31_ (const GGS_string & constinArgument_TYPE_5F_NAME,
-                                          const GGS_string & constinArgument_TYPE_5F_IDENTIFIER,
-                                          const GGS__5B_typedProperty_5D_ & constinArgument_PROPERTY_5F_LIST,
+GGS_string function_structTypeHeader_31_ (const GGS_string & constinArgument_type_5F_name,
+                                          const GGS_string & constinArgument_type_5F_identifier,
+                                          const GGS__5B_typedProperty_5D_ & constinArgument_property_5F_list,
                                           Compiler * inCompiler
                                           COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   uint32_t column0 = 0 ; 
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//") ;
-  str0.plusAssignOperation (GGS_string (" Phase 1: @").add_operation (constinArgument_TYPE_5F_NAME, inCompiler COMMA_SOURCE_FILE ("declaration-type-struct.galgas4", 424)).add_operation (GGS_string (" struct"), inCompiler COMMA_SOURCE_FILE ("declaration-type-struct.galgas4", 424)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (GGS_string (" Phase 1: @").add_operation (constinArgument_type_5F_name, inCompiler COMMA_SOURCE_FILE ("declaration-type-struct.galgas4", 424)).add_operation (GGS_string (" struct"), inCompiler COMMA_SOURCE_FILE ("declaration-type-struct.galgas4", 424)), inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\nclass GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" final {\n//--------------------------------- Properties\n") ;
-  UpEnumerator__5B_typedProperty_5D_ enumerator_17429 (constinArgument_PROPERTY_5F_LIST) ;
+  UpEnumerator__5B_typedProperty_5D_ enumerator_17429 (constinArgument_property_5F_list) ;
   while (enumerator_17429.hasCurrentObject ()) {
   str0.appendCString ("  public: GGS_") ;
   str0.plusAssignOperation (extensionGetter_identifierRepresentation (enumerator_17429.current (HERE).readProperty_typeEntry (), inCompiler COMMA_SOURCE_FILE ("declaration-type-struct.galgas4", 431)), inCompiler COMMA_HERE) ;
@@ -3142,9 +3142,9 @@ GGS_string function_structTypeHeader_31_ (const GGS_string & constinArgument_TYP
     enumerator_17429.gotoNextObject () ;
   }
   str0.appendCString ("//--------------------------------- Accessors\n  public: bool isValid (void) const ;\n  public: void drop (void) ;\n\n//--------------------------------- Default constructor\n  public: GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (void) ;\n\n//--------------------------------- Property setters\n") ;
-  UpEnumerator__5B_typedProperty_5D_ enumerator_18126 (constinArgument_PROPERTY_5F_LIST) ;
+  UpEnumerator__5B_typedProperty_5D_ enumerator_18126 (constinArgument_property_5F_list) ;
   while (enumerator_18126.hasCurrentObject ()) {
   str0.appendCString ("  public: inline void setter_set") ;
   str0.plusAssignOperation (enumerator_18126.current (HERE).readProperty_name ().readProperty_string ().getter_capitalizingFirstCharacter (SOURCE_FILE ("declaration-type-struct.galgas4", 446)).getter_identifierRepresentation (SOURCE_FILE ("declaration-type-struct.galgas4", 446)), inCompiler COMMA_HERE) ;
@@ -3158,10 +3158,10 @@ GGS_string function_structTypeHeader_31_ (const GGS_string & constinArgument_TYP
     enumerator_18126.gotoNextObject () ;
   }
   str0.appendCString ("//--------------------------------- Set initialized properties\n  private: void setInitializedProperties (Compiler * inCompiler) ;\n\n//--------------------------------- Native constructor\n  public: GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (") ;
   column0 = str0.currentColumn () ;
-  UpEnumerator__5B_typedProperty_5D_ enumerator_18709 (constinArgument_PROPERTY_5F_LIST) ;
+  UpEnumerator__5B_typedProperty_5D_ enumerator_18709 (constinArgument_property_5F_list) ;
   while (enumerator_18709.hasCurrentObject ()) {
   str0.appendCString ("const GGS_") ;
   str0.plusAssignOperation (extensionGetter_identifierRepresentation (enumerator_18709.current (HERE).readProperty_typeEntry (), inCompiler COMMA_SOURCE_FILE ("declaration-type-struct.galgas4", 455)), inCompiler COMMA_HERE) ;
@@ -3174,13 +3174,13 @@ GGS_string function_structTypeHeader_31_ (const GGS_string & constinArgument_TYP
     }
   }
   str0.appendCString (") ;\n\n//--------------------------------- Copy constructor\n  public: GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inSource) ;\n\n//--------------------------------- Assignment operator\n  public: GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & operator = (const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inSource) ;\n\n") ;
   result = str0 ;
 //---
@@ -3192,24 +3192,24 @@ GGS_string function_structTypeHeader_31_ (const GGS_string & constinArgument_TYP
 //   Function structTypeSpecificImplementation
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_structTypeSpecificImplementation (const GGS_string & constinArgument_TYPE_5F_NAME,
-                                                      const GGS_string & constinArgument_TYPE_5F_IDENTIFIER,
-                                                      const GGS__5B_typedProperty_5D_ & constinArgument_PROPERTY_5F_LIST,
-                                                      const GGS__5B_typedProperty_5D_ & constinArgument_INITIALIZER_5F_ARGUMENT_5F_LIST,
-                                                      const GGS_string & constinArgument_CONSTRUCTOR_5F_INITIALIZATION_5F_CODE,
-                                                      const GGS_bool & constinArgument_CONSTRUCTOR_5F_NEEDS_5F_COMPILER_5F_VAR,
-                                                      const GGS_bool & constinArgument_GENERATE_5F_SYNTHETIZED_5F_INITIALIZER,
-                                                      const GGS_bool & constinArgument_GENERATE_5F_COMPARISON,
+GGS_string function_structTypeSpecificImplementation (const GGS_string & constinArgument_type_5F_name,
+                                                      const GGS_string & constinArgument_type_5F_identifier,
+                                                      const GGS__5B_typedProperty_5D_ & constinArgument_property_5F_list,
+                                                      const GGS__5B_typedProperty_5D_ & constinArgument_initializer_5F_argument_5F_list,
+                                                      const GGS_string & constinArgument_constructor_5F_initialization_5F_code,
+                                                      const GGS_bool & constinArgument_constructor_5F_needs_5F_compiler_5F_var,
+                                                      const GGS_bool & constinArgument_generate_5F_synthetized_5F_initializer,
+                                                      const GGS_bool & constinArgument_generate_5F_comparison,
                                                       Compiler * inCompiler
                                                       COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   uint32_t column0 = 0 ; 
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (void) :\n") ;
-  UpEnumerator__5B_typedProperty_5D_ enumerator_20126 (constinArgument_PROPERTY_5F_LIST) ;
+  UpEnumerator__5B_typedProperty_5D_ enumerator_20126 (constinArgument_property_5F_list) ;
   while (enumerator_20126.hasCurrentObject ()) {
   str0.appendCString ("mProperty_") ;
   str0.plusAssignOperation (enumerator_20126.current (HERE).readProperty_name ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-struct.galgas4", 484)), inCompiler COMMA_HERE) ;
@@ -3220,13 +3220,13 @@ GGS_string function_structTypeSpecificImplementation (const GGS_string & constin
     }
   }
   str0.appendCString (" {\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inSource) :\n") ;
-  UpEnumerator__5B_typedProperty_5D_ enumerator_20460 (constinArgument_PROPERTY_5F_LIST) ;
+  UpEnumerator__5B_typedProperty_5D_ enumerator_20460 (constinArgument_property_5F_list) ;
   while (enumerator_20460.hasCurrentObject ()) {
   str0.appendCString ("mProperty_") ;
   str0.plusAssignOperation (enumerator_20460.current (HERE).readProperty_name ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-struct.galgas4", 494)), inCompiler COMMA_HERE) ;
@@ -3239,13 +3239,13 @@ GGS_string function_structTypeSpecificImplementation (const GGS_string & constin
     }
   }
   str0.appendCString (" {\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::operator = (const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inSource) {\n") ;
-  UpEnumerator__5B_typedProperty_5D_ enumerator_20877 (constinArgument_PROPERTY_5F_LIST) ;
+  UpEnumerator__5B_typedProperty_5D_ enumerator_20877 (constinArgument_property_5F_list) ;
   while (enumerator_20877.hasCurrentObject ()) {
   str0.appendCString ("  mProperty_") ;
   str0.plusAssignOperation (enumerator_20877.current (HERE).readProperty_name ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-struct.galgas4", 505)), inCompiler COMMA_HERE) ;
@@ -3257,17 +3257,17 @@ GGS_string function_structTypeSpecificImplementation (const GGS_string & constin
   str0.appendCString ("  return *this ;\n}\n\n") ;
   GalgasBool test_1 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_1) {
-    test_1 = constinArgument_GENERATE_5F_SYNTHETIZED_5F_INITIALIZER.boolEnum () ;
+    test_1 = constinArgument_generate_5F_synthetized_5F_initializer.boolEnum () ;
     if (GalgasBool::boolTrue == test_1) {
     str0.appendCString ("//---Synthetized initializer -----------------------------------------------------------------------\n\nGGS_") ;
-    str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString (" GGS_") ;
-    str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString ("::") ;
-    str0.plusAssignOperation (extensionGetter_initializerSignature (constinArgument_INITIALIZER_5F_ARGUMENT_5F_LIST, inCompiler COMMA_SOURCE_FILE ("declaration-type-struct.galgas4", 514)).getter_identifierRepresentation (SOURCE_FILE ("declaration-type-struct.galgas4", 514)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (extensionGetter_initializerSignature (constinArgument_initializer_5F_argument_5F_list, inCompiler COMMA_SOURCE_FILE ("declaration-type-struct.galgas4", 514)).getter_identifierRepresentation (SOURCE_FILE ("declaration-type-struct.galgas4", 514)), inCompiler COMMA_HERE) ;
     str0.appendCString (" (") ;
     column0 = str0.currentColumn () ;
-    UpEnumerator__5B_typedProperty_5D_ enumerator_21365 (constinArgument_INITIALIZER_5F_ARGUMENT_5F_LIST) ;
+    UpEnumerator__5B_typedProperty_5D_ enumerator_21365 (constinArgument_initializer_5F_argument_5F_list) ;
     while (enumerator_21365.hasCurrentObject ()) {
     str0.appendCString ("const GGS_") ;
     str0.plusAssignOperation (extensionGetter_identifierRepresentation (enumerator_21365.current (HERE).readProperty_typeEntry (), inCompiler COMMA_SOURCE_FILE ("declaration-type-struct.galgas4", 516)), inCompiler COMMA_HERE) ;
@@ -3280,9 +3280,9 @@ GGS_string function_structTypeSpecificImplementation (const GGS_string & constin
     str0.appendCString ("Compiler * inCompiler\n          ") ;
     str0.appendSpacesUntilColumn (column0) ;
     str0.appendCString ("COMMA_UNUSED_LOCATION_ARGS) {\n  GGS_") ;
-    str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString (" result ;\n  result.setInitializedProperties (inCompiler) ;\n") ;
-    UpEnumerator__5B_typedProperty_5D_ enumerator_21714 (constinArgument_INITIALIZER_5F_ARGUMENT_5F_LIST) ;
+    UpEnumerator__5B_typedProperty_5D_ enumerator_21714 (constinArgument_initializer_5F_argument_5F_list) ;
     while (enumerator_21714.hasCurrentObject ()) {
     str0.appendCString ("  result.mProperty_") ;
     str0.plusAssignOperation (enumerator_21714.current (HERE).readProperty_name ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-struct.galgas4", 524)), inCompiler COMMA_HERE) ;
@@ -3295,11 +3295,11 @@ GGS_string function_structTypeSpecificImplementation (const GGS_string & constin
     }
   }
   str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::setInitializedProperties (") ;
   GalgasBool test_2 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_2) {
-    test_2 = constinArgument_CONSTRUCTOR_5F_NEEDS_5F_COMPILER_5F_VAR.boolEnum () ;
+    test_2 = constinArgument_constructor_5F_needs_5F_compiler_5F_var.boolEnum () ;
     if (GalgasBool::boolTrue == test_2) {
     str0.appendCString ("Compiler * inCompiler") ;
     }
@@ -3308,14 +3308,14 @@ GGS_string function_structTypeSpecificImplementation (const GGS_string & constin
   str0.appendCString ("Compiler * /* inCompiler */") ;
   }
   str0.appendCString (") {\n") ;
-  str0.plusAssignOperation (constinArgument_CONSTRUCTOR_5F_INITIALIZATION_5F_CODE, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_constructor_5F_initialization_5F_code, inCompiler COMMA_HERE) ;
   str0.appendCString ("}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (") ;
   column0 = str0.currentColumn () ;
-  UpEnumerator__5B_typedProperty_5D_ enumerator_22409 (constinArgument_PROPERTY_5F_LIST) ;
+  UpEnumerator__5B_typedProperty_5D_ enumerator_22409 (constinArgument_property_5F_list) ;
   GGS_u_33__32_ index_22393 (uint32_t (0)) ;
   while (enumerator_22409.hasCurrentObject ()) {
   str0.appendCString ("const GGS_") ;
@@ -3330,7 +3330,7 @@ GGS_string function_structTypeSpecificImplementation (const GGS_string & constin
     index_22393.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("declaration-type-struct.galgas4", 544)) ;
   }
   str0.appendCString (") :\n") ;
-  UpEnumerator__5B_typedProperty_5D_ enumerator_22569 (constinArgument_PROPERTY_5F_LIST) ;
+  UpEnumerator__5B_typedProperty_5D_ enumerator_22569 (constinArgument_property_5F_list) ;
   GGS_u_33__32_ index_22553 (uint32_t (0)) ;
   while (enumerator_22569.hasCurrentObject ()) {
   str0.appendCString ("mProperty_") ;
@@ -3347,14 +3347,14 @@ GGS_string function_structTypeSpecificImplementation (const GGS_string & constin
   str0.appendCString (" {\n}\n\n") ;
   GalgasBool test_3 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_3) {
-    test_3 = constinArgument_GENERATE_5F_COMPARISON.boolEnum () ;
+    test_3 = constinArgument_generate_5F_comparison.boolEnum () ;
     if (GalgasBool::boolTrue == test_3) {
     str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\nComparisonResult GGS_") ;
-    str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString ("::objectCompare (const GGS_") ;
-    str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString (" & inOperand) const {\n   ComparisonResult result = ComparisonResult::operandEqual ;\n") ;
-    UpEnumerator__5B_typedProperty_5D_ enumerator_23039 (constinArgument_PROPERTY_5F_LIST) ;
+    UpEnumerator__5B_typedProperty_5D_ enumerator_23039 (constinArgument_property_5F_list) ;
     while (enumerator_23039.hasCurrentObject ()) {
     str0.appendCString ("  if (result == ComparisonResult::operandEqual) {\n") ;
     str0.appendCString ("    result = mProperty_") ;
@@ -3369,9 +3369,9 @@ GGS_string function_structTypeSpecificImplementation (const GGS_string & constin
     }
   }
   str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\nbool GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::isValid (void) const {\n  return ") ;
-  UpEnumerator__5B_typedProperty_5D_ enumerator_23519 (constinArgument_PROPERTY_5F_LIST) ;
+  UpEnumerator__5B_typedProperty_5D_ enumerator_23519 (constinArgument_property_5F_list) ;
   while (enumerator_23519.hasCurrentObject ()) {
   str0.appendCString ("mProperty_") ;
   str0.plusAssignOperation (enumerator_23519.current (HERE).readProperty_name ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-struct.galgas4", 572)), inCompiler COMMA_HERE) ;
@@ -3382,9 +3382,9 @@ GGS_string function_structTypeSpecificImplementation (const GGS_string & constin
     }
   }
   str0.appendCString (" ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::drop (void) {\n") ;
-  UpEnumerator__5B_typedProperty_5D_ enumerator_23824 (constinArgument_PROPERTY_5F_LIST) ;
+  UpEnumerator__5B_typedProperty_5D_ enumerator_23824 (constinArgument_property_5F_list) ;
   while (enumerator_23824.hasCurrentObject ()) {
   str0.appendCString ("  mProperty_") ;
   str0.plusAssignOperation (enumerator_23824.current (HERE).readProperty_name ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-struct.galgas4", 582)), inCompiler COMMA_HERE) ;
@@ -3392,9 +3392,9 @@ GGS_string function_structTypeSpecificImplementation (const GGS_string & constin
     enumerator_23824.gotoNextObject () ;
   }
   str0.appendCString ("}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_string GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::getter_description (UNUSED_LOCATION_ARGS) const {\n  String s ;\n  if (!isValid ()) {\n    s = \"<not built>\" ;\n  }else{\n    s = \"@") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("\" ;\n  }\n  return GGS_string (s) ;\n}\n\n") ;
   result = str0 ;
 //---
@@ -3880,19 +3880,19 @@ void cPtr_enumTypeForGeneration::method_appendSpecificImplementation (const GGS_
 //   Function enumTypeHeader1NoAssociatedValues
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_enumTypeHeader_31_NoAssociatedValues (const GGS_string & constinArgument_TYPE_5F_IDENTIFIER,
-                                                          const GGS__5B_enumConstantForGeneration_5D_ & constinArgument_CONSTANT_5F_LIST,
+GGS_string function_enumTypeHeader_31_NoAssociatedValues (const GGS_string & constinArgument_type_5F_identifier,
+                                                          const GGS__5B_enumConstantForGeneration_5D_ & constinArgument_constant_5F_list,
                                                           Compiler * inCompiler
                                                           COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//   enum @") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (no associated value)\n//--------------------------------------------------------------------------------------------------\n\nclass GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" final {\n//--------------------------------- Default constructor\n  public: GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (void) ;\n\n//--------------------------------- Enumeration\n  public: enum class Enumeration : uint32_t {\n    invalid = 0") ;
-  UpEnumerator__5B_enumConstantForGeneration_5D_ enumerator_21278 (constinArgument_CONSTANT_5F_LIST) ;
+  UpEnumerator__5B_enumConstantForGeneration_5D_ enumerator_21278 (constinArgument_constant_5F_list) ;
   GGS_u_33__32_ index_21267 (uint32_t (0)) ;
   while (enumerator_21278.hasCurrentObject ()) {
   str0.appendCString (",\n    enum_") ;
@@ -3913,61 +3913,61 @@ GGS_string function_enumTypeHeader_31_NoAssociatedValues (const GGS_string & con
 //   Function enumTypeSpecificImplementationNoAssociatedValues
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_enumTypeSpecificImplementationNoAssociatedValues (const GGS_string & constinArgument_TYPE_5F_NAME,
-                                                                      const GGS_string & constinArgument_TYPE_5F_IDENTIFIER,
-                                                                      const GGS__5B_enumConstantForGeneration_5D_ & constinArgument_CONSTANT_5F_LIST,
-                                                                      const GGS_bool & constinArgument_GENERATE_5F_COMPARISON,
+GGS_string function_enumTypeSpecificImplementationNoAssociatedValues (const GGS_string & constinArgument_type_5F_name,
+                                                                      const GGS_string & constinArgument_type_5F_identifier,
+                                                                      const GGS__5B_enumConstantForGeneration_5D_ & constinArgument_constant_5F_list,
+                                                                      const GGS_bool & constinArgument_generate_5F_comparison,
                                                                       Compiler * inCompiler
                                                                       COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//  Enum @") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString (" (no associated value)\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (void) :\nmEnumerationValue (Enumeration::invalid) {\n}\n\n") ;
-  UpEnumerator__5B_enumConstantForGeneration_5D_ enumerator_22765 (constinArgument_CONSTANT_5F_LIST) ;
+  UpEnumerator__5B_enumConstantForGeneration_5D_ enumerator_22765 (constinArgument_constant_5F_list) ;
   while (enumerator_22765.hasCurrentObject ()) {
   str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::class_func_") ;
   str0.plusAssignOperation (enumerator_22765.current (HERE).readProperty_name ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-enum.galgas4", 562)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (UNUSED_LOCATION_ARGS) {\n  GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" result ;\n  result.mEnumerationValue = Enumeration::enum_") ;
   str0.plusAssignOperation (enumerator_22765.current (HERE).readProperty_name ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-enum.galgas4", 564)), inCompiler COMMA_HERE) ;
   str0.appendCString (" ;\n  return result ;\n}\n\n") ;
     enumerator_22765.gotoNextObject () ;
   }
   str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\nstatic const char * gEnumNameArrayFor_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" [") ;
-  str0.plusAssignOperation (constinArgument_CONSTANT_5F_LIST.getter_count (SOURCE_FILE ("declaration-type-enum.galgas4", 573)).add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("declaration-type-enum.galgas4", 573)).getter_string (SOURCE_FILE ("declaration-type-enum.galgas4", 573)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_constant_5F_list.getter_count (SOURCE_FILE ("declaration-type-enum.galgas4", 573)).add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("declaration-type-enum.galgas4", 573)).getter_string (SOURCE_FILE ("declaration-type-enum.galgas4", 573)), inCompiler COMMA_HERE) ;
   str0.appendCString ("] = {\n  \"(not built)\"") ;
-  UpEnumerator__5B_enumConstantForGeneration_5D_ enumerator_23401 (constinArgument_CONSTANT_5F_LIST) ;
+  UpEnumerator__5B_enumConstantForGeneration_5D_ enumerator_23401 (constinArgument_constant_5F_list) ;
   while (enumerator_23401.hasCurrentObject ()) {
   str0.appendCString (",\n  ") ;
   str0.plusAssignOperation (enumerator_23401.current (HERE).readProperty_name ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("declaration-type-enum.galgas4", 576)), inCompiler COMMA_HERE) ;
     enumerator_23401.gotoNextObject () ;
   }
   str0.appendCString ("\n} ;\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_bool GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::is (const Enumeration inTestedValue) const {\n  return GGS_bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;\n} \n\n//--------------------------------------------------------------------------------------------------\n\nGGS_string GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::getter_description (UNUSED_LOCATION_ARGS) const {\n  String s ;\n  if (!isValid ()) {\n    s = \"<not built>\" ;\n  }else{\n    s = gEnumNameArrayFor_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" [size_t (mEnumerationValue)] ;\n  }\n  return GGS_string (s) ;\n}\n\n") ;
   GalgasBool test_1 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_1) {
-    test_1 = constinArgument_GENERATE_5F_COMPARISON.boolEnum () ;
+    test_1 = constinArgument_generate_5F_comparison.boolEnum () ;
     if (GalgasBool::boolTrue == test_1) {
     str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\nComparisonResult GGS_") ;
-    str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString ("::objectCompare (const GGS_") ;
-    str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString (" & inOperand) const {\n  ComparisonResult result = ComparisonResult::invalid ;\n  if (isValid () && inOperand.isValid ()) {\n    if (mEnumerationValue < inOperand.mEnumerationValue) {\n      result = ComparisonResult::firstOperandLowerThanSecond ;\n    }else if (mEnumerationValue > inOperand.mEnumerationValue) {\n      result = ComparisonResult::firstOperandGreaterThanSecond ;\n    }else{\n      result = ComparisonResult::operandEqual ;\n    }\n  }\n  return result ;\n}\n") ;
     }
   }
@@ -3982,19 +3982,19 @@ GGS_string function_enumTypeSpecificImplementationNoAssociatedValues (const GGS_
 //   Function enumTypeHeader1WithAssociatedValues
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_enumTypeHeader_31_WithAssociatedValues (const GGS_string & constinArgument_TYPE_5F_IDENTIFIER,
-                                                            const GGS_string & constinArgument_TYPE_5F_NAME,
-                                                            const GGS__5B_enumConstantForGeneration_5D_ & constinArgument_CONSTANT_5F_LIST,
+GGS_string function_enumTypeHeader_31_WithAssociatedValues (const GGS_string & constinArgument_type_5F_identifier,
+                                                            const GGS_string & constinArgument_type_5F_name,
+                                                            const GGS__5B_enumConstantForGeneration_5D_ & constinArgument_constant_5F_list,
                                                             Compiler * inCompiler
                                                             COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   uint32_t column0 = 0 ; 
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//   enum @") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (with associated values)\n//--------------------------------------------------------------------------------------------------\n\nclass GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" final {\n\n//--------------------------------- Enumeration\n  public: enum class Enumeration : uint32_t {\n    invalid = 0") ;
-  UpEnumerator__5B_enumConstantForGeneration_5D_ enumerator_25789 (constinArgument_CONSTANT_5F_LIST) ;
+  UpEnumerator__5B_enumConstantForGeneration_5D_ enumerator_25789 (constinArgument_constant_5F_list) ;
   GGS_u_33__32_ index_25778 (uint32_t (0)) ;
   while (enumerator_25789.hasCurrentObject ()) {
   str0.appendCString (",\n    enum_") ;
@@ -4005,26 +4005,26 @@ GGS_string function_enumTypeHeader_31_WithAssociatedValues (const GGS_string & c
     index_25778.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("declaration-type-enum.galgas4", 636)) ;
   }
   str0.appendCString ("\n  } ;\n\n//--------------------------------- Properties\n  private: Enumeration mEnumerationValue ;\n  private: SharedObject * mAssociatedValuesPtr ;\n\n//--------------------------------- Default constructor\n  public: GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (void) ;\n  \n//--------------------------------- Handle copy\n  public: GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inSource) ;\n  public: GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & operator = (const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inSource) ;\n\n//--------------------------------- Destructor\n  public: ~ GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (void) ;\n\n//--------------------------------- Value test\n  public: GGS_bool is (const Enumeration inTestedValue) const ;\n\n//--------------------------------- Associated values\n") ;
-  UpEnumerator__5B_enumConstantForGeneration_5D_ enumerator_26652 (constinArgument_CONSTANT_5F_LIST) ;
+  UpEnumerator__5B_enumConstantForGeneration_5D_ enumerator_26652 (constinArgument_constant_5F_list) ;
   while (enumerator_26652.hasCurrentObject ()) {
   GalgasBool test_1 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_1) {
     test_1 = GGS_bool (ComparisonKind::greaterThan, enumerator_26652.current (HERE).readProperty_associatedValueTypeList ().getter_count (SOURCE_FILE ("declaration-type-enum.galgas4", 662)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_1) {
     str0.appendCString ("  public: class GGS_") ;
-    str0.plusAssignOperation (function_makeEmbeddedTypeName (constinArgument_TYPE_5F_NAME, enumerator_26652.current (HERE).readProperty_name (), inCompiler COMMA_SOURCE_FILE ("declaration-type-enum.galgas4", 663)).getter_identifierRepresentation (SOURCE_FILE ("declaration-type-enum.galgas4", 663)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (function_makeEmbeddedTypeName (constinArgument_type_5F_name, enumerator_26652.current (HERE).readProperty_name (), inCompiler COMMA_SOURCE_FILE ("declaration-type-enum.galgas4", 663)).getter_identifierRepresentation (SOURCE_FILE ("declaration-type-enum.galgas4", 663)), inCompiler COMMA_HERE) ;
     str0.appendCString ("_3F_ getOptional_") ;
     str0.plusAssignOperation (enumerator_26652.current (HERE).readProperty_name ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-enum.galgas4", 663)), inCompiler COMMA_HERE) ;
     str0.appendCString (" (void) const ;\n  public: void getAssociatedValuesFor_") ;
@@ -4059,31 +4059,31 @@ GGS_string function_enumTypeHeader_31_WithAssociatedValues (const GGS_string & c
 //   Function enumTypeSpecificImplementationWithAssociatedValues
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_enumTypeSpecificImplementationWithAssociatedValues (const GGS_string & constinArgument_TYPE_5F_NAME,
-                                                                        const GGS_string & constinArgument_TYPE_5F_IDENTIFIER,
-                                                                        const GGS__5B_enumConstantForGeneration_5D_ & constinArgument_CONSTANT_5F_LIST,
-                                                                        const GGS_bool & constinArgument_GENERATE_5F_COMPARISON,
+GGS_string function_enumTypeSpecificImplementationWithAssociatedValues (const GGS_string & constinArgument_type_5F_name,
+                                                                        const GGS_string & constinArgument_type_5F_identifier,
+                                                                        const GGS__5B_enumConstantForGeneration_5D_ & constinArgument_constant_5F_list,
+                                                                        const GGS_bool & constinArgument_generate_5F_comparison,
                                                                         Compiler * inCompiler
                                                                         COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   uint32_t column0 = 0 ; 
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//  Enum @") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("  (with associated values)\n") ;
-  UpEnumerator__5B_enumConstantForGeneration_5D_ enumerator_28078 (constinArgument_CONSTANT_5F_LIST) ;
+  UpEnumerator__5B_enumConstantForGeneration_5D_ enumerator_28078 (constinArgument_constant_5F_list) ;
   while (enumerator_28078.hasCurrentObject ()) {
   GalgasBool test_1 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_1) {
     test_1 = GGS_bool (ComparisonKind::greaterThan, enumerator_28078.current (HERE).readProperty_associatedValueTypeList ().getter_count (SOURCE_FILE ("declaration-type-enum.galgas4", 693)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_1) {
     str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\nclass AssociatedValues_") ;
-    str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString ("_") ;
     str0.plusAssignOperation (enumerator_28078.current (HERE).readProperty_name ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-enum.galgas4", 696)), inCompiler COMMA_HERE) ;
     str0.appendCString (" final : public SharedObject {\n\n  public: const GGS_") ;
-    str0.plusAssignOperation (function_makeEmbeddedTypeName (constinArgument_TYPE_5F_NAME, enumerator_28078.current (HERE).readProperty_name (), inCompiler COMMA_SOURCE_FILE ("declaration-type-enum.galgas4", 698)).getter_identifierRepresentation (SOURCE_FILE ("declaration-type-enum.galgas4", 698)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (function_makeEmbeddedTypeName (constinArgument_type_5F_name, enumerator_28078.current (HERE).readProperty_name (), inCompiler COMMA_SOURCE_FILE ("declaration-type-enum.galgas4", 698)).getter_identifierRepresentation (SOURCE_FILE ("declaration-type-enum.galgas4", 698)), inCompiler COMMA_HERE) ;
     str0.appendCString (" mValue ;\n\n  public: AssociatedValues_") ;
-    str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString ("_") ;
     str0.plusAssignOperation (enumerator_28078.current (HERE).readProperty_name ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-enum.galgas4", 700)), inCompiler COMMA_HERE) ;
     str0.appendCString (" (") ;
@@ -4106,7 +4106,7 @@ GGS_string function_enumTypeSpecificImplementationWithAssociatedValues (const GG
     str0.appendSpacesUntilColumn (column0) ;
     str0.appendCString ("COMMA_LOCATION_ARGS") ;
     str0.appendCString (") :\n  SharedObject (THERE),\n  mValue (GGS_") ;
-    str0.plusAssignOperation (function_makeEmbeddedTypeName (constinArgument_TYPE_5F_NAME, enumerator_28078.current (HERE).readProperty_name (), inCompiler COMMA_SOURCE_FILE ("declaration-type-enum.galgas4", 708)).getter_identifierRepresentation (SOURCE_FILE ("declaration-type-enum.galgas4", 708)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (function_makeEmbeddedTypeName (constinArgument_type_5F_name, enumerator_28078.current (HERE).readProperty_name (), inCompiler COMMA_SOURCE_FILE ("declaration-type-enum.galgas4", 708)).getter_identifierRepresentation (SOURCE_FILE ("declaration-type-enum.galgas4", 708)), inCompiler COMMA_HERE) ;
     str0.appendCString (" (") ;
     UpEnumerator__5B_associatedValueDescriptor_5D_ enumerator_28956 (enumerator_28078.current (HERE).readProperty_associatedValueTypeList ()) ;
     GGS_u_33__32_ index_28943 (uint32_t (0)) ;
@@ -4125,35 +4125,35 @@ GGS_string function_enumTypeSpecificImplementationWithAssociatedValues (const GG
     enumerator_28078.gotoNextObject () ;
   }
   str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (void) :\nmEnumerationValue (Enumeration::invalid),\nmAssociatedValuesPtr (nullptr) {\n}\n  \n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inSource) :\nmEnumerationValue (inSource.mEnumerationValue),\nmAssociatedValuesPtr (nullptr) {\n  macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("& GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::operator = (const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inSource) {\n  mEnumerationValue = inSource.mEnumerationValue ;\n  macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;\n  return *this ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (":: ~ GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (void) {\n  macroDetachSharedObject (mAssociatedValuesPtr) ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::drop (void) {\n  mEnumerationValue = Enumeration::invalid ;\n  macroDetachSharedObject (mAssociatedValuesPtr) ;\n}\n\n") ;
-  UpEnumerator__5B_enumConstantForGeneration_5D_ enumerator_30535 (constinArgument_CONSTANT_5F_LIST) ;
+  UpEnumerator__5B_enumConstantForGeneration_5D_ enumerator_30535 (constinArgument_constant_5F_list) ;
   while (enumerator_30535.hasCurrentObject ()) {
   str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\n") ;
   str0.appendCString ("GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::class_func_") ;
   str0.plusAssignOperation (enumerator_30535.current (HERE).readProperty_name ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-enum.galgas4", 760)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (") ;
@@ -4163,7 +4163,7 @@ GGS_string function_enumTypeSpecificImplementationWithAssociatedValues (const GG
     test_2 = GGS_bool (ComparisonKind::equal, enumerator_30535.current (HERE).readProperty_associatedValueTypeList ().getter_count (SOURCE_FILE ("declaration-type-enum.galgas4", 761)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_2) {
     str0.appendCString ("UNUSED_LOCATION_ARGS) {\n  GGS_") ;
-    str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString (" result ;\n  result.mEnumerationValue = Enumeration::enum_") ;
     str0.plusAssignOperation (enumerator_30535.current (HERE).readProperty_name ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-enum.galgas4", 764)), inCompiler COMMA_HERE) ;
     str0.appendCString (" ;\n  return result ;\n}\n\n") ;
@@ -4188,11 +4188,11 @@ GGS_string function_enumTypeSpecificImplementationWithAssociatedValues (const GG
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_LOCATION_ARGS") ;
   str0.appendCString (") {\n  GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" result ;\n  result.mEnumerationValue = Enumeration::enum_") ;
   str0.plusAssignOperation (enumerator_30535.current (HERE).readProperty_name ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-enum.galgas4", 777)), inCompiler COMMA_HERE) ;
   str0.appendCString (" ;\n  macroMyNew (result.mAssociatedValuesPtr, AssociatedValues_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("_") ;
   str0.plusAssignOperation (enumerator_30535.current (HERE).readProperty_name ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-enum.galgas4", 778)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (") ;
@@ -4211,30 +4211,30 @@ GGS_string function_enumTypeSpecificImplementationWithAssociatedValues (const GG
   }
     enumerator_30535.gotoNextObject () ;
   }
-  UpEnumerator__5B_enumConstantForGeneration_5D_ enumerator_31674 (constinArgument_CONSTANT_5F_LIST) ;
+  UpEnumerator__5B_enumConstantForGeneration_5D_ enumerator_31674 (constinArgument_constant_5F_list) ;
   while (enumerator_31674.hasCurrentObject ()) {
   GalgasBool test_3 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_3) {
     test_3 = GGS_bool (ComparisonKind::greaterThan, enumerator_31674.current (HERE).readProperty_associatedValueTypeList ().getter_count (SOURCE_FILE ("declaration-type-enum.galgas4", 792)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_3) {
     str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-    str0.plusAssignOperation (function_makeEmbeddedTypeName (constinArgument_TYPE_5F_NAME, enumerator_31674.current (HERE).readProperty_name (), inCompiler COMMA_SOURCE_FILE ("declaration-type-enum.galgas4", 795)).getter_identifierRepresentation (SOURCE_FILE ("declaration-type-enum.galgas4", 795)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (function_makeEmbeddedTypeName (constinArgument_type_5F_name, enumerator_31674.current (HERE).readProperty_name (), inCompiler COMMA_SOURCE_FILE ("declaration-type-enum.galgas4", 795)).getter_identifierRepresentation (SOURCE_FILE ("declaration-type-enum.galgas4", 795)), inCompiler COMMA_HERE) ;
     str0.appendCString ("_3F_ GGS_") ;
-    str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString ("::getOptional_") ;
     str0.plusAssignOperation (enumerator_31674.current (HERE).readProperty_name ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-enum.galgas4", 795)), inCompiler COMMA_HERE) ;
     str0.appendCString (" (void) const {\n  GGS_") ;
-    str0.plusAssignOperation (function_makeEmbeddedTypeName (constinArgument_TYPE_5F_NAME, enumerator_31674.current (HERE).readProperty_name (), inCompiler COMMA_SOURCE_FILE ("declaration-type-enum.galgas4", 796)).getter_identifierRepresentation (SOURCE_FILE ("declaration-type-enum.galgas4", 796)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (function_makeEmbeddedTypeName (constinArgument_type_5F_name, enumerator_31674.current (HERE).readProperty_name (), inCompiler COMMA_SOURCE_FILE ("declaration-type-enum.galgas4", 796)).getter_identifierRepresentation (SOURCE_FILE ("declaration-type-enum.galgas4", 796)), inCompiler COMMA_HERE) ;
     str0.appendCString ("_3F_ result ;\n  if (mEnumerationValue == Enumeration::enum_") ;
     str0.plusAssignOperation (enumerator_31674.current (HERE).readProperty_name ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-enum.galgas4", 797)), inCompiler COMMA_HERE) ;
     str0.appendCString (") {\n    macroValidPointer (mAssociatedValuesPtr) ;\n    const auto ptr = (const AssociatedValues_") ;
-    str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString ("_") ;
     str0.plusAssignOperation (enumerator_31674.current (HERE).readProperty_name ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-enum.galgas4", 799)), inCompiler COMMA_HERE) ;
     str0.appendCString (" *) mAssociatedValuesPtr ;\n    result = ptr->mValue ;\n  }else if (mEnumerationValue != Enumeration::invalid) {\n    result = GGS_") ;
-    str0.plusAssignOperation (function_makeEmbeddedTypeName (constinArgument_TYPE_5F_NAME, enumerator_31674.current (HERE).readProperty_name (), inCompiler COMMA_SOURCE_FILE ("declaration-type-enum.galgas4", 802)).getter_identifierRepresentation (SOURCE_FILE ("declaration-type-enum.galgas4", 802)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (function_makeEmbeddedTypeName (constinArgument_type_5F_name, enumerator_31674.current (HERE).readProperty_name (), inCompiler COMMA_SOURCE_FILE ("declaration-type-enum.galgas4", 802)).getter_identifierRepresentation (SOURCE_FILE ("declaration-type-enum.galgas4", 802)), inCompiler COMMA_HERE) ;
     str0.appendCString ("_3F_::init_nil () ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-    str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString ("::getAssociatedValuesFor_") ;
     str0.plusAssignOperation (enumerator_31674.current (HERE).readProperty_name ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-enum.galgas4", 809)), inCompiler COMMA_HERE) ;
     str0.appendCString (" (") ;
@@ -4254,7 +4254,7 @@ GGS_string function_enumTypeSpecificImplementationWithAssociatedValues (const GG
     str0.appendCString (") const {\n") ;
     str0.appendCString ("  macroValidPointer (mAssociatedValuesPtr) ;\n") ;
     str0.appendCString ("  const auto ptr = (const AssociatedValues_") ;
-    str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString ("_") ;
     str0.plusAssignOperation (enumerator_31674.current (HERE).readProperty_name ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-enum.galgas4", 816)), inCompiler COMMA_HERE) ;
     str0.appendCString (" *) mAssociatedValuesPtr ;\n") ;
@@ -4273,33 +4273,33 @@ GGS_string function_enumTypeSpecificImplementationWithAssociatedValues (const GG
     enumerator_31674.gotoNextObject () ;
   }
   str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\nGGS_bool GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::is (const Enumeration inTestedValue) const {\n  return GGS_bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;\n} \n\n//--------------------------------------------------------------------------------------------------\n\nstatic const char * gEnumNameArrayFor_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" [") ;
-  str0.plusAssignOperation (constinArgument_CONSTANT_5F_LIST.getter_count (SOURCE_FILE ("declaration-type-enum.galgas4", 832)).add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("declaration-type-enum.galgas4", 832)).getter_string (SOURCE_FILE ("declaration-type-enum.galgas4", 832)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_constant_5F_list.getter_count (SOURCE_FILE ("declaration-type-enum.galgas4", 832)).add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("declaration-type-enum.galgas4", 832)).getter_string (SOURCE_FILE ("declaration-type-enum.galgas4", 832)), inCompiler COMMA_HERE) ;
   str0.appendCString ("] = {\n  \"<not built>\"") ;
-  UpEnumerator__5B_enumConstantForGeneration_5D_ enumerator_33964 (constinArgument_CONSTANT_5F_LIST) ;
+  UpEnumerator__5B_enumConstantForGeneration_5D_ enumerator_33964 (constinArgument_constant_5F_list) ;
   while (enumerator_33964.hasCurrentObject ()) {
   str0.appendCString (",\n  ") ;
   str0.plusAssignOperation (enumerator_33964.current (HERE).readProperty_name ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("declaration-type-enum.galgas4", 835)), inCompiler COMMA_HERE) ;
     enumerator_33964.gotoNextObject () ;
   }
   str0.appendCString ("\n} ;\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_string GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::getter_description (UNUSED_LOCATION_ARGS) const {\n  return GGS_string (gEnumNameArrayFor_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" [uint32_t (mEnumerationValue)]) ;\n}\n\n") ;
   GalgasBool test_4 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_4) {
-    test_4 = constinArgument_GENERATE_5F_COMPARISON.boolEnum () ;
+    test_4 = constinArgument_generate_5F_comparison.boolEnum () ;
     if (GalgasBool::boolTrue == test_4) {
     str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\nComparisonResult GGS_") ;
-    str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString ("::objectCompare (const GGS_") ;
-    str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString (" & inOperand) const {\n  ComparisonResult result = ComparisonResult::invalid ;\n  if (isValid () && inOperand.isValid ()) {\n    if (mEnumerationValue < inOperand.mEnumerationValue) {\n      result = ComparisonResult::firstOperandLowerThanSecond ;\n    }else if (mEnumerationValue > inOperand.mEnumerationValue) {\n      result = ComparisonResult::firstOperandGreaterThanSecond ;\n    }else{\n      switch (mEnumerationValue) {\n") ;
-    UpEnumerator__5B_enumConstantForGeneration_5D_ enumerator_34996 (constinArgument_CONSTANT_5F_LIST) ;
+    UpEnumerator__5B_enumConstantForGeneration_5D_ enumerator_34996 (constinArgument_constant_5F_list) ;
     while (enumerator_34996.hasCurrentObject ()) {
     GalgasBool test_5 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_5) {
@@ -4309,12 +4309,12 @@ GGS_string function_enumTypeSpecificImplementationWithAssociatedValues (const GG
       str0.plusAssignOperation (enumerator_34996.current (HERE).readProperty_name ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-enum.galgas4", 859)), inCompiler COMMA_HERE) ;
       str0.appendCString (": {\n") ;
       str0.appendCString ("        const auto leftPtr = (const AssociatedValues_") ;
-      str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+      str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
       str0.appendCString ("_") ;
       str0.plusAssignOperation (enumerator_34996.current (HERE).readProperty_name ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-enum.galgas4", 860)), inCompiler COMMA_HERE) ;
       str0.appendCString (" *) mAssociatedValuesPtr ;\n") ;
       str0.appendCString ("        const auto rightPtr = (const AssociatedValues_") ;
-      str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+      str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
       str0.appendCString ("_") ;
       str0.plusAssignOperation (enumerator_34996.current (HERE).readProperty_name ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-enum.galgas4", 861)), inCompiler COMMA_HERE) ;
       str0.appendCString (" *) inOperand.mAssociatedValuesPtr ;\n") ;
@@ -4574,19 +4574,19 @@ void cPtr_optionSetTypeForGeneration::method_appendSpecificImplementation (const
 //   Function optionSetTypeHeader1
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_optionSetTypeHeader_31_ (const GGS_string & constinArgument_TYPE_5F_NAME,
-                                             const GGS_string & constinArgument_TYPE_5F_IDENTIFIER,
+GGS_string function_optionSetTypeHeader_31_ (const GGS_string & constinArgument_type_5F_name,
+                                             const GGS_string & constinArgument_type_5F_identifier,
                                              Compiler * inCompiler
                                              COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//") ;
-  str0.plusAssignOperation (GGS_string (" Phase 1: optionset @").add_operation (constinArgument_TYPE_5F_NAME, inCompiler COMMA_SOURCE_FILE ("declaration-type-optionset.galgas4", 328)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (GGS_string (" Phase 1: optionset @").add_operation (constinArgument_type_5F_name, inCompiler COMMA_SOURCE_FILE ("declaration-type-optionset.galgas4", 328)), inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\nclass GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" final {\n//--------------------------------- Properties\n  private: uint64_t mFlags ;\n  private: bool mIsValid ;\n\n//--------------------------------- Accessors\n  public: inline bool isValid (void) const { return mIsValid ; }\n  public: inline void drop (void) { mIsValid = false ; }\n\n//--------------------------------- Default constructor\n  public: GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (void) ;\n\n//--------------------------------- Private constructor\n  private: GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (const uint64_t inFlags) ;\n\n") ;
   result = str0 ;
 //---
@@ -4599,40 +4599,40 @@ GGS_string function_optionSetTypeHeader_31_ (const GGS_string & constinArgument_
 //--------------------------------------------------------------------------------------------------
 
 GGS_string function_optionSetTypeSpecificImplementation (const GGS_string &,
-                                                         const GGS_string & constinArgument_TYPE_5F_IDENTIFIER,
-                                                         const GGS__5B_lstring_5D_ & constinArgument_SLOT_5F_LIST,
-                                                         const GGS_bigint & constinArgument_FULL_5F_SET,
-                                                         const GGS_bool & constinArgument_EQUATABLE,
+                                                         const GGS_string & constinArgument_type_5F_identifier,
+                                                         const GGS__5B_lstring_5D_ & constinArgument_slot_5F_list,
+                                                         const GGS_bigint & constinArgument_full_5F_set,
+                                                         const GGS_bool & constinArgument_equatable,
                                                          Compiler * inCompiler
                                                          COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   uint32_t column0 = 0 ; 
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (void) :\nmFlags (0),\nmIsValid (false) {\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (const uint64_t inFlags) :\nmFlags (inFlags),\nmIsValid (true) {\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::init (UNUSED_LOCATION_ARGS) {\n  return GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (0) ;\n}\n\n") ;
-  UpEnumerator__5B_lstring_5D_ enumerator_15066 (constinArgument_SLOT_5F_LIST) ;
+  UpEnumerator__5B_lstring_5D_ enumerator_15066 (constinArgument_slot_5F_list) ;
   GGS_u_33__32_ index_15052 (uint32_t (0)) ;
   while (enumerator_15066.hasCurrentObject ()) {
   str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::class_func_") ;
   str0.plusAssignOperation (enumerator_15066.current (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-optionset.galgas4", 380)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (UNUSED_LOCATION_ARGS) {\n  return GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (uint64_t (1) << ") ;
   str0.plusAssignOperation (index_15052.getter_string (SOURCE_FILE ("declaration-type-optionset.galgas4", 381)), inCompiler COMMA_HERE) ;
   str0.appendCString (") ;\n}\n\n") ;
@@ -4641,19 +4641,19 @@ GGS_string function_optionSetTypeSpecificImplementation (const GGS_string &,
   }
   GalgasBool test_1 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_1) {
-    test_1 = constinArgument_EQUATABLE.boolEnum () ;
+    test_1 = constinArgument_equatable.boolEnum () ;
     if (GalgasBool::boolTrue == test_1) {
     str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\nComparisonResult GGS_") ;
-    str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString ("::objectCompare (const GGS_") ;
-    str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString (" & inOperand) const {\n   ComparisonResult result = ComparisonResult::invalid ;\n   if (mIsValid && inOperand.mIsValid) {\n     result = ComparisonResult::operandEqual ;\n     if (mFlags < inOperand.mFlags) {\n       result = ComparisonResult::firstOperandLowerThanSecond ;\n     }else if (mFlags > inOperand.mFlags) {\n       result = ComparisonResult::firstOperandGreaterThanSecond ;\n     }\n   }\n  return result ;\n}\n\n") ;
     }
   }
   str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\nGGS_string GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::getter_description (UNUSED_LOCATION_ARGS) const {\n  String s ;\n  if (!isValid ()) {\n    s = \"<not built>\" ;\n  }else{\n    bool first = true ;\n    s = \"[\" ;\n") ;
-  UpEnumerator__5B_lstring_5D_ enumerator_16340 (constinArgument_SLOT_5F_LIST) ;
+  UpEnumerator__5B_lstring_5D_ enumerator_16340 (constinArgument_slot_5F_list) ;
   GGS_u_33__32_ index_16326 (uint32_t (0)) ;
   while (enumerator_16340.hasCurrentObject ()) {
   str0.appendCString ("    if ((mFlags & (uint64_t (1) << ") ;
@@ -4665,121 +4665,121 @@ GGS_string function_optionSetTypeSpecificImplementation (const GGS_string &,
     index_16326.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("declaration-type-optionset.galgas4", 412)) ;
   }
   str0.appendCString ("    s.appendCString (\"]\") ;\n  }\n  return GGS_string (s) ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_bool GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::getter_contains (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inOperand\n            ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_UNUSED_LOCATION_ARGS) const {\n  GGS_bool result ;\n  if (isValid () && inOperand.isValid ()) {\n    result = GGS_bool ((mFlags & inOperand.mFlags) != 0) ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::andAssignOperation (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" inOperand,\n         ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("Compiler * /* inCompiler */\n         ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_UNUSED_LOCATION_ARGS) {\n  if (isValid () && inOperand.isValid ()) {\n    mFlags &= inOperand.mFlags ;\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::orAssignOperation (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" inOperand,\n         ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("Compiler * /* inCompiler */\n         ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_UNUSED_LOCATION_ARGS) {\n  if (isValid () && inOperand.isValid ()) {\n    mFlags |= inOperand.mFlags ;\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::xorAssignOperation (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" inOperand,\n         ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("Compiler * /* inCompiler */\n         ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_UNUSED_LOCATION_ARGS) {\n  if (isValid () && inOperand.isValid ()) {\n    mFlags ^= inOperand.mFlags ;\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::minusAssignOperation (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" inOperand,\n          ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("Compiler * /* inCompiler */\n          ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_UNUSED_LOCATION_ARGS) {\n  if (isValid () && inOperand.isValid ()) {\n    mFlags &= ~ inOperand.mFlags ;\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::operator_or (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inOperand\n                                      ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_UNUSED_LOCATION_ARGS) const {\n  GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" result ;\n  if (mIsValid && inOperand.mIsValid) {\n    result = GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (mFlags | inOperand.mFlags) ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::operator_and (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inOperand\n                                      ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_UNUSED_LOCATION_ARGS) const {\n  GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" result ;\n  if (mIsValid && inOperand.mIsValid) {\n    result = GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (mFlags & inOperand.mFlags) ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::operator_xor (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inOperand\n                                      ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_UNUSED_LOCATION_ARGS) const {\n  GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" result ;\n  if (mIsValid && inOperand.mIsValid) {\n    result = GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (mFlags ^ inOperand.mFlags) ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::subtract_operation (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inOperand,\n                 ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("Compiler * /* inCompiler */\n                 ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_UNUSED_LOCATION_ARGS) const {\n  GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" result ;\n  if (mIsValid && inOperand.mIsValid) {\n    result = GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (mFlags & ~ inOperand.mFlags) ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::operator_tilde (UNUSED_LOCATION_ARGS) const {\n  GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" result ;\n  if (mIsValid) {\n    result = GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (uint64_t (") ;
-  str0.plusAssignOperation (constinArgument_FULL_5F_SET.getter_hexString (SOURCE_FILE ("declaration-type-optionset.galgas4", 528)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_full_5F_set.getter_hexString (SOURCE_FILE ("declaration-type-optionset.galgas4", 528)), inCompiler COMMA_HERE) ;
   str0.appendCString (") ^ mFlags) ;\n  }\n  return result ;\n}\n\n") ;
   result = str0 ;
 //---
@@ -5153,81 +5153,81 @@ void cPtr_graphDeclarationForGeneration::method_appendSpecificImplementation (co
 //   Function graphTypeHeader1
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_graphTypeHeader_31_ (const GGS_string & constinArgument_TYPE_5F_NAME,
-                                         const GGS_string & constinArgument_TYPE_5F_IDENTIFIER,
-                                         const GGS_unifiedTypeMapEntry & constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE,
-                                         const GGS_unifiedTypeMapEntry & constinArgument_ASSOCIATED_5F_ELEMENT_5F_TYPE,
-                                         const GGS_unifiedTypeMapEntry & constinArgument_LSTRING_5F_ARRAY_5F_TYPE,
-                                         const GGS_unifiedTypeMapEntry & constinArgument_STRING_5F_ARRAY_5F_TYPE,
+GGS_string function_graphTypeHeader_31_ (const GGS_string & constinArgument_type_5F_name,
+                                         const GGS_string & constinArgument_type_5F_identifier,
+                                         const GGS_unifiedTypeMapEntry & constinArgument_associated_5F_array_5F_type,
+                                         const GGS_unifiedTypeMapEntry & constinArgument_associated_5F_element_5F_type,
+                                         const GGS_unifiedTypeMapEntry & constinArgument_lstring_5F_array_5F_type,
+                                         const GGS_unifiedTypeMapEntry & constinArgument_string_5F_array_5F_type,
                                          Compiler * inCompiler
                                          COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//") ;
-  str0.plusAssignOperation (GGS_string (" Phase 1: @").add_operation (constinArgument_TYPE_5F_NAME, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 623)).add_operation (GGS_string (" graph"), inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 623)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (GGS_string (" Phase 1: @").add_operation (constinArgument_type_5F_name, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 623)).add_operation (GGS_string (" graph"), inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 623)), inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\nclass GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" final {\n//--- Private Data member\n  private: class SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * mSharedGraph ;\n\n//--- Default constructor\n  public: GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (void) ;\n\n//--- Destructor\n  public: ~ GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (void) ;\n\n//--- count\n  public: uint32_t count (void) const ;\n\n//--- isValid\n  public: inline bool isValid (void) const {\n    return mSharedGraph != nullptr ;\n  }\n\n//--- drop\n  public: void drop (void) ;\n\n//--- Handle copy\n  public: GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inSource) ;\n  public: GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & operator = (const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inSource) ;\n\n//--- Create a new list\n  protected: void makeNewEmptyGraph (LOCATION_ARGS) ;\n\n//--------------------------------- Getters\n  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;\n\n  public: class GGS_bool getter_isNodeDefined (const GGS_string & inKey COMMA_LOCATION_ARGS) const ;\n\n  public: class GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_STRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 659)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_string_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 659)), inCompiler COMMA_HERE) ;
   str0.appendCString (" getter_keyList (LOCATION_ARGS) const ;\n\n  public: class GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 661)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 661)), inCompiler COMMA_HERE) ;
   str0.appendCString (" getter_lkeyList (LOCATION_ARGS) const ;\n\n  public: class GGS_u_33__32_ getter_undefinedNodeCount (LOCATION_ARGS) const ;\n\n  public: class GGS__5B_string_5D_ getter_undefinedNodeKeyList (LOCATION_ARGS) const ;\n\n  public: class GGS_location getter_locationForKey (const GGS_string & inKey,\n                                                    Compiler * inCompiler\n                                                    COMMA_LOCATION_ARGS) const ;\n\n  public: GGS_string getter_graphviz (UNUSED_LOCATION_ARGS) const ;\n\n  public: GGS__5B_stringString_5D_ getter_edges (UNUSED_LOCATION_ARGS) const ;\n\n//--------------------------------- Setters\n  public: void setter_addEdge (const class GGS_lstring & inSourceNodeKey,\n                               const class GGS_lstring & inTargetNodeKey\n                               COMMA_LOCATION_ARGS) ;\n\n  public: void setter_removeEdgesToNode (const GGS_string & inNodeName,\n                                         Compiler * inCompiler\n                                         COMMA_LOCATION_ARGS) ;\n\n  public: void setter_removeEdgesToDominators (LOCATION_ARGS) ;\n\n//--------------------------------- Comparison\n  public: ComparisonResult objectCompare (const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inOperand) const ;\n\n//--- Internal methods for handling graph\n  protected: void reversedGraphFromGraph (const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inGraph\n                                          COMMA_LOCATION_ARGS) ;\n\n  protected: void subGraph (GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & outResultingGraph,\n                            const class GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 694)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 694)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & inStartNodes,\n                            const class GGS_stringset & inNodesToExclude,\n                            Compiler * inCompiler\n                            COMMA_LOCATION_ARGS) const ;\n\n\n  protected: GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 700)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 700)), inCompiler COMMA_HERE) ;
   str0.appendCString (" graph (void) const ;\n\n  private: void insulateGraph (LOCATION_ARGS) ;\n\n  protected: void internalAddNode (const GGS_lstring & inKey,\n                                   const char * inErrorMessage,\n                                   const GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ELEMENT_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 706)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_element_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 706)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & inElement,\n                                   Compiler * inCompiler\n                                   COMMA_LOCATION_ARGS) ;\n\n  public: void setter_noteNode (const GGS_lstring & inKey\n                                COMMA_LOCATION_ARGS) ;\n\n  public: GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 713)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 713)), inCompiler COMMA_HERE) ;
   str0.appendCString (" getter_undefinedNodeReferenceList (LOCATION_ARGS) const ;\n\n  protected: void internalTopologicalSort (GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 715)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 715)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outSortedList,\n                                           GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 716)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 716)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outSortedNodeKeyList,\n                                           GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 717)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 717)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outUnsortedList,\n                                           GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 718)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 718)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outUnsortedNodeKeyList,\n                                           Compiler * inCompiler\n                                           COMMA_LOCATION_ARGS) const ;\n\n  protected: void internalFindCircularities (GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 722)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 722)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outInfoList,\n                                             GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 723)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 723)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outNodeKeyList\n                                             COMMA_UNUSED_LOCATION_ARGS) const ;\n\n  protected: void internalNodesWithNoPredecessor (GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 726)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 726)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outSortedList,\n                                                  GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 727)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 727)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outSortedNodeKeyList\n                                                  COMMA_LOCATION_ARGS) const ;\n\n  protected: void internalNodesWithNoSuccessor (GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 730)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 730)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outSortedList,\n                                                GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 731)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 731)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outSortedNodeKeyList\n                                                COMMA_LOCATION_ARGS) const ;\n\n\n  protected: void internalDepthFirstTopologicalSort (GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 735)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 735)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outSortedList,\n                                                     GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 736)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 736)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outSortedNodeKeyList,\n                                                     GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 737)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 737)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outUnsortedList,\n                                                     GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 738)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 738)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outUnsortedNodeKeyList,\n                                                     Compiler * inCompiler\n                                                     COMMA_LOCATION_ARGS) const ;\n\n  friend class SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" ;\n\n\n") ;
   result = str0 ;
 //---
@@ -5239,501 +5239,501 @@ GGS_string function_graphTypeHeader_31_ (const GGS_string & constinArgument_TYPE
 //   Function graphTypeSpecificImplementation
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_graphTypeSpecificImplementation (const GGS_string & constinArgument_TYPE_5F_IDENTIFIER,
-                                                     const GGS_unifiedTypeMapEntry & constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE,
-                                                     const GGS_unifiedTypeMapEntry & constinArgument_ASSOCIATED_5F_ELEMENT_5F_TYPE,
-                                                     const GGS__5B_graphInsertModifier_5D_ & constinArgument_INSERT_5F_MODIFIER_5F_LIST,
-                                                     const GGS_unifiedTypeMapEntry & constinArgument_LSTRING_5F_ARRAY_5F_TYPE,
-                                                     const GGS_unifiedTypeMapEntry & constinArgument_STRING_5F_ARRAY_5F_TYPE,
+GGS_string function_graphTypeSpecificImplementation (const GGS_string & constinArgument_type_5F_identifier,
+                                                     const GGS_unifiedTypeMapEntry & constinArgument_associated_5F_array_5F_type,
+                                                     const GGS_unifiedTypeMapEntry & constinArgument_associated_5F_element_5F_type,
+                                                     const GGS__5B_graphInsertModifier_5D_ & constinArgument_insert_5F_modifier_5F_list,
+                                                     const GGS_unifiedTypeMapEntry & constinArgument_lstring_5F_array_5F_type,
+                                                     const GGS_unifiedTypeMapEntry & constinArgument_string_5F_array_5F_type,
                                                      Compiler * inCompiler
                                                      COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   uint32_t column0 = 0 ; 
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//") ;
-  str0.plusAssignOperation (GGS_string ("'@").add_operation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 758)).add_operation (GGS_string ("' graph"), inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 758)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (GGS_string ("'@").add_operation (constinArgument_type_5F_identifier, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 758)).add_operation (GGS_string ("' graph"), inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 758)), inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\nclass GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" final {\n  public: GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * mInfPtr ;\n  public: GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * mSupPtr ;\n  public: int32_t mBalance ;\n  public: const String mKey ;\n  public: const uint32_t mNodeID ;\n  public: GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ELEMENT_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 767)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_element_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 767)), inCompiler COMMA_HERE) ;
   str0.appendCString (" mElement ;\n  public: GGS_location mDefinitionLocation ;\n  public: GenericUniqueArray <GGS_location> mReferenceLocationArray ;\n  public: bool mIsDefined ;\n\n//--- Constructors\n  public: GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (const String & inKey,\n                                        const uint32_t inNodeID) ;\n\n  public: GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * inNode) ;\n\n  public: void accumulateNodes (GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 778)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 778)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outNodeList) const ;\n\n//--- Destructor\n  public: ~ GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (void) ;\n\n//--- No copy\n  private: GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (const GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" &) = delete ;\n  private: GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & operator = (const GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" &) = delete ;\n} ;\n\n//--------------------------------------------------------------------------------------------------\n\nGraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::~ GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (void) {\n  macroMyDelete (mInfPtr) ;\n  macroMyDelete (mSupPtr) ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nclass SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" : public SharedObject {\n//--------------------------------- Attributes\n  private: GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * mRoot ;\n  public: inline const GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * root (void) const { return mRoot ; }\n  private: DirectedGraph mDirectedGraph ;\n  private: GenericUniqueArray <GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" *> mNodeArray ;\n\n//--- Constructor\n  public: SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (LOCATION_ARGS) ;\n\n//--- Destructor\n  public: virtual ~ SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (void) ;\n\n//--- Count\n  public: inline uint32_t allNodeCount (void) const { return (uint32_t) mNodeArray.count () ; }\n\n//--- isNodeDefined\n  public: bool isNodeDefined (const String & inKey) const ;\n\n//--- locationForKey\n  public: GGS_location locationForKey (const String & inKey,\n                                          Compiler * inCompiler\n                                          COMMA_LOCATION_ARGS) const ;\n\n//--- Internal methods\n  public: String internalDescription (void) const ;\n\n  public: void copyFrom (const SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * inSource) ;\n\n  public: void copyReversedGraphFrom (const SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * inSource) ;\n\n  public: int32_t graphCompare (const SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * inOperand) const ;\n\n  public: GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * findOrAddNodeForKey (const String & inKey) ;\n\n  protected: GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * internalInsert (GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * & ioRootPtr,\n                                          const String & inKey,\n                                          bool & ioExtension) ;\n\n  public: void internalAddNode (const GGS_lstring & inKey,\n                                const char * inErrorMessage,\n                                const GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ELEMENT_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 838)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_element_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 838)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & inElement,\n                                Compiler * inCompiler\n                                COMMA_LOCATION_ARGS) ;\n\n  public: void addEdge (const String & inSourceNodeKey,\n                        const GGS_location & inSourceNodeLocation,\n                        const String & inTargetNodeKey,\n                        const GGS_location & inTargetNodeLocation) ;\n\n  public: void removeEdgesToDominators (LOCATION_ARGS) ;\n\n  public: void removeEdgesToNode (const String & inNodeName,\n                                  Compiler * inCompiler\n                                  COMMA_LOCATION_ARGS) ;\n\n  public: void internalTopologicalSort (GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 853)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 853)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outSortedList,\n                                        GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 854)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 854)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outSortedNodeKeyList,\n                                        GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 855)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 855)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outUnsortedList,\n                                        GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 856)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 856)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outUnsortedNodeKeyList) const ;\n\n\n  public: void internalFindCircularities (GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 859)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 859)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outInfoList,\n                                          GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 860)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 860)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outNodeKeyList) const ;\n\n  public: void internalNodesWithNoPredecessor (GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 862)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 862)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outInfoList,\n                                               GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 863)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 863)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outNodeKeyList) const ;\n\n  public: void internalNodesWithNoSuccessor (GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 865)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 865)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outInfoList,\n                                             GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 866)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 866)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outNodeKeyList) const ;\n\n  public: void internalDepthFirstTopologicalSort (GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 868)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 868)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outSortedList,\n                                                  GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 869)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 869)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outSortedNodeKeyList,\n                                                  GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 870)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 870)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outUnsortedList,\n                                                  GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 871)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 871)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outUnsortedNodeKeyList) const ;\n\n  public: void subGraph (GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & outResultingGraph,\n                         const GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 874)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 874)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & inStartNodes,\n                         const GGS_stringset & inNodesToExclude,\n                         Compiler * inCompiler\n                         COMMA_LOCATION_ARGS) const ;\n\n  public: void graph (GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 879)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 879)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outNodeList) const ;\n\n  public: GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_STRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 881)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_string_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 881)), inCompiler COMMA_HERE) ;
   str0.appendCString (" keyList (void) const ;\n\n  public: GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 883)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 883)), inCompiler COMMA_HERE) ;
   str0.appendCString (" lkeyList (void) const ;\n\n  public: String getter_graphviz (void) const ;\n\n  public: void edges (GGS__5B_stringString_5D_ & ioList) const ;\n\n  #ifndef DO_NOT_GENERATE_CHECKINGS\n    public: void checkGraph (LOCATION_ARGS) const ;\n  #endif\n\n//--- No copy\n  private: SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (const SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" &) = delete ;\n  private: SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & operator = (const SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" &) = delete ;\n} ;\n\n//--------------------------------------------------------------------------------------------------\n\nSharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (LOCATION_ARGS) :\nSharedObject (THERE),\nmRoot (nullptr),\nmDirectedGraph (),\nmNodeArray () {\n}\n\n//--------------------------------------------------------------------------------------------------\n\nSharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::~ SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (void) {\n  macroMyDelete (mRoot) ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\n#ifdef PRAGMA_MARK_ALLOWED\n  #pragma mark Copy\n#endif\n\n//--------------------------------------------------------------------------------------------------\n\nGraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * inNode) :\nmInfPtr (nullptr),\nmSupPtr (nullptr),\nmBalance (inNode->mBalance),\nmKey (inNode->mKey),\nmNodeID (inNode->mNodeID),\nmElement (inNode->mElement),\nmDefinitionLocation (inNode->mDefinitionLocation),\nmReferenceLocationArray (),\nmIsDefined (inNode->mIsDefined) {\n  mReferenceLocationArray.setCapacity (inNode->mReferenceLocationArray.count ()) ;\n  for (int32_t i=0 ; i<inNode->mReferenceLocationArray.count () ; i++) {\n    mReferenceLocationArray.appendObject (inNode->mReferenceLocationArray (i COMMA_HERE)) ;\n  }\n  if (nullptr != inNode->mInfPtr) {\n    macroMyNew (mInfPtr, GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (inNode->mInfPtr)) ;\n  }\n  if (nullptr != inNode->mSupPtr) {\n    macroMyNew (mSupPtr, GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (inNode->mSupPtr)) ;\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nstatic void buildNodeArray (GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * inNode,\n                            GenericUniqueArray <GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" *> & ioNodeArray) {\n  if (nullptr != inNode) {\n    macroAssert (ioNodeArray ((int32_t) inNode->mNodeID COMMA_HERE) == nullptr, \"ioNodeArray (%lld COMMA_HERE) != nullptr\", inNode->mNodeID, 0) ;\n    ioNodeArray ((int32_t) inNode->mNodeID COMMA_HERE) = inNode ;\n    buildNodeArray (inNode->mInfPtr, ioNodeArray) ;\n    buildNodeArray (inNode->mSupPtr, ioNodeArray) ;\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::copyFrom (const SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * inSource) {\n  macroUniqueSharedObject (this) ;\n  if (nullptr != inSource->mRoot) {\n    macroMyNew (mRoot, GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (inSource->mRoot)) ;\n    mNodeArray.appendObjects (inSource->mNodeArray.count (), nullptr) ;\n    buildNodeArray (mRoot, mNodeArray) ;\n    mDirectedGraph = inSource->mDirectedGraph ;\n  }\n  #ifndef DO_NOT_GENERATE_CHECKINGS\n    checkGraph (HERE) ;\n  #endif\n}\n\n//--------------------------------------------------------------------------------------------------\n\nString SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::internalDescription (void) const {\n  String s ;\n  const uint32_t n = mDirectedGraph.nodeCount () ;\n  s.appendUnsigned (n) ;\n  s.appendCString (\" node\") ;\n  if (n > 1) {\n    s.appendCString (\"s\") ;\n  }\n  const uint32_t edgeCount = mDirectedGraph.edgeCount () ;\n  s.appendCString (\", \") ;\n  s.appendUnsigned (edgeCount) ;\n  s.appendCString (\" edge\") ;\n  if (edgeCount > 1) {\n    s.appendCString (\"s\") ;\n  }\n  return s ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\n#ifndef DO_NOT_GENERATE_CHECKINGS\n  void SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::checkGraph (LOCATION_ARGS) const {\n    GenericUniqueArray <GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" *> nodeArray (mNodeArray.count () COMMA_HERE) ;\n    nodeArray.appendObjects (mNodeArray.count (), nullptr) ;\n    buildNodeArray (mRoot, nodeArray) ;\n    macroAssertThere (nodeArray.count() == mNodeArray.count (), \"nodeArray.count() == %lld != mNodeArray.count () %lld\", nodeArray.count(), mNodeArray.count ()) ;\n    for (int32_t i=0 ; i<nodeArray.count() ; i++) {\n      macroAssertThere (nodeArray (i COMMA_HERE) == mNodeArray (i COMMA_HERE), \"nodeArray.(%lld) != mNodeArray.(%lld)\", i, i) ;\n      macroAssertThere (mDirectedGraph.isNodeDefined ((uint32_t) i), \"! mDirectedGraph.isNodeDefined (i) : %lld != 0\", i, 0) ;\n    }\n  }\n#endif\n\n//--------------------------------------------------------------------------------------------------\n//    GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (void) :\nmSharedGraph (nullptr) {\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::~ GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (void) {\n  macroDetachSharedObject (mSharedGraph) ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inSource) :\nmSharedGraph (nullptr) {\n  macroAssignSharedObject (mSharedGraph, inSource.mSharedGraph) ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::operator = (const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inSource) {\n  macroAssignSharedObject (mSharedGraph, inSource.mSharedGraph) ;\n  return * this ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::makeNewEmptyGraph (LOCATION_ARGS) {\n  macroMyNew (mSharedGraph, SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (THERE)) ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_string GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::getter_description (UNUSED_LOCATION_ARGS) const {\n  String s ;\n  if (!isValid ()) {\n    s = \"<not built>\" ;\n  }else{\n    s = mSharedGraph->internalDescription () ;\n  }\n  return GGS_string (s) ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nuint32_t GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::count () const {\n  uint32_t result = 0 ;\n  if (isValid ()) {\n    result = mSharedGraph->allNodeCount () ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_u_33__32_ GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::getter_count (UNUSED_LOCATION_ARGS) const {\n  return GGS_u_33__32_ (count ()) ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::drop (void) {\n  macroDetachSharedObject (mSharedGraph) ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::insulateGraph (LOCATION_ARGS) {\n  if ((mSharedGraph != nullptr) && !mSharedGraph->isUniquelyReferenced ()) {\n    SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * p = nullptr ;\n    macroMyNew (p, SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (THERE)) ;\n    p->copyFrom (mSharedGraph) ;\n    macroAssignSharedObject (mSharedGraph, p) ;\n    macroDetachSharedObject (p) ;\n    #ifndef DO_NOT_GENERATE_CHECKINGS\n      mSharedGraph->checkGraph (HERE) ;\n    #endif\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\n#ifdef PRAGMA_MARK_ALLOWED\n  #pragma mark getter_hasKey\n#endif\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_bool GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::getter_isNodeDefined (const GGS_string & inKey\n                                                   COMMA_UNUSED_LOCATION_ARGS) const {\n  GGS_bool result ;\n  if (isValid () && inKey.isValid ()) {\n    result = mSharedGraph->isNodeDefined (inKey.stringValue ()) ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nbool SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::isNodeDefined (const String & inKey) const {\n  bool result = false ;\n  for (int32_t i=0 ; (i<mNodeArray.count ()) && !result ; i++) {\n    const GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * p = mNodeArray (i COMMA_HERE) ;\n    result = p->mIsDefined && (p->mKey == inKey) ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\n#ifdef PRAGMA_MARK_ALLOWED\n  #pragma mark getter_locationForKey\n#endif\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_location GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::getter_locationForKey (const GGS_string & inKey,\n                                                     Compiler * inCompiler\n                                                     COMMA_LOCATION_ARGS) const {\n  GGS_location result ;\n  if (isValid () && inKey.isValid ()) {\n    result = mSharedGraph->locationForKey (inKey.stringValue (), inCompiler COMMA_THERE) ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_location SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::locationForKey (const String & inKey,\n                                          Compiler * inCompiler\n                                          COMMA_LOCATION_ARGS) const {\n  GGS_location result ;\n  bool found = false ;\n  bool ok = false ;\n  for (int32_t i=0 ; (i<mNodeArray.count ()) && !found ; i++) {\n    const GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * p = mNodeArray (i COMMA_HERE) ;\n    found = p->mKey == inKey ;\n    if (found && p->mIsDefined) {\n      ok = true ;\n      result = p->mDefinitionLocation ;\n    }\n  }\n  if (!ok) {\n    inCompiler->emitSemanticError (\n      GGS_location (),\n      String (\"graph locationForKey: node '\") + inKey + String (\"' is undefined\"),\n      GenericArray <FixItDescription> ()\n      COMMA_THERE\n    ) ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\n#ifdef PRAGMA_MARK_ALLOWED\n  #pragma mark getter_keyList\n#endif\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_STRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1169)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_string_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1169)), inCompiler COMMA_HERE) ;
   str0.appendCString (" SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::keyList (void) const {\n  GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_STRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1170)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_string_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1170)), inCompiler COMMA_HERE) ;
   str0.appendCString (" result = GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_STRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1170)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_string_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1170)), inCompiler COMMA_HERE) ;
   str0.appendCString ("::init (HERE) ;\n  for (int32_t i=0 ; i<mNodeArray.count () ; i++) {\n    result.plusPlusAssignOperation (mNodeArray (i COMMA_HERE)->mKey COMMA_HERE) ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_STRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1179)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_string_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1179)), inCompiler COMMA_HERE) ;
   str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::getter_keyList (UNUSED_LOCATION_ARGS) const {\n  GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_STRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1180)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_string_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1180)), inCompiler COMMA_HERE) ;
   str0.appendCString (" result ;\n  if (isValid ()) {\n    result = mSharedGraph->keyList () ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\n#ifdef PRAGMA_MARK_ALLOWED\n  #pragma mark getter_lkeyList\n#endif\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1195)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1195)), inCompiler COMMA_HERE) ;
   str0.appendCString (" SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::lkeyList (void) const {\n  GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1196)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1196)), inCompiler COMMA_HERE) ;
   str0.appendCString (" result = GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1196)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1196)), inCompiler COMMA_HERE) ;
   str0.appendCString ("::init (HERE) ;\n  for (int32_t i=0 ; i<mNodeArray.count () ; i++) {\n    const GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * p = mNodeArray (i COMMA_HERE) ;\n    GGS_location loc = p->mDefinitionLocation ;\n    if (! loc.isValid ()) {\n      loc = GGS_location::class_func_nowhere (HERE) ;\n    }\n    result.plusPlusAssignOperation (GGS_lstring (p->mKey, loc) COMMA_HERE) ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1210)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1210)), inCompiler COMMA_HERE) ;
   str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::getter_lkeyList (UNUSED_LOCATION_ARGS) const {\n  GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1211)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1211)), inCompiler COMMA_HERE) ;
   str0.appendCString (" result ;\n  if (isValid ()) {\n    result = mSharedGraph->lkeyList () ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\n#ifdef PRAGMA_MARK_ALLOWED\n  #pragma mark internalFindNode\n#endif\n\n//--------------------------------------------------------------------------------------------------\n\nstatic const GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * findNode (const String & inKey,\n                                   const GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * inNode) {\n  const GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * result = nullptr ;\n  while ((nullptr != inNode) && (result == nullptr)) {\n    const int32_t r = inKey.compare (inNode->mKey) ;\n    if (r < 0) {\n      inNode = inNode->mInfPtr ;\n    }else if (r > 0) {\n      inNode = inNode->mSupPtr ;\n    }else{\n      result = inNode ;\n    }\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\n#ifdef PRAGMA_MARK_ALLOWED\n  #pragma mark graph\n#endif\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::accumulateNodes (GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1250)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1250)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outNodeList) const {\n  outNodeList.plusPlusAssignOperation (mElement COMMA_HERE) ;\n  if (mInfPtr != nullptr) {\n    mInfPtr->accumulateNodes (outNodeList) ;\n  }\n  if (mSupPtr != nullptr) {\n    mSupPtr->accumulateNodes (outNodeList) ;\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::graph (GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1262)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1262)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outNodeList) const {\n  if (mRoot != nullptr) {\n    mRoot->accumulateNodes (outNodeList) ;\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1270)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1270)), inCompiler COMMA_HERE) ;
   str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::graph (void) const {\n  GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1271)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1271)), inCompiler COMMA_HERE) ;
   str0.appendCString (" result ;\n  if (isValid ()) {\n    mSharedGraph->graph (result) ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\n#ifdef PRAGMA_MARK_ALLOWED\n  #pragma mark subGraph\n#endif\n\n//--------------------------------------------------------------------------------------------------\n\nvoid SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::subGraph (GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & outResultingGraph,\n                            const GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1287)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1287)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & inStartNodes,\n                            const GGS_stringset & inNodesToExclude,\n                            Compiler * inCompiler\n                            COMMA_LOCATION_ARGS) const {\n//--- Build start node set\n  UInt32Set startNodeSet ;\n  UpEnumerator_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1293)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1293)), inCompiler COMMA_HERE) ;
   str0.appendCString (" enumerator1 (inStartNodes) ;\n  while (enumerator1.hasCurrentObject ()) {\n    const GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * nodePtr = findNode (enumerator1.current (THERE).mProperty_string.stringValue(), root()) ;\n    if (nullptr == nodePtr) {\n      String message (\"subgraphFromNodes: '\") ;\n      message.appendString (enumerator1.current (THERE).mProperty_string.stringValue()) ;\n      message.appendCString (\"' is not a declared node, cannot start from it\") ;\n      inCompiler->emitSemanticError (\n        enumerator1.current (THERE).mProperty_location,\n        message,\n        GenericArray <FixItDescription> ()\n        COMMA_THERE\n      ) ;\n    }else{\n      startNodeSet.add (nodePtr->mNodeID) ;\n    }\n    enumerator1.gotoNextObject () ;\n  }\n//--- Build node to exclude set\n  UInt32Set nodesToExcludeSet ;\n  UpEnumerator_stringset enumerator2 (inNodesToExclude) ;\n  while (enumerator2.hasCurrentObject ()) {\n    const GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * nodePtr = findNode (enumerator2.current_key (THERE).stringValue(), root()) ;\n    if (nullptr == nodePtr) {\n      String message (\"subgraphFromNodes: '\") ;\n      message.appendString (enumerator2.current_key (THERE).stringValue()) ;\n      message.appendCString (\"' is not a declared node, cannot be excluded\") ;\n      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;\n    }else{\n      nodesToExcludeSet.add (nodePtr->mNodeID) ;\n    }\n    enumerator2.gotoNextObject () ;\n  }\n//--- Build sub graph\n  const DirectedGraph theSubGraph = mDirectedGraph.subGraphFromNodes (\n    startNodeSet,\n    nodesToExcludeSet\n  ) ;\n//--- Enter nodes\n  GenericUniqueArray <uint32_t> nodeArray ; theSubGraph.getNodeValueArray (nodeArray) ;\n  for (int32_t i=0 ; i<nodeArray.count () ; i++) {\n    const uint32_t nodeIndex = nodeArray (i COMMA_HERE) ;\n    const GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * nodePtr = mNodeArray ((int32_t) nodeIndex COMMA_THERE) ;\n    GGS_lstring lkey ;\n    lkey.mProperty_string = nodePtr->mKey ;\n    lkey.mProperty_location = nodePtr->mDefinitionLocation ;\n    outResultingGraph.internalAddNode (\n      lkey,\n      \"subgraphFromNodes Internal error\",\n      nodePtr->mElement,\n      inCompiler\n      COMMA_THERE\n    ) ;\n  }\n//--- Enter edges\n  GenericUniqueArray <GraphEdge> edgeArray ; theSubGraph.getEdges (edgeArray) ;\n  for (int32_t i=0 ; i<edgeArray.count () ; i++) {\n    const uint32_t sourceNodeIndex = edgeArray (i COMMA_HERE).mSource ;\n    const GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * sourceNodePtr = mNodeArray ((int32_t) sourceNodeIndex COMMA_THERE) ;\n    GGS_lstring source ;\n    source.mProperty_string = sourceNodePtr->mKey ;\n    source.mProperty_location = sourceNodePtr->mDefinitionLocation ;\n    const uint32_t targetNodeIndex = edgeArray (i COMMA_HERE).mTarget ;\n    const GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * targetNodePtr = mNodeArray ((int32_t) targetNodeIndex COMMA_THERE) ;\n    GGS_lstring target ;\n    target.mProperty_string = targetNodePtr->mKey ;\n    target.mProperty_location = targetNodePtr->mDefinitionLocation ;\n    outResultingGraph.setter_addEdge (source, target COMMA_THERE) ;\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::subGraph (GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & outResultingGraph,\n                                const GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1367)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1367)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & inStartNodes,\n                                const GGS_stringset & inNodesToExclude,\n                                Compiler * inCompiler\n                                COMMA_LOCATION_ARGS) const {\n  if (isValid () && inStartNodes.isValid () && inNodesToExclude.isValid ()) {\n    outResultingGraph.makeNewEmptyGraph (THERE) ;\n    mSharedGraph->subGraph (\n      outResultingGraph,\n      inStartNodes,\n      inNodesToExclude,\n      inCompiler\n      COMMA_THERE\n    ) ;\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\n#ifdef PRAGMA_MARK_ALLOWED\n  #pragma mark Reversed Graph\n#endif\n\n//--------------------------------------------------------------------------------------------------\n\nvoid SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::copyReversedGraphFrom (const SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * inSource) {\n  macroUniqueSharedObject (this) ;\n  if (nullptr != inSource->mRoot) {\n    macroMyNew (mRoot, GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (inSource->mRoot)) ;\n    mNodeArray.appendObjects (inSource->mNodeArray.count (), nullptr) ;\n    buildNodeArray (mRoot, mNodeArray) ;\n    mDirectedGraph = inSource->mDirectedGraph.reversedGraph () ;\n  }\n  #ifndef DO_NOT_GENERATE_CHECKINGS\n    checkGraph (HERE) ;\n  #endif\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::reversedGraphFromGraph (const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inGraph\n                                              COMMA_LOCATION_ARGS) {\n  macroDetachSharedObject (mSharedGraph) ;\n  if (inGraph.isValid ()) {\n    macroMyNew (mSharedGraph, SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (THERE)) ;\n    mSharedGraph->copyReversedGraphFrom (inGraph.mSharedGraph) ;\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\n#ifdef PRAGMA_MARK_ALLOWED\n  #pragma mark Object Compare\n#endif\n\n//--------------------------------------------------------------------------------------------------\n\nint32_t SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::graphCompare (const SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * inOperand) const {\n  const int32_t r = int32_t (allNodeCount ()) - int32_t (inOperand->allNodeCount ()) ;\n  return r ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nComparisonResult GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::objectCompare (const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inOperand) const {\n  ComparisonResult result = ComparisonResult::invalid ;\n  if (isValid () && inOperand.isValid ()) {\n    const int32_t r = mSharedGraph->graphCompare (inOperand.mSharedGraph) ;\n    if (r < 0) {\n      result = ComparisonResult::firstOperandLowerThanSecond ;\n    }else if (r > 0) {\n      result = ComparisonResult::firstOperandGreaterThanSecond ;\n    }else{\n      result = ComparisonResult::operandEqual ;\n    }\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\n#ifdef PRAGMA_MARK_ALLOWED\n  #pragma mark Node Insertion\n#endif\n\n//--------------------------------------------------------------------------------------------------\n\nstatic void rotateLeft (GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * & ioRootPtr) {\n  GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * b = ioRootPtr->mSupPtr ;\n  ioRootPtr->mSupPtr = b->mInfPtr ;\n  b->mInfPtr = ioRootPtr;\n\n  if (b->mBalance >= 0) {\n    ioRootPtr->mBalance += 1 ;\n  }else{\n    ioRootPtr->mBalance += 1 - b->mBalance ;\n  }\n\n  if (ioRootPtr->mBalance > 0) {\n    b->mBalance += ioRootPtr->mBalance + 1 ;\n  }else{\n    b->mBalance += 1 ;\n  }\n  ioRootPtr = b ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nstatic void rotateRight (GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * & ioRootPtr) {\n  GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * b = ioRootPtr->mInfPtr ;\n  ioRootPtr->mInfPtr = b->mSupPtr ;\n  b->mSupPtr = ioRootPtr ;\n\n  if (b->mBalance > 0) {\n    ioRootPtr->mBalance += -b->mBalance - 1 ;\n  }else{\n    ioRootPtr->mBalance -= 1 ;\n  }\n  if (ioRootPtr->mBalance >= 0) {\n    b->mBalance -= 1 ;\n  }else{\n    b->mBalance += ioRootPtr->mBalance - 1 ;\n  }\n  ioRootPtr = b ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (const String & inKey,\n                                                            const uint32_t inNodeID) :\nmInfPtr (nullptr),\nmSupPtr (nullptr),\nmBalance (0),\nmKey (inKey),\nmNodeID (inNodeID),\nmElement (),\nmDefinitionLocation (),\nmReferenceLocationArray (),\nmIsDefined (false) {\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::internalInsert (GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * & ioRootPtr,\n                                         const String & inKey,\n                                         bool & ioExtension) {\n  GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * matchingEntry = nullptr ;\n  if (ioRootPtr == nullptr) {\n    macroMyNew (ioRootPtr, GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (inKey, (uint32_t) mNodeArray.count ())) ;\n    mDirectedGraph.addNode ((uint32_t) mNodeArray.count ()) ;\n    mNodeArray.appendObject (ioRootPtr) ;\n    ioExtension = true ;\n    matchingEntry = ioRootPtr ;\n  }else{\n    macroValidPointer (ioRootPtr) ;\n    const int32_t comparaison = ioRootPtr->mKey.compare (inKey) ;\n    if (comparaison > 0) {\n      matchingEntry = internalInsert (ioRootPtr->mInfPtr, inKey, ioExtension) ;\n      if (ioExtension) {\n        ioRootPtr->mBalance += 1 ;\n        if (ioRootPtr->mBalance == 0) {\n          ioExtension = false;\n        }else if (ioRootPtr->mBalance == 2) {\n          if (ioRootPtr->mInfPtr->mBalance == -1) {\n            rotateLeft (ioRootPtr->mInfPtr) ;\n          }\n          rotateRight (ioRootPtr) ;\n          ioExtension = false;\n        }\n      }\n    }else if (comparaison < 0) {\n      matchingEntry = internalInsert (ioRootPtr->mSupPtr, inKey, ioExtension) ;\n      if (ioExtension) {\n        ioRootPtr->mBalance-- ;\n        if (ioRootPtr->mBalance == 0) {\n          ioExtension = false ;\n        }else if (ioRootPtr->mBalance == -2) {\n          if (ioRootPtr->mSupPtr->mBalance == 1) {\n            rotateRight (ioRootPtr->mSupPtr) ;\n          }\n          rotateLeft (ioRootPtr) ;\n          ioExtension = false;\n        }\n      }\n    }else{ // Entry already exists\n      matchingEntry = ioRootPtr ;\n      ioExtension = false ;\n    }\n  }\n  return matchingEntry ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\n#ifdef PRAGMA_MARK_ALLOWED\n  #pragma mark internalAddNode\n#endif\n\n//--------------------------------------------------------------------------------------------------\n\nGraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::findOrAddNodeForKey (const String & inKey) {\n  bool extension = false ; // Unused here\n  return internalInsert (mRoot, inKey, extension) ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::internalAddNode (const GGS_lstring & inKey,\n                                   const char * inErrorMessage,\n                                   const GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ELEMENT_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1575)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_element_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1575)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & inElement,\n                                   Compiler * inCompiler\n                                   COMMA_LOCATION_ARGS) {\n  GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * node = findOrAddNodeForKey (inKey.mProperty_string.stringValue ()) ;\n  if (!node->mIsDefined) { // Node exists, but is undefined\n    node->mElement = inElement ;\n    node->mDefinitionLocation = inKey.mProperty_location ;\n    node->mIsDefined = true ;\n  }else{ // Error : node redefinition\n    GGS_lstring existingKey ;\n    existingKey.mProperty_location = node->mDefinitionLocation ;\n    existingKey.mProperty_string = GGS_string (node->mKey) ;\n    inCompiler->semanticErrorWith_K_L_message (existingKey, inErrorMessage, inKey.mProperty_location COMMA_THERE) ;\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::internalAddNode (const GGS_lstring & inKey,\n                                       const char * inErrorMessage,\n                                       const GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ELEMENT_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1595)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_element_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1595)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & inElement,\n                                       Compiler * inCompiler\n                                       COMMA_LOCATION_ARGS) {\n  if (isValid () && inKey.isValid () && inElement.isValid ()) {\n    insulateGraph (THERE) ;\n    macroAssert (nullptr != mSharedGraph, \"mSharedGraph == nullptr\", 0, 0) ;\n    if (nullptr != mSharedGraph) {\n      mSharedGraph->internalAddNode (inKey, inErrorMessage, inElement, inCompiler COMMA_THERE) ;\n    }\n    #ifndef DO_NOT_GENERATE_CHECKINGS\n      mSharedGraph->checkGraph (HERE) ;\n    #endif\n  }\n}\n\n\n//--------------------------------------------------------------------------------------------------\n\n#ifdef PRAGMA_MARK_ALLOWED\n  #pragma mark modifier noteNode\n#endif\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::setter_noteNode (const GGS_lstring & inKey\n                                       COMMA_LOCATION_ARGS) {\n  if (isValid () && inKey.isValid ()) {\n    insulateGraph (THERE) ;\n    macroAssert (nullptr != mSharedGraph, \"mSharedGraph == nullptr\", 0, 0) ;\n    GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * node = (nullptr == mSharedGraph)\n      ? nullptr\n      : mSharedGraph->findOrAddNodeForKey (inKey.mProperty_string.stringValue ())\n    ;\n    if (nullptr != node) {\n      node->mReferenceLocationArray.appendObject (inKey.mProperty_location) ;\n    }\n    #ifndef DO_NOT_GENERATE_CHECKINGS\n      mSharedGraph->checkGraph (HERE) ;\n    #endif\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\n#ifdef PRAGMA_MARK_ALLOWED\n  #pragma mark Modifier addEdge\n#endif\n\n//--------------------------------------------------------------------------------------------------\n\nvoid SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::addEdge (const String & inSourceNodeKey,\n                           const GGS_location & inSourceNodeLocation,\n                           const String & inTargetNodeKey,\n                           const GGS_location & inTargetNodeLocation) {\n  GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * sourceNode = findOrAddNodeForKey (inSourceNodeKey) ;\n  macroValidPointer (sourceNode) ;\n  GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * targetNode = findOrAddNodeForKey (inTargetNodeKey) ;\n  macroValidPointer (targetNode) ;\n  sourceNode->mReferenceLocationArray.appendObject (inSourceNodeLocation) ;\n  targetNode->mReferenceLocationArray.appendObject (inTargetNodeLocation) ;\n  mDirectedGraph.addEdge (sourceNode->mNodeID, targetNode->mNodeID) ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::setter_addEdge (const GGS_lstring & inSourceNodeKey,\n                                      const GGS_lstring & inTargetNodeKey\n                                      COMMA_UNUSED_LOCATION_ARGS) {\n  if (isValid () && inSourceNodeKey.isValid () && inTargetNodeKey.isValid ()) {\n    insulateGraph (HERE) ;\n    macroAssert (nullptr != mSharedGraph, \"mSharedGraph == nullptr\", 0, 0) ;\n    if (nullptr != mSharedGraph) {\n      mSharedGraph->addEdge (inSourceNodeKey.mProperty_string.stringValue (),\n                             inSourceNodeKey.mProperty_location,\n                             inTargetNodeKey.mProperty_string.stringValue (),\n                             inTargetNodeKey.mProperty_location) ;\n    }\n    #ifndef DO_NOT_GENERATE_CHECKINGS\n      mSharedGraph->checkGraph (HERE) ;\n    #endif\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\n#ifdef PRAGMA_MARK_ALLOWED\n  #pragma mark Output graphviz text\n#endif\n\n//--------------------------------------------------------------------------------------------------\n\nString SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::getter_graphviz (void) const {\n  GenericUniqueArray <String> nodeNameArray ;\n  for (int32_t i=0 ; i<mNodeArray.count () ; i++) {\n    nodeNameArray.appendObject (mNodeArray (i COMMA_HERE)->mKey) ;\n  }\n  return mDirectedGraph.graphvizString (nodeNameArray) ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_string GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::getter_graphviz (UNUSED_LOCATION_ARGS) const {\n  GGS_string result ;\n  if (isValid ()) {\n    result = GGS_string (mSharedGraph->getter_graphviz ()) ;\n  }\n  return result ;\n}\n\n\n//--------------------------------------------------------------------------------------------------\n\n#ifdef PRAGMA_MARK_ALLOWED\n  #pragma mark Output arc list\n#endif\n\n//--------------------------------------------------------------------------------------------------\n\nvoid SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::edges (GGS__5B_stringString_5D_ & ioList) const {\n  GenericUniqueArray <GraphEdge> edgeArray ; mDirectedGraph.getEdges (edgeArray) ;\n  for (int32_t i=0 ; i<edgeArray.count () ; i++) {\n    const GraphEdge edge = edgeArray (i COMMA_HERE) ;\n    const GGS_stringString v = GGS_stringString (\n      mNodeArray ((int32_t) edge.mSource COMMA_HERE)->mKey,\n      mNodeArray ((int32_t) edge.mTarget COMMA_HERE)->mKey\n    ) ;\n    ioList.plusPlusAssignOperation (v COMMA_HERE) ;\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS__5B_stringString_5D_ GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::getter_edges (LOCATION_ARGS) const {\n  GGS__5B_stringString_5D_ result ;\n  if (isValid ()) {\n    result = GGS__5B_stringString_5D_::init (THERE) ;\n    mSharedGraph->edges (result) ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\n#ifdef PRAGMA_MARK_ALLOWED\n  #pragma mark getter_undefinedNodeCount\n#endif\n\n//--------------------------------------------------------------------------------------------------\n\nstatic void countUndefinedNodeCount (const GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * inNode, uint32_t & ioCount) {\n  if (nullptr != inNode) {\n    countUndefinedNodeCount (inNode->mInfPtr, ioCount) ;\n    if (! inNode->mIsDefined) {\n      ioCount += 1 ;\n    }\n    countUndefinedNodeCount (inNode->mSupPtr, ioCount) ;\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_u_33__32_ GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::getter_undefinedNodeCount (UNUSED_LOCATION_ARGS) const {\n  GGS_u_33__32_ result ;\n  if (isValid ()) {\n    uint32_t undefinedNodeCount = 0 ;\n    countUndefinedNodeCount (mSharedGraph->root (), undefinedNodeCount) ;\n    result = GGS_u_33__32_ (undefinedNodeCount) ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\n#ifdef PRAGMA_MARK_ALLOWED\n  #pragma mark getter_undefinedNodeKeyList\n#endif\n\n//--------------------------------------------------------------------------------------------------\n\nstatic void buildUndefinedNodeKeyList (const GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * inNode, GGS__5B_string_5D_ & ioResult) {\n  if (nullptr != inNode) {\n    buildUndefinedNodeKeyList (inNode->mInfPtr, ioResult) ;\n    if (!inNode->mIsDefined) {\n      ioResult.plusPlusAssignOperation (GGS_string (inNode->mKey) COMMA_HERE) ;\n    }\n    buildUndefinedNodeKeyList (inNode->mSupPtr, ioResult) ;\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS__5B_string_5D_ GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::getter_undefinedNodeKeyList (LOCATION_ARGS) const {\n  GGS__5B_string_5D_ result ;\n  if (isValid ()) {\n    result = GGS__5B_string_5D_::init (THERE) ;\n    buildUndefinedNodeKeyList (mSharedGraph->root (), result) ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\n#ifdef PRAGMA_MARK_ALLOWED\n  #pragma mark Find circularities\n#endif\n\n//--------------------------------------------------------------------------------------------------\n\nvoid SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::internalFindCircularities (GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1803)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1803)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outInfoList,\n                                             GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1804)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1804)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outNodeKeyList) const {\n  GenericUniqueArray <uint32_t> nodeArray ; mDirectedGraph.getNodesInvolvedInCircularities (nodeArray) ;\n//--- Add nodes\n  outInfoList.removeAll () ;\n  outNodeKeyList = GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1808)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1808)), inCompiler COMMA_HERE) ;
   str0.appendCString ("::init (HERE) ;\n  for (int32_t i=0 ; i<nodeArray.count () ; i++) {\n    const uint32_t nodeIndex = nodeArray (i COMMA_HERE) ;\n    const GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * nodePtr = mNodeArray ((int32_t) nodeIndex COMMA_HERE) ;\n    outInfoList.plusPlusAssignOperation (nodePtr->mElement COMMA_HERE) ;\n    GGS_lstring lkey ;\n    lkey.mProperty_location = nodePtr->mDefinitionLocation ;\n    lkey.mProperty_string = GGS_string (nodePtr->mKey) ;\n    outNodeKeyList.plusPlusAssignOperation (lkey COMMA_HERE) ;\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::internalFindCircularities (GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1822)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1822)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outInfoList,\n                                                 GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1823)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1823)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outNodeKeyList\n                                                 COMMA_UNUSED_LOCATION_ARGS) const {\n  outNodeKeyList.drop () ;\n  if (isValid ()) {\n    mSharedGraph->internalFindCircularities (outInfoList, outNodeKeyList) ;\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\n#ifdef PRAGMA_MARK_ALLOWED\n  #pragma mark Nodes with no predecessor\n#endif\n\n//--------------------------------------------------------------------------------------------------\n\nvoid SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::internalNodesWithNoPredecessor (GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1839)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1839)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outInfoList,\n                                                  GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1840)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1840)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outNodeKeyList) const {\n  GenericUniqueArray <uint32_t> nodeArray ; mDirectedGraph.getNodesWithNoPredecessor (nodeArray) ;\n//--- Add nodes\n  outInfoList.removeAll () ;\n  outNodeKeyList = GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1844)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1844)), inCompiler COMMA_HERE) ;
   str0.appendCString ("::init (HERE) ;\n  for (int32_t i=0 ; i<nodeArray.count () ; i++) {\n    const uint32_t nodeIndex = nodeArray (i COMMA_HERE) ;\n    const GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * nodePtr = mNodeArray ((int32_t) nodeIndex COMMA_HERE) ;\n    outInfoList.plusPlusAssignOperation (nodePtr->mElement COMMA_HERE) ;\n    GGS_lstring lkey ;\n    lkey.mProperty_location = nodePtr->mDefinitionLocation ;\n    lkey.mProperty_string = GGS_string (nodePtr->mKey) ;\n    outNodeKeyList.plusPlusAssignOperation (lkey COMMA_HERE) ;\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::internalNodesWithNoPredecessor (GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1858)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1858)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outInfoList,\n                                                      GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1859)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1859)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outNodeKeyList\n                                                      COMMA_UNUSED_LOCATION_ARGS) const {\n  outNodeKeyList.drop () ;\n  if (isValid ()) {\n    mSharedGraph->internalNodesWithNoPredecessor (outInfoList, outNodeKeyList) ;\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\n#ifdef PRAGMA_MARK_ALLOWED\n  #pragma mark Nodes with no successor\n#endif\n\n//--------------------------------------------------------------------------------------------------\n\nvoid SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::internalNodesWithNoSuccessor (GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1875)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1875)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outInfoList,\n                                                GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1876)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1876)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outNodeKeyList) const {\n  GenericUniqueArray <uint32_t> nodeArray ; mDirectedGraph.getNodesWithNoSuccessor (nodeArray) ;\n//--- Add nodes\n  outInfoList.removeAll () ;\n  outNodeKeyList = GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1880)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1880)), inCompiler COMMA_HERE) ;
   str0.appendCString ("::init (HERE) ;\n  for (int32_t i=0 ; i<nodeArray.count () ; i++) {\n    const uint32_t nodeIndex = nodeArray (i COMMA_HERE) ;\n    const GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * nodePtr = mNodeArray ((int32_t) nodeIndex COMMA_HERE) ;\n    outInfoList.plusPlusAssignOperation (nodePtr->mElement COMMA_HERE) ;\n    GGS_lstring lkey ;\n    lkey.mProperty_location = nodePtr->mDefinitionLocation ;\n    lkey.mProperty_string = GGS_string (nodePtr->mKey) ;\n    outNodeKeyList.plusPlusAssignOperation (lkey COMMA_HERE) ;\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::internalNodesWithNoSuccessor (GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1894)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1894)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outInfoList,\n                                                    GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1895)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1895)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outNodeKeyList\n                                                    COMMA_UNUSED_LOCATION_ARGS) const {\n  outNodeKeyList.drop () ;\n  if (isValid ()) {\n    mSharedGraph->internalNodesWithNoSuccessor (outInfoList, outNodeKeyList) ;\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\n#ifdef PRAGMA_MARK_ALLOWED\n  #pragma mark Breath First Topological sort\n#endif\n\n//--------------------------------------------------------------------------------------------------\n\nvoid SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::internalTopologicalSort (GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1911)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1911)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outSortedList,\n                                           GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1912)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1912)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outSortedNodeKeyList,\n                                           GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1913)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1913)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outUnsortedList,\n                                           GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1914)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1914)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outUnsortedNodeKeyList) const {\n  GenericUniqueArray <uint32_t> sortedNodes ;\n  GenericUniqueArray <uint32_t> unsortedNodes ;\n  mDirectedGraph.topologicalSort (sortedNodes, unsortedNodes) ;\n//--- Add sorted nodes\n  outSortedList.removeAll () ;\n  outSortedNodeKeyList = GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1920)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1920)), inCompiler COMMA_HERE) ;
   str0.appendCString ("::init (HERE) ;\n  for (int32_t i=0 ; i<sortedNodes.count () ; i++) {\n    const uint32_t nodeIndex = sortedNodes (i COMMA_HERE) ;\n    const GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * nodePtr = mNodeArray ((int32_t) nodeIndex COMMA_HERE) ;\n    outSortedList.plusPlusAssignOperation (nodePtr->mElement COMMA_HERE) ;\n    GGS_lstring lkey ;\n    lkey.mProperty_location = nodePtr->mDefinitionLocation ;\n    lkey.mProperty_string = GGS_string (nodePtr->mKey) ;\n    outSortedNodeKeyList.plusPlusAssignOperation (lkey COMMA_HERE) ;\n  }\n//--- Add unsorted nodes\n  outUnsortedList.removeAll () ;\n  outUnsortedNodeKeyList = GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1932)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1932)), inCompiler COMMA_HERE) ;
   str0.appendCString ("::init (HERE) ;\n  for (int32_t i=0 ; i<unsortedNodes.count () ; i++) {\n    const uint32_t nodeIndex = unsortedNodes (i COMMA_HERE) ;\n    const GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * nodePtr = mNodeArray ((int32_t) nodeIndex COMMA_HERE) ;\n    outUnsortedList.plusPlusAssignOperation (nodePtr->mElement COMMA_HERE) ;\n    GGS_lstring lkey ;\n    lkey.mProperty_location = nodePtr->mDefinitionLocation ;\n    lkey.mProperty_string = GGS_string (nodePtr->mKey) ;\n    outUnsortedNodeKeyList.plusPlusAssignOperation (lkey COMMA_HERE) ;\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::internalTopologicalSort (GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1946)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1946)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outSortedList,\n                                               GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1947)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1947)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outSortedNodeKeyList,\n                                               GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1948)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1948)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outUnsortedList,\n                                               GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1949)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1949)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outUnsortedNodeKeyList,\n                                               Compiler * inCompiler\n                                               COMMA_LOCATION_ARGS) const {\n  outSortedNodeKeyList.drop () ;\n  outUnsortedNodeKeyList.drop () ;\n  if (isValid ()) {\n    uint32_t undefinedNodeCount = 0 ;\n    countUndefinedNodeCount (mSharedGraph->root (), undefinedNodeCount) ;\n    if (0 != undefinedNodeCount) {\n      String s (\"Cannot apply graph topologicalSort: there \") ;\n      if (undefinedNodeCount > 1) {\n        s.appendCString (\"are \") ;\n        s.appendUnsigned (undefinedNodeCount) ;\n        s.appendCString (\" undefined nodes\") ;\n      }else{\n        s.appendCString (\"is 1 undefined node\") ;\n      }\n      inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;\n    }else{\n      mSharedGraph->internalTopologicalSort (outSortedList, outSortedNodeKeyList, outUnsortedList, outUnsortedNodeKeyList) ;\n    }\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\n#ifdef PRAGMA_MARK_ALLOWED\n  #pragma mark Depth First Topological sort\n#endif\n\n//--------------------------------------------------------------------------------------------------\n\nvoid SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::internalDepthFirstTopologicalSort (GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1981)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1981)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outSortedList,\n                                                     GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1982)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1982)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outSortedNodeKeyList,\n                                                     GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1983)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1983)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outUnsortedList,\n                                                     GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1984)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1984)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outUnsortedNodeKeyList) const {\n  GenericUniqueArray <uint32_t> sortedNodes ;\n  GenericUniqueArray <uint32_t> unsortedNodes ;\n  mDirectedGraph.depthFirstTopologicalSort (sortedNodes, unsortedNodes) ;\n//--- Add sorted nodes\n  outSortedList.removeAll () ;\n  outSortedNodeKeyList = GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1990)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 1990)), inCompiler COMMA_HERE) ;
   str0.appendCString ("::init (HERE) ;\n  for (int32_t i=0 ; i<sortedNodes.count () ; i++) {\n    const uint32_t nodeIndex = sortedNodes (i COMMA_HERE) ;\n    const GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * nodePtr = mNodeArray ((int32_t) nodeIndex COMMA_HERE) ;\n    outSortedList.plusPlusAssignOperation (nodePtr->mElement COMMA_HERE) ;\n    GGS_lstring lkey ;\n    lkey.mProperty_location = nodePtr->mDefinitionLocation ;\n    lkey.mProperty_string = GGS_string (nodePtr->mKey) ;\n    outSortedNodeKeyList.plusPlusAssignOperation (lkey COMMA_HERE) ;\n  }\n//--- Add unsorted nodes\n  outUnsortedList.removeAll () ;\n  outUnsortedNodeKeyList = GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2002)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2002)), inCompiler COMMA_HERE) ;
   str0.appendCString ("::init (HERE) ;\n  for (int32_t i=0 ; i<unsortedNodes.count () ; i++) {\n    const uint32_t nodeIndex = unsortedNodes (i COMMA_HERE) ;\n    const GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * nodePtr = mNodeArray ((int32_t) nodeIndex COMMA_HERE) ;\n    outUnsortedList.plusPlusAssignOperation (nodePtr->mElement COMMA_HERE) ;\n    GGS_lstring lkey ;\n    lkey.mProperty_location = nodePtr->mDefinitionLocation ;\n    lkey.mProperty_string = GGS_string (nodePtr->mKey) ;\n    outUnsortedNodeKeyList.plusPlusAssignOperation (lkey COMMA_HERE) ;\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::internalDepthFirstTopologicalSort (GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2016)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2016)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outSortedList,\n                                                         GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2017)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2017)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outSortedNodeKeyList,\n                                                         GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2018)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2018)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outUnsortedList,\n                                                         GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2019)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2019)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outUnsortedNodeKeyList,\n                                                         Compiler * inCompiler\n                                                         COMMA_LOCATION_ARGS) const {\n  outSortedNodeKeyList.drop () ;\n  outUnsortedNodeKeyList.drop () ;\n  if (isValid ()) {\n    uint32_t undefinedNodeCount = 0 ;\n    countUndefinedNodeCount (mSharedGraph->root (), undefinedNodeCount) ;\n    if (0 != undefinedNodeCount) {\n      String s (\"Cannot apply graph topologicalSort: there \") ;\n      if (undefinedNodeCount > 1) {\n        s.appendCString (\"are \") ;\n        s.appendUnsigned (undefinedNodeCount) ;\n        s.appendCString (\" undefined nodes\") ;\n      }else{\n        s.appendCString (\"is 1 undefined node\") ;\n      }\n      inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;\n    }else{\n      mSharedGraph->internalDepthFirstTopologicalSort (outSortedList, outSortedNodeKeyList, outUnsortedList, outUnsortedNodeKeyList) ;\n    }\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\n#ifdef PRAGMA_MARK_ALLOWED\n  #pragma mark getter_undefinedNodeReferenceList\n#endif\n\n//--------------------------------------------------------------------------------------------------\n\nstatic void buildUndefinedNodeReferenceList (const GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * inNode,\n                                             GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2052)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2052)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & ioResult) {\n  if (nullptr != inNode) {\n    buildUndefinedNodeReferenceList (inNode->mInfPtr, ioResult) ;\n    if (!inNode->mIsDefined) {\n      GGS_lstring lkey ;\n      lkey.mProperty_string = GGS_string (inNode->mKey) ;\n      for (int32_t i=0 ; i < inNode->mReferenceLocationArray.count () ; i++) {\n        lkey.mProperty_location = inNode->mReferenceLocationArray (i COMMA_HERE) ;\n        ioResult.plusPlusAssignOperation (lkey COMMA_HERE) ;\n      }\n    }\n    buildUndefinedNodeReferenceList (inNode->mSupPtr, ioResult) ;\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2069)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2069)), inCompiler COMMA_HERE) ;
   str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::getter_undefinedNodeReferenceList (LOCATION_ARGS) const {\n  GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2070)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2070)), inCompiler COMMA_HERE) ;
   str0.appendCString (" result ;\n  if (isValid ()) {\n    result = GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2072)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2072)), inCompiler COMMA_HERE) ;
   str0.appendCString ("::init (THERE) ;\n    buildUndefinedNodeReferenceList (mSharedGraph->root (), result) ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\n#ifdef PRAGMA_MARK_ALLOWED\n  #pragma mark Modifier removeEdgesToNode\n#endif\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::setter_removeEdgesToNode (const GGS_string & inNodeName,\n                                                Compiler * inCompiler\n                                                COMMA_LOCATION_ARGS) {\n  if (isValid () && inNodeName.isValid ()) {\n    insulateGraph (HERE) ;\n    macroAssert (nullptr != mSharedGraph, \"mSharedGraph == nullptr\", 0, 0) ;\n    if (nullptr != mSharedGraph) {\n      mSharedGraph->removeEdgesToNode (inNodeName.stringValue (), inCompiler COMMA_THERE) ;\n    }\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::removeEdgesToNode (const String & inNodeName,\n                                     Compiler * inCompiler\n                                     COMMA_LOCATION_ARGS) {\n//--- Find node\n  const GraphNode_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * node = findNode (inNodeName, mRoot) ;\n  if (nullptr == node) {\n    String s (\"graph removeEdgesToNode: node '\") ;\n    s.appendString (inNodeName) ;\n    s.appendCString (\"' does not exist\") ;\n    inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;\n  }else{\n    const uint32_t nodeIndex = node->mNodeID ;\n    mDirectedGraph.removeEdgesToNode (nodeIndex COMMA_HERE) ;\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\n#ifdef PRAGMA_MARK_ALLOWED\n  #pragma mark Modifier removeEdgesToDominators\n#endif\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::setter_removeEdgesToDominators (LOCATION_ARGS) {\n  if (isValid ()) {\n    insulateGraph (HERE) ;\n    macroAssert (nullptr != mSharedGraph, \"mSharedGraph == nullptr\", 0, 0) ;\n    if (nullptr != mSharedGraph) {\n      mSharedGraph->removeEdgesToDominators (THERE) ;\n    }\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid SharedGraph_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::removeEdgesToDominators (LOCATION_ARGS) {\n//--- Find start nodes\n  GenericUniqueArray <uint32_t> startNodes ; mDirectedGraph.getNodesWithNoPredecessor (startNodes) ;\n//--- Add a dummy start node for handling case where there several start nodes\n  const uint32_t dummyNodeIndex = mDirectedGraph.unusedNodeIndex () ;\n//--- Add edges from dummy node to start nodes\n  for (int32_t i=0 ; i<startNodes.count () ; i++) {\n    mDirectedGraph.addEdge (dummyNodeIndex, startNodes (i COMMA_HERE)) ;\n  }\n//--- Remove edge to dominator\n  mDirectedGraph.removeEdgesToDominator (THERE) ;\n//--- Remove dummy node\n  mDirectedGraph.removeNode (dummyNodeIndex) ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::init (LOCATION_ARGS) {\n  GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" result ;\n  result.makeNewEmptyGraph (THERE) ;\n  return result ;\n}\n\n") ;
-  UpEnumerator__5B_graphInsertModifier_5D_ enumerator_89810 (constinArgument_INSERT_5F_MODIFIER_5F_LIST) ;
+  UpEnumerator__5B_graphInsertModifier_5D_ enumerator_89810 (constinArgument_insert_5F_modifier_5F_list) ;
   while (enumerator_89810.hasCurrentObject ()) {
   str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::setter_") ;
   str0.plusAssignOperation (enumerator_89810.current (HERE).readProperty_mInsertModifierName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-graph.galgas4", 2162)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (") ;
@@ -5742,7 +5742,7 @@ GGS_string function_graphTypeSpecificImplementation (const GGS_string & constinA
   str0.appendCString (",\n") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ELEMENT_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2163)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_element_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2163)), inCompiler COMMA_HERE) ;
   str0.appendCString (" inElement") ;
   str0.appendCString (",\n") ;
   str0.appendSpacesUntilColumn (column0) ;
@@ -5754,127 +5754,127 @@ GGS_string function_graphTypeSpecificImplementation (const GGS_string & constinA
     enumerator_89810.gotoNextObject () ;
   }
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::method_topologicalSort (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2174)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2174)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outSortedList,\n                       ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2175)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2175)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outSortedKeyList,\n                       ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2176)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2176)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outUnsortedList,\n                       ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2177)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2177)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outUnsortedKeyList,\n                       ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("Compiler * inCompiler\n                       ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_LOCATION_ARGS) const {\n  GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2180)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2180)), inCompiler COMMA_HERE) ;
   str0.appendCString (" sortedList ;\n  GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2181)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2181)), inCompiler COMMA_HERE) ;
   str0.appendCString (" unsortedList ;\n  internalTopologicalSort (sortedList, outSortedKeyList, unsortedList, outUnsortedKeyList, inCompiler COMMA_THERE) ;\n  outSortedList = GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2183)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2183)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (sortedList) ;\n  outUnsortedList = GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2184)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2184)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (unsortedList) ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::method_depthFirstTopologicalSort (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2189)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2189)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outSortedList,\n                       ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2190)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2190)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outSortedKeyList,\n                       ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2191)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2191)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outUnsortedList,\n                       ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2192)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2192)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outUnsortedKeyList,\n                       ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("Compiler * inCompiler\n                       ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_LOCATION_ARGS) const {\n  GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2195)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2195)), inCompiler COMMA_HERE) ;
   str0.appendCString (" sortedList ;\n  GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2196)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2196)), inCompiler COMMA_HERE) ;
   str0.appendCString (" unsortedList ;\n  internalDepthFirstTopologicalSort (sortedList, outSortedKeyList, unsortedList, outUnsortedKeyList, inCompiler COMMA_THERE) ;\n  outSortedList = GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2198)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2198)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (sortedList) ;\n  outUnsortedList = GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2199)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2199)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (unsortedList) ;\n}\n\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::getter_reversedGraph (LOCATION_ARGS) const {\n  GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" result ;\n  result.reversedGraphFromGraph (*this COMMA_THERE) ;\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::method_circularities (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2213)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2213)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outInfoList,\n                       ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2214)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2214)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outKeyList\n                       ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_LOCATION_ARGS) const {\n  GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2216)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2216)), inCompiler COMMA_HERE) ;
   str0.appendCString (" infoList ;\n  internalFindCircularities (infoList, outKeyList COMMA_THERE) ;\n  outInfoList = GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2218)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2218)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (infoList) ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::method_nodesWithNoSuccessor (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2223)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2223)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outInfoList,\n                       ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2224)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2224)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outKeyList\n                       ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_LOCATION_ARGS) const {\n  GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2226)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2226)), inCompiler COMMA_HERE) ;
   str0.appendCString (" infoList ;\n  internalNodesWithNoSuccessor (infoList, outKeyList COMMA_THERE) ;\n  outInfoList = GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2228)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2228)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (infoList) ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::method_nodesWithNoPredecessor (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2233)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2233)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outInfoList,\n                       ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2234)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2234)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & outKeyList\n                       ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_LOCATION_ARGS) const {\n  GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2236)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2236)), inCompiler COMMA_HERE) ;
   str0.appendCString (" infoList ;\n  internalNodesWithNoPredecessor (infoList, outKeyList COMMA_THERE) ;\n  outInfoList = GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2238)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2238)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (infoList) ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::getter_subgraphFromNodes (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2243)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2243)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & inStartKeyList,\n                                        ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("const GGS_stringset & inKeysToExclude,\n                                        ") ;
@@ -5882,21 +5882,21 @@ GGS_string function_graphTypeSpecificImplementation (const GGS_string & constinA
   str0.appendCString ("Compiler * inCompiler\n                                        ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_LOCATION_ARGS) const {\n  GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" result ;\n  subGraph (result, inStartKeyList, inKeysToExclude, inCompiler COMMA_THERE) ;\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2254)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2254)), inCompiler COMMA_HERE) ;
   str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::getter_nodeList (UNUSED_LOCATION_ARGS) const {\n  GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ASSOCIATED_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2255)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_associated_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2255)), inCompiler COMMA_HERE) ;
   str0.appendCString (" resultingList ;\n  if (isValid ()) {\n    resultingList = graph () ;\n  }\n  return resultingList ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2264)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2264)), inCompiler COMMA_HERE) ;
   str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::getter_accessibleNodesFrom (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2264)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2264)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & inStartKeyList,\n                                        ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("const GGS_stringset & inNodesToExclude,\n                                        ") ;
@@ -5904,9 +5904,9 @@ GGS_string function_graphTypeSpecificImplementation (const GGS_string & constinA
   str0.appendCString ("Compiler * inCompiler\n                                        ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_LOCATION_ARGS) const {\n  GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_LSTRING_5F_ARRAY_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2268)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_lstring_5F_array_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-graph.galgas4", 2268)), inCompiler COMMA_HERE) ;
   str0.appendCString (" result ;\n  GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" resultingGraph ;\n  subGraph (\n    resultingGraph,\n    inStartKeyList,\n    inNodesToExclude,\n    inCompiler\n    COMMA_THERE\n  ) ;\n  if (resultingGraph.isValid ()) {\n    result = resultingGraph.getter_lkeyList (THERE) ;\n  }\n  return result ;\n}\n\n") ;
   result = str0 ;
 //---
@@ -6134,28 +6134,28 @@ void cPtr_optionalTypeForGeneration::method_appendSpecificImplementation (const 
 //   Function optionalTypeHeader1
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_optionalTypeHeader_31_ (const GGS_string & constinArgument_TYPE_5F_NAME,
-                                            const GGS_string & constinArgument_TYPE_5F_IDENTIFIER,
-                                            const GGS_string & constinArgument_UNWRAPPED_5F_TYPE_5F_IDENTIFIER,
+GGS_string function_optionalTypeHeader_31_ (const GGS_string & constinArgument_type_5F_name,
+                                            const GGS_string & constinArgument_type_5F_identifier,
+                                            const GGS_string & constinArgument_unwrapped_5F_type_5F_identifier,
                                             Compiler * inCompiler
                                             COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//") ;
-  str0.plusAssignOperation (GGS_string (" Phase 1: ").add_operation (constinArgument_TYPE_5F_NAME, inCompiler COMMA_SOURCE_FILE ("declaration-type-optional.galgas4", 257)).add_operation (GGS_string (" optional"), inCompiler COMMA_SOURCE_FILE ("declaration-type-optional.galgas4", 257)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (GGS_string (" Phase 1: ").add_operation (constinArgument_type_5F_name, inCompiler COMMA_SOURCE_FILE ("declaration-type-optional.galgas4", 257)).add_operation (GGS_string (" optional"), inCompiler COMMA_SOURCE_FILE ("declaration-type-optional.galgas4", 257)), inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\nclass GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" {\n//--------------------------------- Private property\n  private: GGS_") ;
-  str0.plusAssignOperation (constinArgument_UNWRAPPED_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_unwrapped_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" mValue ;\n  private: OptionalState mState ;\n\n//--------------------------------- Default constructor\n  public: GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (void) ;\n\n//--------------------------------- Constructor from unwrapped type\n  public: GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (const GGS_") ;
-  str0.plusAssignOperation (constinArgument_UNWRAPPED_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_unwrapped_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inSource) ;\n\n//--------------------------------- nil initializer\n  public: static GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" init_nil (void) ;\n\n  public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }\n\n  public: bool isValuated (void) const ;\n  public: inline GGS_") ;
-  str0.plusAssignOperation (constinArgument_UNWRAPPED_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_unwrapped_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" unwrappedValue (void) const {\n    return mValue ;\n  }\n\n//--------------------------------- GALGAS read only properties\n  public: inline GGS_bool readProperty_isNil (void) const {\n    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;\n  }\n\n  public: inline GGS_bool readProperty_isSome (void) const {\n    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;\n  }\n\n  \n//--- Methods that every type should implement\n  public: bool isValid (void) const ;\n  \n  public: void drop (void) ;\n\n") ;
   result = str0 ;
 //---
@@ -6167,53 +6167,53 @@ GGS_string function_optionalTypeHeader_31_ (const GGS_string & constinArgument_T
 //   Function optionalTypeSpecificImplementation
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_optionalTypeSpecificImplementation (const GGS_string & constinArgument_TYPE_5F_NAME,
-                                                        const GGS_string & constinArgument_TYPE_5F_IDENTIFIER,
-                                                        const GGS_string & constinArgument_UNWRAPPED_5F_TYPE_5F_IDENTIFIER,
-                                                        const GGS_bool & constinArgument_GENERATE_5F_COMPARISON,
+GGS_string function_optionalTypeSpecificImplementation (const GGS_string & constinArgument_type_5F_name,
+                                                        const GGS_string & constinArgument_type_5F_identifier,
+                                                        const GGS_string & constinArgument_unwrapped_5F_type_5F_identifier,
+                                                        const GGS_bool & constinArgument_generate_5F_comparison,
                                                         Compiler * inCompiler
                                                         COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//") ;
-  str0.plusAssignOperation (GGS_string ("Optional @").add_operation (constinArgument_TYPE_5F_NAME, inCompiler COMMA_SOURCE_FILE ("declaration-type-optional.galgas4", 307)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (GGS_string ("Optional @").add_operation (constinArgument_type_5F_name, inCompiler COMMA_SOURCE_FILE ("declaration-type-optional.galgas4", 307)), inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (void) :\nmValue (),\nmState (OptionalState::invalid) {\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (const GGS_") ;
-  str0.plusAssignOperation (constinArgument_UNWRAPPED_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_unwrapped_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inSource) :\nmValue (inSource),\nmState (OptionalState::valuated) {\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::init_nil (void) {\n  GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" result ;\n  result.mState = OptionalState::isNil ;\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nbool GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::isValid (void) const {\n  bool result = false ;\n  switch (mState) {\n  case OptionalState::invalid :\n    break ;\n  case OptionalState::isNil :\n    result = true ;\n    break ;\n  case OptionalState::valuated :\n    result = mValue.isValid () ;\n    break ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nbool GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::isValuated (void) const {\n  return (mState == OptionalState::valuated) && mValue.isValid () ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::drop (void) {\n  mState = OptionalState::invalid ;\n  mValue = GGS_") ;
-  str0.plusAssignOperation (constinArgument_UNWRAPPED_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_unwrapped_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" () ;\n}\n\n") ;
   GalgasBool test_1 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_1) {
-    test_1 = constinArgument_GENERATE_5F_COMPARISON.boolEnum () ;
+    test_1 = constinArgument_generate_5F_comparison.boolEnum () ;
     if (GalgasBool::boolTrue == test_1) {
     str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\nComparisonResult GGS_") ;
-    str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString ("::objectCompare (const GGS_") ;
-    str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString (" & inOperand) const {\n  ComparisonResult result = ComparisonResult::invalid ;\n  if (isValid () && inOperand.isValid ()) {\n    if (mState < inOperand.mState) {\n      result = ComparisonResult::firstOperandLowerThanSecond ;\n    }else if (mState > inOperand.mState) {\n      result = ComparisonResult::firstOperandGreaterThanSecond ;\n    }else if (mState == OptionalState::valuated) {\n      result = mValue.objectCompare (inOperand.mValue) ;\n    }else{\n      result = ComparisonResult::operandEqual ;\n    }\n  }\n  return result ;\n}\n") ;
     }
   }
   str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\nGGS_string GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::getter_description (UNUSED_LOCATION_ARGS) const {\n  GGS_string result ;\n  switch (mState) {\n  case OptionalState::invalid :\n    result = GGS_string (\"<not built>\") ;\n    break ;\n  case OptionalState::isNil :\n    result = GGS_string (\"<nil>\") ;\n    break ;\n  case OptionalState::valuated :\n    result = mValue.getter_description (HERE) ;\n    break ;\n  }\n  return result ;\n}\n\n") ;
   result = str0 ;
 //---
@@ -7045,26 +7045,26 @@ void cPtr_mapTypeForGeneration::method_appendSpecificImplementation (const GGS_u
 //   Function mapTypeHeader1
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_mapTypeHeader_31_ (const GGS_string & constinArgument_TYPE_5F_IDENTIFIER,
-                                       const GGS__5B_enumerationDescriptor_5D_ & constinArgument_ENUMERATION_5F_DESCRIPTOR_5F_LIST,
-                                       const GGS_unifiedTypeMapEntry & constinArgument_ENUMERATED_5F_OBJECT_5F_TYPE,
-                                       const GGS_string & constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER,
-                                       const GGS_bool & constinArgument_GENERATE_5F_COMPARISON,
+GGS_string function_mapTypeHeader_31_ (const GGS_string & constinArgument_type_5F_identifier,
+                                       const GGS__5B_enumerationDescriptor_5D_ & constinArgument_enumeration_5F_descriptor_5F_list,
+                                       const GGS_unifiedTypeMapEntry & constinArgument_enumerated_5F_object_5F_type,
+                                       const GGS_string & constinArgument_element_5F_type_5F_identifier,
+                                       const GGS_bool & constinArgument_generate_5F_comparison,
                                        Compiler * inCompiler
                                        COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//") ;
-  str0.plusAssignOperation (GGS_string (" Phase 1: @").add_operation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 852)).add_operation (GGS_string (" map"), inCompiler COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 852)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (GGS_string (" Phase 1: @").add_operation (constinArgument_type_5F_identifier, inCompiler COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 852)).add_operation (GGS_string (" map"), inCompiler COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 852)), inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\ntemplate <typename INFO> class GenericMapRoot ;\n\n//--------------------------------------------------------------------------------------------------\n\nclass DownEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" final {\n\n  public: DownEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (const class GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inMap) ;\n\n  public: ~ DownEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (void) = default ;\n\n  public: inline bool hasCurrentObject (void) const { return mIndex >= 0 ; }\n\n  public: inline void gotoNextObject (void) { mIndex -= 1 ; }\n\n") ;
-  UpEnumerator__5B_enumerationDescriptor_5D_ enumerator_34711 (constinArgument_ENUMERATION_5F_DESCRIPTOR_5F_LIST) ;
+  UpEnumerator__5B_enumerationDescriptor_5D_ enumerator_34711 (constinArgument_enumeration_5F_descriptor_5F_list) ;
   while (enumerator_34711.hasCurrentObject ()) {
   str0.appendCString ("  public: class GGS_") ;
   str0.plusAssignOperation (extensionGetter_identifierRepresentation (enumerator_34711.current (HERE).readProperty_mEnumeratedType (), inCompiler COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 871)), inCompiler COMMA_HERE) ;
@@ -7075,33 +7075,33 @@ GGS_string function_mapTypeHeader_31_ (const GGS_string & constinArgument_TYPE_5
   }
   GalgasBool test_1 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_1) {
-    test_1 = GGS_bool (ComparisonKind::notEqual, constinArgument_ENUMERATED_5F_OBJECT_5F_TYPE.objectCompare (GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("declaration-type-map.galgas4", 873)))).boolEnum () ;
+    test_1 = GGS_bool (ComparisonKind::notEqual, constinArgument_enumerated_5F_object_5F_type.objectCompare (GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("declaration-type-map.galgas4", 873)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_1) {
     str0.appendCString ("  public: class GGS_") ;
-    str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ENUMERATED_5F_OBJECT_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 874)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_enumerated_5F_object_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 874)), inCompiler COMMA_HERE) ;
     str0.appendCString (" current (LOCATION_ARGS) const ;\n") ;
     }
   }
   str0.appendCString ("\n  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (">> mInfoArray ;\n  private: int32_t mIndex ;\n\n  private: DownEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (const DownEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" &) = delete ;\n  private: DownEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & operator = (const DownEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" &) = delete ;\n} ;\n\n//--------------------------------------------------------------------------------------------------\n\nclass UpEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" final {\n  public: UpEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (const class GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inMap)  ;\n\n  public: ~ UpEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (void) = default ;\n\n  public: inline bool hasCurrentObject (void) const { return mIndex < mInfoArray.count () ; }\n\n  public: inline void gotoNextObject (void) { mIndex += 1 ; }\n\n  public: inline void rewind (void) { mIndex = 0 ; }\n\n") ;
-  UpEnumerator__5B_enumerationDescriptor_5D_ enumerator_35980 (constinArgument_ENUMERATION_5F_DESCRIPTOR_5F_LIST) ;
+  UpEnumerator__5B_enumerationDescriptor_5D_ enumerator_35980 (constinArgument_enumeration_5F_descriptor_5F_list) ;
   while (enumerator_35980.hasCurrentObject ()) {
   str0.appendCString ("  public: class GGS_") ;
   str0.plusAssignOperation (extensionGetter_identifierRepresentation (enumerator_35980.current (HERE).readProperty_mEnumeratedType (), inCompiler COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 899)), inCompiler COMMA_HERE) ;
@@ -7112,55 +7112,55 @@ GGS_string function_mapTypeHeader_31_ (const GGS_string & constinArgument_TYPE_5
   }
   GalgasBool test_2 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_2) {
-    test_2 = GGS_bool (ComparisonKind::notEqual, constinArgument_ENUMERATED_5F_OBJECT_5F_TYPE.objectCompare (GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("declaration-type-map.galgas4", 901)))).boolEnum () ;
+    test_2 = GGS_bool (ComparisonKind::notEqual, constinArgument_enumerated_5F_object_5F_type.objectCompare (GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("declaration-type-map.galgas4", 901)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_2) {
     str0.appendCString ("  public: class GGS_") ;
-    str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_ENUMERATED_5F_OBJECT_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 902)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_enumerated_5F_object_5F_type, inCompiler COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 902)), inCompiler COMMA_HERE) ;
     str0.appendCString (" current (LOCATION_ARGS) const ;\n") ;
     }
   }
   str0.appendCString ("\n  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (">> mInfoArray ;\n  private: int32_t mIndex ;\n\n  private: UpEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (const UpEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" &) = delete ;\n  private: UpEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & operator = (const UpEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" &) = delete ;\n} ;\n\n//--------------------------------------------------------------------------------------------------\n\nclass GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" final {\n\n//--- Private property\n  private: OptionalSharedRef <GenericMapRoot <GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (">> mSharedRoot ;\n\n//--- Default constructor\n  public: GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (void) ;\n\n//--- Destructor\n  public: ~ GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (void) ;\n\n//--- Handle copy\n  public: GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inSource) ;\n  public: GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & operator = (const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inSource) ;\n\n//--- Build\n  protected: void build (LOCATION_ARGS) ;\n\n//--- isValid\n  public: bool isValid (void) const ;\n\n//--- Drop\n  public: void drop (void) ;\n\n") ;
   GalgasBool test_3 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_3) {
-    test_3 = constinArgument_GENERATE_5F_COMPARISON.boolEnum () ;
+    test_3 = constinArgument_generate_5F_comparison.boolEnum () ;
     if (GalgasBool::boolTrue == test_3) {
     str0.appendCString ("//--- Compare\n  public: ComparisonResult objectCompare (const GGS_") ;
-    str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString (" & inOperand) const ;\n\n") ;
     }
   }
   str0.appendCString ("\n\n//--- performInsert\n  protected: void performInsert (const class GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inElement,\n                                 const char * inInsertErrorMessage,\n                                 const char * inShadowErrorMessage,\n                                 Compiler * inCompiler\n                                 COMMA_LOCATION_ARGS) ;\n\n//--- infoForKey\n  protected: const SharedGenericPtrWithValueSemantics <GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("> infoForKey (const String & inKey) const ;\n\n//--- Count\n  public: int32_t count (void) const ;\n\n//--- sortedInfoArray\n  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (">> sortedInfoArray (void) const ;\n\n//--- findNearestKey\n  protected: void findNearestKey (const String & inKey,\n                                  GenericUniqueArray <String> & outNearestKeyArray) const ;\n\n") ;
   result = str0 ;
 //---
@@ -7172,83 +7172,83 @@ GGS_string function_mapTypeHeader_31_ (const GGS_string & constinArgument_TYPE_5
 //   Function mapTypeSpecificImplementation
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_mapTypeSpecificImplementation (const GGS_string & constinArgument_TYPE_5F_IDENTIFIER,
-                                                   const GGS__5B_typedProperty_5D_ & constinArgument_PROPERTY_5F_LIST,
-                                                   const GGS_string & constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER,
-                                                   const GGS__5B_insertSetterAST_5D_ & constinArgument_INSERT_5F_SETTER_5F_LIST,
-                                                   const GGS_string & constinArgument_OPTIONAL_5F_ELEMENT_5F_TYPE_5F_IDENTIFIER,
-                                                   const GGS__5B_mapAccessorAST_5D_ & constinArgument_SEARCH_5F_METHOD_5F_LIST,
-                                                   const GGS__5B_mapAccessorAST_5D_ & constinArgument_SEARCH_5F_SUBCRIPT_5F_LIST,
-                                                   const GGS__5B_mapAccessorAST_5D_ & constinArgument_REMOVE_5F_SETTER_5F_LIST,
-                                                   const GGS__5B_mapAccessorAST_5D_ & constinArgument_REPLACE_5F_SETTER_5F_LIST,
-                                                   const GGS_bool & constinArgument_HAS_5F_INSERT_5F_OR_5F_REPLACE,
-                                                   const GGS_bool & constinArgument_GENERATE_5F_COMPARISON,
-                                                   const GGS_bool & constinArgument_OVERRIDABLE,
+GGS_string function_mapTypeSpecificImplementation (const GGS_string & constinArgument_type_5F_identifier,
+                                                   const GGS__5B_typedProperty_5D_ & constinArgument_property_5F_list,
+                                                   const GGS_string & constinArgument_element_5F_type_5F_identifier,
+                                                   const GGS__5B_insertSetterAST_5D_ & constinArgument_insert_5F_setter_5F_list,
+                                                   const GGS_string & constinArgument_optional_5F_element_5F_type_5F_identifier,
+                                                   const GGS__5B_mapAccessorAST_5D_ & constinArgument_search_5F_method_5F_list,
+                                                   const GGS__5B_mapAccessorAST_5D_ & constinArgument_search_5F_subcript_5F_list,
+                                                   const GGS__5B_mapAccessorAST_5D_ & constinArgument_remove_5F_setter_5F_list,
+                                                   const GGS__5B_mapAccessorAST_5D_ & constinArgument_replace_5F_setter_5F_list,
+                                                   const GGS_bool & constinArgument_has_5F_insert_5F_or_5F_replace,
+                                                   const GGS_bool & constinArgument_generate_5F_comparison,
+                                                   const GGS_bool & constinArgument_overridable,
                                                    Compiler * inCompiler
                                                    COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   uint32_t column0 = 0 ; 
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//  Map type @") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\n#include \"GenericMapRoot.h\"\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (void) :\nmSharedRoot () {\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::~ GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (void) {\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inSource) :\nmSharedRoot (inSource.mSharedRoot) {\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::operator = (const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inSource) {\n  mSharedRoot = inSource.mSharedRoot ;\n  return * this ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::init (LOCATION_ARGS) {\n  GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" result ;\n  result.build (THERE) ;\n  return result ;\n}\n\n") ;
   GalgasBool test_1 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_1) {
-    test_1 = constinArgument_OVERRIDABLE.boolEnum () ;
+    test_1 = constinArgument_overridable.boolEnum () ;
     if (GalgasBool::boolTrue == test_1) {
     str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-    str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString (" GGS_") ;
-    str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString ("::init_21_overridenMap (") ;
     column0 = str0.currentColumn () ;
     str0.appendCString ("const GGS_") ;
-    str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString (" & inMapToOverride\n                 ") ;
     str0.appendSpacesUntilColumn (column0) ;
     str0.appendCString ("COMMA_LOCATION_ARGS) {\n  GGS_") ;
-    str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString (" result ;\n  if (inMapToOverride.isValid ()) {\n    result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_") ;
-    str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString (">>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-    str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString (" GGS_") ;
-    str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString ("::getter_overriddenMap (") ;
     column0 = str0.currentColumn () ;
     str0.appendCString ("Compiler * inCompiler\n") ;
     str0.appendSpacesUntilColumn (column0) ;
     str0.appendCString ("COMMA_LOCATION_ARGS) const {\n  GGS_") ;
-    str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString (" result ;\n  if (isValid ()) {\n    result.mSharedRoot = mSharedRoot->overriddenRoot () ;\n    if (result.mSharedRoot.isNil ()) {\n      inCompiler->onTheFlySemanticError (\"getter 'overriddenMap': no overriden map\" COMMA_THERE) ;\n    }\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_u_33__32_ GGS_") ;
-    str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString ("::getter_levels (UNUSED_LOCATION_ARGS) const {\n  GGS_u_33__32_ result ;\n  if (isValid ()) {\n    result = GGS_u_33__32_ (mSharedRoot->levels ()) ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_bool GGS_") ;
-    str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString ("::getter_containsAtLevel (") ;
     column0 = str0.currentColumn () ;
     str0.appendCString ("const GGS_string & inKey,\n            ") ;
@@ -7259,17 +7259,17 @@ GGS_string function_mapTypeSpecificImplementation (const GGS_string & constinArg
     }
   }
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\nGGS_string GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::getter_description (UNUSED_LOCATION_ARGS) const {\n  String s ;\n  if (!isValid ()) {\n    s = \"<not built>\" ;\n  }else{\n    const int32_t n = mSharedRoot->count () ;\n    s.appendSigned (n) ;\n    s.appendCString (\" element\") ;\n    if (n > 1) {\n      s.appendCString (\"s\") ;\n    }\n  }\n  return GGS_string (s) ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_bool GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::getter_contains (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const GGS_string & inKey\n            ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_UNUSED_LOCATION_ARGS) const {\n  GGS_bool result ;\n  if (isValid () && inKey.isValid ()) {\n    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_u_33__32_ GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::getter_count (UNUSED_LOCATION_ARGS) const {\n  GGS_u_33__32_ result ;\n  if (isValid ()) {\n    result = GGS_u_33__32_ (uint32_t (mSharedRoot->count ())) ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_location GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::getter_locationForKey (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const GGS_string & inKey,\n            ") ;
@@ -7277,59 +7277,59 @@ GGS_string function_mapTypeSpecificImplementation (const GGS_string & constinArg
   str0.appendCString ("Compiler * inCompiler\n            ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_LOCATION_ARGS) const {\n  GGS_location result ;\n  if (isValid () && inKey.isValid ()) {\n    const SharedGenericPtrWithValueSemantics <GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("> info = infoForKey (inKey.stringValue ()) ;\n    if (info.isNil ()) {\n      String message = \"'locationForKey' map reader run-time error: the '\" ;\n      message.appendString (inKey.stringValue ()) ;\n      message.appendCString (\"' does not exist in map\") ;\n      inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n    }else{\n      result = info->mProperty_lkey.mProperty_location ;\n    }\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS__5B_lstring_5D_ GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::getter_keyList (LOCATION_ARGS) const {\n  GGS__5B_lstring_5D_ result ;\n  if (isValid ()) {\n    result = GGS__5B_lstring_5D_::init (THERE) ;\n    mSharedRoot->populateKeyList (result) ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nbool GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::isValid (void) const {\n  return mSharedRoot.isNotNil () ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::drop (void)  {\n  mSharedRoot.setToNil () ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::build (LOCATION_ARGS) {\n  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (">>::make (THERE) ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::performInsert (const GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inElement,\n                                 const char * inInsertErrorMessage,\n                                 const char * inShadowErrorMessage,\n                                 Compiler * inCompiler\n                                 COMMA_LOCATION_ARGS) {\n  if (isValid () && inElement.mProperty_lkey.isValid ()) {\n    OptionalSharedRef <GenericMapNode <GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (">> existingNode ;\n    const bool allowReplacing = false ;\n    mSharedRoot.insulate (THERE) ;\n    mSharedRoot->insertOrReplaceInfo (\n      inElement,\n      allowReplacing,\n      existingNode\n      COMMA_THERE\n    ) ;\n    const GGS_lstring lkey = inElement.mProperty_lkey ;\n    if (existingNode.isNotNil ()) {\n      const GGS_location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;\n      inCompiler->semanticErrorWith_K_L_message (lkey, inInsertErrorMessage, lstring_existingKey_location COMMA_THERE) ;\n    }else if ((inShadowErrorMessage != nullptr) && (mSharedRoot->overriddenRoot ().isNotNil ())) {\n      const auto existingInfo = mSharedRoot->overriddenRoot ()->infoForKey (lkey.mProperty_string.stringValue()) ;\n      if (existingInfo.isNotNil ()) {\n        const GGS_location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;\n        inCompiler->semanticErrorWith_K_L_message (lkey, inShadowErrorMessage, lstring_existingKey_location COMMA_THERE) ;\n      }\n    }\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nconst SharedGenericPtrWithValueSemantics <GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (">\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::infoForKey (const String & inKey) const {\n  if (mSharedRoot.isNotNil ()) {\n    return mSharedRoot->infoForKey (inKey) ;\n  }else{\n    return SharedGenericPtrWithValueSemantics <GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("> () ;\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nint32_t GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::count (void) const  {\n  if (mSharedRoot.isNotNil ()) {\n    return mSharedRoot->count () ;\n  }else{\n    return 0 ;\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGenericArray <SharedGenericPtrWithValueSemantics <GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (">>\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::sortedInfoArray (void) const {\n  if (mSharedRoot.isNotNil ()) {\n    return mSharedRoot->sortedInfoArray () ;\n  }else{\n    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (">> () ;\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_stringset GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::getter_keySet (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("Compiler * inCompiler\n        ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_LOCATION_ARGS) const {\n  GGS_stringset result ;\n  if (isValid ()) {\n    result = GGS_stringset::init (THERE) ;\n    mSharedRoot->populateKeySet (result, inCompiler) ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::findNearestKey (const String & inKey,\n                                  GenericUniqueArray <String> & outNearestKeyArray) const {\n  mSharedRoot->findNearestKey (inKey, outNearestKeyArray) ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_OPTIONAL_5F_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_optional_5F_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::readSubscript__3F_ (const class GGS_string & inKey,\n                      Compiler * /* inCompiler */\n                      COMMA_UNUSED_LOCATION_ARGS) const {\n  GGS_") ;
-  str0.plusAssignOperation (constinArgument_OPTIONAL_5F_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_optional_5F_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" result ;\n  if (isValid () && inKey.isValid ()) {\n    const SharedGenericPtrWithValueSemantics <GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("> info = infoForKey (inKey.stringValue ()) ;\n    if (info.isNil ()) {\n      result = GGS_") ;
-  str0.plusAssignOperation (constinArgument_OPTIONAL_5F_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_optional_5F_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::init_nil () ;\n    }else{\n      GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" element ;\n      element.mProperty_lkey = info->mProperty_lkey ;\n") ;
-  UpEnumerator__5B_typedProperty_5D_ enumerator_50146 (constinArgument_PROPERTY_5F_LIST) ;
+  UpEnumerator__5B_typedProperty_5D_ enumerator_50146 (constinArgument_property_5F_list) ;
   while (enumerator_50146.hasCurrentObject ()) {
   str0.appendCString ("      element.mProperty_") ;
   str0.plusAssignOperation (enumerator_50146.current (HERE).readProperty_name ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-map.galgas4", 1251)), inCompiler COMMA_HERE) ;
@@ -7339,12 +7339,12 @@ GGS_string function_mapTypeSpecificImplementation (const GGS_string & constinArg
     enumerator_50146.gotoNextObject () ;
   }
   str0.appendCString ("      result = element ;\n    }\n  }\n  return result ;\n}\n\n") ;
-  UpEnumerator__5B_mapAccessorAST_5D_ enumerator_50400 (constinArgument_SEARCH_5F_SUBCRIPT_5F_LIST) ;
+  UpEnumerator__5B_mapAccessorAST_5D_ enumerator_50400 (constinArgument_search_5F_subcript_5F_list) ;
   while (enumerator_50400.hasCurrentObject ()) {
   str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::readSubscript__3F_") ;
   str0.plusAssignOperation (enumerator_50400.current (HERE).readProperty_mName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-map.galgas4", 1262)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (") ;
@@ -7354,24 +7354,24 @@ GGS_string function_mapTypeSpecificImplementation (const GGS_string & constinArg
   str0.appendCString ("Compiler * inCompiler\n    ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_LOCATION_ARGS) const {\n  GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" result ;\n  if (isValid () && inLKey.isValid ()) {\n    const String key = inLKey.mProperty_string.stringValue () ;\n    const SharedGenericPtrWithValueSemantics <GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("> info = infoForKey (key) ;\n    if (info.isNotNil ()) {\n      result = info.value () ;\n    }else{\n      const char * kErrorMessage = ") ;
   str0.plusAssignOperation (enumerator_50400.current (HERE).readProperty_mErrorMessage ().readProperty_string ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("declaration-type-map.galgas4", 1272)), inCompiler COMMA_HERE) ;
   str0.appendCString (" ;\n      GenericUniqueArray <String> nearestKeyArray ;\n      findNearestKey (key, nearestKeyArray) ;\n      inCompiler->semanticErrorWith_K_message (inLKey, nearestKeyArray, kErrorMessage COMMA_THERE) ;\n    }\n  }\n  return result ;\n}\n\n") ;
     enumerator_50400.gotoNextObject () ;
   }
-  UpEnumerator__5B_insertSetterAST_5D_ enumerator_51444 (constinArgument_INSERT_5F_SETTER_5F_LIST) ;
+  UpEnumerator__5B_insertSetterAST_5D_ enumerator_51444 (constinArgument_insert_5F_setter_5F_list) ;
   while (enumerator_51444.hasCurrentObject ()) {
   str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::setter_") ;
   str0.plusAssignOperation (enumerator_51444.current (HERE).readProperty_mInsertMethodName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-map.galgas4", 1287)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("GGS_lstring inLKey") ;
-  UpEnumerator__5B_typedProperty_5D_ enumerator_51713 (constinArgument_PROPERTY_5F_LIST) ;
+  UpEnumerator__5B_typedProperty_5D_ enumerator_51713 (constinArgument_property_5F_list) ;
   GGS_u_33__32_ index_51697 (uint32_t (0)) ;
   while (enumerator_51713.hasCurrentObject ()) {
   str0.appendCString (",\n") ;
@@ -7388,9 +7388,9 @@ GGS_string function_mapTypeSpecificImplementation (const GGS_string & constinArg
   str0.appendCString ("Compiler * inCompiler\n  ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_LOCATION_ARGS) {\n  const GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" element (inLKey") ;
-  UpEnumerator__5B_typedProperty_5D_ enumerator_51963 (constinArgument_PROPERTY_5F_LIST) ;
+  UpEnumerator__5B_typedProperty_5D_ enumerator_51963 (constinArgument_property_5F_list) ;
   GGS_u_33__32_ index_51954 (uint32_t (0)) ;
   while (enumerator_51963.hasCurrentObject ()) {
   str0.appendCString (", inArgument") ;
@@ -7416,16 +7416,16 @@ GGS_string function_mapTypeSpecificImplementation (const GGS_string & constinArg
   str0.appendCString ("  performInsert (element, kInsertErrorMessage, kShadowErrorMessage, inCompiler COMMA_THERE) ;\n}\n\n") ;
     enumerator_51444.gotoNextObject () ;
   }
-  UpEnumerator__5B_mapAccessorAST_5D_ enumerator_52487 (constinArgument_SEARCH_5F_METHOD_5F_LIST) ;
+  UpEnumerator__5B_mapAccessorAST_5D_ enumerator_52487 (constinArgument_search_5F_method_5F_list) ;
   while (enumerator_52487.hasCurrentObject ()) {
   str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::method_") ;
   str0.plusAssignOperation (enumerator_52487.current (HERE).readProperty_mName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-map.galgas4", 1310)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("GGS_lstring inLKey") ;
-  UpEnumerator__5B_typedProperty_5D_ enumerator_52746 (constinArgument_PROPERTY_5F_LIST) ;
+  UpEnumerator__5B_typedProperty_5D_ enumerator_52746 (constinArgument_property_5F_list) ;
   GGS_u_33__32_ index_52730 (uint32_t (0)) ;
   while (enumerator_52746.hasCurrentObject ()) {
   str0.appendCString (",\n") ;
@@ -7442,11 +7442,11 @@ GGS_string function_mapTypeSpecificImplementation (const GGS_string & constinArg
   str0.appendCString ("Compiler * inCompiler\n       ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_LOCATION_ARGS) const {\n  SharedGenericPtrWithValueSemantics <GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("> info ;\n  if (isValid () && inLKey.isValid ()) {\n    const String key = inLKey.mProperty_string.stringValue () ;\n    info = infoForKey (key) ;\n    if (info.isNil ()) {\n      GenericUniqueArray <String> nearestKeyArray ;\n      findNearestKey (key, nearestKeyArray) ;\n      const char * kSearchErrorMessage = ") ;
   str0.plusAssignOperation (enumerator_52487.current (HERE).readProperty_mErrorMessage ().readProperty_string ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("declaration-type-map.galgas4", 1323)), inCompiler COMMA_HERE) ;
   str0.appendCString (" ;\n      inCompiler->semanticErrorWith_K_message (inLKey, nearestKeyArray, kSearchErrorMessage COMMA_THERE) ;\n    }\n  }\n  if (info.isNil ()) {\n") ;
-  UpEnumerator__5B_typedProperty_5D_ enumerator_53550 (constinArgument_PROPERTY_5F_LIST) ;
+  UpEnumerator__5B_typedProperty_5D_ enumerator_53550 (constinArgument_property_5F_list) ;
   GGS_u_33__32_ index_53541 (uint32_t (0)) ;
   while (enumerator_53550.hasCurrentObject ()) {
   str0.appendCString ("    outArgument") ;
@@ -7456,7 +7456,7 @@ GGS_string function_mapTypeSpecificImplementation (const GGS_string & constinArg
     index_53541.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 1328)) ;
   }
   str0.appendCString ("  }else{\n") ;
-  UpEnumerator__5B_typedProperty_5D_ enumerator_53659 (constinArgument_PROPERTY_5F_LIST) ;
+  UpEnumerator__5B_typedProperty_5D_ enumerator_53659 (constinArgument_property_5F_list) ;
   GGS_u_33__32_ index_53643 (uint32_t (0)) ;
   while (enumerator_53659.hasCurrentObject ()) {
   str0.appendCString ("    outArgument") ;
@@ -7470,17 +7470,17 @@ GGS_string function_mapTypeSpecificImplementation (const GGS_string & constinArg
   str0.appendCString ("  }\n}\n") ;
     enumerator_52487.gotoNextObject () ;
   }
-  UpEnumerator__5B_mapAccessorAST_5D_ enumerator_53829 (constinArgument_REMOVE_5F_SETTER_5F_LIST) ;
+  UpEnumerator__5B_mapAccessorAST_5D_ enumerator_53829 (constinArgument_remove_5F_setter_5F_list) ;
   while (enumerator_53829.hasCurrentObject ()) {
   str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\n") ;
   str0.appendCString ("void GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::setter_") ;
   str0.plusAssignOperation (enumerator_53829.current (HERE).readProperty_mName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-map.galgas4", 1342)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("GGS_lstring inLKey") ;
-  UpEnumerator__5B_typedProperty_5D_ enumerator_54099 (constinArgument_PROPERTY_5F_LIST) ;
+  UpEnumerator__5B_typedProperty_5D_ enumerator_54099 (constinArgument_property_5F_list) ;
   GGS_u_33__32_ index_54083 (uint32_t (0)) ;
   while (enumerator_54099.hasCurrentObject ()) {
   str0.appendCString (",\n") ;
@@ -7498,11 +7498,11 @@ GGS_string function_mapTypeSpecificImplementation (const GGS_string & constinArg
   str0.appendCString ("\n ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_LOCATION_ARGS) {\n  SharedGenericPtrWithValueSemantics <GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("> info ;\n  if (isValid () && inLKey.isValid ()) {\n    const char * kRemoveErrorMessage = ") ;
   str0.plusAssignOperation (enumerator_53829.current (HERE).readProperty_mErrorMessage ().readProperty_string ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("declaration-type-map.galgas4", 1350)), inCompiler COMMA_HERE) ;
   str0.appendCString (" ;\n    const String key = inLKey.mProperty_string.stringValue () ;\n    mSharedRoot.insulate (THERE) ;\n    info = mSharedRoot->removeAndReturnRemovedInfo (key) ;\n    if (info.isNil ()) {\n      GenericUniqueArray <String> nearestKeyArray ;\n      findNearestKey (key, nearestKeyArray) ;\n      inCompiler->semanticErrorWith_K_message (inLKey, nearestKeyArray, kRemoveErrorMessage COMMA_THERE) ;\n    }\n  }\n  if (info.isNil ()) {\n") ;
-  UpEnumerator__5B_typedProperty_5D_ enumerator_54961 (constinArgument_PROPERTY_5F_LIST) ;
+  UpEnumerator__5B_typedProperty_5D_ enumerator_54961 (constinArgument_property_5F_list) ;
   GGS_u_33__32_ index_54952 (uint32_t (0)) ;
   while (enumerator_54961.hasCurrentObject ()) {
   str0.appendCString ("    outArgument") ;
@@ -7512,7 +7512,7 @@ GGS_string function_mapTypeSpecificImplementation (const GGS_string & constinArg
     index_54952.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 1361)) ;
   }
   str0.appendCString ("  }else{\n") ;
-  UpEnumerator__5B_typedProperty_5D_ enumerator_55070 (constinArgument_PROPERTY_5F_LIST) ;
+  UpEnumerator__5B_typedProperty_5D_ enumerator_55070 (constinArgument_property_5F_list) ;
   GGS_u_33__32_ index_55054 (uint32_t (0)) ;
   while (enumerator_55070.hasCurrentObject ()) {
   str0.appendCString ("    outArgument") ;
@@ -7526,16 +7526,16 @@ GGS_string function_mapTypeSpecificImplementation (const GGS_string & constinArg
   str0.appendCString ("  }\n}\n") ;
     enumerator_53829.gotoNextObject () ;
   }
-  UpEnumerator__5B_mapAccessorAST_5D_ enumerator_55241 (constinArgument_REPLACE_5F_SETTER_5F_LIST) ;
+  UpEnumerator__5B_mapAccessorAST_5D_ enumerator_55241 (constinArgument_replace_5F_setter_5F_list) ;
   while (enumerator_55241.hasCurrentObject ()) {
   str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::setter_") ;
   str0.plusAssignOperation (enumerator_55241.current (HERE).readProperty_mName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-map.galgas4", 1377)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" inElement,\n       ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("Compiler * inCompiler\n       ") ;
@@ -7543,23 +7543,23 @@ GGS_string function_mapTypeSpecificImplementation (const GGS_string & constinArg
   str0.appendCString ("COMMA_LOCATION_ARGS) {\n  if (isValid () && inElement.isValid ()) {\n    const char * kReplaceErrorMessage = ") ;
   str0.plusAssignOperation (enumerator_55241.current (HERE).readProperty_mErrorMessage ().readProperty_string ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("declaration-type-map.galgas4", 1381)), inCompiler COMMA_HERE) ;
   str0.appendCString (" ;\n    const String key = inElement.mProperty_lkey.mProperty_string.stringValue () ;\n    mSharedRoot.insulate (HERE) ;\n    OptionalSharedRef <GenericMapNode <GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (">> node = mSharedRoot->searchNode (key) ;\n    if (node.isNil ()) {\n      GenericUniqueArray <String> nearestKeyArray ;\n      findNearestKey (key, nearestKeyArray) ;\n      inCompiler->semanticErrorWith_K_message (\n        inElement.mProperty_lkey,\n        nearestKeyArray,\n        kReplaceErrorMessage\n        COMMA_THERE\n      ) ;\n    }else{\n      node->mSharedInfo = SharedGenericPtrWithValueSemantics <GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (">::make (inElement COMMA_THERE) ;\n    }\n  }\n}\n") ;
     enumerator_55241.gotoNextObject () ;
   }
   GalgasBool test_3 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_3) {
-    test_3 = constinArgument_HAS_5F_INSERT_5F_OR_5F_REPLACE.boolEnum () ;
+    test_3 = constinArgument_has_5F_insert_5F_or_5F_replace.boolEnum () ;
     if (GalgasBool::boolTrue == test_3) {
     str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\n") ;
     str0.appendCString ("void GGS_") ;
-    str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString ("::setter_insertOrReplace (") ;
     column0 = str0.currentColumn () ;
     str0.appendCString ("GGS_lstring inLKey") ;
-    UpEnumerator__5B_typedProperty_5D_ enumerator_56658 (constinArgument_PROPERTY_5F_LIST) ;
+    UpEnumerator__5B_typedProperty_5D_ enumerator_56658 (constinArgument_property_5F_list) ;
     GGS_u_33__32_ index_56642 (uint32_t (0)) ;
     while (enumerator_56658.hasCurrentObject ()) {
     str0.appendCString (",\n") ;
@@ -7574,9 +7574,9 @@ GGS_string function_mapTypeSpecificImplementation (const GGS_string & constinArg
     str0.appendCString ("\n ") ;
     str0.appendSpacesUntilColumn (column0) ;
     str0.appendCString ("COMMA_LOCATION_ARGS) {\n  const GGS_") ;
-    str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString (" element (inLKey") ;
-    UpEnumerator__5B_typedProperty_5D_ enumerator_56885 (constinArgument_PROPERTY_5F_LIST) ;
+    UpEnumerator__5B_typedProperty_5D_ enumerator_56885 (constinArgument_property_5F_list) ;
     GGS_u_33__32_ index_56876 (uint32_t (0)) ;
     while (enumerator_56885.hasCurrentObject ()) {
     str0.appendCString (", inArgument") ;
@@ -7585,14 +7585,14 @@ GGS_string function_mapTypeSpecificImplementation (const GGS_string & constinArg
       index_56876.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 1410)) ;
     }
     str0.appendCString (") ;\n  OptionalSharedRef <GenericMapNode <GGS_") ;
-    str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString (">> unusedExistingNode ;\n  const bool allowReplacing = true ;\n  mSharedRoot.insulate (THERE) ;\n  mSharedRoot->insertOrReplaceInfo (element, allowReplacing, unusedExistingNode COMMA_THERE) ;\n}\n\n") ;
     }
   }
-  UpEnumerator__5B_typedProperty_5D_ enumerator_57230 (constinArgument_PROPERTY_5F_LIST) ;
+  UpEnumerator__5B_typedProperty_5D_ enumerator_57230 (constinArgument_property_5F_list) ;
   while (enumerator_57230.hasCurrentObject ()) {
   str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::setter_set") ;
   str0.plusAssignOperation (enumerator_57230.current (HERE).readProperty_name ().readProperty_string ().getter_capitalizingFirstCharacter (SOURCE_FILE ("declaration-type-map.galgas4", 1423)).getter_identifierRepresentation (SOURCE_FILE ("declaration-type-map.galgas4", 1423)), inCompiler COMMA_HERE) ;
   str0.appendCString ("ForKey (") ;
@@ -7606,7 +7606,7 @@ GGS_string function_mapTypeSpecificImplementation (const GGS_string & constinArg
   str0.appendCString ("Compiler * inCompiler\n         ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_LOCATION_ARGS) {\n  if (isValid () && inKey.isValid ()) {\n    const String key = inKey.stringValue () ;\n    mSharedRoot.insulate (HERE) ;\n    OptionalSharedRef <GenericMapNode <GGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (">> node = mSharedRoot->searchNode (key) ;\n    if (node.isNil ()) {\n      String message = \"cannot write property in map: the '\" ;\n      message.appendString (key) ;\n      message.appendCString (\"' key does not exist\") ;\n      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;\n    }else{\n      node->mSharedInfo->mProperty_") ;
   str0.plusAssignOperation (enumerator_57230.current (HERE).readProperty_name ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-map.galgas4", 1437)), inCompiler COMMA_HERE) ;
   str0.appendCString (" = inValue ;\n    }\n  }\n}\n") ;
@@ -7614,42 +7614,42 @@ GGS_string function_mapTypeSpecificImplementation (const GGS_string & constinArg
   }
   GalgasBool test_4 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_4) {
-    test_4 = constinArgument_GENERATE_5F_COMPARISON.boolEnum () ;
+    test_4 = constinArgument_generate_5F_comparison.boolEnum () ;
     if (GalgasBool::boolTrue == test_4) {
     str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\nComparisonResult GGS_") ;
-    str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString ("::objectCompare (const GGS_") ;
-    str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString (" & inOperand) const {\n  ComparisonResult result = ComparisonResult::invalid ;\n  if (isValid () && inOperand.isValid ()) {\n    if (count () < inOperand.count ()) {\n      result = ComparisonResult::firstOperandLowerThanSecond ;\n    }else if (count () > inOperand.count ()) {\n      result = ComparisonResult::firstOperandGreaterThanSecond ;\n    }else{\n      result = ComparisonResult::operandEqual ;\n      const GenericArray <SharedGenericPtrWithValueSemantics <GGS_") ;
-    str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString (">> left = sortedInfoArray () ;\n      const GenericArray <SharedGenericPtrWithValueSemantics <GGS_") ;
-    str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
     str0.appendCString (">> right = inOperand.sortedInfoArray () ;\n      for (int32_t i = 0 ; (i < count ()) && (result == ComparisonResult::operandEqual) ; i++) {\n        result = left (i COMMA_HERE).value ().objectCompare (right (i COMMA_HERE).value ()) ;\n      }\n    }\n  }\n  return result ;\n}\n\n") ;
     }
   }
   str0.appendCString ("//--------------------------------------------------------------------------------------------------\n//  Down Enumerator for @") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\nDownEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::DownEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inMap) :\nmInfoArray (inMap.sortedInfoArray ()),\nmIndex (0) {\n  mIndex = mInfoArray.count () - 1 ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" DownEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::current (LOCATION_ARGS) const {\n  return mInfoArray (mIndex COMMA_THERE).value () ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_lstring DownEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::current_lkey (LOCATION_ARGS) const {\n  return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;\n}\n\n") ;
-  UpEnumerator__5B_typedProperty_5D_ enumerator_60363 (constinArgument_PROPERTY_5F_LIST) ;
+  UpEnumerator__5B_typedProperty_5D_ enumerator_60363 (constinArgument_property_5F_list) ;
   while (enumerator_60363.hasCurrentObject ()) {
   str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
   str0.plusAssignOperation (extensionGetter_identifierRepresentation (enumerator_60363.current (HERE).readProperty_typeEntry (), inCompiler COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 1492)), inCompiler COMMA_HERE) ;
   str0.appendCString (" DownEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::current_") ;
   str0.plusAssignOperation (enumerator_60363.current (HERE).readProperty_name ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-map.galgas4", 1492)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (LOCATION_ARGS) const {\n  return mInfoArray (mIndex COMMA_THERE)->mProperty_") ;
@@ -7658,28 +7658,28 @@ GGS_string function_mapTypeSpecificImplementation (const GGS_string & constinArg
     enumerator_60363.gotoNextObject () ;
   }
   str0.appendCString ("//--------------------------------------------------------------------------------------------------\n//  Up Enumerator for @") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\nUpEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::UpEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" & inMap) :\nmInfoArray (inMap.sortedInfoArray ()),\nmIndex (0) {\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_ELEMENT_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_element_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" UpEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::current (LOCATION_ARGS) const {\n  return mInfoArray (mIndex COMMA_THERE).value () ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_lstring UpEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::current_lkey (LOCATION_ARGS) const {\n  return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;\n}\n\n") ;
-  UpEnumerator__5B_typedProperty_5D_ enumerator_61718 (constinArgument_PROPERTY_5F_LIST) ;
+  UpEnumerator__5B_typedProperty_5D_ enumerator_61718 (constinArgument_property_5F_list) ;
   while (enumerator_61718.hasCurrentObject ()) {
   str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
   str0.plusAssignOperation (extensionGetter_identifierRepresentation (enumerator_61718.current (HERE).readProperty_typeEntry (), inCompiler COMMA_SOURCE_FILE ("declaration-type-map.galgas4", 1523)), inCompiler COMMA_HERE) ;
   str0.appendCString (" UpEnumerator_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString ("::current_") ;
   str0.plusAssignOperation (enumerator_61718.current (HERE).readProperty_name ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-map.galgas4", 1523)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (LOCATION_ARGS) const {\n  return mInfoArray (mIndex COMMA_THERE)->mProperty_") ;

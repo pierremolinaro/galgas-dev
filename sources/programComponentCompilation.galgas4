@@ -202,9 +202,9 @@ proc compileProgramComponentGalgas3 (?![@lstring] ioUsefulnessRootEntities,
 //           G E N E R A T I O N    F I L E W R A P P E R S
 //--------------------------------------------------------------------------------------------------
 
-private func programFileImplementation (?@string BEFORE_AFTER_RULE_IMPLEMENTATION_STRING,
-                                        [@buildRuleGeneration] BUILD_RULE_ARRAY,
-                                        ?@string PROJECT_VERSION_STRING) -> @string {
+private func programFileImplementation (?@string before_after_rule_implementation_string,
+                                        [@buildRuleGeneration] build_rule_array,
+                                        ?@string project_version_string) -> @string {
   result = """
 #include "project_header.h"
 #include "F_mainForLIBPM.h"
@@ -226,7 +226,7 @@ static void print_tool_help_message (void) {
 
 static const std::initializer_list <const char *> kSourceFileExtensions = {
 #(
-for buildRule in BUILD_RULE_ARRAY
+for buildRule in build_rule_array
 do
   )#  #(!buildRule.mSourceFileExtension.utf8RepresentationEscapingQuestionMark
 between
@@ -235,7 +235,7 @@ end
 )#
 } ;
 #(
-for buildRule in BUILD_RULE_ARRAY do
+for buildRule in build_rule_array do
 )#
 //--------------------------------------------------------------------------------------------------
 
@@ -245,17 +245,17 @@ static void buildRule_#(!buildRule.mSourceFileExtension.identifierRepresentation
 #(if buildRule.mPerformParsing then
 )#  switch (executionMode ()) {
   case kExecutionModeNormal : {
-#(for formalArg in buildRule.mStartSymbolFormalArguments do (IDX)
-)#    GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# parameter#(!IDX.string)# ;
+#(for formalArg in buildRule.mStartSymbolFormalArguments do (idx)
+)#    GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# parameter#(!idx.string)# ;
 #(end
     if buildRule.mGrammarHasTranslateFeature then )#    String syntaxDirectedResultString ;\n#( end
     )#    cGrammar_#(!buildRule.mGrammarName.identifierRepresentation)#::performSourceFileParsing_ (inCompiler#(
     if buildRule.mGrammarHasTranslateFeature then )#, syntaxDirectedResultString#( end
     )#, inSourceFilePath#(
-    for * in buildRule.mStartSymbolFormalArguments do (IDX))#, parameter#(!IDX.string end
+    for * in buildRule.mStartSymbolFormalArguments do (idx))#, parameter#(!idx.string end
     )# COMMA_THERE) ;
     routine_#(!buildRule.mRoutineMangledName.identifierRepresentation)# (#(
-    for * in buildRule.mStartSymbolFormalArguments do (IDX))#parameter#(!IDX.string)#, #(end
+    for * in buildRule.mStartSymbolFormalArguments do (idx))#parameter#(!idx.string)#, #(end
     )#inSourceFilePath.mProperty_string, inCompiler COMMA_HERE) ;
     }break ;
   case kExecutionModeLexicalAnalysisOnly :
@@ -295,10 +295,10 @@ end)#
 //--------------------------------------------------------------------------------------------------
 
 const char * projectVersionString (void) {
-  return #(!PROJECT_VERSION_STRING.utf8RepresentationEscapingQuestionMark)# ;
+  return #(!project_version_string.utf8RepresentationEscapingQuestionMark)# ;
 }
 
-#(!BEFORE_AFTER_RULE_IMPLEMENTATION_STRING
+#(!before_after_rule_implementation_string
 )#//--------------------------------------------------------------------------------------------------
 //   MAIN FOR LIBPM
 //--------------------------------------------------------------------------------------------------
@@ -333,10 +333,10 @@ int mainForLIBPM (int inArgc, const char * inArgv []) {
         const GGS_string sfp = GGS_string (sourceFilesArray (i COMMA_HERE)) ;
         const GGS_location location = commonCompiler->here () ;
         const GGS_lstring sourceFilePath (sfp, location) ;
-#(if BUILD_RULE_ARRAY.count > 0 then
+#(if build_rule_array.count > 0 then
 )#        int r = 0 ;
         #(
-          for buildRule in BUILD_RULE_ARRAY do
+          for buildRule in build_rule_array do
             )#if (fileExtension == #(!buildRule.mSourceFileExtension.utf8RepresentationEscapingQuestionMark)#) {\n#(
             )#          buildRule_#(!buildRule.mSourceFileExtension.identifierRepresentation)# (sourceFilePath, commonCompiler COMMA_HERE) ;\n#(
           between )#        }else #(

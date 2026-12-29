@@ -20,7 +20,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-private let @lstring LOCATION_TYPE_NAME = "location".nowhere
+private let @lstring location_type_name = "location".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
@@ -30,7 +30,7 @@ final class @locationTypeDeclarationAST : @semanticDeclarationAST {
 
   override proc declareType (?!@unifiedTypeMap ioTypeMap) {
     !?ioTypeMap.declareNewType (
-      !typeName: LOCATION_TYPE_NAME,
+      !typeName: location_type_name,
       !isPredefined: self.isPredefined,
       !isConcrete: true, // false if abstract class
       !isFinal: true, // true if not class
@@ -51,14 +51,14 @@ final class @locationTypeDeclarationAST : @semanticDeclarationAST {
     ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
     ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
     ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lstring ("@" + LOCATION_TYPE_NAME.string, .nowhere)
+    let key = @lstring ("@" + location_type_name.string, .nowhere)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func keyRepresentation () ->@string {
-    result = "@" + LOCATION_TYPE_NAME
+    result = "@" + location_type_name
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -215,7 +215,7 @@ final class @locationTypeDeclarationAST : @semanticDeclarationAST {
       inExtensionSetterMapForBuildingContext,
       !?ioSemanticContext,
       !?ioTypeMap,
-      LOCATION_TYPE_NAME,
+      location_type_name,
       !isClass: false,
       !?initializerMap,
       !?getterMap,
@@ -225,7 +225,7 @@ final class @locationTypeDeclarationAST : @semanticDeclarationAST {
     )
   //--- Enter type in type map
     let typeDefinition = @unifiedTypeDefinition (
-      !typeName: LOCATION_TYPE_NAME,
+      !typeName: location_type_name,
       !isPredefined: self.isPredefined,
       !isConcrete: true,
       !isFinal: true,
@@ -264,15 +264,15 @@ final class @locationTypeDeclarationAST : @semanticDeclarationAST {
                                   ?!@unifiedTypeMap ioTypeMap,
                                   let @predefinedTypes _inPredefinedTypes,
                                   ?![@semanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
-   let selfType = ioTypeMap.typeMapEntryForLKey (LOCATION_TYPE_NAME)
+   let selfType = ioTypeMap.typeMapEntryForLKey (location_type_name)
   //--- Useful entities graph
-    let nameForUsefulness = typeNameForUsefulEntitiesGraph (LOCATION_TYPE_NAME)
+    let nameForUsefulness = typeNameForUsefulEntitiesGraph (location_type_name)
     !?ioUsefulEntitiesGraph.addNode (nameForUsefulness, nameForUsefulness)
     ioUsefulnessRootEntities ++= nameForUsefulness
   //--- Useful entities graph for initializers
     for initializer in selfType.definition.initializerMap do
       let initializerNameForUsefulness = initializerNameForUsefulEntitiesGraph (
-        LOCATION_TYPE_NAME,
+        location_type_name,
         initializer.mArgumentTypeList.initializerSignature
       )
       !?ioUsefulEntitiesGraph.addNode (initializerNameForUsefulness, initializerNameForUsefulness)
@@ -280,9 +280,9 @@ final class @locationTypeDeclarationAST : @semanticDeclarationAST {
     end
   //---
     ioSemanticDeclarationListForGeneration ++= @primitiveTypeForGeneration (
-      !infoMessage: "Predefined type " + LOCATION_TYPE_NAME,
+      !infoMessage: "Predefined type " + location_type_name,
       selfType,
-      LOCATION_TYPE_NAME,
+      location_type_name,
       locationCppDeclarationString (),
       !isPackage: false
     )

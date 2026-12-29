@@ -4,5 +4,5 @@
 #macSwiftApp
 #macAppBundleBaseName : "fr.what"
 
-#build-source-with-extension "LR1_grammar" #grammar LR1_grammar_grammar #proc buildProject
+#build-source-with-extension "LR1_grammar" #grammar lr1_grammar_grammar #proc buildProject
 

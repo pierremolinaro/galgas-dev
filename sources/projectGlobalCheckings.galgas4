@@ -415,23 +415,23 @@ proc performGalgas3ProjectGlobalCheckings (?!@unifiedTypeMap ioTypeMap,
   //--- Check that for every abstract extension func, an overridden extension func defined in an concrete subclass
   //--- A given abstract extension func is defined only once for a class
     for (*, getterList) in abstractExtensionGetterListMap.dictionary do
-      var @extensionGetterMapForGlobalCheckings ExtensionGetterMap = @()
+      var @extensionGetterMapForGlobalCheckings extensiongettermap = @()
       for value in getterList do
-        !?ExtensionGetterMap.insertKey (value)
+        !?extensiongettermap.insertKey (value)
       end
     end
   //--- A given base extension func is defined only once for a class
     for (*, getterList) in extensionReaderListMap.dictionary do
-      var @extensionGetterMapForGlobalCheckings ExtensionGetterMap = @()
+      var @extensionGetterMapForGlobalCheckings extensiongettermap = @()
       for value in getterList do
-        !?ExtensionGetterMap.insertKey (value)
+        !?extensiongettermap.insertKey (value)
       end
     end
   //--- A given overriding extension func is defined only once for a class
     for (*, getterList) in overridingExtensionGetterListMap.dictionary do
-      var @extensionGetterMapForGlobalCheckings ExtensionGetterMap = @()
+      var @extensionGetterMapForGlobalCheckings extensiongettermap = @()
       for value in getterList do
-        !?ExtensionGetterMap.insertKey (value)
+        !?extensiongettermap.insertKey (value)
       end
     end
   //--- Check every abstract extension func is implemented by every inherited concrete type

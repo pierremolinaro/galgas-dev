@@ -249,32 +249,32 @@ final class @optionalTypeForGeneration : @semanticTypeForGeneration {
 
 //--------------------------------------------------------------------------------------------------
 
-private func optionalTypeHeader1 (@string TYPE_NAME,
-                                  ?@string TYPE_IDENTIFIER,
-                                  ?@string UNWRAPPED_TYPE_IDENTIFIER) -> @string {
+private func optionalTypeHeader1 (@string type_name,
+                                  ?@string type_identifier,
+                                  ?@string unwrapped_type_identifier) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
-//#(!" Phase 1: " + TYPE_NAME + " optional")#
+//#(!" Phase 1: " + type_name + " optional")#
 //--------------------------------------------------------------------------------------------------
 
-class GGS_#(!TYPE_IDENTIFIER)# {
+class GGS_#(!type_identifier)# {
 //--------------------------------- Private property
-  private: GGS_#(!UNWRAPPED_TYPE_IDENTIFIER)# mValue ;
+  private: GGS_#(!unwrapped_type_identifier)# mValue ;
   private: OptionalState mState ;
 
 //--------------------------------- Default constructor
-  public: GGS_#(!TYPE_IDENTIFIER)# (void) ;
+  public: GGS_#(!type_identifier)# (void) ;
 
 //--------------------------------- Constructor from unwrapped type
-  public: GGS_#(!TYPE_IDENTIFIER)# (const GGS_#(!UNWRAPPED_TYPE_IDENTIFIER)# & inSource) ;
+  public: GGS_#(!type_identifier)# (const GGS_#(!unwrapped_type_identifier)# & inSource) ;
 
 //--------------------------------- nil initializer
-  public: static GGS_#(!TYPE_IDENTIFIER)# init_nil (void) ;
+  public: static GGS_#(!type_identifier)# init_nil (void) ;
 
   public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
 
   public: bool isValuated (void) const ;
-  public: inline GGS_#(!UNWRAPPED_TYPE_IDENTIFIER)# unwrappedValue (void) const {
+  public: inline GGS_#(!unwrapped_type_identifier)# unwrappedValue (void) const {
     return mValue ;
   }
 
@@ -298,38 +298,38 @@ class GGS_#(!TYPE_IDENTIFIER)# {
 
 //--------------------------------------------------------------------------------------------------
 
-private func optionalTypeSpecificImplementation (@string TYPE_NAME,
-                                                 ?@string TYPE_IDENTIFIER,
-                                                 ?@string UNWRAPPED_TYPE_IDENTIFIER,
-                                                 ?@bool GENERATE_COMPARISON) -> @string {
+private func optionalTypeSpecificImplementation (@string type_name,
+                                                 ?@string type_identifier,
+                                                 ?@string unwrapped_type_identifier,
+                                                 ?@bool generate_comparison) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
-//#(!"Optional @" + TYPE_NAME)#
+//#(!"Optional @" + type_name)#
 //--------------------------------------------------------------------------------------------------
 
-GGS_#(!TYPE_IDENTIFIER)#::GGS_#(!TYPE_IDENTIFIER)# (void) :
+GGS_#(!type_identifier)#::GGS_#(!type_identifier)# (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_#(!TYPE_IDENTIFIER)#::GGS_#(!TYPE_IDENTIFIER)# (const GGS_#(!UNWRAPPED_TYPE_IDENTIFIER)# & inSource) :
+GGS_#(!type_identifier)#::GGS_#(!type_identifier)# (const GGS_#(!unwrapped_type_identifier)# & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::init_nil (void) {
-  GGS_#(!TYPE_IDENTIFIER)# result ;
+GGS_#(!type_identifier)# GGS_#(!type_identifier)#::init_nil (void) {
+  GGS_#(!type_identifier)# result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_#(!TYPE_IDENTIFIER)#::isValid (void) const {
+bool GGS_#(!type_identifier)#::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -346,22 +346,22 @@ bool GGS_#(!TYPE_IDENTIFIER)#::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_#(!TYPE_IDENTIFIER)#::isValuated (void) const {
+bool GGS_#(!type_identifier)#::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_#(!TYPE_IDENTIFIER)#::drop (void) {
+void GGS_#(!type_identifier)#::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_#(!UNWRAPPED_TYPE_IDENTIFIER)# () ;
+  mValue = GGS_#(!unwrapped_type_identifier)# () ;
 }
 
 #(
-if GENERATE_COMPARISON then
+if generate_comparison then
 )#//--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_#(!TYPE_IDENTIFIER)#::objectCompare (const GGS_#(!TYPE_IDENTIFIER)# & inOperand) const {
+ComparisonResult GGS_#(!type_identifier)#::objectCompare (const GGS_#(!type_identifier)# & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {
     if (mState < inOperand.mState) {
@@ -380,7 +380,7 @@ ComparisonResult GGS_#(!TYPE_IDENTIFIER)#::objectCompare (const GGS_#(!TYPE_IDEN
 end
 )#//--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_#(!TYPE_IDENTIFIER)#::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_string GGS_#(!type_identifier)#::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :

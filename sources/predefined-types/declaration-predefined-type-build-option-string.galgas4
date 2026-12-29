@@ -196,51 +196,51 @@ final class @buildOptionStringTypeForGeneration : @semanticTypeForGeneration {
 
 //--------------------------------------------------------------------------------------------------
 
-private func buildOptionTypeHeader1 (@string TYPE_NAME,
-                                     @string TYPE_IDENTIFIER) -> @string {
+private func buildOptionTypeHeader1 (@string type_name,
+                                     @string type_identifier) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
-//   Package #(!TYPE_NAME)#
+//   Package #(!type_name)#
 //--------------------------------------------------------------------------------------------------
 
-class GGS_#(!TYPE_IDENTIFIER)#  {
+class GGS_#(!type_identifier)#  {
 
 """
 }
 
 //--------------------------------------------------------------------------------------------------
 
-private func buildOptionTypeSpecificImplementation (@string TYPE_IDENTIFIER,
-                                                    ?[@projectBuildOption] BOOL_OPTION_ARRAY,
-                                                    ?[@projectBuildOption] UINT_OPTION_ARRAY,
-                                                    ?[@projectBuildOption] STRING_OPTION_ARRAY) -> @string {
+private func buildOptionTypeSpecificImplementation (@string type_identifier,
+                                                    ?[@projectBuildOption] bool_option_array,
+                                                    ?[@projectBuildOption] uint_option_array,
+                                                    ?[@projectBuildOption] string_option_array) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
 //                               Bool options
-#(for sortedOption in BOOL_OPTION_ARRAY do
+#(for sortedOption in bool_option_array do
 )#//--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_#(!TYPE_IDENTIFIER)#::class_func_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
+GGS_string GGS_#(!type_identifier)#::class_func_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
   return GGS_string (gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)#.invocationString ()) ;
 }
 
 #(end
 )#//--------------------------------------------------------------------------------------------------
 //                               U32 options
-#(for sortedOption in UINT_OPTION_ARRAY do
+#(for sortedOption in uint_option_array do
 )#//--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_#(!TYPE_IDENTIFIER)#::class_func_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
+GGS_string GGS_#(!type_identifier)#::class_func_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
   return GGS_string (gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)#.invocationString ()) ;
 }
 
 #(end
 )#//--------------------------------------------------------------------------------------------------
 //                              String options
-#(for sortedOption in STRING_OPTION_ARRAY do
+#(for sortedOption in string_option_array do
 )#//--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_#(!TYPE_IDENTIFIER)#::class_func_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
+GGS_string GGS_#(!type_identifier)#::class_func_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
   return GGS_string (gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)#.invocationString ()) ;
 }
 #(end)#

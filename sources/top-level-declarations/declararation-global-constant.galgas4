@@ -253,46 +253,46 @@ final class @globalConstantDeclarationForGeneration : @semanticDeclarationWithHe
 
 //--------------------------------------------------------------------------------------------------
 
-private func onceFunctionImplementation (?@string FUNCTION_NAME,
-                                         ?@string FUNCTION_IMPLEMENTATION,
-                                         ?@string RETURN_TYPE_IDENTIFIER) -> @string {
+private func onceFunctionImplementation (?@string function_name,
+                                         ?@string function_implementation,
+                                         ?@string return_type_identifier) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
 //
-// Once function #(!FUNCTION_NAME)#
+// Once function #(!function_name)#
 //
 //--------------------------------------------------------------------------------------------------
 
-#(!FUNCTION_IMPLEMENTATION)#
+#(!function_implementation)#
 
 //--------------------------------------------------------------------------------------------------
 //  Function implementation                                                                      
 //--------------------------------------------------------------------------------------------------
 
-static bool gOnceFunctionResultAvailable_#(!FUNCTION_NAME.identifierRepresentation)# = false ;
-static GGS_#(!RETURN_TYPE_IDENTIFIER)# gOnceFunctionResult_#(!FUNCTION_NAME.identifierRepresentation)# ;
+static bool gOnceFunctionResultAvailable_#(!function_name.identifierRepresentation)# = false ;
+static GGS_#(!return_type_identifier)# gOnceFunctionResult_#(!function_name.identifierRepresentation)# ;
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_#(!RETURN_TYPE_IDENTIFIER)# function_#(!FUNCTION_NAME.identifierRepresentation)# (#(!^)#Compiler * inCompiler
+GGS_#(!return_type_identifier)# function_#(!function_name.identifierRepresentation)# (#(!^)#Compiler * inCompiler
               #(!^)#COMMA_LOCATION_ARGS) {
-  if (! gOnceFunctionResultAvailable_#(!FUNCTION_NAME.identifierRepresentation)#) {
-    gOnceFunctionResult_#(!FUNCTION_NAME.identifierRepresentation)# = onceFunction_#(!FUNCTION_NAME.identifierRepresentation)# (inCompiler COMMA_THERE) ;
-    gOnceFunctionResultAvailable_#(!FUNCTION_NAME.identifierRepresentation)# = true ;
+  if (! gOnceFunctionResultAvailable_#(!function_name.identifierRepresentation)#) {
+    gOnceFunctionResult_#(!function_name.identifierRepresentation)# = onceFunction_#(!function_name.identifierRepresentation)# (inCompiler COMMA_THERE) ;
+    gOnceFunctionResultAvailable_#(!function_name.identifierRepresentation)# = true ;
   }
-  return gOnceFunctionResult_#(!FUNCTION_NAME.identifierRepresentation)# ;
+  return gOnceFunctionResult_#(!function_name.identifierRepresentation)# ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-static void releaseOnceFunctionResult_#(!FUNCTION_NAME.identifierRepresentation)# (void) {
-  gOnceFunctionResult_#(!FUNCTION_NAME.identifierRepresentation)#.drop () ;
+static void releaseOnceFunctionResult_#(!function_name.identifierRepresentation)# (void) {
+  gOnceFunctionResult_#(!function_name.identifierRepresentation)#.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-PrologueEpilogue gEpilogueForOnceFunction_#(!FUNCTION_NAME.identifierRepresentation)# (#(?^)#nullptr,
-        #(!^)#releaseOnceFunctionResult_#(!FUNCTION_NAME.identifierRepresentation)#) ;
+PrologueEpilogue gEpilogueForOnceFunction_#(!function_name.identifierRepresentation)# (#(?^)#nullptr,
+        #(!^)#releaseOnceFunctionResult_#(!function_name.identifierRepresentation)#) ;
 
 """
 }

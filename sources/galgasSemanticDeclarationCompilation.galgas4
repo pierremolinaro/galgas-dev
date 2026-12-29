@@ -62,12 +62,12 @@ private proc buildGalgasSemanticContext (let @galgasDeclarationAST inDeclaration
                                          ![@semanticDeclarationAST] outSortedSemanticDeclarationListAST) {
   outTypeMap = @()
 //-----1- Add associated declarations
-  for declaration in inDeclarations.mDeclarationList do
-    if let source = declaration.associatedDeclaration then
-      println (source)
-  //     grammar galgas4Grammar (!? #from @()) on source : "associated declaration"
-    end
-  end
+//  for declaration in inDeclarations.mDeclarationList do
+//    if let source = declaration.associatedDeclaration then
+//      println (source)
+//  //     grammar galgas4Grammar (!? #from @()) on source : "associated declaration"
+//    end
+//  end
 //-----2- Create types
   for declaration in inDeclarations.mDeclarationList do
     declaration.declareType (!?outTypeMap)
@@ -675,7 +675,7 @@ private proc generateManyImplementationFiles
 
 //--------------------------------------------------------------------------------------------------
 
-private func semanticFileHeader ([@string] IMPORTED_COMPONENT_LIST) -> @string {
+private func semanticFileHeader ([@string] imported_component_list) -> @string {
   result = """
 #pragma once
 
@@ -685,7 +685,7 @@ private func semanticFileHeader ([@string] IMPORTED_COMPONENT_LIST) -> @string {
 
 //--------------------------------------------------------------------------------------------------
 
-#(for value in IMPORTED_COMPONENT_LIST do)##include "#(!value)#.h"\n#(end)#
+#(for value in imported_component_list do)##include "#(!value)#.h"\n#(end)#
 
 """
 }

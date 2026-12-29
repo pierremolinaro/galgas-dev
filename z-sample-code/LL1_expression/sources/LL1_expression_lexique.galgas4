@@ -1,4 +1,4 @@
-lexique LL1_expression_lexique {
+lexique ll1_expression_lexique {
 
   var @u32 number
   case $number$ ! number #errorMessage "a number"

@@ -1,4 +1,4 @@
-syntax LL1_expression_syntax : LL1_expression_lexique, #translatable {
+syntax ll1_expression_syntax : ll1_expression_lexique, #translatable {
 
 rule <StartSymbol> () {
   <Expression> (?let @cExpression expressionTree, ?let @u32 value)

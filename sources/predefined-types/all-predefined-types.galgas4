@@ -175,7 +175,7 @@ private proc appendStructASTForRangeType (?![@semanticDeclarationAST] ioDeclarat
 
 //--------------------------------------------------------------------------------------------------
 
-func predefinedTypesImplementation (@sortedLexicalStyleArray LEXICAL_STYLE_SORTED_ARRAY) -> @string {
+func predefinedTypesImplementation (@sortedLexicalStyleArray lexical_style_sorted_array) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
 
@@ -186,16 +186,16 @@ func predefinedTypesImplementation (@sortedLexicalStyleArray LEXICAL_STYLE_SORTE
 //--------------------------------------------------------------------------------------------------
 
 String styleNameForIndex (const uint32_t inStyleIndex) {
-  const char * array [#(!(LEXICAL_STYLE_SORTED_ARRAY.count + 3).string)#] = {
+  const char * array [#(!(lexical_style_sorted_array.count + 3).string)#] = {
     "", // 0 (default style is denoted by an empty string)
 #(
-for aStyle in LEXICAL_STYLE_SORTED_ARRAY do
+for aStyle in lexical_style_sorted_array do
   )#    #(!aStyle.name.cStringRepresentation)#, // #(!aStyle.index.string)#\n#(
 end
-)#    "LexicalError", // #(!(LEXICAL_STYLE_SORTED_ARRAY.count + 1).string)#
-    "Template" // #(!(LEXICAL_STYLE_SORTED_ARRAY.count + 2).string)#
+)#    "LexicalError", // #(!(lexical_style_sorted_array.count + 1).string)#
+    "Template" // #(!(lexical_style_sorted_array.count + 2).string)#
   } ;
-  return (inStyleIndex < #(!(LEXICAL_STYLE_SORTED_ARRAY.count + 3).string)#) ? array [inStyleIndex] : "" ;
+  return (inStyleIndex < #(!(lexical_style_sorted_array.count + 3).string)#) ? array [inStyleIndex] : "" ;
 }
 
 """

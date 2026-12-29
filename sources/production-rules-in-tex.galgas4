@@ -24,8 +24,8 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-private func grammarRulesInTexDocumentTemplateDocument (?@string DOCUMENT_NAME,
-                                                @string TEX_ESCAPED_DOCUMENT_NAME) -> @string {
+private func grammarRulesInTexDocumentTemplateDocument (?@string document_name,
+                                                @string tex_escaped_document_name) -> @string {
   result = """
 %!TEX encoding = UTF-8 Unicode
 
@@ -93,12 +93,12 @@ private func grammarRulesInTexDocumentTemplateDocument (?@string DOCUMENT_NAME,
 
 \\begin{document}
 
-\\title{\\Huge{Grammar \\texttt{#(!TEX_ESCAPED_DOCUMENT_NAME)#}}}
+\\title{\\Huge{Grammar \\texttt{#(!tex_escaped_document_name)#}}}
 \\date \\today 
 
 \\maketitle
 
-\\input{#(!DOCUMENT_NAME)#.tex}
+\\input{#(!document_name)#.tex}
 
 \\end{document}
 """

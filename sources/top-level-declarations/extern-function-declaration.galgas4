@@ -181,20 +181,20 @@ class @functionPrototypeDeclarationForGeneration : @semanticDeclarationWithHeade
 
 //--------------------------------------------------------------------------------------------------
 
-func functionDeclarationGeneration (@string FUNCTION_NAME,
-                                    [@formalInputParameterForGeneration] FORMAL_ARGUMENT_LIST,
-                                    @string RETURN_TYPE_IDENTIFIER) -> @string {
+func functionDeclarationGeneration (@string function_name,
+                                    [@formalInputParameterForGeneration] formal_argument_list,
+                                    @string return_type_identifier) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
-//  Function #(!FUNCTION_NAME)#
+//  Function #(!function_name)#
 //--------------------------------------------------------------------------------------------------
 
-class GGS_#(!RETURN_TYPE_IDENTIFIER)# function_#(!FUNCTION_NAME.identifierRepresentation)# (#(?^
-  for formalArg in FORMAL_ARGUMENT_LIST do (IDX)
+class GGS_#(!return_type_identifier)# function_#(!function_name.identifierRepresentation)# (#(?^
+  for formalArg in formal_argument_list do (idx)
     if formalArg.mIsConstant then
-      )#const class GGS_#( !formalArg.mFormalArgumentType.identifierRepresentation )# & constinArgument#(!IDX.string)#,\n#(!^
+      )#const class GGS_#( !formalArg.mFormalArgumentType.identifierRepresentation )# & constinArgument#(!idx.string)#,\n#(!^
     else
-      )#class GGS_#( !formalArg.mFormalArgumentType.identifierRepresentation )# inArgument#(!IDX.string)#,\n#(!^
+      )#class GGS_#( !formalArg.mFormalArgumentType.identifierRepresentation )# inArgument#(!idx.string)#,\n#(!^
     end
   end
   )#Compiler * inCompiler\n#(

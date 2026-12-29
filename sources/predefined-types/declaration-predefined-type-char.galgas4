@@ -20,7 +20,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-private let @lstring CHAR_TYPE_NAME = "char".nowhere
+private let @lstring char_type_name = "char".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
@@ -30,7 +30,7 @@ final class @charTypeDeclarationAST : @semanticDeclarationAST {
 
   override proc declareType (?!@unifiedTypeMap ioTypeMap) {
     !?ioTypeMap.declareNewType (
-      !typeName: CHAR_TYPE_NAME,
+      !typeName: char_type_name,
       !isPredefined: self.isPredefined,
       !isConcrete: true, // false if abstract class
       !isFinal: true, // true if not class
@@ -51,14 +51,14 @@ final class @charTypeDeclarationAST : @semanticDeclarationAST {
     ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
     ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
     ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lstring ("@" + CHAR_TYPE_NAME.string, .nowhere)
+    let key = @lstring ("@" + char_type_name.string, .nowhere)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func keyRepresentation () ->@string {
-    result = "@" + CHAR_TYPE_NAME
+    result = "@" + char_type_name
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -262,7 +262,7 @@ final class @charTypeDeclarationAST : @semanticDeclarationAST {
       inExtensionSetterMapForBuildingContext,
       !?ioSemanticContext,
       !?ioTypeMap,
-      CHAR_TYPE_NAME,
+      char_type_name,
       !isClass: false,
       !?initializerMap,
       !?getterMap,
@@ -272,7 +272,7 @@ final class @charTypeDeclarationAST : @semanticDeclarationAST {
     )
   //--- Enter type in type map
     let typeDefinition = @unifiedTypeDefinition (
-      !typeName: CHAR_TYPE_NAME,
+      !typeName: char_type_name,
       !isPredefined: self.isPredefined,
       !isConcrete: true,
       !isFinal: true,
@@ -311,15 +311,15 @@ final class @charTypeDeclarationAST : @semanticDeclarationAST {
                                   ?!@unifiedTypeMap ioTypeMap,
                                   let @predefinedTypes _inPredefinedTypes,
                                   ?![@semanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
-   let selfType = ioTypeMap.typeMapEntryForLKey (CHAR_TYPE_NAME)
+   let selfType = ioTypeMap.typeMapEntryForLKey (char_type_name)
   //--- Useful entities graph
-    let nameForUsefulness = typeNameForUsefulEntitiesGraph (CHAR_TYPE_NAME)
+    let nameForUsefulness = typeNameForUsefulEntitiesGraph (char_type_name)
     !?ioUsefulEntitiesGraph.addNode (nameForUsefulness, nameForUsefulness)
     ioUsefulnessRootEntities ++= nameForUsefulness
   //--- Useful entities graph for initializers
     for initializer in selfType.definition.initializerMap do
       let initializerNameForUsefulness = initializerNameForUsefulEntitiesGraph (
-        CHAR_TYPE_NAME,
+        char_type_name,
         initializer.mArgumentTypeList.initializerSignature
       )
       !?ioUsefulEntitiesGraph.addNode (initializerNameForUsefulness, initializerNameForUsefulness)
@@ -327,9 +327,9 @@ final class @charTypeDeclarationAST : @semanticDeclarationAST {
     end
   //---
     ioSemanticDeclarationListForGeneration ++= @primitiveTypeForGeneration (
-      !infoMessage: "Predefined type " + CHAR_TYPE_NAME,
+      !infoMessage: "Predefined type " + char_type_name,
       selfType,
-      CHAR_TYPE_NAME,
+      char_type_name,
       charCppDeclarationString (),
       !isPackage: false
     )

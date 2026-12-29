@@ -176,13 +176,24 @@ lexique galgasScanner4 {
     "with"
   }
   
-  rule isUnicodeLetter | '_' {
+  rule isLowerCaseUnicodeLetter | '_' {
     repeat
       enterCharacterIntoString (!?tokenString !*)
     while isUnicodeLetter | '_' | '0'->'9' :
     end
     send #searchString tokenString in galgasKeyWordList default $identifier$
   }
+
+//  #errorMessage upperCase : "Upper case !!!"
+//
+//  rule isUpperCaseUnicodeLetter {
+//    repeat
+//     enterCharacterIntoString (!?tokenString !toLower (!*))
+//    while isUnicodeLetter | '_' | '0'->'9' :
+//    end
+//    warning upperCase
+//    send $identifier$
+//  }
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   //   INTEGER, FLOAT LITERAL

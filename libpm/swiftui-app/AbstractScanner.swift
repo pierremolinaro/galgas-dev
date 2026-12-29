@@ -99,6 +99,34 @@ class AbstractScanner {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  final func testForChar_isLowerCaseUnicodeLetter () -> Bool {
+    if let unicodeScalar = Unicode.Scalar (self.mCurrentChar) {
+      let ok = unicodeScalar.properties.generalCategory == .lowercaseLetter
+      if (ok) {
+        self.advance ()
+      }
+      return ok
+    }else{
+      return false
+    }
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  final func testForChar_isUpperCaseUnicodeLetter () -> Bool {
+    if let unicodeScalar = Unicode.Scalar (self.mCurrentChar) {
+      let ok = unicodeScalar.properties.generalCategory == .uppercaseLetter
+      if (ok) {
+        self.advance ()
+      }
+      return ok
+    }else{
+      return false
+    }
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
   final func testForInputChar (_ inUnicodeCharacter : UInt32) -> Bool {
     let ok = self.mCurrentChar == inUnicodeCharacter
     if ok {
@@ -283,41 +311,6 @@ class AbstractScanner {
                        granularity inGranularity : NSSelectionGranularity,
                        nsTextViewComputedRange inTextViewComputedRange : NSRange) -> NSRange {
     return inTextViewComputedRange
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  final func isUnicodeLetter (_ inUnicodeCharacter : UInt32) -> Bool {
-    return ((0x61 <= inUnicodeCharacter) && (inUnicodeCharacter <= 0x7A)) ||
-           ((0x41 <= inUnicodeCharacter) && (inUnicodeCharacter <= 0x5A)) ||
-           (0xB5 == inUnicodeCharacter) ||
-           ((0xC0 <= inUnicodeCharacter) && (inUnicodeCharacter <= 0xD6)) ||
-           ((0xD8 <= inUnicodeCharacter) && (inUnicodeCharacter <= 0xF6)) ||
-           ((0xF8 <= inUnicodeCharacter) && (inUnicodeCharacter <= 0x2B4)) ||
-           ((0x38E <= inUnicodeCharacter) && (inUnicodeCharacter <= 0x3A1)) ||
-           ((0x3A3 <= inUnicodeCharacter) && (inUnicodeCharacter <= 0x3F5)) ||
-           ((0x3F7 <= inUnicodeCharacter) && (inUnicodeCharacter <= 0x481)) ||
-           ((0x48A <= inUnicodeCharacter) && (inUnicodeCharacter <= 0x523))
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  final func isLowerCaseUnicodeLetter (_ inUnicodeCharacter : UInt32) -> Bool {
-    if let unicodeScalar = Unicode.Scalar (inUnicodeCharacter) {
-      return unicodeScalar.properties.generalCategory == .lowercaseLetter
-    }else{
-      return false
-    }
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  final func isUpperCaseUnicodeLetter (_ inUnicodeCharacter : UInt32) -> Bool {
-    if let unicodeScalar = Unicode.Scalar (inUnicodeCharacter) {
-      return unicodeScalar.properties.generalCategory == .uppercaseLetter
-    }else{
-      return false
-    }
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

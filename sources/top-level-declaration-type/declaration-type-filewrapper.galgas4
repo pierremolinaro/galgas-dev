@@ -347,37 +347,37 @@ final class @filewrapperTypeForGeneration : @semanticTypeForGeneration {
       !?regularTextContentIndexStringList,
       !?regularBinaryContentIndexStringList
     )
-    let FILE_INDEX_STRING_LIST = regularFileIndexStringList
-    let DIRECTORY_INDEX_STRING_LIST = directoryIndexStringList
-    let TEXT_CONTENT_INDEX_STRING_LIST = regularTextContentIndexStringList
-    let BINARY_CONTENT_INDEX_STRING_LIST = regularBinaryContentIndexStringList
-    let FILEWRAPPER_NAME = selfTypeDefinition.typeName.string
+    let file_index_string_list = regularFileIndexStringList
+    let directory_index_string_list = directoryIndexStringList
+    let text_content_index_string_list = regularTextContentIndexStringList
+    let binary_content_index_string_list = regularBinaryContentIndexStringList
+    let filewrapper_name = selfTypeDefinition.typeName.string
     outHeader = """
 //--------------------------------------------------------------------------------------------------
-// Filewrapper #(!FILEWRAPPER_NAME)#
+// Filewrapper #(!filewrapper_name)#
 //--------------------------------------------------------------------------------------------------
 
-#(for mValue in TEXT_CONTENT_INDEX_STRING_LIST do
-)#extern const char * gWrapperFileContent_#(!mValue)#_#(!FILEWRAPPER_NAME.identifierRepresentation)# ;
+#(for mValue in text_content_index_string_list do
+)#extern const char * gWrapperFileContent_#(!mValue)#_#(!filewrapper_name.identifierRepresentation)# ;
 #(end)#
 //--------------------------------------------------------------------------------------------------
 
-#(for mValue in BINARY_CONTENT_INDEX_STRING_LIST do
-)#extern const uint8_t gWrapperFileContent_#(!mValue)#_#(!FILEWRAPPER_NAME.identifierRepresentation)# [] ;
+#(for mValue in binary_content_index_string_list do
+)#extern const uint8_t gWrapperFileContent_#(!mValue)#_#(!filewrapper_name.identifierRepresentation)# [] ;
 #(end)#
 //--------------------------------------------------------------------------------------------------
 
-#(for mValue in FILE_INDEX_STRING_LIST do
-)#extern const RegularFileWrapper gWrapperFile_#(!mValue)#_#(!FILEWRAPPER_NAME.identifierRepresentation)# ;
+#(for mValue in file_index_string_list do
+)#extern const RegularFileWrapper gWrapperFile_#(!mValue)#_#(!filewrapper_name.identifierRepresentation)# ;
 #(end)#
 //--------------------------------------------------------------------------------------------------
 
-#(for mValue in DIRECTORY_INDEX_STRING_LIST do
-)#extern const DirectoryWrapper gWrapperDirectory_#(!mValue)#_#(!FILEWRAPPER_NAME.identifierRepresentation)# ;
+#(for mValue in directory_index_string_list do
+)#extern const DirectoryWrapper gWrapperDirectory_#(!mValue)#_#(!filewrapper_name.identifierRepresentation)# ;
 #(end)#
 //--------------------------------------------------------------------------------------------------
 
-class GGS_#(!FILEWRAPPER_NAME.identifierRepresentation)# final {
+class GGS_#(!filewrapper_name.identifierRepresentation)# final {
 """
     outHeader += unifiedClassBodyForPackage (
       selfTypeDefinition.classFunctionMap,
@@ -391,13 +391,13 @@ class GGS_#(!FILEWRAPPER_NAME.identifierRepresentation)# final {
                                               ?!@stringset ioInclusionSet,
                                               !@string outImplementation) {
     self.mSelfTypeEntry.addHeaderFileName (!?ioInclusionSet)
-    let FILEWRAPPER_NAME = self.mSelfTypeEntry.definition.typeName.string
-    let TYPE_IDENTIFIER = FILEWRAPPER_NAME.identifierRepresentation
+    let filewrapper_name = self.mSelfTypeEntry.definition.typeName.string
+    let type_identifier = filewrapper_name.identifierRepresentation
     outImplementation = ""
   //--- Embedded files
     var @string filewrapperImplementation = ""
     generateWrapperContents (
-      FILEWRAPPER_NAME,
+      filewrapper_name,
       "",
       0,
       self.regularRootFileMap,
@@ -406,14 +406,14 @@ class GGS_#(!FILEWRAPPER_NAME.identifierRepresentation)# final {
     )
     outImplementation += """
 //--------------------------------------------------------------------------------------------------
-//   Filewrapper #(!FILEWRAPPER_NAME)#
+//   Filewrapper #(!filewrapper_name)#
 //--------------------------------------------------------------------------------------------------
 
 #(!filewrapperImplementation
 )#//--------------------------------------------------------------------------------------------------
 
-GGS_filewrapper GGS_#(!TYPE_IDENTIFIER)#::class_func_contents (UNUSED_LOCATION_ARGS) {
-  return GGS_filewrapper (gWrapperDirectory_0_#(!TYPE_IDENTIFIER)#) ;
+GGS_filewrapper GGS_#(!type_identifier)#::class_func_contents (UNUSED_LOCATION_ARGS) {
+  return GGS_filewrapper (gWrapperDirectory_0_#(!type_identifier)#) ;
 }
 """
   }

@@ -315,15 +315,15 @@ override proc @overrideExtensionGetterForGeneration.appendSpecificImplementation
 
 //--------------------------------------------------------------------------------------------------
 
-private func overridingExtensionGetterImplementation (@string CLASS_NAME,
-                                                      @string GETTER_NAME,
-                                                      @string GETTER_IMPLEMENTATION) -> @string {
+private func overridingExtensionGetterImplementation (@string class_name,
+                                                      @string getter_name,
+                                                      @string getter_implementation) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
-//   Overriding extension func @#(!CLASS_NAME)#.#(!GETTER_NAME)#
+//   Overriding extension func @#(!class_name)#.#(!getter_name)#
 //--------------------------------------------------------------------------------------------------
 
-#(!GETTER_IMPLEMENTATION)#
+#(!getter_implementation)#
 """
 }
 

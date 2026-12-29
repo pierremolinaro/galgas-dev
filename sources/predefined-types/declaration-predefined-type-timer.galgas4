@@ -22,7 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-private let @lstring TIMER_TYPE_NAME = "timer".nowhere
+private let @lstring timer_type_name = "timer".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
@@ -32,7 +32,7 @@ final class @timerTypeDeclarationAST : @semanticDeclarationAST {
 
   override proc declareType (?!@unifiedTypeMap ioTypeMap) {
     !?ioTypeMap.declareNewType (
-      !typeName: TIMER_TYPE_NAME,
+      !typeName: timer_type_name,
       !isPredefined: self.isPredefined,
       !isConcrete: true, // false if abstract class
       !isFinal: true, // true if not class
@@ -53,14 +53,14 @@ final class @timerTypeDeclarationAST : @semanticDeclarationAST {
     ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
     ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
     ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lstring ("@" + TIMER_TYPE_NAME.string, .nowhere)
+    let key = @lstring ("@" + timer_type_name.string, .nowhere)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func keyRepresentation () ->@string {
-    result = "@" + TIMER_TYPE_NAME
+    result = "@" + timer_type_name
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -137,7 +137,7 @@ final class @timerTypeDeclarationAST : @semanticDeclarationAST {
       inExtensionSetterMapForBuildingContext,
       !?ioSemanticContext,
       !?ioTypeMap,
-      TIMER_TYPE_NAME,
+      timer_type_name,
       !isClass: false,
       !?initializerMap,
       !?getterMap,
@@ -147,7 +147,7 @@ final class @timerTypeDeclarationAST : @semanticDeclarationAST {
     )
   //--- Enter type in type map
     let typeDefinition = @unifiedTypeDefinition (
-      !typeName: TIMER_TYPE_NAME,
+      !typeName: timer_type_name,
       !isPredefined: self.isPredefined,
       !isConcrete: true,
       !isFinal: true,
@@ -186,15 +186,15 @@ final class @timerTypeDeclarationAST : @semanticDeclarationAST {
                                   ?!@unifiedTypeMap ioTypeMap,
                                   let @predefinedTypes _inPredefinedTypes,
                                   ?![@semanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
-   let selfType = ioTypeMap.typeMapEntryForLKey (TIMER_TYPE_NAME)
+   let selfType = ioTypeMap.typeMapEntryForLKey (timer_type_name)
   //--- Useful entities graph
-    let nameForUsefulness = typeNameForUsefulEntitiesGraph (TIMER_TYPE_NAME)
+    let nameForUsefulness = typeNameForUsefulEntitiesGraph (timer_type_name)
     !?ioUsefulEntitiesGraph.addNode (nameForUsefulness, nameForUsefulness)
     ioUsefulnessRootEntities ++= nameForUsefulness
   //--- Useful entities graph for initializers
     for initializer in selfType.definition.initializerMap do
       let initializerNameForUsefulness = initializerNameForUsefulEntitiesGraph (
-        TIMER_TYPE_NAME,
+        timer_type_name,
         initializer.mArgumentTypeList.initializerSignature
       )
       !?ioUsefulEntitiesGraph.addNode (initializerNameForUsefulness, initializerNameForUsefulness)
@@ -202,9 +202,9 @@ final class @timerTypeDeclarationAST : @semanticDeclarationAST {
     end
   //---
     ioSemanticDeclarationListForGeneration ++= @primitiveTypeForGeneration (
-      !infoMessage: "Predefined type " + TIMER_TYPE_NAME,
+      !infoMessage: "Predefined type " + timer_type_name,
       selfType,
-      TIMER_TYPE_NAME,
+      timer_type_name,
       timerCppDeclarationString (),
       !isPackage: false
     )

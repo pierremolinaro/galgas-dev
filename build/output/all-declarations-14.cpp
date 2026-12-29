@@ -474,7 +474,7 @@ void cPtr_galgas_33_GrammarComponentAST::method_semanticAnalysis (GGS__5B_lstrin
     }
   }
   const GGS_galgas_33_GrammarComponentAST temp_26 = this ;
-  GGS_string var_HTMLFilePath_18090 = constinArgument_inProductDirectory.add_operation (GGS_string ("/../helpers/"), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 425)).add_operation (temp_26.readProperty_mGrammarComponentName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 425)).add_operation (GGS_string (".html"), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 425)) ;
+  GGS_string var_htmlfilepath_18090 = constinArgument_inProductDirectory.add_operation (GGS_string ("/../helpers/"), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 425)).add_operation (temp_26.readProperty_mGrammarComponentName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 425)).add_operation (GGS_string (".html"), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 425)) ;
   GGS_string var_grammarCppFile_18643 ;
   GGS_string var_grammarHTMLHelperContents_18678 ;
   GGS_string var_swiftGrammarDescription_18724 ;
@@ -489,20 +489,20 @@ void cPtr_galgas_33_GrammarComponentAST::method_semanticAnalysis (GGS__5B_lstrin
   }else if (GalgasBool::boolFalse == test_31) {
     temp_30 = GGS_string::makeEmptyString () ;
   }
-  routine_grammarAnalysisAndGeneration_3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__21__21__21_ (temp_27.readProperty_mGrammarComponentName (), temp_28.readProperty_mGrammarClass (), var_startSymbolIndex_15118, var_lexiqueComponentName_12129.readProperty_string (), var_actuallyUsedTerminalSymbolMap_11989, var_syntaxComponentListForGrammarAnalysis_12239, var_unusedNonTerminalSymbolsForGrammar_15593, var_HTMLFilePath_18090, var_nonTerminalSymbolSortedListForGrammarAnalysis_16050, temp_30, var_grammarCppFile_18643, var_grammarHTMLHelperContents_18678, var_swiftGrammarDescription_18724, inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 426)) ;
+  routine_grammarAnalysisAndGeneration_3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__21__21__21_ (temp_27.readProperty_mGrammarComponentName (), temp_28.readProperty_mGrammarClass (), var_startSymbolIndex_15118, var_lexiqueComponentName_12129.readProperty_string (), var_actuallyUsedTerminalSymbolMap_11989, var_syntaxComponentListForGrammarAnalysis_12239, var_unusedNonTerminalSymbolsForGrammar_15593, var_htmlfilepath_18090, var_nonTerminalSymbolSortedListForGrammarAnalysis_16050, temp_30, var_grammarCppFile_18643, var_grammarHTMLHelperContents_18678, var_swiftGrammarDescription_18724, inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 426)) ;
   }
   GalgasBool test_32 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_32) {
     test_32 = GGS_buildOptionValue::class_func_outputHTMLgrammarFile (SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 442)).boolEnum () ;
     if (GalgasBool::boolTrue == test_32) {
-      var_HTMLFilePath_18090.getter_deletingLastPathComponent (SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 443)).method_makeDirectory (inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 443)) ;
+      var_htmlfilepath_18090.getter_deletingLastPathComponent (SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 443)).method_makeDirectory (inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 443)) ;
       GGS_bool joker_19044 ; // Joker input parameter
-      var_grammarHTMLHelperContents_18678.method_writeToFileWhenDifferentContents (var_HTMLFilePath_18090, joker_19044, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 444)) ;
+      var_grammarHTMLHelperContents_18678.method_writeToFileWhenDifferentContents (var_htmlfilepath_18090, joker_19044, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 444)) ;
     }
   }
   if (GalgasBool::boolFalse == test_32) {
     {
-    GGS_string::class_method_deleteFileIfExists (var_HTMLFilePath_18090, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 446)) ;
+    GGS_string::class_method_deleteFileIfExists (var_htmlfilepath_18090, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 446)) ;
     }
   }
   const GGS_galgas_33_GrammarComponentAST temp_33 = this ;
@@ -2695,17 +2695,17 @@ GGS_string function_clean_5F_arm_36__34__5F_linux_5F_on_5F_mac (Compiler * /* in
 //   Function build_arm64_linux_on_mac
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_build_5F_arm_36__34__5F_linux_5F_on_5F_mac (const GGS_string & constinArgument_PROJECT_5F_NAME,
-                                                                const GGS_string & constinArgument_BUILD_5F_DIR_5F_NAME,
+GGS_string function_build_5F_arm_36__34__5F_linux_5F_on_5F_mac (const GGS_string & constinArgument_project_5F_name,
+                                                                const GGS_string & constinArgument_build_5F_dir_5F_name,
                                                                 Compiler * inCompiler
                                                                 COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   GGS_string str0 ("#! /usr/bin/python3\n# -*- coding: UTF-8 -*-\n#---------------------------------------------------------------------------------------------------\n\nimport sys, os, json\n\n#---------------------------------------------------------------------------------------------------\n\n#----------------------------------------------------------------- Get script absolute path\nscriptDir = os.path.dirname (os.path.abspath (sys.argv [0]))\nos.chdir (scriptDir)\n#----------------------------------------------------------------- Get goal as first argument\ngoal = \"all\" # Default goal\nif len (sys.argv) > 1 :\n  goal = sys.argv [1]\n#----------------------------------------------------------------- Get max parallel jobs as second argument\nmaxParallelJobs = 0 # 0 means use host processor count\nif len (sys.argv) > 2 :\n  maxParallelJobs = int (sys.argv [2])\n#----------------------------------------------------------------- Get json description dictionary\njsonFilePath = os.path.normpath (scriptDir + \"/../") ;
-  str0.plusAssignOperation (constinArgument_BUILD_5F_DIR_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_build_5F_dir_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("/output/file-list.json\")\nwith open (jsonFilePath) as f:\n  dictionary = json.loads (f.read ())\nLIBPM_DIRECTORY_PATH = dictionary [\"LIBPM_DIRECTORY_PATH\"]\n#----------------------------------------------------------------- Import builder\nsys.path.append (os.path.abspath (LIBPM_DIRECTORY_PATH + \"/python-makefiles\"))\nfrom arm64linux_on_macosx_gcc_tools import buildForArm64LinuxOnMacOSX\n#----------------------------------------------------------------- Build\nbuildForArm64LinuxOnMacOSX (dictionary, jsonFilePath, \"") ;
-  str0.plusAssignOperation (constinArgument_PROJECT_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_project_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("\", \"") ;
-  str0.plusAssignOperation (constinArgument_BUILD_5F_DIR_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_build_5F_dir_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("\", goal, maxParallelJobs, maxParallelJobs == 1)\n\n#---------------------------------------------------------------------------------------------------\n\n") ;
   result = str0 ;
 //---
@@ -4033,16 +4033,16 @@ void routine_projectCreation_3F_ (const GGS_string constinArgument_inProjectPath
 //   Function projectCreation_project
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_projectCreation_5F_project (const GGS_string & constinArgument_PROJECT_5F_NAME,
+GGS_string function_projectCreation_5F_project (const GGS_string & constinArgument_project_5F_name,
                                                 Compiler * inCompiler
                                                 COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   GGS_string str0 ("#productName : ") ;
-  str0.plusAssignOperation (constinArgument_PROJECT_5F_NAME.getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("projectCreation.galgas4", 92)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_project_5F_name.getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("projectCreation.galgas4", 92)), inCompiler COMMA_HERE) ;
   str0.appendCString ("\n#version : 0.0.1\n\n#build-source-with-extension \"") ;
-  str0.plusAssignOperation (constinArgument_PROJECT_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_project_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("\" #grammar ") ;
-  str0.plusAssignOperation (constinArgument_PROJECT_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_project_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("_grammar #proc buildProject\n\n#lexical-style keywordsStyle : \"Keywords\"\n#lexical-style integerStyle : \"Integer Constants\"\n#lexical-style stringStyle : \"String Constants\"\n#lexical-style delimitersStyle : \"Delimiters\"\n#lexical-style commentStyle : \"Comments\"\n\n#makefile-unix\n#makefile-macosx\n#makefile-x86linux32-on-macosx\n#makefile-x86linux64-on-macosx\n#makefile-arm64-linux-on-macosx\n#makefile-win32-on-macosx\n\n#codeblocks-windows\n#codeblocks-linux32\n#codeblocks-linux64\n\n#macSwiftApp\n#macAppBundleBaseName : \"fr.unknown\"\n\n") ;
   result = str0 ;
 //---
@@ -4054,14 +4054,14 @@ GGS_string function_projectCreation_5F_project (const GGS_string & constinArgume
 //   Function projectCreation_cocoa
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_projectCreation_5F_cocoa (const GGS_string & constinArgument_PROJECT_5F_NAME,
+GGS_string function_projectCreation_5F_cocoa (const GGS_string & constinArgument_project_5F_name,
                                               Compiler * inCompiler
                                               COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   GGS_string str0 ("gui cocoa {\n\n  with lexique ") ;
-  str0.plusAssignOperation (constinArgument_PROJECT_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_project_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("_lexique {\n    fileExtension: \"") ;
-  str0.plusAssignOperation (constinArgument_PROJECT_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_project_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("\"\n    title: \"Source\"\n    blockComment : \"#\"\n  }\n\n}\n") ;
   result = str0 ;
 //---
@@ -4073,14 +4073,14 @@ GGS_string function_projectCreation_5F_cocoa (const GGS_string & constinArgument
 //   Function projectCreation_grammar
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_projectCreation_5F_grammar (const GGS_string & constinArgument_PROJECT_5F_NAME,
+GGS_string function_projectCreation_5F_grammar (const GGS_string & constinArgument_project_5F_name,
                                                 Compiler * inCompiler
                                                 COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   GGS_string str0 ("grammar ") ;
-  str0.plusAssignOperation (constinArgument_PROJECT_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_project_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("_grammar \"LL1\" {\n  syntax ") ;
-  str0.plusAssignOperation (constinArgument_PROJECT_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_project_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("_syntax\n  <start_symbol> ()\n}\n\n") ;
   result = str0 ;
 //---
@@ -4092,12 +4092,12 @@ GGS_string function_projectCreation_5F_grammar (const GGS_string & constinArgume
 //   Function projectCreation_lexique
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_projectCreation_5F_lexique (const GGS_string & constinArgument_PROJECT_5F_NAME,
+GGS_string function_projectCreation_5F_lexique (const GGS_string & constinArgument_project_5F_name,
                                                 Compiler * inCompiler
                                                 COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   GGS_string str0 ("lexique ") ;
-  str0.plusAssignOperation (constinArgument_PROJECT_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_project_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("_lexique {\n\n//-----------------------------------------------------------------------------------------------------------------------\n//   Identifiers and keywords\n//-----------------------------------------------------------------------------------------------------------------------\n\nvar @string tokenString\n\ncase $identifier$ ! tokenString #errorMessage \"an identifier\"\n\n//--- This is the keyword list\nlist keyWordList style keywordsStyle #errorMessage \"the '%K' keyword\" {\n  \"begin\",\n  \"end\"\n}\n\nrule 'a'->'z' |  'A'->'Z' {\n  repeat\n    enterCharacterIntoString (!\?tokenString !*)\n  while 'a'->'z' | 'A'->'Z' | '_' | '0'->'9' :\n  end\n  send #searchString tokenString in keyWordList default $identifier$\n}\n\n//-----------------------------------------------------------------------------------------------------------------------\n//   Literal decimal integers\n//-----------------------------------------------------------------------------------------------------------------------\n\nvar @u32 uint32value\ncase $integer$ !uint32value style integerStyle #errorMessage \"a 32-bit unsigned decimal number\"\n\n#errorMessage decimalNumberTooLarge : \"decimal number too large\"\n#errorMessage internalError : \"internal error\"\n\nrule '0'->'9' {\n  enterCharacterIntoString (!\?tokenString !*)\n  repeat\n  while '0'->'9' :\n    enterCharacterIntoString (!\?tokenString !*)\n  while '_' :\n  end\n  convertDecimalStringToU32 (!tokenString !\?uint32value error decimalNumberTooLarge, internalError)\n  send $integer$\n}\n\n//-----------------------------------------------------------------------------------------------------------------------\n//   Literal character strings\n//-----------------------------------------------------------------------------------------------------------------------\n\ncase $\"string\"$ ! tokenString style stringStyle #nonAtomicSelection #errorMessage \"a character string constant \\\"...\\\"\"\n\n#errorMessage incorrectStringEnd : \"string does not end with '\\\"'\"\n\nrule '\"' {\n  repeat\n   while ' ' | '!' | '#'-> '\\u{FFFD}' :\n    enterCharacterIntoString (!\?tokenString !*)\n  end\n  select\n  case '\"' :\n    send $\"string\"$\n  default\n    error incorrectStringEnd\n  end\n}\n\n//-----------------------------------------------------------------------------------------------------------------------\n//   Delimiters\n//-----------------------------------------------------------------------------------------------------------------------\n\nlist delimitorsList style delimitersStyle #errorMessage \"the '%K' delimitor\" {\n  \":\",    \",\",    \";\",   \"!\",  \"{\",  \"}\", \"->\", \"@\", \"*\", \"-\"\n}\n\nrule list delimitorsList\n\n//-----------------------------------------------------------------------------------------------------------------------\n//   Comments\n//-----------------------------------------------------------------------------------------------------------------------\n\ncase $comment$ style commentStyle #nonAtomicSelection #errorMessage \"a comment\"\nrule \"//\" {\n  repeat\n  while '\\u{1}' -> '\\u{9}' | '\\u{B}' | '\\u{C}' | '\\u{E}' -> '\\u{FFFD}' :\n  end\n  drop $comment$\n}\n\n//-----------------------------------------------------------------------------------------------------------------------\n//   Separators\n//-----------------------------------------------------------------------------------------------------------------------\n\nrule '\\u{1}' -> ' ' {\n}\n\n//-----------------------------------------------------------------------------------------------------------------------\n\n}\n\n") ;
   result = str0 ;
 //---
@@ -4135,14 +4135,14 @@ GGS_string function_projectCreation_5F_semantics (Compiler * /* inCompiler */
 //   Function projectCreation_syntax
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_projectCreation_5F_syntax (const GGS_string & constinArgument_PROJECT_5F_NAME,
+GGS_string function_projectCreation_5F_syntax (const GGS_string & constinArgument_project_5F_name,
                                                Compiler * inCompiler
                                                COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   GGS_string str0 ("syntax ") ;
-  str0.plusAssignOperation (constinArgument_PROJECT_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_project_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("_syntax : ") ;
-  str0.plusAssignOperation (constinArgument_PROJECT_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_project_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("_lexique {\n\nrule <start_symbol> () {\n  // ADD YOUR SYNTAX INSTRUCTIONS\n}\n\n// ADD OTHER RULES\n\n}\n\n") ;
   result = str0 ;
 //---
@@ -4593,17 +4593,17 @@ GGS_string function_clean_5F_macosx (Compiler * /* inCompiler */
 //   Function build_macosx
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_build_5F_macosx (const GGS_string & constinArgument_PROJECT_5F_NAME,
-                                     const GGS_string & constinArgument_BUILD_5F_DIR_5F_NAME,
+GGS_string function_build_5F_macosx (const GGS_string & constinArgument_project_5F_name,
+                                     const GGS_string & constinArgument_build_5F_dir_5F_name,
                                      Compiler * inCompiler
                                      COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   GGS_string str0 ("#! /usr/bin/python3\n# -*- coding: UTF-8 -*-\n#---------------------------------------------------------------------------------------------------\n\nimport sys, os, json\n\n#---------------------------------------------------------------------------------------------------\n\n#----------------------------------------------------------------- Get script absolute path\nscriptDir = os.path.dirname (os.path.abspath (sys.argv [0]))\nos.chdir (scriptDir)\n#----------------------------------------------------------------- Get goal as first argument\ngoal = \"all\" # Default goal\nif len (sys.argv) > 1 :\n  goal = sys.argv [1]\n#----------------------------------------------------------------- Get max parallel jobs as second argument\nmaxParallelJobs = 0 # 0 means use host processor count\nif len (sys.argv) > 2 :\n  maxParallelJobs = int (sys.argv [2])\n#----------------------------------------------------------------- Get json description dictionary\njsonFilePath = os.path.normpath (scriptDir + \"/../") ;
-  str0.plusAssignOperation (constinArgument_BUILD_5F_DIR_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_build_5F_dir_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("/output/file-list.json\")\nwith open (jsonFilePath) as f:\n  dictionary = json.loads (f.read ())\nLIBPM_DIRECTORY_PATH = dictionary [\"LIBPM_DIRECTORY_PATH\"]\n#----------------------------------------------------------------- Import builder\nsys.path.append (os.path.abspath (LIBPM_DIRECTORY_PATH + \"/python-makefiles\"))\nfrom macosx_gcc_tools import buildForMacOS\n#----------------------------------------------------------------- Build\nbuildForMacOS (dictionary, jsonFilePath, \"") ;
-  str0.plusAssignOperation (constinArgument_PROJECT_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_project_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("\", \"") ;
-  str0.plusAssignOperation (constinArgument_BUILD_5F_DIR_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_build_5F_dir_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("\", goal, maxParallelJobs, maxParallelJobs == 1)\n\n#---------------------------------------------------------------------------------------------------\n\n") ;
   result = str0 ;
 //---
@@ -4920,17 +4920,17 @@ GGS_string function_clean_5F_win_33__32__5F_on_5F_mac (Compiler * /* inCompiler 
 //   Function build_win32_on_mac
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_build_5F_win_33__32__5F_on_5F_mac (const GGS_string & constinArgument_PROJECT_5F_NAME,
-                                                       const GGS_string & constinArgument_BUILD_5F_DIR_5F_NAME,
+GGS_string function_build_5F_win_33__32__5F_on_5F_mac (const GGS_string & constinArgument_project_5F_name,
+                                                       const GGS_string & constinArgument_build_5F_dir_5F_name,
                                                        Compiler * inCompiler
                                                        COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   GGS_string str0 ("#! /usr/bin/python3\n# -*- coding: UTF-8 -*-\n#---------------------------------------------------------------------------------------------------\n\nimport sys, os, json\n\n#---------------------------------------------------------------------------------------------------\n\n#----------------------------------------------------------------- Get script absolute path\nscriptDir = os.path.dirname (os.path.abspath (sys.argv [0]))\nos.chdir (scriptDir)\n#----------------------------------------------------------------- Get goal as first argument\ngoal = \"all\" # Default goal\nif len (sys.argv) > 1 :\n  goal = sys.argv [1]\n#----------------------------------------------------------------- Get max parallel jobs as second argument\nmaxParallelJobs = 0 # 0 means use host processor count\nif len (sys.argv) > 2 :\n  maxParallelJobs = int (sys.argv [2])\n#----------------------------------------------------------------- Get json description dictionary\njsonFilePath = os.path.normpath (scriptDir + \"/../") ;
-  str0.plusAssignOperation (constinArgument_BUILD_5F_DIR_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_build_5F_dir_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("/output/file-list.json\")\nwith open (jsonFilePath) as f:\n  dictionary = json.loads (f.read ())\nLIBPM_DIRECTORY_PATH = dictionary [\"LIBPM_DIRECTORY_PATH\"]\n#----------------------------------------------------------------- Import builder\nsys.path.append (os.path.abspath (LIBPM_DIRECTORY_PATH + \"/python-makefiles\"))\nfrom mingw32_on_macosx_gcc_tools import buildForWin32OnMacOSX\n#----------------------------------------------------------------- Build\nbuildForWin32OnMacOSX (dictionary, jsonFilePath, \"") ;
-  str0.plusAssignOperation (constinArgument_PROJECT_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_project_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("\", \"") ;
-  str0.plusAssignOperation (constinArgument_BUILD_5F_DIR_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_build_5F_dir_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("\", goal, maxParallelJobs, maxParallelJobs == 1)\n\n#---------------------------------------------------------------------------------------------------\n\n") ;
   result = str0 ;
 //---
@@ -5669,24 +5669,24 @@ GGS_bool cPtr_grammarForGeneration::getter_isPredefined (Compiler */* inCompiler
 //   Function grammarZone3HeaderGalgas3
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_grammarZone_33_HeaderGalgas_33_ (const GGS_string & constinArgument_LEXIQUE_5F_IDENTIFIER,
-                                                     const GGS_nonTerminalSymbolMapForGrammarAnalysis & constinArgument_NON_5F_TERMINAL_5F_MAP,
-                                                     const GGS__5B_nonTerminalToAdd_5D_ & constinArgument_ADDED_5F_NON_5F_TERMINAL_5F_LIST,
-                                                     const GGS_string & constinArgument_START_5F_SYMBOL_5F_NAME,
-                                                     const GGS_bool & constinArgument_HAS_5F_TRANSLATE_5F_FEATURE,
-                                                     const GGS_string & constinArgument_GRAMMAR_5F_NAME,
-                                                     const GGS__5B_lstring_5D_ & constinArgument_SYNTAX_5F_COMPONENTS,
+GGS_string function_grammarZone_33_HeaderGalgas_33_ (const GGS_string & constinArgument_lexique_5F_identifier,
+                                                     const GGS_nonTerminalSymbolMapForGrammarAnalysis & constinArgument_non_5F_terminal_5F_map,
+                                                     const GGS__5B_nonTerminalToAdd_5D_ & constinArgument_added_5F_non_5F_terminal_5F_list,
+                                                     const GGS_string & constinArgument_start_5F_symbol_5F_name,
+                                                     const GGS_bool & constinArgument_has_5F_translate_5F_feature,
+                                                     const GGS_string & constinArgument_grammar_5F_name,
+                                                     const GGS__5B_lstring_5D_ & constinArgument_syntax_5F_components,
                                                      Compiler * inCompiler
                                                      COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   uint32_t column0 = 0 ; 
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//  GRAMMAR ") ;
-  str0.plusAssignOperation (constinArgument_GRAMMAR_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_grammar_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\nclass cGrammar_") ;
-  str0.plusAssignOperation (constinArgument_GRAMMAR_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 122)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_grammar_5F_name.getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 122)), inCompiler COMMA_HERE) ;
   str0.appendCString (" : ") ;
   column0 = str0.currentColumn () ;
-  UpEnumerator__5B_lstring_5D_ enumerator_5678 (constinArgument_SYNTAX_5F_COMPONENTS) ;
+  UpEnumerator__5B_lstring_5D_ enumerator_5678 (constinArgument_syntax_5F_components) ;
   while (enumerator_5678.hasCurrentObject ()) {
   str0.appendCString ("public cParser_") ;
   str0.plusAssignOperation (enumerator_5678.current (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 124)), inCompiler COMMA_HERE) ;
@@ -5697,7 +5697,7 @@ GGS_string function_grammarZone_33_HeaderGalgas_33_ (const GGS_string & constinA
     }
   }
   str0.appendCString (" {\n") ;
-  UpEnumerator_nonTerminalSymbolMapForGrammarAnalysis enumerator_5807 (constinArgument_NON_5F_TERMINAL_5F_MAP) ;
+  UpEnumerator_nonTerminalSymbolMapForGrammarAnalysis enumerator_5807 (constinArgument_non_5F_terminal_5F_map) ;
   while (enumerator_5807.hasCurrentObject ()) {
   str0.appendCString ("//------------------------------------- '") ;
   str0.plusAssignOperation (enumerator_5807.current_lkey (HERE).readProperty_string (), inCompiler COMMA_HERE) ;
@@ -5706,7 +5706,7 @@ GGS_string function_grammarZone_33_HeaderGalgas_33_ (const GGS_string & constinA
   str0.appendCString ("  public: virtual void nt_") ;
   str0.plusAssignOperation (enumerator_5807.current_lkey (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 133)), inCompiler COMMA_HERE) ;
   str0.appendCString ("_indexing (Lexique_") ;
-  str0.plusAssignOperation (constinArgument_LEXIQUE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_lexique_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * inCompiler) ;\n\n") ;
   UpEnumerator_nonterminalSymbolLabelMapForGrammarAnalysis enumerator_6142 (enumerator_5807.current_mNonterminalSymbolParametersMap (HERE)) ;
   while (enumerator_6142.hasCurrentObject ()) {
@@ -5769,7 +5769,7 @@ GGS_string function_grammarZone_33_HeaderGalgas_33_ (const GGS_string & constinA
   }
   GalgasBool test_4 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_4) {
-    test_4 = constinArgument_HAS_5F_TRANSLATE_5F_FEATURE.boolEnum () ;
+    test_4 = constinArgument_has_5F_translate_5F_feature.boolEnum () ;
     if (GalgasBool::boolTrue == test_4) {
     str0.appendCString ("String & ") ;
     str0.plusAssignOperation (function_gSyntaxDirectedTranslationResultVarName (inCompiler COMMA_HERE), inCompiler COMMA_HERE) ;
@@ -5778,11 +5778,11 @@ GGS_string function_grammarZone_33_HeaderGalgas_33_ (const GGS_string & constinA
     }
   }
   str0.appendCString ("Lexique_") ;
-  str0.plusAssignOperation (constinArgument_LEXIQUE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_lexique_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" * inCompiler) ;\n\n") ;
   GalgasBool test_5 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_5) {
-    test_5 = GGS_bool (ComparisonKind::equal, constinArgument_START_5F_SYMBOL_5F_NAME.objectCompare (enumerator_5807.current_lkey (HERE).readProperty_string ())).boolEnum () ;
+    test_5 = GGS_bool (ComparisonKind::equal, constinArgument_start_5F_symbol_5F_name.objectCompare (enumerator_5807.current_lkey (HERE).readProperty_string ())).boolEnum () ;
     if (GalgasBool::boolTrue == test_5) {
     str0.appendCString ("//--- Start symbol\n") ;
     str0.appendCString ("  public: static void performSourceFileParsing_") ;
@@ -5793,7 +5793,7 @@ GGS_string function_grammarZone_33_HeaderGalgas_33_ (const GGS_string & constinA
     str0.appendSpacesUntilColumn (column0) ;
     GalgasBool test_6 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_6) {
-      test_6 = constinArgument_HAS_5F_TRANSLATE_5F_FEATURE.boolEnum () ;
+      test_6 = constinArgument_has_5F_translate_5F_feature.boolEnum () ;
       if (GalgasBool::boolTrue == test_6) {
       str0.appendCString ("String & ") ;
       str0.plusAssignOperation (function_gSyntaxDirectedTranslationResultVarName (inCompiler COMMA_HERE), inCompiler COMMA_HERE) ;
@@ -5861,7 +5861,7 @@ GGS_string function_grammarZone_33_HeaderGalgas_33_ (const GGS_string & constinA
     str0.appendSpacesUntilColumn (column0) ;
     GalgasBool test_10 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_10) {
-      test_10 = constinArgument_HAS_5F_TRANSLATE_5F_FEATURE.boolEnum () ;
+      test_10 = constinArgument_has_5F_translate_5F_feature.boolEnum () ;
       if (GalgasBool::boolTrue == test_10) {
       str0.appendCString ("String & ") ;
       str0.plusAssignOperation (function_gSyntaxDirectedTranslationResultVarName (inCompiler COMMA_HERE), inCompiler COMMA_HERE) ;
@@ -5929,7 +5929,7 @@ GGS_string function_grammarZone_33_HeaderGalgas_33_ (const GGS_string & constinA
   }
   GalgasBool test_14 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_14) {
-    test_14 = GGS_bool (ComparisonKind::equal, constinArgument_START_5F_SYMBOL_5F_NAME.objectCompare (enumerator_5807.current_lkey (HERE).readProperty_string ())).boolEnum () ;
+    test_14 = GGS_bool (ComparisonKind::equal, constinArgument_start_5F_symbol_5F_name.objectCompare (enumerator_5807.current_lkey (HERE).readProperty_string ())).boolEnum () ;
     if (GalgasBool::boolTrue == test_14) {
     str0.appendCString ("//--- Indexing\n") ;
     str0.appendCString ("  public: static void performIndexing (") ;
@@ -5953,14 +5953,14 @@ GGS_string function_grammarZone_33_HeaderGalgas_33_ (const GGS_string & constinA
   }
     enumerator_5807.gotoNextObject () ;
   }
-  UpEnumerator__5B_nonTerminalToAdd_5D_ enumerator_10630 (constinArgument_ADDED_5F_NON_5F_TERMINAL_5F_LIST) ;
+  UpEnumerator__5B_nonTerminalToAdd_5D_ enumerator_10630 (constinArgument_added_5F_non_5F_terminal_5F_list) ;
   while (enumerator_10630.hasCurrentObject ()) {
   str0.appendCString ("  public: virtual int32_t select_") ;
   str0.plusAssignOperation (enumerator_10630.current (HERE).readProperty_mSyntaxComponentName ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 213)), inCompiler COMMA_HERE) ;
   str0.appendCString ("_") ;
   str0.plusAssignOperation (enumerator_10630.current (HERE).readProperty_mNonTerminalToAddCount ().getter_string (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 213)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (Lexique_") ;
-  str0.plusAssignOperation (constinArgument_LEXIQUE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_lexique_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" *) ;\n") ;
     enumerator_10630.gotoNextObject () ;
     if (enumerator_10630.hasCurrentObject ()) {
@@ -5978,15 +5978,15 @@ GGS_string function_grammarZone_33_HeaderGalgas_33_ (const GGS_string & constinA
 //   Function grammarImplementation
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_grammarImplementation (const GGS_string & constinArgument_GRAMMAR_5F_NAME,
-                                           const GGS_string & constinArgument_CPP_5F_IMPLEMENTATION_5F_STRING,
+GGS_string function_grammarImplementation (const GGS_string & constinArgument_grammar_5F_name,
+                                           const GGS_string & constinArgument_cpp_5F_implementation_5F_string,
                                            Compiler * inCompiler
                                            COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//  Grammar ") ;
-  str0.plusAssignOperation (constinArgument_GRAMMAR_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_grammar_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString (": Unicode strings\n//--------------------------------------------------------------------------------------------------\n\n") ;
-  str0.plusAssignOperation (constinArgument_CPP_5F_IMPLEMENTATION_5F_STRING, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_cpp_5F_implementation_5F_string, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n") ;
   result = str0 ;
 //---
@@ -6061,26 +6061,26 @@ void routine_generateGalgasCodeBlocksLinuxX_38__36__5F__36__34_Target_3F__3F_bui
 //   Function codeblocks_project
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_codeblocks_5F_project (const GGS_string & constinArgument_PROJECT_5F_NAME,
-                                           const GGS__5B_string_5D_ & constinArgument_TOOL_5F_CPP_5F_FILE_5F_LIST,
-                                           const GGS_string & constinArgument_LIBPM_5F_PATH,
-                                           const GGS__5B_string_5D_ & constinArgument_HAND_5F_CODED_5F_SOURCE_5F_TOOL_5F_FILE_5F_LIST,
-                                           const GGS_string & constinArgument_HAND_5F_CODED_5F_SOURCE_5F_TOOL_5F_DIRECTORY,
-                                           const GGS_bool & constinArgument_GENERATE_5F_FOR_5F_WINDOWS,
-                                           const GGS_string & constinArgument_PLATFORM,
-                                           const GGS_string & constinArgument_BUILD_5F_DIR_5F_NAME,
+GGS_string function_codeblocks_5F_project (const GGS_string & constinArgument_project_5F_name,
+                                           const GGS__5B_string_5D_ & constinArgument_tool_5F_cpp_5F_file_5F_list,
+                                           const GGS_string & constinArgument_libpm_5F_path,
+                                           const GGS__5B_string_5D_ & constinArgument_hand_5F_coded_5F_source_5F_tool_5F_file_5F_list,
+                                           const GGS_string & constinArgument_hand_5F_coded_5F_source_5F_tool_5F_directory,
+                                           const GGS_bool & constinArgument_generate_5F_for_5F_windows,
+                                           const GGS_string & constinArgument_platform,
+                                           const GGS_string & constinArgument_build_5F_dir_5F_name,
                                            Compiler * inCompiler
                                            COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   GGS_string str0 ("<\?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\" \?>\n<CodeBlocks_project_file>\n <FileVersion major=\"1\" minor=\"6\" />\n <Project>\n  <Option title=\"") ;
-  str0.plusAssignOperation (constinArgument_PROJECT_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_project_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("\" />\n  <Option pch_mode=\"0\" />\n  <Option compiler=\"gcc\" />\n  <Build>\n   <Target title=\"Release\">\n    <Option platforms=\"") ;
-  str0.plusAssignOperation (constinArgument_PLATFORM, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_platform, inCompiler COMMA_HERE) ;
   str0.appendCString (";\" />\n    <Option output=\"") ;
-  str0.plusAssignOperation (constinArgument_PROJECT_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_project_5F_name, inCompiler COMMA_HERE) ;
   GalgasBool test_1 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_1) {
-    test_1 = constinArgument_GENERATE_5F_FOR_5F_WINDOWS.boolEnum () ;
+    test_1 = constinArgument_generate_5F_for_5F_windows.boolEnum () ;
     if (GalgasBool::boolTrue == test_1) {
     str0.plusAssignOperation (GGS_string (".exe"), inCompiler COMMA_HERE) ;
     }
@@ -6088,19 +6088,19 @@ GGS_string function_codeblocks_5F_project (const GGS_string & constinArgument_PR
   str0.appendCString ("\" prefix_auto=\"0\" extension_auto=\"0\" />\n    <Option object_output=\"objects\" />\n    <Option type=\"1\" />\n    <Option compiler=\"gcc\" />\n    <Option projectResourceIncludeDirsRelation=\"1\" />\n    <Compiler>\n     <Add option=\"-fomit-frame-pointer\" />\n     <Add option=\"-O2\" />\n     <Add option=\"-Wnon-virtual-dtor\" />\n     <Add option=\"-Winit-self\" />\n     <Add option=\"-Wredundant-decls\" />\n     <Add option=\"-Wundef\" />\n     <Add option=\"-Wmissing-include-dirs\" />\n     <Add option=\"-Weffc++\" />\n     <Add option=\"-std=c++17\" />\n     <Add option=\"-Wshadow\" />\n     <Add option=\"-Wall\" />\n     <Add option=\"-W\" />\n     <Add option=\"-DDO_NOT_GENERATE_CHECKINGS\" />\n     ") ;
   GalgasBool test_2 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_2) {
-    test_2 = constinArgument_GENERATE_5F_FOR_5F_WINDOWS.boolEnum () ;
+    test_2 = constinArgument_generate_5F_for_5F_windows.boolEnum () ;
     if (GalgasBool::boolTrue == test_2) {
     str0.plusAssignOperation (GGS_string ("<Add option=\"-D_WIN32_WINNT=0x501\" />\n"), inCompiler COMMA_HERE) ;
     }
   }
   str0.appendCString ("    </Compiler>\n   </Target>\n   <Target title=\"Debug\">\n    <Option platforms=\"") ;
-  str0.plusAssignOperation (constinArgument_PLATFORM, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_platform, inCompiler COMMA_HERE) ;
   str0.appendCString (";\" />\n    <Option output=\"") ;
-  str0.plusAssignOperation (constinArgument_PROJECT_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_project_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("-debug") ;
   GalgasBool test_3 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_3) {
-    test_3 = constinArgument_GENERATE_5F_FOR_5F_WINDOWS.boolEnum () ;
+    test_3 = constinArgument_generate_5F_for_5F_windows.boolEnum () ;
     if (GalgasBool::boolTrue == test_3) {
     str0.plusAssignOperation (GGS_string (".exe"), inCompiler COMMA_HERE) ;
     }
@@ -6108,56 +6108,56 @@ GGS_string function_codeblocks_5F_project (const GGS_string & constinArgument_PR
   str0.appendCString ("\" prefix_auto=\"0\" extension_auto=\"0\" />\n    <Option object_output=\"objects_debug\" />\n    <Option deps_output=\".deps_debug\" />\n    <Option type=\"1\" />\n    <Option compiler=\"gcc\" />\n    <Option projectResourceIncludeDirsRelation=\"1\" />\n    <Compiler>\n     <Add option=\"-g\" />\n     <Add option=\"-Wnon-virtual-dtor\" />\n     <Add option=\"-Winit-self\" />\n     <Add option=\"-Wredundant-decls\" />\n     <Add option=\"-Wundef\" />\n     <Add option=\"-Winline\" />\n     <Add option=\"-Wmissing-include-dirs\" />\n     <Add option=\"-Weffc++\" />\n     <Add option=\"-std=c++17\" />\n     <Add option=\"-Wshadow\" />\n     <Add option=\"-Wall\" />\n     <Add option=\"-W\" />\n     ") ;
   GalgasBool test_4 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_4) {
-    test_4 = constinArgument_GENERATE_5F_FOR_5F_WINDOWS.boolEnum () ;
+    test_4 = constinArgument_generate_5F_for_5F_windows.boolEnum () ;
     if (GalgasBool::boolTrue == test_4) {
     str0.plusAssignOperation (GGS_string ("<Add option=\"-D_WIN32_WINNT=0x501\" />\n"), inCompiler COMMA_HERE) ;
     }
   }
   str0.appendCString ("    </Compiler>\n   </Target>\n  </Build>\n  <VirtualTargets>\n   <Add alias=\"All\" targets=\"Release;Debug;\" />\n  </VirtualTargets>\n  <Compiler>\n   <Add directory=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/bdd\" />\n   <Add directory=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/big-integers\" />\n   <Add directory=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/command_line_interface\" />\n   <Add directory=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/files\" />\n   <Add directory=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas\" />\n   <Add directory=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/generic-arraies\" />\n   <Add directory=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/streams\" />\n   <Add directory=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/strings\" />\n   <Add directory=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/time\" />\n   <Add directory=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/utilities\" />\n   <Add directory=\"../") ;
-  str0.plusAssignOperation (constinArgument_BUILD_5F_DIR_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_build_5F_dir_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("/user-headers\" />\n   <Add directory=\"../") ;
-  str0.plusAssignOperation (constinArgument_BUILD_5F_DIR_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_build_5F_dir_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("/output\" />\n   <Add directory=\"") ;
-  str0.plusAssignOperation (constinArgument_HAND_5F_CODED_5F_SOURCE_5F_TOOL_5F_DIRECTORY, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_hand_5F_coded_5F_source_5F_tool_5F_directory, inCompiler COMMA_HERE) ;
   str0.appendCString ("\" />\n  </Compiler>\n  <Linker>\n") ;
   GalgasBool test_5 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_5) {
-    test_5 = constinArgument_GENERATE_5F_FOR_5F_WINDOWS.boolEnum () ;
+    test_5 = constinArgument_generate_5F_for_5F_windows.boolEnum () ;
     if (GalgasBool::boolTrue == test_5) {
     str0.plusAssignOperation (GGS_string ("   <Add option=\"-static\" />\n   <Add library=\"Comdlg32\" />\n"), inCompiler COMMA_HERE) ;
     }
   }
   str0.appendCString ("</Linker>\n") ;
-  UpEnumerator__5B_string_5D_ enumerator_8234 (constinArgument_TOOL_5F_CPP_5F_FILE_5F_LIST) ;
+  UpEnumerator__5B_string_5D_ enumerator_8234 (constinArgument_tool_5F_cpp_5F_file_5F_list) ;
   while (enumerator_8234.hasCurrentObject ()) {
   str0.appendCString ("  <Unit filename=\"../") ;
-  str0.plusAssignOperation (constinArgument_BUILD_5F_DIR_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_build_5F_dir_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("/output/") ;
   str0.plusAssignOperation (enumerator_8234.current (HERE), inCompiler COMMA_HERE) ;
   str0.appendCString ("\" />\n") ;
     enumerator_8234.gotoNextObject () ;
   }
-  UpEnumerator__5B_string_5D_ enumerator_8344 (constinArgument_HAND_5F_CODED_5F_SOURCE_5F_TOOL_5F_FILE_5F_LIST) ;
+  UpEnumerator__5B_string_5D_ enumerator_8344 (constinArgument_hand_5F_coded_5F_source_5F_tool_5F_file_5F_list) ;
   while (enumerator_8344.hasCurrentObject ()) {
   str0.appendCString ("  <Unit filename=\"../") ;
   str0.plusAssignOperation (enumerator_8344.current (HERE), inCompiler COMMA_HERE) ;
@@ -6165,209 +6165,209 @@ GGS_string function_codeblocks_5F_project (const GGS_string & constinArgument_PR
     enumerator_8344.gotoNextObject () ;
   }
   str0.appendCString ("   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/command_line_interface/AbstractCommandLineOption.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/command_line_interface/BoolCommandLineOption.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/command_line_interface/UIntCommandLineOption.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/command_line_interface/StringCommandLineOption.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/command_line_interface/analyzeCommandLineOptions.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/command_line_interface/F_mainForLIBPM.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/big-integers/BigSigned-add.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/big-integers/BigSigned-bit.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/big-integers/BigSigned-chunk-operations.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/big-integers/BigSigned-constructors.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/big-integers/BigSigned-conversions.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/big-integers/BigSigned-divide.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/big-integers/BigSigned-logic-operations.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/big-integers/BigSigned-multiply.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/big-integers/BigSigned-print.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/big-integers/BigSigned-shifts.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/big-integers/BigSigned-subtract.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/big-integers/BigSigned-utilities.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/big-integers/BigSigned.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/big-integers/BigUnsigned-add.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/big-integers/BigUnsigned-bit.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/big-integers/BigUnsigned-chunk-operations.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/big-integers/BigUnsigned-constructors.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/big-integers/BigUnsigned-conversions.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/big-integers/BigUnsigned-divide-naive.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/big-integers/BigUnsigned-divide.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/big-integers/BigUnsigned-logic-operations.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/big-integers/BigUnsigned-multiply.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/big-integers/BigUnsigned-print.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/big-integers/BigUnsigned-shifts.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/big-integers/BigUnsigned-subtract.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/big-integers/BigUnsigned-utilities.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/big-integers/ChunkSharedArray.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/big-integers/UInt128.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/bdd/BinaryDecisionDiagram.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/bdd/BinaryDecisionDiagramRelationSingleType.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/bdd/BinaryDecisionDiagramRelationConfiguration.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/bdd/BinaryDecisionDiagramRelation.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/files/FileManager.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/files/AbstractFileHandle.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/files/TextFileWrite.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/files/HTMLFileWrite.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/files/BinaryFileWrite.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/streams/AbstractOutputStream.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/streams/ColoredConsole.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/streams/ConsoleOut.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/strings/utf32.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/strings/String-class-getters.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/strings/String-class.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/strings/HTMLString.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/strings/print.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/time/Timer.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/time/DateTime.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/utilities/PrologueEpilogue.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/utilities/SharedObject.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/utilities/U8Data.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/utilities/F_DisplayException.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/utilities/macroAssert.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/utilities/F_GetPrime.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/utilities/MF_MemoryControl.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/utilities/cpp-allocation.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/utilities/basic-allocation.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/utilities/UInt32Set.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/utilities/DirectedGraph.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/utilities/md5.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/utilities/SHA256.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/utilities/galgas-random.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/execution-mode.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/filewrapper-utilities.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/Compiler.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/Lexique.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/Lexique-parsing.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/LocationInSource.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/SourceTextInString.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/galgas-input-output.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/IssueWithFixIt.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/Enumerator_range.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/IndexingDictionary.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/IssueDescriptor.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/LexiqueIntrospection.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/AC_GALGAS_reference_class.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/AbstractStrongPtrClass.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/PtrObject.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/GGS_application.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/GGS_bigint.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/GGS_binaryset.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/GGS_bool.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/GGS_char.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/GGS_data.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/GGS_f64.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/GGS_filewrapper.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/GGS_location.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/GGS_s32.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/GGS_s64.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/GGS_string.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/GGS_string-getters.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/GGS_stringset.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/GGS_timer.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/GGS_u8.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/GGS_u16.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/GGS_u32.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_libpm_5F_path, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/GGS_u64.cpp\" />\n  <Extensions>\n   <code_completion />\n   <envvars />\n   <debugger />\n   <lib_finder disable_auto=\"1\" />\n  </Extensions>\n </Project>\n</CodeBlocks_project_file>\n\n") ;
   result = str0 ;
 //---
@@ -6777,17 +6777,17 @@ GGS_string function_clean_5F_x_38__36_linux_33__32__5F_on_5F_mac (Compiler * /* 
 //   Function build_x86linux32_on_mac
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_build_5F_x_38__36_linux_33__32__5F_on_5F_mac (const GGS_string & constinArgument_PROJECT_5F_NAME,
-                                                                  const GGS_string & constinArgument_BUILD_5F_DIR_5F_NAME,
+GGS_string function_build_5F_x_38__36_linux_33__32__5F_on_5F_mac (const GGS_string & constinArgument_project_5F_name,
+                                                                  const GGS_string & constinArgument_build_5F_dir_5F_name,
                                                                   Compiler * inCompiler
                                                                   COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   GGS_string str0 ("#! /usr/bin/python3\n# -*- coding: UTF-8 -*-\n#---------------------------------------------------------------------------------------------------\n\nimport sys, os, json\n\n#---------------------------------------------------------------------------------------------------\n\n#----------------------------------------------------------------- Get script absolute path\nscriptDir = os.path.dirname (os.path.abspath (sys.argv [0]))\nos.chdir (scriptDir)\n#----------------------------------------------------------------- Get goal as first argument\ngoal = \"all\" # Default goal\nif len (sys.argv) > 1 :\n  goal = sys.argv [1]\n#----------------------------------------------------------------- Get max parallel jobs as second argument\nmaxParallelJobs = 0 # 0 means use host processor count\nif len (sys.argv) > 2 :\n  maxParallelJobs = int (sys.argv [2])\n#----------------------------------------------------------------- Get json description dictionary\njsonFilePath = os.path.normpath (scriptDir + \"/../") ;
-  str0.plusAssignOperation (constinArgument_BUILD_5F_DIR_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_build_5F_dir_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("/output/file-list.json\")\nwith open (jsonFilePath) as f:\n  dictionary = json.loads (f.read ())\nLIBPM_DIRECTORY_PATH = dictionary [\"LIBPM_DIRECTORY_PATH\"]\n#----------------------------------------------------------------- Import builder\nsys.path.append (os.path.abspath (LIBPM_DIRECTORY_PATH + \"/python-makefiles\"))\nfrom x86linux_on_macosx_gcc_tools_32 import buildForLinux32OnMacOSX\n#----------------------------------------------------------------- Build\nbuildForLinux32OnMacOSX (dictionary, jsonFilePath, \"") ;
-  str0.plusAssignOperation (constinArgument_PROJECT_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_project_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("\", \"") ;
-  str0.plusAssignOperation (constinArgument_BUILD_5F_DIR_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_build_5F_dir_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("\", goal, maxParallelJobs, maxParallelJobs == 1)\n\n#---------------------------------------------------------------------------------------------------\n\n") ;
   result = str0 ;
 //---

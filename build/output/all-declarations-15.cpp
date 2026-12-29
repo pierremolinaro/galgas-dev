@@ -3714,22 +3714,22 @@ void cPtr_functionPrototypeDeclarationForGeneration::method_appendDeclaration_31
 //   Function functionDeclarationGeneration
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_functionDeclarationGeneration (const GGS_string & constinArgument_FUNCTION_5F_NAME,
-                                                   const GGS__5B_formalInputParameterForGeneration_5D_ & constinArgument_FORMAL_5F_ARGUMENT_5F_LIST,
-                                                   const GGS_string & constinArgument_RETURN_5F_TYPE_5F_IDENTIFIER,
+GGS_string function_functionDeclarationGeneration (const GGS_string & constinArgument_function_5F_name,
+                                                   const GGS__5B_formalInputParameterForGeneration_5D_ & constinArgument_formal_5F_argument_5F_list,
+                                                   const GGS_string & constinArgument_return_5F_type_5F_identifier,
                                                    Compiler * inCompiler
                                                    COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   uint32_t column0 = 0 ; 
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//  Function ") ;
-  str0.plusAssignOperation (constinArgument_FUNCTION_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_function_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\nclass GGS_") ;
-  str0.plusAssignOperation (constinArgument_RETURN_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_return_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" function_") ;
-  str0.plusAssignOperation (constinArgument_FUNCTION_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("extern-function-declaration.galgas4", 192)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_function_5F_name.getter_identifierRepresentation (SOURCE_FILE ("extern-function-declaration.galgas4", 192)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (") ;
   column0 = str0.currentColumn () ;
-  UpEnumerator__5B_formalInputParameterForGeneration_5D_ enumerator_9455 (constinArgument_FORMAL_5F_ARGUMENT_5F_LIST) ;
+  UpEnumerator__5B_formalInputParameterForGeneration_5D_ enumerator_9455 (constinArgument_formal_5F_argument_5F_list) ;
   GGS_u_33__32_ index_9438 (uint32_t (0)) ;
   while (enumerator_9455.hasCurrentObject ()) {
   GalgasBool test_1 = GalgasBool::boolTrue ;
@@ -4009,18 +4009,18 @@ void cPtr_overrideExtensionGetterForGeneration::method_appendSpecificImplementat
 //   Function overridingExtensionGetterImplementation
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_overridingExtensionGetterImplementation (const GGS_string & constinArgument_CLASS_5F_NAME,
-                                                             const GGS_string & constinArgument_GETTER_5F_NAME,
-                                                             const GGS_string & constinArgument_GETTER_5F_IMPLEMENTATION,
+GGS_string function_overridingExtensionGetterImplementation (const GGS_string & constinArgument_class_5F_name,
+                                                             const GGS_string & constinArgument_getter_5F_name,
+                                                             const GGS_string & constinArgument_getter_5F_implementation,
                                                              Compiler * inCompiler
                                                              COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//   Overriding extension func @") ;
-  str0.plusAssignOperation (constinArgument_CLASS_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_class_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString (".") ;
-  str0.plusAssignOperation (constinArgument_GETTER_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_getter_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\n") ;
-  str0.plusAssignOperation (constinArgument_GETTER_5F_IMPLEMENTATION, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_getter_5F_implementation, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n") ;
   result = str0 ;
 //---
@@ -4181,53 +4181,53 @@ void cPtr_globalConstantDeclarationForGeneration::method_appendSpecificImplement
 //   Function onceFunctionImplementation
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_onceFunctionImplementation (const GGS_string & constinArgument_FUNCTION_5F_NAME,
-                                                const GGS_string & constinArgument_FUNCTION_5F_IMPLEMENTATION,
-                                                const GGS_string & constinArgument_RETURN_5F_TYPE_5F_IDENTIFIER,
+GGS_string function_onceFunctionImplementation (const GGS_string & constinArgument_function_5F_name,
+                                                const GGS_string & constinArgument_function_5F_implementation,
+                                                const GGS_string & constinArgument_return_5F_type_5F_identifier,
                                                 Compiler * inCompiler
                                                 COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   uint32_t column0 = 0 ; 
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//\n// Once function ") ;
-  str0.plusAssignOperation (constinArgument_FUNCTION_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_function_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//\n//--------------------------------------------------------------------------------------------------\n\n") ;
-  str0.plusAssignOperation (constinArgument_FUNCTION_5F_IMPLEMENTATION, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_function_5F_implementation, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n\n//--------------------------------------------------------------------------------------------------\n//  Function implementation                                                                      \n//--------------------------------------------------------------------------------------------------\n\nstatic bool gOnceFunctionResultAvailable_") ;
-  str0.plusAssignOperation (constinArgument_FUNCTION_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("declararation-global-constant.galgas4", 272)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_function_5F_name.getter_identifierRepresentation (SOURCE_FILE ("declararation-global-constant.galgas4", 272)), inCompiler COMMA_HERE) ;
   str0.appendCString (" = false ;\nstatic GGS_") ;
-  str0.plusAssignOperation (constinArgument_RETURN_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_return_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" gOnceFunctionResult_") ;
-  str0.plusAssignOperation (constinArgument_FUNCTION_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("declararation-global-constant.galgas4", 273)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_function_5F_name.getter_identifierRepresentation (SOURCE_FILE ("declararation-global-constant.galgas4", 273)), inCompiler COMMA_HERE) ;
   str0.appendCString (" ;\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_RETURN_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_return_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" function_") ;
-  str0.plusAssignOperation (constinArgument_FUNCTION_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("declararation-global-constant.galgas4", 277)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_function_5F_name.getter_identifierRepresentation (SOURCE_FILE ("declararation-global-constant.galgas4", 277)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("Compiler * inCompiler\n              ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_LOCATION_ARGS) {\n  if (! gOnceFunctionResultAvailable_") ;
-  str0.plusAssignOperation (constinArgument_FUNCTION_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("declararation-global-constant.galgas4", 279)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_function_5F_name.getter_identifierRepresentation (SOURCE_FILE ("declararation-global-constant.galgas4", 279)), inCompiler COMMA_HERE) ;
   str0.appendCString (") {\n    gOnceFunctionResult_") ;
-  str0.plusAssignOperation (constinArgument_FUNCTION_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("declararation-global-constant.galgas4", 280)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_function_5F_name.getter_identifierRepresentation (SOURCE_FILE ("declararation-global-constant.galgas4", 280)), inCompiler COMMA_HERE) ;
   str0.appendCString (" = onceFunction_") ;
-  str0.plusAssignOperation (constinArgument_FUNCTION_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("declararation-global-constant.galgas4", 280)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_function_5F_name.getter_identifierRepresentation (SOURCE_FILE ("declararation-global-constant.galgas4", 280)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (inCompiler COMMA_THERE) ;\n    gOnceFunctionResultAvailable_") ;
-  str0.plusAssignOperation (constinArgument_FUNCTION_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("declararation-global-constant.galgas4", 281)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_function_5F_name.getter_identifierRepresentation (SOURCE_FILE ("declararation-global-constant.galgas4", 281)), inCompiler COMMA_HERE) ;
   str0.appendCString (" = true ;\n  }\n  return gOnceFunctionResult_") ;
-  str0.plusAssignOperation (constinArgument_FUNCTION_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("declararation-global-constant.galgas4", 283)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_function_5F_name.getter_identifierRepresentation (SOURCE_FILE ("declararation-global-constant.galgas4", 283)), inCompiler COMMA_HERE) ;
   str0.appendCString (" ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nstatic void releaseOnceFunctionResult_") ;
-  str0.plusAssignOperation (constinArgument_FUNCTION_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("declararation-global-constant.galgas4", 288)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_function_5F_name.getter_identifierRepresentation (SOURCE_FILE ("declararation-global-constant.galgas4", 288)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (void) {\n  gOnceFunctionResult_") ;
-  str0.plusAssignOperation (constinArgument_FUNCTION_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("declararation-global-constant.galgas4", 289)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_function_5F_name.getter_identifierRepresentation (SOURCE_FILE ("declararation-global-constant.galgas4", 289)), inCompiler COMMA_HERE) ;
   str0.appendCString (".drop () ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nPrologueEpilogue gEpilogueForOnceFunction_") ;
-  str0.plusAssignOperation (constinArgument_FUNCTION_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("declararation-global-constant.galgas4", 294)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_function_5F_name.getter_identifierRepresentation (SOURCE_FILE ("declararation-global-constant.galgas4", 294)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("nullptr,\n        ") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("releaseOnceFunctionResult_") ;
-  str0.plusAssignOperation (constinArgument_FUNCTION_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("declararation-global-constant.galgas4", 295)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_function_5F_name.getter_identifierRepresentation (SOURCE_FILE ("declararation-global-constant.galgas4", 295)), inCompiler COMMA_HERE) ;
   str0.appendCString (") ;\n\n") ;
   result = str0 ;
 //---
@@ -4444,25 +4444,25 @@ void cPtr_abstractExtensionMethodForGeneration::method_appendSpecificImplementat
 //   Function abstractExtensionMethodDeclaration
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_abstractExtensionMethodDeclaration (const GGS_string & constinArgument_CLASS_5F_NAME,
-                                                        const GGS_string & constinArgument_METHOD_5F_NAME,
-                                                        const GGS__5B_formalParameterForGeneration_5D_ & constinArgument_FORMAL_5F_ARGUMENT_5F_LIST,
+GGS_string function_abstractExtensionMethodDeclaration (const GGS_string & constinArgument_class_5F_name,
+                                                        const GGS_string & constinArgument_method_5F_name,
+                                                        const GGS__5B_formalParameterForGeneration_5D_ & constinArgument_formal_5F_argument_5F_list,
                                                         Compiler * inCompiler
                                                         COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   uint32_t column0 = 0 ; 
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//   Abstract extension proc @") ;
-  str0.plusAssignOperation (constinArgument_CLASS_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_class_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString (".") ;
-  str0.plusAssignOperation (constinArgument_METHOD_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_method_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\nvoid callExtensionMethod_") ;
-  str0.plusAssignOperation (constinArgument_METHOD_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("abstract-method.galgas4", 234)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_method_5F_name.getter_identifierRepresentation (SOURCE_FILE ("abstract-method.galgas4", 234)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("class cPtr_") ;
-  str0.plusAssignOperation (constinArgument_CLASS_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("abstract-method.galgas4", 234)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_class_5F_name.getter_identifierRepresentation (SOURCE_FILE ("abstract-method.galgas4", 234)), inCompiler COMMA_HERE) ;
   str0.appendCString (" * inObject") ;
-  UpEnumerator__5B_formalParameterForGeneration_5D_ enumerator_11565 (constinArgument_FORMAL_5F_ARGUMENT_5F_LIST) ;
+  UpEnumerator__5B_formalParameterForGeneration_5D_ enumerator_11565 (constinArgument_formal_5F_argument_5F_list) ;
   while (enumerator_11565.hasCurrentObject ()) {
   str0.appendCString (",\n") ;
   str0.appendSpacesUntilColumn (column0) ;
@@ -4524,25 +4524,25 @@ GGS_string function_abstractExtensionMethodDeclaration (const GGS_string & const
 //   Function abstractExtensionMethodImplementation
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_abstractExtensionMethodImplementation (const GGS_unifiedTypeMapEntry & constinArgument_RECEIVER_5F_TYPE,
-                                                           const GGS_string & constinArgument_METHOD_5F_NAME,
-                                                           const GGS__5B_formalParameterForGeneration_5D_ & constinArgument_FORMAL_5F_ARGUMENT_5F_LIST,
+GGS_string function_abstractExtensionMethodImplementation (const GGS_unifiedTypeMapEntry & constinArgument_receiver_5F_type,
+                                                           const GGS_string & constinArgument_method_5F_name,
+                                                           const GGS__5B_formalParameterForGeneration_5D_ & constinArgument_formal_5F_argument_5F_list,
                                                            Compiler * inCompiler
                                                            COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   uint32_t column0 = 0 ; 
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//  Abstract extension proc @") ;
-  str0.plusAssignOperation (extensionGetter_definition (constinArgument_RECEIVER_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("abstract-method.galgas4", 260)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_definition (constinArgument_receiver_5F_type, inCompiler COMMA_SOURCE_FILE ("abstract-method.galgas4", 260)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_HERE) ;
   str0.appendCString (".") ;
-  str0.plusAssignOperation (constinArgument_METHOD_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_method_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\nvoid callExtensionMethod_") ;
-  str0.plusAssignOperation (constinArgument_METHOD_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("abstract-method.galgas4", 263)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_method_5F_name.getter_identifierRepresentation (SOURCE_FILE ("abstract-method.galgas4", 263)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("cPtr_") ;
-  str0.plusAssignOperation (extensionGetter_definition (constinArgument_RECEIVER_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("abstract-method.galgas4", 263)).readProperty_typeName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("abstract-method.galgas4", 263)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_definition (constinArgument_receiver_5F_type, inCompiler COMMA_SOURCE_FILE ("abstract-method.galgas4", 263)).readProperty_typeName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("abstract-method.galgas4", 263)), inCompiler COMMA_HERE) ;
   str0.appendCString (" * inObject") ;
-  UpEnumerator__5B_formalParameterForGeneration_5D_ enumerator_13404 (constinArgument_FORMAL_5F_ARGUMENT_5F_LIST) ;
+  UpEnumerator__5B_formalParameterForGeneration_5D_ enumerator_13404 (constinArgument_formal_5F_argument_5F_list) ;
   while (enumerator_13404.hasCurrentObject ()) {
   str0.appendCString (",\n") ;
   str0.appendSpacesUntilColumn (column0) ;
@@ -4594,7 +4594,7 @@ GGS_string function_abstractExtensionMethodImplementation (const GGS_unifiedType
   str0.appendCString ("\n") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_LOCATION_ARGS) {\n//--- Drop output arguments\n") ;
-  UpEnumerator__5B_formalParameterForGeneration_5D_ enumerator_14387 (constinArgument_FORMAL_5F_ARGUMENT_5F_LIST) ;
+  UpEnumerator__5B_formalParameterForGeneration_5D_ enumerator_14387 (constinArgument_formal_5F_argument_5F_list) ;
   while (enumerator_14387.hasCurrentObject ()) {
   GalgasBool test_4 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_4) {
@@ -4608,11 +4608,11 @@ GGS_string function_abstractExtensionMethodImplementation (const GGS_unifiedType
     enumerator_14387.gotoNextObject () ;
   }
   str0.appendCString ("//--- Find proc\n  if (nullptr != inObject) {\n    macroValidSharedObject (inObject, cPtr_") ;
-  str0.plusAssignOperation (extensionGetter_definition (constinArgument_RECEIVER_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("abstract-method.galgas4", 287)).readProperty_typeName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("abstract-method.galgas4", 287)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_definition (constinArgument_receiver_5F_type, inCompiler COMMA_SOURCE_FILE ("abstract-method.galgas4", 287)).readProperty_typeName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("abstract-method.galgas4", 287)), inCompiler COMMA_HERE) ;
   str0.appendCString (") ;\n    inObject->method_") ;
-  str0.plusAssignOperation (constinArgument_METHOD_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("abstract-method.galgas4", 288)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_method_5F_name.getter_identifierRepresentation (SOURCE_FILE ("abstract-method.galgas4", 288)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (") ;
-  UpEnumerator__5B_formalParameterForGeneration_5D_ enumerator_14837 (constinArgument_FORMAL_5F_ARGUMENT_5F_LIST) ;
+  UpEnumerator__5B_formalParameterForGeneration_5D_ enumerator_14837 (constinArgument_formal_5F_argument_5F_list) ;
   while (enumerator_14837.hasCurrentObject ()) {
   GalgasBool test_5 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_5) {
@@ -5060,25 +5060,25 @@ void cPtr_extensionSetterForGeneration::method_appendSpecificImplementation (con
 //   Function extensionSetterAsFunctionDeclaration
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_extensionSetterAsFunctionDeclaration (const GGS_string & constinArgument_TYPE_5F_NAME,
-                                                          const GGS_string & constinArgument_MODIFIER_5F_NAME,
-                                                          const GGS__5B_formalParameterForGeneration_5D_ & constinArgument_FORMAL_5F_ARGUMENT_5F_LIST,
+GGS_string function_extensionSetterAsFunctionDeclaration (const GGS_string & constinArgument_type_5F_name,
+                                                          const GGS_string & constinArgument_modifier_5F_name,
+                                                          const GGS__5B_formalParameterForGeneration_5D_ & constinArgument_formal_5F_argument_5F_list,
                                                           Compiler * inCompiler
                                                           COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   uint32_t column0 = 0 ; 
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//   Extension mutating proc @") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString (".") ;
-  str0.plusAssignOperation (constinArgument_MODIFIER_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_modifier_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\nvoid extensionSetter_") ;
-  str0.plusAssignOperation (constinArgument_MODIFIER_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("extension-setter.galgas4", 309)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_modifier_5F_name.getter_identifierRepresentation (SOURCE_FILE ("extension-setter.galgas4", 309)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("class GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("extension-setter.galgas4", 309)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_name.getter_identifierRepresentation (SOURCE_FILE ("extension-setter.galgas4", 309)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & ioObject") ;
-  UpEnumerator__5B_formalParameterForGeneration_5D_ enumerator_14388 (constinArgument_FORMAL_5F_ARGUMENT_5F_LIST) ;
+  UpEnumerator__5B_formalParameterForGeneration_5D_ enumerator_14388 (constinArgument_formal_5F_argument_5F_list) ;
   while (enumerator_14388.hasCurrentObject ()) {
   str0.appendCString (",\n") ;
   str0.appendSpacesUntilColumn (column0) ;
@@ -5261,12 +5261,12 @@ void cPtr_routinePrototypeDeclarationForGeneration::method_appendDeclaration_31_
                                                                                   Compiler * inCompiler
                                                                                   COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_routinePrototypeDeclarationForGeneration temp_0 = this ;
-  GGS_string var_ROUTINE_5F_NAME_8155 = temp_0.readProperty_routineMangledName () ;
+  GGS_string var_routine_5F_name_8155 = temp_0.readProperty_routineMangledName () ;
   uint32_t column1 = 0 ; 
   GGS_string str1 ("//--------------------------------------------------------------------------------------------------\n//   Routine ") ;
-  str1.plusAssignOperation (var_ROUTINE_5F_NAME_8155, inCompiler COMMA_HERE) ;
+  str1.plusAssignOperation (var_routine_5F_name_8155, inCompiler COMMA_HERE) ;
   str1.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\nvoid routine_") ;
-  str1.plusAssignOperation (var_ROUTINE_5F_NAME_8155.getter_identifierRepresentation (SOURCE_FILE ("extern-procedure-declaration.galgas4", 185)), inCompiler COMMA_HERE) ;
+  str1.plusAssignOperation (var_routine_5F_name_8155.getter_identifierRepresentation (SOURCE_FILE ("extern-procedure-declaration.galgas4", 185)), inCompiler COMMA_HERE) ;
   str1.appendCString (" (") ;
   column1 = str1.currentColumn () ;
   const GGS_routinePrototypeDeclarationForGeneration temp_2 = this ;
@@ -6161,28 +6161,28 @@ void cPtr_extensionGetterForGeneration::method_appendSpecificImplementation (con
 //   Function extensionGetterAsFunctionDeclaration
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_extensionGetterAsFunctionDeclaration (const GGS_string & constinArgument_TYPE_5F_NAME,
-                                                          const GGS_string & constinArgument_GETTER_5F_NAME,
-                                                          const GGS__5B_formalInputParameterForGeneration_5D_ & constinArgument_FORMAL_5F_ARGUMENT_5F_LIST,
-                                                          const GGS_string & constinArgument_RETURN_5F_TYPE_5F_IDENTIFIER,
+GGS_string function_extensionGetterAsFunctionDeclaration (const GGS_string & constinArgument_type_5F_name,
+                                                          const GGS_string & constinArgument_getter_5F_name,
+                                                          const GGS__5B_formalInputParameterForGeneration_5D_ & constinArgument_formal_5F_argument_5F_list,
+                                                          const GGS_string & constinArgument_return_5F_type_5F_identifier,
                                                           Compiler * inCompiler
                                                           COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   uint32_t column0 = 0 ; 
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//  Extension func @") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString (".") ;
-  str0.plusAssignOperation (constinArgument_GETTER_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_getter_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString (" (as function)\n//--------------------------------------------------------------------------------------------------\n\nclass GGS_") ;
-  str0.plusAssignOperation (constinArgument_RETURN_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_return_5F_type_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (" extensionGetter_") ;
-  str0.plusAssignOperation (constinArgument_GETTER_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("extension-getter.galgas4", 373)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_getter_5F_name.getter_identifierRepresentation (SOURCE_FILE ("extension-getter.galgas4", 373)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const class GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("extension-getter.galgas4", 373)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_name.getter_identifierRepresentation (SOURCE_FILE ("extension-getter.galgas4", 373)), inCompiler COMMA_HERE) ;
   str0.appendCString (" & inObject") ;
-  UpEnumerator__5B_formalInputParameterForGeneration_5D_ enumerator_16592 (constinArgument_FORMAL_5F_ARGUMENT_5F_LIST) ;
+  UpEnumerator__5B_formalInputParameterForGeneration_5D_ enumerator_16592 (constinArgument_formal_5F_argument_5F_list) ;
   GGS_u_33__32_ index_16575 (uint32_t (0)) ;
   while (enumerator_16592.hasCurrentObject ()) {
   str0.appendCString (",\n") ;
@@ -6221,28 +6221,28 @@ GGS_string function_extensionGetterAsFunctionDeclaration (const GGS_string & con
 //   Function extensionGetterDeclaration
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_extensionGetterDeclaration (const GGS_string & constinArgument_CLASS_5F_NAME,
-                                                const GGS_string & constinArgument_GETTER_5F_NAME,
-                                                const GGS__5B_formalInputParameterForGeneration_5D_ & constinArgument_FORMAL_5F_ARGUMENT_5F_LIST,
-                                                const GGS_unifiedTypeMapEntry & constinArgument_RETURN_5F_TYPE,
+GGS_string function_extensionGetterDeclaration (const GGS_string & constinArgument_class_5F_name,
+                                                const GGS_string & constinArgument_getter_5F_name,
+                                                const GGS__5B_formalInputParameterForGeneration_5D_ & constinArgument_formal_5F_argument_5F_list,
+                                                const GGS_unifiedTypeMapEntry & constinArgument_return_5F_type,
                                                 Compiler * inCompiler
                                                 COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   uint32_t column0 = 0 ; 
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//   Extension func @") ;
-  str0.plusAssignOperation (constinArgument_CLASS_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_class_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString (".") ;
-  str0.plusAssignOperation (constinArgument_GETTER_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_getter_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\nclass GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_RETURN_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("extension-getter.galgas4", 400)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_return_5F_type, inCompiler COMMA_SOURCE_FILE ("extension-getter.galgas4", 400)), inCompiler COMMA_HERE) ;
   str0.appendCString (" callExtensionGetter_") ;
-  str0.plusAssignOperation (constinArgument_GETTER_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("extension-getter.galgas4", 400)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_getter_5F_name.getter_identifierRepresentation (SOURCE_FILE ("extension-getter.galgas4", 400)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const cPtr_") ;
-  str0.plusAssignOperation (constinArgument_CLASS_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("extension-getter.galgas4", 400)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_class_5F_name.getter_identifierRepresentation (SOURCE_FILE ("extension-getter.galgas4", 400)), inCompiler COMMA_HERE) ;
   str0.appendCString (" * inObject") ;
-  UpEnumerator__5B_formalInputParameterForGeneration_5D_ enumerator_17883 (constinArgument_FORMAL_5F_ARGUMENT_5F_LIST) ;
+  UpEnumerator__5B_formalInputParameterForGeneration_5D_ enumerator_17883 (constinArgument_formal_5F_argument_5F_list) ;
   while (enumerator_17883.hasCurrentObject ()) {
   str0.appendCString (",\n") ;
   str0.appendSpacesUntilColumn (column0) ;
@@ -6280,31 +6280,31 @@ GGS_string function_extensionGetterDeclaration (const GGS_string & constinArgume
 //   Function extensionGetterImplementation
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_extensionGetterImplementation (const GGS_string & constinArgument_CLASS_5F_NAME,
-                                                   const GGS_string & constinArgument_GETTER_5F_NAME,
-                                                   const GGS__5B_formalInputParameterForGeneration_5D_ & constinArgument_FORMAL_5F_ARGUMENT_5F_LIST,
-                                                   const GGS_string & constinArgument_GETTER_5F_IMPLEMENTATION,
-                                                   const GGS_unifiedTypeMapEntry & constinArgument_RETURN_5F_TYPE,
+GGS_string function_extensionGetterImplementation (const GGS_string & constinArgument_class_5F_name,
+                                                   const GGS_string & constinArgument_getter_5F_name,
+                                                   const GGS__5B_formalInputParameterForGeneration_5D_ & constinArgument_formal_5F_argument_5F_list,
+                                                   const GGS_string & constinArgument_getter_5F_implementation,
+                                                   const GGS_unifiedTypeMapEntry & constinArgument_return_5F_type,
                                                    Compiler * inCompiler
                                                    COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   uint32_t column0 = 0 ; 
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//   Extension func @") ;
-  str0.plusAssignOperation (constinArgument_CLASS_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_class_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString (".") ;
-  str0.plusAssignOperation (constinArgument_GETTER_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_getter_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\n") ;
-  str0.plusAssignOperation (constinArgument_GETTER_5F_IMPLEMENTATION, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_getter_5F_implementation, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_RETURN_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("extension-getter.galgas4", 431)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_return_5F_type, inCompiler COMMA_SOURCE_FILE ("extension-getter.galgas4", 431)), inCompiler COMMA_HERE) ;
   str0.appendCString (" callExtensionGetter_") ;
-  str0.plusAssignOperation (constinArgument_GETTER_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("extension-getter.galgas4", 431)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_getter_5F_name.getter_identifierRepresentation (SOURCE_FILE ("extension-getter.galgas4", 431)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const cPtr_") ;
-  str0.plusAssignOperation (constinArgument_CLASS_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("extension-getter.galgas4", 431)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_class_5F_name.getter_identifierRepresentation (SOURCE_FILE ("extension-getter.galgas4", 431)), inCompiler COMMA_HERE) ;
   str0.appendCString (" * inObject") ;
-  UpEnumerator__5B_formalInputParameterForGeneration_5D_ enumerator_19462 (constinArgument_FORMAL_5F_ARGUMENT_5F_LIST) ;
+  UpEnumerator__5B_formalInputParameterForGeneration_5D_ enumerator_19462 (constinArgument_formal_5F_argument_5F_list) ;
   while (enumerator_19462.hasCurrentObject ()) {
   str0.appendCString (",\n") ;
   str0.appendSpacesUntilColumn (column0) ;
@@ -6332,11 +6332,11 @@ GGS_string function_extensionGetterImplementation (const GGS_string & constinArg
   str0.appendCString ("\n") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_LOCATION_ARGS) {\n  GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_RETURN_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("extension-getter.galgas4", 442)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_return_5F_type, inCompiler COMMA_SOURCE_FILE ("extension-getter.galgas4", 442)), inCompiler COMMA_HERE) ;
   str0.appendCString (" result ;\n  if (nullptr != inObject) {\n    result = inObject->getter_") ;
-  str0.plusAssignOperation (constinArgument_GETTER_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("extension-getter.galgas4", 444)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_getter_5F_name.getter_identifierRepresentation (SOURCE_FILE ("extension-getter.galgas4", 444)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (") ;
-  UpEnumerator__5B_formalInputParameterForGeneration_5D_ enumerator_20096 (constinArgument_FORMAL_5F_ARGUMENT_5F_LIST) ;
+  UpEnumerator__5B_formalInputParameterForGeneration_5D_ enumerator_20096 (constinArgument_formal_5F_argument_5F_list) ;
   while (enumerator_20096.hasCurrentObject ()) {
   str0.appendCString ("in_") ;
   str0.plusAssignOperation (enumerator_20096.current (HERE).readProperty_mFormalArgumentName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("extension-getter.galgas4", 446)), inCompiler COMMA_HERE) ;
@@ -6354,18 +6354,18 @@ GGS_string function_extensionGetterImplementation (const GGS_string & constinArg
 //   Function extensionGetterAsFunctionImplementation
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_extensionGetterAsFunctionImplementation (const GGS_string & constinArgument_TYPE_5F_NAME,
-                                                             const GGS_string & constinArgument_GETTER_5F_NAME,
-                                                             const GGS_string & constinArgument_FUNCTION_5F_IMPLEMENTATION,
+GGS_string function_extensionGetterAsFunctionImplementation (const GGS_string & constinArgument_type_5F_name,
+                                                             const GGS_string & constinArgument_getter_5F_name,
+                                                             const GGS_string & constinArgument_function_5F_implementation,
                                                              Compiler * inCompiler
                                                              COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//  Extension Getter @") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString (".") ;
-  str0.plusAssignOperation (constinArgument_GETTER_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_getter_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\n") ;
-  str0.plusAssignOperation (constinArgument_FUNCTION_5F_IMPLEMENTATION, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_function_5F_implementation, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n\n") ;
   result = str0 ;
 //---
@@ -6608,18 +6608,18 @@ void cPtr_overridingExtensionMethodForGeneration::method_appendSpecificImplement
 //   Function overridingExtensionMethodImplementation
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_overridingExtensionMethodImplementation (const GGS_string & constinArgument_CLASS_5F_NAME,
-                                                             const GGS_string & constinArgument_METHOD_5F_NAME,
-                                                             const GGS_string & constinArgument_METHOD_5F_IMPLEMENTATION,
+GGS_string function_overridingExtensionMethodImplementation (const GGS_string & constinArgument_class_5F_name,
+                                                             const GGS_string & constinArgument_method_5F_name,
+                                                             const GGS_string & constinArgument_method_5F_implementation,
                                                              Compiler * inCompiler
                                                              COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//   Overriding extension proc @") ;
-  str0.plusAssignOperation (constinArgument_CLASS_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_class_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString (".") ;
-  str0.plusAssignOperation (constinArgument_METHOD_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_method_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\n") ;
-  str0.plusAssignOperation (constinArgument_METHOD_5F_IMPLEMENTATION, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_method_5F_implementation, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n\n") ;
   result = str0 ;
 //---
@@ -6843,28 +6843,28 @@ void cPtr_abstractExtensionGetterForGeneration::method_appendSpecificImplementat
 //   Function abstractExtensionGetterDeclaration
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_abstractExtensionGetterDeclaration (const GGS_string & constinArgument_CLASS_5F_NAME,
-                                                        const GGS_string & constinArgument_GETTER_5F_NAME,
-                                                        const GGS__5B_formalInputParameterForGeneration_5D_ & constinArgument_FORMAL_5F_ARGUMENT_5F_LIST,
-                                                        const GGS_unifiedTypeMapEntry & constinArgument_RETURN_5F_TYPE,
+GGS_string function_abstractExtensionGetterDeclaration (const GGS_string & constinArgument_class_5F_name,
+                                                        const GGS_string & constinArgument_getter_5F_name,
+                                                        const GGS__5B_formalInputParameterForGeneration_5D_ & constinArgument_formal_5F_argument_5F_list,
+                                                        const GGS_unifiedTypeMapEntry & constinArgument_return_5F_type,
                                                         Compiler * inCompiler
                                                         COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   uint32_t column0 = 0 ; 
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//   Abstract extension func @") ;
-  str0.plusAssignOperation (constinArgument_CLASS_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_class_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString (".") ;
-  str0.plusAssignOperation (constinArgument_GETTER_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_getter_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\nclass GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_RETURN_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("abstract-getter.galgas4", 234)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_return_5F_type, inCompiler COMMA_SOURCE_FILE ("abstract-getter.galgas4", 234)), inCompiler COMMA_HERE) ;
   str0.appendCString (" callExtensionGetter_") ;
-  str0.plusAssignOperation (constinArgument_GETTER_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("abstract-getter.galgas4", 234)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_getter_5F_name.getter_identifierRepresentation (SOURCE_FILE ("abstract-getter.galgas4", 234)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const class cPtr_") ;
-  str0.plusAssignOperation (constinArgument_CLASS_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("abstract-getter.galgas4", 234)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_class_5F_name.getter_identifierRepresentation (SOURCE_FILE ("abstract-getter.galgas4", 234)), inCompiler COMMA_HERE) ;
   str0.appendCString (" * inObject") ;
-  UpEnumerator__5B_formalInputParameterForGeneration_5D_ enumerator_11862 (constinArgument_FORMAL_5F_ARGUMENT_5F_LIST) ;
+  UpEnumerator__5B_formalInputParameterForGeneration_5D_ enumerator_11862 (constinArgument_formal_5F_argument_5F_list) ;
   while (enumerator_11862.hasCurrentObject ()) {
   str0.appendCString (",\n") ;
   str0.appendSpacesUntilColumn (column0) ;
@@ -6902,28 +6902,28 @@ GGS_string function_abstractExtensionGetterDeclaration (const GGS_string & const
 //   Function abstractExtensionGetterImplementation
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_abstractExtensionGetterImplementation (const GGS_string & constinArgument_CLASS_5F_NAME,
-                                                           const GGS_string & constinArgument_GETTER_5F_NAME,
-                                                           const GGS__5B_formalInputParameterForGeneration_5D_ & constinArgument_FORMAL_5F_ARGUMENT_5F_LIST,
-                                                           const GGS_unifiedTypeMapEntry & constinArgument_RETURN_5F_TYPE,
+GGS_string function_abstractExtensionGetterImplementation (const GGS_string & constinArgument_class_5F_name,
+                                                           const GGS_string & constinArgument_getter_5F_name,
+                                                           const GGS__5B_formalInputParameterForGeneration_5D_ & constinArgument_formal_5F_argument_5F_list,
+                                                           const GGS_unifiedTypeMapEntry & constinArgument_return_5F_type,
                                                            Compiler * inCompiler
                                                            COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   uint32_t column0 = 0 ; 
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//  Abstract extension func @\"") ;
-  str0.plusAssignOperation (constinArgument_CLASS_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_class_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString (".") ;
-  str0.plusAssignOperation (constinArgument_GETTER_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_getter_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_RETURN_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("abstract-getter.galgas4", 260)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_return_5F_type, inCompiler COMMA_SOURCE_FILE ("abstract-getter.galgas4", 260)), inCompiler COMMA_HERE) ;
   str0.appendCString (" callExtensionGetter_") ;
-  str0.plusAssignOperation (constinArgument_GETTER_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("abstract-getter.galgas4", 260)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_getter_5F_name.getter_identifierRepresentation (SOURCE_FILE ("abstract-getter.galgas4", 260)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const cPtr_") ;
-  str0.plusAssignOperation (constinArgument_CLASS_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("abstract-getter.galgas4", 260)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_class_5F_name.getter_identifierRepresentation (SOURCE_FILE ("abstract-getter.galgas4", 260)), inCompiler COMMA_HERE) ;
   str0.appendCString (" * inObject") ;
-  UpEnumerator__5B_formalInputParameterForGeneration_5D_ enumerator_13277 (constinArgument_FORMAL_5F_ARGUMENT_5F_LIST) ;
+  UpEnumerator__5B_formalInputParameterForGeneration_5D_ enumerator_13277 (constinArgument_formal_5F_argument_5F_list) ;
   while (enumerator_13277.hasCurrentObject ()) {
   str0.appendCString (",\n") ;
   str0.appendSpacesUntilColumn (column0) ;
@@ -6951,11 +6951,11 @@ GGS_string function_abstractExtensionGetterImplementation (const GGS_string & co
   str0.appendCString ("\n") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_LOCATION_ARGS) {\n  GGS_") ;
-  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_RETURN_5F_TYPE, inCompiler COMMA_SOURCE_FILE ("abstract-getter.galgas4", 271)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (extensionGetter_identifierRepresentation (constinArgument_return_5F_type, inCompiler COMMA_SOURCE_FILE ("abstract-getter.galgas4", 271)), inCompiler COMMA_HERE) ;
   str0.appendCString (" result ;\n  if (nullptr != inObject) {\n    result = inObject->getter_") ;
-  str0.plusAssignOperation (constinArgument_GETTER_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("abstract-getter.galgas4", 273)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_getter_5F_name.getter_identifierRepresentation (SOURCE_FILE ("abstract-getter.galgas4", 273)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (") ;
-  UpEnumerator__5B_formalInputParameterForGeneration_5D_ enumerator_13911 (constinArgument_FORMAL_5F_ARGUMENT_5F_LIST) ;
+  UpEnumerator__5B_formalInputParameterForGeneration_5D_ enumerator_13911 (constinArgument_formal_5F_argument_5F_list) ;
   while (enumerator_13911.hasCurrentObject ()) {
   str0.appendCString ("in_") ;
   str0.plusAssignOperation (enumerator_13911.current (HERE).readProperty_mFormalArgumentName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("abstract-getter.galgas4", 275)), inCompiler COMMA_HERE) ;
@@ -7277,15 +7277,15 @@ void cPtr_routineImplementationForGeneration::method_appendSpecificImplementatio
 //   Function routineImplementation
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_routineImplementation (const GGS_string & constinArgument_ROUTINE_5F_NAME,
-                                           const GGS_string & constinArgument_ROUTINE_5F_IMPLEMENTATION,
+GGS_string function_routineImplementation (const GGS_string & constinArgument_routine_5F_name,
+                                           const GGS_string & constinArgument_routine_5F_implementation,
                                            Compiler * inCompiler
                                            COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//   Routine ") ;
-  str0.plusAssignOperation (constinArgument_ROUTINE_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_routine_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\n") ;
-  str0.plusAssignOperation (constinArgument_ROUTINE_5F_IMPLEMENTATION, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_routine_5F_implementation, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n") ;
   result = str0 ;
 //---
@@ -7840,25 +7840,25 @@ void cPtr_extensionMethodForGeneration::method_appendSpecificImplementation (con
 //   Function extensionMethodDeclaration
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_extensionMethodDeclaration (const GGS_string & constinArgument_CLASS_5F_NAME,
-                                                const GGS_string & constinArgument_METHOD_5F_NAME,
-                                                const GGS__5B_formalParameterForGeneration_5D_ & constinArgument_FORMAL_5F_ARGUMENT_5F_LIST,
+GGS_string function_extensionMethodDeclaration (const GGS_string & constinArgument_class_5F_name,
+                                                const GGS_string & constinArgument_method_5F_name,
+                                                const GGS__5B_formalParameterForGeneration_5D_ & constinArgument_formal_5F_argument_5F_list,
                                                 Compiler * inCompiler
                                                 COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   uint32_t column0 = 0 ; 
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//   Extension proc @") ;
-  str0.plusAssignOperation (constinArgument_CLASS_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_class_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString (".") ;
-  str0.plusAssignOperation (constinArgument_METHOD_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_method_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\nvoid callExtensionMethod_") ;
-  str0.plusAssignOperation (constinArgument_METHOD_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("extension-method.galgas4", 338)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_method_5F_name.getter_identifierRepresentation (SOURCE_FILE ("extension-method.galgas4", 338)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("class cPtr_") ;
-  str0.plusAssignOperation (constinArgument_CLASS_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("extension-method.galgas4", 338)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_class_5F_name.getter_identifierRepresentation (SOURCE_FILE ("extension-method.galgas4", 338)), inCompiler COMMA_HERE) ;
   str0.appendCString (" * inObject") ;
-  UpEnumerator__5B_formalParameterForGeneration_5D_ enumerator_15457 (constinArgument_FORMAL_5F_ARGUMENT_5F_LIST) ;
+  UpEnumerator__5B_formalParameterForGeneration_5D_ enumerator_15457 (constinArgument_formal_5F_argument_5F_list) ;
   while (enumerator_15457.hasCurrentObject ()) {
   str0.appendCString (",\n") ;
   str0.appendSpacesUntilColumn (column0) ;
@@ -7920,25 +7920,25 @@ GGS_string function_extensionMethodDeclaration (const GGS_string & constinArgume
 //   Function extensionMethodAsFunctionDeclaration
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_extensionMethodAsFunctionDeclaration (const GGS_string & constinArgument_TYPE_5F_NAME,
-                                                          const GGS_string & constinArgument_METHOD_5F_NAME,
-                                                          const GGS__5B_formalParameterForGeneration_5D_ & constinArgument_FORMAL_5F_ARGUMENT_5F_LIST,
+GGS_string function_extensionMethodAsFunctionDeclaration (const GGS_string & constinArgument_type_5F_name,
+                                                          const GGS_string & constinArgument_method_5F_name,
+                                                          const GGS__5B_formalParameterForGeneration_5D_ & constinArgument_formal_5F_argument_5F_list,
                                                           Compiler * inCompiler
                                                           COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   uint32_t column0 = 0 ; 
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//   Extension proc @") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString (".") ;
-  str0.plusAssignOperation (constinArgument_METHOD_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_method_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\nvoid extensionMethod_") ;
-  str0.plusAssignOperation (constinArgument_METHOD_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("extension-method.galgas4", 367)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_method_5F_name.getter_identifierRepresentation (SOURCE_FILE ("extension-method.galgas4", 367)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const class GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("extension-method.galgas4", 367)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_type_5F_name.getter_identifierRepresentation (SOURCE_FILE ("extension-method.galgas4", 367)), inCompiler COMMA_HERE) ;
   str0.appendCString (" inObject") ;
-  UpEnumerator__5B_formalParameterForGeneration_5D_ enumerator_17211 (constinArgument_FORMAL_5F_ARGUMENT_5F_LIST) ;
+  UpEnumerator__5B_formalParameterForGeneration_5D_ enumerator_17211 (constinArgument_formal_5F_argument_5F_list) ;
   while (enumerator_17211.hasCurrentObject ()) {
   str0.appendCString (",\n") ;
   str0.appendSpacesUntilColumn (column0) ;
@@ -8000,28 +8000,28 @@ GGS_string function_extensionMethodAsFunctionDeclaration (const GGS_string & con
 //   Function extensionMethodImplementation
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_extensionMethodImplementation (const GGS_string & constinArgument_CLASS_5F_NAME,
-                                                   const GGS_string & constinArgument_METHOD_5F_NAME,
-                                                   const GGS__5B_formalParameterForGeneration_5D_ & constinArgument_FORMAL_5F_ARGUMENT_5F_LIST,
-                                                   const GGS_string & constinArgument_METHOD_5F_IMPLEMENTATION,
+GGS_string function_extensionMethodImplementation (const GGS_string & constinArgument_class_5F_name,
+                                                   const GGS_string & constinArgument_method_5F_name,
+                                                   const GGS__5B_formalParameterForGeneration_5D_ & constinArgument_formal_5F_argument_5F_list,
+                                                   const GGS_string & constinArgument_method_5F_implementation,
                                                    Compiler * inCompiler
                                                    COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   uint32_t column0 = 0 ; 
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//   Extension proc @") ;
-  str0.plusAssignOperation (constinArgument_CLASS_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_class_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString (".") ;
-  str0.plusAssignOperation (constinArgument_METHOD_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_method_5F_name, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\n") ;
-  str0.plusAssignOperation (constinArgument_METHOD_5F_IMPLEMENTATION, inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_method_5F_implementation, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n\n//--------------------------------------------------------------------------------------------------\n\nvoid callExtensionMethod_") ;
-  str0.plusAssignOperation (constinArgument_METHOD_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("extension-method.galgas4", 401)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_method_5F_name.getter_identifierRepresentation (SOURCE_FILE ("extension-method.galgas4", 401)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("cPtr_") ;
-  str0.plusAssignOperation (constinArgument_CLASS_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("extension-method.galgas4", 401)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_class_5F_name.getter_identifierRepresentation (SOURCE_FILE ("extension-method.galgas4", 401)), inCompiler COMMA_HERE) ;
   str0.appendCString (" * inObject") ;
-  UpEnumerator__5B_formalParameterForGeneration_5D_ enumerator_19147 (constinArgument_FORMAL_5F_ARGUMENT_5F_LIST) ;
+  UpEnumerator__5B_formalParameterForGeneration_5D_ enumerator_19147 (constinArgument_formal_5F_argument_5F_list) ;
   while (enumerator_19147.hasCurrentObject ()) {
   str0.appendCString (",\n") ;
   str0.appendSpacesUntilColumn (column0) ;
@@ -8073,7 +8073,7 @@ GGS_string function_extensionMethodImplementation (const GGS_string & constinArg
   str0.appendCString ("\n") ;
   str0.appendSpacesUntilColumn (column0) ;
   str0.appendCString ("COMMA_LOCATION_ARGS) {\n") ;
-  UpEnumerator__5B_formalParameterForGeneration_5D_ enumerator_20102 (constinArgument_FORMAL_5F_ARGUMENT_5F_LIST) ;
+  UpEnumerator__5B_formalParameterForGeneration_5D_ enumerator_20102 (constinArgument_formal_5F_argument_5F_list) ;
   while (enumerator_20102.hasCurrentObject ()) {
   GalgasBool test_4 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_4) {
@@ -8087,11 +8087,11 @@ GGS_string function_extensionMethodImplementation (const GGS_string & constinArg
     enumerator_20102.gotoNextObject () ;
   }
   str0.appendCString ("  if (nullptr != inObject) {\n    macroValidSharedObject (inObject, cPtr_") ;
-  str0.plusAssignOperation (constinArgument_CLASS_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("extension-method.galgas4", 423)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_class_5F_name.getter_identifierRepresentation (SOURCE_FILE ("extension-method.galgas4", 423)), inCompiler COMMA_HERE) ;
   str0.appendCString (") ;\n    inObject->method_") ;
-  str0.plusAssignOperation (constinArgument_METHOD_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("extension-method.galgas4", 424)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_method_5F_name.getter_identifierRepresentation (SOURCE_FILE ("extension-method.galgas4", 424)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (") ;
-  UpEnumerator__5B_formalParameterForGeneration_5D_ enumerator_20506 (constinArgument_FORMAL_5F_ARGUMENT_5F_LIST) ;
+  UpEnumerator__5B_formalParameterForGeneration_5D_ enumerator_20506 (constinArgument_formal_5F_argument_5F_list) ;
   while (enumerator_20506.hasCurrentObject ()) {
   GalgasBool test_5 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_5) {

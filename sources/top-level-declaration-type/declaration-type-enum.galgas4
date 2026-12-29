@@ -498,22 +498,22 @@ final class @enumTypeForGeneration : @semanticTypeForGeneration {
 //!  CODE GENERATION (no associated values)
 //--------------------------------------------------------------------------------------------------
 
-private func enumTypeHeader1NoAssociatedValues (?@string TYPE_IDENTIFIER,
-                                                ?[@enumConstantForGeneration] CONSTANT_LIST) -> @string {
+private func enumTypeHeader1NoAssociatedValues (?@string type_identifier,
+                                                ?[@enumConstantForGeneration] constant_list) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
-//   enum @#(!TYPE_IDENTIFIER)# (no associated value)
+//   enum @#(!type_identifier)# (no associated value)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_#(!TYPE_IDENTIFIER)# final {
+class GGS_#(!type_identifier)# final {
 //--------------------------------- Default constructor
-  public: GGS_#(!TYPE_IDENTIFIER)# (void) ;
+  public: GGS_#(!type_identifier)# (void) ;
 
 //--------------------------------- Enumeration
   public: enum class Enumeration : uint32_t {
     invalid = 0#(
-    for cst in CONSTANT_LIST do (IDX)
-      )#,\n    enum_#(!cst.name.identifierRepresentation)# = #(!(IDX + 1).string
+    for cst in constant_list do (idx)
+      )#,\n    enum_#(!cst.name.identifierRepresentation)# = #(!(idx + 1).string
     end
 )#
   } ;
@@ -542,25 +542,25 @@ class GGS_#(!TYPE_IDENTIFIER)# final {
 
 //--------------------------------------------------------------------------------------------------
 
-private func enumTypeSpecificImplementationNoAssociatedValues (@string TYPE_NAME,
-                                             ?@string TYPE_IDENTIFIER,
-                                             ?[@enumConstantForGeneration] CONSTANT_LIST,
-                                             ?@bool GENERATE_COMPARISON) -> @string {
+private func enumTypeSpecificImplementationNoAssociatedValues (@string type_name,
+                                             ?@string type_identifier,
+                                             ?[@enumConstantForGeneration] constant_list,
+                                             ?@bool generate_comparison) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
-//  Enum @#(!TYPE_NAME)# (no associated value)
+//  Enum @#(!type_name)# (no associated value)
 //--------------------------------------------------------------------------------------------------
 
-GGS_#(!TYPE_IDENTIFIER)#::GGS_#(!TYPE_IDENTIFIER)# (void) :
+GGS_#(!type_identifier)#::GGS_#(!type_identifier)# (void) :
 mEnumerationValue (Enumeration::invalid) {
 }
 
 #(
-for cst in CONSTANT_LIST do
+for cst in constant_list do
 )#//--------------------------------------------------------------------------------------------------
 
-GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::class_func_#(!cst.name.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
-  GGS_#(!TYPE_IDENTIFIER)# result ;
+GGS_#(!type_identifier)# GGS_#(!type_identifier)#::class_func_#(!cst.name.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
+  GGS_#(!type_identifier)# result ;
   result.mEnumerationValue = Enumeration::enum_#(!cst.name.identifierRepresentation)# ;
   return result ;
 }
@@ -570,35 +570,35 @@ end
 
 )#//--------------------------------------------------------------------------------------------------
 
-static const char * gEnumNameArrayFor_#(!TYPE_IDENTIFIER)# [#(!(CONSTANT_LIST.count + 1).string)#] = {
+static const char * gEnumNameArrayFor_#(!type_identifier)# [#(!(constant_list.count + 1).string)#] = {
   "(not built)"#(
-for cst in CONSTANT_LIST
+for cst in constant_list
    do )#,\n  #(!cst.name.utf8RepresentationEscapingQuestionMark
 end)#
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_#(!TYPE_IDENTIFIER)#::is (const Enumeration inTestedValue) const {
+GGS_bool GGS_#(!type_identifier)#::is (const Enumeration inTestedValue) const {
   return GGS_bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
 } 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_#(!TYPE_IDENTIFIER)#::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_string GGS_#(!type_identifier)#::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = gEnumNameArrayFor_#(!TYPE_IDENTIFIER)# [size_t (mEnumerationValue)] ;
+    s = gEnumNameArrayFor_#(!type_identifier)# [size_t (mEnumerationValue)] ;
   }
   return GGS_string (s) ;
 }
 
-#(if GENERATE_COMPARISON then
+#(if generate_comparison then
 )#//--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_#(!TYPE_IDENTIFIER)#::objectCompare (const GGS_#(!TYPE_IDENTIFIER)# & inOperand) const {
+ComparisonResult GGS_#(!type_identifier)#::objectCompare (const GGS_#(!type_identifier)# & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {
     if (mEnumerationValue < inOperand.mEnumerationValue) {
@@ -620,21 +620,21 @@ ComparisonResult GGS_#(!TYPE_IDENTIFIER)#::objectCompare (const GGS_#(!TYPE_IDEN
 //!  CODE GENERATION (with associated values)
 //--------------------------------------------------------------------------------------------------
 
-private func enumTypeHeader1WithAssociatedValues (?@string TYPE_IDENTIFIER,
-                                                  ?@string TYPE_NAME,
-                                                  ?[@enumConstantForGeneration] CONSTANT_LIST) -> @string {
+private func enumTypeHeader1WithAssociatedValues (?@string type_identifier,
+                                                  ?@string type_name,
+                                                  ?[@enumConstantForGeneration] constant_list) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
-//   enum @#(!TYPE_IDENTIFIER)# (with associated values)
+//   enum @#(!type_identifier)# (with associated values)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_#(!TYPE_IDENTIFIER)# final {
+class GGS_#(!type_identifier)# final {
 
 //--------------------------------- Enumeration
   public: enum class Enumeration : uint32_t {
     invalid = 0#(
-    for cst in CONSTANT_LIST do (IDX)
-      )#,\n    enum_#(!cst.name.identifierRepresentation)# = #(!(IDX + 1).string
+    for cst in constant_list do (idx)
+      )#,\n    enum_#(!cst.name.identifierRepresentation)# = #(!(idx + 1).string
     end
 )#
   } ;
@@ -644,23 +644,23 @@ class GGS_#(!TYPE_IDENTIFIER)# final {
   private: SharedObject * mAssociatedValuesPtr ;
 
 //--------------------------------- Default constructor
-  public: GGS_#(!TYPE_IDENTIFIER)# (void) ;
+  public: GGS_#(!type_identifier)# (void) ;
   
 //--------------------------------- Handle copy
-  public: GGS_#(!TYPE_IDENTIFIER)# (const GGS_#(!TYPE_IDENTIFIER)# & inSource) ;
-  public: GGS_#(!TYPE_IDENTIFIER)# & operator = (const GGS_#(!TYPE_IDENTIFIER)# & inSource) ;
+  public: GGS_#(!type_identifier)# (const GGS_#(!type_identifier)# & inSource) ;
+  public: GGS_#(!type_identifier)# & operator = (const GGS_#(!type_identifier)# & inSource) ;
 
 //--------------------------------- Destructor
-  public: ~ GGS_#(!TYPE_IDENTIFIER)# (void) ;
+  public: ~ GGS_#(!type_identifier)# (void) ;
 
 //--------------------------------- Value test
   public: GGS_bool is (const Enumeration inTestedValue) const ;
 
 //--------------------------------- Associated values
 #(
-for cst in CONSTANT_LIST do
+for cst in constant_list do
   if cst.associatedValueTypeList.count > 0 then
-)#  public: class GGS_#(!makeEmbeddedTypeName (!outer:TYPE_NAME, !inner: cst.name).identifierRepresentation)#_3F_ getOptional_#(!cst.name.identifierRepresentation)# (void) const ;
+)#  public: class GGS_#(!makeEmbeddedTypeName (!outer:type_name, !inner: cst.name).identifierRepresentation)#_3F_ getOptional_#(!cst.name.identifierRepresentation)# (void) const ;
   public: void getAssociatedValuesFor_#(!cst.name.identifierRepresentation)# (#(?^
     for associatedValue in cst.associatedValueTypeList
     do)#class GGS_#(!associatedValue.type.identifierRepresentation)# & out_#(!associatedValue.name
@@ -681,23 +681,23 @@ end
 
 //--------------------------------------------------------------------------------------------------
 
-private func enumTypeSpecificImplementationWithAssociatedValues (@string TYPE_NAME,
-                                             ?@string TYPE_IDENTIFIER,
-                                             ?[@enumConstantForGeneration] CONSTANT_LIST,
-                                             ?@bool GENERATE_COMPARISON) -> @string {
+private func enumTypeSpecificImplementationWithAssociatedValues (@string type_name,
+                                             ?@string type_identifier,
+                                             ?[@enumConstantForGeneration] constant_list,
+                                             ?@bool generate_comparison) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
-//  Enum @#(!TYPE_NAME)#  (with associated values)
+//  Enum @#(!type_name)#  (with associated values)
 #(
-for cst in CONSTANT_LIST do
+for cst in constant_list do
   if cst.associatedValueTypeList.count > 0 then
 )#//--------------------------------------------------------------------------------------------------
 
-class AssociatedValues_#(!TYPE_IDENTIFIER)#_#(!cst.name.identifierRepresentation)# final : public SharedObject {
+class AssociatedValues_#(!type_identifier)#_#(!cst.name.identifierRepresentation)# final : public SharedObject {
 
-  public: const GGS_#(!makeEmbeddedTypeName (!outer:TYPE_NAME, !inner: cst.name).identifierRepresentation)# mValue ;
+  public: const GGS_#(!makeEmbeddedTypeName (!outer:type_name, !inner: cst.name).identifierRepresentation)# mValue ;
 
-  public: AssociatedValues_#(!TYPE_IDENTIFIER)#_#(!cst.name.identifierRepresentation)# (#(?^
+  public: AssociatedValues_#(!type_identifier)#_#(!cst.name.identifierRepresentation)# (#(?^
     for associatedValue in cst.associatedValueTypeList
     do (idx) )#const GGS_#(!associatedValue.type.identifierRepresentation)# & inAssociatedValue#(!idx.string
     between )# ,\n#(!^
@@ -705,7 +705,7 @@ class AssociatedValues_#(!TYPE_IDENTIFIER)#_#(!cst.name.identifierRepresentation
     )#\n#(!^)#COMMA_LOCATION_ARGS#(
 )#) :
   SharedObject (THERE),
-  mValue (GGS_#(!makeEmbeddedTypeName (!outer:TYPE_NAME, !inner: cst.name).identifierRepresentation)# (#(
+  mValue (GGS_#(!makeEmbeddedTypeName (!outer:type_name, !inner: cst.name).identifierRepresentation)# (#(
     for * in cst.associatedValueTypeList
     do (idx) )#inAssociatedValue#(!idx.string
     between )#, #(
@@ -720,14 +720,14 @@ class AssociatedValues_#(!TYPE_IDENTIFIER)#_#(!cst.name.identifierRepresentation
 end
 )#//--------------------------------------------------------------------------------------------------
 
-GGS_#(!TYPE_IDENTIFIER)#::GGS_#(!TYPE_IDENTIFIER)# (void) :
+GGS_#(!type_identifier)#::GGS_#(!type_identifier)# (void) :
 mEnumerationValue (Enumeration::invalid),
 mAssociatedValuesPtr (nullptr) {
 }
   
 //--------------------------------------------------------------------------------------------------
 
-GGS_#(!TYPE_IDENTIFIER)#::GGS_#(!TYPE_IDENTIFIER)# (const GGS_#(!TYPE_IDENTIFIER)# & inSource) :
+GGS_#(!type_identifier)#::GGS_#(!type_identifier)# (const GGS_#(!type_identifier)# & inSource) :
 mEnumerationValue (inSource.mEnumerationValue),
 mAssociatedValuesPtr (nullptr) {
   macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
@@ -735,7 +735,7 @@ mAssociatedValuesPtr (nullptr) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_#(!TYPE_IDENTIFIER)#& GGS_#(!TYPE_IDENTIFIER)#::operator = (const GGS_#(!TYPE_IDENTIFIER)# & inSource) {
+GGS_#(!type_identifier)#& GGS_#(!type_identifier)#::operator = (const GGS_#(!type_identifier)# & inSource) {
   mEnumerationValue = inSource.mEnumerationValue ;
   macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
   return *this ;
@@ -743,24 +743,24 @@ GGS_#(!TYPE_IDENTIFIER)#& GGS_#(!TYPE_IDENTIFIER)#::operator = (const GGS_#(!TYP
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_#(!TYPE_IDENTIFIER)#:: ~ GGS_#(!TYPE_IDENTIFIER)# (void) {
+GGS_#(!type_identifier)#:: ~ GGS_#(!type_identifier)# (void) {
   macroDetachSharedObject (mAssociatedValuesPtr) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_#(!TYPE_IDENTIFIER)#::drop (void) {
+void GGS_#(!type_identifier)#::drop (void) {
   mEnumerationValue = Enumeration::invalid ;
   macroDetachSharedObject (mAssociatedValuesPtr) ;
 }
 
 #(
-for cst in CONSTANT_LIST do
+for cst in constant_list do
   )#//--------------------------------------------------------------------------------------------------\n\n#(
-  )#GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::class_func_#(!cst.name.identifierRepresentation)# (#(?^
+  )#GGS_#(!type_identifier)# GGS_#(!type_identifier)#::class_func_#(!cst.name.identifierRepresentation)# (#(?^
   if cst.associatedValueTypeList.count == 0 then
     )#UNUSED_LOCATION_ARGS) {
-  GGS_#(!TYPE_IDENTIFIER)# result ;
+  GGS_#(!type_identifier)# result ;
   result.mEnumerationValue = Enumeration::enum_#(!cst.name.identifierRepresentation)# ;
   return result ;
 }
@@ -773,9 +773,9 @@ for cst in CONSTANT_LIST do
     end
     )#\n#(!^)#COMMA_LOCATION_ARGS#(
   )#) {
-  GGS_#(!TYPE_IDENTIFIER)# result ;
+  GGS_#(!type_identifier)# result ;
   result.mEnumerationValue = Enumeration::enum_#(!cst.name.identifierRepresentation)# ;
-  macroMyNew (result.mAssociatedValuesPtr, AssociatedValues_#(!TYPE_IDENTIFIER)#_#(!cst.name.identifierRepresentation)# (#(
+  macroMyNew (result.mAssociatedValuesPtr, AssociatedValues_#(!type_identifier)#_#(!cst.name.identifierRepresentation)# (#(
     for * in cst.associatedValueTypeList
     do (idx) )#inAssociatedValue#(!idx.string
     between )#, #(
@@ -788,32 +788,32 @@ for cst in CONSTANT_LIST do
   end
 end
 
-for cst in CONSTANT_LIST do
+for cst in constant_list do
   if cst.associatedValueTypeList.count > 0 then
 )#//--------------------------------------------------------------------------------------------------
 
-GGS_#(!makeEmbeddedTypeName (!outer:TYPE_NAME, !inner: cst.name).identifierRepresentation)#_3F_ GGS_#(!TYPE_IDENTIFIER)#::getOptional_#(!cst.name.identifierRepresentation)# (void) const {
-  GGS_#(!makeEmbeddedTypeName (!outer:TYPE_NAME, !inner: cst.name).identifierRepresentation)#_3F_ result ;
+GGS_#(!makeEmbeddedTypeName (!outer:type_name, !inner: cst.name).identifierRepresentation)#_3F_ GGS_#(!type_identifier)#::getOptional_#(!cst.name.identifierRepresentation)# (void) const {
+  GGS_#(!makeEmbeddedTypeName (!outer:type_name, !inner: cst.name).identifierRepresentation)#_3F_ result ;
   if (mEnumerationValue == Enumeration::enum_#(!cst.name.identifierRepresentation)#) {
     macroValidPointer (mAssociatedValuesPtr) ;
-    const auto ptr = (const AssociatedValues_#(!TYPE_IDENTIFIER)#_#(!cst.name.identifierRepresentation)# *) mAssociatedValuesPtr ;
+    const auto ptr = (const AssociatedValues_#(!type_identifier)#_#(!cst.name.identifierRepresentation)# *) mAssociatedValuesPtr ;
     result = ptr->mValue ;
   }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_#(!makeEmbeddedTypeName (!outer:TYPE_NAME, !inner: cst.name).identifierRepresentation)#_3F_::init_nil () ;
+    result = GGS_#(!makeEmbeddedTypeName (!outer:type_name, !inner: cst.name).identifierRepresentation)#_3F_::init_nil () ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_#(!TYPE_IDENTIFIER)#::getAssociatedValuesFor_#(!cst.name.identifierRepresentation)# (#(?^
+void GGS_#(!type_identifier)#::getAssociatedValuesFor_#(!cst.name.identifierRepresentation)# (#(?^
     for associatedValue in cst.associatedValueTypeList
     do)#GGS_#(!associatedValue.type.identifierRepresentation)# & out_#(!associatedValue.name
     between )#,\n#(!^
     end
     )#) const {\n#(
     )#  macroValidPointer (mAssociatedValuesPtr) ;\n#(
-    )#  const auto ptr = (const AssociatedValues_#(!TYPE_IDENTIFIER)#_#(!cst.name.identifierRepresentation)# *) mAssociatedValuesPtr ;\n#(
+    )#  const auto ptr = (const AssociatedValues_#(!type_identifier)#_#(!cst.name.identifierRepresentation)# *) mAssociatedValuesPtr ;\n#(
     for associatedValue in cst.associatedValueTypeList do
        )#  out_#(!associatedValue.name)# = ptr->mValue.mProperty_#(!associatedValue.name.identifierRepresentation)# ;\n#(
     end
@@ -823,29 +823,29 @@ end
 
 )#//--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_#(!TYPE_IDENTIFIER)#::is (const Enumeration inTestedValue) const {
+GGS_bool GGS_#(!type_identifier)#::is (const Enumeration inTestedValue) const {
   return GGS_bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
 } 
 
 //--------------------------------------------------------------------------------------------------
 
-static const char * gEnumNameArrayFor_#(!TYPE_IDENTIFIER)# [#(!(CONSTANT_LIST.count + 1).string)#] = {
+static const char * gEnumNameArrayFor_#(!type_identifier)# [#(!(constant_list.count + 1).string)#] = {
   "<not built>"#(
-for cst in CONSTANT_LIST
+for cst in constant_list
    do )#,\n  #(!cst.name.utf8RepresentationEscapingQuestionMark
 end)#
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_#(!TYPE_IDENTIFIER)#::getter_description (UNUSED_LOCATION_ARGS) const {
-  return GGS_string (gEnumNameArrayFor_#(!TYPE_IDENTIFIER)# [uint32_t (mEnumerationValue)]) ;
+GGS_string GGS_#(!type_identifier)#::getter_description (UNUSED_LOCATION_ARGS) const {
+  return GGS_string (gEnumNameArrayFor_#(!type_identifier)# [uint32_t (mEnumerationValue)]) ;
 }
 
-#(if GENERATE_COMPARISON then
+#(if generate_comparison then
 )#//--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_#(!TYPE_IDENTIFIER)#::objectCompare (const GGS_#(!TYPE_IDENTIFIER)# & inOperand) const {
+ComparisonResult GGS_#(!type_identifier)#::objectCompare (const GGS_#(!type_identifier)# & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {
     if (mEnumerationValue < inOperand.mEnumerationValue) {
@@ -854,11 +854,11 @@ ComparisonResult GGS_#(!TYPE_IDENTIFIER)#::objectCompare (const GGS_#(!TYPE_IDEN
       result = ComparisonResult::firstOperandGreaterThanSecond ;
     }else{
       switch (mEnumerationValue) {\n#(
-for cst in CONSTANT_LIST do
+for cst in constant_list do
   if cst.associatedValueTypeList.count > 0 then
 )#      case Enumeration::enum_#(!cst.name.identifierRepresentation)#: {\n#(
-)#        const auto leftPtr = (const AssociatedValues_#(!TYPE_IDENTIFIER)#_#(!cst.name.identifierRepresentation)# *) mAssociatedValuesPtr ;\n#(
-)#        const auto rightPtr = (const AssociatedValues_#(!TYPE_IDENTIFIER)#_#(!cst.name.identifierRepresentation)# *) inOperand.mAssociatedValuesPtr ;\n#(
+)#        const auto leftPtr = (const AssociatedValues_#(!type_identifier)#_#(!cst.name.identifierRepresentation)# *) mAssociatedValuesPtr ;\n#(
+)#        const auto rightPtr = (const AssociatedValues_#(!type_identifier)#_#(!cst.name.identifierRepresentation)# *) inOperand.mAssociatedValuesPtr ;\n#(
 )#        result = leftPtr->mValue.objectCompare (rightPtr->mValue) ;\n#(
 )#        }break ;\n#(
   end

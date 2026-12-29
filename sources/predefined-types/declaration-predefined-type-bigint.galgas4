@@ -20,7 +20,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-private let @lstring BIG_INT_TYPE_NAME = "bigint".nowhere
+private let @lstring big_int_type_name = "bigint".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
@@ -30,7 +30,7 @@ final class @bigintTypeDeclarationAST : @semanticDeclarationAST {
 
   override proc declareType (?!@unifiedTypeMap ioTypeMap) {
     !?ioTypeMap.declareNewType (
-      !typeName: BIG_INT_TYPE_NAME,
+      !typeName: big_int_type_name,
       !isPredefined: self.isPredefined,
       !isConcrete: true, // false if abstract class
       !isFinal: true, // true if not class
@@ -51,14 +51,14 @@ final class @bigintTypeDeclarationAST : @semanticDeclarationAST {
     ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
     ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
     ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lstring ("@" + BIG_INT_TYPE_NAME.string, .nowhere)
+    let key = @lstring ("@" + big_int_type_name.string, .nowhere)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func keyRepresentation () ->@string {
-    result = "@" + BIG_INT_TYPE_NAME
+    result = "@" + big_int_type_name
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -343,7 +343,7 @@ final class @bigintTypeDeclarationAST : @semanticDeclarationAST {
       inExtensionSetterMapForBuildingContext,
       !?ioSemanticContext,
       !?ioTypeMap,
-      BIG_INT_TYPE_NAME,
+      big_int_type_name,
       !isClass: false,
       !?initializerMap,
       !?getterMap,
@@ -353,7 +353,7 @@ final class @bigintTypeDeclarationAST : @semanticDeclarationAST {
     )
   //--- Enter type in type map
     let typeDefinition = @unifiedTypeDefinition (
-      !typeName: BIG_INT_TYPE_NAME,
+      !typeName: big_int_type_name,
       !isPredefined: self.isPredefined,
       !isConcrete: true,
       !isFinal: true,
@@ -392,15 +392,15 @@ final class @bigintTypeDeclarationAST : @semanticDeclarationAST {
                                   ?!@unifiedTypeMap ioTypeMap,
                                   let @predefinedTypes _inPredefinedTypes,
                                   ?![@semanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
-   let selfType = ioTypeMap.typeMapEntryForLKey (BIG_INT_TYPE_NAME)
+   let selfType = ioTypeMap.typeMapEntryForLKey (big_int_type_name)
   //--- Useful entities graph
-    let nameForUsefulness = typeNameForUsefulEntitiesGraph (BIG_INT_TYPE_NAME)
+    let nameForUsefulness = typeNameForUsefulEntitiesGraph (big_int_type_name)
     !?ioUsefulEntitiesGraph.addNode (nameForUsefulness, nameForUsefulness)
     ioUsefulnessRootEntities ++= nameForUsefulness
   //--- Useful entities graph for initializers
     for initializer in selfType.definition.initializerMap do
       let initializerNameForUsefulness = initializerNameForUsefulEntitiesGraph (
-        BIG_INT_TYPE_NAME,
+        big_int_type_name,
         initializer.mArgumentTypeList.initializerSignature
       )
       !?ioUsefulEntitiesGraph.addNode (initializerNameForUsefulness, initializerNameForUsefulness)
@@ -408,9 +408,9 @@ final class @bigintTypeDeclarationAST : @semanticDeclarationAST {
     end
   //---
     ioSemanticDeclarationListForGeneration ++= @primitiveTypeForGeneration (
-      !infoMessage: "Predefined type " + BIG_INT_TYPE_NAME,
+      !infoMessage: "Predefined type " + big_int_type_name,
       selfType,
-      BIG_INT_TYPE_NAME,
+      big_int_type_name,
       bigintCppDeclarationString (),
       !isPackage: false
     )

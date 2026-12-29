@@ -107,96 +107,96 @@ final class @grammarForGeneration : @semanticDeclarationWithHeaderForGeneration 
 //    G R A M M A R    F I L E    G E N E R A T I O N
 //--------------------------------------------------------------------------------------------------
 
-private func grammarZone3HeaderGalgas3 (@string LEXIQUE_IDENTIFIER,
-                                        ?@nonTerminalSymbolMapForGrammarAnalysis NON_TERMINAL_MAP,
-                                        ?[@nonTerminalToAdd] ADDED_NON_TERMINAL_LIST,
-                                        ?@string START_SYMBOL_NAME,
-                                        ?@bool HAS_TRANSLATE_FEATURE,
-                                        ?@string GRAMMAR_NAME,
-                                        ?[@lstring] SYNTAX_COMPONENTS) -> @string {
+private func grammarZone3HeaderGalgas3 (@string lexique_identifier,
+                                        ?@nonTerminalSymbolMapForGrammarAnalysis non_terminal_map,
+                                        ?[@nonTerminalToAdd] added_non_terminal_list,
+                                        ?@string start_symbol_name,
+                                        ?@bool has_translate_feature,
+                                        ?@string grammar_name,
+                                        ?[@lstring] syntax_components) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
-//  GRAMMAR #(!GRAMMAR_NAME)#
+//  GRAMMAR #(!grammar_name)#
 //--------------------------------------------------------------------------------------------------
 
-class cGrammar_#(!GRAMMAR_NAME.identifierRepresentation)# : #(?^
-for mValue in SYNTAX_COMPONENTS
+class cGrammar_#(!grammar_name.identifierRepresentation)# : #(?^
+for mValue in syntax_components
   do )#public cParser_#( !mValue.string.identifierRepresentation
   between )#,\n#(!^
 end
 )# {
 #(
-for (lkey, *, mNonterminalSymbolParametersMap) in NON_TERMINAL_MAP do
+for (lkey, *, mNonterminalSymbolParametersMap) in non_terminal_map do
   )#//------------------------------------- '#(!lkey.string)#' non terminal\n#(
   //--- indexing
     )#//--- indexing\n#(
-    )#  public: virtual void nt_#(!lkey.string.identifierRepresentation)#_indexing (Lexique_#(!LEXIQUE_IDENTIFIER)# * inCompiler) ;\n\n#(
+    )#  public: virtual void nt_#(!lkey.string.identifierRepresentation)#_indexing (Lexique_#(!lexique_identifier)# * inCompiler) ;\n\n#(
   for (label_lkey, label_mFormalParametersList) in mNonterminalSymbolParametersMap do
   )#//----------- '#(!label_lkey.string)#' label\n#(
   //--- Non terminal declaration
     )#  public: virtual void nt_#(!lkey.string.identifierRepresentation)#_#(!label_lkey.string.identifierRepresentation)# (#(?^
-    for formal in label_mFormalParametersList do (IDX)
+    for formal in label_mFormalParametersList do (idx)
       if formal.mFormalArgumentPassingModeForGrammarAnalysis == .argumentConstantIn then
-        )#const GGS_#(!formal.mGalgasTypeNameForGrammarAnalysis.string.identifierRepresentation)# inArgument#(!IDX.string
+        )#const GGS_#(!formal.mGalgasTypeNameForGrammarAnalysis.string.identifierRepresentation)# inArgument#(!idx.string
       elsif formal.mFormalArgumentPassingModeForGrammarAnalysis == .argumentInOut then
-        )#GGS_#(!formal.mGalgasTypeNameForGrammarAnalysis.string.identifierRepresentation)# & ioArgument#(!IDX.string
+        )#GGS_#(!formal.mGalgasTypeNameForGrammarAnalysis.string.identifierRepresentation)# & ioArgument#(!idx.string
       elsif formal.mFormalArgumentPassingModeForGrammarAnalysis == .argumentOut then
-        )#GGS_#(!formal.mGalgasTypeNameForGrammarAnalysis.string.identifierRepresentation)# & outArgument#(!IDX.string
+        )#GGS_#(!formal.mGalgasTypeNameForGrammarAnalysis.string.identifierRepresentation)# & outArgument#(!idx.string
       else // argumentIn
-        )#GGS_#(!formal.mGalgasTypeNameForGrammarAnalysis.string.identifierRepresentation)# inArgument#(!IDX.string
+        )#GGS_#(!formal.mGalgasTypeNameForGrammarAnalysis.string.identifierRepresentation)# inArgument#(!idx.string
       end
       )#,\n#(!^
     end
-    if HAS_TRANSLATE_FEATURE then
+    if has_translate_feature then
       )#String & #(!gSyntaxDirectedTranslationResultVarName)#,\n#(!^ 
     end
-    )#Lexique_#(!LEXIQUE_IDENTIFIER)# * inCompiler) ;\n\n#(
+    )#Lexique_#(!lexique_identifier)# * inCompiler) ;\n\n#(
   //--- Start symbol ?
-    if START_SYMBOL_NAME == lkey.string then
+    if start_symbol_name == lkey.string then
       )#//--- Start symbol\n#(
       )#  public: static void performSourceFileParsing_#(!label_lkey.string.identifierRepresentation)# (#(?^
       )#Compiler * inCompiler,\n#(!^
-      if HAS_TRANSLATE_FEATURE then
+      if has_translate_feature then
         )#String & #(!gSyntaxDirectedTranslationResultVarName)#,\n#(!^ 
       end
       )#GGS_lstring inFileName#(
-      for formal in label_mFormalParametersList do (IDX)
+      for formal in label_mFormalParametersList do (idx)
         )#,\n#(!^
         if formal.mFormalArgumentPassingModeForGrammarAnalysis == .argumentConstantIn then
-          )#const GGS_#(!formal.mGalgasTypeNameForGrammarAnalysis.string.identifierRepresentation)# inArgument#(!IDX.string
+          )#const GGS_#(!formal.mGalgasTypeNameForGrammarAnalysis.string.identifierRepresentation)# inArgument#(!idx.string
         elsif formal.mFormalArgumentPassingModeForGrammarAnalysis == .argumentInOut then
-          )#GGS_#(!formal.mGalgasTypeNameForGrammarAnalysis.string.identifierRepresentation)# & ioArgument#(!IDX.string
+          )#GGS_#(!formal.mGalgasTypeNameForGrammarAnalysis.string.identifierRepresentation)# & ioArgument#(!idx.string
         elsif formal.mFormalArgumentPassingModeForGrammarAnalysis == .argumentOut then
-          )#GGS_#(!formal.mGalgasTypeNameForGrammarAnalysis.string.identifierRepresentation)# & outArgument#(!IDX.string
+          )#GGS_#(!formal.mGalgasTypeNameForGrammarAnalysis.string.identifierRepresentation)# & outArgument#(!idx.string
         else // argumentIn
-          )#GGS_#(!formal.mGalgasTypeNameForGrammarAnalysis.string.identifierRepresentation)# inArgument#(!IDX.string
+          )#GGS_#(!formal.mGalgasTypeNameForGrammarAnalysis.string.identifierRepresentation)# inArgument#(!idx.string
         end
       end
       )#\n#(!^)#COMMA_LOCATION_ARGS) ;\n\n#(
       )#  public: static void _performSourceStringParsing_#(!label_lkey.string.identifierRepresentation)# (#(?^
       )#Compiler * inCompiler,\n#(!^
-      if HAS_TRANSLATE_FEATURE then
+      if has_translate_feature then
         )#String & #(!gSyntaxDirectedTranslationResultVarName)#,\n#(!^ 
       end
       )#GGS_string inSourceString,\n#(!^
       )#GGS_string inNameString#(
-      for formal in label_mFormalParametersList do (IDX)
+      for formal in label_mFormalParametersList do (idx)
         )#,\n#(!^
         if formal.mFormalArgumentPassingModeForGrammarAnalysis == .argumentConstantIn then
-          )#const GGS_#(!formal.mGalgasTypeNameForGrammarAnalysis.string.identifierRepresentation)# inArgument#(!IDX.string
+          )#const GGS_#(!formal.mGalgasTypeNameForGrammarAnalysis.string.identifierRepresentation)# inArgument#(!idx.string
         elsif formal.mFormalArgumentPassingModeForGrammarAnalysis == .argumentInOut then
-          )#GGS_#(!formal.mGalgasTypeNameForGrammarAnalysis.string.identifierRepresentation)# & ioArgument#(!IDX.string
+          )#GGS_#(!formal.mGalgasTypeNameForGrammarAnalysis.string.identifierRepresentation)# & ioArgument#(!idx.string
         elsif formal.mFormalArgumentPassingModeForGrammarAnalysis == .argumentOut then
-          )#GGS_#(!formal.mGalgasTypeNameForGrammarAnalysis.string.identifierRepresentation)# & outArgument#(!IDX.string
+          )#GGS_#(!formal.mGalgasTypeNameForGrammarAnalysis.string.identifierRepresentation)# & outArgument#(!idx.string
         else // argumentIn
-          )#GGS_#(!formal.mGalgasTypeNameForGrammarAnalysis.string.identifierRepresentation)# inArgument#(!IDX.string
+          )#GGS_#(!formal.mGalgasTypeNameForGrammarAnalysis.string.identifierRepresentation)# inArgument#(!idx.string
         end
       end
       )#\n#(!^ )#COMMA_LOCATION_ARGS) ;\n\n#(
     end
   end
  //--- Start symbol ?
-  if START_SYMBOL_NAME == lkey.string then
+  if start_symbol_name == lkey.string then
     )#//--- Indexing\n#(
     )#  public: static void performIndexing (#(?^)#Compiler * inCompiler,\n#(
     !^)#const String & inSourceFilePath) ;\n\n#(
@@ -209,8 +209,8 @@ for (lkey, *, mNonterminalSymbolParametersMap) in NON_TERMINAL_MAP do
   end
 end
 
-for terminal in ADDED_NON_TERMINAL_LIST
-  do )#  public: virtual int32_t select_#(!terminal.mSyntaxComponentName.identifierRepresentation)#_#(!terminal.mNonTerminalToAddCount.string)# (Lexique_#(!LEXIQUE_IDENTIFIER)# *) ;\n#(
+for terminal in added_non_terminal_list
+  do )#  public: virtual int32_t select_#(!terminal.mSyntaxComponentName.identifierRepresentation)#_#(!terminal.mNonTerminalToAddCount.string)# (Lexique_#(!lexique_identifier)# *) ;\n#(
   between )#\n#(
 end
 )#} ;
@@ -222,14 +222,14 @@ end
 
 //--------------------------------------------------------------------------------------------------
 
-private func grammarImplementation (@string GRAMMAR_NAME,
-                                    ?@string CPP_IMPLEMENTATION_STRING) -> @string {
+private func grammarImplementation (@string grammar_name,
+                                    ?@string cpp_implementation_string) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
-//  Grammar #(!GRAMMAR_NAME)#: Unicode strings
+//  Grammar #(!grammar_name)#: Unicode strings
 //--------------------------------------------------------------------------------------------------
 
-#(!CPP_IMPLEMENTATION_STRING)#
+#(!cpp_implementation_string)#
 """
 }
 

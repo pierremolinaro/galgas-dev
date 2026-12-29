@@ -327,16 +327,16 @@ override proc @extensionMethodForGeneration.appendSpecificImplementation (let @u
 
 //--------------------------------------------------------------------------------------------------
 
-private func extensionMethodDeclaration (@string CLASS_NAME,
-                                         @string METHOD_NAME,
-                                         [@formalParameterForGeneration] FORMAL_ARGUMENT_LIST) -> @string {
+private func extensionMethodDeclaration (@string class_name,
+                                         @string method_name,
+                                         [@formalParameterForGeneration] formal_argument_list) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @#(!CLASS_NAME)#.#(!METHOD_NAME)#
+//   Extension proc @#(!class_name)#.#(!method_name)#
 //--------------------------------------------------------------------------------------------------
 
-void callExtensionMethod_#(!METHOD_NAME.identifierRepresentation)# (#(?^)#class cPtr_#(!CLASS_NAME.identifierRepresentation)# * inObject#(
-  for formalArg in FORMAL_ARGUMENT_LIST do
+void callExtensionMethod_#(!method_name.identifierRepresentation)# (#(?^)#class cPtr_#(!class_name.identifierRepresentation)# * inObject#(
+  for formalArg in formal_argument_list do
     )#,\n#(!^
     if formalArg.mFormalArgumentPassingMode == .argumentConstantIn then
       )#const class GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# constin_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
@@ -356,16 +356,16 @@ void callExtensionMethod_#(!METHOD_NAME.identifierRepresentation)# (#(?^)#class 
 
 //--------------------------------------------------------------------------------------------------
 
-private func extensionMethodAsFunctionDeclaration (@string TYPE_NAME,
-                                                   @string METHOD_NAME,
-                                                   [@formalParameterForGeneration] FORMAL_ARGUMENT_LIST) -> @string {
+private func extensionMethodAsFunctionDeclaration (@string type_name,
+                                                   @string method_name,
+                                                   [@formalParameterForGeneration] formal_argument_list) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @#(!TYPE_NAME)#.#(!METHOD_NAME)#
+//   Extension proc @#(!type_name)#.#(!method_name)#
 //--------------------------------------------------------------------------------------------------
 
-void extensionMethod_#(!METHOD_NAME.identifierRepresentation)# (#(?^)#const class GGS_#(!TYPE_NAME.identifierRepresentation)# inObject#(
-  for formalArg in FORMAL_ARGUMENT_LIST do
+void extensionMethod_#(!method_name.identifierRepresentation)# (#(?^)#const class GGS_#(!type_name.identifierRepresentation)# inObject#(
+  for formalArg in formal_argument_list do
     )#,\n#(!^
     if formalArg.mFormalArgumentPassingMode == .argumentConstantIn then
       )#const class GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# constin_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
@@ -385,21 +385,21 @@ void extensionMethod_#(!METHOD_NAME.identifierRepresentation)# (#(?^)#const clas
 
 //--------------------------------------------------------------------------------------------------
 
-private func extensionMethodImplementation (@string CLASS_NAME,
-                                            @string METHOD_NAME,
-                                            [@formalParameterForGeneration] FORMAL_ARGUMENT_LIST,
-                                            @string METHOD_IMPLEMENTATION) -> @string {
+private func extensionMethodImplementation (@string class_name,
+                                            @string method_name,
+                                            [@formalParameterForGeneration] formal_argument_list,
+                                            @string method_implementation) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @#(!CLASS_NAME)#.#(!METHOD_NAME)#
+//   Extension proc @#(!class_name)#.#(!method_name)#
 //--------------------------------------------------------------------------------------------------
 
-#(!METHOD_IMPLEMENTATION)#
+#(!method_implementation)#
 
 //--------------------------------------------------------------------------------------------------
 
-void callExtensionMethod_#(!METHOD_NAME.identifierRepresentation)# (#(?^)#cPtr_#(!CLASS_NAME.identifierRepresentation)# * inObject#(
-  for formalArg in FORMAL_ARGUMENT_LIST do
+void callExtensionMethod_#(!method_name.identifierRepresentation)# (#(?^)#cPtr_#(!class_name.identifierRepresentation)# * inObject#(
+  for formalArg in formal_argument_list do
     )#,\n#(!^
     if formalArg.mFormalArgumentPassingMode == .argumentConstantIn then
       )#const GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# constin_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
@@ -414,15 +414,15 @@ void callExtensionMethod_#(!METHOD_NAME.identifierRepresentation)# (#(?^)#cPtr_#
   )#,\n#(!^)#Compiler * inCompiler#(
   )#\n#(!^)#COMMA_LOCATION_ARGS) {
 #(
-  for formalArg in FORMAL_ARGUMENT_LIST do
+  for formalArg in formal_argument_list do
     if formalArg.mFormalArgumentPassingMode == .argumentOut then
       )#  out_#(!formalArg.mFormalArgumentName.string.identifierRepresentation)#.drop () ;\n#(
     end
   end
 )#  if (nullptr != inObject) {
-    macroValidSharedObject (inObject, cPtr_#(!CLASS_NAME.identifierRepresentation)#) ;
-    inObject->method_#(!METHOD_NAME.identifierRepresentation)# (#(
-    for formalArg in FORMAL_ARGUMENT_LIST do
+    macroValidSharedObject (inObject, cPtr_#(!class_name.identifierRepresentation)#) ;
+    inObject->method_#(!method_name.identifierRepresentation)# (#(
+    for formalArg in formal_argument_list do
       if formalArg.mFormalArgumentPassingMode == .argumentConstantIn then
         )#constin_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
       elsif formalArg.mFormalArgumentPassingMode == .argumentInOut then
@@ -443,15 +443,15 @@ void callExtensionMethod_#(!METHOD_NAME.identifierRepresentation)# (#(?^)#cPtr_#
 
 //--------------------------------------------------------------------------------------------------
 
-func extensionMethodAsFunctionImplementation (@string TYPE_NAME,
-                                              @string METHOD_NAME,
-                                              @string METHOD_IMPLEMENTATION) -> @string {
+func extensionMethodAsFunctionImplementation (@string type_name,
+                                              @string method_name,
+                                              @string method_implementation) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @#(!TYPE_NAME)#.#(!METHOD_NAME)#
+//   Extension proc @#(!type_name)#.#(!method_name)#
 //--------------------------------------------------------------------------------------------------
 
-#(!METHOD_IMPLEMENTATION)#
+#(!method_implementation)#
 """
 }
 

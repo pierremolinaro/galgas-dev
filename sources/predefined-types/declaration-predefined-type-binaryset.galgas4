@@ -20,7 +20,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-private let @lstring BINARY_SET_TYPE_NAME = "binaryset".nowhere
+private let @lstring binary_set_type_name = "binaryset".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
@@ -30,7 +30,7 @@ final class @binarysetTypeDeclarationAST : @semanticDeclarationAST {
 
   override proc declareType (?!@unifiedTypeMap ioTypeMap) {
     !?ioTypeMap.declareNewType (
-      !typeName: BINARY_SET_TYPE_NAME,
+      !typeName: binary_set_type_name,
       !isPredefined: self.isPredefined,
       !isConcrete: true, // false if abstract class
       !isFinal: true, // true if not class
@@ -51,14 +51,14 @@ final class @binarysetTypeDeclarationAST : @semanticDeclarationAST {
     ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
     ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
     ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lstring ("@" + BINARY_SET_TYPE_NAME.string, .nowhere)
+    let key = @lstring ("@" + binary_set_type_name.string, .nowhere)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func keyRepresentation () ->@string {
-    result = "@" + BINARY_SET_TYPE_NAME
+    result = "@" + binary_set_type_name
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -619,7 +619,7 @@ final class @binarysetTypeDeclarationAST : @semanticDeclarationAST {
       inExtensionSetterMapForBuildingContext,
       !?ioSemanticContext,
       !?ioTypeMap,
-      BINARY_SET_TYPE_NAME,
+      binary_set_type_name,
       !isClass: false,
       !?initializerMap,
       !?getterMap,
@@ -629,7 +629,7 @@ final class @binarysetTypeDeclarationAST : @semanticDeclarationAST {
     )
   //--- Enter type in type map
     let typeDefinition = @unifiedTypeDefinition (
-      !typeName: BINARY_SET_TYPE_NAME,
+      !typeName: binary_set_type_name,
       !isPredefined: self.isPredefined,
       !isConcrete: true,
       !isFinal: true,
@@ -668,15 +668,15 @@ final class @binarysetTypeDeclarationAST : @semanticDeclarationAST {
                                   ?!@unifiedTypeMap ioTypeMap,
                                   let @predefinedTypes _inPredefinedTypes,
                                   ?![@semanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
-   let selfType = ioTypeMap.typeMapEntryForLKey (BINARY_SET_TYPE_NAME)
+   let selfType = ioTypeMap.typeMapEntryForLKey (binary_set_type_name)
   //--- Useful entities graph
-    let nameForUsefulness = typeNameForUsefulEntitiesGraph (BINARY_SET_TYPE_NAME)
+    let nameForUsefulness = typeNameForUsefulEntitiesGraph (binary_set_type_name)
     !?ioUsefulEntitiesGraph.addNode (nameForUsefulness, nameForUsefulness)
     ioUsefulnessRootEntities ++= nameForUsefulness
   //--- Useful entities graph for initializers
     for initializer in selfType.definition.initializerMap do
       let initializerNameForUsefulness = initializerNameForUsefulEntitiesGraph (
-        BINARY_SET_TYPE_NAME,
+        binary_set_type_name,
         initializer.mArgumentTypeList.initializerSignature
       )
       !?ioUsefulEntitiesGraph.addNode (initializerNameForUsefulness, initializerNameForUsefulness)
@@ -684,9 +684,9 @@ final class @binarysetTypeDeclarationAST : @semanticDeclarationAST {
     end
   //---
     ioSemanticDeclarationListForGeneration ++= @primitiveTypeForGeneration (
-      !infoMessage: "Predefined type " + BINARY_SET_TYPE_NAME,
+      !infoMessage: "Predefined type " + binary_set_type_name,
       selfType,
-      BINARY_SET_TYPE_NAME,
+      binary_set_type_name,
       binarysetCppDeclarationString (),
       !isPackage: false
     )

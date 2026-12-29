@@ -321,14 +321,14 @@ final class @optionSetTypeForGeneration : @semanticTypeForGeneration {
 
 //--------------------------------------------------------------------------------------------------
 
-private func optionSetTypeHeader1 (@string TYPE_NAME,
-                                   ?@string TYPE_IDENTIFIER) -> @string {
+private func optionSetTypeHeader1 (@string type_name,
+                                   ?@string type_identifier) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
-//#(!" Phase 1: optionset @" + TYPE_NAME)#
+//#(!" Phase 1: optionset @" + type_name)#
 //--------------------------------------------------------------------------------------------------
 
-class GGS_#(!TYPE_IDENTIFIER)# final {
+class GGS_#(!type_identifier)# final {
 //--------------------------------- Properties
   private: uint64_t mFlags ;
   private: bool mIsValid ;
@@ -338,54 +338,54 @@ class GGS_#(!TYPE_IDENTIFIER)# final {
   public: inline void drop (void) { mIsValid = false ; }
 
 //--------------------------------- Default constructor
-  public: GGS_#(!TYPE_IDENTIFIER)# (void) ;
+  public: GGS_#(!type_identifier)# (void) ;
 
 //--------------------------------- Private constructor
-  private: GGS_#(!TYPE_IDENTIFIER)# (const uint64_t inFlags) ;
+  private: GGS_#(!type_identifier)# (const uint64_t inFlags) ;
 
 """
 }
 
 //--------------------------------------------------------------------------------------------------
 
-private func optionSetTypeSpecificImplementation (@string TYPE_NAME,
-                                                  ?@string TYPE_IDENTIFIER,
-                                                  ?[@lstring] SLOT_LIST,
-                                                  ?@bigint FULL_SET,
-                                                  ?@bool EQUATABLE) -> @string {
+private func optionSetTypeSpecificImplementation (@string type_name,
+                                                  ?@string type_identifier,
+                                                  ?[@lstring] slot_list,
+                                                  ?@bigint full_set,
+                                                  ?@bool equatable) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
 
-GGS_#(!TYPE_IDENTIFIER)#::GGS_#(!TYPE_IDENTIFIER)# (void) :
+GGS_#(!type_identifier)#::GGS_#(!type_identifier)# (void) :
 mFlags (0),
 mIsValid (false) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_#(!TYPE_IDENTIFIER)#::GGS_#(!TYPE_IDENTIFIER)# (const uint64_t inFlags) :
+GGS_#(!type_identifier)#::GGS_#(!type_identifier)# (const uint64_t inFlags) :
 mFlags (inFlags),
 mIsValid (true) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::init (UNUSED_LOCATION_ARGS) {
-  return GGS_#(!TYPE_IDENTIFIER)# (0) ;
+GGS_#(!type_identifier)# GGS_#(!type_identifier)#::init (UNUSED_LOCATION_ARGS) {
+  return GGS_#(!type_identifier)# (0) ;
 }
 
-#(for mValue in SLOT_LIST do (idx)
+#(for mValue in slot_list do (idx)
 )#//--------------------------------------------------------------------------------------------------
 
-GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::class_func_#(!mValue.string.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
-  return GGS_#(!TYPE_IDENTIFIER)# (uint64_t (1) << #(!idx.string)#) ;
+GGS_#(!type_identifier)# GGS_#(!type_identifier)#::class_func_#(!mValue.string.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
+  return GGS_#(!type_identifier)# (uint64_t (1) << #(!idx.string)#) ;
 }
 
 #(end
-if EQUATABLE then
+if equatable then
 )#//--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_#(!TYPE_IDENTIFIER)#::objectCompare (const GGS_#(!TYPE_IDENTIFIER)# & inOperand) const {
+ComparisonResult GGS_#(!type_identifier)#::objectCompare (const GGS_#(!type_identifier)# & inOperand) const {
    ComparisonResult result = ComparisonResult::invalid ;
    if (mIsValid && inOperand.mIsValid) {
      result = ComparisonResult::operandEqual ;
@@ -401,7 +401,7 @@ ComparisonResult GGS_#(!TYPE_IDENTIFIER)#::objectCompare (const GGS_#(!TYPE_IDEN
 #(end
 )#//--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_#(!TYPE_IDENTIFIER)#::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_string GGS_#(!type_identifier)#::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -409,7 +409,7 @@ GGS_string GGS_#(!TYPE_IDENTIFIER)#::getter_description (UNUSED_LOCATION_ARGS) c
     bool first = true ;
     s = "[" ;
 #(
-for mValue in SLOT_LIST do (idx)
+for mValue in slot_list do (idx)
    )#    if ((mFlags & (uint64_t (1) << #(!idx.string)#)) != 0) {
       if (first) {
         first = false ;
@@ -426,7 +426,7 @@ for mValue in SLOT_LIST do (idx)
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_#(!TYPE_IDENTIFIER)#::getter_contains (#(?^)#const GGS_#(!TYPE_IDENTIFIER)# & inOperand
+GGS_bool GGS_#(!type_identifier)#::getter_contains (#(?^)#const GGS_#(!type_identifier)# & inOperand
             #(!^)#COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_bool result ;
   if (isValid () && inOperand.isValid ()) {
@@ -437,7 +437,7 @@ GGS_bool GGS_#(!TYPE_IDENTIFIER)#::getter_contains (#(?^)#const GGS_#(!TYPE_IDEN
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_#(!TYPE_IDENTIFIER)#::andAssignOperation (#(?^)#const GGS_#(!TYPE_IDENTIFIER)# inOperand,
+void GGS_#(!type_identifier)#::andAssignOperation (#(?^)#const GGS_#(!type_identifier)# inOperand,
          #(!^)#Compiler * /* inCompiler */
          #(!^)#COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid () && inOperand.isValid ()) {
@@ -447,7 +447,7 @@ void GGS_#(!TYPE_IDENTIFIER)#::andAssignOperation (#(?^)#const GGS_#(!TYPE_IDENT
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_#(!TYPE_IDENTIFIER)#::orAssignOperation (#(?^)#const GGS_#(!TYPE_IDENTIFIER)# inOperand,
+void GGS_#(!type_identifier)#::orAssignOperation (#(?^)#const GGS_#(!type_identifier)# inOperand,
          #(!^)#Compiler * /* inCompiler */
          #(!^)#COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid () && inOperand.isValid ()) {
@@ -457,7 +457,7 @@ void GGS_#(!TYPE_IDENTIFIER)#::orAssignOperation (#(?^)#const GGS_#(!TYPE_IDENTI
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_#(!TYPE_IDENTIFIER)#::xorAssignOperation (#(?^)#const GGS_#(!TYPE_IDENTIFIER)# inOperand,
+void GGS_#(!type_identifier)#::xorAssignOperation (#(?^)#const GGS_#(!type_identifier)# inOperand,
          #(!^)#Compiler * /* inCompiler */
          #(!^)#COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid () && inOperand.isValid ()) {
@@ -467,7 +467,7 @@ void GGS_#(!TYPE_IDENTIFIER)#::xorAssignOperation (#(?^)#const GGS_#(!TYPE_IDENT
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_#(!TYPE_IDENTIFIER)#::minusAssignOperation (#(?^)#const GGS_#(!TYPE_IDENTIFIER)# inOperand,
+void GGS_#(!type_identifier)#::minusAssignOperation (#(?^)#const GGS_#(!type_identifier)# inOperand,
           #(!^)#Compiler * /* inCompiler */
           #(!^)#COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid () && inOperand.isValid ()) {
@@ -477,55 +477,55 @@ void GGS_#(!TYPE_IDENTIFIER)#::minusAssignOperation (#(?^)#const GGS_#(!TYPE_IDE
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::operator_or (#(?^)#const GGS_#(!TYPE_IDENTIFIER)# & inOperand
+GGS_#(!type_identifier)# GGS_#(!type_identifier)#::operator_or (#(?^)#const GGS_#(!type_identifier)# & inOperand
                                       #(!^)#COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_#(!TYPE_IDENTIFIER)# result ;
+  GGS_#(!type_identifier)# result ;
   if (mIsValid && inOperand.mIsValid) {
-    result = GGS_#(!TYPE_IDENTIFIER)# (mFlags | inOperand.mFlags) ;
+    result = GGS_#(!type_identifier)# (mFlags | inOperand.mFlags) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::operator_and (#(?^)#const GGS_#(!TYPE_IDENTIFIER)# & inOperand
+GGS_#(!type_identifier)# GGS_#(!type_identifier)#::operator_and (#(?^)#const GGS_#(!type_identifier)# & inOperand
                                       #(!^)#COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_#(!TYPE_IDENTIFIER)# result ;
+  GGS_#(!type_identifier)# result ;
   if (mIsValid && inOperand.mIsValid) {
-    result = GGS_#(!TYPE_IDENTIFIER)# (mFlags & inOperand.mFlags) ;
+    result = GGS_#(!type_identifier)# (mFlags & inOperand.mFlags) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::operator_xor (#(?^)#const GGS_#(!TYPE_IDENTIFIER)# & inOperand
+GGS_#(!type_identifier)# GGS_#(!type_identifier)#::operator_xor (#(?^)#const GGS_#(!type_identifier)# & inOperand
                                       #(!^)#COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_#(!TYPE_IDENTIFIER)# result ;
+  GGS_#(!type_identifier)# result ;
   if (mIsValid && inOperand.mIsValid) {
-    result = GGS_#(!TYPE_IDENTIFIER)# (mFlags ^ inOperand.mFlags) ;
+    result = GGS_#(!type_identifier)# (mFlags ^ inOperand.mFlags) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::subtract_operation (#(?^)#const GGS_#(!TYPE_IDENTIFIER)# & inOperand,
+GGS_#(!type_identifier)# GGS_#(!type_identifier)#::subtract_operation (#(?^)#const GGS_#(!type_identifier)# & inOperand,
                  #(!^)#Compiler * /* inCompiler */
                  #(!^)#COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_#(!TYPE_IDENTIFIER)# result ;
+  GGS_#(!type_identifier)# result ;
   if (mIsValid && inOperand.mIsValid) {
-    result = GGS_#(!TYPE_IDENTIFIER)# (mFlags & ~ inOperand.mFlags) ;
+    result = GGS_#(!type_identifier)# (mFlags & ~ inOperand.mFlags) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::operator_tilde (UNUSED_LOCATION_ARGS) const {
-  GGS_#(!TYPE_IDENTIFIER)# result ;
+GGS_#(!type_identifier)# GGS_#(!type_identifier)#::operator_tilde (UNUSED_LOCATION_ARGS) const {
+  GGS_#(!type_identifier)# result ;
   if (mIsValid) {
-    result = GGS_#(!TYPE_IDENTIFIER)# (uint64_t (#(!FULL_SET.hexString)#) ^ mFlags) ;
+    result = GGS_#(!type_identifier)# (uint64_t (#(!full_set.hexString)#) ^ mFlags) ;
   }
   return result ;
 }

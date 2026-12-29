@@ -1,6 +1,6 @@
 gui cocoa {
 
-with lexique SLR_expression_lexique {
+with lexique slr_expression_lexique {
   fileExtension: "SLR_expression"
   title: "Source"
 }

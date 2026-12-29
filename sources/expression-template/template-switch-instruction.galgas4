@@ -169,14 +169,14 @@ final class @templateStringInstructionSwitchAST : @templateStringAbstractInstruc
                 :"the '" + constantName + "' constant requires " + associatedTypeList.count + "  associated value"
                 + if associatedTypeList.count > 1 then "s" else "" end
             else
-              for descriptor in associatedTypeList, associatedValue in templateInstructionSwitchBranch.associatedValuesExtraction do (IDX)
+              for descriptor in associatedTypeList, associatedValue in templateInstructionSwitchBranch.associatedValuesExtraction do (idx)
                 if associatedValue.mExtractedValueTypeName.string != "" then // Explicit type ?
                   if descriptor.type.definition.typeName.string != associatedValue.mExtractedValueTypeName.string then
                     error associatedValue.mExtractedValueTypeName : "the required type is '@" + descriptor.type.definition.typeName.string + "'"
                   end
                 end
                 let cppName = "extractedValue_" + associatedValue.mExtractedValueName.location.startLocationIndex
-                  + "_" + associatedValue.mExtractedValueName + "_" + IDX
+                  + "_" + associatedValue.mExtractedValueName + "_" + idx
                 extractedAssociatedValuesForGeneration ++= @(
                   descriptor.type,
                   cppName,

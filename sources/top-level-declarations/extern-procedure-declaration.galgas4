@@ -176,22 +176,22 @@ class @routinePrototypeDeclarationForGeneration : @semanticDeclarationWithHeader
 //      self.routineMangledName,
 //      self.mFormalArgumentList
 //    )
-    let ROUTINE_NAME = self.routineMangledName
+    let routine_name = self.routineMangledName
     outHeader = """
 //--------------------------------------------------------------------------------------------------
-//   Routine #(!ROUTINE_NAME)#
+//   Routine #(!routine_name)#
 //--------------------------------------------------------------------------------------------------
 
-void routine_#(!ROUTINE_NAME.identifierRepresentation)# (#(?^
-  for formalArg in self.mFormalArgumentList do (IDX)
+void routine_#(!routine_name.identifierRepresentation)# (#(?^
+  for formalArg in self.mFormalArgumentList do (idx)
     if formalArg.mFormalArgumentPassingMode == .argumentConstantIn then
-      )#const class GGS_#( !formalArg.mFormalArgumentType.identifierRepresentation )# constinArgument#( !IDX.string
+      )#const class GGS_#( !formalArg.mFormalArgumentType.identifierRepresentation )# constinArgument#( !idx.string
     elsif formalArg.mFormalArgumentPassingMode == .argumentInOut then
-      )#class GGS_#( !formalArg.mFormalArgumentType.identifierRepresentation )# & ioArgument#( !IDX.string
+      )#class GGS_#( !formalArg.mFormalArgumentType.identifierRepresentation )# & ioArgument#( !idx.string
     elsif formalArg.mFormalArgumentPassingMode == .argumentOut then
-      )#class GGS_#( !formalArg.mFormalArgumentType.identifierRepresentation )# & outArgument#( !IDX.string
+      )#class GGS_#( !formalArg.mFormalArgumentType.identifierRepresentation )# & outArgument#( !idx.string
     else // argumentIn
-      )#class GGS_#( !formalArg.mFormalArgumentType.identifierRepresentation )# inArgument#( !IDX.string
+      )#class GGS_#( !formalArg.mFormalArgumentType.identifierRepresentation )# inArgument#( !idx.string
     end
     )#,\n#(!^
   end

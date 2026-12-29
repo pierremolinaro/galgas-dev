@@ -1,5 +1,5 @@
-grammar SLR_expression_grammar "" {
-syntax SLR_expression_syntax
+grammar slr_expression_grammar "" {
+syntax slr_expression_syntax
 
  <StartSymbol> ()
 

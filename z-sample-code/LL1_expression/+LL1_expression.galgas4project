@@ -4,5 +4,5 @@
 #macSwiftApp
 #macAppBundleBaseName : "fr.irccyn"
 
-#build-source-with-extension "LL1_expression" #grammar LL1_expression_grammar #proc buildProject
+#build-source-with-extension "LL1_expression" #grammar ll1_expression_grammar #proc buildProject
 

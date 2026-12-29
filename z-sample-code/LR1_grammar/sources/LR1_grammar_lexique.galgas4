@@ -1,4 +1,4 @@
-lexique LR1_grammar_lexique {
+lexique lr1_grammar_lexique {
 
 //--- Key words
   case $c$ #errorMessage "'c' keyword"

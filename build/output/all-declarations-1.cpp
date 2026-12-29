@@ -8064,7 +8064,7 @@ void Lexique_projectComponentScanner::internalParseLexicalToken (cTokenFor_proje
   token.mLexicalAttribute_uint_33__32_value = 0 ;
   mTokenStartLocation = mCurrentLocation ;
   try{
-    if (testForChar_isUnicodeLetter () || testForInputUTF32Char (utf32 ('_'))) {
+    if (testForChar_isLowerCaseUnicodeLetter () || testForInputUTF32Char (utf32 ('_'))) {
       do {
         proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
         if (testForChar_isUnicodeLetter () || testForInputUTF32Char (utf32 ('_')) || testForInputUTF32CharRange (utf32 ('0'), utf32 ('9'))) {

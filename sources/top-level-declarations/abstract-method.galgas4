@@ -223,16 +223,16 @@ final class @abstractExtensionMethodForGeneration : @semanticDeclarationWithHead
 
 //--------------------------------------------------------------------------------------------------
 
-private func abstractExtensionMethodDeclaration (@string CLASS_NAME,
-                                                 @string METHOD_NAME,
-                                                 [@formalParameterForGeneration] FORMAL_ARGUMENT_LIST) -> @string {
+private func abstractExtensionMethodDeclaration (@string class_name,
+                                                 @string method_name,
+                                                 [@formalParameterForGeneration] formal_argument_list) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension proc @#(!CLASS_NAME)#.#(!METHOD_NAME)#
+//   Abstract extension proc @#(!class_name)#.#(!method_name)#
 //--------------------------------------------------------------------------------------------------
 
-void callExtensionMethod_#(!METHOD_NAME.identifierRepresentation)# (#(?^)#class cPtr_#(!CLASS_NAME.identifierRepresentation)# * inObject#(
-  for formalArg in FORMAL_ARGUMENT_LIST do
+void callExtensionMethod_#(!method_name.identifierRepresentation)# (#(?^)#class cPtr_#(!class_name.identifierRepresentation)# * inObject#(
+  for formalArg in formal_argument_list do
     )#,\n#(!^
     if formalArg.mFormalArgumentPassingMode == .argumentConstantIn then
       )#const class GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# constin_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
@@ -252,16 +252,16 @@ void callExtensionMethod_#(!METHOD_NAME.identifierRepresentation)# (#(?^)#class 
 
 //--------------------------------------------------------------------------------------------------
 
-private func abstractExtensionMethodImplementation (@unifiedTypeMapEntry RECEIVER_TYPE,
-                                                    @string METHOD_NAME,
-                                                    [@formalParameterForGeneration] FORMAL_ARGUMENT_LIST) -> @string {
+private func abstractExtensionMethodImplementation (@unifiedTypeMapEntry receiver_type,
+                                                    @string method_name,
+                                                    [@formalParameterForGeneration] formal_argument_list) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
-//  Abstract extension proc @#(!RECEIVER_TYPE.definition.typeName.string)#.#(!METHOD_NAME)#
+//  Abstract extension proc @#(!receiver_type.definition.typeName.string)#.#(!method_name)#
 //--------------------------------------------------------------------------------------------------
 
-void callExtensionMethod_#(!METHOD_NAME.identifierRepresentation)# (#(?^)#cPtr_#(!RECEIVER_TYPE.definition.typeName.string.identifierRepresentation)# * inObject#(
-  for formalArg in FORMAL_ARGUMENT_LIST do
+void callExtensionMethod_#(!method_name.identifierRepresentation)# (#(?^)#cPtr_#(!receiver_type.definition.typeName.string.identifierRepresentation)# * inObject#(
+  for formalArg in formal_argument_list do
     )#,\n#(!^
     if formalArg.mFormalArgumentPassingMode == .argumentConstantIn then
       )#const GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# constin_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
@@ -277,16 +277,16 @@ void callExtensionMethod_#(!METHOD_NAME.identifierRepresentation)# (#(?^)#cPtr_#
   )#\n#(!^)#COMMA_LOCATION_ARGS) {
 //--- Drop output arguments
 #(
-  for formalArg in FORMAL_ARGUMENT_LIST do
+  for formalArg in formal_argument_list do
     if formalArg.mFormalArgumentPassingMode == .argumentOut then
       )#  out_#(!formalArg.mFormalArgumentName.string.identifierRepresentation)#.drop () ;\n#(
     end
   end
 )#//--- Find proc
   if (nullptr != inObject) {
-    macroValidSharedObject (inObject, cPtr_#(!RECEIVER_TYPE.definition.typeName.string.identifierRepresentation)#) ;
-    inObject->method_#(!METHOD_NAME.identifierRepresentation)# (#(
-    for formalArg in FORMAL_ARGUMENT_LIST do
+    macroValidSharedObject (inObject, cPtr_#(!receiver_type.definition.typeName.string.identifierRepresentation)#) ;
+    inObject->method_#(!method_name.identifierRepresentation)# (#(
+    for formalArg in formal_argument_list do
       if formalArg.mFormalArgumentPassingMode == .argumentConstantIn then
         )#constin_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
       elsif formalArg.mFormalArgumentPassingMode == .argumentInOut then

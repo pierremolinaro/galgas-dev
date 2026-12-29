@@ -1,5 +1,5 @@
 gui cocoa {
-with lexique LR1_grammar_lexique {
+with lexique lr1_grammar_lexique {
   fileExtension: "LR1_grammar"
   title: "Source"
 }

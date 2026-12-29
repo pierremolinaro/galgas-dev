@@ -226,52 +226,52 @@ final class @buildOptionTypeForGeneration : @semanticTypeForGeneration {
 
 //--------------------------------------------------------------------------------------------------
 
-private func optionTypeHeader1 (@string TYPE_NAME,
-                                ?@string TYPE_IDENTIFIER,
-                                ?[@projectBuildOption] BOOL_OPTION_ARRAY,
-                                ?[@projectBuildOption] UINT_OPTION_ARRAY,
-                                ?[@projectBuildOption] STRING_OPTION_ARRAY) -> @string {
+private func optionTypeHeader1 (@string type_name,
+                                ?@string type_identifier,
+                                ?[@projectBuildOption] bool_option_array,
+                                ?[@projectBuildOption] uint_option_array,
+                                ?[@projectBuildOption] string_option_array) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
 //                               Bool options
 //--------------------------------------------------------------------------------------------------
 
-#(for sortedOption in BOOL_OPTION_ARRAY do
+#(for sortedOption in bool_option_array do
   )#extern BoolCommandLineOption gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)# ;\n\n#(
 end
 )#//--------------------------------------------------------------------------------------------------
 //                               UInt options
 //--------------------------------------------------------------------------------------------------
 
-#(for sortedOption in UINT_OPTION_ARRAY do
+#(for sortedOption in uint_option_array do
   )#extern UIntCommandLineOption gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)# ;\n\n#(
 end
 )#//--------------------------------------------------------------------------------------------------
 //                              String options
 //--------------------------------------------------------------------------------------------------
 
-#(for sortedOption in STRING_OPTION_ARRAY do
+#(for sortedOption in string_option_array do
   )#extern StringCommandLineOption gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)# ;\n\n#(
 end
 )#//--------------------------------------------------------------------------------------------------
-//   Package #(!TYPE_NAME)#
+//   Package #(!type_name)#
 //--------------------------------------------------------------------------------------------------
 
-class GGS_#(!TYPE_IDENTIFIER)#  {
+class GGS_#(!type_identifier)#  {
 
 """
 }
 
 //--------------------------------------------------------------------------------------------------
 
-private func optionTypeSpecificImplementation (?@string TYPE_IDENTIFIER,
-                                               ?[@projectBuildOption] BOOL_OPTION_ARRAY,
-                                               ?[@projectBuildOption] UINT_OPTION_ARRAY,
-                                               ?[@projectBuildOption] STRING_OPTION_ARRAY) -> @string {
+private func optionTypeSpecificImplementation (?@string type_identifier,
+                                               ?[@projectBuildOption] bool_option_array,
+                                               ?[@projectBuildOption] uint_option_array,
+                                               ?[@projectBuildOption] string_option_array) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
 //                               Bool options
-#(for sortedOption in BOOL_OPTION_ARRAY do
+#(for sortedOption in bool_option_array do
 )#//--------------------------------------------------------------------------------------------------
 
 BoolCommandLineOption gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (
@@ -284,14 +284,14 @@ BoolCommandLineOption gBuildOption_#(!sortedOption.mIdentifier.string.identifier
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_#(!TYPE_IDENTIFIER)#::class_func_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
+GGS_bool GGS_#(!type_identifier)#::class_func_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
   return GGS_bool (gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)#.readProperty_value ()) ;
 }
 
 #(end
 )#//--------------------------------------------------------------------------------------------------
 //                               U32 options
-#(for sortedOption in UINT_OPTION_ARRAY do
+#(for sortedOption in uint_option_array do
 )#//--------------------------------------------------------------------------------------------------
 
 UIntCommandLineOption gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (
@@ -305,14 +305,14 @@ UIntCommandLineOption gBuildOption_#(!sortedOption.mIdentifier.string.identifier
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_#(!TYPE_IDENTIFIER)#::class_func_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
+GGS_u_33__32_ GGS_#(!type_identifier)#::class_func_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
   return GGS_u_33__32_ (gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)#.readProperty_value ()) ;
 }
 
 #(end
 )#//--------------------------------------------------------------------------------------------------
 //                              String options
-#(for sortedOption in STRING_OPTION_ARRAY do
+#(for sortedOption in string_option_array do
 )#//--------------------------------------------------------------------------------------------------
 
 StringCommandLineOption gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (
@@ -326,7 +326,7 @@ StringCommandLineOption gBuildOption_#(!sortedOption.mIdentifier.string.identifi
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_#(!TYPE_IDENTIFIER)#::class_func_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
+GGS_string GGS_#(!type_identifier)#::class_func_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
   return GGS_string (gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)#.readProperty_value ()) ;
 }
 #(end)#
@@ -336,9 +336,9 @@ GGS_string GGS_#(!TYPE_IDENTIFIER)#::class_func_#(!sortedOption.mIdentifier.stri
 
 //--------------------------------------------------------------------------------------------------
 
-private func optionImplementationSwiftUI ([@projectBuildOption] BOOL_OPTION_ARRAY,
-                                          [@projectBuildOption] UINT_OPTION_ARRAY,
-                                          [@projectBuildOption] STRING_OPTION_ARRAY) -> @string {
+private func optionImplementationSwiftUI ([@projectBuildOption] bool_option_array,
+                                          [@projectBuildOption] uint_option_array,
+                                          [@projectBuildOption] string_option_array) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
 
@@ -347,13 +347,13 @@ import SwiftUI
 //--------------------------------------------------------------------------------------------------
 
 fileprivate let SELECTED_COMPILER_TOOL_INDEX_PREFKEY = "selected.compiler.tool.index"
-#(for sortedOption in BOOL_OPTION_ARRAY do
+#(for sortedOption in bool_option_array do
   )#fileprivate let #(!sortedOption.mIdentifier.string)#_PREFKEY = #(!("build-option:" + sortedOption.mIdentifier.string).utf8RepresentationEscapingQuestionMark)#\n#(
 end
-for sortedOption in UINT_OPTION_ARRAY do
+for sortedOption in uint_option_array do
   )#fileprivate let #(!sortedOption.mIdentifier.string)#_PREFKEY = #(!("build-option:" + sortedOption.mIdentifier.string).utf8RepresentationEscapingQuestionMark)#\n#(
 end
-for sortedOption in STRING_OPTION_ARRAY do
+for sortedOption in string_option_array do
   )#fileprivate let #(!sortedOption.mIdentifier.string)#_PREFKEY = #(!("build-option:" + sortedOption.mIdentifier.string).utf8RepresentationEscapingQuestionMark)#\n#(
 end)#
 //--------------------------------------------------------------------------------------------------
@@ -372,21 +372,21 @@ struct OptionView : View {
   // Bool options
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-#(for sortedOption in BOOL_OPTION_ARRAY do
+#(for sortedOption in bool_option_array do
   )#  @AppStorage(#(!sortedOption.mIdentifier.string)#_PREFKEY) private var #(!sortedOption.mIdentifier.string)# : Bool = false\n#(
 end)#
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   // UInt options (ATTENTION UINT ---> Int)
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-#(for sortedOption in UINT_OPTION_ARRAY do
+#(for sortedOption in uint_option_array do
   )#  @AppStorage(#(!sortedOption.mIdentifier.string)#_PREFKEY) private var #(!sortedOption.mIdentifier.string)# : Int = 0\n#(
 end)#
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   // String options
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-#(for sortedOption in STRING_OPTION_ARRAY do
+#(for sortedOption in string_option_array do
   )#  @AppStorage(#(!sortedOption.mIdentifier.string)#_PREFKEY) private var #(!sortedOption.mIdentifier.string)# : String = ""\n#(
 end)#
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -405,13 +405,13 @@ end)#
       }
       ScrollView {
         VStack (alignment: .leading) {
-#(for sortedOption in BOOL_OPTION_ARRAY do
+#(for sortedOption in bool_option_array do
   )#          Toggle (#(!sortedOption.mExplanationString.string.utf8RepresentationEscapingQuestionMark)#, isOn: self.$#(!sortedOption.mIdentifier.string)#)\n#(
 end
-for sortedOption in UINT_OPTION_ARRAY do
+for sortedOption in uint_option_array do
   )#          HStack { Text (#(!sortedOption.mExplanationString.string.utf8RepresentationEscapingQuestionMark)#) ; TextField ("", value: self.$#(!sortedOption.mIdentifier.string)#, format: .number.precision (.fractionLength (0))) }\n#(
 end
-for sortedOption in STRING_OPTION_ARRAY do
+for sortedOption in string_option_array do
   )#          HStack { Text (#(!sortedOption.mExplanationString.string.utf8RepresentationEscapingQuestionMark)#) ; TextField ("", text: self.$#(!sortedOption.mIdentifier.string)#) }\n#(
 end
 )#        }.padding ()
@@ -456,12 +456,12 @@ func commandLineToolInvocation () -> CommandLineToolInvocation {
   let selectedCompilerIndex : Int = ud.integer (forKey: SELECTED_COMPILER_TOOL_INDEX_PREFKEY)
   let tool = compilerTools [selectedCompilerIndex].url
   var arguments = [String] ()
-#(for sortedOption in BOOL_OPTION_ARRAY do
+#(for sortedOption in bool_option_array do
     )#  if ud.bool (forKey: #(!sortedOption.mIdentifier.string)#_PREFKEY) {\n#(
     )#    arguments.append (#(!("--" + sortedOption.mInvocationString.string).utf8RepresentationEscapingQuestionMark)#)\n#(
     )#  }\n#(
 end
-for sortedOption in UINT_OPTION_ARRAY do
+for sortedOption in uint_option_array do
     )#  do{\n#(
     )#    let v : Int = ud.integer (forKey: #(!sortedOption.mIdentifier.string)#_PREFKEY)\n#(
     )#    if v != 0 {\n#(
@@ -469,7 +469,7 @@ for sortedOption in UINT_OPTION_ARRAY do
     )#    }\n#(
     )#  }\n#(
 end
-for sortedOption in STRING_OPTION_ARRAY do
+for sortedOption in string_option_array do
     )#  do{\n#(
     )#    let v : String = ud.string (forKey: #(!sortedOption.mIdentifier.string)#_PREFKEY) ?? ""\n#(
     )#    if v != "" {\n#(

@@ -223,8 +223,8 @@ override proc @selectInstructionForGeneration.generateInstruction (?!@stringset 
   !?ioUnusedVariableCppNameSet.removeKey (gCompilerCppName)
   ioGeneratedCode += "switch (select_" + self.mSyntaxComponentName.identifierRepresentation + "_"
   ioGeneratedCode += self.mChoiceIndex.string + " (" + gCompilerCppName + ")) {\n"
-  for entry in self.mListOfSemanticInstructionListForGeneration do(IDX)
-    ioGeneratedCode += "case " + (IDX + 1).string + ": {\n"
+  for entry in self.mListOfSemanticInstructionListForGeneration do(idx)
+    ioGeneratedCode += "case " + (idx + 1).string + ": {\n"
     generateInstructionList (
       !?ioInclusionSet,
       entry.mInstructionList,

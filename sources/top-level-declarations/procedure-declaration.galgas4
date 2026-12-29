@@ -223,14 +223,14 @@ final class @routineImplementationForGeneration : @routinePrototypeDeclarationFo
 
 //--------------------------------------------------------------------------------------------------
 
-private func routineImplementation (?@string ROUTINE_NAME,
-                                    ?@string ROUTINE_IMPLEMENTATION) -> @string {
+private func routineImplementation (?@string routine_name,
+                                    ?@string routine_implementation) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
-//   Routine #(!ROUTINE_NAME)#
+//   Routine #(!routine_name)#
 //--------------------------------------------------------------------------------------------------
 
-#(!ROUTINE_IMPLEMENTATION)#
+#(!routine_implementation)#
 """
 }
 

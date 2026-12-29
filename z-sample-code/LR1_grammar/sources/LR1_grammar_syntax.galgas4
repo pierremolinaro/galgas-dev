@@ -1,4 +1,4 @@
-syntax LR1_grammar_syntax : LR1_grammar_lexique {
+syntax lr1_grammar_syntax : lr1_grammar_lexique {
 
 rule <S> ()
 

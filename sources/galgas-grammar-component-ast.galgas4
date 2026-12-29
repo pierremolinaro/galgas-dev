@@ -422,7 +422,7 @@ final class @galgas3GrammarComponentAST : @semanticDeclarationAST {
       implementationFileHeader = @()
     end
   //------ Analyze grammar
-    let HTMLFilePath = inProductDirectory + "/../helpers/" + self.mGrammarComponentName + ".html"
+    let htmlfilepath = inProductDirectory + "/../helpers/" + self.mGrammarComponentName + ".html"
     grammarAnalysisAndGeneration (
       self.mGrammarComponentName,
       self.mGrammarClass,
@@ -431,7 +431,7 @@ final class @galgas3GrammarComponentAST : @semanticDeclarationAST {
       actuallyUsedTerminalSymbolMap,
       syntaxComponentListForGrammarAnalysis,
       unusedNonTerminalSymbolsForGrammar,
-      HTMLFilePath,
+      htmlfilepath,
       nonTerminalSymbolSortedListForGrammarAnalysis,
       if self.mHasTranslateFeature then gSyntaxDirectedTranslationResultVarName else "" end,
       ?let @string grammarCppFile,
@@ -440,10 +440,10 @@ final class @galgas3GrammarComponentAST : @semanticDeclarationAST {
     )
   //--------------------------------------------------------- Generate HTML grammar helper file
     if @buildOptionValue.outputHTMLgrammarFile then
-      HTMLFilePath.deletingLastPathComponent.makeDirectory ()
-      grammarHTMLHelperContents.writeToFileWhenDifferentContents (HTMLFilePath, ?*)
+      htmlfilepath.deletingLastPathComponent.makeDirectory ()
+      grammarHTMLHelperContents.writeToFileWhenDifferentContents (htmlfilepath, ?*)
     else
-      @string.deleteFileIfExists (HTMLFilePath)
+      @string.deleteFileIfExists (htmlfilepath)
     end
   //--------------------------------------------------------- Generate Swift description file
     let swiftFilePath = inProductDirectory + "/../helpers/" + self.mGrammarComponentName + ".swift"

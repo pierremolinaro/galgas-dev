@@ -1,4 +1,4 @@
-lexique SLR_expression_lexique {
+lexique slr_expression_lexique {
 
   var @u32 number
   case $number$ ! number #errorMessage "a number"

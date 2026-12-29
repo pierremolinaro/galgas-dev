@@ -1,5 +1,5 @@
 gui cocoa {
-  with lexique LL1_expression_lexique {
+  with lexique ll1_expression_lexique {
     fileExtension: "LL1_expression"
     title: "Source"
   }

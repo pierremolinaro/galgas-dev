@@ -4,7 +4,7 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-private let @lstring U8_TYPE_NAME = "u8".nowhere
+private let @lstring u8_type_name = "u8".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
@@ -14,7 +14,7 @@ final class @u8TypeDeclarationAST : @semanticDeclarationAST {
 
   override proc declareType (?!@unifiedTypeMap ioTypeMap) {
     !?ioTypeMap.declareNewType (
-      !typeName: U8_TYPE_NAME,
+      !typeName: u8_type_name,
       !isPredefined: self.isPredefined,
       !isConcrete: true, // false if abstract class
       !isFinal: true, // true if not class
@@ -35,14 +35,14 @@ final class @u8TypeDeclarationAST : @semanticDeclarationAST {
     ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
     ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
     ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lstring ("@" + U8_TYPE_NAME.string, .nowhere)
+    let key = @lstring ("@" + u8_type_name.string, .nowhere)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func keyRepresentation () ->@string {
-    result = "@" + U8_TYPE_NAME
+    result = "@" + u8_type_name
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -195,7 +195,7 @@ final class @u8TypeDeclarationAST : @semanticDeclarationAST {
       inExtensionSetterMapForBuildingContext,
       !?ioSemanticContext,
       !?ioTypeMap,
-      U8_TYPE_NAME,
+      u8_type_name,
       !isClass: false,
       !?initializerMap,
       !?getterMap,
@@ -205,7 +205,7 @@ final class @u8TypeDeclarationAST : @semanticDeclarationAST {
     )
   //--- Enter type in type map
     let typeDefinition = @unifiedTypeDefinition (
-      !typeName: U8_TYPE_NAME,
+      !typeName: u8_type_name,
       !isPredefined: self.isPredefined,
       !isConcrete: true,
       !isFinal: true,
@@ -244,15 +244,15 @@ final class @u8TypeDeclarationAST : @semanticDeclarationAST {
                                   ?!@unifiedTypeMap ioTypeMap,
                                   let @predefinedTypes _inPredefinedTypes,
                                   ?![@semanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
-   let selfType = ioTypeMap.typeMapEntryForLKey (U8_TYPE_NAME)
+   let selfType = ioTypeMap.typeMapEntryForLKey (u8_type_name)
   //--- Useful entities graph
-    let nameForUsefulness = typeNameForUsefulEntitiesGraph (U8_TYPE_NAME)
+    let nameForUsefulness = typeNameForUsefulEntitiesGraph (u8_type_name)
     !?ioUsefulEntitiesGraph.addNode (nameForUsefulness, nameForUsefulness)
     ioUsefulnessRootEntities ++= nameForUsefulness
   //--- Useful entities graph for initializers
     for initializer in selfType.definition.initializerMap do
       let initializerNameForUsefulness = initializerNameForUsefulEntitiesGraph (
-        U8_TYPE_NAME,
+        u8_type_name,
         initializer.mArgumentTypeList.initializerSignature
       )
       !?ioUsefulEntitiesGraph.addNode (initializerNameForUsefulness, initializerNameForUsefulness)
@@ -260,9 +260,9 @@ final class @u8TypeDeclarationAST : @semanticDeclarationAST {
     end
   //---
     ioSemanticDeclarationListForGeneration ++= @primitiveTypeForGeneration (
-      !infoMessage: "Predefined type " + U8_TYPE_NAME,
+      !infoMessage: "Predefined type " + u8_type_name,
       selfType,
-      U8_TYPE_NAME,
+      u8_type_name,
       u8CppDeclarationString (),
       !isPackage: false
     )

@@ -87,12 +87,12 @@ proc projectCreation (let @string inProjectPath ) {
 //
 //--------------------------------------------------------------------------------------------------
 
-private func projectCreation_project (@string PROJECT_NAME) -> @string {
+private func projectCreation_project (@string project_name) -> @string {
   result = """
-#productName : #(!PROJECT_NAME.utf8RepresentationEscapingQuestionMark)#
+#productName : #(!project_name.utf8RepresentationEscapingQuestionMark)#
 #version : 0.0.1
 
-#build-source-with-extension "#(!PROJECT_NAME)#" #grammar #(!PROJECT_NAME)#_grammar #proc buildProject
+#build-source-with-extension "#(!project_name)#" #grammar #(!project_name)#_grammar #proc buildProject
 
 #lexical-style keywordsStyle : "Keywords"
 #lexical-style integerStyle : "Integer Constants"
@@ -119,12 +119,12 @@ private func projectCreation_project (@string PROJECT_NAME) -> @string {
 
 //--------------------------------------------------------------------------------------------------
 
-private func projectCreation_cocoa (@string PROJECT_NAME) -> @string {
+private func projectCreation_cocoa (@string project_name) -> @string {
   result = """
 gui cocoa {
 
-  with lexique #(!PROJECT_NAME)#_lexique {
-    fileExtension: "#(!PROJECT_NAME)#"
+  with lexique #(!project_name)#_lexique {
+    fileExtension: "#(!project_name)#"
     title: "Source"
     blockComment : "#"
   }
@@ -135,10 +135,10 @@ gui cocoa {
 
 //--------------------------------------------------------------------------------------------------
 
-private func projectCreation_grammar (@string PROJECT_NAME) -> @string {
+private func projectCreation_grammar (@string project_name) -> @string {
   result = """
-grammar #(!PROJECT_NAME)#_grammar "LL1" {
-  syntax #(!PROJECT_NAME)#_syntax
+grammar #(!project_name)#_grammar "LL1" {
+  syntax #(!project_name)#_syntax
   <start_symbol> ()
 }
 
@@ -147,9 +147,9 @@ grammar #(!PROJECT_NAME)#_grammar "LL1" {
 
 //--------------------------------------------------------------------------------------------------
 
-private func projectCreation_lexique (@string PROJECT_NAME) -> @string {
+private func projectCreation_lexique (@string project_name) -> @string {
   result = """
-lexique #(!PROJECT_NAME)#_lexique {
+lexique #(!project_name)#_lexique {
 
 //-----------------------------------------------------------------------------------------------------------------------
 //   Identifiers and keywords
@@ -275,9 +275,9 @@ private func projectCreation_semantics () -> @string {
 
 //--------------------------------------------------------------------------------------------------
 
-private func projectCreation_syntax (@string PROJECT_NAME) -> @string {
+private func projectCreation_syntax (@string project_name) -> @string {
   result = """
-syntax #(!PROJECT_NAME)#_syntax : #(!PROJECT_NAME)#_lexique {
+syntax #(!project_name)#_syntax : #(!project_name)#_lexique {
 
 rule <start_symbol> () {
   // ADD YOUR SYNTAX INSTRUCTIONS

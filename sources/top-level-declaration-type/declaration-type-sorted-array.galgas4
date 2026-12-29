@@ -401,21 +401,21 @@ final class @sortedArrayTypeForGeneration : @semanticTypeForGeneration {
 
 //--------------------------------------------------------------------------------------------------
 
-private func sortedArrayTypeHeader1 (@string TYPE_NAME,
-                                     ?@string TYPE_IDENTIFIER,
-                                     ?@string ELEMENT_TYPE_IDENTIFIER) -> @string {
+private func sortedArrayTypeHeader1 (@string type_name,
+                                     ?@string type_identifier,
+                                     ?@string element_type_identifier) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
-//#(!" Phase 1: " + TYPE_NAME + " array")#
+//#(!" Phase 1: " + type_name + " array")#
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator_#(!TYPE_IDENTIFIER)# final {
+class DownEnumerator_#(!type_identifier)# final {
 //--- Constructor
-  public: DownEnumerator_#(!TYPE_IDENTIFIER)# (const class GGS_#(!TYPE_IDENTIFIER)# & inOperand) ;
+  public: DownEnumerator_#(!type_identifier)# (const class GGS_#(!type_identifier)# & inOperand) ;
 
 //--- No copy
-  private: DownEnumerator_#(!TYPE_IDENTIFIER)# (const DownEnumerator_#(!TYPE_IDENTIFIER)# &) = delete ;
-  private: DownEnumerator_#(!TYPE_IDENTIFIER)# & operator = (const DownEnumerator_#(!TYPE_IDENTIFIER)# &) = delete ;
+  private: DownEnumerator_#(!type_identifier)# (const DownEnumerator_#(!type_identifier)# &) = delete ;
+  private: DownEnumerator_#(!type_identifier)# & operator = (const DownEnumerator_#(!type_identifier)# &) = delete ;
 
 //---
   public: inline bool hasCurrentObject (void) const { return mCurrent >= 0 ; }
@@ -425,22 +425,22 @@ class DownEnumerator_#(!TYPE_IDENTIFIER)# final {
   public: inline int32_t index (void) { return mCurrent ; }
 
 //--- Current element access
-  public: class GGS_#(!ELEMENT_TYPE_IDENTIFIER)# current (LOCATION_ARGS) const ;
+  public: class GGS_#(!element_type_identifier)# current (LOCATION_ARGS) const ;
 
 //---- Properties
-  private: const GenericArray <GGS_#(!ELEMENT_TYPE_IDENTIFIER)#> mSharedArray ;
+  private: const GenericArray <GGS_#(!element_type_identifier)#> mSharedArray ;
   private: int32_t mCurrent ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class UpEnumerator_#(!TYPE_IDENTIFIER)# final {
+class UpEnumerator_#(!type_identifier)# final {
 //--- Constructor
-  public: UpEnumerator_#(!TYPE_IDENTIFIER)# (const class GGS_#(!TYPE_IDENTIFIER)# & inOperand) ;
+  public: UpEnumerator_#(!type_identifier)# (const class GGS_#(!type_identifier)# & inOperand) ;
 
 //--- No copy
-  private: UpEnumerator_#(!TYPE_IDENTIFIER)# (const UpEnumerator_#(!TYPE_IDENTIFIER)# &) = delete ;
-  private: UpEnumerator_#(!TYPE_IDENTIFIER)# & operator = (const UpEnumerator_#(!TYPE_IDENTIFIER)# &) = delete ;
+  private: UpEnumerator_#(!type_identifier)# (const UpEnumerator_#(!type_identifier)# &) = delete ;
+  private: UpEnumerator_#(!type_identifier)# & operator = (const UpEnumerator_#(!type_identifier)# &) = delete ;
 
 //---
   public: inline bool hasCurrentObject (void) const { return mCurrent < mSharedArray.count () ; }
@@ -453,30 +453,30 @@ class UpEnumerator_#(!TYPE_IDENTIFIER)# final {
   public: inline int32_t index (void) { return mCurrent ; }
 
 //--- Current element access
-  public: class GGS_#(!ELEMENT_TYPE_IDENTIFIER)# current (LOCATION_ARGS) const ;
+  public: class GGS_#(!element_type_identifier)# current (LOCATION_ARGS) const ;
 
 //---- Properties
-  private: const GenericArray <GGS_#(!ELEMENT_TYPE_IDENTIFIER)#> mSharedArray ;
+  private: const GenericArray <GGS_#(!element_type_identifier)#> mSharedArray ;
   private: int32_t mCurrent ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_#(!TYPE_IDENTIFIER)# final {
+class GGS_#(!type_identifier)# final {
 //--------------------------------- Private property
-  private: GenericArray <GGS_#(!ELEMENT_TYPE_IDENTIFIER)#> mSharedArray ;
+  private: GenericArray <GGS_#(!element_type_identifier)#> mSharedArray ;
   private: bool mIsValid ;
 
 //--------------------------------- Default constructor
-  public: GGS_#(!TYPE_IDENTIFIER)# (void) ;
+  public: GGS_#(!type_identifier)# (void) ;
 
 //--------------------------------- Handle copy
-  public: GGS_#(!TYPE_IDENTIFIER)# (const GGS_#(!TYPE_IDENTIFIER)# & inSource) ;
-  public: GGS_#(!TYPE_IDENTIFIER)# & operator = (const GGS_#(!TYPE_IDENTIFIER)# & inSource) ;
+  public: GGS_#(!type_identifier)# (const GGS_#(!type_identifier)# & inSource) ;
+  public: GGS_#(!type_identifier)# & operator = (const GGS_#(!type_identifier)# & inSource) ;
 
 //--------------------------------- Friends
- friend class UpEnumerator_#(!TYPE_IDENTIFIER)# ;
- friend class DownEnumerator_#(!TYPE_IDENTIFIER)# ;
+ friend class UpEnumerator_#(!type_identifier)# ;
+ friend class DownEnumerator_#(!type_identifier)# ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -492,20 +492,20 @@ class GGS_#(!TYPE_IDENTIFIER)# final {
 
 //--------------------------------------------------------------------------------------------------
 
-private func sortedArrayTypeSpecificImplementation (@string TYPE_NAME,
-                                                    ?@string TYPE_IDENTIFIER,
-                                                    ?@string ELEMENT_TYPE_IDENTIFIER,
-                                                    ?@bool GENERATE_COMPARISON,
-                                                    ?[@sortedArraySortProperty] SORT_PROPERTY_ARRAY) -> @string {
+private func sortedArrayTypeSpecificImplementation (@string type_name,
+                                                    ?@string type_identifier,
+                                                    ?@string element_type_identifier,
+                                                    ?@bool generate_comparison,
+                                                    ?[@sortedArraySortProperty] sort_property_array) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
-//#(!"Class for element of '@" + TYPE_NAME + "' array")#
+//#(!"Class for element of '@" + type_name + "' array")#
 //--------------------------------------------------------------------------------------------------
 
-static int32_t compareForSorting_#(!TYPE_IDENTIFIER)# (#(?^)#const GGS_#(!ELEMENT_TYPE_IDENTIFIER)# & inLeft,
-                            #(!^)#const GGS_#(!ELEMENT_TYPE_IDENTIFIER)# & inRight) {
+static int32_t compareForSorting_#(!type_identifier)# (#(?^)#const GGS_#(!element_type_identifier)# & inLeft,
+                            #(!^)#const GGS_#(!element_type_identifier)# & inRight) {
   ComparisonResult result = ComparisonResult::operandEqual ;
-#( for entry in SORT_PROPERTY_ARRAY do
+#( for entry in sort_property_array do
     )#  if (result == ComparisonResult::operandEqual) {\n#(
     )#    result = #(
     if entry.ascending then
@@ -521,21 +521,21 @@ static int32_t compareForSorting_#(!TYPE_IDENTIFIER)# (#(?^)#const GGS_#(!ELEMEN
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_#(!TYPE_IDENTIFIER)#::GGS_#(!TYPE_IDENTIFIER)# (void) :
+GGS_#(!type_identifier)#::GGS_#(!type_identifier)# (void) :
 mSharedArray (),
 mIsValid (false) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_#(!TYPE_IDENTIFIER)#::GGS_#(!TYPE_IDENTIFIER)# (const GGS_#(!TYPE_IDENTIFIER)# & inSource) :
+GGS_#(!type_identifier)#::GGS_#(!type_identifier)# (const GGS_#(!type_identifier)# & inSource) :
 mSharedArray (inSource.mSharedArray),
 mIsValid (inSource.mIsValid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_#(!TYPE_IDENTIFIER)# & GGS_#(!TYPE_IDENTIFIER)#::operator = (const GGS_#(!TYPE_IDENTIFIER)# & inSource)  {
+GGS_#(!type_identifier)# & GGS_#(!type_identifier)#::operator = (const GGS_#(!type_identifier)# & inSource)  {
   mSharedArray = inSource.mSharedArray ;
   mIsValid = inSource.mIsValid ;
   return *this ;
@@ -543,29 +543,29 @@ GGS_#(!TYPE_IDENTIFIER)# & GGS_#(!TYPE_IDENTIFIER)#::operator = (const GGS_#(!TY
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::init (UNUSED_LOCATION_ARGS) {
-  GGS_#(!TYPE_IDENTIFIER)# result ;
+GGS_#(!type_identifier)# GGS_#(!type_identifier)#::init (UNUSED_LOCATION_ARGS) {
+  GGS_#(!type_identifier)# result ;
   result.mIsValid = true ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_#(!TYPE_IDENTIFIER)#::drop (void) {
+void GGS_#(!type_identifier)#::drop (void) {
   mSharedArray.removeAll () ;
   mIsValid = false ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_#(!TYPE_IDENTIFIER)#::removeAll (void) {
+void GGS_#(!type_identifier)#::removeAll (void) {
   mSharedArray.removeAll () ;
   mIsValid = true ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_#(!TYPE_IDENTIFIER)#::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_string GGS_#(!type_identifier)#::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -582,17 +582,17 @@ GGS_string GGS_#(!TYPE_IDENTIFIER)#::getter_description (UNUSED_LOCATION_ARGS) c
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_#(!TYPE_IDENTIFIER)#::plusPlusAssignOperation (#(?^)#const GGS_#(!ELEMENT_TYPE_IDENTIFIER)# & inValue
+void GGS_#(!type_identifier)#::plusPlusAssignOperation (#(?^)#const GGS_#(!element_type_identifier)# & inValue
       #(!^)#COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid ()) {
     mSharedArray.appendObject (inValue) ;
-    mSharedArray.quickSortUsingFunction (compareForSorting_#(!TYPE_IDENTIFIER)#) ;
+    mSharedArray.quickSortUsingFunction (compareForSorting_#(!type_identifier)#) ;
   }
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_#(!TYPE_IDENTIFIER)#::getter_count (UNUSED_LOCATION_ARGS) const {
+GGS_u_33__32_ GGS_#(!type_identifier)#::getter_count (UNUSED_LOCATION_ARGS) const {
   GGS_u_33__32_ result ;
   if (isValid ()) {
     result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
@@ -602,24 +602,24 @@ GGS_u_33__32_ GGS_#(!TYPE_IDENTIFIER)#::getter_count (UNUSED_LOCATION_ARGS) cons
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::add_operation (#(?^)#const GGS_#(!TYPE_IDENTIFIER)# & inOperand,
+GGS_#(!type_identifier)# GGS_#(!type_identifier)#::add_operation (#(?^)#const GGS_#(!type_identifier)# & inOperand,
       #(!^)#Compiler * /* inCompiler */
       #(!^)#COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_#(!TYPE_IDENTIFIER)# result ;
+  GGS_#(!type_identifier)# result ;
   if (isValid () && inOperand.isValid ()) {
     result = *this ;
     result.mSharedArray.appendDataFromPointer (
       inOperand.mSharedArray.unsafeArrayPointer (),
       inOperand.mSharedArray.count ()
     ) ;
-    result.mSharedArray.quickSortUsingFunction (compareForSorting_#(!TYPE_IDENTIFIER)#) ;
+    result.mSharedArray.quickSortUsingFunction (compareForSorting_#(!type_identifier)#) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_#(!TYPE_IDENTIFIER)#::plusAssignOperation (#(?^)#const GGS_#(!TYPE_IDENTIFIER)# inOperand,
+void GGS_#(!type_identifier)#::plusAssignOperation (#(?^)#const GGS_#(!type_identifier)# inOperand,
             #(!^)#Compiler * /* inCompiler */
             #(!^)#COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid () && inOperand.isValid ()) {
@@ -627,31 +627,31 @@ void GGS_#(!TYPE_IDENTIFIER)#::plusAssignOperation (#(?^)#const GGS_#(!TYPE_IDEN
       inOperand.mSharedArray.unsafeArrayPointer (),
       inOperand.mSharedArray.count ()
     ) ;
-    mSharedArray.quickSortUsingFunction (compareForSorting_#(!TYPE_IDENTIFIER)#) ;
+    mSharedArray.quickSortUsingFunction (compareForSorting_#(!type_identifier)#) ;
   }
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_#(!TYPE_IDENTIFIER)#::setter_append (#(?^)#const GGS_#(!ELEMENT_TYPE_IDENTIFIER)# inValue,
+void GGS_#(!type_identifier)#::setter_append (#(?^)#const GGS_#(!element_type_identifier)# inValue,
       #(!^)#Compiler * /* inCompiler */
       #(!^)#COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid ()) {
     mSharedArray.appendObject (inValue) ;
-    mSharedArray.quickSortUsingFunction (compareForSorting_#(!TYPE_IDENTIFIER)#) ;
+    mSharedArray.quickSortUsingFunction (compareForSorting_#(!type_identifier)#) ;
   }
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_#(!TYPE_IDENTIFIER)#::setter_removeAll (#(?^)#Compiler * /* inCompiler */
+void GGS_#(!type_identifier)#::setter_removeAll (#(?^)#Compiler * /* inCompiler */
                                                #(!^)#COMMA_UNUSED_LOCATION_ARGS) {
   removeAll () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_#(!TYPE_IDENTIFIER)#::setter_remove (#(?^)#GGS_#(!ELEMENT_TYPE_IDENTIFIER)# & outValue,
+void GGS_#(!type_identifier)#::setter_remove (#(?^)#GGS_#(!element_type_identifier)# & outValue,
       #(!^)#const GGS_u_33__32_ inRemoveIndex,
       #(!^)#Compiler * inCompiler
       #(!^)#COMMA_LOCATION_ARGS) {
@@ -674,7 +674,7 @@ void GGS_#(!TYPE_IDENTIFIER)#::setter_remove (#(?^)#GGS_#(!ELEMENT_TYPE_IDENTIFI
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_#(!TYPE_IDENTIFIER)#::setter_removeFirst (#(?^)#GGS_#(!ELEMENT_TYPE_IDENTIFIER)# & outValue,
+void GGS_#(!type_identifier)#::setter_removeFirst (#(?^)#GGS_#(!element_type_identifier)# & outValue,
       #(!^)#Compiler * inCompiler
       #(!^)#COMMA_LOCATION_ARGS) {
   if (!isValid ()) {
@@ -691,7 +691,7 @@ void GGS_#(!TYPE_IDENTIFIER)#::setter_removeFirst (#(?^)#GGS_#(!ELEMENT_TYPE_IDE
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_#(!TYPE_IDENTIFIER)#::setter_removeLast (#(?^)#GGS_#(!ELEMENT_TYPE_IDENTIFIER)# & outValue,
+void GGS_#(!type_identifier)#::setter_removeLast (#(?^)#GGS_#(!element_type_identifier)# & outValue,
       #(!^)#Compiler * inCompiler
       #(!^)#COMMA_LOCATION_ARGS) {
   if (!isValid ()) {
@@ -708,10 +708,10 @@ void GGS_#(!TYPE_IDENTIFIER)#::setter_removeLast (#(?^)#GGS_#(!ELEMENT_TYPE_IDEN
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::getter_removingFirst (#(?^)#const GGS_u_33__32_ & inIndex,
+GGS_#(!type_identifier)# GGS_#(!type_identifier)#::getter_removingFirst (#(?^)#const GGS_u_33__32_ & inIndex,
         #(!^)#Compiler * inCompiler
         #(!^)#COMMA_LOCATION_ARGS) const {
-  GGS_#(!TYPE_IDENTIFIER)# result ;
+  GGS_#(!type_identifier)# result ;
   if (isValid () && inIndex.isValid ()) {
     const int32_t startIndex = int32_t (inIndex.u32 ()) ;
     if (startIndex >= int32_t (count ())) {
@@ -724,7 +724,7 @@ GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::getter_removingFirst (#(?^)#c
       inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
     }else{
       const int32_t lastIndex = int32_t (count ()) - 1 ;
-      result = GGS_#(!TYPE_IDENTIFIER)#::init (THERE) ;
+      result = GGS_#(!type_identifier)#::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
     }
   }
@@ -733,16 +733,16 @@ GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::getter_removingFirst (#(?^)#c
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::getter_sublist (#(?^)#const GGS_u_33__32_ & inStartIndex,
+GGS_#(!type_identifier)# GGS_#(!type_identifier)#::getter_sublist (#(?^)#const GGS_u_33__32_ & inStartIndex,
         #(!^)#const GGS_u_33__32_ & inLength,
         #(!^)#Compiler * inCompiler
         #(!^)#COMMA_LOCATION_ARGS) const {
-  GGS_#(!TYPE_IDENTIFIER)# result ;
+  GGS_#(!type_identifier)# result ;
   if (isValid () && inStartIndex.isValid () && inLength.isValid ()) {
     const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
     const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
-      result = GGS_#(!TYPE_IDENTIFIER)#::init (THERE) ;
+      result = GGS_#(!type_identifier)#::init (THERE) ;
     }else if (startIndex >= int32_t (count ())) {
       String errorMessage ;
       errorMessage.appendCString ("'sublist' getter call with start index ") ;
@@ -762,7 +762,7 @@ GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::getter_sublist (#(?^)#const G
         errorMessage.appendCString (")") ;
         inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
       }else{
-        result = GGS_#(!TYPE_IDENTIFIER)#::init (THERE) ;
+        result = GGS_#(!type_identifier)#::init (THERE) ;
         result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
       }
     }
@@ -772,9 +772,9 @@ GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::getter_sublist (#(?^)#const G
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_#(!ELEMENT_TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::getter_first (#(?^)#Compiler * inCompiler
+GGS_#(!element_type_identifier)# GGS_#(!type_identifier)#::getter_first (#(?^)#Compiler * inCompiler
                                                #(!^)#COMMA_LOCATION_ARGS) const {
-  GGS_#(!ELEMENT_TYPE_IDENTIFIER)# result ;
+  GGS_#(!element_type_identifier)# result ;
   if (!isValid ()) {
   }else if (mSharedArray.count () == 0) {
     const String errorMessage = "'first' getter call on an empty array'" ;
@@ -787,9 +787,9 @@ GGS_#(!ELEMENT_TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::getter_first (#(?^)#C
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_#(!ELEMENT_TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::getter_last (#(?^)#Compiler * inCompiler
+GGS_#(!element_type_identifier)# GGS_#(!type_identifier)#::getter_last (#(?^)#Compiler * inCompiler
                                                #(!^)#COMMA_LOCATION_ARGS) const {
-  GGS_#(!ELEMENT_TYPE_IDENTIFIER)# result ;
+  GGS_#(!element_type_identifier)# result ;
   if (!isValid ()) {
   }else if (mSharedArray.count () == 0) {
     const String errorMessage = "'last' getter call on an empty array'" ;
@@ -802,10 +802,10 @@ GGS_#(!ELEMENT_TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::getter_last (#(?^)#Co
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_#(!ELEMENT_TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::readSubscript__3F_ (#(?^)#const GGS_u_33__32_ & inIndex,
+GGS_#(!element_type_identifier)# GGS_#(!type_identifier)#::readSubscript__3F_ (#(?^)#const GGS_u_33__32_ & inIndex,
       #(!^)#Compiler * inCompiler
       #(!^)#COMMA_LOCATION_ARGS) const {
-  GGS_#(!ELEMENT_TYPE_IDENTIFIER)# result ;
+  GGS_#(!element_type_identifier)# result ;
   if (isValid () && inIndex.isValid ()) {
     const uint32_t idx = inIndex.u32 () ;
     if (idx < uint32_t (mSharedArray.count ())) {
@@ -823,10 +823,10 @@ GGS_#(!ELEMENT_TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::readSubscript__3F_ (#
   return result ;
 }
 
-#(if GENERATE_COMPARISON then
+#(if generate_comparison then
 )#//--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_#(!TYPE_IDENTIFIER)#::objectCompare (const GGS_#(!TYPE_IDENTIFIER)# & inOperand) const {
+ComparisonResult GGS_#(!type_identifier)#::objectCompare (const GGS_#(!type_identifier)# & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {
     if (count () < inOperand.count ()) {
@@ -836,8 +836,8 @@ ComparisonResult GGS_#(!TYPE_IDENTIFIER)#::objectCompare (const GGS_#(!TYPE_IDEN
     }else{
       result = ComparisonResult::operandEqual ;
       for (uint32_t i = 0 ; (i < count ()) && (result == ComparisonResult::operandEqual) ; i++) {
-        const GGS_#(!ELEMENT_TYPE_IDENTIFIER)# left = mSharedArray (int32_t (i) COMMA_HERE) ;
-        const GGS_#(!ELEMENT_TYPE_IDENTIFIER)# right = inOperand.mSharedArray (int32_t (i) COMMA_HERE) ;
+        const GGS_#(!element_type_identifier)# left = mSharedArray (int32_t (i) COMMA_HERE) ;
+        const GGS_#(!element_type_identifier)# right = inOperand.mSharedArray (int32_t (i) COMMA_HERE) ;
         result = left.objectCompare (right) ;
       }
     }
@@ -847,32 +847,32 @@ ComparisonResult GGS_#(!TYPE_IDENTIFIER)#::objectCompare (const GGS_#(!TYPE_IDEN
 
 #(end)#
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @#(!TYPE_IDENTIFIER)#
+// Down Enumerator for @#(!type_identifier)#
 //--------------------------------------------------------------------------------------------------
 
-DownEnumerator_#(!TYPE_IDENTIFIER)#::DownEnumerator_#(!TYPE_IDENTIFIER)# (const GGS_#(!TYPE_IDENTIFIER)# & inOperand) :
+DownEnumerator_#(!type_identifier)#::DownEnumerator_#(!type_identifier)# (const GGS_#(!type_identifier)# & inOperand) :
 mSharedArray (inOperand.mSharedArray),
 mCurrent (inOperand.mSharedArray.count () - 1) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_#(!ELEMENT_TYPE_IDENTIFIER)# DownEnumerator_#(!TYPE_IDENTIFIER)#::current (LOCATION_ARGS) const {
+GGS_#(!element_type_identifier)# DownEnumerator_#(!type_identifier)#::current (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @#(!TYPE_IDENTIFIER)#
+// Up Enumerator for @#(!type_identifier)#
 //--------------------------------------------------------------------------------------------------
 
-UpEnumerator_#(!TYPE_IDENTIFIER)#::UpEnumerator_#(!TYPE_IDENTIFIER)# (#(?^)#const GGS_#(!TYPE_IDENTIFIER)# & inOperand) :
+UpEnumerator_#(!type_identifier)#::UpEnumerator_#(!type_identifier)# (#(?^)#const GGS_#(!type_identifier)# & inOperand) :
 mSharedArray (inOperand.mSharedArray),
 mCurrent (0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_#(!ELEMENT_TYPE_IDENTIFIER)# UpEnumerator_#(!TYPE_IDENTIFIER)#::current (LOCATION_ARGS) const {
+GGS_#(!element_type_identifier)# UpEnumerator_#(!type_identifier)#::current (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 

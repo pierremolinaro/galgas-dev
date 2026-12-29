@@ -196,7 +196,7 @@ final class @switchInstructionAST : @semanticInstructionAST {
                 + if associatedTypeList.count > 1 then "s" else "" end
               
             else
-              for descriptor in associatedTypeList, associatedValue in branch.mAssociatedValuesExtraction do (IDX)
+              for descriptor in associatedTypeList, associatedValue in branch.mAssociatedValuesExtraction do (idx)
                 if associatedValue.mExtractedValueTypeName.string != "" then // Explicit type ?
                   if descriptor.type.definition.typeName.string
                            != associatedValue.mExtractedValueTypeName.string then
@@ -207,7 +207,7 @@ final class @switchInstructionAST : @semanticInstructionAST {
                 end
                 let cppName = "extractedValue_"
                   + associatedValue.mExtractedValueName.location.startLocationIndex
-                  + "_" + associatedValue.mExtractedValueName + "_" + IDX
+                  + "_" + associatedValue.mExtractedValueName + "_" + idx
                 extractedAssociatedValuesForGeneration ++= @(
                   descriptor.type,
                   cppName,

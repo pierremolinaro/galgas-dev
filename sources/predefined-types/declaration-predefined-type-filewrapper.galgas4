@@ -22,7 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-private let @lstring FILEWRAPPER_TYPE_NAME = "filewrapper".nowhere
+private let @lstring filewrapper_type_name = "filewrapper".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
@@ -32,7 +32,7 @@ final class @filewrapperTypeDeclarationAST : @semanticDeclarationAST {
 
   override proc declareType (?!@unifiedTypeMap ioTypeMap) {
     !?ioTypeMap.declareNewType (
-      !typeName: FILEWRAPPER_TYPE_NAME,
+      !typeName: filewrapper_type_name,
       !isPredefined: self.isPredefined,
       !isConcrete: true, // false if abstract class
       !isFinal: true, // true if not class
@@ -53,14 +53,14 @@ final class @filewrapperTypeDeclarationAST : @semanticDeclarationAST {
     ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
     ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
     ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lstring ("@" + FILEWRAPPER_TYPE_NAME.string, .nowhere)
+    let key = @lstring ("@" + filewrapper_type_name.string, .nowhere)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func keyRepresentation () ->@string {
-    result = "@" + FILEWRAPPER_TYPE_NAME
+    result = "@" + filewrapper_type_name
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -193,7 +193,7 @@ final class @filewrapperTypeDeclarationAST : @semanticDeclarationAST {
       inExtensionSetterMapForBuildingContext,
       !?ioSemanticContext,
       !?ioTypeMap,
-      FILEWRAPPER_TYPE_NAME,
+      filewrapper_type_name,
       !isClass: false,
       !?initializerMap,
       !?getterMap,
@@ -203,7 +203,7 @@ final class @filewrapperTypeDeclarationAST : @semanticDeclarationAST {
     )
   //--- Enter type in type map
     let typeDefinition = @unifiedTypeDefinition (
-      !typeName: FILEWRAPPER_TYPE_NAME,
+      !typeName: filewrapper_type_name,
       !isPredefined: self.isPredefined,
       !isConcrete: true,
       !isFinal: true,
@@ -242,15 +242,15 @@ final class @filewrapperTypeDeclarationAST : @semanticDeclarationAST {
                                   ?!@unifiedTypeMap ioTypeMap,
                                   let @predefinedTypes _inPredefinedTypes,
                                   ?![@semanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
-   let selfType = ioTypeMap.typeMapEntryForLKey (FILEWRAPPER_TYPE_NAME)
+   let selfType = ioTypeMap.typeMapEntryForLKey (filewrapper_type_name)
   //--- Useful entities graph
-    let nameForUsefulness = typeNameForUsefulEntitiesGraph (FILEWRAPPER_TYPE_NAME)
+    let nameForUsefulness = typeNameForUsefulEntitiesGraph (filewrapper_type_name)
     !?ioUsefulEntitiesGraph.addNode (nameForUsefulness, nameForUsefulness)
     ioUsefulnessRootEntities ++= nameForUsefulness
   //--- Useful entities graph for initializers
     for initializer in selfType.definition.initializerMap do
       let initializerNameForUsefulness = initializerNameForUsefulEntitiesGraph (
-        FILEWRAPPER_TYPE_NAME,
+        filewrapper_type_name,
         initializer.mArgumentTypeList.initializerSignature
       )
       !?ioUsefulEntitiesGraph.addNode (initializerNameForUsefulness, initializerNameForUsefulness)
@@ -258,9 +258,9 @@ final class @filewrapperTypeDeclarationAST : @semanticDeclarationAST {
     end
   //---
     ioSemanticDeclarationListForGeneration ++= @primitiveTypeForGeneration (
-      !infoMessage: "Predefined type " + FILEWRAPPER_TYPE_NAME,
+      !infoMessage: "Predefined type " + filewrapper_type_name,
       selfType,
-      FILEWRAPPER_TYPE_NAME,
+      filewrapper_type_name,
       filewrapperCppDeclarationString (),
       !isPackage: false
     )

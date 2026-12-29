@@ -474,28 +474,28 @@ final class @externTypeDeclarationForGeneration : @semanticTypeForGeneration {
 
 //--------------------------------------------------------------------------------------------------
 
-private func externTypeHeader1 (@string TYPE_NAME,
-                                ?@string TYPE_IDENTIFIER,
-                                ?@string PRE_DECLARATION,
-                                ?@string CODE) -> @string {
+private func externTypeHeader1 (@string type_name,
+                                ?@string type_identifier,
+                                ?@string pre_declaration,
+                                ?@string code) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
-//  Phase 1: @#(!TYPE_NAME)# extern type
+//  Phase 1: @#(!type_name)# extern type
 //--------------------------------------------------------------------------------------------------
 
-#(!PRE_DECLARATION)#
+#(!pre_declaration)#
 //--------------------------------------------------------------------------------------------------
 
-class GGS_#(!TYPE_IDENTIFIER)# {
+class GGS_#(!type_identifier)# {
 //--------------------------------- Default constructor
-  public: GGS_#(!TYPE_IDENTIFIER)# (void) ;
+  public: GGS_#(!type_identifier)# (void) ;
 
 //---
   public: bool isValid (void) const ;
   public: void drop (void) ;
 
 //--- Code (from GALGAS extern type declaration)
-#(!CODE)#
+#(!code)#
 
 """
 }

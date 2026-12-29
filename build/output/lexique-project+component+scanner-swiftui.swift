@@ -366,7 +366,7 @@ class ScannerFor_projectComponentScanner : AbstractScanner {
     self.mLexicalAttribute_uint32value = 0
     var tokenCode : UInt16 = 0
     let startLocation = self.currentLocation
-    if scanningOk && (self.testForChar_isUnicodeLetter () || self.testForInputChar (95)) {
+    if scanningOk && (self.testForChar_isLowerCaseUnicodeLetter () || self.testForInputChar (95)) {
       while (loop && scanningOk) {
         self.routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, self.previousChar)
         if scanningOk && (self.testForChar_isUnicodeLetter () || self.testForInputChar (95) || self.testForInput (fromChar: 48, toChar:57)) {

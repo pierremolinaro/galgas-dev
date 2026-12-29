@@ -361,22 +361,22 @@ final class @extensionGetterForGeneration : @semanticDeclarationWithHeaderForGen
 
 //--------------------------------------------------------------------------------------------------
 
-private func extensionGetterAsFunctionDeclaration (@string TYPE_NAME,
-                                                   @string GETTER_NAME,
-                                                   [@formalInputParameterForGeneration] FORMAL_ARGUMENT_LIST,
-                                                   @string RETURN_TYPE_IDENTIFIER) -> @string {
+private func extensionGetterAsFunctionDeclaration (@string type_name,
+                                                   @string getter_name,
+                                                   [@formalInputParameterForGeneration] formal_argument_list,
+                                                   @string return_type_identifier) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
-//  Extension func @#(!TYPE_NAME)#.#(!GETTER_NAME)# (as function)
+//  Extension func @#(!type_name)#.#(!getter_name)# (as function)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_#(!RETURN_TYPE_IDENTIFIER)# extensionGetter_#(!GETTER_NAME.identifierRepresentation)# (#(?^)#const class GGS_#(!TYPE_NAME.identifierRepresentation)# & inObject#(
-  for formalArg in FORMAL_ARGUMENT_LIST do (IDX)
+class GGS_#(!return_type_identifier)# extensionGetter_#(!getter_name.identifierRepresentation)# (#(?^)#const class GGS_#(!type_name.identifierRepresentation)# & inObject#(
+  for formalArg in formal_argument_list do (idx)
     )#,\n#(!^
     if formalArg.mIsConstant then
-      )#const class GGS_#( !formalArg.mFormalArgumentType.identifierRepresentation )# & constinArgument#(!IDX.string
+      )#const class GGS_#( !formalArg.mFormalArgumentType.identifierRepresentation )# & constinArgument#(!idx.string
     else
-      )#class GGS_#( !formalArg.mFormalArgumentType.identifierRepresentation )# inArgument#(!IDX.string
+      )#class GGS_#( !formalArg.mFormalArgumentType.identifierRepresentation )# inArgument#(!idx.string
     end
   end
   )#,\n#(!^
@@ -388,17 +388,17 @@ class GGS_#(!RETURN_TYPE_IDENTIFIER)# extensionGetter_#(!GETTER_NAME.identifierR
 
 //--------------------------------------------------------------------------------------------------
 
-private func extensionGetterDeclaration (@string CLASS_NAME,
-                                         @string GETTER_NAME,
-                                         [@formalInputParameterForGeneration] FORMAL_ARGUMENT_LIST,
-                                         @unifiedTypeMapEntry RETURN_TYPE) -> @string {
+private func extensionGetterDeclaration (@string class_name,
+                                         @string getter_name,
+                                         [@formalInputParameterForGeneration] formal_argument_list,
+                                         @unifiedTypeMapEntry return_type) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
-//   Extension func @#(!CLASS_NAME)#.#(!GETTER_NAME)#
+//   Extension func @#(!class_name)#.#(!getter_name)#
 //--------------------------------------------------------------------------------------------------
 
-class GGS_#(!RETURN_TYPE.identifierRepresentation)# callExtensionGetter_#(!GETTER_NAME.identifierRepresentation)# (#(?^)#const cPtr_#(!CLASS_NAME.identifierRepresentation)# * inObject#(
-  for formalArg in FORMAL_ARGUMENT_LIST do
+class GGS_#(!return_type.identifierRepresentation)# callExtensionGetter_#(!getter_name.identifierRepresentation)# (#(?^)#const cPtr_#(!class_name.identifierRepresentation)# * inObject#(
+  for formalArg in formal_argument_list do
     )#,\n#(!^
     if formalArg.mIsConstant then
       )#const class GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# constin_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
@@ -414,22 +414,22 @@ class GGS_#(!RETURN_TYPE.identifierRepresentation)# callExtensionGetter_#(!GETTE
 
 //--------------------------------------------------------------------------------------------------
 
-private func extensionGetterImplementation (@string CLASS_NAME,
-                                            @string GETTER_NAME,
-                                            [@formalInputParameterForGeneration] FORMAL_ARGUMENT_LIST,
-                                            @string GETTER_IMPLEMENTATION,
-                                            @unifiedTypeMapEntry RETURN_TYPE) -> @string {
+private func extensionGetterImplementation (@string class_name,
+                                            @string getter_name,
+                                            [@formalInputParameterForGeneration] formal_argument_list,
+                                            @string getter_implementation,
+                                            @unifiedTypeMapEntry return_type) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
-//   Extension func @#(!CLASS_NAME)#.#(!GETTER_NAME)#
+//   Extension func @#(!class_name)#.#(!getter_name)#
 //--------------------------------------------------------------------------------------------------
 
-#(!GETTER_IMPLEMENTATION)#
+#(!getter_implementation)#
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_#(!RETURN_TYPE.identifierRepresentation)# callExtensionGetter_#(!GETTER_NAME.identifierRepresentation)# (#(?^)#const cPtr_#(!CLASS_NAME.identifierRepresentation)# * inObject#(
-  for formalArg in FORMAL_ARGUMENT_LIST do
+GGS_#(!return_type.identifierRepresentation)# callExtensionGetter_#(!getter_name.identifierRepresentation)# (#(?^)#const cPtr_#(!class_name.identifierRepresentation)# * inObject#(
+  for formalArg in formal_argument_list do
     )#,\n#(!^
     if formalArg.mIsConstant then
       )#const GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# in_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
@@ -439,10 +439,10 @@ GGS_#(!RETURN_TYPE.identifierRepresentation)# callExtensionGetter_#(!GETTER_NAME
   end
   )#,\n#(!^)#Compiler * inCompiler#(
   )#\n#(!^)#COMMA_LOCATION_ARGS) {
-  GGS_#(!RETURN_TYPE.identifierRepresentation)# result ;
+  GGS_#(!return_type.identifierRepresentation)# result ;
   if (nullptr != inObject) {
-    result = inObject->getter_#(!GETTER_NAME.identifierRepresentation)# (#(
-  for formalArg in FORMAL_ARGUMENT_LIST do
+    result = inObject->getter_#(!getter_name.identifierRepresentation)# (#(
+  for formalArg in formal_argument_list do
     )#in_#(!formalArg.mFormalArgumentName.string.identifierRepresentation)#, #(
   end
   )#inCompiler COMMA_THERE) ;
@@ -455,15 +455,15 @@ GGS_#(!RETURN_TYPE.identifierRepresentation)# callExtensionGetter_#(!GETTER_NAME
 
 //--------------------------------------------------------------------------------------------------
 
-private func extensionGetterAsFunctionImplementation (@string TYPE_NAME,
-                                                      @string GETTER_NAME,
-                                                      @string FUNCTION_IMPLEMENTATION) -> @string {
+private func extensionGetterAsFunctionImplementation (@string type_name,
+                                                      @string getter_name,
+                                                      @string function_implementation) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
-//  Extension Getter @#(!TYPE_NAME)#.#(!GETTER_NAME)#
+//  Extension Getter @#(!type_name)#.#(!getter_name)#
 //--------------------------------------------------------------------------------------------------
 
-#(!FUNCTION_IMPLEMENTATION)#
+#(!function_implementation)#
 
 """
 }

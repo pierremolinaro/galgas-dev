@@ -298,16 +298,16 @@ override proc @extensionSetterForGeneration.appendSpecificImplementation (
 
 //--------------------------------------------------------------------------------------------------
 
-private func extensionSetterAsFunctionDeclaration (@string TYPE_NAME,
-                                                   @string MODIFIER_NAME,
-                                                   [@formalParameterForGeneration] FORMAL_ARGUMENT_LIST) -> @string {
+private func extensionSetterAsFunctionDeclaration (@string type_name,
+                                                   @string modifier_name,
+                                                   [@formalParameterForGeneration] formal_argument_list) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
-//   Extension mutating proc @#(!TYPE_NAME)#.#(!MODIFIER_NAME)#
+//   Extension mutating proc @#(!type_name)#.#(!modifier_name)#
 //--------------------------------------------------------------------------------------------------
 
-void extensionSetter_#(!MODIFIER_NAME.identifierRepresentation)# (#(?^)#class GGS_#(!TYPE_NAME.identifierRepresentation)# & ioObject#(
-  for formalArg in FORMAL_ARGUMENT_LIST do
+void extensionSetter_#(!modifier_name.identifierRepresentation)# (#(?^)#class GGS_#(!type_name.identifierRepresentation)# & ioObject#(
+  for formalArg in formal_argument_list do
     )#,\n#(!^
     if formalArg.mFormalArgumentPassingMode == .argumentConstantIn then
       )#const class GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# constin_#(!formalArg.mFormalArgumentName.string.identifierRepresentation

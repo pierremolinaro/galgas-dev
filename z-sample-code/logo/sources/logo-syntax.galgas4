@@ -87,15 +87,15 @@ syntax logo_syntax : logo_lexique {
     var @f64 x = 0.0
     var @f64 y = 0.0
     var @f64 angle = 0.0 // Angle en degrés
-    var @string SVG = ""
+    var @string svg = ""
     for i in instructions do
-      i.codeDisplay (!?pendown, !?x, !?y, !?angle, !?SVG)
+      i.codeDisplay (!?pendown, !?x, !?y, !?angle, !?svg)
     end
   //--- Output file
     let @string sourceFilePath = @string.stringWithSourceFilePath
     let @string code = svgGeneration (
       sourceFilePath.lastPathComponent,
-      SVG
+      svg
     )
     code.writeToFile (sourceFilePath.deletingPathExtension + ".svg")
   }

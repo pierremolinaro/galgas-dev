@@ -1,15 +1,15 @@
 //--------------------------------------------------------------------------------------------------
 
-func svgGeneration (@string TITLE,
-                    @string DRAWINGS) -> @string {
+func svgGeneration (@string title,
+                    @string drawings) -> @string {
   result = """
 <?xml version="1.0" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
 "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
 <svg width="100%" height="100%" version="1.1"
 xmlns="http://www.w3.org/2000/svg">
-<title>#(!TITLE)#</title>
-#(!DRAWINGS)#</svg>
+<title>#(!title)#</title>
+#(!drawings)#</svg>
 
 """
 }
@@ -99,12 +99,12 @@ override proc @forward.codeDisplay
   ?!@f64 ioX,
   ?!@f64 ioY,
   ?!@f64 ioAngle,
-  ?!@string SVG
+  ?!@string svg
 ) {
   let @f64 x = ioX + self.mLength.f64 () * ioAngle.cosDegree
   let @f64 y = ioY + self.mLength.f64 () * ioAngle.sinDegree
   if ioPenDown then
-    SVG += "<line x1=\"" + ioX + "\" y1=\"" + ioY + "\" x2=\"" + x + "\" y2=\""
+    svg += "<line x1=\"" + ioX + "\" y1=\"" + ioY + "\" x2=\"" + x + "\" y2=\""
         + y + "\" style=\"stroke:#1F56D2\" stroke-linecap=\"round\" />\n"
   end
   ioX = x

@@ -300,15 +300,15 @@ override proc @overridingExtensionMethodForGeneration.appendSpecificImplementati
 
 //--------------------------------------------------------------------------------------------------
 
-private func overridingExtensionMethodImplementation (@string CLASS_NAME,
-                                                      @string METHOD_NAME,
-                                                      @string METHOD_IMPLEMENTATION) -> @string {
+private func overridingExtensionMethodImplementation (@string class_name,
+                                                      @string method_name,
+                                                      @string method_implementation) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @#(!CLASS_NAME)#.#(!METHOD_NAME)#
+//   Overriding extension proc @#(!class_name)#.#(!method_name)#
 //--------------------------------------------------------------------------------------------------
 
-#(!METHOD_IMPLEMENTATION)#
+#(!method_implementation)#
 
 """
 }

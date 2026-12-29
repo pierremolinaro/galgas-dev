@@ -39,13 +39,24 @@ lexique projectComponentScanner {
 
   case $identifier$ !tokenString #errorMessage "an identifier"
 
-  rule isUnicodeLetter | '_' {
+  rule isLowerCaseUnicodeLetter | '_' {
     repeat
       enterCharacterIntoString (!?tokenString !*)
     while isUnicodeLetter | '_' | '0'->'9' :
     end
     send $identifier$
   }
+
+//  #errorMessage upperCase : "Upper case !!!"
+//
+//  rule isUpperCaseUnicodeLetter {
+//    repeat
+//     enterCharacterIntoString (!?tokenString !toLower (!*))
+//    while isUnicodeLetter | '_' | '0'->'9' :
+//    end
+//    warning upperCase
+//    send $identifier$
+//  }
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   //   INTEGER LITERAL

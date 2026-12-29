@@ -1,5 +1,5 @@
-grammar LL1_expression_grammar "LL1" #translatable {
-syntax LL1_expression_syntax
+grammar ll1_expression_grammar "LL1" #translatable {
+syntax ll1_expression_syntax
 
  <StartSymbol> ()
 

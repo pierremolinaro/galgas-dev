@@ -60,7 +60,7 @@ proc updateGalgasTargets (?absoluteBuildDir: let @string inAbsoluteBuildDirector
     macCodeSign = "".nowhere
   end
 //---------------------------------------------------------- MacOSDeployment
-  let MACOSX_DEPLOYMENT_TARGET = "27.0"
+  let macosx_deployment_target = "27.0"
 //---------------------------------------------------------- LIBPM path
   let @string libpmPath
   if inProjectSettings.libpmCustomPath.string != "" then
@@ -185,14 +185,14 @@ proc updateGalgasTargets (?absoluteBuildDir: let @string inAbsoluteBuildDirector
     else
       applicationBundleBase = "unknown.unknown"
     end
-    let InfoPlistContents = makefile_info_plist (
+    let infoplistcontents = makefile_info_plist (
       inTargetName,
       applicationBundleBase,
       versionString,
       inHandledExtensionSet,
-      MACOSX_DEPLOYMENT_TARGET
+      macosx_deployment_target
     )
-    InfoPlistContents.writeToFileWhenDifferentContents (dir +"/Info.plist", ?*)
+    infoplistcontents.writeToFileWhenDifferentContents (dir +"/Info.plist", ?*)
   //--- Build.command
     if not (dir + "/build.command").fileExists then
       let s = """
@@ -203,11 +203,11 @@ proc updateGalgasTargets (?absoluteBuildDir: let @string inAbsoluteBuildDirector
     end
 
     let d = dir + "/Base.lproj" ; d.makeDirectory ()
-    let InfoPlist_strings_path = dir + "/Base.lproj/InfoPlist.strings"
+    let infoplist_strings_path = dir + "/Base.lproj/InfoPlist.strings"
     let s2 = "/* Localized versions of Info.plist keys */\n"
-    s2.writeToFileWhenDifferentContents (InfoPlist_strings_path, ?*)
-    let Credits_rtf_path = dir + "/Base.lproj/Credits.rtf"
-    if not Credits_rtf_path.fileExists then
+    s2.writeToFileWhenDifferentContents (infoplist_strings_path, ?*)
+    let credits_rtf_path = dir + "/Base.lproj/Credits.rtf"
+    if not credits_rtf_path.fileExists then
       let s = """
       {\\rtf1\\mac\\ansicpg10000\\cocoartf824\\cocoasubrtf380
       {\\fonttbl\\f0\\fswiss\\fcharset77 Helvetica-Bold;}
@@ -217,7 +217,7 @@ proc updateGalgasTargets (?absoluteBuildDir: let @string inAbsoluteBuildDirector
       \\f0\\b\\fs24 \\cf0 GALGAS Cocoa Project\\
       }
       """
-      s.writeToFile (Credits_rtf_path)
+      s.writeToFile (credits_rtf_path)
     end
   //--- Enumerate icons files in "userResources" directory
     let userResourceDir = projectDirectory + "/xcode-project/userResources"
@@ -313,8 +313,8 @@ proc updateGalgasTargets (?absoluteBuildDir: let @string inAbsoluteBuildDirector
       "SWIFT_UPCOMING_FEATURE_REGION_BASED_ISOLATION = NO",
       "SWIFT_VERSION = 6.0"
     ]
-    if MACOSX_DEPLOYMENT_TARGET != "" then
-      xcodeSettingList ++= "MACOSX_DEPLOYMENT_TARGET = \"" + MACOSX_DEPLOYMENT_TARGET + "\""
+    if macosx_deployment_target != "" then
+      xcodeSettingList ++= "MACOSX_DEPLOYMENT_TARGET = \"" + macosx_deployment_target + "\""
     end
     !?xcodeProject.addSettingsToDefaultConfiguration (!settingList: xcodeSettingList)
   //--- Mach O target
@@ -854,7 +854,7 @@ sortedarray @sortedLexicalStyleArray : @sortedLexicalStyle { index < }
 
 //--------------------------------------------------------------------------------------------------
 
-private func swiftUILexicalStyles (@sortedLexicalStyleArray LEXICAL_STYLE_SORTED_ARRAY) -> @string {
+private func swiftUILexicalStyles (@sortedLexicalStyleArray lexical_style_sorted_array) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
 //   EDITOR SETTING VIEW
@@ -867,7 +867,7 @@ import SwiftUI
 fileprivate let PREFS_FontForSource = "FontForSource"
 fileprivate let PREFS_LineHeightForSource = "LineHeightForSource"
 fileprivate let PREFS_ColorForSource = "ColorForSource"
-#(for entry in LEXICAL_STYLE_SORTED_ARRAY do
+#(for entry in lexical_style_sorted_array do
 )#
 fileprivate let PREFS_ColorForSource_#(!entry.name)# = "ColorForSource-#(!entry.name)#"
 fileprivate let PREFS_BackColorForSource_#(!entry.name)# = "BackColorForSource-#(!entry.name)#"
@@ -897,7 +897,7 @@ struct EditorSettingView : View {
   @AppStorage(PREFS_ColorForSource)
   private var mDefaultColor : Color = .black
 
-#(for entry in LEXICAL_STYLE_SORTED_ARRAY do
+#(for entry in lexical_style_sorted_array do
 )#  @AppStorage(PREFS_ColorForSource_#(!entry.name)#)
   private var mColorFor_#(!entry.name)# : Color = .black
 
@@ -942,7 +942,7 @@ struct EditorSettingView : View {
           Toggle ("Italic", isOn: self.$mUnused).hidden () // Hidden, unused
         }
       }
-#(for entry in LEXICAL_STYLE_SORTED_ARRAY do
+#(for entry in lexical_style_sorted_array do
 )#      LabeledContent (#(!entry.comment.utf8RepresentationEscapingQuestionMark)#) {
         HStack {
           ColorPicker ("", selection: self.$mColorFor_#(!entry.name)#).labelsHidden ()
@@ -972,7 +972,7 @@ struct LexicalStyleSnapShot {
   fileprivate(set) var mFont = CustomFont (nsFont: NSFont.monospacedSystemFont (ofSize: 13.0, weight: .regular))
   fileprivate(set) var mLineHeight : Int = 12
   fileprivate(set) var mDefaultColor : Color = .black
-#(for entry in LEXICAL_STYLE_SORTED_ARRAY do
+#(for entry in lexical_style_sorted_array do
 )#  fileprivate var mColorFor_#(!entry.name)# : Color = .black
   fileprivate var mBackColorFor_#(!entry.name)# : Color = .white
   fileprivate var mBoldFor_#(!entry.name)# : Bool = false
@@ -1000,7 +1000,7 @@ struct LexicalStyleSnapShot {
     let boldItalicFont = fontManager.convert (boldFont, toHaveTrait: .italicFontMask)
     self.mAttributeArray.removeAll (keepingCapacity: true)
     var attributes = [NSAttributedString.Key : Any] ()
-#(for entry in LEXICAL_STYLE_SORTED_ARRAY do
+#(for entry in lexical_style_sorted_array do
 )#  //--- Attributes for #(!entry.name)#
     if self.mColorFor_#(!entry.name)# != self.mDefaultColor {
       attributes [.foregroundColor] = NSColor (self.mColorFor_#(!entry.name)#)
@@ -1054,7 +1054,7 @@ struct LexicalStyleSnapShot {
         didChange = true
       }
     }
-  #(for entry in LEXICAL_STYLE_SORTED_ARRAY do
+  #(for entry in lexical_style_sorted_array do
   )#  if let s = ud.string (forKey: PREFS_ColorForSource_#(!entry.name)#), let v = Color (rawValue: s) {
       if self.mColorFor_#(!entry.name)# != v {
         self.mColorFor_#(!entry.name)# = v
@@ -1116,7 +1116,7 @@ struct LexicalStyleSnapShot {
       let boldItalicFont = fontManager.convert (boldFont, toHaveTrait: .italicFontMask)
       self.mAttributeArray.removeAll (keepingCapacity: true)
       var attributes = [NSAttributedString.Key : Any] ()
-  #(for entry in LEXICAL_STYLE_SORTED_ARRAY do
+  #(for entry in lexical_style_sorted_array do
   )#  //--- Attributes for #(!entry.name)#
       if self.mColorFor_#(!entry.name)# != self.mDefaultColor {
         attributes [.foregroundColor] = NSColor (self.mColorFor_#(!entry.name)#)
@@ -1160,7 +1160,7 @@ struct LexicalStyleSnapShot {
 
 //--------------------------------------------------------------------------------------------------
 
-private func project_header (?@string VERSION_STRING) -> @string {
+private func project_header (?@string version_string) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
 //     Project common header file
@@ -1170,7 +1170,7 @@ private func project_header (?@string VERSION_STRING) -> @string {
 
 //--------------------------------------------------------------------------------------------------
 
-#define PROJECT_VERSION_STRING "#(!VERSION_STRING)#"
+#define PROJECT_VERSION_STRING "#(!version_string)#"
 
 //--------------------------------------------------------------------------------------------------
 
@@ -1179,11 +1179,11 @@ private func project_header (?@string VERSION_STRING) -> @string {
 
 //--------------------------------------------------------------------------------------------------
 
-private func makefile_info_plist (@string PROJECT_NAME,
-                                  @string APPLICATION_BUNDLE_BASE,
-                                  @string VERSION_STRING,
-                                  @stringset HANDLED_EXTENSION_SET,
-                                  @string MACOSX_DEPLOYMENT_TARGET) -> @string {
+private func makefile_info_plist (@string project_name,
+                                  @string application_bundle_base,
+                                  @string version_string,
+                                  @stringset handled_extension_set,
+                                  @string macosx_deployment_target) -> @string {
   result = """
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -1196,7 +1196,7 @@ private func makefile_info_plist (@string PROJECT_NAME,
  <key>CFBundleIconFile</key>
  <string>application_icns</string>
  <key>CFBundleIdentifier</key>
- <string>#(!APPLICATION_BUNDLE_BASE)#.#(!PROJECT_NAME)#</string>
+ <string>#(!application_bundle_base)#.#(!project_name)#</string>
  <key>CFBundleInfoDictionaryVersion</key>
  <string>6.0</string>
  <key>CFBundleName</key>
@@ -1204,16 +1204,16 @@ private func makefile_info_plist (@string PROJECT_NAME,
  <key>CFBundlePackageType</key>
  <string>APPL</string>
  <key>LSMinimumSystemVersion</key>
- <string>#(!MACOSX_DEPLOYMENT_TARGET)#</string>
+ <string>#(!macosx_deployment_target)#</string>
  <key>CFBundleShortVersionString</key>
- <string>#(!VERSION_STRING)#</string>
+ <string>#(!version_string)#</string>
  <key>NSMainNibFile</key>
  <string>MainMenu</string>
  <key>NSPrincipalClass</key>
  <string>NSApplication</string>
  <key>CFBundleDocumentTypes</key>
  <array>
-#(for key in HANDLED_EXTENSION_SET do
+#(for key in handled_extension_set do
 )#  <dict>
 			<key>CFBundleTypeIconFile</key>
 			<string>#(!key)#_icns</string>
@@ -1234,7 +1234,7 @@ private func makefile_info_plist (@string PROJECT_NAME,
  </array>
  <key>UTExportedTypeDeclarations</key>
  <array>
-#(for key in HANDLED_EXTENSION_SET do
+#(for key in handled_extension_set do
 )#  <dict>
     <key>UTTypeConformsTo</key>
     <array>
@@ -1266,38 +1266,38 @@ private func makefile_info_plist (@string PROJECT_NAME,
 
 //--------------------------------------------------------------------------------------------------
 
-private func json_file_list (@stringset HAND_CODED_SOURCE_DIR_SET,
-                             [@string] HAND_CODED_SOURCE_FILE_LIST,
-                             [@string] MAKEFILE_FILE_LIST,
-                             [@string] TOOL_LINK_LIST,
-                             @string LIBPM_DIRECTORY_PATH,
-                             @string RELATIVE_BUILD_DIR) -> @string {
+private func json_file_list (@stringset hand_coded_source_dir_set,
+                             [@string] hand_coded_source_file_list,
+                             [@string] makefile_file_list,
+                             [@string] tool_link_list,
+                             @string libpm_directory_path,
+                             @string relative_build_dir) -> @string {
   result = """
-{ "LIBPM_DIRECTORY_PATH" : "#(!LIBPM_DIRECTORY_PATH)#",
+{ "LIBPM_DIRECTORY_PATH" : "#(!libpm_directory_path)#",
   "SOURCES_DIR" : [
-     "../#(!RELATIVE_BUILD_DIR)#/output",
-     "../#(!RELATIVE_BUILD_DIR)#/user-headers",
-     "#(!LIBPM_DIRECTORY_PATH)#/bdd",
-     "#(!LIBPM_DIRECTORY_PATH)#/big-integers",
-     "#(!LIBPM_DIRECTORY_PATH)#/command_line_interface",
-     "#(!LIBPM_DIRECTORY_PATH)#/files",
-     "#(!LIBPM_DIRECTORY_PATH)#/galgas",
-     "#(!LIBPM_DIRECTORY_PATH)#/generic-arraies",
-     "#(!LIBPM_DIRECTORY_PATH)#/streams",
-     "#(!LIBPM_DIRECTORY_PATH)#/strings",
-     "#(!LIBPM_DIRECTORY_PATH)#/time",
-     "#(!LIBPM_DIRECTORY_PATH)#/utilities"#(
-for  key  in  HAND_CODED_SOURCE_DIR_SET  do
+     "../#(!relative_build_dir)#/output",
+     "../#(!relative_build_dir)#/user-headers",
+     "#(!libpm_directory_path)#/bdd",
+     "#(!libpm_directory_path)#/big-integers",
+     "#(!libpm_directory_path)#/command_line_interface",
+     "#(!libpm_directory_path)#/files",
+     "#(!libpm_directory_path)#/galgas",
+     "#(!libpm_directory_path)#/generic-arraies",
+     "#(!libpm_directory_path)#/streams",
+     "#(!libpm_directory_path)#/strings",
+     "#(!libpm_directory_path)#/time",
+     "#(!libpm_directory_path)#/utilities"#(
+for  key  in  hand_coded_source_dir_set  do
     )#,\n         "#(!key)#"#(
 end
 )#
   ],
   "SOURCES" : [
 #(
-for  mValue in MAKEFILE_FILE_LIST  do
+for  mValue in makefile_file_list  do
     )#    "#(!mValue)#",\n#(
 end
-for  mValue in HAND_CODED_SOURCE_FILE_LIST  do
+for  mValue in hand_coded_source_file_list  do
     )#    "#(!mValue)#",\n#(
 end
 )#    "AbstractCommandLineOption.cpp",
@@ -1403,7 +1403,7 @@ end
     "GGS_u64.cpp"
   ],
   "USER_LINK_OPTIONS" : [#(
-for mValue in TOOL_LINK_LIST
+for mValue in tool_link_list
     do)#\n    "#(!mValue)#"#(
     between  )#,#(
 end)#
