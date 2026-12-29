@@ -7567,7 +7567,7 @@ class GGS_literalU_31__36_ExpressionForGeneration : public GGS_semanticExpressio
   public: GGS_literalU_31__36_ExpressionForGeneration (const class cPtr_literalU_31__36_ExpressionForGeneration * inSourcePtr) ;
 
 //--------------------------------- Property access
-  public: class GGS_u_31__36_ readProperty_mValue (void) const ;
+  public: class GGS_U_31__36_ readProperty_mValue (void) const ;
 
 
 
@@ -7576,7 +7576,7 @@ class GGS_literalU_31__36_ExpressionForGeneration : public GGS_semanticExpressio
 //--------------------------------- Initializers
   public: static GGS_literalU_31__36_ExpressionForGeneration init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
                                                                                const class GGS_location & inOperand1,
-                                                                               const class GGS_u_31__36_ & inOperand2,
+                                                                               const class GGS_U_31__36_ & inOperand2,
                                                                                Compiler * inCompiler
                                                                                COMMA_LOCATION_ARGS) ;
 
@@ -7606,7 +7606,7 @@ class cPtr_literalU_31__36_ExpressionForGeneration : public cPtr_semanticExpress
 //--------------------------------- Initializers
   public: void literalU_31__36_ExpressionForGeneration_init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
                                                                          const class GGS_location & inOperand1,
-                                                                         const class GGS_u_31__36_ & inOperand2,
+                                                                         const class GGS_U_31__36_ & inOperand2,
                                                                          Compiler * inCompiler) ;
 
 
@@ -7620,7 +7620,7 @@ class cPtr_literalU_31__36_ExpressionForGeneration : public cPtr_semanticExpress
 
 
 //--- Properties
-  public: GGS_u_31__36_ mProperty_mValue ;
+  public: GGS_U_31__36_ mProperty_mValue ;
 
 
 //--- Default constructor
@@ -7629,7 +7629,7 @@ class cPtr_literalU_31__36_ExpressionForGeneration : public cPtr_semanticExpress
 //--- Constructor
   public: cPtr_literalU_31__36_ExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
                                                         const GGS_location & in_mLocation,
-                                                        const GGS_u_31__36_ & in_mValue,
+                                                        const GGS_U_31__36_ & in_mValue,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) ;
 

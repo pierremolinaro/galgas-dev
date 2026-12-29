@@ -107,7 +107,7 @@ final class @DataTypeDeclarationAST : @semanticDeclarationAST {
     enterModifierWithInputArgument (
       !?setterMap,
       !?ioTypeMap,
-      !argTypeName: "u16",
+      !argTypeName: "U16",
       !argName: "inValue",
       !setterName: "appendU16BE",
       !compilerArg:true
@@ -115,7 +115,7 @@ final class @DataTypeDeclarationAST : @semanticDeclarationAST {
     enterModifierWithInputArgument (
       !?setterMap,
       !?ioTypeMap,
-      !argTypeName: "u16",
+      !argTypeName: "U16",
       !argName: "inValue",
       !setterName: "appendU16LE",
       !compilerArg:true

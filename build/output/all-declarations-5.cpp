@@ -14998,7 +14998,7 @@ GGS_semanticExpressionForGeneration () {
 GGS_literalU_31__36_ExpressionForGeneration GGS_literalU_31__36_ExpressionForGeneration::
 init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
                   const GGS_location & in_mLocation,
-                  const GGS_u_31__36_ & in_mValue,
+                  const GGS_U_31__36_ & in_mValue,
                   Compiler * inCompiler
                   COMMA_LOCATION_ARGS) {
   cPtr_literalU_31__36_ExpressionForGeneration * object = nullptr ;
@@ -15014,7 +15014,7 @@ init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
 void cPtr_literalU_31__36_ExpressionForGeneration::
 literalU_31__36_ExpressionForGeneration_init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
                                                           const GGS_location & in_mLocation,
-                                                          const GGS_u_31__36_ & in_mValue,
+                                                          const GGS_U_31__36_ & in_mValue,
                                                           Compiler * /* inCompiler */) {
   mProperty_mResultType = in_mResultType ;
   mProperty_mLocation = in_mLocation ;
@@ -15029,9 +15029,9 @@ GGS_semanticExpressionForGeneration (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_31__36_ GGS_literalU_31__36_ExpressionForGeneration::readProperty_mValue (void) const {
+GGS_U_31__36_ GGS_literalU_31__36_ExpressionForGeneration::readProperty_mValue (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_u_31__36_ () ;
+    return GGS_U_31__36_ () ;
   }else{
     cPtr_literalU_31__36_ExpressionForGeneration * p = (cPtr_literalU_31__36_ExpressionForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_literalU_31__36_ExpressionForGeneration) ;
@@ -15052,7 +15052,7 @@ mProperty_mValue () {
 
 cPtr_literalU_31__36_ExpressionForGeneration::cPtr_literalU_31__36_ExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
                                                                                             const GGS_location & in_mLocation,
-                                                                                            const GGS_u_31__36_ & in_mValue,
+                                                                                            const GGS_U_31__36_ & in_mValue,
                                                                                             Compiler * inCompiler
                                                                                             COMMA_LOCATION_ARGS) :
 cPtr_semanticExpressionForGeneration (in_mResultType, in_mLocation, inCompiler COMMA_THERE),

@@ -4,11 +4,11 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-private let @lstring u16_type_name = "u16".nowhere
+private let @lstring u16_type_name = "U16".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
-final class @u16TypeDeclarationAST : @semanticDeclarationAST {
+final class @U16TypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -60,7 +60,7 @@ final class @u16TypeDeclarationAST : @semanticDeclarationAST {
       !?classFunctionMap,
       !?ioTypeMap,
       !name: "max",
-      !resultTypeName: "u16",
+      !resultTypeName: "U16",
       !hasLexiqueArg:false
     )
   //--- Features
@@ -113,21 +113,21 @@ final class @u16TypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"lsbIndex",
-      !returnedTypeName:"u16",
+      !returnedTypeName: "U16",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"significantBitCount",
-      !returnedTypeName:"u16",
+      !returnedTypeName: "U16",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"oneBitCount",
-      !returnedTypeName:"u16",
+      !returnedTypeName: "U16",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
@@ -154,28 +154,28 @@ final class @u16TypeDeclarationAST : @semanticDeclarationAST {
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
-      !getterName:"canAdd", "u16", "inOperand",
+      !getterName:"canAdd", "U16", "inOperand",
       !returnedTypeName:"bool",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
-      !getterName:"canSubstract", "u16", "inOperand",
+      !getterName:"canSubstract", "U16", "inOperand",
       !returnedTypeName:"bool",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
-      !getterName:"canMultiply", "u16", "inOperand",
+      !getterName:"canMultiply", "U16", "inOperand",
       !returnedTypeName:"bool",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
-      !getterName:"canDivide", "u16", "inOperand",
+      !getterName:"canDivide", "U16", "inOperand",
       !returnedTypeName:"bool",
       !hasCompilerArgument:false
     )
@@ -285,10 +285,10 @@ final class @u16TypeDeclarationAST : @semanticDeclarationAST {
 private func u16CppDeclarationString () -> @string {
     result = """
 //--------------------------------------------------------------------------------------------------
-//  @u16 type
+//  U16 type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_u_31__36_ final {
+class GGS_U_31__36_ final {
 //--------------------------------- Private data members
   private: bool mIsValid ;
   private: uint16_t mU16 ;
@@ -299,11 +299,11 @@ class GGS_u_31__36_ final {
   public: inline uint16_t u16 (void) const { return mU16 ; }
 
 //--------------------------------- Default constructor
-  public: GGS_u_31__36_ (void) ;
+  public: GGS_U_31__36_ (void) ;
 
 //--------------------------------- Native constructor
-  public: GGS_u_31__36_ (const uint16_t inValue) ;
-  public: GGS_u_31__36_ (const bool inValid, const uint16_t inValue) ;
+  public: GGS_U_31__36_ (const uint16_t inValue) ;
+  public: GGS_U_31__36_ (const bool inValid, const uint16_t inValue) ;
 
 """
   }

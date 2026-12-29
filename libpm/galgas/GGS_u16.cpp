@@ -18,21 +18,21 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_31__36_::GGS_u_31__36_ (void) :
+GGS_U_31__36_::GGS_U_31__36_ (void) :
 mIsValid (false),
 mU16 (0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_31__36_::GGS_u_31__36_ (const uint16_t inValue) :
+GGS_U_31__36_::GGS_U_31__36_ (const uint16_t inValue) :
 mIsValid (true),
 mU16 (inValue) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_31__36_::GGS_u_31__36_ (const bool inValid, const uint16_t inValue) :
+GGS_U_31__36_::GGS_U_31__36_ (const bool inValid, const uint16_t inValue) :
 mIsValid (inValid),
 mU16 (inValue) {
 }
@@ -51,8 +51,8 @@ mU16 (inValue) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_31__36_ GGS_u_31__36_::class_func_max (UNUSED_LOCATION_ARGS) {
-  return GGS_u_31__36_ (UINT16_MAX) ;
+GGS_U_31__36_ GGS_U_31__36_::class_func_max (UNUSED_LOCATION_ARGS) {
+  return GGS_U_31__36_ (UINT16_MAX) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -67,50 +67,50 @@ GGS_u_31__36_ GGS_u_31__36_::class_func_max (UNUSED_LOCATION_ARGS) {
 //
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_31__36_ GGS_u_31__36_::operator_and (const GGS_u_31__36_ & inOperand
+GGS_U_31__36_ GGS_U_31__36_::operator_and (const GGS_U_31__36_ & inOperand
                                            COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_u_31__36_ result ;
+  GGS_U_31__36_ result ;
   if (isValid () && inOperand.isValid ()) {
-    result = GGS_u_31__36_ (mU16 & inOperand.mU16) ;
+    result = GGS_U_31__36_ (mU16 & inOperand.mU16) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_31__36_ GGS_u_31__36_::operator_or (const GGS_u_31__36_ & inOperand
+GGS_U_31__36_ GGS_U_31__36_::operator_or (const GGS_U_31__36_ & inOperand
                                           COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_u_31__36_ result ;
+  GGS_U_31__36_ result ;
   if (isValid () && inOperand.isValid ()) {
-    result = GGS_u_31__36_ (mU16 | inOperand.mU16) ;
+    result = GGS_U_31__36_ (mU16 | inOperand.mU16) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_31__36_ GGS_u_31__36_::operator_xor (const GGS_u_31__36_ & inOperand
+GGS_U_31__36_ GGS_U_31__36_::operator_xor (const GGS_U_31__36_ & inOperand
                                            COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_u_31__36_ result ;
+  GGS_U_31__36_ result ;
   if (isValid () && inOperand.isValid ()) {
-    result = GGS_u_31__36_ (mU16 ^ inOperand.mU16) ;
+    result = GGS_U_31__36_ (mU16 ^ inOperand.mU16) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_31__36_ GGS_u_31__36_::operator_tilde (UNUSED_LOCATION_ARGS) const {
-  GGS_u_31__36_ result ;
+GGS_U_31__36_ GGS_U_31__36_::operator_tilde (UNUSED_LOCATION_ARGS) const {
+  GGS_U_31__36_ result ;
   if (isValid ()) {
-    result = GGS_u_31__36_ (uint16_t (~ mU16)) ;
+    result = GGS_U_31__36_ (uint16_t (~ mU16)) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_u_31__36_::objectCompare (const GGS_u_31__36_ & inOperand) const {
+ComparisonResult GGS_U_31__36_::objectCompare (const GGS_U_31__36_ & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {
     if (mU16 < inOperand.mU16) {
@@ -132,7 +132,7 @@ ComparisonResult GGS_u_31__36_::objectCompare (const GGS_u_31__36_ & inOperand) 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_s_33__32_ GGS_u_31__36_::getter_s_33__32_ (Compiler *
+GGS_s_33__32_ GGS_U_31__36_::getter_s_33__32_ (Compiler *
                                                COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_s_33__32_ result ;
   if (isValid ()) {
@@ -143,7 +143,7 @@ GGS_s_33__32_ GGS_u_31__36_::getter_s_33__32_ (Compiler *
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_s_36__34_ GGS_u_31__36_::getter_s_36__34_ (UNUSED_LOCATION_ARGS) const {
+GGS_s_36__34_ GGS_U_31__36_::getter_s_36__34_ (UNUSED_LOCATION_ARGS) const {
   GGS_s_36__34_ result ;
   if (isValid ()) {
     result = GGS_s_36__34_ (int64_t (mU16)) ;
@@ -153,7 +153,7 @@ GGS_s_36__34_ GGS_u_31__36_::getter_s_36__34_ (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_36__34_ GGS_u_31__36_::getter_u_36__34_ (UNUSED_LOCATION_ARGS) const {
+GGS_u_36__34_ GGS_U_31__36_::getter_u_36__34_ (UNUSED_LOCATION_ARGS) const {
   GGS_u_36__34_ result ;
   if (isValid ()) {
     result = GGS_u_36__34_ (mU16) ;
@@ -163,7 +163,7 @@ GGS_u_36__34_ GGS_u_31__36_::getter_u_36__34_ (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_f_36__34_ GGS_u_31__36_::getter_f_36__34_ (UNUSED_LOCATION_ARGS) const {
+GGS_f_36__34_ GGS_U_31__36_::getter_f_36__34_ (UNUSED_LOCATION_ARGS) const {
   GGS_f_36__34_ result ;
   if (isValid ()) {
     result = GGS_f_36__34_ (double (mU16)) ;
@@ -173,7 +173,7 @@ GGS_f_36__34_ GGS_u_31__36_::getter_f_36__34_ (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bigint GGS_u_31__36_::getter_bigint (UNUSED_LOCATION_ARGS) const {
+GGS_bigint GGS_U_31__36_::getter_bigint (UNUSED_LOCATION_ARGS) const {
   GGS_bigint result ;
   if (isValid ()) {
     result = GGS_bigint (BigSigned (true, mU16)) ;
@@ -183,7 +183,7 @@ GGS_bigint GGS_u_31__36_::getter_bigint (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_u_31__36_::getter_string (UNUSED_LOCATION_ARGS) const {
+GGS_string GGS_U_31__36_::getter_string (UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   if (isValid ()) {
     String s ;
@@ -195,7 +195,7 @@ GGS_string GGS_u_31__36_::getter_string (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_u_31__36_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_string GGS_U_31__36_::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (isValid ()) {
     s.appendUnsigned (mU16) ;
@@ -207,7 +207,7 @@ GGS_string GGS_u_31__36_::getter_description (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_u_31__36_::getter_hexString (UNUSED_LOCATION_ARGS) const {
+GGS_string GGS_U_31__36_::getter_hexString (UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   if (isValid ()) {
     String s ;
@@ -220,7 +220,7 @@ GGS_string GGS_u_31__36_::getter_hexString (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_u_31__36_::getter_xString (UNUSED_LOCATION_ARGS) const {
+GGS_string GGS_U_31__36_::getter_xString (UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   if (isValid ()) {
     String s ;
@@ -232,8 +232,8 @@ GGS_string GGS_u_31__36_::getter_xString (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_31__36_ GGS_u_31__36_::getter_significantBitCount (UNUSED_LOCATION_ARGS) const {
-  GGS_u_31__36_ result ;
+GGS_U_31__36_ GGS_U_31__36_::getter_significantBitCount (UNUSED_LOCATION_ARGS) const {
+  GGS_U_31__36_ result ;
   if (isValid ()) {
     uint16_t v = mU16 ;
     uint16_t idx = 0 ;
@@ -241,15 +241,15 @@ GGS_u_31__36_ GGS_u_31__36_::getter_significantBitCount (UNUSED_LOCATION_ARGS) c
       idx += 1 ;
       v >>= 1 ;
     }
-    result = GGS_u_31__36_ (idx) ;
+    result = GGS_U_31__36_ (idx) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_31__36_ GGS_u_31__36_::getter_oneBitCount (UNUSED_LOCATION_ARGS) const {
-  GGS_u_31__36_ result ;
+GGS_U_31__36_ GGS_U_31__36_::getter_oneBitCount (UNUSED_LOCATION_ARGS) const {
+  GGS_U_31__36_ result ;
   if (isValid ()) {
     uint16_t v = mU16 ;
     uint16_t idx = 0 ;
@@ -257,16 +257,16 @@ GGS_u_31__36_ GGS_u_31__36_::getter_oneBitCount (UNUSED_LOCATION_ARGS) const {
       idx += v & 1 ;
       v >>= 1 ;
     }
-    result = GGS_u_31__36_ (idx) ;
+    result = GGS_U_31__36_ (idx) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_31__36_ GGS_u_31__36_::getter_lsbIndex (Compiler * inCompiler
+GGS_U_31__36_ GGS_U_31__36_::getter_lsbIndex (Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) const {
-  GGS_u_31__36_ result ;
+  GGS_U_31__36_ result ;
   if (isValid ()) {
     uint16_t v = mU16 ;
     if (v == 0) {
@@ -277,7 +277,7 @@ GGS_u_31__36_ GGS_u_31__36_::getter_lsbIndex (Compiler * inCompiler
         idx += 1 ;
         v >>= 1 ;
       }
-      result = GGS_u_31__36_ (idx) ;
+      result = GGS_U_31__36_ (idx) ;
     }
   }
   return result ;
@@ -291,17 +291,17 @@ GGS_u_31__36_ GGS_u_31__36_::getter_lsbIndex (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_31__36_ GGS_u_31__36_::add_operation (const GGS_u_31__36_ & inOperand,
+GGS_U_31__36_ GGS_U_31__36_::add_operation (const GGS_U_31__36_ & inOperand,
                                             Compiler * inCompiler
                                             COMMA_LOCATION_ARGS) const {
-  GGS_u_31__36_ result ;
+  GGS_U_31__36_ result ;
   if (isValid () && inOperand.isValid ()) {
     uint16_t r ;
     const bool ovf = __builtin_add_overflow (mU16, inOperand.mU16, &r) ;
     if (ovf) {
       inCompiler->onTheFlyRunTimeError ("@u16 + operation overflow" COMMA_THERE) ;
     }else{
-      result = GGS_u_31__36_ (r) ;
+      result = GGS_U_31__36_ (r) ;
     }
   }
   return result ;
@@ -309,7 +309,7 @@ GGS_u_31__36_ GGS_u_31__36_::add_operation (const GGS_u_31__36_ & inOperand,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_u_31__36_::getter_canAdd (const GGS_u_31__36_ & inOperand
+GGS_bool GGS_U_31__36_::getter_canAdd (const GGS_U_31__36_ & inOperand
                                        COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_bool result ;
   if (isValid () && inOperand.isValid ()) {
@@ -322,7 +322,7 @@ GGS_bool GGS_u_31__36_::getter_canAdd (const GGS_u_31__36_ & inOperand
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_u_31__36_::plusAssignOperation (const GGS_u_31__36_ inOperand,
+void GGS_U_31__36_::plusAssignOperation (const GGS_U_31__36_ inOperand,
                                          Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) {
   if (isValid () && inOperand.isValid ()) {
@@ -336,7 +336,7 @@ void GGS_u_31__36_::plusAssignOperation (const GGS_u_31__36_ inOperand,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_u_31__36_::minusAssignOperation (const GGS_u_31__36_ inOperand,
+void GGS_U_31__36_::minusAssignOperation (const GGS_U_31__36_ inOperand,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) {
   if (isValid () && inOperand.isValid ()) {
@@ -351,7 +351,7 @@ void GGS_u_31__36_::minusAssignOperation (const GGS_u_31__36_ inOperand,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_u_31__36_::mulAssignOperation (const GGS_u_31__36_ inOperand,
+void GGS_U_31__36_::mulAssignOperation (const GGS_U_31__36_ inOperand,
                                         Compiler * inCompiler
                                         COMMA_LOCATION_ARGS) {
   if (isValid () && inOperand.isValid ()) {
@@ -365,7 +365,7 @@ void GGS_u_31__36_::mulAssignOperation (const GGS_u_31__36_ inOperand,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_u_31__36_::divAssignOperation (const GGS_u_31__36_ inOperand,
+void GGS_U_31__36_::divAssignOperation (const GGS_U_31__36_ inOperand,
                                         Compiler * inCompiler
                                         COMMA_LOCATION_ARGS) {
   if (isValid () && inOperand.isValid ()) {
@@ -380,27 +380,27 @@ void GGS_u_31__36_::divAssignOperation (const GGS_u_31__36_ inOperand,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_31__36_ GGS_u_31__36_::wrapping_add_operation (const GGS_u_31__36_ & inOperand) const {
-  GGS_u_31__36_ result ;
+GGS_U_31__36_ GGS_U_31__36_::wrapping_add_operation (const GGS_U_31__36_ & inOperand) const {
+  GGS_U_31__36_ result ;
   if (isValid () && inOperand.isValid ()) {
-    result = GGS_u_31__36_ (mU16 + inOperand.mU16) ;
+    result = GGS_U_31__36_ (mU16 + inOperand.mU16) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_31__36_ GGS_u_31__36_::subtract_operation (const GGS_u_31__36_ & inOperand,
+GGS_U_31__36_ GGS_U_31__36_::subtract_operation (const GGS_U_31__36_ & inOperand,
                                                  Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) const {
-  GGS_u_31__36_ result ;
+  GGS_U_31__36_ result ;
   if (isValid () && inOperand.isValid ()) {
     const uint16_t r = mU16 - inOperand.mU16 ;
     const bool ovf = mU16 < inOperand.mU16 ;
     if (ovf) {
       inCompiler->onTheFlyRunTimeError ("@u16 - operation overflow" COMMA_THERE) ;
     }else{
-      result = GGS_u_31__36_ (r) ;
+      result = GGS_U_31__36_ (r) ;
     }
   }
   return result ;
@@ -408,7 +408,7 @@ GGS_u_31__36_ GGS_u_31__36_::subtract_operation (const GGS_u_31__36_ & inOperand
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_u_31__36_::getter_canSubstract (const GGS_u_31__36_ & inOperand
+GGS_bool GGS_U_31__36_::getter_canSubstract (const GGS_U_31__36_ & inOperand
                                              COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_bool result ;
   if (isValid () && inOperand.isValid ()) {
@@ -419,37 +419,37 @@ GGS_bool GGS_u_31__36_::getter_canSubstract (const GGS_u_31__36_ & inOperand
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_31__36_ GGS_u_31__36_::wrapping_subtract_operation (const GGS_u_31__36_ & inOperand2) const {
-  GGS_u_31__36_ result ;
+GGS_U_31__36_ GGS_U_31__36_::wrapping_subtract_operation (const GGS_U_31__36_ & inOperand2) const {
+  GGS_U_31__36_ result ;
   if (isValid () && inOperand2.isValid ()) {
-    result = GGS_u_31__36_ (mU16 - inOperand2.mU16) ;
+    result = GGS_U_31__36_ (mU16 - inOperand2.mU16) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_31__36_ GGS_u_31__36_::wrapping_multiply_operation (const GGS_u_31__36_ & inOperand2) const {
-  GGS_u_31__36_ result ;
+GGS_U_31__36_ GGS_U_31__36_::wrapping_multiply_operation (const GGS_U_31__36_ & inOperand2) const {
+  GGS_U_31__36_ result ;
   if (isValid () && inOperand2.isValid ()) {
-    result = GGS_u_31__36_ (mU16 * inOperand2.mU16) ;
+    result = GGS_U_31__36_ (mU16 * inOperand2.mU16) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_31__36_ GGS_u_31__36_::multiply_operation (const GGS_u_31__36_ & inOperand,
+GGS_U_31__36_ GGS_U_31__36_::multiply_operation (const GGS_U_31__36_ & inOperand,
                                                  Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) const {
-  GGS_u_31__36_ result ;
+  GGS_U_31__36_ result ;
   if (isValid () && inOperand.isValid ()) {
     uint16_t r ;
     const bool ovf = __builtin_mul_overflow (mU16, inOperand.mU16, &r) ;
     if (ovf) {
       inCompiler->onTheFlyRunTimeError ("@u16 * operation overflow" COMMA_THERE) ;
     }else{
-      result = GGS_u_31__36_ (r) ;
+      result = GGS_U_31__36_ (r) ;
     }
   }
   return result ;
@@ -457,7 +457,7 @@ GGS_u_31__36_ GGS_u_31__36_::multiply_operation (const GGS_u_31__36_ & inOperand
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_u_31__36_::getter_canMultiply (const GGS_u_31__36_ & inOperand
+GGS_bool GGS_U_31__36_::getter_canMultiply (const GGS_U_31__36_ & inOperand
                                             COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_bool result ;
   if (isValid () && inOperand.isValid ()) {
@@ -470,15 +470,15 @@ GGS_bool GGS_u_31__36_::getter_canMultiply (const GGS_u_31__36_ & inOperand
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_31__36_ GGS_u_31__36_::divide_operation (const GGS_u_31__36_ & inOperand,
+GGS_U_31__36_ GGS_U_31__36_::divide_operation (const GGS_U_31__36_ & inOperand,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const {
-  GGS_u_31__36_ result ;
+  GGS_U_31__36_ result ;
   if (isValid () && inOperand.isValid ()) {
     if (inOperand.mU16 == 0) {
       inCompiler->onTheFlyRunTimeError ("@u16 divide by zero" COMMA_THERE) ;
     }else{
-      result = GGS_u_31__36_ (mU16 / inOperand.mU16) ;
+      result = GGS_U_31__36_ (mU16 / inOperand.mU16) ;
     }
   }
   return result ;
@@ -486,7 +486,7 @@ GGS_u_31__36_ GGS_u_31__36_::divide_operation (const GGS_u_31__36_ & inOperand,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_u_31__36_::getter_canDivide (const GGS_u_31__36_ & inOperand
+GGS_bool GGS_U_31__36_::getter_canDivide (const GGS_U_31__36_ & inOperand
                                           COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_bool result ;
   if (isValid () && inOperand.isValid ()) {
@@ -497,25 +497,25 @@ GGS_bool GGS_u_31__36_::getter_canDivide (const GGS_u_31__36_ & inOperand
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_31__36_ GGS_u_31__36_::wrapping_divide_operation (const GGS_u_31__36_ & inOperand) const {
-  GGS_u_31__36_ result ;
+GGS_U_31__36_ GGS_U_31__36_::wrapping_divide_operation (const GGS_U_31__36_ & inOperand) const {
+  GGS_U_31__36_ result ;
   if (isValid () && inOperand.isValid ()) {
-    result = GGS_u_31__36_ ((inOperand.mU16 == 0) ? 0 : (mU16 / inOperand.mU16)) ;
+    result = GGS_U_31__36_ ((inOperand.mU16 == 0) ? 0 : (mU16 / inOperand.mU16)) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_31__36_ GGS_u_31__36_::modulo_operation (const GGS_u_31__36_ & inOperand,
+GGS_U_31__36_ GGS_U_31__36_::modulo_operation (const GGS_U_31__36_ & inOperand,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const {
-  GGS_u_31__36_ result ;
+  GGS_U_31__36_ result ;
   if (isValid () && inOperand.isValid ()) {
     if (inOperand.mU16 == 0) {
       inCompiler->onTheFlyRunTimeError ("@u16 divide by zero in modulo operation" COMMA_THERE) ;
     }else{
-      result = GGS_u_31__36_ (mU16 % inOperand.mU16) ;
+      result = GGS_U_31__36_ (mU16 % inOperand.mU16) ;
     }
   }
   return result ;
@@ -523,27 +523,27 @@ GGS_u_31__36_ GGS_u_31__36_::modulo_operation (const GGS_u_31__36_ & inOperand,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_31__36_ GGS_u_31__36_::left_shift_operation (const GGS_u_33__32_ inOperand,
+GGS_U_31__36_ GGS_U_31__36_::left_shift_operation (const GGS_u_33__32_ inOperand,
                                                    class Compiler * /* inCompiler*/
                                                    COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_u_31__36_ result ;
+  GGS_U_31__36_ result ;
   if (isValid () && inOperand.isValid ()) {
-    result = GGS_u_31__36_ (uint16_t (mU16 << (inOperand.u32 () & 15))) ;
+    result = GGS_U_31__36_ (uint16_t (mU16 << (inOperand.u32 () & 15))) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_31__36_ GGS_u_31__36_::left_shift_operation (const GGS_bigint inShiftOperand,
+GGS_U_31__36_ GGS_U_31__36_::left_shift_operation (const GGS_bigint inShiftOperand,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) const {
-  GGS_u_31__36_ result ;
+  GGS_U_31__36_ result ;
   if (isValid () && inShiftOperand.isValid ()) {
     if (inShiftOperand.bigintValue().isStrictlyNegative ()) {
       inCompiler->onTheFlyRunTimeError ("@u16 left shift by a negative amount" COMMA_THERE) ;
     }else{
-      result = GGS_u_31__36_ (uint16_t (mU16 << (inShiftOperand.bigintValue().u32 () & 15))) ;
+      result = GGS_U_31__36_ (uint16_t (mU16 << (inShiftOperand.bigintValue().u32 () & 15))) ;
     }
   }
   return result ;
@@ -551,27 +551,27 @@ GGS_u_31__36_ GGS_u_31__36_::left_shift_operation (const GGS_bigint inShiftOpera
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_31__36_ GGS_u_31__36_::right_shift_operation (const GGS_u_33__32_ inOperand,
+GGS_U_31__36_ GGS_U_31__36_::right_shift_operation (const GGS_u_33__32_ inOperand,
                                                     Compiler * /* inCompiler*/
                                                     COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_u_31__36_ result ;
+  GGS_U_31__36_ result ;
   if (isValid () && inOperand.isValid ()) {
-    result = GGS_u_31__36_ (uint16_t (mU16 >> (inOperand.u32 () & 15))) ;
+    result = GGS_U_31__36_ (uint16_t (mU16 >> (inOperand.u32 () & 15))) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_31__36_ GGS_u_31__36_::right_shift_operation (const GGS_bigint inShiftOperand,
+GGS_U_31__36_ GGS_U_31__36_::right_shift_operation (const GGS_bigint inShiftOperand,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const {
-  GGS_u_31__36_ result ;
+  GGS_U_31__36_ result ;
   if (isValid () && inShiftOperand.isValid ()) {
     if (inShiftOperand.bigintValue().isStrictlyNegative ()) {
       inCompiler->onTheFlyRunTimeError ("@u16 right shift by a negative amount" COMMA_THERE) ;
     }else{
-      result = GGS_u_31__36_ (mU16 >> (inShiftOperand.bigintValue().u32 () & 15)) ;
+      result = GGS_U_31__36_ (mU16 >> (inShiftOperand.bigintValue().u32 () & 15)) ;
     }
   }
   return result ;

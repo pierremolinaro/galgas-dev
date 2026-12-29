@@ -474,14 +474,14 @@ GGS_U_38_ GGS_bigint::getter_u_38_ (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_31__36_ GGS_bigint::getter_u_31__36_ (Compiler * inCompiler
+GGS_U_31__36_ GGS_bigint::getter_u_31__36_ (Compiler * inCompiler
                                             COMMA_LOCATION_ARGS) const {
-  GGS_u_31__36_ result ;
+  GGS_U_31__36_ result ;
   if (isValid ()) {
     if (mValue.fitsInU8 ()) {
-      result = GGS_u_31__36_ (mValue.u16 ()) ;
+      result = GGS_U_31__36_ (mValue.u16 ()) ;
     }else{
-      inCompiler->onTheFlyRunTimeError ("@bigint to @u16 conversion overflow" COMMA_THERE) ;
+      inCompiler->onTheFlyRunTimeError ("@bigint to @U16 conversion overflow" COMMA_THERE) ;
     }
   }
   return result ;

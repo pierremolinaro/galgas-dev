@@ -125,7 +125,7 @@ final class @literalU8ExpressionForGeneration : @semanticExpressionForGeneration
 //--------------------------------------------------------------------------------------------------
 
 final class @literalU16ExpressionForGeneration : @semanticExpressionForGeneration {
-  private let @u16 mValue
+  private let @U16 mValue
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   

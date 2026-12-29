@@ -125,7 +125,7 @@ void GGS_Data::setter_appendU_38_ (GGS_U_38_ inByte,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_Data::setter_appendU_31__36_BE (GGS_u_31__36_ inArgument0,
+void GGS_Data::setter_appendU_31__36_BE (GGS_U_31__36_ inArgument0,
                                          Compiler *
                                          COMMA_UNUSED_LOCATION_ARGS) {
   if (inArgument0.isValid ()) {
@@ -137,7 +137,7 @@ void GGS_Data::setter_appendU_31__36_BE (GGS_u_31__36_ inArgument0,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_Data::setter_appendU_31__36_LE (GGS_u_31__36_ inArgument0,
+void GGS_Data::setter_appendU_31__36_LE (GGS_U_31__36_ inArgument0,
                                          Compiler *
                                          COMMA_UNUSED_LOCATION_ARGS) {
   if (inArgument0.isValid ()) {

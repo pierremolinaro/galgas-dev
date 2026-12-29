@@ -183,7 +183,7 @@ final class @bigintTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "u16",
-      !returnedTypeName: "u16",
+      !returnedTypeName: "U16",
       !hasCompilerArgument: true
     )
     enterBaseFinalGetterWithoutArgument (
