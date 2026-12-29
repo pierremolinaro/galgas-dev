@@ -289,7 +289,7 @@ final class @BinarySetTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"isFull",
-      !returnedTypeName:"bool",
+      !returnedTypeName:"Bool",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
@@ -303,7 +303,7 @@ final class @BinarySetTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"isEmpty",
-      !returnedTypeName:"bool",
+      !returnedTypeName:"Bool",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
@@ -566,7 +566,7 @@ final class @BinarySetTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       "containsValue", "U64", "inValue", "u32", "inFirstBit", "u32", "inBitCount",
-      !returnedTypeName:"bool",
+      !returnedTypeName:"Bool",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWith2Arguments (

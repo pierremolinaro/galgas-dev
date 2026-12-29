@@ -29,7 +29,7 @@ final class @grammarForGeneration : @semanticDeclarationWithHeaderForGeneration 
   private let [@nonTerminalToAdd] mNonTerminalToAddList
   private let [@lstring] mSyntaxComponents
   private let @string mStartSymbolName
-  private let @bool mHasTranslateFeature
+  private let @Bool mHasTranslateFeature
   private let @string mCppFileContents
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -83,7 +83,7 @@ final class @grammarForGeneration : @semanticDeclarationWithHeaderForGeneration 
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func hasCppHeaderFile () -> @bool {
+  override func hasCppHeaderFile () -> @Bool {
     result = false
   }
 
@@ -95,7 +95,7 @@ final class @grammarForGeneration : @semanticDeclarationWithHeaderForGeneration 
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func isPredefined () -> @bool {
+  override func isPredefined () -> @Bool {
     result = false
   }
 
@@ -111,7 +111,7 @@ private func grammarZone3HeaderGalgas3 (@string lexique_identifier,
                                         ?@nonTerminalSymbolMapForGrammarAnalysis non_terminal_map,
                                         ?[@nonTerminalToAdd] added_non_terminal_list,
                                         ?@string start_symbol_name,
-                                        ?@bool has_translate_feature,
+                                        ?@Bool has_translate_feature,
                                         ?@string grammar_name,
                                         ?[@lstring] syntax_components) -> @string {
   result = """

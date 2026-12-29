@@ -309,13 +309,13 @@ GGS_U_31__36_ GGS_U_31__36_::add_operation (const GGS_U_31__36_ & inOperand,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_U_31__36_::getter_canAdd (const GGS_U_31__36_ & inOperand
+GGS_Bool GGS_U_31__36_::getter_canAdd (const GGS_U_31__36_ & inOperand
                                        COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inOperand.isValid ()) {
     uint32_t r ;
     const bool ovf = __builtin_add_overflow (mU16, inOperand.mU16, &r) ;
-    result = GGS_bool (!ovf) ;
+    result = GGS_Bool (!ovf) ;
   }
   return result ;
 }
@@ -408,11 +408,11 @@ GGS_U_31__36_ GGS_U_31__36_::subtract_operation (const GGS_U_31__36_ & inOperand
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_U_31__36_::getter_canSubstract (const GGS_U_31__36_ & inOperand
+GGS_Bool GGS_U_31__36_::getter_canSubstract (const GGS_U_31__36_ & inOperand
                                              COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inOperand.isValid ()) {
-    result = GGS_bool (mU16 >= inOperand.mU16) ;
+    result = GGS_Bool (mU16 >= inOperand.mU16) ;
   }
   return result ;
 }
@@ -457,13 +457,13 @@ GGS_U_31__36_ GGS_U_31__36_::multiply_operation (const GGS_U_31__36_ & inOperand
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_U_31__36_::getter_canMultiply (const GGS_U_31__36_ & inOperand
+GGS_Bool GGS_U_31__36_::getter_canMultiply (const GGS_U_31__36_ & inOperand
                                             COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inOperand.isValid ()) {
     uint32_t r ;
     const bool ovf = __builtin_mul_overflow (mU16, inOperand.mU16, &r) ;
-    result = GGS_bool (!ovf) ;
+    result = GGS_Bool (!ovf) ;
   }
   return result ;
 }
@@ -486,11 +486,11 @@ GGS_U_31__36_ GGS_U_31__36_::divide_operation (const GGS_U_31__36_ & inOperand,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_U_31__36_::getter_canDivide (const GGS_U_31__36_ & inOperand
+GGS_Bool GGS_U_31__36_::getter_canDivide (const GGS_U_31__36_ & inOperand
                                           COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inOperand.isValid ()) {
-    result = GGS_bool (inOperand.mU16 != 0) ;
+    result = GGS_Bool (inOperand.mU16 != 0) ;
   }
   return result ;
 }

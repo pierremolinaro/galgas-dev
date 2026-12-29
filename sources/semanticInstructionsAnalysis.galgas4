@@ -25,7 +25,7 @@
 struct @localConstant {
   public let @unifiedTypeMapEntry mType
   public let @lstring mName
-  public let @bool mNoWarningIfUnused
+  public let @Bool mNoWarningIfUnused
   public let @string mCppName
 }
 
@@ -116,8 +116,8 @@ proc checkExpressionIsBoolean
     outExpression = inExpression
   elsif expressionType.definition.typeKind is structType then
     if expressionType.definition.propertyMap.contains ("bool") then
-      expressionType.definition.propertyMap.searchKey
-        (@lstring ("bool", inErrorLocation),
+      expressionType.definition.propertyMap.searchKey (
+        @("bool", inErrorLocation),
         ?let accessControl,
         ?*,
         ?let @unifiedTypeMapEntry attributeType
@@ -132,7 +132,7 @@ proc checkExpressionIsBoolean
         )
       else
         error inErrorLocation
-        : "the '@"+ expressionType.definition.typeName.string + "' struct type defines an attribute named 'bool', but its type is not '@bool'"
+        : "the '@"+ expressionType.definition.typeName.string + "' struct type defines an attribute named 'bool', but its type is not '@Bool'"
         spoil outExpression
       end
     else
@@ -144,9 +144,9 @@ proc checkExpressionIsBoolean
     if let entry = expressionType.definition.getterMap ["bool"] then
       if entry.mReturnedType != boolType then
         error inErrorLocation
-        : "the expression type is not @bool, it handles a 'bool' func, but it does not return a '@bool' value" spoil outExpression
+        : "the expression type is not Bool, it handles a 'bool' func, but it does not return a 'Bool' value" spoil outExpression
       elsif entry.mArgumentTypeList.count > 0 then
-        error inErrorLocation: "the expression type is not @bool, it handles a 'bool' func that requires argument(s)" spoil outExpression
+        error inErrorLocation: "the expression type is not @Bool, it handles a 'bool' func that requires argument(s)" spoil outExpression
       else
         outExpression = @getterCallExpressionForGeneration (
           boolType,
@@ -162,11 +162,11 @@ proc checkExpressionIsBoolean
     else
       if expressionType.definition.getterMap.count == 0 then
         error inErrorLocation
-        : "the expression type is not '@bool', but '@"+ expressionType.definition.typeName.string + "', and this type does not define the 'bool' func"
+        : "the expression type is not '@Bool', but '@"+ expressionType.definition.typeName.string + "', and this type does not define the 'bool' func"
         spoil outExpression
       else
         error inErrorLocation
-        : "the expression type is not '@bool', but '@"+ expressionType.definition.typeName.string + "', and this type does not define the 'bool' func "
+        : "the expression type is not '@Bool', but '@"+ expressionType.definition.typeName.string + "', and this type does not define the 'bool' func "
         spoil outExpression
         fixit #replaceBy expressionType.definition.getterMap.keyList
       end
@@ -179,7 +179,7 @@ proc checkExpressionIsBoolean
 override proc @grammarInstructionSyntaxDirectedTranslationResultNone.analyzeGrammarInstructionSDT
   (let @analysisContext _inAnalysisContext,
                                 ?!@unifiedTypeMap _ioTypeMap,
-  let @bool _inHasTranslateFeature,
+  let @Bool _inHasTranslateFeature,
   let @string _inSyntaxDirectedTranslationResultVarName,
   ?![@string] _ioAssignementList,
   ?!@localVarManager _ioVariableMap ) {
@@ -190,7 +190,7 @@ override proc @grammarInstructionSyntaxDirectedTranslationResultNone.analyzeGram
 override proc @grammarInstructionSyntaxDirectedTranslationDropResult.analyzeGrammarInstructionSDT
   (let @analysisContext _inAnalysisContext,
                                 ?!@unifiedTypeMap _ioTypeMap,
-  let @bool inHasTranslateFeature,
+  let @Bool inHasTranslateFeature,
   let @string _inSyntaxDirectedTranslationResultVarName,
   ?![@string] _ioAssignementList,
   ?!@localVarManager _ioVariableMap ) {
@@ -204,7 +204,7 @@ override proc @grammarInstructionSyntaxDirectedTranslationDropResult.analyzeGram
 override proc @grammarInstructionSyntaxDirectedTranslationResultInVar.analyzeGrammarInstructionSDT
   (let @analysisContext inAnalysisContext,
                                 ?!@unifiedTypeMap _ioTypeMap,
-  let @bool inHasTranslateFeature,
+  let @Bool inHasTranslateFeature,
   let @string inSyntaxDirectedTranslationResultVarName,
   ?![@string] ioAssignementList,
   ?!@localVarManager ioVariableMap ) {
@@ -226,7 +226,7 @@ override proc @grammarInstructionSyntaxDirectedTranslationResultInVar.analyzeGra
 override proc @grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar.analyzeGrammarInstructionSDT
   (let @analysisContext inAnalysisContext,
   ?!@unifiedTypeMap ioTypeMap,
-  let @bool inHasTranslateFeature,
+  let @Bool inHasTranslateFeature,
   let @string inSyntaxDirectedTranslationResultVarName,
   ?![@string] ioAssignementList,
   ?!@localVarManager ioVariableMap ) {
@@ -250,7 +250,7 @@ override proc @grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar.an
 override proc @grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst.analyzeGrammarInstructionSDT
   (let @analysisContext inAnalysisContext,
                                 ?!@unifiedTypeMap ioTypeMap,
-  let @bool inHasTranslateFeature,
+  let @Bool inHasTranslateFeature,
   let @string inSyntaxDirectedTranslationResultVarName,
   ?![@string] ioAssignementList,
   ?!@localVarManager ioVariableMap ) {

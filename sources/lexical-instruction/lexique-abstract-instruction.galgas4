@@ -32,7 +32,7 @@ abstract class @lexicalInstructionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  abstract func lexicalInstructionUsesLoopLocalVariable () -> @bool
+  abstract func lexicalInstructionUsesLoopLocalVariable () -> @Bool
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

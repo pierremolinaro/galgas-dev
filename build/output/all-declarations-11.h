@@ -171,7 +171,7 @@ void extensionSetter_insertInitializerSelfProperty (class GGS_localVarManager & 
                                                     const class GGS_unifiedTypeMapEntry constin_inType,
                                                     const class GGS_string constin_inCppName,
                                                     const class GGS_string constin_inNameForCheckingFormalParameterUsing,
-                                                    const class GGS_bool constin_inInitialized,
+                                                    const class GGS_Bool constin_inInitialized,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) ;
 
@@ -282,11 +282,11 @@ void extensionMethod_checkAutomatonStates (const class GGS_localVarManager inObj
 
 void extensionSetter_declareNewType (class GGS_unifiedTypeMap & ioObject,
                                      const class GGS_lstring constin_inTypeName,
-                                     const class GGS_bool constin_isPredefined,
-                                     const class GGS_bool constin_isConcrete,
-                                     const class GGS_bool constin_isFinal,
+                                     const class GGS_Bool constin_isPredefined,
+                                     const class GGS_Bool constin_isConcrete,
+                                     const class GGS_Bool constin_isFinal,
                                      const class GGS_typeKindEnum constin_typeKind,
-                                     const class GGS_bool constin_generateHeaderInSeparateFile,
+                                     const class GGS_Bool constin_generateHeaderInSeparateFile,
                                      const class GGS_string constin_headerFileName,
                                      const class GGS_headerKind constin_headerKind,
                                      Compiler * inCompiler
@@ -382,7 +382,7 @@ void routine_generateInstructionList_26__3F__26__26__3F__26_ (class GGS_StringSe
                                                               const class GGS__5B_semanticInstructionForGeneration_5D_ constinArgument1,
                                                               class GGS_u_33__32_ & ioArgument2,
                                                               class GGS_StringSet & ioArgument3,
-                                                              const class GGS_bool constinArgument4,
+                                                              const class GGS_Bool constinArgument4,
                                                               class GGS_string & ioArgument5,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) ;
@@ -429,7 +429,7 @@ class GGS_string function_headerZone_32_ (const class GGS_string & constinArgume
 //--------------------------------------------------------------------------------------------------
 
 class GGS_string function_implementationZone_32_Galgas_33_ (const class GGS_string & constinArgument0,
-                                                            const class GGS_bool & constinArgument1,
+                                                            const class GGS_Bool & constinArgument1,
                                                             const class GGS_lexicalAttributeMap & constinArgument2,
                                                             const class GGS_lexicalMessageMap & constinArgument3,
                                                             const class GGS__5B_terminalAST_5D_ & constinArgument4,

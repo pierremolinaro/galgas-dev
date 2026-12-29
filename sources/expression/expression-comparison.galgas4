@@ -152,7 +152,7 @@ override proc @comparisonExpressionAST.analyzeSemanticExpression
   let isEquatable = leftExpression.mResultType.definition.features.contains (.equatable)
   let isComparable = leftExpression.mResultType.definition.features.contains (.comparable)
   let isReferenceEquatable = leftExpression.mResultType.definition.features.contains (.referenceEquatable)
-  let @bool operatorIsAvailable
+  let @Bool operatorIsAvailable
   let @string operatorName
   switch self.mComparison
   case equal :
@@ -245,7 +245,7 @@ override proc @comparisonExpressionForGeneration.generateExpression
   case greaterThan : operatorName = "ComparisonKind::greaterThan"
   end
 //--- Generate Comparison
-  outCppExpression = "GGS_bool (" + operatorName + ", " + leftTemporaryOperand + ".objectCompare (" + rightTemporaryOperand + "))"
+  outCppExpression = "GGS_Bool (" + operatorName + ", " + leftTemporaryOperand + ".objectCompare (" + rightTemporaryOperand + "))"
 }
 
 //--------------------------------------------------------------------------------------------------

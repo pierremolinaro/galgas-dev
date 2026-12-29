@@ -77,7 +77,7 @@ abstract class @templateStringInstructionForGeneration {
                                         ?!@StringSet ioInclusionSet,
                                         ?!@u32 _ioTemporaryVariableIndex,
                                         ?!@StringSet _ioUnusedVariableCppNameSet,
-                                        ?!@bool _ioUseColumnMarker)
+                                        ?!@Bool _ioUseColumnMarker)
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -95,7 +95,7 @@ extension [@templateStringInstructionForGeneration] {
                              ?!@StringSet ioInclusionSet,
                              ?!@u32 ioTemporaryVariableIndex,
                              ?!@StringSet ioUnusedVariableCppNameSet,
-                             ?!@bool ioUseColumnMarker) {
+                             ?!@Bool ioUseColumnMarker) {
     for instruction in self do
       instruction.templateCodeGeneration (
         inTargetVarCppName,

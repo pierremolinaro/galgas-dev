@@ -67,7 +67,7 @@ struct @routineMap {
 
   mutating proc insertKey (let @lstring inRoutineName,
                            let [@formalParameterSignatureElement] inRoutineSignature,
-                           ?isFilePrivate: let @bool inIsFilePrivate) {
+                           ?isFilePrivate: let @Bool inIsFilePrivate) {
     var @routineArgumentMap routineArgumentMap
     if self.mInternalRoutineMap.contains (inRoutineName) then
       self.mInternalRoutineMap.searchKey (inRoutineName, ?routineArgumentMap)
@@ -92,7 +92,7 @@ struct @routineMap {
   proc searchKey (let @lstring inRoutineName,
                   ?actualParameters: [@actualParameterAST] inActualParameterList,
                   ![@formalParameterSignatureElement] outRoutineSignature,
-                  !isFilePrivate: @bool outIsFilePrivate,
+                  !isFilePrivate: @Bool outIsFilePrivate,
                   !routineMangledName: @lstring outRoutineMangledName) {
     if let routine = self.mInternalRoutineMap [inRoutineName] then
       outIsFilePrivate = false
@@ -144,7 +144,7 @@ struct @routineMap {
   proc searchForFormalParameters (let @lstring inRoutineName,
                                   ?formalParameters: [@formalParameterSignatureElement] inFormalParameterList,
                                   ![@formalParameterSignatureElement] outRoutineSignature,
-                                  !isFilePrivate: @bool outIsFilePrivate,
+                                  !isFilePrivate: @Bool outIsFilePrivate,
                                   !routineMangledName: @lstring outRoutineMangledName) {
     if let routine = self.mInternalRoutineMap [inRoutineName] then
       outIsFilePrivate = false
@@ -213,7 +213,7 @@ map @internalRoutineMap {
 
 map @routineArgumentMap {
   public let [@formalParameterSignatureElement] mRoutineSignature
-  public let @bool mIsFilePrivate
+  public let @Bool mIsFilePrivate
   #insertSetter insertKey #errorMessage "-- internal error --"
   #searchMethod searchKey #errorMessage "-- internal error --"
 }
@@ -222,7 +222,7 @@ map @routineArgumentMap {
 
 struct @acceptableParameter {
   public let [@formalParameterSignatureElement] mRoutineSignature
-  public let @bool mIsFilePrivate
+  public let @Bool mIsFilePrivate
 }
 
 //--------------------------------------------------------------------------------------------------

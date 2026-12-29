@@ -347,7 +347,7 @@ override proc @galgas3SyntaxComponentAST.semanticAnalysis
   for entry in indexingListAST do
     indexNameSet ++= entry.mIndexName.string
   end
-  let @bool hasIndexing = true // not [indexingDirectory isNowhere]
+  let @Bool hasIndexing = true // not [indexingDirectory isNowhere]
 //--- Build semantic context from rule headers and non terminal declaration
   if @Application.errorCount == 0 then
     let lexiqueName = self.mLexiqueName.string
@@ -381,7 +381,7 @@ override proc @galgas3SyntaxComponentAST.semanticAnalysis
 func buildPredefinedTypes (?let @unifiedTypeMap inTypeMap) -> @predefinedTypes {
   result = @(
     inTypeMap.typeMapEntryForLKey ("location".here),
-    inTypeMap.typeMapEntryForLKey ("bool".here),
+    inTypeMap.typeMapEntryForLKey ("Bool".here),
     inTypeMap.typeMapEntryForLKey ("char".here),
     inTypeMap.typeMapEntryForLKey ("string".here),
     inTypeMap.typeMapEntryForLKey ("u32".here),
@@ -389,7 +389,7 @@ func buildPredefinedTypes (?let @unifiedTypeMap inTypeMap) -> @predefinedTypes {
     inTypeMap.typeMapEntryForLKey ("U64".here),
     inTypeMap.typeMapEntryForLKey ("S64".here),
     inTypeMap.typeMapEntryForLKey ("F64".here),
-    inTypeMap.typeMapEntryForLKey ("lbool".here),
+    inTypeMap.typeMapEntryForLKey ("lBool".here),
     inTypeMap.typeMapEntryForLKey ("lchar".here),
     inTypeMap.typeMapEntryForLKey ("lstring".here),
     inTypeMap.typeMapEntryForLKey ("lu32".here),
@@ -531,7 +531,7 @@ override proc @semanticInstructionAST.analyzeSyntaxInstruction
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   let @analysisContext inAnalysisContext,
   ?!@unifiedTypeMap ioTypeMap,
-  let @bool _inHasTranslateFeature,
+  let @Bool _inHasTranslateFeature,
   let @terminalMap _inTerminalMap,
   let @string _inLexiqueName,
   let @nonterminalMap _inNonterminalMap,
@@ -683,7 +683,7 @@ override proc @inputParameterDeclaredConstant.analyzeInputParameter (let @analys
 override proc @grammarInstructionSyntaxDirectedTranslationResultNone.analyzeSDT
   (let @analysisContext _inAnalysisContext,
                                 ?!@unifiedTypeMap _ioTypeMap,
-  let @bool _inHasTranslateFeature,
+  let @Bool _inHasTranslateFeature,
   ?!@localVarManager _ioVariableMap ) {
 }
 
@@ -692,7 +692,7 @@ override proc @grammarInstructionSyntaxDirectedTranslationResultNone.analyzeSDT
 override proc @grammarInstructionSyntaxDirectedTranslationDropResult.analyzeSDT
   (let @analysisContext _inAnalysisContext,
                                 ?!@unifiedTypeMap _ioTypeMap,
-  let @bool inHasTranslateFeature,
+  let @Bool inHasTranslateFeature,
   ?!@localVarManager _ioVariableMap ) {
   if not inHasTranslateFeature then
     error self.mLocation : "the ':>' construct requires the syntax component to be declared with 'translate' feature"
@@ -704,7 +704,7 @@ override proc @grammarInstructionSyntaxDirectedTranslationDropResult.analyzeSDT
 override proc @grammarInstructionSyntaxDirectedTranslationResultInVar.analyzeSDT
   (let @analysisContext inAnalysisContext,
                                 ?!@unifiedTypeMap _ioTypeMap,
-  let @bool inHasTranslateFeature,
+  let @Bool inHasTranslateFeature,
   ?!@localVarManager ioVariableMap ) {
   if not inHasTranslateFeature then
     error self.mActualParameterName : "the ':>' construct requires the syntax component to be declared with 'translate' feature"
@@ -723,7 +723,7 @@ override proc @grammarInstructionSyntaxDirectedTranslationResultInVar.analyzeSDT
 override proc @grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar.analyzeSDT
   (let @analysisContext inAnalysisContext,
                                 ?!@unifiedTypeMap ioTypeMap,
-  let @bool inHasTranslateFeature,
+  let @Bool inHasTranslateFeature,
   ?!@localVarManager ioVariableMap ) {
   if not inHasTranslateFeature then
     error self.mActualParameterName : "the ':>' construct requires the syntax component to be declared with 'translate' feature"
@@ -750,7 +750,7 @@ override proc @grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar.an
 override proc @grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst.analyzeSDT
   (let @analysisContext inAnalysisContext,
                                 ?!@unifiedTypeMap ioTypeMap,
-  let @bool inHasTranslateFeature,
+  let @Bool inHasTranslateFeature,
   ?!@localVarManager ioVariableMap ) {
   if not inHasTranslateFeature then
     error self.mActualParameterName : "the ':>' construct requires the grammar to be declared with 'translate' feature"
@@ -769,7 +769,7 @@ override proc @grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst.
 //--------------------------------------------------------------------------------------------------
 
 override proc @grammarInstructionSyntaxDirectedTranslationResultNone.generateCode
-  (let @bool inGenerateSyntaxDirectedTranslationString,
+  (let @Bool inGenerateSyntaxDirectedTranslationString,
   let @string inAccessMethodName,
   ?!@StringSet ioUnusedVariableCppNameSet,
   ?!@string ioGeneratedCode ) {
@@ -782,7 +782,7 @@ override proc @grammarInstructionSyntaxDirectedTranslationResultNone.generateCod
 //--------------------------------------------------------------------------------------------------
 
 override proc @grammarInstructionSyntaxDirectedTranslationDropResult.generateCode
-  (let @bool _inGenerateSyntaxDirectedTranslationString,
+  (let @Bool _inGenerateSyntaxDirectedTranslationString,
   let @string _inAccessMethodName,
   ?!@StringSet _ioUnusedVariableCppNameSet,
   ?!@string _ioGeneratedCode ) {
@@ -791,7 +791,7 @@ override proc @grammarInstructionSyntaxDirectedTranslationDropResult.generateCod
 //--------------------------------------------------------------------------------------------------
 
 override proc @grammarInstructionSyntaxDirectedTranslationResultInVar.generateCode
-  (let @bool _inGenerateSyntaxDirectedTranslationString,
+  (let @Bool _inGenerateSyntaxDirectedTranslationString,
   let @string inAccessMethodName,
   ?!@StringSet _ioUnusedVariableCppNameSet,
   ?!@string ioGeneratedCode ) {
@@ -802,7 +802,7 @@ override proc @grammarInstructionSyntaxDirectedTranslationResultInVar.generateCo
 //--------------------------------------------------------------------------------------------------
 
 override proc @grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar.generateCode
-  (let @bool _inGenerateSyntaxDirectedTranslationString,
+  (let @Bool _inGenerateSyntaxDirectedTranslationString,
   let @string inAccessMethodName,
   ?!@StringSet _ioUnusedVariableCppNameSet,
   ?!@string ioGeneratedCode ) {
@@ -813,7 +813,7 @@ override proc @grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar.ge
 //--------------------------------------------------------------------------------------------------
 
 override proc @grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst.generateCode
-  (let @bool _inGenerateSyntaxDirectedTranslationString,
+  (let @Bool _inGenerateSyntaxDirectedTranslationString,
   let @string inAccessMethodName,
   ?!@StringSet _ioUnusedVariableCppNameSet,
   ?!@string ioGeneratedCode ) {
@@ -828,7 +828,7 @@ proc analyzeSyntaxInstructionList
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   let @analysisContext inAnalysisContext,
                                 ?!@unifiedTypeMap ioTypeMap,
-  let @bool inHasTranslateFeature,
+  let @Bool inHasTranslateFeature,
   let @terminalMap inTerminalMap,
   let @string inLexiqueName,
   let @nonterminalMap inNonterminalMap,
@@ -878,7 +878,7 @@ proc semanticAnalysisOfRuleLabel
   let @analysisContext inAnalysisContext,
                                 ?!@unifiedTypeMap ioTypeMap,
   let @terminalMap inTerminalMap,
-  let @bool inHasTranslateFeature,
+  let @Bool inHasTranslateFeature,
   let @string inLexiqueName,
   let @nonterminalMap inNonterminalMap,
   let @string inComponentName,
@@ -943,8 +943,8 @@ private proc semanticAnalysisOfSyntaxComponent
   let @predefinedTypes inPredefinedTypes,
   let @terminalMap inTerminalMap,
   let @StringSet inIndexNameSet,
-  let @bool inHasIndexing,
-  let @bool inHasTranslateFeature,
+  let @Bool inHasIndexing,
+  let @Bool inHasTranslateFeature,
   !@syntaxDeclarationForGeneration outSyntaxDeclarationForGeneration
 ) {
 //----------- Build nonterminal map

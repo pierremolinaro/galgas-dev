@@ -24,9 +24,9 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <declaration> (?!@galgasDeclarationAST ioDeclarations) {
-    let @bool isAbstract
-    let @bool clonable
-    let @bool finalClass
+    let @Bool isAbstract
+    let @Bool clonable
+    let @Bool finalClass
     select
       isAbstract = false
       clonable = false
@@ -56,7 +56,7 @@ syntax extension galgas4Syntax {
       $:$
       $@type$ (? superClassName) indexing (classReferencedAsSuperClass)
     end
-    let @bool generateInSeparateFile
+    let @Bool generateInSeparateFile
     select
       generateInSeparateFile = false
     or
@@ -94,13 +94,13 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class @classDeclarationAST : @semanticDeclarationAST {
-  private let @bool mIsAbstract
-  private let @bool mIsFinal
+  private let @Bool mIsAbstract
+  private let @Bool mIsFinal
   private let @lstring mClassTypeName
   private let @lstring mSuperClassName // Empty if no super class
-  private let @bool mGenerateInSeparateFile
+  private let @Bool mGenerateInSeparateFile
   private let [@propertyInCollectionAST] mPropertyList
-  private let @bool clonable
+  private let @Bool clonable
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -169,7 +169,7 @@ final class @classDeclarationAST : @semanticDeclarationAST {
     var @propertyMap attributeMap = @()
   //--- Handle super class
     let @unifiedTypeMapEntry superClassType
-    let @bool generateHeaderInSeparateFile
+    let @Bool generateHeaderInSeparateFile
     if self.mSuperClassName.string == "" then
       superClassType = .null
       commonGetterMapForAllTypes (!?ioTypeMap, ?getterMap)
@@ -495,17 +495,17 @@ final class @classDeclarationAST : @semanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @classTypeForGeneration : @semanticTypeForGeneration {
-  private let @bool mIsAbstract
+  private let @Bool mIsAbstract
   private let @unifiedTypeMapEntry mSuperClass // Null if no super class
   private let [@typedProperty] mAllTypedAttributeList // Inherited followed by current attributes
   private let [@typedProperty] mCurrentTypedAttributeList
-  private let @bool generateHeaderInSeparateFile // Significant only for classes
-  private let @bool initializerNeedsCompilerVariable
+  private let @Bool generateHeaderInSeparateFile // Significant only for classes
+  private let @Bool initializerNeedsCompilerVariable
   private let @string propertyInitializationCode
   private let [@typedProperty] synthetizedInitializerArgumentList
   private let [@typedProperty] inheritedSynthetizedInitializerArgumentList
   private let @initializerMap initializerMap
-  private let @bool clonable
+  private let @Bool clonable
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -624,7 +624,7 @@ final class @classTypeForGeneration : @semanticTypeForGeneration {
 
 func generateClassGetterDeclaration (?let @lstring inGetterName,
                                     ?let [@functionSignatureElement] inArgumentTypeList,
-                                    ?let @bool inHasCompilerArgument,
+                                    ?let @Bool inHasCompilerArgument,
                                     ?let @unifiedTypeMapEntry inReturnedType,
                                     ?let @methodQualifier inQualifier ) -> @string {
   var generateMethodDeclaration = true
@@ -676,7 +676,7 @@ func generateClassGetterDeclaration (?let @lstring inGetterName,
 
 func generateClassInstanceMethodDeclaration (?let @lstring inMethodName,
                                             ?let [@formalParameterSignatureElement] inArgumentTypeList,
-                                            ?let @bool inHasCompilerArgument,
+                                            ?let @Bool inHasCompilerArgument,
                                             ?let @methodQualifier inQualifier ) -> @string {
   var generateMethodDeclaration = true
   var suffix = ""
@@ -821,7 +821,7 @@ end
 private func referenceClassTypeHeader2part2 (@string type_name,
                                              @string type_identifier,
                                              [@typedProperty] current_property_list,
-                                             @bool is_abstract,
+                                             @Bool is_abstract,
                                              [@typedProperty] initializer_argument_list) -> @string {
   result = """
 //--- Properties
@@ -865,12 +865,12 @@ private func referenceClassTypeSpecificImplementation (@string type_name,
                                                        ?@string super_type_identifier,
                                                        ?currentPropertyList: [@typedProperty] current_property_list,
                                                        ?allPropertyList: [@typedProperty] all_property_list,
-                                                       ?@bool is_abstract,
+                                                       ?@Bool is_abstract,
                                                        ?@string constructor_initialization_code,
-                                                       ?@bool generate_synthetized_initializer,
+                                                       ?@Bool generate_synthetized_initializer,
                                                        ?[@typedProperty] initializer_argument_list,
                                                        ?[@typedProperty] inherited_initializer_argument_list,
-                                                       ?@bool clonable) -> @string {
+                                                       ?@Bool clonable) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
 //#(!" @" + type_identifier)# reference class

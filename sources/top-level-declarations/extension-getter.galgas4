@@ -173,7 +173,7 @@ override proc @extensionGetterAST.semanticAnalysis (
 //--- Check self type is a class (new)
   let @string selfObjectNameNew
   let @string selfObjectAccessorNew
-  let @bool implementedAsFunctionNew
+  let @Bool implementedAsFunctionNew
   if selfType.definition.typeKind is classType then
     selfObjectNameNew = "this"
     selfObjectAccessorNew = "this->"
@@ -248,7 +248,7 @@ override proc @extensionGetterAST.buildExtensionListMaps (
 final class @extensionGetterForGeneration : @semanticDeclarationWithHeaderForGeneration {
   private let @unifiedTypeMapEntry mReceiverType
   private let @string mExtensionGetterName
-  private let @bool mImplementedAsFunction
+  private let @Bool mImplementedAsFunction
   private let @unifiedTypeMapEntry mResultType
   private let @string mResultVarCppName
   private let [@formalInputParameterForGeneration] mExtensionGetterFormalParameterList
@@ -320,7 +320,7 @@ final class @extensionGetterForGeneration : @semanticDeclarationWithHeaderForGen
     else
       self.mReceiverType.addHeaderFileName (!?ioInclusionSet)
       var @unifiedTypeMapEntry baseType = self.mReceiverType
-      var @bool searching = true
+      var @Bool searching = true
       loop while searching do
         if baseType.definition.superType != .null then
           if baseType.definition.superType.definition.getterMap.contains (self.mExtensionGetterName) then

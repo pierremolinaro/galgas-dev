@@ -94,28 +94,28 @@ final class @bigintTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"fitsInUInt",
-      !returnedTypeName:"bool",
+      !returnedTypeName:"Bool",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"fitsInSInt",
-      !returnedTypeName:"bool",
+      !returnedTypeName:"Bool",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"fitsInUInt64",
-      !returnedTypeName:"bool",
+      !returnedTypeName:"Bool",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"fitsInSInt64",
-      !returnedTypeName:"bool",
+      !returnedTypeName:"Bool",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
@@ -226,14 +226,14 @@ final class @bigintTypeDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap,
       !getterName:"bitAtIndex",
       "u32", "inBitIndex",
-      !returnedTypeName:"bool",
+      !returnedTypeName:"Bool",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"isZero",
-      !returnedTypeName:"bool",
+      !returnedTypeName:"Bool",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
@@ -292,7 +292,7 @@ final class @bigintTypeDeclarationAST : @semanticDeclarationAST {
     enterModifierWith2InputArguments (
       !?setterMap,
       !?ioTypeMap,
-      !arg1TypeName:"bool",
+      !arg1TypeName:"Bool",
       !arg1Name:"inBit",
       !arg2TypeName:"u32",
       !arg2Name:"inIndex",

@@ -59,10 +59,10 @@ void GGS_Timer::setter_resume (UNUSED_LOCATION_ARGS) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_Timer::getter_isRunning (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+GGS_Bool GGS_Timer::getter_isRunning (UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
   if (isValid ()) {
-    result = GGS_bool (mTimer.isRunning ()) ;
+    result = GGS_Bool (mTimer.isRunning ()) ;
   }
   return result ;
 }

@@ -198,7 +198,7 @@ final class @templateStringIfInstructionForGeneration : @templateStringInstructi
                                         ?!@StringSet ioInclusionSet,
                                         ?!@u32 ioTemporaryVariableIndex,
                                         ?!@StringSet ioUnusedVariableCppNameSet,
-                                        ?!@bool ioUseColumnMarker) {
+                                        ?!@Bool ioUseColumnMarker) {
   //--- Generate test expression
     self.mExpressions.generateInstruction (
       !?ioInclusionSet,

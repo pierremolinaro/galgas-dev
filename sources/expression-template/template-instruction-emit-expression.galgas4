@@ -93,7 +93,7 @@ final class @templateEmitExpressionForGeneration : @templateStringInstructionFor
                                         ?!@StringSet ioInclusionSet,
                                         ?!@u32 ioTemporaryVariableIndex,
                                         ?!@StringSet ioUnusedVariableCppNameSet,
-                                        ?!@bool _ioUseColumnMarker) {
+                                        ?!@Bool _ioUseColumnMarker) {
     self.mExpression.generateExpression (
       !?ioGeneratedCode,
       !?ioInclusionSet,

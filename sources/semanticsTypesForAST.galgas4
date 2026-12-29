@@ -108,7 +108,7 @@ struct @formalParameterAST {
   public let @formalArgumentPassingModeAST mFormalArgumentPassingMode
   public let @lstring mFormalArgumentTypeName
   public let @lstring mFormalArgumentName
-  public let @bool mIsUnused
+  public let @Bool mIsUnused
 }
 
 
@@ -141,8 +141,8 @@ struct @formalInputParameterAST {
   public let @lstring mFormalSelector
   public let @lstring mFormalArgumentTypeName
   public let @lstring mFormalArgumentName
-  public let @bool mIsUnused
-  public let @bool mIsConstant
+  public let @Bool mIsUnused
+  public let @Bool mIsConstant
 }
 
 func [@formalInputParameterAST].initializerSignature () -> @string {
@@ -209,7 +209,7 @@ abstract class @syntaxInstructionAST {
                                           ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                           let @analysisContext inAnalysisContext,
                                           ?!@unifiedTypeMap ioTypeMap,
-                                          let @bool inHasTranslateFeature,
+                                          let @Bool inHasTranslateFeature,
                                           let @terminalMap inTerminalMap,
                                           let @string inLexiqueName,
                                           let @nonterminalMap inNonterminalMap,
@@ -294,7 +294,7 @@ final class @galgas3SyntaxComponentAST : @semanticDeclarationAST {
   public let @lstring mLexiqueName
   public let [@nonterminalDeclarationAST] mNonterminalDeclarationList
   public let [@syntaxRuleAST] mRuleList
-  public let @bool mHasTranslateFeature
+  public let @Bool mHasTranslateFeature
 
  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -332,7 +332,7 @@ struct @syntaxComponentAST {
   public let @lstring mImportedLexiqueFilePath
   public let [@nonterminalDeclarationAST] mNonterminalDeclarationList
   public let [@syntaxRuleAST] mRuleList
-  public let @bool mHasTranslateFeature
+  public let @Bool mHasTranslateFeature
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -364,7 +364,7 @@ struct @galgasDeclarationAST {
 
   mutating proc getOptionalTypeName (!@lstring outOptionalTypeName,
                                      ?forTypeNamed: @lstring inTypeName,
-                                     ?isPredefined: let @bool inPredefined) {
+                                     ?isPredefined: let @Bool inPredefined) {
     outOptionalTypeName = makeOptionalTypeLName (!forTypeNamed: inTypeName)
     if not self.implicitTypeDeclarationSet.contains (outOptionalTypeName.string) then
       self.implicitTypeDeclarationSet ++= outOptionalTypeName.string

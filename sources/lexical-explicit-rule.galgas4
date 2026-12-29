@@ -70,7 +70,7 @@ final class @lexicalExplicitRuleAST : @abstractLexicalRuleAST {
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func lexicalRuleUsesLoopLocalVar () -> @bool {
+  override func lexicalRuleUsesLoopLocalVar () -> @Bool {
     result = false
     for instr in self.mInstructionList while not result do
       result = instr.lexicalInstructionUsesLoopLocalVariable

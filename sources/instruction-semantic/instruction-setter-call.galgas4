@@ -20,7 +20,7 @@
 //--------------------------------------------------------------------------------------------------
 
 final class @setterCallInstructionAST : @semanticInstructionAST {
-  private let @bool mPrefixedBySelf
+  private let @Bool mPrefixedBySelf
   private let @lstring mReceiverName
   private let [@lstring] mReceiverStructProperties
   private let @lstring mSetterName
@@ -46,7 +46,7 @@ syntax extension galgas4Syntax {
                                !@semanticInstructionAST outInstruction) {
     let instructionLocation = @location.here
     $!?$
-    let @bool prefixedBySelf
+    let @Bool prefixedBySelf
     select
       prefixedBySelf = false
     or
@@ -278,7 +278,7 @@ final class @setterCallInstructionForGeneration : @semanticInstructionForGenerat
   private let @lstring mSetterName
   private let @methodKind mKind
   private let [@actualParameterForGeneration] mActualParameterList
-  private let @bool mHasCompilerArgument
+  private let @Bool mHasCompilerArgument
   private let @unifiedTypeMapEntry mMethodBaseType
 }
 
@@ -290,7 +290,7 @@ final class @selfSetterCallInstructionForGeneration : @semanticInstructionForGen
   private let @lstring mSetterName
   private let @methodKind mKind
   private let [@actualParameterForGeneration] mActualParameterList
-  private let @bool mHasCompilerArgument
+  private let @Bool mHasCompilerArgument
 }
 
 //································································································*
@@ -298,7 +298,7 @@ final class @selfSetterCallInstructionForGeneration : @semanticInstructionForGen
 override proc @setterCallInstructionForGeneration.generateInstruction (?!@StringSet ioInclusionSet,
   ?!@u32 ioTemporaryVariableIndex,
   ?!@StringSet ioUnusedVariableCppNameSet,
-  let @bool _inGenerateSyntaxDirectedTranslationString,
+  let @Bool _inGenerateSyntaxDirectedTranslationString,
   ?!@string ioGeneratedCode) {
   ioGeneratedCode += "{\n"
   var receiverCppName = self.mReceiverCppName
@@ -366,7 +366,7 @@ override proc @setterCallInstructionForGeneration.generateInstruction (?!@String
 override proc @selfSetterCallInstructionForGeneration.generateInstruction (?!@StringSet ioInclusionSet,
   ?!@u32 ioTemporaryVariableIndex,
   ?!@StringSet ioUnusedVariableCppNameSet,
-  let @bool _inGenerateSyntaxDirectedTranslationString,
+  let @Bool _inGenerateSyntaxDirectedTranslationString,
   ?!@string ioGeneratedCode) {
   ioGeneratedCode += "{\n"
   !?ioUnusedVariableCppNameSet.removeKey (self.mSelfCppName)

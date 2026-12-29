@@ -114,7 +114,7 @@ final class @terminalCheckInstructionAST : @syntaxInstructionAST {
     ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
     let @analysisContext inAnalysisContext,
                                   ?!@unifiedTypeMap ioTypeMap,
-    let @bool inHasTranslateFeature,
+    let @Bool inHasTranslateFeature,
     let @terminalMap inTerminalMap,
     let @string inLexiqueName,
     let @nonterminalMap _inNonterminalMap,
@@ -202,7 +202,7 @@ final class @terminalInstructionForGrammarAnalysis : @abstractSyntaxInstructionF
                                                 ?!arrowShape: @string ioArrowShape,
                                                 ?!arrows:@string ioArrows,
                                                 ?!@u32 _ioMaxUsedRowIndex,
-                                                ?debug:let @bool _inDebug) {
+                                                ?debug:let @Bool _inDebug) {
     !?ioRowList.appendRow
       (!nodeDefinition:"[terminal] {" + escapeForTex (self.mTerminalSymbolName) + "}",
       !row:inRow,
@@ -217,7 +217,7 @@ final class @terminalInstructionForGrammarAnalysis : @abstractSyntaxInstructionF
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func isLinear () -> @bool {
+  override func isLinear () -> @Bool {
     result = true
   }
 
@@ -269,7 +269,7 @@ override proc @terminalCheckInstructionForGeneration.appendSyntaxSignature (
 //--------------------------------------------------------------------------------------------------
 
 override func @terminalCheckInstructionForGeneration.compareInstructionSyntaxSignature
-      (?let @semanticInstructionForGeneration inTestedInstruction) -> @bool {
+      (?let @semanticInstructionForGeneration inTestedInstruction) -> @Bool {
   if let si = inTestedInstruction as? @terminalCheckInstructionForGeneration then
     result = self.mTerminalName.string == si.mTerminalName.string
     if not result then
@@ -297,7 +297,7 @@ override func @terminalCheckInstructionForGeneration.compareInstructionSyntaxSig
 override proc @terminalCheckInstructionForGeneration.generateInstruction (?!@StringSet _ioInclusionSet,
                                        ?!@u32 _ioTemporaryVariableIndex,
                                        ?!@StringSet ioUnusedVariableCppNameSet,
-                                       let @bool inGenerateSyntaxDirectedTranslationString,
+                                       let @Bool inGenerateSyntaxDirectedTranslationString,
                                        ?!@string ioGeneratedCode) {
 //--- Get synthetized attributes
   for terminalCheckAssignement in self.mTerminalCheckAssignementList do

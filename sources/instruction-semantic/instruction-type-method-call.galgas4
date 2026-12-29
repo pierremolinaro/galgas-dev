@@ -107,7 +107,7 @@ final class @typeMethodCallInstructionForGeneration : @semanticInstructionForGen
   private let @lstring mTypeName
   private let @lstring mMethodName
   private let [@actualParameterForGeneration] mActualParameterList
-  private let @bool mHasCompilerArgument
+  private let @Bool mHasCompilerArgument
 }
 
 //································································································*
@@ -115,7 +115,7 @@ final class @typeMethodCallInstructionForGeneration : @semanticInstructionForGen
 override proc @typeMethodCallInstructionForGeneration.generateInstruction (?!@StringSet ioInclusionSet,
                                     ?!@u32 ioTemporaryVariableIndex,
                                     ?!@StringSet ioUnusedVariableCppNameSet,
-                                    let @bool _inGenerateSyntaxDirectedTranslationString,
+                                    let @Bool _inGenerateSyntaxDirectedTranslationString,
                                     ?!@string ioGeneratedCode) {
   ioGeneratedCode += "{\n"
 //--- Parameters

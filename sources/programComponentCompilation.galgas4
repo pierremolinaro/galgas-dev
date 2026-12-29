@@ -72,8 +72,8 @@ proc compileBeforeClauseGalgas3
 struct @buildRuleGeneration {
   let @string mSourceFileExtension
   let @string mGrammarName
-  let @bool mGrammarHasTranslateFeature
-  let @bool mPerformParsing
+  let @Bool mGrammarHasTranslateFeature
+  let @Bool mPerformParsing
   let @string mRoutineMangledName
   let [@formalParameterSignatureElement] mStartSymbolFormalArguments
 }
@@ -122,7 +122,7 @@ proc compileProgramComponentGalgas3 (?![@lstring] ioUsefulnessRootEntities,
       sourceExtensions ++= src.mSourceExtension.string
     //--- Check grammar
       var [@formalParameterSignatureElement] formalParameterList = []
-      inSemanticContext.mGrammarMap.searchKey (src.mGrammar, ?let labelMap, ?*, ?let @bool hasTranslateFeature)
+      inSemanticContext.mGrammarMap.searchKey (src.mGrammar, ?let labelMap, ?*, ?let @Bool hasTranslateFeature)
       labelMap.searchKey ("".nowhere, ?let startSymbolFormalArgumentList)
       if src.mPerformParsing then
         for startSymbolFormalArgument in startSymbolFormalArgumentList do

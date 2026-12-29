@@ -22,7 +22,7 @@ struct @terminalAST {
   public let @lstring mTerminalName
   public let [@lexicalSentValue] mSentAttributeList
   public let @string mSyntaxErrorMessage
-  public let @bool atomicSelection #initArgLabel // True if atomic selection in source editor
+  public let @Bool atomicSelection #initArgLabel // True if atomic selection in source editor
   public let @u32 mStyleIndex // 0 if default style
 }
 
@@ -30,7 +30,7 @@ struct @terminalAST {
 
 map @lexicalExplicitTokenListMap {
   public let @lstring mTerminal
-  public let @bool atomicSelection #initArgLabel // True if atomic selection in source editor
+  public let @Bool atomicSelection #initArgLabel // True if atomic selection in source editor
   #insertSetter insertKey #errorMessage "the '%K' terminal has been already declared in the list"
   #searchMethod searchKey #errorMessage "the '%K' terminal is not declared"
 }
@@ -52,7 +52,7 @@ sortedarray @sortedTokenArray : @sortedToken {
 map @lexicalExplicitTokenListMapMap {
   public let @lexicalExplicitTokenListMap mExplicitTokenListMap
   public let @sortedTokenArray mTokenSortedList
-  public let @bool mShouldBeGenerated
+  public let @Bool mShouldBeGenerated
   #insertSetter insertKey #errorMessage "the '%K' token list has been already declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' token list is not declared"
 }
@@ -61,7 +61,7 @@ map @lexicalExplicitTokenListMapMap {
 
 map @lexicalMessageMap {
   public let @lstring mLexicalMessage
-  public let @bool mMessageIsUsed
+  public let @Bool mMessageIsUsed
   #insertSetter insertKey #errorMessage "the '%K' message has been already declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' message is not declared"
   #searchSubscript searchKey #errorMessage "the '%K' message is not declared"

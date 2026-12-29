@@ -200,7 +200,7 @@ final class @ifInstructionForGeneration : @semanticInstructionForGeneration {
   override proc generateInstruction (?!@StringSet ioInclusionSet,
                                       ?!@u32 ioTemporaryVariableIndex,
                                       ?!@StringSet ioUnusedVariableCppNameSet,
-                                      let @bool inGenerateSyntaxDirectedTranslationString,
+                                      let @Bool inGenerateSyntaxDirectedTranslationString,
                                       ?!@string ioGeneratedCode ) {
   //--- Generate test expression
     self.mExpressions.generateInstruction (

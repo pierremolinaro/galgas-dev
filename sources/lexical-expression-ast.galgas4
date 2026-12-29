@@ -207,7 +207,7 @@ final class @lexicalStringMatchAST : @lexicalExpressionAST {
 
 final class @lexicalStringNotMatchAST : @lexicalExpressionAST {
   private let [@lstring] mStringArray
-  private let @bool advanceOnMatch
+  private let @Bool advanceOnMatch
   private let @lstring mErrorMessage
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

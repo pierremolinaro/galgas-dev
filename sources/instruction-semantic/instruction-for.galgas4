@@ -98,7 +98,7 @@ syntax extension galgas4Syntax {
     let instructionLocation = @location.here
     var enumeratedObjectList = [@forInstructionEnumeratedObjectAST] ()
     repeat
-      let @bool ascending
+      let @Bool ascending
       select
         ascending = true
       or
@@ -183,7 +183,7 @@ syntax extension galgas4Syntax {
 
 struct @forInstructionEnumeratedObjectElementAST {
   public let @lstring mOptionalTypeName // Empty string if joker
-  public let @bool mDeclaredAsUnused // true if joker
+  public let @Bool mDeclaredAsUnused // true if joker
   public let @lstring mOptionalConstantName  // Empty string if joker
 }
 
@@ -356,7 +356,7 @@ final class @enumeratedCollectionCstListInExpAST : @abstractEnumeratedCollection
 //--------------------------------------------------------------------------------------------------
 
 struct @forInstructionEnumeratedObjectAST {
-  let @bool mAscending
+  let @Bool mAscending
   let @abstractEnumeratedCollectionAST mEnumeratedCollection
 }
 
@@ -569,7 +569,7 @@ final class @forInstructionForGeneration : @semanticInstructionForGeneration {
   override proc generateInstruction (?!@StringSet ioInclusionSet,
                                      ?!@u32 ioTemporaryVariableIndex,
                                      ?!@StringSet ioUnusedVariableCppNameSet,
-                                     let @bool inGenerateSyntaxDirectedTranslationString,
+                                     let @Bool inGenerateSyntaxDirectedTranslationString,
                                      ?!@string ioGeneratedCode) {
     var [@string] enumerationVarCppNameList = @()
     for entry in self.mEnumeratedObjectList do

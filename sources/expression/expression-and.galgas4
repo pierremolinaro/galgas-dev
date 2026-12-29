@@ -235,7 +235,7 @@ override proc @andShortExpressionForGeneration.generateExpression
   )
 //--- Generate Comparison
   let testVar = "test_" + ioTemporaryVariableIndex.string ; ioTemporaryVariableIndex += 1
-  ioGeneratedCode += "GGS_bool " + testVar + " = " + leftTemporaryOperand + " ;\n"
+  ioGeneratedCode += "GGS_Bool " + testVar + " = " + leftTemporaryOperand + " ;\n"
   ioGeneratedCode += "if (GalgasBool::boolTrue == " + testVar + ".boolEnum ()) {\n"
 //--- Right operand
   !?ioGeneratedCode.incIndentation (2)

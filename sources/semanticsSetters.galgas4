@@ -27,7 +27,7 @@ proc enterModifierWithInputArgument (?!@setterMap ioSetterMap,
   ?argTypeName:let @string inInputArgumentTypeName,
   ?argName:let @string inInputArgumentName,
   ?setterName:let @string inSetterName,
-  ?compilerArg:let @bool inHasCompilerArgument) {
+  ?compilerArg:let @Bool inHasCompilerArgument) {
   !?ioUnifiedTypeMap.makeEntryFromString (inInputArgumentTypeName, ?let argumentTypeIndex)
   var [@formalParameterSignatureElement] argList = @()
   argList ++= @("".nowhere, argumentTypeIndex, .argumentConstantIn, inInputArgumentName)
@@ -49,7 +49,7 @@ proc enterModifierWithOutputAndInputArguments (?!@setterMap ioSetterMap,
   ?inputArgTypeName:let @string inInputArgumentTypeName,
   ?inputArgName:let @string inInputArgumentName,
   ?setterName:let @string inSetterName,
-  ?compilerArg:let @bool inHasCompilerArgument) {
+  ?compilerArg:let @Bool inHasCompilerArgument) {
   !?ioUnifiedTypeMap.makeEntryFromString (inOutputArgumentTypeName, ?let outputArgumentTypeIndex)
   !?ioUnifiedTypeMap.makeEntryFromString (inInputArgumentTypeName, ?let inputArgumentTypeIndex)
   var [@formalParameterSignatureElement] argList = @()
@@ -73,7 +73,7 @@ proc enterModifierWith2InputArguments (?!@setterMap ioSetterMap,
   ?arg2TypeName:let @string inInputArgument2TypeName,
   ?arg2Name:let @string inInputArgument2Name,
   ?setterName:let @string inSetterName,
-  ?compilerArg:let @bool inHasCompilerArgument) {
+  ?compilerArg:let @Bool inHasCompilerArgument) {
   var [@formalParameterSignatureElement] argList = @()
   !?ioUnifiedTypeMap.makeEntryFromString (inInputArgument1TypeName, ?@unifiedTypeMapEntry argumentTypeIndex)
   argList ++= @("".nowhere, argumentTypeIndex, .argumentConstantIn, inInputArgument1Name)
@@ -92,7 +92,7 @@ proc enterModifierWith2InputArguments (?!@setterMap ioSetterMap,
 
 proc enterModifierWithoutArgument (?!@setterMap ioSetterMap,
                                    @string inSetterName,
-                                   ?compilerArg: @bool inHasCompilerArgument) {
+                                   ?compilerArg: @Bool inHasCompilerArgument) {
   !?ioSetterMap.insertOrReplace (
     inSetterName.nowhere,
     @methodKind. definedAsMember,

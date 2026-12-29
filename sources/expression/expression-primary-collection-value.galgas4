@@ -102,7 +102,7 @@ final class @collectionValueAST : @semanticExpressionAST {
       targetType = ioTypeMap.typeMapEntryForLKey (self.mTypeName)
     end
   //---
-    let @bool defaultInitializerHasCompilerArgument
+    let @Bool defaultInitializerHasCompilerArgument
     if targetType == .null then
       error self.mTypeName : "Cannot infer type" spoil outExpression, defaultInitializerHasCompilerArgument
     elsif not targetType.definition.supportArrayLiteral then
@@ -175,7 +175,7 @@ struct @collectionValueElementForGeneration {
 
 final class @expressionCollectionForGeneration : @semanticExpressionForGeneration {
   public let [@collectionValueElementForGeneration] expressionList
-  public let @bool hasCompilerArgument
+  public let @Bool hasCompilerArgument
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

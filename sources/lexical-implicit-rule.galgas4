@@ -44,7 +44,7 @@ final class @lexicalImplicitRuleAST : @abstractLexicalRuleAST {
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  override func lexicalRuleUsesLoopLocalVar () -> @bool {
+  override func lexicalRuleUsesLoopLocalVar () -> @Bool {
     result = false
   }
   

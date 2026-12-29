@@ -61,7 +61,7 @@ struct @localVarManager {
 
 
   mutating proc insertInitializedLocalVariable (let @lstring inVarName,
-                                                ?warnsIfNotMutated: let @bool inWarnsIfNotMutated,
+                                                ?warnsIfNotMutated: let @Bool inWarnsIfNotMutated,
                                                 let @unifiedTypeMapEntry inType,
                                                 let @string inCppName,
                                                 let @string inNameForCheckingFormalParameterUsing) {
@@ -294,7 +294,7 @@ struct @localVarManager {
                                                let @unifiedTypeMapEntry inType,
                                                let @string inCppName,
                                                let @string inNameForCheckingFormalParameterUsing,
-                                               ?initialized: let @bool inInitialized) {
+                                               ?initialized: let @Bool inInitialized) {
     let varName = @lstring ("self." + inPropertyName, inErrorLocation)
     !?self.mCurrentManager.insertKey (
       varName,
@@ -384,7 +384,7 @@ optionset @localVariableAttributes {
 
 enum @localVarValuation #equatable {
   case invalid //--- Error state, for disabled further error messages
-  case declared (@bool usedInSubscope) // The variable has no value
+  case declared (@Bool usedInSubscope) // The variable has no value
   case initialized // The variable has been written once
   case read // The variable has been written, and read
   case mutated // The variable has been rewritten
@@ -594,7 +594,7 @@ mutating proc [@scopeLocalVarMap].writeAccessInSubMap (let @lstring inVarName,
 //--------------------------------------------------------------------------------------------------
 
 mutating proc @localVarValuation.writeTransition (let @lstring inVarName,
-                                          ?inOverridenMap: let @bool inOverridenMap,
+                                          ?inOverridenMap: let @Bool inOverridenMap,
                                           let @localVariableAttributes inAttributes) {
   switch self
   case invalid : //--- Error state, for disabled further error messages
@@ -777,7 +777,7 @@ mutating proc [@scopeLocalVarMap].readWriteAccess (let @lstring inVarName,
 //--------------------------------------------------------------------------------------------------
 
 mutating proc @localVarValuation.readWriteTransition (let @lstring inVarName,
-                                              ?inOverridenMap: let @bool inOverridenMap,
+                                              ?inOverridenMap: let @Bool inOverridenMap,
                                               let @localVariableAttributes inAttributes) {
   !?self.readTransition (inVarName, inAttributes)
   !?self.writeTransition (inVarName, !inOverridenMap: inOverridenMap, inAttributes)

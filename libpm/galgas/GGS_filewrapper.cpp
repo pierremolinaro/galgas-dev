@@ -229,14 +229,14 @@ static const DirectoryWrapper * getDirectory (const String & inDirectory,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_filewrapper::getter_directoryExistsAtPath (const GGS_string & inPath,
+GGS_Bool GGS_filewrapper::getter_directoryExistsAtPath (const GGS_string & inPath,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inPath.isValid ()) {
     const GGS_string dir = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;
     if (dir.isValid ()) {
-      result = GGS_bool (getDirectory (dir.stringValue (), mRootDirectoryPtr)) ;
+      result = GGS_Bool (getDirectory (dir.stringValue (), mRootDirectoryPtr)) ;
     }
   }
   return result ;
@@ -244,17 +244,17 @@ GGS_bool GGS_filewrapper::getter_directoryExistsAtPath (const GGS_string & inPat
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_filewrapper::getter_fileExistsAtPath (const GGS_string & inPath,
+GGS_Bool GGS_filewrapper::getter_fileExistsAtPath (const GGS_string & inPath,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inPath.isValid ()) {
     const GGS_string path = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;
     if (path.isValid ()) {
       const String directoryPath = path.stringValue ().deletingLastPathComponent () ;
       const DirectoryWrapper * dir = getDirectory (directoryPath, mRootDirectoryPtr) ;
       const RegularFileWrapper * file = findFileInDirectory (dir, path.stringValue ().lastPathComponent ()) ;
-      result = GGS_bool (file != nullptr) ;
+      result = GGS_Bool (file != nullptr) ;
     }
   }
   return result ;

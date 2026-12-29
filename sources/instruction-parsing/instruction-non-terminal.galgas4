@@ -75,7 +75,7 @@ final class @nonterminalCallInstruction : @syntaxInstructionAST {
                                            ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                            let @analysisContext inAnalysisContext,
                                            ?!@unifiedTypeMap ioTypeMap,
-                                            let @bool inHasTranslateFeature,
+                                            let @Bool inHasTranslateFeature,
                                             let @terminalMap _inTerminalMap,
                                             let @string _inLexiqueName,
                                             let @nonterminalMap inNonterminalMap,
@@ -155,7 +155,7 @@ override proc @nonterminalInstructionForGeneration.appendSyntaxSignature
 
 override func @nonterminalInstructionForGeneration.compareInstructionSyntaxSignature
   (?let @semanticInstructionForGeneration inTestedInstruction
-  ) ->@bool {
+  ) ->@Bool {
   if let si = inTestedInstruction as? @nonterminalInstructionForGeneration then
     result = self.mNonterminalName == si.mNonterminalName
     if not result then
@@ -183,7 +183,7 @@ override func @nonterminalInstructionForGeneration.compareInstructionSyntaxSigna
 override proc @nonterminalInstructionForGeneration.generateInstruction (?!@StringSet ioInclusionSet,
                             ?!@u32 ioTemporaryVariableIndex,
                             ?!@StringSet ioUnusedVariableCppNameSet,
-                            let @bool inGenerateSyntaxDirectedTranslationString,
+                            let @Bool inGenerateSyntaxDirectedTranslationString,
                             ?!@string ioGeneratedCode) {
 //--- Parameters
   var parameterCppNameList = [@string] ()

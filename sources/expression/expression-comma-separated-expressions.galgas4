@@ -29,7 +29,7 @@ syntax extension galgas4Syntax {
     repeat
       select
         let @lstring varName
-        let @bool isConstant
+        let @Bool isConstant
         select
           $var$
           $identifier$ (?varName)
@@ -101,12 +101,12 @@ syntax extension galgas4Syntax {
 enum @CommaSeparatedExpressionElement {
   case regularExpression (@semanticExpressionAST exp, @location endOfExp)
   case letVarExpClassCast (@lstring varName,
-                  @bool isConstant,
+                  @Bool isConstant,
                   @semanticExpressionAST exp,
                   @location endOfExp,
                   @lstring typeName)
   case letVarExpEnumCast (@lstring varName,
-                          @bool isConstant,
+                          @Bool isConstant,
                           @semanticExpressionAST expression,
                           @location endOfExpression,
                           @lstring enumConstantName)
@@ -281,7 +281,7 @@ proc [@CommaSeparatedExpressionElement].analyzeSemanticExpressionList (let @lstr
           testType = castType
         //--- Check expression type is a descendant of named type
           var @unifiedTypeMapEntry t = castType
-          var @bool found = t == analyzedExpression.mResultType
+          var @Bool found = t == analyzedExpression.mResultType
           loop
           while (not found) & t.definition.superType != .null do
             t = t.definition.superType
@@ -344,11 +344,11 @@ enum @CommaSeparatedExpressionElementForGeneration {
                   @unifiedTypeMapEntry targetType,
                   @unifiedTypeMapEntry testType)
   case optionalExp (@string targetVarCppName,
-                    @bool isConstant,
+                    @Bool isConstant,
                     @semanticExpressionForGeneration exp,
                     @unifiedTypeMapEntry targetType)
   case letVarExpEnumCast (@string unwrappedTargetVariableCppName,
-                          @bool isConstant,
+                          @Bool isConstant,
                           @string wrappedTargetVariableCppName,
                           @unifiedTypeMapEntry wrappedType,
                           @unifiedTypeMapEntry unwrappedType,

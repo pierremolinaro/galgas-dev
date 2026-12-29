@@ -13,7 +13,7 @@
 //   Routine checkDiadicOperator?operatorIsHandled??&&
 //--------------------------------------------------------------------------------------------------
 
-void routine_checkDiadicOperator_3F_operatorIsHandled_3F__3F__26__26_ (const class GGS_bool constinArgument0,
+void routine_checkDiadicOperator_3F_operatorIsHandled_3F__3F__26__26_ (const class GGS_Bool constinArgument0,
                                                                        const class GGS_string constinArgument1,
                                                                        const class GGS_location constinArgument2,
                                                                        class GGS_semanticExpressionForGeneration & ioArgument3,
@@ -282,7 +282,7 @@ class GGS_string function_grammarZone_33_HeaderGalgas_33_ (const class GGS_strin
                                                            const class GGS_nonTerminalSymbolMapForGrammarAnalysis & constinArgument1,
                                                            const class GGS__5B_nonTerminalToAdd_5D_ & constinArgument2,
                                                            const class GGS_string & constinArgument3,
-                                                           const class GGS_bool & constinArgument4,
+                                                           const class GGS_Bool & constinArgument4,
                                                            const class GGS_string & constinArgument5,
                                                            const class GGS__5B_lstring_5D_ & constinArgument6,
                                                            Compiler * inCompiler
@@ -306,7 +306,7 @@ class GGS_string function_codeblocks_5F_project (const class GGS_string & consti
                                                  const class GGS_string & constinArgument2,
                                                  const class GGS__5B_string_5D_ & constinArgument3,
                                                  const class GGS_string & constinArgument4,
-                                                 const class GGS_bool & constinArgument5,
+                                                 const class GGS_Bool & constinArgument5,
                                                  const class GGS_string & constinArgument6,
                                                  const class GGS_string & constinArgument7,
                                                  Compiler * inCompiler
@@ -372,7 +372,7 @@ void routine_analyzeConstructorInvocation_3F__26__3F__3F__26__26__3F__3F__3F__21
                                                                                                    class GGS_unifiedTypeMapEntry & outArgument9,
                                                                                                    class GGS_unifiedTypeMapEntry & outArgument10,
                                                                                                    class GGS__5B_semanticExpressionForGeneration_5D_ & outArgument11,
-                                                                                                   class GGS_bool & outArgument12,
+                                                                                                   class GGS_Bool & outArgument12,
                                                                                                    class GGS__5B_unifiedTypeMapEntry_5D_ & outArgument13,
                                                                                                    Compiler * inCompiler
                                                                                                    COMMA_LOCATION_ARGS) ;

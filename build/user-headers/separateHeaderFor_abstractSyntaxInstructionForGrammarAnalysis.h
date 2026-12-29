@@ -17,7 +17,7 @@ class cPtr_abstractSyntaxInstructionForGrammarAnalysis : public AbstractStrongPt
 
 
 //--- Extension func isLinear
-  public: virtual class GGS_bool getter_isLinear (Compiler * COMMA_LOCATION_ARGS) const = 0 ;
+  public: virtual class GGS_Bool getter_isLinear (Compiler * COMMA_LOCATION_ARGS) const = 0 ;
 
 //--- Extension proc tikzNodeForSyntaxInstruction
   public: virtual void method_tikzNodeForSyntaxInstruction (class GGS__5B_row_5D_ & arg_ioRowList,
@@ -27,7 +27,7 @@ class cPtr_abstractSyntaxInstructionForGrammarAnalysis : public AbstractStrongPt
            class GGS_string & arg_ioArrowShape,
            class GGS_string & arg_ioArrows,
            class GGS_u_33__32_ & arg_ioMaxUsedRowIndex,
-           const class GGS_bool arg_inDebug,
+           const class GGS_Bool arg_inDebug,
            Compiler * COMMA_LOCATION_ARGS) = 0 ;
 
 

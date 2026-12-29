@@ -164,7 +164,7 @@ final class @initializerCallAST : @semanticExpressionAST {
       ?let @unifiedTypeMapEntry instanciedType,
       ?let @lstring initializerName,
       ?let [@semanticExpressionForGeneration] constructorEffectiveParameterList,
-      ?let @bool hasCompilerArgument
+      ?let @Bool hasCompilerArgument
     )
   //--- Usefull entity graph
     let typeUsefulnessName = typeNameForUsefulEntitiesGraph (instanciedType.definition.typeName)
@@ -197,7 +197,7 @@ private proc analyzeInitializerInvocation (let @lstring inUsefulnessCallerEntity
                       !@unifiedTypeMapEntry outInstanciedType,
                       !@lstring outInitializerName,
                       ![@semanticExpressionForGeneration] outConstructorEffectiveParameterList,
-                      !@bool outHasCompilerArgument) {
+                      !@Bool outHasCompilerArgument) {
   outInstanciedType = inType
   if inTypeName.string != "" then
     outInstanciedType = ioTypeMap.typeMapEntryForLKey (inTypeName)
@@ -281,7 +281,7 @@ private proc analyzeInitializerInvocation (let @lstring inUsefulnessCallerEntity
 final class @initializerCallForGeneration : @semanticExpressionForGeneration {
   private let @string initializerName
   private let [@semanticExpressionForGeneration] mEffectiveParameterList
-  private let @bool mHasCompilerArgument
+  private let @Bool mHasCompilerArgument
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

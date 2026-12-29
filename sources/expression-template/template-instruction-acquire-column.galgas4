@@ -79,7 +79,7 @@ final class @templateStringInstructionAcquireColumnForGeneration : @templateStri
                                         ?!@StringSet _ioInclusionSet,
                                         ?!@u32 _ioTemporaryVariableIndex,
                                         ?!@StringSet _ioUnusedVariableCppNameSet,
-                                        ?!@bool ioUseColumnMarker) {
+                                        ?!@Bool ioUseColumnMarker) {
     ioUseColumnMarker = true
     ioGeneratedCode += inColumnVarCppName + " = " + inTargetVarCppName + ".currentColumn () ;\n"
   }

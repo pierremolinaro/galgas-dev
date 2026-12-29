@@ -26,25 +26,25 @@ static bool boolValueFromComparisonKindAndComparisonResult (const ComparisonKind
 
 //--------------------------------------------------------------------------------------------------
 //
-//                     'GGS_bool' class                                                       
+//                     'GGS_Bool' class                                                       
 //
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool::GGS_bool (void) :
+GGS_Bool::GGS_Bool (void) :
 mIsValid (false),
 mBoolValue (false) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool::GGS_bool (const bool inValue) :
+GGS_Bool::GGS_Bool (const bool inValue) :
 mIsValid (true),
 mBoolValue (inValue) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool::GGS_bool (const bool inIsBuilt,
+GGS_Bool::GGS_Bool (const bool inIsBuilt,
                     const bool inValue) :
 mIsValid (inIsBuilt),
 mBoolValue (inValue) {
@@ -52,7 +52,7 @@ mBoolValue (inValue) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool::GGS_bool (const ComparisonKind inComparisonKind,
+GGS_Bool::GGS_Bool (const ComparisonKind inComparisonKind,
                           const ComparisonResult inComparisonResult) :
 mIsValid (ComparisonResult::invalid != inComparisonResult),
 mBoolValue (boolValueFromComparisonKindAndComparisonResult (inComparisonKind, inComparisonResult)) {
@@ -60,7 +60,7 @@ mBoolValue (boolValueFromComparisonKindAndComparisonResult (inComparisonKind, in
 
 //--------------------------------------------------------------------------------------------------
 
-GalgasBool GGS_bool::boolEnum (void) const {
+GalgasBool GGS_Bool::boolEnum (void) const {
   GalgasBool result = GalgasBool::boolNotValid ;
   if (isValid ()) {
     result = mBoolValue ? GalgasBool::boolTrue : GalgasBool::boolFalse ;
@@ -70,7 +70,7 @@ GalgasBool GGS_bool::boolEnum (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_bool::objectCompare (const GGS_bool & inOperand) const {
+ComparisonResult GGS_Bool::objectCompare (const GGS_Bool & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {
     if (mBoolValue < inOperand.mBoolValue) {
@@ -86,50 +86,50 @@ ComparisonResult GGS_bool::objectCompare (const GGS_bool & inOperand) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_bool::operator_and (const GGS_bool & inOperand2
+GGS_Bool GGS_Bool::operator_and (const GGS_Bool & inOperand2
                                        COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inOperand2.isValid ()) {
-    result = GGS_bool (mBoolValue && inOperand2.mBoolValue) ;
+    result = GGS_Bool (mBoolValue && inOperand2.mBoolValue) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_bool::operator_or (const GGS_bool & inOperand2
+GGS_Bool GGS_Bool::operator_or (const GGS_Bool & inOperand2
                                       COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && (inOperand2.isValid ())) {
-    result = GGS_bool (mBoolValue || inOperand2.mBoolValue) ;
+    result = GGS_Bool (mBoolValue || inOperand2.mBoolValue) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_bool::operator_xor (const GGS_bool & inOperand2
+GGS_Bool GGS_Bool::operator_xor (const GGS_Bool & inOperand2
                                        COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inOperand2.isValid ()) {
-    result = GGS_bool (mBoolValue != inOperand2.mBoolValue) ;
+    result = GGS_Bool (mBoolValue != inOperand2.mBoolValue) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_bool::operator_not (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+GGS_Bool GGS_Bool::operator_not (UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
   if (isValid ()) {
-    result = GGS_bool (!mBoolValue) ;
+    result = GGS_Bool (!mBoolValue) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_bool::getter_string (UNUSED_LOCATION_ARGS) const {
+GGS_string GGS_Bool::getter_string (UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   if (isValid ()) {
     result = GGS_string (mBoolValue ? "true" : "false") ;
@@ -139,7 +139,7 @@ GGS_string GGS_bool::getter_string (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_bool::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_string GGS_Bool::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (isValid ()) {
     s = mBoolValue ? "true" : "false" ;
@@ -151,7 +151,7 @@ GGS_string GGS_bool::getter_description (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_bool::getter_u_33__32_ (UNUSED_LOCATION_ARGS) const {
+GGS_u_33__32_ GGS_Bool::getter_u_33__32_ (UNUSED_LOCATION_ARGS) const {
   GGS_u_33__32_ result ;
   if (isValid ()) {
     result = GGS_u_33__32_ ((uint32_t) (mBoolValue ? 1 : 0)) ;
@@ -161,7 +161,7 @@ GGS_u_33__32_ GGS_bool::getter_u_33__32_ (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bigint GGS_bool::getter_bigint (UNUSED_LOCATION_ARGS) const {
+GGS_bigint GGS_Bool::getter_bigint (UNUSED_LOCATION_ARGS) const {
   GGS_bigint result ;
   if (isValid ()) {
     result = GGS_bigint (BigSigned (true, uint64_t (mBoolValue ? 1 : 0))) ;
@@ -171,7 +171,7 @@ GGS_bigint GGS_bool::getter_bigint (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_S_33__32_ GGS_bool::getter_s_33__32_ (UNUSED_LOCATION_ARGS) const {
+GGS_S_33__32_ GGS_Bool::getter_s_33__32_ (UNUSED_LOCATION_ARGS) const {
   GGS_S_33__32_ result ;
   if (isValid ()) {
     result = GGS_S_33__32_ (mBoolValue ? 1 : 0) ;
@@ -181,7 +181,7 @@ GGS_S_33__32_ GGS_bool::getter_s_33__32_ (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_U_36__34_ GGS_bool::getter_u_36__34_ (UNUSED_LOCATION_ARGS) const {
+GGS_U_36__34_ GGS_Bool::getter_u_36__34_ (UNUSED_LOCATION_ARGS) const {
   GGS_U_36__34_ result ;
   if (isValid ()) {
     result = GGS_U_36__34_ (mBoolValue ? 1 : 0) ;
@@ -191,7 +191,7 @@ GGS_U_36__34_ GGS_bool::getter_u_36__34_ (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_S_36__34_ GGS_bool::getter_s_36__34_ (UNUSED_LOCATION_ARGS) const {
+GGS_S_36__34_ GGS_Bool::getter_s_36__34_ (UNUSED_LOCATION_ARGS) const {
   GGS_S_36__34_ result ;
   if (isValid ()) {
     result = GGS_S_36__34_ (mBoolValue ? 1 : 0) ;

@@ -34,7 +34,7 @@ enum @selfMutability #equatable {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func propertiesAreMutable () -> @bool {
+  func propertiesAreMutable () -> @Bool {
     switch self
     case none : result = false
     case propertiesAreMutableSelfIsNot, selfAndPropertiesAreMutable, initializer : result = true
@@ -43,7 +43,7 @@ enum @selfMutability #equatable {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func selfIsMutable () -> @bool {
+  func selfIsMutable () -> @Bool {
     switch self
     case none, propertiesAreMutableSelfIsNot : result = false
     case selfAndPropertiesAreMutable, initializer : result = true
@@ -162,7 +162,7 @@ proc checkAssignmentTypeWithImplicitGetterCall (?targetType: @unifiedTypeMapEntr
 
 //--------------------------------------------------------------------------------------------------
 
-proc checkDiadicOperator (?operatorIsHandled: let @bool inOperandIsHandled,
+proc checkDiadicOperator (?operatorIsHandled: let @Bool inOperandIsHandled,
                           let @string inOperatorNameForErrorMessage,
                           let @location inErrorLocation,
                           ?!@semanticExpressionForGeneration ioLeftExpression,
@@ -176,7 +176,7 @@ proc checkDiadicOperator (?operatorIsHandled: let @bool inOperandIsHandled,
       + "' operator (right operand type is '@" + rightResultType.definition.typeName.string + ")"
   else
     var @unifiedTypeMapEntry rightType = rightResultType
-    var @bool ok = leftResultType == rightType
+    var @Bool ok = leftResultType == rightType
     loop while (not ok) & (rightType.definition.superType != .null) do
       rightType = rightType.definition.superType
       ok = leftResultType == rightType
@@ -233,7 +233,7 @@ proc checkDiadicOperator (?operatorIsHandled: let @bool inOperandIsHandled,
 
 //--------------------------------------------------------------------------------------------------
 
-private proc convertBigInt (?!@bool ioHandled,
+private proc convertBigInt (?!@Bool ioHandled,
                             ?!@semanticExpressionForGeneration ioExpression,
                             ?fromType: @unifiedTypeMapEntry inType) {
   if not ioHandled, let bigIntSource = ioExpression as? @literalBigIntExpressionForGeneration then

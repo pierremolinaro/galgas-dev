@@ -381,8 +381,8 @@ class GGS_terminalDeclarationAST final {
     return mProperty_mStyle ;
   }
 
-  public: GGS_bool mProperty_nonAtomicSelection ;
-  public: inline GGS_bool readProperty_nonAtomicSelection (void) const {
+  public: GGS_Bool mProperty_nonAtomicSelection ;
+  public: inline GGS_Bool readProperty_nonAtomicSelection (void) const {
     return mProperty_nonAtomicSelection ;
   }
 
@@ -410,7 +410,7 @@ class GGS_terminalDeclarationAST final {
     mProperty_mStyle = inValue ;
   }
 
-  public: inline void setter_setNonAtomicSelection (const GGS_bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setNonAtomicSelection (const GGS_Bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_nonAtomicSelection = inValue ;
   }
 
@@ -422,7 +422,7 @@ class GGS_terminalDeclarationAST final {
                                       const GGS__5B_sentLexicalAttributeAST_5D_ & in_mSentAttributeList,
                                       const GGS_lstring & in_mSyntaxErrorMessage,
                                       const GGS_lstring & in_mStyle,
-                                      const GGS_bool & in_nonAtomicSelection) ;
+                                      const GGS_Bool & in_nonAtomicSelection) ;
 
 //--------------------------------- Copy constructor
   public: GGS_terminalDeclarationAST (const GGS_terminalDeclarationAST & inSource) ;
@@ -437,7 +437,7 @@ class GGS_terminalDeclarationAST final {
                                                                                         const class GGS__5B_sentLexicalAttributeAST_5D_ & inOperand1,
                                                                                         const class GGS_lstring & inOperand2,
                                                                                         const class GGS_lstring & inOperand3,
-                                                                                        const class GGS_bool & inOperand4,
+                                                                                        const class GGS_Bool & inOperand4,
                                                                                         Compiler * inCompiler
                                                                                         COMMA_LOCATION_ARGS) ;
 
@@ -1384,7 +1384,7 @@ class cPtr_abstractLexicalRuleAST : public AbstractStrongPtrClass {
            Compiler * COMMA_LOCATION_ARGS) const = 0 ;
 
 //--- Extension func lexicalRuleUsesLoopLocalVar
-  public: virtual class GGS_bool getter_lexicalRuleUsesLoopLocalVar (Compiler * COMMA_LOCATION_ARGS) const = 0 ;
+  public: virtual class GGS_Bool getter_lexicalRuleUsesLoopLocalVar (Compiler * COMMA_LOCATION_ARGS) const = 0 ;
 
 //--- Extension proc checkLexicalRule
   public: virtual void method_checkLexicalRule (class GGS_lexiqueAnalysisContext & arg_ioLexiqueAnalysisContext,
@@ -2123,7 +2123,7 @@ class cPtr_lexicalInstructionAST : public AbstractStrongPtrClass {
            Compiler * COMMA_LOCATION_ARGS) const = 0 ;
 
 //--- Extension func lexicalInstructionUsesLoopLocalVariable
-  public: virtual class GGS_bool getter_lexicalInstructionUsesLoopLocalVariable (Compiler * COMMA_LOCATION_ARGS) const = 0 ;
+  public: virtual class GGS_Bool getter_lexicalInstructionUsesLoopLocalVariable (Compiler * COMMA_LOCATION_ARGS) const = 0 ;
 
 //--- Extension proc checkLexicalInstruction
   public: virtual void method_checkLexicalInstruction (class GGS_lexiqueAnalysisContext & arg_ioLexiqueAnalysisContext,
@@ -2481,8 +2481,8 @@ class GGS_lexicalListEntryAST final {
     return mProperty_mTerminalSpelling ;
   }
 
-  public: GGS_bool mProperty_nonAtomicSelection ;
-  public: inline GGS_bool readProperty_nonAtomicSelection (void) const {
+  public: GGS_Bool mProperty_nonAtomicSelection ;
+  public: inline GGS_Bool readProperty_nonAtomicSelection (void) const {
     return mProperty_nonAtomicSelection ;
   }
 
@@ -2502,7 +2502,7 @@ class GGS_lexicalListEntryAST final {
     mProperty_mTerminalSpelling = inValue ;
   }
 
-  public: inline void setter_setNonAtomicSelection (const GGS_bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setNonAtomicSelection (const GGS_Bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_nonAtomicSelection = inValue ;
   }
 
@@ -2512,7 +2512,7 @@ class GGS_lexicalListEntryAST final {
 //--------------------------------- Native constructor
   public: GGS_lexicalListEntryAST (const GGS_lstring & in_mEntrySpelling,
                                    const GGS_lstring & in_mTerminalSpelling,
-                                   const GGS_bool & in_nonAtomicSelection) ;
+                                   const GGS_Bool & in_nonAtomicSelection) ;
 
 //--------------------------------- Copy constructor
   public: GGS_lexicalListEntryAST (const GGS_lexicalListEntryAST & inSource) ;
@@ -2525,7 +2525,7 @@ class GGS_lexicalListEntryAST final {
 //--------------------------------- Initializers
   public: static GGS_lexicalListEntryAST init_21__21__21_nonAtomicSelection (const class GGS_lstring & inOperand0,
                                                                              const class GGS_lstring & inOperand1,
-                                                                             const class GGS_bool & inOperand2,
+                                                                             const class GGS_Bool & inOperand2,
                                                                              Compiler * inCompiler
                                                                              COMMA_LOCATION_ARGS) ;
 
@@ -2732,14 +2732,14 @@ class GGS_semanticDeclarationAST : public AC_GALGAS_reference_class {
   public: GGS_semanticDeclarationAST (const class cPtr_semanticDeclarationAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-  public: class GGS_bool readProperty_isPredefined (void) const ;
+  public: class GGS_Bool readProperty_isPredefined (void) const ;
 
 
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_semanticDeclarationAST init_21_isPredefined (const class GGS_bool & inOperand0,
+  public: static GGS_semanticDeclarationAST init_21_isPredefined (const class GGS_Bool & inOperand0,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) ;
 
@@ -2767,7 +2767,7 @@ class GGS_semanticDeclarationAST : public AC_GALGAS_reference_class {
 class cPtr_semanticDeclarationAST : public AbstractStrongPtrClass {
 
 //--------------------------------- Initializers
-  public: void semanticDeclarationAST_init_21_isPredefined (const class GGS_bool & inOperand0,
+  public: void semanticDeclarationAST_init_21_isPredefined (const class GGS_Bool & inOperand0,
                                                             Compiler * inCompiler) ;
 
 
@@ -2832,14 +2832,14 @@ class cPtr_semanticDeclarationAST : public AbstractStrongPtrClass {
 
 
 //--- Properties
-  public: GGS_bool mProperty_isPredefined ;
+  public: GGS_Bool mProperty_isPredefined ;
 
 
 //--- Default constructor
   public: cPtr_semanticDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_semanticDeclarationAST (const GGS_bool & in_isPredefined,
+  public: cPtr_semanticDeclarationAST (const GGS_Bool & in_isPredefined,
                                        Compiler * inCompiler
                                        COMMA_LOCATION_ARGS) ;
 
@@ -3046,7 +3046,7 @@ class GGS_lexicalTypeEnum final {
   private: Enumeration mEnumerationValue ;
 
 //--------------------------------- Value test
-  public: GGS_bool is (const Enumeration inTestedValue) const ;
+  public: GGS_Bool is (const Enumeration inTestedValue) const ;
 
 //--------------------------------- Accessors
   public: inline bool isValid (void) const {
@@ -3417,13 +3417,13 @@ class cPtr_semanticDeclarationForGeneration : public AbstractStrongPtrClass {
   public: virtual class GGS_string getter_getImplementationCppFileName (Compiler * COMMA_LOCATION_ARGS) const = 0 ;
 
 //--- Extension func hasCppHeaderFile
-  public: virtual class GGS_bool getter_hasCppHeaderFile (Compiler * COMMA_LOCATION_ARGS) const = 0 ;
+  public: virtual class GGS_Bool getter_hasCppHeaderFile (Compiler * COMMA_LOCATION_ARGS) const = 0 ;
 
 //--- Extension func headerKind
   public: virtual class GGS_headerKind getter_headerKind (Compiler * COMMA_LOCATION_ARGS) const = 0 ;
 
 //--- Extension func isPredefined
-  public: virtual class GGS_bool getter_isPredefined (Compiler * COMMA_LOCATION_ARGS) const = 0 ;
+  public: virtual class GGS_Bool getter_isPredefined (Compiler * COMMA_LOCATION_ARGS) const = 0 ;
 
 //--- Extension proc appendDeclaration1
   public: virtual void method_appendDeclaration_31_ (class GGS_StringSet & arg__ioInclusionSet,
@@ -3660,8 +3660,8 @@ class GGS_terminalAST final {
     return mProperty_mSyntaxErrorMessage ;
   }
 
-  public: GGS_bool mProperty_atomicSelection ;
-  public: inline GGS_bool readProperty_atomicSelection (void) const {
+  public: GGS_Bool mProperty_atomicSelection ;
+  public: inline GGS_Bool readProperty_atomicSelection (void) const {
     return mProperty_atomicSelection ;
   }
 
@@ -3690,7 +3690,7 @@ class GGS_terminalAST final {
     mProperty_mSyntaxErrorMessage = inValue ;
   }
 
-  public: inline void setter_setAtomicSelection (const GGS_bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setAtomicSelection (const GGS_Bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_atomicSelection = inValue ;
   }
 
@@ -3705,7 +3705,7 @@ class GGS_terminalAST final {
   public: GGS_terminalAST (const GGS_lstring & in_mTerminalName,
                            const GGS__5B_lexicalSentValue_5D_ & in_mSentAttributeList,
                            const GGS_string & in_mSyntaxErrorMessage,
-                           const GGS_bool & in_atomicSelection,
+                           const GGS_Bool & in_atomicSelection,
                            const GGS_u_33__32_ & in_mStyleIndex) ;
 
 //--------------------------------- Copy constructor
@@ -3720,7 +3720,7 @@ class GGS_terminalAST final {
   public: static GGS_terminalAST init_21__21__21__21_atomicSelection_21_ (const class GGS_lstring & inOperand0,
                                                                           const class GGS__5B_lexicalSentValue_5D_ & inOperand1,
                                                                           const class GGS_string & inOperand2,
-                                                                          const class GGS_bool & inOperand3,
+                                                                          const class GGS_Bool & inOperand3,
                                                                           const class GGS_u_33__32_ & inOperand4,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) ;
@@ -3776,7 +3776,7 @@ class GGS_lexiqueComponentAST : public GGS_semanticDeclarationAST {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_lexiqueComponentAST init_21_isPredefined_21__21__21__21__21__21__21__21_ (const class GGS_bool & inOperand0,
+  public: static GGS_lexiqueComponentAST init_21_isPredefined_21__21__21__21__21__21__21__21_ (const class GGS_Bool & inOperand0,
                                                                                                const class GGS_lstring & inOperand1,
                                                                                                const class GGS__5B_lexicalAttributeAST_5D_ & inOperand2,
                                                                                                const class GGS__5B_terminalDeclarationAST_5D_ & inOperand3,
@@ -3812,7 +3812,7 @@ class GGS_lexiqueComponentAST : public GGS_semanticDeclarationAST {
 class cPtr_lexiqueComponentAST : public cPtr_semanticDeclarationAST {
 
 //--------------------------------- Initializers
-  public: void lexiqueComponentAST_init_21_isPredefined_21__21__21__21__21__21__21__21_ (const class GGS_bool & inOperand0,
+  public: void lexiqueComponentAST_init_21_isPredefined_21__21__21__21__21__21__21__21_ (const class GGS_Bool & inOperand0,
                                                                                          const class GGS_lstring & inOperand1,
                                                                                          const class GGS__5B_lexicalAttributeAST_5D_ & inOperand2,
                                                                                          const class GGS__5B_terminalDeclarationAST_5D_ & inOperand3,
@@ -3873,7 +3873,7 @@ class cPtr_lexiqueComponentAST : public cPtr_semanticDeclarationAST {
   public: cPtr_lexiqueComponentAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_lexiqueComponentAST (const GGS_bool & in_isPredefined,
+  public: cPtr_lexiqueComponentAST (const GGS_Bool & in_isPredefined,
                                     const GGS_lstring & in_mLexiqueComponentName,
                                     const GGS__5B_lexicalAttributeAST_5D_ & in_mLexicalPropertyListAST,
                                     const GGS__5B_terminalDeclarationAST_5D_ & in_mTerminalDeclarationListAST,
@@ -3915,7 +3915,7 @@ class GGS_xcodeProject final {
   private: Enumeration mEnumerationValue ;
 
 //--------------------------------- Value test
-  public: GGS_bool is (const Enumeration inTestedValue) const ;
+  public: GGS_Bool is (const Enumeration inTestedValue) const ;
 
 //--------------------------------- Accessors
   public: inline bool isValid (void) const {
@@ -4432,8 +4432,8 @@ class GGS_projectBuildSource final {
     return mProperty_mGrammar ;
   }
 
-  public: GGS_bool mProperty_mPerformParsing ;
-  public: inline GGS_bool readProperty_mPerformParsing (void) const {
+  public: GGS_Bool mProperty_mPerformParsing ;
+  public: inline GGS_Bool readProperty_mPerformParsing (void) const {
     return mProperty_mPerformParsing ;
   }
 
@@ -4458,7 +4458,7 @@ class GGS_projectBuildSource final {
     mProperty_mGrammar = inValue ;
   }
 
-  public: inline void setter_setMPerformParsing (const GGS_bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMPerformParsing (const GGS_Bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mPerformParsing = inValue ;
   }
 
@@ -4472,7 +4472,7 @@ class GGS_projectBuildSource final {
 //--------------------------------- Native constructor
   public: GGS_projectBuildSource (const GGS_lstring & in_mSourceExtension,
                                   const GGS_lstring & in_mGrammar,
-                                  const GGS_bool & in_mPerformParsing,
+                                  const GGS_Bool & in_mPerformParsing,
                                   const GGS_lstring & in_mProcedureName) ;
 
 //--------------------------------- Copy constructor
@@ -4486,7 +4486,7 @@ class GGS_projectBuildSource final {
 //--------------------------------- Initializers
   public: static GGS_projectBuildSource init_21__21__21__21_ (const class GGS_lstring & inOperand0,
                                                               const class GGS_lstring & inOperand1,
-                                                              const class GGS_bool & inOperand2,
+                                                              const class GGS_Bool & inOperand2,
                                                               const class GGS_lstring & inOperand3,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) ;
@@ -4617,12 +4617,12 @@ class GGS_lexicalStyleMap_2D_element_3F_ {
   }
 
 //--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
+  public: inline GGS_Bool readProperty_isNil (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
   }
 
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
+  public: inline GGS_Bool readProperty_isSome (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
   }
 
   
@@ -4896,8 +4896,8 @@ class GGS_formalParameterAST final {
     return mProperty_mFormalArgumentName ;
   }
 
-  public: GGS_bool mProperty_mIsUnused ;
-  public: inline GGS_bool readProperty_mIsUnused (void) const {
+  public: GGS_Bool mProperty_mIsUnused ;
+  public: inline GGS_Bool readProperty_mIsUnused (void) const {
     return mProperty_mIsUnused ;
   }
 
@@ -4925,7 +4925,7 @@ class GGS_formalParameterAST final {
     mProperty_mFormalArgumentName = inValue ;
   }
 
-  public: inline void setter_setMIsUnused (const GGS_bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMIsUnused (const GGS_Bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mIsUnused = inValue ;
   }
 
@@ -4937,7 +4937,7 @@ class GGS_formalParameterAST final {
                                   const GGS_formalArgumentPassingModeAST & in_mFormalArgumentPassingMode,
                                   const GGS_lstring & in_mFormalArgumentTypeName,
                                   const GGS_lstring & in_mFormalArgumentName,
-                                  const GGS_bool & in_mIsUnused) ;
+                                  const GGS_Bool & in_mIsUnused) ;
 
 //--------------------------------- Copy constructor
   public: GGS_formalParameterAST (const GGS_formalParameterAST & inSource) ;
@@ -4952,7 +4952,7 @@ class GGS_formalParameterAST final {
                                                                   const class GGS_formalArgumentPassingModeAST & inOperand1,
                                                                   const class GGS_lstring & inOperand2,
                                                                   const class GGS_lstring & inOperand3,
-                                                                  const class GGS_bool & inOperand4,
+                                                                  const class GGS_Bool & inOperand4,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) ;
 
@@ -5168,13 +5168,13 @@ class GGS_formalInputParameterAST final {
     return mProperty_mFormalArgumentName ;
   }
 
-  public: GGS_bool mProperty_mIsUnused ;
-  public: inline GGS_bool readProperty_mIsUnused (void) const {
+  public: GGS_Bool mProperty_mIsUnused ;
+  public: inline GGS_Bool readProperty_mIsUnused (void) const {
     return mProperty_mIsUnused ;
   }
 
-  public: GGS_bool mProperty_mIsConstant ;
-  public: inline GGS_bool readProperty_mIsConstant (void) const {
+  public: GGS_Bool mProperty_mIsConstant ;
+  public: inline GGS_Bool readProperty_mIsConstant (void) const {
     return mProperty_mIsConstant ;
   }
 
@@ -5198,11 +5198,11 @@ class GGS_formalInputParameterAST final {
     mProperty_mFormalArgumentName = inValue ;
   }
 
-  public: inline void setter_setMIsUnused (const GGS_bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMIsUnused (const GGS_Bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mIsUnused = inValue ;
   }
 
-  public: inline void setter_setMIsConstant (const GGS_bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMIsConstant (const GGS_Bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mIsConstant = inValue ;
   }
 
@@ -5213,8 +5213,8 @@ class GGS_formalInputParameterAST final {
   public: GGS_formalInputParameterAST (const GGS_lstring & in_mFormalSelector,
                                        const GGS_lstring & in_mFormalArgumentTypeName,
                                        const GGS_lstring & in_mFormalArgumentName,
-                                       const GGS_bool & in_mIsUnused,
-                                       const GGS_bool & in_mIsConstant) ;
+                                       const GGS_Bool & in_mIsUnused,
+                                       const GGS_Bool & in_mIsConstant) ;
 
 //--------------------------------- Copy constructor
   public: GGS_formalInputParameterAST (const GGS_formalInputParameterAST & inSource) ;
@@ -5228,8 +5228,8 @@ class GGS_formalInputParameterAST final {
   public: static GGS_formalInputParameterAST init_21__21__21__21__21_ (const class GGS_lstring & inOperand0,
                                                                        const class GGS_lstring & inOperand1,
                                                                        const class GGS_lstring & inOperand2,
-                                                                       const class GGS_bool & inOperand3,
-                                                                       const class GGS_bool & inOperand4,
+                                                                       const class GGS_Bool & inOperand3,
+                                                                       const class GGS_Bool & inOperand4,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) ;
 
@@ -5452,7 +5452,7 @@ class GGS_propertyInCollectionInitializationAST final {
   public: ~ GGS_propertyInCollectionInitializationAST (void) ;
 
 //--------------------------------- Value test
-  public: GGS_bool is (const Enumeration inTestedValue) const ;
+  public: GGS_Bool is (const Enumeration inTestedValue) const ;
 
 //--------------------------------- Associated values
   public: class GGS_propertyInCollectionInitializationAST_2D_some_3F_ getOptional_some (void) const ;
@@ -5515,13 +5515,13 @@ class GGS_typedProperty final {
     return mProperty_initialization ;
   }
 
-  public: GGS_bool mProperty_hasSetter ;
-  public: inline GGS_bool readProperty_hasSetter (void) const {
+  public: GGS_Bool mProperty_hasSetter ;
+  public: inline GGS_Bool readProperty_hasSetter (void) const {
     return mProperty_hasSetter ;
   }
 
-  public: GGS_bool mProperty_hasSelector ;
-  public: inline GGS_bool readProperty_hasSelector (void) const {
+  public: GGS_Bool mProperty_hasSelector ;
+  public: inline GGS_Bool readProperty_hasSelector (void) const {
     return mProperty_hasSelector ;
   }
 
@@ -5545,11 +5545,11 @@ class GGS_typedProperty final {
     mProperty_initialization = inValue ;
   }
 
-  public: inline void setter_setHasSetter (const GGS_bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setHasSetter (const GGS_Bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_hasSetter = inValue ;
   }
 
-  public: inline void setter_setHasSelector (const GGS_bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setHasSelector (const GGS_Bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_hasSelector = inValue ;
   }
 
@@ -5560,8 +5560,8 @@ class GGS_typedProperty final {
   public: GGS_typedProperty (const GGS_unifiedTypeMapEntry & in_typeEntry,
                              const GGS_lstring & in_name,
                              const GGS_propertyInCollectionInitializationAST & in_initialization,
-                             const GGS_bool & in_hasSetter,
-                             const GGS_bool & in_hasSelector) ;
+                             const GGS_Bool & in_hasSetter,
+                             const GGS_Bool & in_hasSelector) ;
 
 //--------------------------------- Copy constructor
   public: GGS_typedProperty (const GGS_typedProperty & inSource) ;
@@ -5575,8 +5575,8 @@ class GGS_typedProperty final {
   public: static GGS_typedProperty init_21__21__21__21_hasSetter_21_hasSelector (const class GGS_unifiedTypeMapEntry & inOperand0,
                                                                                  const class GGS_lstring & inOperand1,
                                                                                  const class GGS_propertyInCollectionInitializationAST & inOperand2,
-                                                                                 const class GGS_bool & inOperand3,
-                                                                                 const class GGS_bool & inOperand4,
+                                                                                 const class GGS_Bool & inOperand3,
+                                                                                 const class GGS_Bool & inOperand4,
                                                                                  Compiler * inCompiler
                                                                                  COMMA_LOCATION_ARGS) ;
 
@@ -5864,7 +5864,7 @@ class GGS_typeKindEnum final {
   private: Enumeration mEnumerationValue ;
 
 //--------------------------------- Value test
-  public: GGS_bool is (const Enumeration inTestedValue) const ;
+  public: GGS_Bool is (const Enumeration inTestedValue) const ;
 
 //--------------------------------- Accessors
   public: inline bool isValid (void) const {
@@ -6057,7 +6057,7 @@ class GGS_constantIndexMap final {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_bool getter_contains (const class GGS_string & constinOperand0
+  public: class GGS_Bool getter_contains (const class GGS_string & constinOperand0
                                           COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
@@ -6371,12 +6371,12 @@ class GGS_constantIndexMap_2D_element_3F_ {
   }
 
 //--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
+  public: inline GGS_Bool readProperty_isNil (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
   }
 
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
+  public: inline GGS_Bool readProperty_isSome (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
   }
 
   
@@ -6430,7 +6430,7 @@ class DownEnumerator_propertyMap final {
 
   public: class GGS_AccessControl current_mAccessControl (LOCATION_ARGS) const ;
 
-  public: class GGS_bool current_mIsConstant (LOCATION_ARGS) const ;
+  public: class GGS_Bool current_mIsConstant (LOCATION_ARGS) const ;
 
   public: class GGS_unifiedTypeMapEntry current_mPropertyType (LOCATION_ARGS) const ;
 
@@ -6458,7 +6458,7 @@ class UpEnumerator_propertyMap final {
 
   public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
   public: class GGS_AccessControl current_mAccessControl (LOCATION_ARGS) const ;
-  public: class GGS_bool current_mIsConstant (LOCATION_ARGS) const ;
+  public: class GGS_Bool current_mIsConstant (LOCATION_ARGS) const ;
   public: class GGS_unifiedTypeMapEntry current_mPropertyType (LOCATION_ARGS) const ;
   public: class GGS_propertyMap_2D_element current (LOCATION_ARGS) const ;
 
@@ -6529,7 +6529,7 @@ class GGS_propertyMap final {
 //--------------------------------- Setters
   public: void setter_insertKey (class GGS_lstring constinArgument0,
                                  class GGS_AccessControl constinArgument1,
-                                 class GGS_bool constinArgument2,
+                                 class GGS_Bool constinArgument2,
                                  class GGS_unifiedTypeMapEntry constinArgument3,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
@@ -6539,7 +6539,7 @@ class GGS_propertyMap final {
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMIsConstantForKey (class GGS_bool constinArgument0,
+  public: void setter_setMIsConstantForKey (class GGS_Bool constinArgument0,
                                             class GGS_string constinArgument1,
                                             Compiler * inCompiler
                                             COMMA_LOCATION_ARGS) ;
@@ -6553,7 +6553,7 @@ class GGS_propertyMap final {
 //--------------------------------- Instance Methods
   public: void method_searchKey (class GGS_lstring constinArgument0,
                                  class GGS_AccessControl & outArgument1,
-                                 class GGS_bool & outArgument2,
+                                 class GGS_Bool & outArgument2,
                                  class GGS_unifiedTypeMapEntry & outArgument3,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) const ;
@@ -6561,7 +6561,7 @@ class GGS_propertyMap final {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_bool getter_contains (const class GGS_string & constinOperand0
+  public: class GGS_Bool getter_contains (const class GGS_string & constinOperand0
                                           COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
@@ -6623,7 +6623,7 @@ class GGS_AccessControl final {
   public: ~ GGS_AccessControl (void) ;
 
 //--------------------------------- Value test
-  public: GGS_bool is (const Enumeration inTestedValue) const ;
+  public: GGS_Bool is (const Enumeration inTestedValue) const ;
 
 //--------------------------------- Associated values
   public: class GGS_AccessControl_2D_protectedAccess_3F_ getOptional_protectedAccess (void) const ;
@@ -6709,8 +6709,8 @@ class GGS_propertyMap_2D_element final {
     return mProperty_mAccessControl ;
   }
 
-  public: GGS_bool mProperty_mIsConstant ;
-  public: inline GGS_bool readProperty_mIsConstant (void) const {
+  public: GGS_Bool mProperty_mIsConstant ;
+  public: inline GGS_Bool readProperty_mIsConstant (void) const {
     return mProperty_mIsConstant ;
   }
 
@@ -6735,7 +6735,7 @@ class GGS_propertyMap_2D_element final {
     mProperty_mAccessControl = inValue ;
   }
 
-  public: inline void setter_setMIsConstant (const GGS_bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMIsConstant (const GGS_Bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mIsConstant = inValue ;
   }
 
@@ -6749,7 +6749,7 @@ class GGS_propertyMap_2D_element final {
 //--------------------------------- Native constructor
   public: GGS_propertyMap_2D_element (const GGS_lstring & in_lkey,
                                       const GGS_AccessControl & in_mAccessControl,
-                                      const GGS_bool & in_mIsConstant,
+                                      const GGS_Bool & in_mIsConstant,
                                       const GGS_unifiedTypeMapEntry & in_mPropertyType) ;
 
 //--------------------------------- Copy constructor
@@ -6763,7 +6763,7 @@ class GGS_propertyMap_2D_element final {
 //--------------------------------- Initializers
   public: static GGS_propertyMap_2D_element init_21__21__21__21_ (const class GGS_lstring & inOperand0,
                                                                   const class GGS_AccessControl & inOperand1,
-                                                                  const class GGS_bool & inOperand2,
+                                                                  const class GGS_Bool & inOperand2,
                                                                   const class GGS_unifiedTypeMapEntry & inOperand3,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) ;
@@ -6812,12 +6812,12 @@ class GGS_propertyMap_2D_element_3F_ {
   }
 
 //--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
+  public: inline GGS_Bool readProperty_isNil (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
   }
 
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
+  public: inline GGS_Bool readProperty_isSome (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
   }
 
   
@@ -6869,7 +6869,7 @@ class DownEnumerator_initializerMap final {
 
   public: class GGS__5B_functionSignatureElement_5D_ current_mArgumentTypeList (LOCATION_ARGS) const ;
 
-  public: class GGS_bool current_hasCompilerArgument (LOCATION_ARGS) const ;
+  public: class GGS_Bool current_hasCompilerArgument (LOCATION_ARGS) const ;
 
   public: class GGS_initializerMap_2D_element current (LOCATION_ARGS) const ;
 
@@ -6895,7 +6895,7 @@ class UpEnumerator_initializerMap final {
 
   public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
   public: class GGS__5B_functionSignatureElement_5D_ current_mArgumentTypeList (LOCATION_ARGS) const ;
-  public: class GGS_bool current_hasCompilerArgument (LOCATION_ARGS) const ;
+  public: class GGS_Bool current_hasCompilerArgument (LOCATION_ARGS) const ;
   public: class GGS_initializerMap_2D_element current (LOCATION_ARGS) const ;
 
   private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_initializerMap_2D_element>> mInfoArray ;
@@ -6965,11 +6965,11 @@ class GGS_initializerMap final {
 //--------------------------------- Setters
   public: void setter_insertKey (class GGS_lstring constinArgument0,
                                  class GGS__5B_functionSignatureElement_5D_ constinArgument1,
-                                 class GGS_bool constinArgument2,
+                                 class GGS_Bool constinArgument2,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setHasCompilerArgumentForKey (class GGS_bool constinArgument0,
+  public: void setter_setHasCompilerArgumentForKey (class GGS_Bool constinArgument0,
                                                     class GGS_string constinArgument1,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) ;
@@ -6983,14 +6983,14 @@ class GGS_initializerMap final {
 //--------------------------------- Instance Methods
   public: void method_searchKey (class GGS_lstring constinArgument0,
                                  class GGS__5B_functionSignatureElement_5D_ & outArgument1,
-                                 class GGS_bool & outArgument2,
+                                 class GGS_Bool & outArgument2,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_bool getter_contains (const class GGS_string & constinOperand0
+  public: class GGS_Bool getter_contains (const class GGS_string & constinOperand0
                                           COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
@@ -7208,8 +7208,8 @@ class GGS_initializerMap_2D_element final {
     return mProperty_mArgumentTypeList ;
   }
 
-  public: GGS_bool mProperty_hasCompilerArgument ;
-  public: inline GGS_bool readProperty_hasCompilerArgument (void) const {
+  public: GGS_Bool mProperty_hasCompilerArgument ;
+  public: inline GGS_Bool readProperty_hasCompilerArgument (void) const {
     return mProperty_hasCompilerArgument ;
   }
 
@@ -7229,7 +7229,7 @@ class GGS_initializerMap_2D_element final {
     mProperty_mArgumentTypeList = inValue ;
   }
 
-  public: inline void setter_setHasCompilerArgument (const GGS_bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setHasCompilerArgument (const GGS_Bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_hasCompilerArgument = inValue ;
   }
 
@@ -7239,7 +7239,7 @@ class GGS_initializerMap_2D_element final {
 //--------------------------------- Native constructor
   public: GGS_initializerMap_2D_element (const GGS_lstring & in_lkey,
                                          const GGS__5B_functionSignatureElement_5D_ & in_mArgumentTypeList,
-                                         const GGS_bool & in_hasCompilerArgument) ;
+                                         const GGS_Bool & in_hasCompilerArgument) ;
 
 //--------------------------------- Copy constructor
   public: GGS_initializerMap_2D_element (const GGS_initializerMap_2D_element & inSource) ;
@@ -7252,7 +7252,7 @@ class GGS_initializerMap_2D_element final {
 //--------------------------------- Initializers
   public: static GGS_initializerMap_2D_element init_21__21__21_hasCompilerArgument (const class GGS_lstring & inOperand0,
                                                                                     const class GGS__5B_functionSignatureElement_5D_ & inOperand1,
-                                                                                    const class GGS_bool & inOperand2,
+                                                                                    const class GGS_Bool & inOperand2,
                                                                                     Compiler * inCompiler
                                                                                     COMMA_LOCATION_ARGS) ;
 
@@ -7300,12 +7300,12 @@ class GGS_initializerMap_2D_element_3F_ {
   }
 
 //--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
+  public: inline GGS_Bool readProperty_isNil (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
   }
 
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
+  public: inline GGS_Bool readProperty_isSome (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
   }
 
   
@@ -7357,7 +7357,7 @@ class DownEnumerator_classFunctionMap final {
 
   public: class GGS__5B_functionSignatureElement_5D_ current_argumentTypeList (LOCATION_ARGS) const ;
 
-  public: class GGS_bool current_hasCompilerArgument (LOCATION_ARGS) const ;
+  public: class GGS_Bool current_hasCompilerArgument (LOCATION_ARGS) const ;
 
   public: class GGS_unifiedTypeMapEntry current_returnedType (LOCATION_ARGS) const ;
 
@@ -7385,7 +7385,7 @@ class UpEnumerator_classFunctionMap final {
 
   public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
   public: class GGS__5B_functionSignatureElement_5D_ current_argumentTypeList (LOCATION_ARGS) const ;
-  public: class GGS_bool current_hasCompilerArgument (LOCATION_ARGS) const ;
+  public: class GGS_Bool current_hasCompilerArgument (LOCATION_ARGS) const ;
   public: class GGS_unifiedTypeMapEntry current_returnedType (LOCATION_ARGS) const ;
   public: class GGS_classFunctionMap_2D_element current (LOCATION_ARGS) const ;
 
@@ -7456,14 +7456,14 @@ class GGS_classFunctionMap final {
 //--------------------------------- Setters
   public: void setter_insertKey (class GGS_lstring constinArgument0,
                                  class GGS__5B_functionSignatureElement_5D_ constinArgument1,
-                                 class GGS_bool constinArgument2,
+                                 class GGS_Bool constinArgument2,
                                  class GGS_unifiedTypeMapEntry constinArgument3,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
   public: void setter_insertOrReplace (class GGS_lstring constinArgument0,
                                        class GGS__5B_functionSignatureElement_5D_ constinArgument1,
-                                       class GGS_bool constinArgument2,
+                                       class GGS_Bool constinArgument2,
                                        class GGS_unifiedTypeMapEntry constinArgument3
                                        COMMA_LOCATION_ARGS) ;
 
@@ -7472,7 +7472,7 @@ class GGS_classFunctionMap final {
                                                  Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setHasCompilerArgumentForKey (class GGS_bool constinArgument0,
+  public: void setter_setHasCompilerArgumentForKey (class GGS_Bool constinArgument0,
                                                     class GGS_string constinArgument1,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) ;
@@ -7486,7 +7486,7 @@ class GGS_classFunctionMap final {
 //--------------------------------- Instance Methods
   public: void method_searchKey (class GGS_lstring constinArgument0,
                                  class GGS__5B_functionSignatureElement_5D_ & outArgument1,
-                                 class GGS_bool & outArgument2,
+                                 class GGS_Bool & outArgument2,
                                  class GGS_unifiedTypeMapEntry & outArgument3,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) const ;
@@ -7494,7 +7494,7 @@ class GGS_classFunctionMap final {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_bool getter_contains (const class GGS_string & constinOperand0
+  public: class GGS_Bool getter_contains (const class GGS_string & constinOperand0
                                           COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
@@ -7539,8 +7539,8 @@ class GGS_classFunctionMap_2D_element final {
     return mProperty_argumentTypeList ;
   }
 
-  public: GGS_bool mProperty_hasCompilerArgument ;
-  public: inline GGS_bool readProperty_hasCompilerArgument (void) const {
+  public: GGS_Bool mProperty_hasCompilerArgument ;
+  public: inline GGS_Bool readProperty_hasCompilerArgument (void) const {
     return mProperty_hasCompilerArgument ;
   }
 
@@ -7565,7 +7565,7 @@ class GGS_classFunctionMap_2D_element final {
     mProperty_argumentTypeList = inValue ;
   }
 
-  public: inline void setter_setHasCompilerArgument (const GGS_bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setHasCompilerArgument (const GGS_Bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_hasCompilerArgument = inValue ;
   }
 
@@ -7579,7 +7579,7 @@ class GGS_classFunctionMap_2D_element final {
 //--------------------------------- Native constructor
   public: GGS_classFunctionMap_2D_element (const GGS_lstring & in_lkey,
                                            const GGS__5B_functionSignatureElement_5D_ & in_argumentTypeList,
-                                           const GGS_bool & in_hasCompilerArgument,
+                                           const GGS_Bool & in_hasCompilerArgument,
                                            const GGS_unifiedTypeMapEntry & in_returnedType) ;
 
 //--------------------------------- Copy constructor
@@ -7593,7 +7593,7 @@ class GGS_classFunctionMap_2D_element final {
 //--------------------------------- Initializers
   public: static GGS_classFunctionMap_2D_element init_21__21_argumentTypeList_21_hasCompilerArgument_21_returnedType (const class GGS_lstring & inOperand0,
                                                                                                                       const class GGS__5B_functionSignatureElement_5D_ & inOperand1,
-                                                                                                                      const class GGS_bool & inOperand2,
+                                                                                                                      const class GGS_Bool & inOperand2,
                                                                                                                       const class GGS_unifiedTypeMapEntry & inOperand3,
                                                                                                                       Compiler * inCompiler
                                                                                                                       COMMA_LOCATION_ARGS) ;
@@ -7642,12 +7642,12 @@ class GGS_classFunctionMap_2D_element_3F_ {
   }
 
 //--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
+  public: inline GGS_Bool readProperty_isNil (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
   }
 
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
+  public: inline GGS_Bool readProperty_isSome (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
   }
 
   
@@ -7703,7 +7703,7 @@ class DownEnumerator_getterMap final {
 
   public: class GGS_location current_mDeclarationLocation (LOCATION_ARGS) const ;
 
-  public: class GGS_bool current_mHasCompilerArgument (LOCATION_ARGS) const ;
+  public: class GGS_Bool current_mHasCompilerArgument (LOCATION_ARGS) const ;
 
   public: class GGS_unifiedTypeMapEntry current_mReturnedType (LOCATION_ARGS) const ;
 
@@ -7735,7 +7735,7 @@ class UpEnumerator_getterMap final {
   public: class GGS_methodKind current_mKind (LOCATION_ARGS) const ;
   public: class GGS__5B_functionSignatureElement_5D_ current_mArgumentTypeList (LOCATION_ARGS) const ;
   public: class GGS_location current_mDeclarationLocation (LOCATION_ARGS) const ;
-  public: class GGS_bool current_mHasCompilerArgument (LOCATION_ARGS) const ;
+  public: class GGS_Bool current_mHasCompilerArgument (LOCATION_ARGS) const ;
   public: class GGS_unifiedTypeMapEntry current_mReturnedType (LOCATION_ARGS) const ;
   public: class GGS_methodQualifier current_mQualifier (LOCATION_ARGS) const ;
   public: class GGS_getterMap_2D_element current (LOCATION_ARGS) const ;
@@ -7809,7 +7809,7 @@ class GGS_getterMap final {
                                  class GGS_methodKind constinArgument1,
                                  class GGS__5B_functionSignatureElement_5D_ constinArgument2,
                                  class GGS_location constinArgument3,
-                                 class GGS_bool constinArgument4,
+                                 class GGS_Bool constinArgument4,
                                  class GGS_unifiedTypeMapEntry constinArgument5,
                                  class GGS_methodQualifier constinArgument6,
                                  Compiler * inCompiler
@@ -7819,7 +7819,7 @@ class GGS_getterMap final {
                                        class GGS_methodKind constinArgument1,
                                        class GGS__5B_functionSignatureElement_5D_ constinArgument2,
                                        class GGS_location constinArgument3,
-                                       class GGS_bool constinArgument4,
+                                       class GGS_Bool constinArgument4,
                                        class GGS_unifiedTypeMapEntry constinArgument5,
                                        class GGS_methodQualifier constinArgument6
                                        COMMA_LOCATION_ARGS) ;
@@ -7834,7 +7834,7 @@ class GGS_getterMap final {
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMHasCompilerArgumentForKey (class GGS_bool constinArgument0,
+  public: void setter_setMHasCompilerArgumentForKey (class GGS_Bool constinArgument0,
                                                      class GGS_string constinArgument1,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
@@ -7860,7 +7860,7 @@ class GGS_getterMap final {
                                  class GGS_methodKind & outArgument1,
                                  class GGS__5B_functionSignatureElement_5D_ & outArgument2,
                                  class GGS_location & outArgument3,
-                                 class GGS_bool & outArgument4,
+                                 class GGS_Bool & outArgument4,
                                  class GGS_unifiedTypeMapEntry & outArgument5,
                                  class GGS_methodQualifier & outArgument6,
                                  Compiler * inCompiler
@@ -7869,7 +7869,7 @@ class GGS_getterMap final {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_bool getter_contains (const class GGS_string & constinOperand0
+  public: class GGS_Bool getter_contains (const class GGS_string & constinOperand0
                                           COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
@@ -7922,7 +7922,7 @@ class GGS_methodQualifier final {
   private: Enumeration mEnumerationValue ;
 
 //--------------------------------- Value test
-  public: GGS_bool is (const Enumeration inTestedValue) const ;
+  public: GGS_Bool is (const Enumeration inTestedValue) const ;
 
 //--------------------------------- Accessors
   public: inline bool isValid (void) const {
@@ -8001,8 +8001,8 @@ class GGS_getterMap_2D_element final {
     return mProperty_mDeclarationLocation ;
   }
 
-  public: GGS_bool mProperty_mHasCompilerArgument ;
-  public: inline GGS_bool readProperty_mHasCompilerArgument (void) const {
+  public: GGS_Bool mProperty_mHasCompilerArgument ;
+  public: inline GGS_Bool readProperty_mHasCompilerArgument (void) const {
     return mProperty_mHasCompilerArgument ;
   }
 
@@ -8040,7 +8040,7 @@ class GGS_getterMap_2D_element final {
     mProperty_mDeclarationLocation = inValue ;
   }
 
-  public: inline void setter_setMHasCompilerArgument (const GGS_bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMHasCompilerArgument (const GGS_Bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mHasCompilerArgument = inValue ;
   }
 
@@ -8060,7 +8060,7 @@ class GGS_getterMap_2D_element final {
                                     const GGS_methodKind & in_mKind,
                                     const GGS__5B_functionSignatureElement_5D_ & in_mArgumentTypeList,
                                     const GGS_location & in_mDeclarationLocation,
-                                    const GGS_bool & in_mHasCompilerArgument,
+                                    const GGS_Bool & in_mHasCompilerArgument,
                                     const GGS_unifiedTypeMapEntry & in_mReturnedType,
                                     const GGS_methodQualifier & in_mQualifier) ;
 
@@ -8077,7 +8077,7 @@ class GGS_getterMap_2D_element final {
                                                                             const class GGS_methodKind & inOperand1,
                                                                             const class GGS__5B_functionSignatureElement_5D_ & inOperand2,
                                                                             const class GGS_location & inOperand3,
-                                                                            const class GGS_bool & inOperand4,
+                                                                            const class GGS_Bool & inOperand4,
                                                                             const class GGS_unifiedTypeMapEntry & inOperand5,
                                                                             const class GGS_methodQualifier & inOperand6,
                                                                             Compiler * inCompiler
@@ -8127,12 +8127,12 @@ class GGS_getterMap_2D_element_3F_ {
   }
 
 //--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
+  public: inline GGS_Bool readProperty_isNil (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
   }
 
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
+  public: inline GGS_Bool readProperty_isSome (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
   }
 
   
@@ -8186,7 +8186,7 @@ class DownEnumerator_setterMap final {
 
   public: class GGS__5B_formalParameterSignatureElement_5D_ current_mParameterList (LOCATION_ARGS) const ;
 
-  public: class GGS_bool current_mHasCompilerArgument (LOCATION_ARGS) const ;
+  public: class GGS_Bool current_mHasCompilerArgument (LOCATION_ARGS) const ;
 
   public: class GGS_methodQualifier current_mQualifier (LOCATION_ARGS) const ;
 
@@ -8215,7 +8215,7 @@ class UpEnumerator_setterMap final {
   public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
   public: class GGS_methodKind current_mKind (LOCATION_ARGS) const ;
   public: class GGS__5B_formalParameterSignatureElement_5D_ current_mParameterList (LOCATION_ARGS) const ;
-  public: class GGS_bool current_mHasCompilerArgument (LOCATION_ARGS) const ;
+  public: class GGS_Bool current_mHasCompilerArgument (LOCATION_ARGS) const ;
   public: class GGS_methodQualifier current_mQualifier (LOCATION_ARGS) const ;
   public: class GGS_setterMap_2D_element current (LOCATION_ARGS) const ;
 
@@ -8287,7 +8287,7 @@ class GGS_setterMap final {
   public: void setter_insertKey (class GGS_lstring constinArgument0,
                                  class GGS_methodKind constinArgument1,
                                  class GGS__5B_formalParameterSignatureElement_5D_ constinArgument2,
-                                 class GGS_bool constinArgument3,
+                                 class GGS_Bool constinArgument3,
                                  class GGS_methodQualifier constinArgument4,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
@@ -8295,11 +8295,11 @@ class GGS_setterMap final {
   public: void setter_insertOrReplace (class GGS_lstring constinArgument0,
                                        class GGS_methodKind constinArgument1,
                                        class GGS__5B_formalParameterSignatureElement_5D_ constinArgument2,
-                                       class GGS_bool constinArgument3,
+                                       class GGS_Bool constinArgument3,
                                        class GGS_methodQualifier constinArgument4
                                        COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMHasCompilerArgumentForKey (class GGS_bool constinArgument0,
+  public: void setter_setMHasCompilerArgumentForKey (class GGS_Bool constinArgument0,
                                                      class GGS_string constinArgument1,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
@@ -8324,7 +8324,7 @@ class GGS_setterMap final {
   public: void method_searchKey (class GGS_lstring constinArgument0,
                                  class GGS_methodKind & outArgument1,
                                  class GGS__5B_formalParameterSignatureElement_5D_ & outArgument2,
-                                 class GGS_bool & outArgument3,
+                                 class GGS_Bool & outArgument3,
                                  class GGS_methodQualifier & outArgument4,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) const ;
@@ -8332,7 +8332,7 @@ class GGS_setterMap final {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_bool getter_contains (const class GGS_string & constinOperand0
+  public: class GGS_Bool getter_contains (const class GGS_string & constinOperand0
                                           COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
@@ -8382,8 +8382,8 @@ class GGS_setterMap_2D_element final {
     return mProperty_mParameterList ;
   }
 
-  public: GGS_bool mProperty_mHasCompilerArgument ;
-  public: inline GGS_bool readProperty_mHasCompilerArgument (void) const {
+  public: GGS_Bool mProperty_mHasCompilerArgument ;
+  public: inline GGS_Bool readProperty_mHasCompilerArgument (void) const {
     return mProperty_mHasCompilerArgument ;
   }
 
@@ -8412,7 +8412,7 @@ class GGS_setterMap_2D_element final {
     mProperty_mParameterList = inValue ;
   }
 
-  public: inline void setter_setMHasCompilerArgument (const GGS_bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMHasCompilerArgument (const GGS_Bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mHasCompilerArgument = inValue ;
   }
 
@@ -8427,7 +8427,7 @@ class GGS_setterMap_2D_element final {
   public: GGS_setterMap_2D_element (const GGS_lstring & in_lkey,
                                     const GGS_methodKind & in_mKind,
                                     const GGS__5B_formalParameterSignatureElement_5D_ & in_mParameterList,
-                                    const GGS_bool & in_mHasCompilerArgument,
+                                    const GGS_Bool & in_mHasCompilerArgument,
                                     const GGS_methodQualifier & in_mQualifier) ;
 
 //--------------------------------- Copy constructor
@@ -8442,7 +8442,7 @@ class GGS_setterMap_2D_element final {
   public: static GGS_setterMap_2D_element init_21__21__21__21__21_ (const class GGS_lstring & inOperand0,
                                                                     const class GGS_methodKind & inOperand1,
                                                                     const class GGS__5B_formalParameterSignatureElement_5D_ & inOperand2,
-                                                                    const class GGS_bool & inOperand3,
+                                                                    const class GGS_Bool & inOperand3,
                                                                     const class GGS_methodQualifier & inOperand4,
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) ;
@@ -8491,12 +8491,12 @@ class GGS_setterMap_2D_element_3F_ {
   }
 
 //--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
+  public: inline GGS_Bool readProperty_isNil (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
   }
 
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
+  public: inline GGS_Bool readProperty_isSome (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
   }
 
   
@@ -8552,7 +8552,7 @@ class DownEnumerator_instanceMethodMap final {
 
   public: class GGS_location current_mDeclarationLocation (LOCATION_ARGS) const ;
 
-  public: class GGS_bool current_mHasCompilerArgument (LOCATION_ARGS) const ;
+  public: class GGS_Bool current_mHasCompilerArgument (LOCATION_ARGS) const ;
 
   public: class GGS_methodQualifier current_mQualifier (LOCATION_ARGS) const ;
 
@@ -8582,7 +8582,7 @@ class UpEnumerator_instanceMethodMap final {
   public: class GGS_methodKind current_mKind (LOCATION_ARGS) const ;
   public: class GGS__5B_formalParameterSignatureElement_5D_ current_mParameterList (LOCATION_ARGS) const ;
   public: class GGS_location current_mDeclarationLocation (LOCATION_ARGS) const ;
-  public: class GGS_bool current_mHasCompilerArgument (LOCATION_ARGS) const ;
+  public: class GGS_Bool current_mHasCompilerArgument (LOCATION_ARGS) const ;
   public: class GGS_methodQualifier current_mQualifier (LOCATION_ARGS) const ;
   public: class GGS_instanceMethodMap_2D_element current (LOCATION_ARGS) const ;
 
@@ -8655,7 +8655,7 @@ class GGS_instanceMethodMap final {
                                  class GGS_methodKind constinArgument1,
                                  class GGS__5B_formalParameterSignatureElement_5D_ constinArgument2,
                                  class GGS_location constinArgument3,
-                                 class GGS_bool constinArgument4,
+                                 class GGS_Bool constinArgument4,
                                  class GGS_methodQualifier constinArgument5,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
@@ -8665,7 +8665,7 @@ class GGS_instanceMethodMap final {
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMHasCompilerArgumentForKey (class GGS_bool constinArgument0,
+  public: void setter_setMHasCompilerArgumentForKey (class GGS_Bool constinArgument0,
                                                      class GGS_string constinArgument1,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
@@ -8691,7 +8691,7 @@ class GGS_instanceMethodMap final {
                                           class GGS_methodKind & outArgument1,
                                           class GGS__5B_formalParameterSignatureElement_5D_ & outArgument2,
                                           class GGS_location & outArgument3,
-                                          class GGS_bool & outArgument4,
+                                          class GGS_Bool & outArgument4,
                                           class GGS_methodQualifier & outArgument5,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) const ;
@@ -8700,7 +8700,7 @@ class GGS_instanceMethodMap final {
                                  class GGS_methodKind & outArgument1,
                                  class GGS__5B_formalParameterSignatureElement_5D_ & outArgument2,
                                  class GGS_location & outArgument3,
-                                 class GGS_bool & outArgument4,
+                                 class GGS_Bool & outArgument4,
                                  class GGS_methodQualifier & outArgument5,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) const ;
@@ -8708,7 +8708,7 @@ class GGS_instanceMethodMap final {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_bool getter_contains (const class GGS_string & constinOperand0
+  public: class GGS_Bool getter_contains (const class GGS_string & constinOperand0
                                           COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
@@ -8763,8 +8763,8 @@ class GGS_instanceMethodMap_2D_element final {
     return mProperty_mDeclarationLocation ;
   }
 
-  public: GGS_bool mProperty_mHasCompilerArgument ;
-  public: inline GGS_bool readProperty_mHasCompilerArgument (void) const {
+  public: GGS_Bool mProperty_mHasCompilerArgument ;
+  public: inline GGS_Bool readProperty_mHasCompilerArgument (void) const {
     return mProperty_mHasCompilerArgument ;
   }
 
@@ -8797,7 +8797,7 @@ class GGS_instanceMethodMap_2D_element final {
     mProperty_mDeclarationLocation = inValue ;
   }
 
-  public: inline void setter_setMHasCompilerArgument (const GGS_bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMHasCompilerArgument (const GGS_Bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mHasCompilerArgument = inValue ;
   }
 
@@ -8813,7 +8813,7 @@ class GGS_instanceMethodMap_2D_element final {
                                             const GGS_methodKind & in_mKind,
                                             const GGS__5B_formalParameterSignatureElement_5D_ & in_mParameterList,
                                             const GGS_location & in_mDeclarationLocation,
-                                            const GGS_bool & in_mHasCompilerArgument,
+                                            const GGS_Bool & in_mHasCompilerArgument,
                                             const GGS_methodQualifier & in_mQualifier) ;
 
 //--------------------------------- Copy constructor
@@ -8829,7 +8829,7 @@ class GGS_instanceMethodMap_2D_element final {
                                                                                 const class GGS_methodKind & inOperand1,
                                                                                 const class GGS__5B_formalParameterSignatureElement_5D_ & inOperand2,
                                                                                 const class GGS_location & inOperand3,
-                                                                                const class GGS_bool & inOperand4,
+                                                                                const class GGS_Bool & inOperand4,
                                                                                 const class GGS_methodQualifier & inOperand5,
                                                                                 Compiler * inCompiler
                                                                                 COMMA_LOCATION_ARGS) ;
@@ -8878,12 +8878,12 @@ class GGS_instanceMethodMap_2D_element_3F_ {
   }
 
 //--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
+  public: inline GGS_Bool readProperty_isNil (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
   }
 
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
+  public: inline GGS_Bool readProperty_isSome (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
   }
 
   
@@ -8935,7 +8935,7 @@ class DownEnumerator_classMethodMap final {
 
   public: class GGS__5B_formalParameterSignatureElement_5D_ current_mParameterList (LOCATION_ARGS) const ;
 
-  public: class GGS_bool current_mHasCompilerArgument (LOCATION_ARGS) const ;
+  public: class GGS_Bool current_mHasCompilerArgument (LOCATION_ARGS) const ;
 
   public: class GGS_classMethodMap_2D_element current (LOCATION_ARGS) const ;
 
@@ -8961,7 +8961,7 @@ class UpEnumerator_classMethodMap final {
 
   public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
   public: class GGS__5B_formalParameterSignatureElement_5D_ current_mParameterList (LOCATION_ARGS) const ;
-  public: class GGS_bool current_mHasCompilerArgument (LOCATION_ARGS) const ;
+  public: class GGS_Bool current_mHasCompilerArgument (LOCATION_ARGS) const ;
   public: class GGS_classMethodMap_2D_element current (LOCATION_ARGS) const ;
 
   private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_classMethodMap_2D_element>> mInfoArray ;
@@ -9031,16 +9031,16 @@ class GGS_classMethodMap final {
 //--------------------------------- Setters
   public: void setter_insertKey (class GGS_lstring constinArgument0,
                                  class GGS__5B_formalParameterSignatureElement_5D_ constinArgument1,
-                                 class GGS_bool constinArgument2,
+                                 class GGS_Bool constinArgument2,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
   public: void setter_insertOrReplace (class GGS_lstring constinArgument0,
                                        class GGS__5B_formalParameterSignatureElement_5D_ constinArgument1,
-                                       class GGS_bool constinArgument2
+                                       class GGS_Bool constinArgument2
                                        COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMHasCompilerArgumentForKey (class GGS_bool constinArgument0,
+  public: void setter_setMHasCompilerArgumentForKey (class GGS_Bool constinArgument0,
                                                      class GGS_string constinArgument1,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
@@ -9054,14 +9054,14 @@ class GGS_classMethodMap final {
 //--------------------------------- Instance Methods
   public: void method_searchKey (class GGS_lstring constinArgument0,
                                  class GGS__5B_formalParameterSignatureElement_5D_ & outArgument1,
-                                 class GGS_bool & outArgument2,
+                                 class GGS_Bool & outArgument2,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_bool getter_contains (const class GGS_string & constinOperand0
+  public: class GGS_Bool getter_contains (const class GGS_string & constinOperand0
                                           COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
@@ -9106,8 +9106,8 @@ class GGS_classMethodMap_2D_element final {
     return mProperty_mParameterList ;
   }
 
-  public: GGS_bool mProperty_mHasCompilerArgument ;
-  public: inline GGS_bool readProperty_mHasCompilerArgument (void) const {
+  public: GGS_Bool mProperty_mHasCompilerArgument ;
+  public: inline GGS_Bool readProperty_mHasCompilerArgument (void) const {
     return mProperty_mHasCompilerArgument ;
   }
 
@@ -9127,7 +9127,7 @@ class GGS_classMethodMap_2D_element final {
     mProperty_mParameterList = inValue ;
   }
 
-  public: inline void setter_setMHasCompilerArgument (const GGS_bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMHasCompilerArgument (const GGS_Bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mHasCompilerArgument = inValue ;
   }
 
@@ -9137,7 +9137,7 @@ class GGS_classMethodMap_2D_element final {
 //--------------------------------- Native constructor
   public: GGS_classMethodMap_2D_element (const GGS_lstring & in_lkey,
                                          const GGS__5B_formalParameterSignatureElement_5D_ & in_mParameterList,
-                                         const GGS_bool & in_mHasCompilerArgument) ;
+                                         const GGS_Bool & in_mHasCompilerArgument) ;
 
 //--------------------------------- Copy constructor
   public: GGS_classMethodMap_2D_element (const GGS_classMethodMap_2D_element & inSource) ;
@@ -9150,7 +9150,7 @@ class GGS_classMethodMap_2D_element final {
 //--------------------------------- Initializers
   public: static GGS_classMethodMap_2D_element init_21__21__21_ (const class GGS_lstring & inOperand0,
                                                                  const class GGS__5B_formalParameterSignatureElement_5D_ & inOperand1,
-                                                                 const class GGS_bool & inOperand2,
+                                                                 const class GGS_Bool & inOperand2,
                                                                  Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) ;
 
@@ -9198,12 +9198,12 @@ class GGS_classMethodMap_2D_element_3F_ {
   }
 
 //--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
+  public: inline GGS_Bool readProperty_isNil (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
   }
 
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
+  public: inline GGS_Bool readProperty_isSome (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
   }
 
   
@@ -9376,7 +9376,7 @@ class GGS_readSubscriptMap final {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_bool getter_contains (const class GGS_string & constinOperand0
+  public: class GGS_Bool getter_contains (const class GGS_string & constinOperand0
                                           COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
@@ -9513,12 +9513,12 @@ class GGS_readSubscriptMap_2D_element_3F_ {
   }
 
 //--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
+  public: inline GGS_Bool readProperty_isNil (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
   }
 
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
+  public: inline GGS_Bool readProperty_isSome (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
   }
 
   
@@ -9691,7 +9691,7 @@ class GGS_writeSubscriptMap final {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_bool getter_contains (const class GGS_string & constinOperand0
+  public: class GGS_Bool getter_contains (const class GGS_string & constinOperand0
                                           COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
@@ -9828,12 +9828,12 @@ class GGS_writeSubscriptMap_2D_element_3F_ {
   }
 
 //--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
+  public: inline GGS_Bool readProperty_isNil (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
   }
 
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
+  public: inline GGS_Bool readProperty_isSome (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
   }
 
   

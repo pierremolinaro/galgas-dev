@@ -520,13 +520,13 @@ end)#
     if element.definition.features.contains (.prefixNotOperator) then
       )#boolean negation: <b>not</b> #(!linkForType (type_lkey.string))# &rarr; #(!linkForType (type_lkey.string))#<br><br>#(
     end
-    )#equality test: #(!linkForType (type_lkey.string))# == #(!linkForType (type_lkey.string))# &rarr; #(!linkForType ("bool"))#<br><br>#(
-    )#inequality test: #(!linkForType (type_lkey.string))# != #(!linkForType (type_lkey.string))# &rarr; #(!linkForType ("bool"))#<br><br>#(
+    )#equality test: #(!linkForType (type_lkey.string))# == #(!linkForType (type_lkey.string))# &rarr; #(!linkForType ("Bool"))#<br><br>#(
+    )#inequality test: #(!linkForType (type_lkey.string))# != #(!linkForType (type_lkey.string))# &rarr; #(!linkForType ("Bool"))#<br><br>#(
     if element.definition.features.contains (.comparable) then
-      )#lower than test: #(!linkForType (type_lkey.string))# &lt; #(!linkForType (type_lkey.string))# &rarr; #(!linkForType ("bool"))#<br><br>#(
-      )#lower or equal test: #(!linkForType (type_lkey.string))# &lt;= #(!linkForType (type_lkey.string))# &rarr; #(!linkForType ("bool"))#<br><br>#(
-      )#greater than test: #(!linkForType (type_lkey.string))# &gt; #(!linkForType (type_lkey.string))# &rarr; #(!linkForType ("bool"))#<br><br>#(
-      )#greater or equal test: #(!linkForType (type_lkey.string))# &gt;= #(!linkForType (type_lkey.string))# &rarr; #(!linkForType ("bool"))#<br><br>#(
+      )#lower than test: #(!linkForType (type_lkey.string))# &lt; #(!linkForType (type_lkey.string))# &rarr; #(!linkForType ("Bool"))#<br><br>#(
+      )#lower or equal test: #(!linkForType (type_lkey.string))# &lt;= #(!linkForType (type_lkey.string))# &rarr; #(!linkForType ("Bool"))#<br><br>#(
+      )#greater than test: #(!linkForType (type_lkey.string))# &gt; #(!linkForType (type_lkey.string))# &rarr; #(!linkForType ("Bool"))#<br><br>#(
+      )#greater or equal test: #(!linkForType (type_lkey.string))# &gt;= #(!linkForType (type_lkey.string))# &rarr; #(!linkForType ("Bool"))#<br><br>#(
     end
     if element.definition.features.contains (.plusAssignOperatorWithExpression) then
       )#+= instruction: #(!linkForType (type_lkey.string))# += #(!linkForType (type_lkey.string))#<br><br>#(

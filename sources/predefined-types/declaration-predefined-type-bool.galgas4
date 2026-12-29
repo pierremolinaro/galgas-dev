@@ -20,11 +20,11 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-private let @lstring bool_type_name = "bool".nowhere
+private let @lstring bool_type_name = "Bool".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
-final class @boolTypeDeclarationAST : @semanticDeclarationAST {
+final class @BoolTypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -218,14 +218,14 @@ final class @boolTypeDeclarationAST : @semanticDeclarationAST {
 private func boolCppDeclarationString () -> @string {
     result = """
 //--------------------------------------------------------------------------------------------------
-//  @bool type
+//  Bool type
 //--------------------------------------------------------------------------------------------------
 
 enum class GalgasBool {boolNotValid, boolFalse, boolTrue} ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_bool final {
+class GGS_Bool final {
 //--------------------------------- Private data members
   private: bool mIsValid ;
   private: bool mBoolValue ;
@@ -240,14 +240,14 @@ class GGS_bool final {
   public: inline void drop (void) { mIsValid = false ; }
 
 //--------------------------------- Default constructor
-  public: GGS_bool (void) ;
+  public: GGS_Bool (void) ;
 
 //--------------------------------- Native constructors
-  public: GGS_bool (const bool inValue) ; // Is built
-  public: GGS_bool (const bool inBuilt, const bool inValue) ;
+  public: GGS_Bool (const bool inValue) ; // Is built
+  public: GGS_Bool (const bool inBuilt, const bool inValue) ;
 
 //--------------------------------- Constructor for comparison result
-  public: GGS_bool (const ComparisonKind inComparisonKind,
+  public: GGS_Bool (const ComparisonKind inComparisonKind,
                     const ComparisonResult inComparisonResult) ;
 
 """

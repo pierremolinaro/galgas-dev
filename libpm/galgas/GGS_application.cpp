@@ -100,13 +100,13 @@ GGS_u_33__32_ GGS_Application::class_func_compilationMode (UNUSED_LOCATION_ARGS)
 
 //--------------------------------------------------------------------------------------------------
 
-//GGS_bool GGS_Application::class_func_boolOptionValue (const GGS_string & inDomainName,
+//GGS_Bool GGS_Application::class_func_boolOptionValue (const GGS_string & inDomainName,
 //                                                      const GGS_string & inIdentifier
 //                                                      COMMA_UNUSED_LOCATION_ARGS) {
-//  GGS_bool result ;
+//  GGS_Bool result ;
 //  if (inDomainName.isValid () && inIdentifier.isValid ()) {
 //    const bool v = BoolCommandLineOption::getBoolOptionValue (inDomainName.stringValue (), inIdentifier.stringValue ()) ;
-//    result = GGS_bool (v) ;
+//    result = GGS_Bool (v) ;
 //  }
 //  return result ;
 //}
@@ -115,7 +115,7 @@ GGS_u_33__32_ GGS_Application::class_func_compilationMode (UNUSED_LOCATION_ARGS)
 
 //void GGS_Application::class_method_setBoolOptionValue (GGS_string inDomainName,
 //                                                       GGS_string inIdentifier,
-//                                                       GGS_bool inValue
+//                                                       GGS_Bool inValue
 //                                                       COMMA_UNUSED_LOCATION_ARGS) {
 //  if (inDomainName.isValid () && inIdentifier.isValid () && inValue.isValid ()) {
 //    BoolCommandLineOption::setBoolOptionValue (inDomainName.stringValue (),

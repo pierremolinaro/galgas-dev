@@ -140,7 +140,7 @@ enum @lexicalTypeEnum #equatable {
 
 //--------------------------------------------------------------------------------------------------
 
-func needsReferenceInInputOutputInCocoa () -> @bool {
+func needsReferenceInInputOutputInCocoa () -> @Bool {
   switch self
     case lexicalType_string : result = false
     case lexicalType_char   : result = true

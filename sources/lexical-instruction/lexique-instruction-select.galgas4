@@ -112,7 +112,7 @@ final class @lexicalSelectInstructionAST : @lexicalInstructionAST {
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  override func lexicalInstructionUsesLoopLocalVariable () -> @bool {
+  override func lexicalInstructionUsesLoopLocalVariable () -> @Bool {
     result = false
     for entry in self.mLexicalSelectBranchList while not result do
       for inst in entry.mSelectInstructionList while not result do

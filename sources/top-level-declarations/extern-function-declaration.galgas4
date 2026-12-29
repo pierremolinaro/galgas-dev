@@ -61,8 +61,8 @@ class @externFunctionDeclarationAST : @semanticDeclarationAST {
   public let @lstring mFunctionName
   public let [@formalInputParameterAST] mFormalArgumentList
   public let @lstring mResultTypeName
-  public let @bool usefullFunc #initArgLabel
-  private let @bool isPrivate #initArgLabel
+  public let @Bool usefullFunc #initArgLabel
+  private let @Bool isPrivate #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

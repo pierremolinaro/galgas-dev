@@ -172,7 +172,7 @@ final class @locationTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "isNowhere",
-      !returnedTypeName:"bool",
+      !returnedTypeName:"Bool",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithArgument (

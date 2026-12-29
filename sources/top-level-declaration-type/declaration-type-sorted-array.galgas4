@@ -34,7 +34,7 @@ syntax extension galgas4Syntax {
 
   rule <sorted_array_sort_descriptor> (?![@sortedArraySortDescriptorAST] ioSortedListSortDescriptorList) {
     $identifier$ (?let @lstring propertyName)
-    let @bool ascending
+    let @Bool ascending
     select
       $<$
       ascending = true
@@ -54,7 +54,7 @@ syntax extension galgas4Syntax {
 
 struct @sortedArraySortDescriptorAST {
   public let @lstring mSortedAttributeName
-  public let @bool mAscending
+  public let @Bool mAscending
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -339,7 +339,7 @@ final class @sortedArrayTypeDeclarationAST : @semanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 struct @sortedArraySortProperty {
-  let @bool ascending
+  let @Bool ascending
   let @string name
   let @unifiedTypeMapEntry type
 }
@@ -495,7 +495,7 @@ class GGS_#(!type_identifier)# final {
 private func sortedArrayTypeSpecificImplementation (@string type_name,
                                                     ?@string type_identifier,
                                                     ?@string element_type_identifier,
-                                                    ?@bool generate_comparison,
+                                                    ?@Bool generate_comparison,
                                                     ?[@sortedArraySortProperty] sort_property_array) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------

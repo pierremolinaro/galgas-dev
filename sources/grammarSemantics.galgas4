@@ -37,7 +37,7 @@ abstract class @abstractSyntaxInstructionForGrammarAnalysis #generatedInSeparate
                                               ?!arrowShape: @string ioArrowShape,
                                               ?!arrows:@string ioArrows,
                                               ?!@u32 ioMaxUsedRowIndex,
-                                              ?debug:let @bool inDebug)
+                                              ?debug:let @Bool inDebug)
 }
 
 //--------------------------------------------------------------------------------------------------

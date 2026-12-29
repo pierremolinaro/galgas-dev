@@ -99,7 +99,7 @@ override proc @selectInstruction.analyzeSyntaxInstruction
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   let @analysisContext inAnalysisContext,
                                 ?!@unifiedTypeMap ioTypeMap,
-  let @bool inHasTranslateFeature,
+  let @Bool inHasTranslateFeature,
   let @terminalMap inTerminalMap,
   let @string inLexiqueName,
   let @nonterminalMap inNonterminalMap,
@@ -182,7 +182,7 @@ override proc @selectInstructionForGeneration.appendSyntaxSignature
 
 override func @selectInstructionForGeneration.compareInstructionSyntaxSignature
   (?let @semanticInstructionForGeneration inTestedInstruction
-  ) ->@bool
+  ) ->@Bool
 {
   if let si = inTestedInstruction as? @selectInstructionForGeneration then
     result = true
@@ -218,7 +218,7 @@ override func @selectInstructionForGeneration.compareInstructionSyntaxSignature
 override proc @selectInstructionForGeneration.generateInstruction (?!@StringSet ioInclusionSet,
                                        ?!@u32 ioTemporaryVariableIndex,
                                        ?!@StringSet ioUnusedVariableCppNameSet,
-                                       let @bool inGenerateSyntaxDirectedTranslationString,
+                                       let @Bool inGenerateSyntaxDirectedTranslationString,
                                        ?!@string ioGeneratedCode) {
   !?ioUnusedVariableCppNameSet.removeKey (gCompilerCppName)
   ioGeneratedCode += "switch (select_" + self.mSyntaxComponentName.identifierRepresentation + "_"

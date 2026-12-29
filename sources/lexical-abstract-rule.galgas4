@@ -29,7 +29,7 @@ abstract class @abstractLexicalRuleAST {
   abstract func generateLexicalRuleCode (?let @string inScannerClassName,
                                          ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string
 
-  abstract func lexicalRuleUsesLoopLocalVar () -> @bool
+  abstract func lexicalRuleUsesLoopLocalVar () -> @Bool
 
   abstract func generateSwiftCocoaCode (?let @string inScannerClassName,
                                         ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string
@@ -37,7 +37,7 @@ abstract class @abstractLexicalRuleAST {
 
 //--------------------------------------------------------------------------------------------------
 
-func [@abstractLexicalRuleAST].useLoopLocalVar () -> @bool {
+func [@abstractLexicalRuleAST].useLoopLocalVar () -> @Bool {
   result = false
   for lexicalRule in self while not result do
     result = lexicalRule.lexicalRuleUsesLoopLocalVar

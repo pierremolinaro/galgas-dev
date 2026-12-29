@@ -27,18 +27,18 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <declaration> (?!@galgasDeclarationAST ioDeclarations) {
-    let @lbool hasIndexing
+    let @lBool hasIndexing
     select
-      hasIndexing = @lbool (false, .here)
+      hasIndexing = @lBool (false, .here)
     or
-      hasIndexing = @lbool (true, .here)
+      hasIndexing = @lBool (true, .here)
       $indexing$
     end
     $grammar$
     $identifier$ (?let @lstring mGrammarName) indexing (grammarComponentDefinition)
     $"string"$ (?let @lstring mGrammarClass)
   //--- Feature translate
-    let @bool hasTranslateFeature
+    let @Bool hasTranslateFeature
     select
       hasTranslateFeature = false
     or
@@ -252,14 +252,14 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class @galgas3GrammarComponentAST : @semanticDeclarationAST {
-  private let @lbool mHasIndexing
+  private let @lBool mHasIndexing
   private let @lstring mGrammarComponentName
   private let @lstring mGrammarClass
   private let [@lstring] mSyntaxComponents
   private let @lstring mStartSymbolName
   private let [@nonTerminalLabelAST] mStartSymbolLabelList
   private let [@lstring] mUnusedNonterminalList
-  private let @bool mHasTranslateFeature
+  private let @Bool mHasTranslateFeature
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -314,7 +314,7 @@ final class @galgas3GrammarComponentAST : @semanticDeclarationAST {
         ?let @lstring lexiqueName,
         ?let [@nonterminalDeclarationAST] nonterminalDeclarationList,
         ?let [@syntaxRuleAST] ruleList,
-        ?let @bool hasTranslateFeature
+        ?let @Bool hasTranslateFeature
       )
       let lexiqueNameForUsefulness = lexiqueNameForUsefulEntitiesGraph (lexiqueName)
       !?ioUsefulEntitiesGraph.addEdge (!from: grammarNameForUsefulness, !to: lexiqueNameForUsefulness)

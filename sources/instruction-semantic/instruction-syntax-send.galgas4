@@ -58,7 +58,7 @@ final class @syntaxSendInstructionAST : @syntaxInstructionAST {
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                   let @analysisContext inAnalysisContext,
                                   ?!@unifiedTypeMap ioTypeMap,
-                                  let @bool inHasTranslateFeature,
+                                  let @Bool inHasTranslateFeature,
                                   let @terminalMap _inTerminalMap,
                                   let @string _inLexiqueName,
                                   let @nonterminalMap _inNonterminalMap,
@@ -109,7 +109,7 @@ final class @syntaxSendInstructionForGeneration : @syntaxInstructionForGeneratio
   override proc generateInstruction (?!@StringSet ioInclusionSet,
                                        ?!@u32 ioTemporaryVariableIndex,
                                        ?!@StringSet ioUnusedVariableCppNameSet,
-                                       let @bool _inGenerateSyntaxDirectedTranslationString,
+                                       let @Bool _inGenerateSyntaxDirectedTranslationString,
                                        ?!@string ioGeneratedCode) {
     self.mExpression.generateExpression
       (!?ioGeneratedCode,

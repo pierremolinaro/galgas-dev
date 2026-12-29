@@ -62,7 +62,7 @@ final class @lexicalRewindInstructionAST : @lexicalInstructionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func lexicalInstructionUsesLoopLocalVariable () -> @bool {
+  override func lexicalInstructionUsesLoopLocalVariable () -> @Bool {
     result = false
   }
   

@@ -302,7 +302,7 @@ proc [@abstractSyntaxInstructionForGrammarAnalysis].tikzNodeForSyntaxInstruction
   ?!arrowShape: @string ioArrowShape,
   ?!arrows:@string ioArrows,
   ?!@u32 ioMaxUsedRowIndex,
-  ?debug:let @bool inDebug
+  ?debug:let @Bool inDebug
 ) {
   if self.count == 0 then
     !?ioRowList.appendRow
@@ -377,7 +377,7 @@ override proc @nonTerminalInstructionForGrammarAnalysis.tikzNodeForSyntaxInstruc
   ?!arrowShape: @string ioArrowShape,
   ?!arrows:@string ioArrows,
   ?!@u32 _ioMaxUsedRowIndex,
-  ?debug:let @bool _inDebug
+  ?debug:let @Bool _inDebug
 ) {
   let nodeDefinition = "[nonterminal] {\\nonTerminalSymbol{" + escapeForTex (self.mNonterminalSymbolName)
     + "}{" + self.mNonterminalSymbolIndex + "}}"
@@ -403,7 +403,7 @@ override proc @selectInstructionForGrammarAnalysis.tikzNodeForSyntaxInstruction
   ?!arrowShape: @string ioArrowShape,
   ?!arrows:@string ioArrows,
   ?!@u32 ioMaxUsedRowIndex,
-  ?debug:let @bool inDebug
+  ?debug:let @Bool inDebug
 ) {
 //--- Trace ?
   if inDebug then
@@ -497,7 +497,7 @@ override proc @repeatInstructionForGrammarAnalysis.tikzNodeForSyntaxInstruction
   ?!arrowShape: @string ioArrowShape,
   ?!arrows:@string ioArrows,
   ?!@u32 ioMaxUsedRowIndex,
-  ?debug:let @bool inDebug
+  ?debug:let @Bool inDebug
 ) {
 //--- Trace ?
   if inDebug then
@@ -599,7 +599,7 @@ override proc @repeatInstructionForGrammarAnalysis.tikzNodeForSyntaxInstruction
 //! isLinear
 //--------------------------------------------------------------------------------------------------
 
-func [@abstractSyntaxInstructionForGrammarAnalysis].displayVertically () -> @bool {
+func [@abstractSyntaxInstructionForGrammarAnalysis].displayVertically () -> @Bool {
   result = self.count > 4
   for instruction in self while result do
     result = instruction.isLinear
@@ -609,13 +609,13 @@ func [@abstractSyntaxInstructionForGrammarAnalysis].displayVertically () -> @boo
 //--------------------------------------------------------------------------------------------------
 
 extension @abstractSyntaxInstructionForGrammarAnalysis {
-  abstract func isLinear () -> @bool
+  abstract func isLinear () -> @Bool
 }
 
 //--------------------------------------------------------------------------------------------------
 
 extension @nonTerminalInstructionForGrammarAnalysis {
-  override func isLinear () -> @bool {
+  override func isLinear () -> @Bool {
     result = true
   }
 }
@@ -624,7 +624,7 @@ extension @nonTerminalInstructionForGrammarAnalysis {
 //--------------------------------------------------------------------------------------------------
 
 extension @selectInstructionForGrammarAnalysis {
-  override func isLinear () -> @bool {
+  override func isLinear () -> @Bool {
     result = false
   }
 }
@@ -632,7 +632,7 @@ extension @selectInstructionForGrammarAnalysis {
 //--------------------------------------------------------------------------------------------------
 
 extension @repeatInstructionForGrammarAnalysis {
-  override func isLinear () -> @bool {
+  override func isLinear () -> @Bool {
     result = false
   }
 }

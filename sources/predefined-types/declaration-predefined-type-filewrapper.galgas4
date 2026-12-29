@@ -117,14 +117,14 @@ final class @filewrapperTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "directoryExistsAtPath", "string", "inPath",
-      !returnedTypeName:"bool",
+      !returnedTypeName:"Bool",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"fileExistsAtPath", "string", "inPath",
-      !returnedTypeName:"bool",
+      !returnedTypeName:"Bool",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWithArgument (

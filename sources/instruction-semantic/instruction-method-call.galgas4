@@ -120,7 +120,7 @@ final class @methodCallInstructionForGeneration : @semanticInstructionForGenerat
   private let @string mMethodName
   private let @methodKind mKind
   private let [@actualParameterForGeneration] mActualParameterList
-  private let @bool mHasCompilerArgument
+  private let @Bool mHasCompilerArgument
   private let @unifiedTypeMapEntry mMethodBaseType
 }
 
@@ -129,7 +129,7 @@ final class @methodCallInstructionForGeneration : @semanticInstructionForGenerat
 override proc @methodCallInstructionForGeneration.generateInstruction (?!@StringSet ioInclusionSet,
                                      ?!@u32 ioTemporaryVariableIndex,
                                      ?!@StringSet ioUnusedVariableCppNameSet,
-                                     let @bool _inGenerateSyntaxDirectedTranslationString,
+                                     let @Bool _inGenerateSyntaxDirectedTranslationString,
                                      ?!@string ioGeneratedCode) {
 //--- Receiver expression
   self.mReceiverExpression.generateExpression (!?ioGeneratedCode, !?ioInclusionSet, !?ioTemporaryVariableIndex, !?ioUnusedVariableCppNameSet, ?let @string receiverCppName)

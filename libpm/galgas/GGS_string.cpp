@@ -495,7 +495,7 @@ void GGS_string::method_writeToFile (GGS_string inFilePath,
 //--------------------------------------------------------------------------------------------------
 
 void GGS_string::method_writeToFileWhenDifferentContents (GGS_string inFilePath,
-                                                             GGS_bool & outFileWritten,
+                                                             GGS_Bool & outFileWritten,
                                                              Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) const {
   if (isValid () && inFilePath.isValid ()) {
@@ -506,7 +506,7 @@ void GGS_string::method_writeToFileWhenDifferentContents (GGS_string inFilePath,
       const String readContents = FileManager::stringWithContentOfFile (inFilePath.mString) ;
       needToWrite = mString.compare (readContents) != 0 ;
     }
-    outFileWritten = GGS_bool (needToWrite) ;
+    outFileWritten = GGS_Bool (needToWrite) ;
     if (needToWrite) {
       if (Compiler::performGeneration ()) {
         const bool verboseOptionOn = true ;
@@ -567,7 +567,7 @@ void GGS_string::method_writeToExecutableFile (GGS_string inFilePath,
 //--------------------------------------------------------------------------------------------------
 
 void GGS_string::method_writeToExecutableFileWhenDifferentContents (GGS_string inFilePath,
-                                                                       GGS_bool & outFileWritten,
+                                                                       GGS_Bool & outFileWritten,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) const {
   if (isValid () && inFilePath.isValid ()) {
@@ -578,7 +578,7 @@ void GGS_string::method_writeToExecutableFileWhenDifferentContents (GGS_string i
       const String readContents = FileManager::stringWithContentOfFile (inFilePath.mString) ;
       needToWrite = mString.compare (readContents) != 0 ;
     }
-    outFileWritten = GGS_bool (needToWrite) ;
+    outFileWritten = GGS_Bool (needToWrite) ;
     if (needToWrite) {
       if (Compiler::performGeneration ()) {
         const bool verboseOptionOn = true ;
@@ -973,7 +973,7 @@ void GGS_string::class_method_generateFileWithPattern (GGS_string inStartPath,
                                                           GGS_string inGeneratedZone2,
                                                           GGS_string inDefaultUserZone2,
                                                           GGS_string inGeneratedZone3,
-                                                          GGS_bool inMakeExecutable,
+                                                          GGS_Bool inMakeExecutable,
                                                           Compiler * inCompiler
                                                           COMMA_UNUSED_LOCATION_ARGS) {
   const bool built = (inStartPath.isValid ())

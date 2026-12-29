@@ -155,28 +155,28 @@ final class @U8TypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"canAdd", "U8", "inOperand",
-      !returnedTypeName:"bool",
+      !returnedTypeName:"Bool",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"canSubstract", "U8", "inOperand",
-      !returnedTypeName:"bool",
+      !returnedTypeName:"Bool",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"canMultiply", "U8", "inOperand",
-      !returnedTypeName:"bool",
+      !returnedTypeName:"Bool",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"canDivide", "U8", "inOperand",
-      !returnedTypeName:"bool",
+      !returnedTypeName:"Bool",
       !hasCompilerArgument:false
     )
   //--- Class Method map

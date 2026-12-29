@@ -60,8 +60,8 @@ syntax extension galgas4Syntax {
 proc handleEquatableComparableExtension (?!@equatableExtensionMap ioEquatableExtensionMap,
                                          let @lstring inTypeName,
                                          ?!@typeFeatures ioFeatures,
-                                         ?acceptEquatable: let @bool inAcceptEquatable,
-                                         ?acceptComparable: let @bool inAcceptComparable) {
+                                         ?acceptEquatable: let @Bool inAcceptEquatable,
+                                         ?acceptComparable: let @Bool inAcceptComparable) {
   if let node = ioEquatableExtensionMap [inTypeName] then
     let location = ioEquatableExtensionMap.locationForKey (inTypeName)
     !?ioEquatableExtensionMap.removeKey (inTypeName, ?*)

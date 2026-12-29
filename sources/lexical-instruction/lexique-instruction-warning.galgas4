@@ -55,7 +55,7 @@ final class @lexicalWarningInstructionAST : @lexicalInstructionAST {
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  override func lexicalInstructionUsesLoopLocalVariable () -> @bool {
+  override func lexicalInstructionUsesLoopLocalVariable () -> @Bool {
     result = false
   }
   

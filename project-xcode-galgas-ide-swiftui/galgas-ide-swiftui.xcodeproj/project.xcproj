@@ -741,7 +741,7 @@
                 "galgas4-debug/compile-sources",
               ],
             }, {
-              "path": "GGS_bool.cpp",
+              "path": "GGS_Bool.cpp",
               "target-membership": [
                 "galgas4/compile-sources",
                 "galgas4-debug/compile-sources",

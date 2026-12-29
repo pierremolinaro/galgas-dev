@@ -528,7 +528,7 @@ class GGS_string extensionGetter_generateSwiftCocoaCode (const class GGS_lexical
 //  Extension func @lexicalRoutineAST.lexicalRuleUsesLoopLocalVar (as function)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_bool extensionGetter_lexicalRuleUsesLoopLocalVar (const class GGS_lexicalRoutineAST & inObject,
+class GGS_Bool extensionGetter_lexicalRuleUsesLoopLocalVar (const class GGS_lexicalRoutineAST & inObject,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) ;
 
@@ -555,7 +555,7 @@ class GGS_string callExtensionGetter_generateDefaultSendCode (const class cPtr_l
 //  Extension func @selfMutability.propertiesAreMutable (as function)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_bool extensionGetter_propertiesAreMutable (const class GGS_selfMutability & inObject,
+class GGS_Bool extensionGetter_propertiesAreMutable (const class GGS_selfMutability & inObject,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
 
@@ -769,7 +769,7 @@ class GGS_unifiedTypeDefinition callExtensionGetter_definition (const cPtr_unifi
 void extensionSetter_insertKey (class GGS_routineMap & ioObject,
                                 const class GGS_lstring constin_inRoutineName,
                                 const class GGS__5B_formalParameterSignatureElement_5D_ constin_inRoutineSignature,
-                                const class GGS_bool constin_inIsFilePrivate,
+                                const class GGS_Bool constin_inIsFilePrivate,
                                 Compiler * inCompiler
                                 COMMA_LOCATION_ARGS) ;
 
@@ -789,7 +789,7 @@ void extensionMethod_searchKey (const class GGS_routineMap inObject,
                                 const class GGS_lstring constin_inRoutineName,
                                 const class GGS__5B_actualParameterAST_5D_ constin_inActualParameterList,
                                 class GGS__5B_formalParameterSignatureElement_5D_ & out_outRoutineSignature,
-                                class GGS_bool & out_outIsFilePrivate,
+                                class GGS_Bool & out_outIsFilePrivate,
                                 class GGS_lstring & out_outRoutineMangledName,
                                 Compiler * inCompiler
                                 COMMA_LOCATION_ARGS) ;
@@ -811,7 +811,7 @@ void extensionMethod_searchForFormalParameters (const class GGS_routineMap inObj
                                                 const class GGS_lstring constin_inRoutineName,
                                                 const class GGS__5B_formalParameterSignatureElement_5D_ constin_inFormalParameterList,
                                                 class GGS__5B_formalParameterSignatureElement_5D_ & out_outRoutineSignature,
-                                                class GGS_bool & out_outIsFilePrivate,
+                                                class GGS_Bool & out_outIsFilePrivate,
                                                 class GGS_lstring & out_outRoutineMangledName,
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) ;
@@ -885,7 +885,7 @@ class GGS_grammarForGeneration : public GGS_semanticDeclarationWithHeaderForGene
 
   public: class GGS_string readProperty_mStartSymbolName (void) const ;
 
-  public: class GGS_bool readProperty_mHasTranslateFeature (void) const ;
+  public: class GGS_Bool readProperty_mHasTranslateFeature (void) const ;
 
   public: class GGS_string readProperty_mCppFileContents (void) const ;
 
@@ -895,7 +895,7 @@ class GGS_grammarForGeneration : public GGS_semanticDeclarationWithHeaderForGene
 
 //--------------------------------- Initializers
   public: static GGS_grammarForGeneration init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21__21__21_ (const class GGS_string & inOperand0,
-                                                                                                                                              const class GGS_bool & inOperand1,
+                                                                                                                                              const class GGS_Bool & inOperand1,
                                                                                                                                               const class GGS_string & inOperand2,
                                                                                                                                               const class GGS_string & inOperand3,
                                                                                                                                               const class GGS_string & inOperand4,
@@ -903,7 +903,7 @@ class GGS_grammarForGeneration : public GGS_semanticDeclarationWithHeaderForGene
                                                                                                                                               const class GGS__5B_nonTerminalToAdd_5D_ & inOperand6,
                                                                                                                                               const class GGS__5B_lstring_5D_ & inOperand7,
                                                                                                                                               const class GGS_string & inOperand8,
-                                                                                                                                              const class GGS_bool & inOperand9,
+                                                                                                                                              const class GGS_Bool & inOperand9,
                                                                                                                                               const class GGS_string & inOperand10,
                                                                                                                                               Compiler * inCompiler
                                                                                                                                               COMMA_LOCATION_ARGS) ;
@@ -933,7 +933,7 @@ class cPtr_grammarForGeneration : public cPtr_semanticDeclarationWithHeaderForGe
 
 //--------------------------------- Initializers
   public: void grammarForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21__21__21_ (const class GGS_string & inOperand0,
-                                                                                                                                        const class GGS_bool & inOperand1,
+                                                                                                                                        const class GGS_Bool & inOperand1,
                                                                                                                                         const class GGS_string & inOperand2,
                                                                                                                                         const class GGS_string & inOperand3,
                                                                                                                                         const class GGS_string & inOperand4,
@@ -941,7 +941,7 @@ class cPtr_grammarForGeneration : public cPtr_semanticDeclarationWithHeaderForGe
                                                                                                                                         const class GGS__5B_nonTerminalToAdd_5D_ & inOperand6,
                                                                                                                                         const class GGS__5B_lstring_5D_ & inOperand7,
                                                                                                                                         const class GGS_string & inOperand8,
-                                                                                                                                        const class GGS_bool & inOperand9,
+                                                                                                                                        const class GGS_Bool & inOperand9,
                                                                                                                                         const class GGS_string & inOperand10,
                                                                                                                                         Compiler * inCompiler) ;
 
@@ -950,13 +950,13 @@ class cPtr_grammarForGeneration : public cPtr_semanticDeclarationWithHeaderForGe
   public: virtual class GGS_string getter_getImplementationCppFileName (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension func hasCppHeaderFile
-  public: virtual class GGS_bool getter_hasCppHeaderFile (Compiler * COMMA_LOCATION_ARGS) const override ;
+  public: virtual class GGS_Bool getter_hasCppHeaderFile (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension func headerKind
   public: virtual class GGS_headerKind getter_headerKind (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension func isPredefined
-  public: virtual class GGS_bool getter_isPredefined (Compiler * COMMA_LOCATION_ARGS) const override ;
+  public: virtual class GGS_Bool getter_isPredefined (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc appendDeclaration1
   public: virtual void method_appendDeclaration_31_ (class GGS_StringSet & arg__ioInclusionSet,
@@ -977,7 +977,7 @@ class cPtr_grammarForGeneration : public cPtr_semanticDeclarationWithHeaderForGe
   public: GGS__5B_nonTerminalToAdd_5D_ mProperty_mNonTerminalToAddList ;
   public: GGS__5B_lstring_5D_ mProperty_mSyntaxComponents ;
   public: GGS_string mProperty_mStartSymbolName ;
-  public: GGS_bool mProperty_mHasTranslateFeature ;
+  public: GGS_Bool mProperty_mHasTranslateFeature ;
   public: GGS_string mProperty_mCppFileContents ;
 
 
@@ -986,7 +986,7 @@ class cPtr_grammarForGeneration : public cPtr_semanticDeclarationWithHeaderForGe
 
 //--- Constructor
   public: cPtr_grammarForGeneration (const GGS_string & in_infoMessage,
-                                     const GGS_bool & in_generateHeader,
+                                     const GGS_Bool & in_generateHeader,
                                      const GGS_string & in_implementationCppFileName,
                                      const GGS_string & in_mGrammarName,
                                      const GGS_string & in_mLexiqueName,
@@ -994,7 +994,7 @@ class cPtr_grammarForGeneration : public cPtr_semanticDeclarationWithHeaderForGe
                                      const GGS__5B_nonTerminalToAdd_5D_ & in_mNonTerminalToAddList,
                                      const GGS__5B_lstring_5D_ & in_mSyntaxComponents,
                                      const GGS_string & in_mStartSymbolName,
-                                     const GGS_bool & in_mHasTranslateFeature,
+                                     const GGS_Bool & in_mHasTranslateFeature,
                                      const GGS_string & in_mCppFileContents,
                                      Compiler * inCompiler
                                      COMMA_LOCATION_ARGS) ;
@@ -1842,7 +1842,7 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_filewrapper_5F_declaration_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_filewrapper_5F_declaration_ (const GGS_bool inArgument0,
+  public: virtual void nt_filewrapper_5F_declaration_ (const GGS_Bool inArgument0,
                                                        GGS_galgasDeclarationAST & ioArgument1,
                                                        Lexique_galgasScanner_34_ * inCompiler) ;
 
@@ -2233,7 +2233,7 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
 
 //----------- '' label
   public: virtual void nt_semantic_5F_instruction_5F_beginning_5F_with_5F_identifier_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                                                       const GGS_bool inArgument1,
+                                                                                       const GGS_Bool inArgument1,
                                                                                        GGS_semanticInstructionAST & outArgument2,
                                                                                        Lexique_galgasScanner_34_ * inCompiler) ;
 

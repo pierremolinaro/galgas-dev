@@ -149,7 +149,7 @@ final class @loopInstructionWithoutVariantForGeneration : @semanticInstructionFo
   override proc generateInstruction (?!@StringSet ioInclusionSet,
                                        ?!@u32 ioTemporaryVariableIndex,
                                        ?!@StringSet ioUnusedVariableCppNameSet,
-                                       let @bool inGenerateSyntaxDirectedTranslationString,
+                                       let @Bool inGenerateSyntaxDirectedTranslationString,
                                        ?!@string ioGeneratedCode) {
     let loopVar = "loop_" + self.mInstructionLocation.startLocationIndex
     ioGeneratedCode += "bool " + loopVar + " = true ;\n"

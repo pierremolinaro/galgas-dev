@@ -411,16 +411,16 @@ GGS_string GGS_BinarySet::getter_description (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_BinarySet::getter_containsValue (const GGS_U_36__34_ & inValue,
+GGS_Bool GGS_BinarySet::getter_containsValue (const GGS_U_36__34_ & inValue,
                                               const GGS_u_33__32_ & inFirstBit,
                                               const GGS_u_33__32_ & inBitCount
                                               COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inValue.isValid () && inFirstBit.isValid () && inBitCount.isValid ()) {
      const uint64_t value = inValue.u64 () ;
      const uint32_t firstBit = inFirstBit.u32 () ;
      const uint32_t bitCount = inBitCount.u32 () ;
-     result = GGS_bool (mBDD.containsValue64 (value, firstBit, bitCount)) ;
+     result = GGS_Bool (mBDD.containsValue64 (value, firstBit, bitCount)) ;
   }
   return result ;
 }
@@ -516,20 +516,20 @@ GGS_BinarySet GGS_BinarySet::getter_strictGreaterThan (const GGS_BinarySet & inO
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_BinarySet::getter_isFull (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+GGS_Bool GGS_BinarySet::getter_isFull (UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
   if (isValid ()) {
-    result = GGS_bool (mBDD.isTrue ()) ;
+    result = GGS_Bool (mBDD.isTrue ()) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_BinarySet::getter_isEmpty (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+GGS_Bool GGS_BinarySet::getter_isEmpty (UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
   if (isValid ()) {
-    result = GGS_bool (mBDD.isFalse ()) ;
+    result = GGS_Bool (mBDD.isFalse ()) ;
   }
   return result ;
 }

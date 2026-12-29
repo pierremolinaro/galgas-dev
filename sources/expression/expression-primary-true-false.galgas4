@@ -112,7 +112,7 @@ override proc @trueExpressionForGeneration.generateExpression
   ?!@u32 _ioTemporaryVariableIndex,
   ?!@StringSet _ioUnusedVariableCppNameSet,
   !@string outCppExpression ) {
-  outCppExpression = "GGS_bool (true)"
+  outCppExpression = "GGS_Bool (true)"
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -128,7 +128,7 @@ override proc @falseExpressionForGeneration.generateExpression
   ?!@u32 _ioTemporaryVariableIndex,
   ?!@StringSet _ioUnusedVariableCppNameSet,
   !@string outCppExpression ) {
-  outCppExpression = "GGS_bool (false)"
+  outCppExpression = "GGS_Bool (false)"
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -137,13 +137,13 @@ override proc @falseExpressionForGeneration.generateExpression
 //
 //--------------------------------------------------------------------------------------------------
 
-func @semanticExpressionForGeneration.isTrueExpression () -> @bool {
+func @semanticExpressionForGeneration.isTrueExpression () -> @Bool {
   result = false
 }
 
 //································································································
 
-override func @trueExpressionForGeneration.isTrueExpression () -> @bool {
+override func @trueExpressionForGeneration.isTrueExpression () -> @Bool {
   result = true
 }
 

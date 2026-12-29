@@ -135,7 +135,7 @@ final class @templateStringBlockInstructionForGeneration : @templateStringInstru
                                         ?!@StringSet ioInclusionSet,
                                         ?!@u32 ioTemporaryVariableIndex,
                                         ?!@StringSet ioUnusedVariableCppNameSet,
-                                        ?!@bool ioUseColumnMarker) {
+                                        ?!@Bool ioUseColumnMarker) {
   //--- Expression
     self.mExpression.generateExpression (!?ioGeneratedCode, !?ioInclusionSet, !?ioTemporaryVariableIndex, !?ioUnusedVariableCppNameSet, ?let indendationVarCppName)
     ioGeneratedCode += "if (" + indendationVarCppName + ".isValid ()) {\n"

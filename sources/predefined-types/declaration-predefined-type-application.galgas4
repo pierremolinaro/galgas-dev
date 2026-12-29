@@ -85,14 +85,14 @@ final class @ApplicationTypeDeclarationAST : @semanticDeclarationAST {
       !?classFunctionMap,
       !?ioTypeMap,
       !name: "runningOnWindows",
-      !resultTypeName: "bool",
+      !resultTypeName: "Bool",
       !hasLexiqueArg: false
     )
     enterClassFunctionWithoutArgument (
       !?classFunctionMap,
       !?ioTypeMap,
       !name: "runningOnUnix",
-      !resultTypeName: "bool",
+      !resultTypeName: "Bool",
       !hasLexiqueArg: false
     )
     enterClassFunctionWithoutArgument (

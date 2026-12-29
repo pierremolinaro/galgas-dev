@@ -92,7 +92,7 @@ override proc @inputJokerParameterForGeneration.generateActualParameter (
 override proc @semanticBlockInstructionForGeneration.generateInstruction (?!@StringSet ioInclusionSet,
                                      ?!@u32 ioTemporaryVariableIndex,
                                      ?!@StringSet ioUnusedVariableCppNameSet,
-                                     let @bool inGenerateSyntaxDirectedTranslationString,
+                                     let @Bool inGenerateSyntaxDirectedTranslationString,
                                      ?!@string ioGeneratedCode) {
   ioGeneratedCode += "{\n"
   generateInstructionList (

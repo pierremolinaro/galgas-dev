@@ -309,13 +309,13 @@ GGS_U_38_ GGS_U_38_::add_operation (const GGS_U_38_ & inOperand,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_U_38_::getter_canAdd (const GGS_U_38_ & inOperand
+GGS_Bool GGS_U_38_::getter_canAdd (const GGS_U_38_ & inOperand
                                    COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inOperand.isValid ()) {
     uint32_t r ;
     const bool ovf = __builtin_add_overflow (mU8, inOperand.mU8, &r) ;
-    result = GGS_bool (!ovf) ;
+    result = GGS_Bool (!ovf) ;
   }
   return result ;
 }
@@ -408,11 +408,11 @@ GGS_U_38_ GGS_U_38_::subtract_operation (const GGS_U_38_ & inOperand,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_U_38_::getter_canSubstract (const GGS_U_38_ & inOperand
+GGS_Bool GGS_U_38_::getter_canSubstract (const GGS_U_38_ & inOperand
                                          COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inOperand.isValid ()) {
-    result = GGS_bool (mU8 >= inOperand.mU8) ;
+    result = GGS_Bool (mU8 >= inOperand.mU8) ;
   }
   return result ;
 }
@@ -457,13 +457,13 @@ GGS_U_38_ GGS_U_38_::multiply_operation (const GGS_U_38_ & inOperand,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_U_38_::getter_canMultiply (const GGS_U_38_ & inOperand
+GGS_Bool GGS_U_38_::getter_canMultiply (const GGS_U_38_ & inOperand
                                         COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inOperand.isValid ()) {
     uint32_t r ;
     const bool ovf = __builtin_mul_overflow (mU8, inOperand.mU8, &r) ;
-    result = GGS_bool (!ovf) ;
+    result = GGS_Bool (!ovf) ;
   }
   return result ;
 }
@@ -486,11 +486,11 @@ GGS_U_38_ GGS_U_38_::divide_operation (const GGS_U_38_ & inOperand,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_U_38_::getter_canDivide (const GGS_U_38_ & inOperand
+GGS_Bool GGS_U_38_::getter_canDivide (const GGS_U_38_ & inOperand
                                       COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inOperand.isValid ()) {
-    result = GGS_bool (inOperand.mU8 != 0) ;
+    result = GGS_Bool (inOperand.mU8 != 0) ;
   }
   return result ;
 }

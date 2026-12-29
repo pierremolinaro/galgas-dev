@@ -40,7 +40,7 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <semantic_instruction_beginning_with_identifier> (?!@galgasDeclarationAST ioDeclarations,
-                                                         ?prefixedBySelf: let @bool inHasSelfPrefix,
+                                                         ?prefixedBySelf: let @Bool inHasSelfPrefix,
                                                          !@semanticInstructionAST outInstruction) {
     $identifier$ (?let @lstring receiverName)
     let instructionLocation = @location.here
@@ -249,7 +249,7 @@ enum @opAssignmentOperator {
 //--------------------------------------------------------------------------------------------------
 
 final class @opAssignExpressionInstructionAST : @semanticInstructionAST {
-  private let @bool mPrefixedBySelf
+  private let @Bool mPrefixedBySelf
   private let @lstring mReceiverName
   private let [@lstring] mStructAttributeList
   private let @opAssignmentOperator mOperator
@@ -349,7 +349,7 @@ final class @opAssignExpressionInstructionAST : @semanticInstructionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @plusPlusEqualElementInstructionAST : @semanticInstructionAST {
-  private let @bool mPrefixedBySelf
+  private let @Bool mPrefixedBySelf
   private let @lstring mReceiverName
   private let [@lstring] mStructAttributeList
   private let @semanticExpressionAST mExpression
@@ -465,7 +465,7 @@ final class @opAssignInstructionForGeneration : @semanticInstructionForGeneratio
   override proc generateInstruction (?!@StringSet ioInclusionSet,
     ?!@u32 ioTemporaryVariableIndex,
     ?!@StringSet ioUnusedVariableCppNameSet,
-    let @bool _inGenerateSyntaxDirectedTranslationString,
+    let @Bool _inGenerateSyntaxDirectedTranslationString,
     ?!@string ioGeneratedCode) {
     self.mTargetType.addHeaderFileName (!?ioInclusionSet)
     self.mSourceExpression.generateExpression
@@ -506,7 +506,7 @@ final class @plusPlusAssignInstructionForGeneration : @semanticInstructionForGen
   override proc generateInstruction (?!@StringSet ioInclusionSet,
     ?!@u32 ioTemporaryVariableIndex,
     ?!@StringSet ioUnusedVariableCppNameSet,
-    let @bool _inGenerateSyntaxDirectedTranslationString,
+    let @Bool _inGenerateSyntaxDirectedTranslationString,
     ?!@string ioGeneratedCode) {
     self.mTargetType.addHeaderFileName (!?ioInclusionSet)
     self.mSourceExpression.generateExpression

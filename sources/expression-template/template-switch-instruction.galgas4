@@ -276,7 +276,7 @@ final class @templateStringInstructionSwitchForGeneration : @templateStringInstr
                                         ?!@StringSet ioInclusionSet,
                                         ?!@u32 ioTemporaryVariableIndex,
                                         ?!@StringSet ioUnusedVariableCppNameSet,
-                                        ?!@bool ioUseColumnMarker) {
+                                        ?!@Bool ioUseColumnMarker) {
   //--- Expression
     self.mSwitchExpression.generateExpression (
       !?ioGeneratedCode,

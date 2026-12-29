@@ -31,11 +31,11 @@ struct @unifiedTypeMap {
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   mutating proc declareNewType (?typeName: @lstring inTypeName,
-                                ?isPredefined: @bool isPredefined,
-                                ?isConcrete: @bool isConcrete, // false if abstract class
-                                ?isFinal: @bool isFinal, // true if not class
+                                ?isPredefined: @Bool isPredefined,
+                                ?isConcrete: @Bool isConcrete, // false if abstract class
+                                ?isFinal: @Bool isFinal, // true if not class
                                 ?typeKind: @typeKindEnum typeKind,
-                                ?generateHeaderInSeparateFile: @bool generateHeaderInSeparateFile, // Significant only for classes
+                                ?generateHeaderInSeparateFile: @Bool generateHeaderInSeparateFile, // Significant only for classes
                                 ?headerFileName: @string headerFileName, // Name of C++ header file that contains type declaration
                                 ?headerKind: @headerKind headerKind) {
     let t = @type (

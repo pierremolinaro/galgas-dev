@@ -52,7 +52,7 @@ func syntaxSignatureOfInstructionList (
 
 func @semanticInstructionForGeneration.compareInstructionSyntaxSignature
   (?let @semanticInstructionForGeneration _inTestedInstruction)
-  ->@bool
+  ->@Bool
 {
   result = true
 }
@@ -63,7 +63,7 @@ func compareSyntaxSignature (
   ?let [@semanticInstructionForGeneration] inReferenceSignature,
   ?let [@semanticInstructionForGeneration] inTestedSignature,
   ?let @location inErrorLocation)
-  ->@bool
+  ->@Bool
 {
   result = true
   for ref in inReferenceSignature, test in inTestedSignature while result do

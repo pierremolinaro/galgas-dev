@@ -203,7 +203,7 @@ void GGS_Data::setter_appendData (GGS_Data inData
 //--------------------------------------------------------------------------------------------------
 
 void GGS_Data::method_writeToFileWhenDifferentContents (GGS_string inFilePath,
-                                                        GGS_bool & outFileWritten,
+                                                        GGS_Bool & outFileWritten,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) const {
   outFileWritten.drop () ;
@@ -216,7 +216,7 @@ void GGS_Data::method_writeToFileWhenDifferentContents (GGS_string inFilePath,
       FileManager::binaryDataWithContentOfFile (inFilePath.stringValue (), binaryData) ;
       needToWrite = mData != binaryData ;
     }
-    outFileWritten = GGS_bool (needToWrite) ;
+    outFileWritten = GGS_Bool (needToWrite) ;
     if (needToWrite) {
       if (Compiler::performGeneration ()) {
         const bool verboseOptionOn = !gBuildOption_quiet.mValue ;

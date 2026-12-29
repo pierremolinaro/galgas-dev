@@ -259,10 +259,10 @@ GGS_string callExtensionGetter_generateLexicalRuleCode (const cPtr_abstractLexic
 //  Abstract extension func @"abstractLexicalRuleAST.lexicalRuleUsesLoopLocalVar
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool callExtensionGetter_lexicalRuleUsesLoopLocalVar (const cPtr_abstractLexicalRuleAST * inObject,
+GGS_Bool callExtensionGetter_lexicalRuleUsesLoopLocalVar (const cPtr_abstractLexicalRuleAST * inObject,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (nullptr != inObject) {
     result = inObject->getter_lexicalRuleUsesLoopLocalVar (inCompiler COMMA_THERE) ;
   }
@@ -289,11 +289,11 @@ GGS_string callExtensionGetter_generateSwiftCocoaCode (const cPtr_abstractLexica
 //  Extension Getter @[abstractLexicalRuleAST].useLoopLocalVar
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool extensionGetter_useLoopLocalVar (const GGS__5B_abstractLexicalRuleAST_5D_ & inObject,
+GGS_Bool extensionGetter_useLoopLocalVar (const GGS__5B_abstractLexicalRuleAST_5D_ & inObject,
                                           Compiler * inCompiler
                                           COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_bool result ; // Returned variable
-  result = GGS_bool (false) ;
+  GGS_Bool result ; // Returned variable
+  result = GGS_Bool (false) ;
   const GGS__5B_abstractLexicalRuleAST_5D_ temp_0 = inObject ;
   UpEnumerator__5B_abstractLexicalRuleAST_5D_ enumerator_2127 (temp_0) ;
   bool bool_1 = result.operator_not (SOURCE_FILE ("lexical-abstract-rule.galgas4", 42)).isValidAndTrue () ;
@@ -2395,11 +2395,11 @@ GGS_string GGS_extensionMap::getter_description (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_extensionMap::getter_contains (const GGS_string & inKey
+GGS_Bool GGS_extensionMap::getter_contains (const GGS_string & inKey
                                             COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inKey.isValid ()) {
-    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
+    result = GGS_Bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
   }
   return result ;
 }
@@ -4813,11 +4813,11 @@ GGS_string GGS_optionComponentMapForGeneration::getter_description (UNUSED_LOCAT
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_optionComponentMapForGeneration::getter_contains (const GGS_string & inKey
+GGS_Bool GGS_optionComponentMapForGeneration::getter_contains (const GGS_string & inKey
                                                                COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inKey.isValid ()) {
-    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
+    result = GGS_Bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
   }
   return result ;
 }
@@ -9402,7 +9402,7 @@ GGS_semanticDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_S_33__32_TypeDeclarationAST GGS_S_33__32_TypeDeclarationAST::
-init_21_isPredefined (const GGS_bool & in_isPredefined,
+init_21_isPredefined (const GGS_Bool & in_isPredefined,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
   cPtr_S_33__32_TypeDeclarationAST * object = nullptr ;
@@ -9416,7 +9416,7 @@ init_21_isPredefined (const GGS_bool & in_isPredefined,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_S_33__32_TypeDeclarationAST::
-S_33__32_TypeDeclarationAST_init_21_isPredefined (const GGS_bool & in_isPredefined,
+S_33__32_TypeDeclarationAST_init_21_isPredefined (const GGS_Bool & in_isPredefined,
                                                   Compiler * /* inCompiler */) {
   mProperty_isPredefined = in_isPredefined ;
 }
@@ -9437,7 +9437,7 @@ cPtr_semanticDeclarationAST (inCompiler COMMA_THERE) {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_S_33__32_TypeDeclarationAST::cPtr_S_33__32_TypeDeclarationAST (const GGS_bool & in_isPredefined,
+cPtr_S_33__32_TypeDeclarationAST::cPtr_S_33__32_TypeDeclarationAST (const GGS_Bool & in_isPredefined,
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) :
 cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE) {
@@ -9481,7 +9481,7 @@ GGS_semanticDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_U_38_TypeDeclarationAST GGS_U_38_TypeDeclarationAST::
-init_21_isPredefined (const GGS_bool & in_isPredefined,
+init_21_isPredefined (const GGS_Bool & in_isPredefined,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
   cPtr_U_38_TypeDeclarationAST * object = nullptr ;
@@ -9495,7 +9495,7 @@ init_21_isPredefined (const GGS_bool & in_isPredefined,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_U_38_TypeDeclarationAST::
-U_38_TypeDeclarationAST_init_21_isPredefined (const GGS_bool & in_isPredefined,
+U_38_TypeDeclarationAST_init_21_isPredefined (const GGS_Bool & in_isPredefined,
                                               Compiler * /* inCompiler */) {
   mProperty_isPredefined = in_isPredefined ;
 }
@@ -9516,7 +9516,7 @@ cPtr_semanticDeclarationAST (inCompiler COMMA_THERE) {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_U_38_TypeDeclarationAST::cPtr_U_38_TypeDeclarationAST (const GGS_bool & in_isPredefined,
+cPtr_U_38_TypeDeclarationAST::cPtr_U_38_TypeDeclarationAST (const GGS_Bool & in_isPredefined,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) :
 cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE) {
@@ -9560,7 +9560,7 @@ GGS_semanticDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_BinarySetTypeDeclarationAST GGS_BinarySetTypeDeclarationAST::
-init_21_isPredefined (const GGS_bool & in_isPredefined,
+init_21_isPredefined (const GGS_Bool & in_isPredefined,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
   cPtr_BinarySetTypeDeclarationAST * object = nullptr ;
@@ -9574,7 +9574,7 @@ init_21_isPredefined (const GGS_bool & in_isPredefined,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_BinarySetTypeDeclarationAST::
-BinarySetTypeDeclarationAST_init_21_isPredefined (const GGS_bool & in_isPredefined,
+BinarySetTypeDeclarationAST_init_21_isPredefined (const GGS_Bool & in_isPredefined,
                                                   Compiler * /* inCompiler */) {
   mProperty_isPredefined = in_isPredefined ;
 }
@@ -9595,7 +9595,7 @@ cPtr_semanticDeclarationAST (inCompiler COMMA_THERE) {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_BinarySetTypeDeclarationAST::cPtr_BinarySetTypeDeclarationAST (const GGS_bool & in_isPredefined,
+cPtr_BinarySetTypeDeclarationAST::cPtr_BinarySetTypeDeclarationAST (const GGS_Bool & in_isPredefined,
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) :
 cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE) {
@@ -9639,7 +9639,7 @@ GGS_semanticDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_timerTypeDeclarationAST GGS_timerTypeDeclarationAST::
-init_21_isPredefined (const GGS_bool & in_isPredefined,
+init_21_isPredefined (const GGS_Bool & in_isPredefined,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
   cPtr_timerTypeDeclarationAST * object = nullptr ;
@@ -9653,7 +9653,7 @@ init_21_isPredefined (const GGS_bool & in_isPredefined,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_timerTypeDeclarationAST::
-timerTypeDeclarationAST_init_21_isPredefined (const GGS_bool & in_isPredefined,
+timerTypeDeclarationAST_init_21_isPredefined (const GGS_Bool & in_isPredefined,
                                               Compiler * /* inCompiler */) {
   mProperty_isPredefined = in_isPredefined ;
 }
@@ -9674,7 +9674,7 @@ cPtr_semanticDeclarationAST (inCompiler COMMA_THERE) {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_timerTypeDeclarationAST::cPtr_timerTypeDeclarationAST (const GGS_bool & in_isPredefined,
+cPtr_timerTypeDeclarationAST::cPtr_timerTypeDeclarationAST (const GGS_Bool & in_isPredefined,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) :
 cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE) {
@@ -9718,7 +9718,7 @@ GGS_semanticDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_stringTypeDeclarationAST GGS_stringTypeDeclarationAST::
-init_21_isPredefined (const GGS_bool & in_isPredefined,
+init_21_isPredefined (const GGS_Bool & in_isPredefined,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
   cPtr_stringTypeDeclarationAST * object = nullptr ;
@@ -9732,7 +9732,7 @@ init_21_isPredefined (const GGS_bool & in_isPredefined,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_stringTypeDeclarationAST::
-stringTypeDeclarationAST_init_21_isPredefined (const GGS_bool & in_isPredefined,
+stringTypeDeclarationAST_init_21_isPredefined (const GGS_Bool & in_isPredefined,
                                                Compiler * /* inCompiler */) {
   mProperty_isPredefined = in_isPredefined ;
 }
@@ -9753,7 +9753,7 @@ cPtr_semanticDeclarationAST (inCompiler COMMA_THERE) {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_stringTypeDeclarationAST::cPtr_stringTypeDeclarationAST (const GGS_bool & in_isPredefined,
+cPtr_stringTypeDeclarationAST::cPtr_stringTypeDeclarationAST (const GGS_Bool & in_isPredefined,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) :
 cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE) {
@@ -9797,7 +9797,7 @@ GGS_semanticDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_u_33__32_TypeDeclarationAST GGS_u_33__32_TypeDeclarationAST::
-init_21_isPredefined (const GGS_bool & in_isPredefined,
+init_21_isPredefined (const GGS_Bool & in_isPredefined,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
   cPtr_u_33__32_TypeDeclarationAST * object = nullptr ;
@@ -9811,7 +9811,7 @@ init_21_isPredefined (const GGS_bool & in_isPredefined,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_u_33__32_TypeDeclarationAST::
-u_33__32_TypeDeclarationAST_init_21_isPredefined (const GGS_bool & in_isPredefined,
+u_33__32_TypeDeclarationAST_init_21_isPredefined (const GGS_Bool & in_isPredefined,
                                                   Compiler * /* inCompiler */) {
   mProperty_isPredefined = in_isPredefined ;
 }
@@ -9832,7 +9832,7 @@ cPtr_semanticDeclarationAST (inCompiler COMMA_THERE) {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_u_33__32_TypeDeclarationAST::cPtr_u_33__32_TypeDeclarationAST (const GGS_bool & in_isPredefined,
+cPtr_u_33__32_TypeDeclarationAST::cPtr_u_33__32_TypeDeclarationAST (const GGS_Bool & in_isPredefined,
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) :
 cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE) {
@@ -9876,7 +9876,7 @@ GGS_semanticDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_bigintTypeDeclarationAST GGS_bigintTypeDeclarationAST::
-init_21_isPredefined (const GGS_bool & in_isPredefined,
+init_21_isPredefined (const GGS_Bool & in_isPredefined,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
   cPtr_bigintTypeDeclarationAST * object = nullptr ;
@@ -9890,7 +9890,7 @@ init_21_isPredefined (const GGS_bool & in_isPredefined,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_bigintTypeDeclarationAST::
-bigintTypeDeclarationAST_init_21_isPredefined (const GGS_bool & in_isPredefined,
+bigintTypeDeclarationAST_init_21_isPredefined (const GGS_Bool & in_isPredefined,
                                                Compiler * /* inCompiler */) {
   mProperty_isPredefined = in_isPredefined ;
 }
@@ -9911,7 +9911,7 @@ cPtr_semanticDeclarationAST (inCompiler COMMA_THERE) {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_bigintTypeDeclarationAST::cPtr_bigintTypeDeclarationAST (const GGS_bool & in_isPredefined,
+cPtr_bigintTypeDeclarationAST::cPtr_bigintTypeDeclarationAST (const GGS_Bool & in_isPredefined,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) :
 cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE) {
@@ -9955,7 +9955,7 @@ GGS_semanticDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_locationTypeDeclarationAST GGS_locationTypeDeclarationAST::
-init_21_isPredefined (const GGS_bool & in_isPredefined,
+init_21_isPredefined (const GGS_Bool & in_isPredefined,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
   cPtr_locationTypeDeclarationAST * object = nullptr ;
@@ -9969,7 +9969,7 @@ init_21_isPredefined (const GGS_bool & in_isPredefined,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_locationTypeDeclarationAST::
-locationTypeDeclarationAST_init_21_isPredefined (const GGS_bool & in_isPredefined,
+locationTypeDeclarationAST_init_21_isPredefined (const GGS_Bool & in_isPredefined,
                                                  Compiler * /* inCompiler */) {
   mProperty_isPredefined = in_isPredefined ;
 }
@@ -9990,7 +9990,7 @@ cPtr_semanticDeclarationAST (inCompiler COMMA_THERE) {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_locationTypeDeclarationAST::cPtr_locationTypeDeclarationAST (const GGS_bool & in_isPredefined,
+cPtr_locationTypeDeclarationAST::cPtr_locationTypeDeclarationAST (const GGS_Bool & in_isPredefined,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) :
 cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE) {
@@ -10034,7 +10034,7 @@ GGS_semanticDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_buildOptionValueDeclarationAST GGS_buildOptionValueDeclarationAST::
-init_21_isPredefined_21_ (const GGS_bool & in_isPredefined,
+init_21_isPredefined_21_ (const GGS_Bool & in_isPredefined,
                           const GGS_lstring & in_buildOptionValueName,
                           Compiler * inCompiler
                           COMMA_LOCATION_ARGS) {
@@ -10049,7 +10049,7 @@ init_21_isPredefined_21_ (const GGS_bool & in_isPredefined,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_buildOptionValueDeclarationAST::
-buildOptionValueDeclarationAST_init_21_isPredefined_21_ (const GGS_bool & in_isPredefined,
+buildOptionValueDeclarationAST_init_21_isPredefined_21_ (const GGS_Bool & in_isPredefined,
                                                          const GGS_lstring & in_buildOptionValueName,
                                                          Compiler * /* inCompiler */) {
   mProperty_isPredefined = in_isPredefined ;
@@ -10085,7 +10085,7 @@ mProperty_buildOptionValueName () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_buildOptionValueDeclarationAST::cPtr_buildOptionValueDeclarationAST (const GGS_bool & in_isPredefined,
+cPtr_buildOptionValueDeclarationAST::cPtr_buildOptionValueDeclarationAST (const GGS_Bool & in_isPredefined,
                                                                           const GGS_lstring & in_buildOptionValueName,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) :
@@ -10273,7 +10273,7 @@ GGS_semanticDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_U_31__36_TypeDeclarationAST GGS_U_31__36_TypeDeclarationAST::
-init_21_isPredefined (const GGS_bool & in_isPredefined,
+init_21_isPredefined (const GGS_Bool & in_isPredefined,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
   cPtr_U_31__36_TypeDeclarationAST * object = nullptr ;
@@ -10287,7 +10287,7 @@ init_21_isPredefined (const GGS_bool & in_isPredefined,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_U_31__36_TypeDeclarationAST::
-U_31__36_TypeDeclarationAST_init_21_isPredefined (const GGS_bool & in_isPredefined,
+U_31__36_TypeDeclarationAST_init_21_isPredefined (const GGS_Bool & in_isPredefined,
                                                   Compiler * /* inCompiler */) {
   mProperty_isPredefined = in_isPredefined ;
 }
@@ -10308,7 +10308,7 @@ cPtr_semanticDeclarationAST (inCompiler COMMA_THERE) {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_U_31__36_TypeDeclarationAST::cPtr_U_31__36_TypeDeclarationAST (const GGS_bool & in_isPredefined,
+cPtr_U_31__36_TypeDeclarationAST::cPtr_U_31__36_TypeDeclarationAST (const GGS_Bool & in_isPredefined,
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) :
 cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE) {
@@ -10352,7 +10352,7 @@ GGS_semanticDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_buildOptionInvocationStringDeclarationAST GGS_buildOptionInvocationStringDeclarationAST::
-init_21_isPredefined_21_buildOptionStringName_21_buildOptionValueName (const GGS_bool & in_isPredefined,
+init_21_isPredefined_21_buildOptionStringName_21_buildOptionValueName (const GGS_Bool & in_isPredefined,
                                                                        const GGS_lstring & in_buildOptionStringName,
                                                                        const GGS_string & in_buildOptionValueName,
                                                                        Compiler * inCompiler
@@ -10368,7 +10368,7 @@ init_21_isPredefined_21_buildOptionStringName_21_buildOptionValueName (const GGS
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_buildOptionInvocationStringDeclarationAST::
-buildOptionInvocationStringDeclarationAST_init_21_isPredefined_21_buildOptionStringName_21_buildOptionValueName (const GGS_bool & in_isPredefined,
+buildOptionInvocationStringDeclarationAST_init_21_isPredefined_21_buildOptionStringName_21_buildOptionValueName (const GGS_Bool & in_isPredefined,
                                                                                                                  const GGS_lstring & in_buildOptionStringName,
                                                                                                                  const GGS_string & in_buildOptionValueName,
                                                                                                                  Compiler * /* inCompiler */) {
@@ -10419,7 +10419,7 @@ mProperty_buildOptionValueName () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_buildOptionInvocationStringDeclarationAST::cPtr_buildOptionInvocationStringDeclarationAST (const GGS_bool & in_isPredefined,
+cPtr_buildOptionInvocationStringDeclarationAST::cPtr_buildOptionInvocationStringDeclarationAST (const GGS_Bool & in_isPredefined,
                                                                                                 const GGS_lstring & in_buildOptionStringName,
                                                                                                 const GGS_string & in_buildOptionValueName,
                                                                                                 Compiler * inCompiler
@@ -10610,7 +10610,7 @@ GGS_semanticDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_U_36__34_TypeDeclarationAST GGS_U_36__34_TypeDeclarationAST::
-init_21_isPredefined (const GGS_bool & in_isPredefined,
+init_21_isPredefined (const GGS_Bool & in_isPredefined,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
   cPtr_U_36__34_TypeDeclarationAST * object = nullptr ;
@@ -10624,7 +10624,7 @@ init_21_isPredefined (const GGS_bool & in_isPredefined,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_U_36__34_TypeDeclarationAST::
-U_36__34_TypeDeclarationAST_init_21_isPredefined (const GGS_bool & in_isPredefined,
+U_36__34_TypeDeclarationAST_init_21_isPredefined (const GGS_Bool & in_isPredefined,
                                                   Compiler * /* inCompiler */) {
   mProperty_isPredefined = in_isPredefined ;
 }
@@ -10645,7 +10645,7 @@ cPtr_semanticDeclarationAST (inCompiler COMMA_THERE) {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_U_36__34_TypeDeclarationAST::cPtr_U_36__34_TypeDeclarationAST (const GGS_bool & in_isPredefined,
+cPtr_U_36__34_TypeDeclarationAST::cPtr_U_36__34_TypeDeclarationAST (const GGS_Bool & in_isPredefined,
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) :
 cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE) {
@@ -11096,7 +11096,7 @@ GGS_semanticDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_F_36__34_TypeDeclarationAST GGS_F_36__34_TypeDeclarationAST::
-init_21_isPredefined (const GGS_bool & in_isPredefined,
+init_21_isPredefined (const GGS_Bool & in_isPredefined,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
   cPtr_F_36__34_TypeDeclarationAST * object = nullptr ;
@@ -11110,7 +11110,7 @@ init_21_isPredefined (const GGS_bool & in_isPredefined,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_F_36__34_TypeDeclarationAST::
-F_36__34_TypeDeclarationAST_init_21_isPredefined (const GGS_bool & in_isPredefined,
+F_36__34_TypeDeclarationAST_init_21_isPredefined (const GGS_Bool & in_isPredefined,
                                                   Compiler * /* inCompiler */) {
   mProperty_isPredefined = in_isPredefined ;
 }
@@ -11131,7 +11131,7 @@ cPtr_semanticDeclarationAST (inCompiler COMMA_THERE) {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_F_36__34_TypeDeclarationAST::cPtr_F_36__34_TypeDeclarationAST (const GGS_bool & in_isPredefined,
+cPtr_F_36__34_TypeDeclarationAST::cPtr_F_36__34_TypeDeclarationAST (const GGS_Bool & in_isPredefined,
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) :
 cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE) {
@@ -11175,7 +11175,7 @@ GGS_semanticDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_S_36__34_TypeDeclarationAST GGS_S_36__34_TypeDeclarationAST::
-init_21_isPredefined (const GGS_bool & in_isPredefined,
+init_21_isPredefined (const GGS_Bool & in_isPredefined,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
   cPtr_S_36__34_TypeDeclarationAST * object = nullptr ;
@@ -11189,7 +11189,7 @@ init_21_isPredefined (const GGS_bool & in_isPredefined,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_S_36__34_TypeDeclarationAST::
-S_36__34_TypeDeclarationAST_init_21_isPredefined (const GGS_bool & in_isPredefined,
+S_36__34_TypeDeclarationAST_init_21_isPredefined (const GGS_Bool & in_isPredefined,
                                                   Compiler * /* inCompiler */) {
   mProperty_isPredefined = in_isPredefined ;
 }
@@ -11210,7 +11210,7 @@ cPtr_semanticDeclarationAST (inCompiler COMMA_THERE) {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_S_36__34_TypeDeclarationAST::cPtr_S_36__34_TypeDeclarationAST (const GGS_bool & in_isPredefined,
+cPtr_S_36__34_TypeDeclarationAST::cPtr_S_36__34_TypeDeclarationAST (const GGS_Bool & in_isPredefined,
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) :
 cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE) {
@@ -11254,7 +11254,7 @@ GGS_semanticDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_charTypeDeclarationAST GGS_charTypeDeclarationAST::
-init_21_isPredefined (const GGS_bool & in_isPredefined,
+init_21_isPredefined (const GGS_Bool & in_isPredefined,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
   cPtr_charTypeDeclarationAST * object = nullptr ;
@@ -11268,7 +11268,7 @@ init_21_isPredefined (const GGS_bool & in_isPredefined,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_charTypeDeclarationAST::
-charTypeDeclarationAST_init_21_isPredefined (const GGS_bool & in_isPredefined,
+charTypeDeclarationAST_init_21_isPredefined (const GGS_Bool & in_isPredefined,
                                              Compiler * /* inCompiler */) {
   mProperty_isPredefined = in_isPredefined ;
 }
@@ -11289,7 +11289,7 @@ cPtr_semanticDeclarationAST (inCompiler COMMA_THERE) {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_charTypeDeclarationAST::cPtr_charTypeDeclarationAST (const GGS_bool & in_isPredefined,
+cPtr_charTypeDeclarationAST::cPtr_charTypeDeclarationAST (const GGS_Bool & in_isPredefined,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) :
 cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE) {
@@ -11333,7 +11333,7 @@ GGS_semanticDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_filewrapperTypeDeclarationAST GGS_filewrapperTypeDeclarationAST::
-init_21_isPredefined (const GGS_bool & in_isPredefined,
+init_21_isPredefined (const GGS_Bool & in_isPredefined,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
   cPtr_filewrapperTypeDeclarationAST * object = nullptr ;
@@ -11347,7 +11347,7 @@ init_21_isPredefined (const GGS_bool & in_isPredefined,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_filewrapperTypeDeclarationAST::
-filewrapperTypeDeclarationAST_init_21_isPredefined (const GGS_bool & in_isPredefined,
+filewrapperTypeDeclarationAST_init_21_isPredefined (const GGS_Bool & in_isPredefined,
                                                     Compiler * /* inCompiler */) {
   mProperty_isPredefined = in_isPredefined ;
 }
@@ -11368,7 +11368,7 @@ cPtr_semanticDeclarationAST (inCompiler COMMA_THERE) {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_filewrapperTypeDeclarationAST::cPtr_filewrapperTypeDeclarationAST (const GGS_bool & in_isPredefined,
+cPtr_filewrapperTypeDeclarationAST::cPtr_filewrapperTypeDeclarationAST (const GGS_Bool & in_isPredefined,
                                                                         Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) :
 cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE) {
@@ -11412,7 +11412,7 @@ GGS_semanticDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_ApplicationTypeDeclarationAST GGS_ApplicationTypeDeclarationAST::
-init_21_isPredefined (const GGS_bool & in_isPredefined,
+init_21_isPredefined (const GGS_Bool & in_isPredefined,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
   cPtr_ApplicationTypeDeclarationAST * object = nullptr ;
@@ -11426,7 +11426,7 @@ init_21_isPredefined (const GGS_bool & in_isPredefined,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_ApplicationTypeDeclarationAST::
-ApplicationTypeDeclarationAST_init_21_isPredefined (const GGS_bool & in_isPredefined,
+ApplicationTypeDeclarationAST_init_21_isPredefined (const GGS_Bool & in_isPredefined,
                                                     Compiler * /* inCompiler */) {
   mProperty_isPredefined = in_isPredefined ;
 }
@@ -11447,7 +11447,7 @@ cPtr_semanticDeclarationAST (inCompiler COMMA_THERE) {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_ApplicationTypeDeclarationAST::cPtr_ApplicationTypeDeclarationAST (const GGS_bool & in_isPredefined,
+cPtr_ApplicationTypeDeclarationAST::cPtr_ApplicationTypeDeclarationAST (const GGS_Bool & in_isPredefined,
                                                                         Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) :
 cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE) {
@@ -11463,10 +11463,10 @@ AbstractStrongPtrClass * cPtr_ApplicationTypeDeclarationAST::duplicate (Compiler
 }
 
 //--------------------------------------------------------------------------------------------------
-// @boolTypeDeclarationAST reference class
+// @BoolTypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_boolTypeDeclarationAST::objectCompare (const GGS_boolTypeDeclarationAST & inOperand) const {
+ComparisonResult GGS_BoolTypeDeclarationAST::objectCompare (const GGS_BoolTypeDeclarationAST & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {
     const size_t myObjectPtr = size_t (mObjectPtr) ;
@@ -11484,49 +11484,49 @@ ComparisonResult GGS_boolTypeDeclarationAST::objectCompare (const GGS_boolTypeDe
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_boolTypeDeclarationAST::GGS_boolTypeDeclarationAST (void) :
+GGS_BoolTypeDeclarationAST::GGS_BoolTypeDeclarationAST (void) :
 GGS_semanticDeclarationAST () {
 }
 
 //--- Synthetized initializer ----------------------------------------------------------------------
 
-GGS_boolTypeDeclarationAST GGS_boolTypeDeclarationAST::
-init_21_isPredefined (const GGS_bool & in_isPredefined,
+GGS_BoolTypeDeclarationAST GGS_BoolTypeDeclarationAST::
+init_21_isPredefined (const GGS_Bool & in_isPredefined,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
-  cPtr_boolTypeDeclarationAST * object = nullptr ;
-  macroMyNew (object, cPtr_boolTypeDeclarationAST (inCompiler COMMA_THERE)) ;
-  object->boolTypeDeclarationAST_init_21_isPredefined (in_isPredefined, inCompiler) ;
-  const GGS_boolTypeDeclarationAST result (object) ;
+  cPtr_BoolTypeDeclarationAST * object = nullptr ;
+  macroMyNew (object, cPtr_BoolTypeDeclarationAST (inCompiler COMMA_THERE)) ;
+  object->BoolTypeDeclarationAST_init_21_isPredefined (in_isPredefined, inCompiler) ;
+  const GGS_BoolTypeDeclarationAST result (object) ;
   macroDetachSharedObject (object) ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_boolTypeDeclarationAST::
-boolTypeDeclarationAST_init_21_isPredefined (const GGS_bool & in_isPredefined,
+void cPtr_BoolTypeDeclarationAST::
+BoolTypeDeclarationAST_init_21_isPredefined (const GGS_Bool & in_isPredefined,
                                              Compiler * /* inCompiler */) {
   mProperty_isPredefined = in_isPredefined ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_boolTypeDeclarationAST::GGS_boolTypeDeclarationAST (const cPtr_boolTypeDeclarationAST * inSourcePtr) :
+GGS_BoolTypeDeclarationAST::GGS_BoolTypeDeclarationAST (const cPtr_BoolTypeDeclarationAST * inSourcePtr) :
 GGS_semanticDeclarationAST (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_boolTypeDeclarationAST) ;
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_BoolTypeDeclarationAST) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @boolTypeDeclarationAST class
+//Pointer class for @BoolTypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
-cPtr_boolTypeDeclarationAST::cPtr_boolTypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_BoolTypeDeclarationAST::cPtr_BoolTypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
 cPtr_semanticDeclarationAST (inCompiler COMMA_THERE) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_boolTypeDeclarationAST::cPtr_boolTypeDeclarationAST (const GGS_bool & in_isPredefined,
+cPtr_BoolTypeDeclarationAST::cPtr_BoolTypeDeclarationAST (const GGS_Bool & in_isPredefined,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) :
 cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE) {
@@ -11535,9 +11535,9 @@ cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE) {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractStrongPtrClass * cPtr_boolTypeDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+AbstractStrongPtrClass * cPtr_BoolTypeDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
   AbstractStrongPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_boolTypeDeclarationAST (mProperty_isPredefined, inCompiler COMMA_THERE)) ;
+  macroMyNew (ptr, cPtr_BoolTypeDeclarationAST (mProperty_isPredefined, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
 
@@ -11570,7 +11570,7 @@ GGS_semanticDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_DataTypeDeclarationAST GGS_DataTypeDeclarationAST::
-init_21_isPredefined (const GGS_bool & in_isPredefined,
+init_21_isPredefined (const GGS_Bool & in_isPredefined,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
   cPtr_DataTypeDeclarationAST * object = nullptr ;
@@ -11584,7 +11584,7 @@ init_21_isPredefined (const GGS_bool & in_isPredefined,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_DataTypeDeclarationAST::
-DataTypeDeclarationAST_init_21_isPredefined (const GGS_bool & in_isPredefined,
+DataTypeDeclarationAST_init_21_isPredefined (const GGS_Bool & in_isPredefined,
                                              Compiler * /* inCompiler */) {
   mProperty_isPredefined = in_isPredefined ;
 }
@@ -11605,7 +11605,7 @@ cPtr_semanticDeclarationAST (inCompiler COMMA_THERE) {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_DataTypeDeclarationAST::cPtr_DataTypeDeclarationAST (const GGS_bool & in_isPredefined,
+cPtr_DataTypeDeclarationAST::cPtr_DataTypeDeclarationAST (const GGS_Bool & in_isPredefined,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) :
 cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE) {
@@ -11649,7 +11649,7 @@ GGS_semanticDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_StringSetTypeDeclarationAST GGS_StringSetTypeDeclarationAST::
-init_21_isPredefined (const GGS_bool & in_isPredefined,
+init_21_isPredefined (const GGS_Bool & in_isPredefined,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
   cPtr_StringSetTypeDeclarationAST * object = nullptr ;
@@ -11663,7 +11663,7 @@ init_21_isPredefined (const GGS_bool & in_isPredefined,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_StringSetTypeDeclarationAST::
-StringSetTypeDeclarationAST_init_21_isPredefined (const GGS_bool & in_isPredefined,
+StringSetTypeDeclarationAST_init_21_isPredefined (const GGS_Bool & in_isPredefined,
                                                   Compiler * /* inCompiler */) {
   mProperty_isPredefined = in_isPredefined ;
 }
@@ -11684,7 +11684,7 @@ cPtr_semanticDeclarationAST (inCompiler COMMA_THERE) {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_StringSetTypeDeclarationAST::cPtr_StringSetTypeDeclarationAST (const GGS_bool & in_isPredefined,
+cPtr_StringSetTypeDeclarationAST::cPtr_StringSetTypeDeclarationAST (const GGS_Bool & in_isPredefined,
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) :
 cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE) {
@@ -13511,8 +13511,8 @@ GGS_buildRuleGeneration & GGS_buildRuleGeneration::operator = (const GGS_buildRu
 
 GGS_buildRuleGeneration GGS_buildRuleGeneration::init_21__21__21__21__21__21_ (const GGS_string & in_mSourceFileExtension,
                                                                                const GGS_string & in_mGrammarName,
-                                                                               const GGS_bool & in_mGrammarHasTranslateFeature,
-                                                                               const GGS_bool & in_mPerformParsing,
+                                                                               const GGS_Bool & in_mGrammarHasTranslateFeature,
+                                                                               const GGS_Bool & in_mPerformParsing,
                                                                                const GGS_string & in_mRoutineMangledName,
                                                                                const GGS__5B_formalParameterSignatureElement_5D_ & in_mStartSymbolFormalArguments,
                                                                                Compiler * inCompiler
@@ -13537,8 +13537,8 @@ void GGS_buildRuleGeneration::setInitializedProperties (Compiler * /* inCompiler
 
 GGS_buildRuleGeneration::GGS_buildRuleGeneration (const GGS_string & inOperand0,
                                                   const GGS_string & inOperand1,
-                                                  const GGS_bool & inOperand2,
-                                                  const GGS_bool & inOperand3,
+                                                  const GGS_Bool & inOperand2,
+                                                  const GGS_Bool & inOperand3,
                                                   const GGS_string & inOperand4,
                                                   const GGS__5B_formalParameterSignatureElement_5D_ & inOperand5) :
 mProperty_mSourceFileExtension (inOperand0),
@@ -14101,8 +14101,8 @@ static const char * gEnumNameArrayFor_selfMutability [5] = {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_selfMutability::is (const Enumeration inTestedValue) const {
-  return GGS_bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
+GGS_Bool GGS_selfMutability::is (const Enumeration inTestedValue) const {
+  return GGS_Bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
 } 
 
 //--------------------------------------------------------------------------------------------------
@@ -14138,10 +14138,10 @@ ComparisonResult GGS_selfMutability::objectCompare (const GGS_selfMutability & i
 //  Extension Getter @selfMutability.selfIsMutable
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool extensionGetter_selfIsMutable (const GGS_selfMutability & inObject,
+GGS_Bool extensionGetter_selfIsMutable (const GGS_selfMutability & inObject,
                                         Compiler * /* inCompiler */
                                         COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_bool result ; // Returned variable
+  GGS_Bool result ; // Returned variable
   const GGS_selfMutability temp_0 = inObject ;
   switch (temp_0.enumValue ()) {
   case GGS_selfMutability::Enumeration::invalid:
@@ -14149,13 +14149,13 @@ GGS_bool extensionGetter_selfIsMutable (const GGS_selfMutability & inObject,
   case GGS_selfMutability::Enumeration::enum_none:
   case GGS_selfMutability::Enumeration::enum_propertiesAreMutableSelfIsNot:
     {
-      result = GGS_bool (false) ;
+      result = GGS_Bool (false) ;
     }
     break ;
   case GGS_selfMutability::Enumeration::enum_selfAndPropertiesAreMutable:
   case GGS_selfMutability::Enumeration::enum_initializer:
     {
-      result = GGS_bool (true) ;
+      result = GGS_Bool (true) ;
     }
     break ;
   }
@@ -14263,8 +14263,8 @@ void GGS_selfAvailability::getAssociatedValuesFor_available (GGS_unifiedTypeMapE
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_selfAvailability::is (const Enumeration inTestedValue) const {
-  return GGS_bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
+GGS_Bool GGS_selfAvailability::is (const Enumeration inTestedValue) const {
+  return GGS_Bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
 } 
 
 //--------------------------------------------------------------------------------------------------
@@ -15049,15 +15049,15 @@ GGS_semanticDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_galgas_33_GrammarComponentAST GGS_galgas_33_GrammarComponentAST::
-init_21_isPredefined_21__21__21__21__21__21__21__21_ (const GGS_bool & in_isPredefined,
-                                                      const GGS_lbool & in_mHasIndexing,
+init_21_isPredefined_21__21__21__21__21__21__21__21_ (const GGS_Bool & in_isPredefined,
+                                                      const GGS_lBool & in_mHasIndexing,
                                                       const GGS_lstring & in_mGrammarComponentName,
                                                       const GGS_lstring & in_mGrammarClass,
                                                       const GGS__5B_lstring_5D_ & in_mSyntaxComponents,
                                                       const GGS_lstring & in_mStartSymbolName,
                                                       const GGS__5B_nonTerminalLabelAST_5D_ & in_mStartSymbolLabelList,
                                                       const GGS__5B_lstring_5D_ & in_mUnusedNonterminalList,
-                                                      const GGS_bool & in_mHasTranslateFeature,
+                                                      const GGS_Bool & in_mHasTranslateFeature,
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) {
   cPtr_galgas_33_GrammarComponentAST * object = nullptr ;
@@ -15071,15 +15071,15 @@ init_21_isPredefined_21__21__21__21__21__21__21__21_ (const GGS_bool & in_isPred
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_galgas_33_GrammarComponentAST::
-galgas_33_GrammarComponentAST_init_21_isPredefined_21__21__21__21__21__21__21__21_ (const GGS_bool & in_isPredefined,
-                                                                                    const GGS_lbool & in_mHasIndexing,
+galgas_33_GrammarComponentAST_init_21_isPredefined_21__21__21__21__21__21__21__21_ (const GGS_Bool & in_isPredefined,
+                                                                                    const GGS_lBool & in_mHasIndexing,
                                                                                     const GGS_lstring & in_mGrammarComponentName,
                                                                                     const GGS_lstring & in_mGrammarClass,
                                                                                     const GGS__5B_lstring_5D_ & in_mSyntaxComponents,
                                                                                     const GGS_lstring & in_mStartSymbolName,
                                                                                     const GGS__5B_nonTerminalLabelAST_5D_ & in_mStartSymbolLabelList,
                                                                                     const GGS__5B_lstring_5D_ & in_mUnusedNonterminalList,
-                                                                                    const GGS_bool & in_mHasTranslateFeature,
+                                                                                    const GGS_Bool & in_mHasTranslateFeature,
                                                                                     Compiler * /* inCompiler */) {
   mProperty_isPredefined = in_isPredefined ;
   mProperty_mHasIndexing = in_mHasIndexing ;
@@ -15100,9 +15100,9 @@ GGS_semanticDeclarationAST (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lbool GGS_galgas_33_GrammarComponentAST::readProperty_mHasIndexing (void) const {
+GGS_lBool GGS_galgas_33_GrammarComponentAST::readProperty_mHasIndexing (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lbool () ;
+    return GGS_lBool () ;
   }else{
     cPtr_galgas_33_GrammarComponentAST * p = (cPtr_galgas_33_GrammarComponentAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_galgas_33_GrammarComponentAST) ;
@@ -15184,9 +15184,9 @@ GGS__5B_lstring_5D_ GGS_galgas_33_GrammarComponentAST::readProperty_mUnusedNonte
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_galgas_33_GrammarComponentAST::readProperty_mHasTranslateFeature (void) const {
+GGS_Bool GGS_galgas_33_GrammarComponentAST::readProperty_mHasTranslateFeature (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_bool () ;
+    return GGS_Bool () ;
   }else{
     cPtr_galgas_33_GrammarComponentAST * p = (cPtr_galgas_33_GrammarComponentAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_galgas_33_GrammarComponentAST) ;
@@ -15212,15 +15212,15 @@ mProperty_mHasTranslateFeature () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_galgas_33_GrammarComponentAST::cPtr_galgas_33_GrammarComponentAST (const GGS_bool & in_isPredefined,
-                                                                        const GGS_lbool & in_mHasIndexing,
+cPtr_galgas_33_GrammarComponentAST::cPtr_galgas_33_GrammarComponentAST (const GGS_Bool & in_isPredefined,
+                                                                        const GGS_lBool & in_mHasIndexing,
                                                                         const GGS_lstring & in_mGrammarComponentName,
                                                                         const GGS_lstring & in_mGrammarClass,
                                                                         const GGS__5B_lstring_5D_ & in_mSyntaxComponents,
                                                                         const GGS_lstring & in_mStartSymbolName,
                                                                         const GGS__5B_nonTerminalLabelAST_5D_ & in_mStartSymbolLabelList,
                                                                         const GGS__5B_lstring_5D_ & in_mUnusedNonterminalList,
-                                                                        const GGS_bool & in_mHasTranslateFeature,
+                                                                        const GGS_Bool & in_mHasTranslateFeature,
                                                                         Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) :
 cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE),
@@ -15980,7 +15980,7 @@ GGS_lexicalExpressionAST () {
 
 GGS_lexicalStringNotMatchAST GGS_lexicalStringNotMatchAST::
 init_21__21__21_ (const GGS__5B_lstring_5D_ & in_mStringArray,
-                  const GGS_bool & in_advanceOnMatch,
+                  const GGS_Bool & in_advanceOnMatch,
                   const GGS_lstring & in_mErrorMessage,
                   Compiler * inCompiler
                   COMMA_LOCATION_ARGS) {
@@ -15996,7 +15996,7 @@ init_21__21__21_ (const GGS__5B_lstring_5D_ & in_mStringArray,
 
 void cPtr_lexicalStringNotMatchAST::
 lexicalStringNotMatchAST_init_21__21__21_ (const GGS__5B_lstring_5D_ & in_mStringArray,
-                                           const GGS_bool & in_advanceOnMatch,
+                                           const GGS_Bool & in_advanceOnMatch,
                                            const GGS_lstring & in_mErrorMessage,
                                            Compiler * /* inCompiler */) {
   mProperty_mStringArray = in_mStringArray ;
@@ -16024,9 +16024,9 @@ GGS__5B_lstring_5D_ GGS_lexicalStringNotMatchAST::readProperty_mStringArray (voi
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_lexicalStringNotMatchAST::readProperty_advanceOnMatch (void) const {
+GGS_Bool GGS_lexicalStringNotMatchAST::readProperty_advanceOnMatch (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_bool () ;
+    return GGS_Bool () ;
   }else{
     cPtr_lexicalStringNotMatchAST * p = (cPtr_lexicalStringNotMatchAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_lexicalStringNotMatchAST) ;
@@ -16060,7 +16060,7 @@ mProperty_mErrorMessage () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_lexicalStringNotMatchAST::cPtr_lexicalStringNotMatchAST (const GGS__5B_lstring_5D_ & in_mStringArray,
-                                                              const GGS_bool & in_advanceOnMatch,
+                                                              const GGS_Bool & in_advanceOnMatch,
                                                               const GGS_lstring & in_mErrorMessage,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) :

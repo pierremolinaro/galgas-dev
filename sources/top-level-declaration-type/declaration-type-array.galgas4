@@ -34,7 +34,7 @@ func makeArrayTypeLName (?let @lstring inTypeName) -> @lstring {
 final class @arrayTypeDeclarationAST : @semanticDeclarationAST {
   private let @lstring arrayTypeName #initArgLabel
   private let @lstring elementTypeName #initArgLabel
-  private let @bool isUsefull #initArgLabel
+  private let @Bool isUsefull #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -461,7 +461,7 @@ class GGS_#(!type_identifier)# final {
 
 private func arrayTypeSpecificImplementation (@string type_identifier,
                                               @string element_type_identifier,
-                                              @bool generate_comparison) -> @string {
+                                              @Bool generate_comparison) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
 //#(!"Class for element of '@" + type_identifier + "' array")#

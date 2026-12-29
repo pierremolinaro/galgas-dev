@@ -42,7 +42,7 @@ struct @terminalDeclarationAST {
   public let [@sentLexicalAttributeAST] mSentAttributeList
   public let @lstring mSyntaxErrorMessage
   public let @lstring mStyle // Empty string if no style
-  public let @bool nonAtomicSelection #initArgLabel
+  public let @Bool nonAtomicSelection #initArgLabel
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -50,7 +50,7 @@ struct @terminalDeclarationAST {
 struct @lexicalListEntryAST {
   public let @lstring mEntrySpelling
   public let @lstring mTerminalSpelling
-  public let @bool nonAtomicSelection #initArgLabel
+  public let @Bool nonAtomicSelection #initArgLabel
 }
 
 //--------------------------------------------------------------------------------------------------

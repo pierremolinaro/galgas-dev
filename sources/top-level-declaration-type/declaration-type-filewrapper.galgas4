@@ -40,7 +40,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <filewrapper_declaration> (?private: @bool inIsPrivate, ?!@galgasDeclarationAST ioDeclarations) {
+  rule <filewrapper_declaration> (?private: @Bool inIsPrivate, ?!@galgasDeclarationAST ioDeclarations) {
     $@type$ (?let @lstring filewrapperName) indexing (filewrapperDefinition)
     $:$
     $"string"$ (?let @lstring filewrapperPath)
@@ -82,7 +82,7 @@ map @filewrapperMap {
   public let [@lstring] mFilewrapperExtensionList
   public let @wrapperFileMap mFilewrapperFileMap
   public let @wrapperDirectoryMap mFilewrapperDirectoryMap
-  public let @bool mIsInternal
+  public let @Bool mIsInternal
   #insertSetter insertKey #errorMessage "the '%K' filewrapper has been already declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' filewrapper is not declared"
 }
@@ -96,7 +96,7 @@ map @wrapperExtensionMap {
 //--------------------------------------------------------------------------------------------------
 
 final class @filewrapperDeclarationAST : @semanticDeclarationAST {
-  private let @bool mIsInternal
+  private let @Bool mIsInternal
   private let @string mSourceFileAbsolutePath
   private let @lstring mFilewrapperName
   private let @lstring mFilewrapperPath
@@ -426,7 +426,7 @@ GGS_filewrapper GGS_#(!type_identifier)#::class_func_contents (UNUSED_LOCATION_A
 
 map @wrapperFileMap { // Key is file name
   public let @string mAbsoluteFilePath
-  public let @bool mIsTextFile // true: text file, false: binary file
+  public let @Bool mIsTextFile // true: text file, false: binary file
   public let @u32 mWrapperDirectoryIndex
   public let @u32 mWrapperFileIndex
   #insertSetter insertKey #errorMessage "INTERNAL ERROR"

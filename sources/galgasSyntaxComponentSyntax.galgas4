@@ -33,7 +33,7 @@ syntax extension galgas4Syntax {
     $:$
     $identifier$ (?let importedLexiqueReference)
   //--- Feature 'translate'
-    let @bool hasTranslateFeature
+    let @Bool hasTranslateFeature
     select
       hasTranslateFeature = false
     or

@@ -26,14 +26,14 @@ syntax extension galgas4Syntax {
   rule <declaration> (?!@galgasDeclarationAST ioDeclarations) {
     $map$
     $@type$ (?let @lstring mapTypeName) indexing (mapDefinition, structDefinition ".element")
-    let @bool isEquatable
+    let @Bool isEquatable
     select
       isEquatable = false
     or
       $#equatable$
       isEquatable = true
     end
-    let @bool isOverridable
+    let @Bool isOverridable
     select
       isOverridable = false
     or
@@ -193,8 +193,8 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
   private let [@mapAccessorAST] mRemoveSetterList
   private let [@mapAccessorAST] mReplaceSetterList
   private let [@location] mInsertOrReplaceDeclarationListAST
-  private let @bool equatable #initArgLabel
-  private let @bool overridable #initArgLabel
+  private let @Bool equatable #initArgLabel
+  private let @Bool overridable #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -308,7 +308,7 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
         "inKey",
         "u32",
         "inLevel",
-        !returnedTypeName: "bool",
+        !returnedTypeName: "Bool",
         !hasCompilerArgument: false
       )
       enterBaseGetterWithoutArgument (
@@ -339,7 +339,7 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
       !getterName: "contains",
       !argumentTypeName: "string",
       !argumentName: "inKey",
-      !returnedTypeName:"bool",
+      !returnedTypeName:"Bool",
       !hasCompilerArgument: false
     )
     enterBaseGetterWithArgument (
@@ -693,7 +693,7 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
         warning insertOrReplaceDeclarationLocation: "the 'insertOrReplace' mutating proc is already declared"
       end
     end
-    let @bool hasInsertOrReplaceModifier = self.mInsertOrReplaceDeclarationListAST.count > 0
+    let @Bool hasInsertOrReplaceModifier = self.mInsertOrReplaceDeclarationListAST.count > 0
     if hasInsertOrReplaceModifier & insertMethodMap.contains ("insertOrReplace") then
       let insertOrReplaceDeclarationLocation = self.mInsertOrReplaceDeclarationListAST.first
       error insertOrReplaceDeclarationLocation
@@ -777,9 +777,9 @@ final class @mapTypeForGeneration : @semanticTypeForGeneration {
   private let [@mapAccessorAST] mSearchSubcriptList
   private let [@mapAccessorAST] mRemoveSetterList
   private let [@mapAccessorAST] mReplaceSetterList
-  private let @bool mHasInsertOrReplaceModifier
+  private let @Bool mHasInsertOrReplaceModifier
   private let @unifiedTypeMapEntry mOptionalElementTypeEntry
-  private let @bool overridable
+  private let @Bool overridable
 
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -846,7 +846,7 @@ private func mapTypeHeader1 (?@string type_identifier,
                              ?[@enumerationDescriptor] enumeration_descriptor_list,
                              ?@unifiedTypeMapEntry enumerated_object_type,
                              ?@string element_type_identifier,
-                             ?@bool generate_comparison) -> @string {
+                             ?@Bool generate_comparison) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
 //#(!" Phase 1: @" + type_identifier + " map")#
@@ -975,9 +975,9 @@ private func mapTypeSpecificImplementation (@string type_identifier,
                                             ?searchSubscripts: [@mapAccessorAST] search_subcript_list,
                                             ?removeSetters: [@mapAccessorAST] remove_setter_list,
                                             ?replaceSetters: [@mapAccessorAST] replace_setter_list,
-                                            ?@bool has_insert_or_replace,
-                                            ?@bool generate_comparison,
-                                            ?@bool overridable) -> @string {
+                                            ?@Bool has_insert_or_replace,
+                                            ?@Bool generate_comparison,
+                                            ?@Bool overridable) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
 //  Map type @#(!type_identifier)#
@@ -1055,12 +1055,12 @@ GGS_u_33__32_ GGS_#(!type_identifier)#::getter_levels (UNUSED_LOCATION_ARGS) con
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_#(!type_identifier)#::getter_containsAtLevel (#(?^)#const GGS_string & inKey,
+GGS_Bool GGS_#(!type_identifier)#::getter_containsAtLevel (#(?^)#const GGS_string & inKey,
             #(!^)#const GGS_u_33__32_ & inLevel
             #(!^)#COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inKey.isValid ()) {
-    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), inLevel.u32 ())) ;
+    result = GGS_Bool (mSharedRoot->hasKey (inKey.stringValue (), inLevel.u32 ())) ;
   }
   return result ;
 }
@@ -1084,11 +1084,11 @@ GGS_string GGS_#(!type_identifier)#::getter_description (UNUSED_LOCATION_ARGS) c
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_#(!type_identifier)#::getter_contains (#(?^)#const GGS_string & inKey
+GGS_Bool GGS_#(!type_identifier)#::getter_contains (#(?^)#const GGS_string & inKey
             #(!^)#COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inKey.isValid ()) {
-    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
+    result = GGS_Bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
   }
   return result ;
 }

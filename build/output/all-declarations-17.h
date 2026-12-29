@@ -67,7 +67,7 @@ class GGS_string function_sortedArrayTypeHeader_31_ (const class GGS_string & co
 class GGS_string function_sortedArrayTypeSpecificImplementation (const class GGS_string & constinArgument0,
                                                                  const class GGS_string & constinArgument1,
                                                                  const class GGS_string & constinArgument2,
-                                                                 const class GGS_bool & constinArgument3,
+                                                                 const class GGS_Bool & constinArgument3,
                                                                  const class GGS__5B_sortedArraySortProperty_5D_ & constinArgument4,
                                                                  Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) ;
@@ -102,7 +102,7 @@ class GGS_string function_referenceClassTypeHeader_32_part_31_ (const class GGS_
 class GGS_string function_referenceClassTypeHeader_32_part_32_ (const class GGS_string & constinArgument0,
                                                                 const class GGS_string & constinArgument1,
                                                                 const class GGS__5B_typedProperty_5D_ & constinArgument2,
-                                                                const class GGS_bool & constinArgument3,
+                                                                const class GGS_Bool & constinArgument3,
                                                                 const class GGS__5B_typedProperty_5D_ & constinArgument4,
                                                                 Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) ;
@@ -116,12 +116,12 @@ class GGS_string function_referenceClassTypeSpecificImplementation (const class 
                                                                     const class GGS_string & constinArgument2,
                                                                     const class GGS__5B_typedProperty_5D_ & constinArgument3,
                                                                     const class GGS__5B_typedProperty_5D_ & constinArgument4,
-                                                                    const class GGS_bool & constinArgument5,
+                                                                    const class GGS_Bool & constinArgument5,
                                                                     const class GGS_string & constinArgument6,
-                                                                    const class GGS_bool & constinArgument7,
+                                                                    const class GGS_Bool & constinArgument7,
                                                                     const class GGS__5B_typedProperty_5D_ & constinArgument8,
                                                                     const class GGS__5B_typedProperty_5D_ & constinArgument9,
-                                                                    const class GGS_bool & constinArgument10,
+                                                                    const class GGS_Bool & constinArgument10,
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) ;
 
@@ -131,7 +131,7 @@ class GGS_string function_referenceClassTypeSpecificImplementation (const class 
 
 class GGS_string function_generateClassGetterDeclaration (const class GGS_lstring & constinArgument0,
                                                           const class GGS__5B_functionSignatureElement_5D_ & constinArgument1,
-                                                          const class GGS_bool & constinArgument2,
+                                                          const class GGS_Bool & constinArgument2,
                                                           const class GGS_unifiedTypeMapEntry & constinArgument3,
                                                           const class GGS_methodQualifier & constinArgument4,
                                                           Compiler * inCompiler
@@ -143,7 +143,7 @@ class GGS_string function_generateClassGetterDeclaration (const class GGS_lstrin
 
 class GGS_string function_generateClassInstanceMethodDeclaration (const class GGS_lstring & constinArgument0,
                                                                   const class GGS__5B_formalParameterSignatureElement_5D_ & constinArgument1,
-                                                                  const class GGS_bool & constinArgument2,
+                                                                  const class GGS_Bool & constinArgument2,
                                                                   const class GGS_methodQualifier & constinArgument3,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) ;

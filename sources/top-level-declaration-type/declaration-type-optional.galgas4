@@ -20,7 +20,7 @@
 final class @optionalTypeDeclarationAST : @semanticDeclarationAST {
   private let @lstring optionalTypeName #initArgLabel
   private let @lstring unwrappedTypeName #initArgLabel
-  private let @bool isUsefull #initArgLabel
+  private let @Bool isUsefull #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -71,7 +71,7 @@ final class @optionalTypeDeclarationAST : @semanticDeclarationAST {
   //--- Getters
     commonGetterMapForAllTypes (!?ioTypeMap, ?var @getterMap getterMap)
   //--- Properties
-    !?ioTypeMap.makeEntry ("bool".nowhere, ?let boolTypeEntry)
+    !?ioTypeMap.makeEntry ("Bool".nowhere, ?let boolTypeEntry)
     var @propertyMap propertyMap = @()
     !?propertyMap.insertKey
       (@("isSome", self.optionalTypeName),
@@ -279,12 +279,12 @@ class GGS_#(!type_identifier)# {
   }
 
 //--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
+  public: inline GGS_Bool readProperty_isNil (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
   }
 
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
+  public: inline GGS_Bool readProperty_isSome (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
   }
 
   
@@ -301,7 +301,7 @@ class GGS_#(!type_identifier)# {
 private func optionalTypeSpecificImplementation (@string type_name,
                                                  ?@string type_identifier,
                                                  ?@string unwrapped_type_identifier,
-                                                 ?@bool generate_comparison) -> @string {
+                                                 ?@Bool generate_comparison) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
 //#(!"Optional @" + type_name)#

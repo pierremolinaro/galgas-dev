@@ -136,7 +136,7 @@ final class @superMethodCallInstructionForGeneration : @semanticInstructionForGe
   private let @location mInstructionLocation
   private let @string mMethodName
   private let [@actualParameterForGeneration] mActualParameterList
-  private let @bool mHasCompilerArgument
+  private let @Bool mHasCompilerArgument
   private let @unifiedTypeMapEntry mBaseType
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -144,7 +144,7 @@ final class @superMethodCallInstructionForGeneration : @semanticInstructionForGe
   override proc generateInstruction (?!@StringSet ioInclusionSet,
                                        ?!@u32 ioTemporaryVariableIndex,
                                        ?!@StringSet ioUnusedVariableCppNameSet,
-                                       let @bool _inGenerateSyntaxDirectedTranslationString,
+                                       let @Bool _inGenerateSyntaxDirectedTranslationString,
                                        ?!@string ioGeneratedCode) {
   //---
     var parameterCppNameList = [@string] ()

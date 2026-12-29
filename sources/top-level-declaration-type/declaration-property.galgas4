@@ -89,7 +89,7 @@ struct @propertyInCollectionAST {
   public let @lstring typeName #initArgLabel
   public let @lstring name #initArgLabel
   public let @AccessControlAST accessControl
-  public let @bool hasSelector #initArgLabel
+  public let @Bool hasSelector #initArgLabel
   public let @propertyInCollectionInitializationAST initialization #initArgLabel
 }
 

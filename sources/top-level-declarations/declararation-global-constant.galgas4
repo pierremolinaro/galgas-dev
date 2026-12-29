@@ -104,8 +104,8 @@ final class @globalConstantDeclarationAST : @semanticDeclarationAST {
   private let @lstring mResultTypeName
   private let [@semanticInstructionAST] mFunctionInstructionList
   private let @location mEndOfFunctionInstructionList
-  private let @bool isPrivate #initArgLabel
-  private let @bool mIsUsefull
+  private let @Bool isPrivate #initArgLabel
+  private let @Bool mIsUsefull
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

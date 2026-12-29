@@ -80,7 +80,7 @@ final class @filewrapperInExpressionAST : @semanticExpressionAST {
       ?*,
       ?var @wrapperFileMap filewrapperFileMap,
       ?var @wrapperDirectoryMap filewrapperDirectoryMap,
-      ?let @bool isInternal
+      ?let @Bool isInternal
     )
   //--- Check internal
     if isInternal then
@@ -107,7 +107,7 @@ final class @filewrapperInExpressionAST : @semanticExpressionAST {
       end
     end
     let @u32 fileIndex
-    let @bool isTextFile
+    let @Bool isTextFile
     if filewrapperFileMap.contains (fileName) then
       filewrapperFileMap.searchKey (@lstring (fileName, @location.here), ?*, ?isTextFile, ?*, ?fileIndex)
     else
@@ -143,7 +143,7 @@ final class @filewrapperStaticPathInExpressionForGeneration : @semanticExpressio
   private let @unifiedTypeMapEntry filewrapperType
   private let @string mFilewrapperName
   private let @u32 mFilewrapperFileIndex
-  private let @bool mIsTextFile
+  private let @Bool mIsTextFile
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

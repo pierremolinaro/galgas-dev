@@ -44,7 +44,7 @@ final class @procCallInstructionAST : @semanticInstructionAST {
        self.mRoutineName,
        !actualParameters: self.mActualParameterList,
        ?let [@formalParameterSignatureElement] routineSignature,
-       ?isFilePrivate: let @bool isFilePrivate,
+       ?isFilePrivate: let @Bool isFilePrivate,
        ?routineMangledName: let routineMangledName
      )
   //--- Usefulness
@@ -94,7 +94,7 @@ final class @procCallInstructionForGeneration : @semanticInstructionForGeneratio
   override proc generateInstruction (?!@StringSet ioInclusionSet,
                                      ?!@u32 ioTemporaryVariableIndex,
                                      ?!@StringSet ioUnusedVariableCppNameSet,
-                                     @bool _inGenerateSyntaxDirectedTranslationString,
+                                     @Bool _inGenerateSyntaxDirectedTranslationString,
                                      ?!@string ioGeneratedCode) {
     ioInclusionSet ++= "proc-" + self.routineMangledName.string.fileNameRepresentation
     ioGeneratedCode += "{\n"

@@ -361,8 +361,8 @@ GGS_u_33__32_ GGS_u_33__32_::getter_lsbIndex (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_u_33__32_::getter_isUnicodeValueAssigned (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (utf32 (mU32).isAssigned ()) ;
+GGS_Bool GGS_u_33__32_::getter_isUnicodeValueAssigned (UNUSED_LOCATION_ARGS) const {
+  return GGS_Bool (utf32 (mU32).isAssigned ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -391,13 +391,13 @@ GGS_u_33__32_ GGS_u_33__32_::add_operation (const GGS_u_33__32_ & inOperand,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_u_33__32_::getter_canAdd (const GGS_u_33__32_ & inOperand
+GGS_Bool GGS_u_33__32_::getter_canAdd (const GGS_u_33__32_ & inOperand
                                   COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inOperand.isValid ()) {
     uint32_t r ;
     const bool ovf = __builtin_add_overflow (mU32, inOperand.mU32, &r) ;
-    result = GGS_bool (!ovf) ;
+    result = GGS_Bool (!ovf) ;
   }
   return result ;
 }
@@ -490,11 +490,11 @@ GGS_u_33__32_ GGS_u_33__32_::subtract_operation (const GGS_u_33__32_ & inOperand
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_u_33__32_::getter_canSubstract (const GGS_u_33__32_ & inOperand
+GGS_Bool GGS_u_33__32_::getter_canSubstract (const GGS_u_33__32_ & inOperand
                                         COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inOperand.isValid ()) {
-    result = GGS_bool (mU32 >= inOperand.mU32) ;
+    result = GGS_Bool (mU32 >= inOperand.mU32) ;
   }
   return result ;
 }
@@ -539,13 +539,13 @@ GGS_u_33__32_ GGS_u_33__32_::multiply_operation (const GGS_u_33__32_ & inOperand
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_u_33__32_::getter_canMultiply (const GGS_u_33__32_ & inOperand
+GGS_Bool GGS_u_33__32_::getter_canMultiply (const GGS_u_33__32_ & inOperand
                                        COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inOperand.isValid ()) {
     uint32_t r ;
     const bool ovf = __builtin_mul_overflow (mU32, inOperand.mU32, &r) ;
-    result = GGS_bool (!ovf) ;
+    result = GGS_Bool (!ovf) ;
   }
   return result ;
 }
@@ -568,11 +568,11 @@ GGS_u_33__32_ GGS_u_33__32_::divide_operation (const GGS_u_33__32_ & inOperand,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_u_33__32_::getter_canDivide (const GGS_u_33__32_ & inOperand
+GGS_Bool GGS_u_33__32_::getter_canDivide (const GGS_u_33__32_ & inOperand
                                      COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inOperand.isValid ()) {
-    result = GGS_bool (inOperand.mU32 != 0) ;
+    result = GGS_Bool (inOperand.mU32 != 0) ;
   }
   return result ;
 }

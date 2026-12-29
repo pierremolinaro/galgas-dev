@@ -25,7 +25,7 @@ void routine_analyzeInitializerInvocation_3F__26__3F__3F__26__26__3F__3F__3F__21
                                                                                                class GGS_unifiedTypeMapEntry & outArgument9,
                                                                                                class GGS_lstring & outArgument10,
                                                                                                class GGS__5B_semanticExpressionForGeneration_5D_ & outArgument11,
-                                                                                               class GGS_bool & outArgument12,
+                                                                                               class GGS_Bool & outArgument12,
                                                                                                Compiler * inCompiler
                                                                                                COMMA_LOCATION_ARGS) ;
 
@@ -275,8 +275,8 @@ class GGS_string function_routineImplementation (const class GGS_string & consti
 void routine_handleEquatableComparableExtension_26__3F__26__3F_acceptEquatable_3F_acceptComparable (class GGS_equatableExtensionMap & ioArgument0,
                                                                                                     const class GGS_lstring constinArgument1,
                                                                                                     class GGS_typeFeatures & ioArgument2,
-                                                                                                    const class GGS_bool constinArgument3,
-                                                                                                    const class GGS_bool constinArgument4,
+                                                                                                    const class GGS_Bool constinArgument3,
+                                                                                                    const class GGS_Bool constinArgument4,
                                                                                                     Compiler * inCompiler
                                                                                                     COMMA_LOCATION_ARGS) ;
 

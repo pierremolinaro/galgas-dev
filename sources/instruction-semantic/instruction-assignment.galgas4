@@ -367,7 +367,7 @@ class @assignmentInstructionForGeneration : @semanticInstructionForGeneration {
   override proc generateInstruction (?!@StringSet ioInclusionSet,
                                      ?!@u32 ioTemporaryVariableIndex,
                                      ?!@StringSet ioUnusedVariableCppNameSet,
-                                     let @bool _inGenerateSyntaxDirectedTranslationString,
+                                     let @Bool _inGenerateSyntaxDirectedTranslationString,
                                      ?!@string ioGeneratedCode) {
     self.mSourceExpression.generateExpression (
       !?ioGeneratedCode,

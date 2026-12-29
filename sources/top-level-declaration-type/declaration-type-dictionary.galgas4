@@ -40,7 +40,7 @@ final class @dictionaryDeclarationAST : @semanticDeclarationAST {
   private let @lstring dictionaryTypeName #initArgLabel
   private let @lstring keyTypeName #initArgLabel
   private let @lstring valueTypeName #initArgLabel
-  private let @bool equatable #initArgLabel
+  private let @Bool equatable #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -111,7 +111,7 @@ final class @dictionaryDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap,
       !getterName: "contains",
       !argSelector: "", !argType: self.keyTypeName.string, !argName: "inKey",
-      !returnedTypeName:"bool",
+      !returnedTypeName:"Bool",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
@@ -599,11 +599,11 @@ void GGS_#(!type_identifier)#::writeSubscript__3F_unique (#(?^)#const GGS_#(!key
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_#(!type_identifier)#::getter_contains (#(?^)#const GGS_#(!key_type_identifier)# & inKey
+GGS_Bool GGS_#(!type_identifier)#::getter_contains (#(?^)#const GGS_#(!key_type_identifier)# & inKey
            #(!^)#COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inKey.isValid ()) {
-    result = GGS_bool (hasKey (inKey)) ;
+    result = GGS_Bool (hasKey (inKey)) ;
   }
   return result ;
 }

@@ -21,19 +21,19 @@
 
 abstract class @abstractGrammarInstructionSyntaxDirectedTranslationResult {
 
-  abstract proc generateCode (let @bool inGenerateSyntaxDirectedTranslationString,
+  abstract proc generateCode (let @Bool inGenerateSyntaxDirectedTranslationString,
                               let @string inAccessMethodName,
                               ?!@StringSet ioUnusedVariableCppNameSet,
                               ?!@string ioGeneratedCode)
 
   abstract proc analyzeSDT (let @analysisContext inAnalysisContext,
                             ?!@unifiedTypeMap _ioTypeMap,
-                            let @bool inHasTranslateFeature,
+                            let @Bool inHasTranslateFeature,
                             ?!@localVarManager ioVariableMap)
 
   abstract proc analyzeGrammarInstructionSDT (let @analysisContext inAnalysisContext,
                                               ?!@unifiedTypeMap ioTypeMap,
-                                              let @bool inHasTranslateFeature,
+                                              let @Bool inHasTranslateFeature,
                                               let @string inSyntaxDirectedTranslationResultVarName,
                                               ?![@string] ioAssignementList,
                                               ?!@localVarManager ioVariableMap)
@@ -230,7 +230,7 @@ override proc @grammarInFileInstructionAST.analyzeSemanticInstruction (
     (self.mGrammarComponentName,
     ?let @grammarLabelMap grammarLabelMap,
     ?*,
-    ?let @bool hasTranslateFeature
+    ?let @Bool hasTranslateFeature
   )
 //--- Search label
   grammarLabelMap.searchKey (
@@ -307,7 +307,7 @@ override proc @grammarInStringInstructionAST.analyzeSemanticInstruction (
     self.mGrammarComponentName,
     ?let @grammarLabelMap grammarLabelMap,
     ?*,
-    ?let @bool hasTranslateFeature
+    ?let @Bool hasTranslateFeature
   )
 //--- Search label
   grammarLabelMap.searchKey (
@@ -396,7 +396,7 @@ override proc @grammarInStringInstructionAST.analyzeSemanticInstruction (
     private let @string mLabelName
     private let @semanticExpressionForGeneration mSourceFileExpression
     private let [@actualParameterForGeneration] mActualParameterList
-    private let @bool mGrammarHasTranslateFeature
+    private let @Bool mGrammarHasTranslateFeature
     private let [@string] mAssignementList
     private let @string mSyntaxDirectedTranslationResultVarName
   }
@@ -406,7 +406,7 @@ override proc @grammarInStringInstructionAST.analyzeSemanticInstruction (
   override proc @grammarInstructionWithSourceFileForGeneration.generateInstruction (?!@StringSet ioInclusionSet,
     ?!@u32 ioTemporaryVariableIndex,
     ?!@StringSet ioUnusedVariableCppNameSet,
-    let @bool _inGenerateSyntaxDirectedTranslationString,
+    let @Bool _inGenerateSyntaxDirectedTranslationString,
     ?!@string ioGeneratedCode) {
     ioInclusionSet ++= "grammar-" + self.mGrammarName.fileNameRepresentation
   //--- Source string
@@ -466,7 +466,7 @@ final class @grammarInstructionWithSourceExpressionForGeneration : @semanticInst
   private let @semanticExpressionForGeneration mSourceStringExpression
   private let @semanticExpressionForGeneration mNameStringExpression
   private let [@actualParameterForGeneration] mActualParameterList
-  private let @bool mGrammarHasTranslateFeature
+  private let @Bool mGrammarHasTranslateFeature
   private let [@string] mAssignementList
   private let @string mSyntaxDirectedTranslationResultVarName
 
@@ -475,7 +475,7 @@ final class @grammarInstructionWithSourceExpressionForGeneration : @semanticInst
   override proc generateInstruction (?!@StringSet ioInclusionSet,
                                      ?!@u32 ioTemporaryVariableIndex,
                                      ?!@StringSet ioUnusedVariableCppNameSet,
-                                     @bool _inGenerateSyntaxDirectedTranslationString,
+                                     @Bool _inGenerateSyntaxDirectedTranslationString,
                                      ?!@string ioGeneratedCode) {
     ioInclusionSet ++= "grammar-" + self.mGrammarName.fileNameRepresentation
   //--- Source string

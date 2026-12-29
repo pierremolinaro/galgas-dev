@@ -242,7 +242,7 @@ final class @enumDeclarationAST : @semanticDeclarationAST {
     !?ioTypeMap.makeEntry (self.enumTypeName, ?let enumTypeEntry)
   //--- Class functions
     var @constantIndexMap constantMap = @()
-    var @bool hasAssociatedValues = false
+    var @Bool hasAssociatedValues = false
     for constant in self.mConstantList do
       var [@associatedValueDescriptor] associatedTypeList = @()
       var [@functionSignatureElement] argumentTypeList = @()
@@ -425,7 +425,7 @@ final class @enumTypeForGeneration : @semanticTypeForGeneration {
 //    for type in self.associatedValuesTypes do
 //      type.addHeaderFileName1 (!?ioInclusionSet)
 //    end
-    var @bool hasAssociatedValues = false
+    var @Bool hasAssociatedValues = false
     for constant in self.constantList while not hasAssociatedValues do
       hasAssociatedValues = constant.associatedValueTypeList.count > 0
     end
@@ -467,7 +467,7 @@ final class @enumTypeForGeneration : @semanticTypeForGeneration {
     for type in self.associatedValuesTypes do
       type.addHeaderFileName (!?ioInclusionSet)
     end
-    var @bool hasAssociatedValues = false
+    var @Bool hasAssociatedValues = false
     for constant in self.constantList while not hasAssociatedValues do
       hasAssociatedValues = constant.associatedValueTypeList.count > 0
     end
@@ -522,7 +522,7 @@ class GGS_#(!type_identifier)# final {
   private: Enumeration mEnumerationValue ;
 
 //--------------------------------- Value test
-  public: GGS_bool is (const Enumeration inTestedValue) const ;
+  public: GGS_Bool is (const Enumeration inTestedValue) const ;
 
 //--------------------------------- Accessors
   public: inline bool isValid (void) const {
@@ -545,7 +545,7 @@ class GGS_#(!type_identifier)# final {
 private func enumTypeSpecificImplementationNoAssociatedValues (@string type_name,
                                              ?@string type_identifier,
                                              ?[@enumConstantForGeneration] constant_list,
-                                             ?@bool generate_comparison) -> @string {
+                                             ?@Bool generate_comparison) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
 //  Enum @#(!type_name)# (no associated value)
@@ -579,8 +579,8 @@ end)#
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_#(!type_identifier)#::is (const Enumeration inTestedValue) const {
-  return GGS_bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
+GGS_Bool GGS_#(!type_identifier)#::is (const Enumeration inTestedValue) const {
+  return GGS_Bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
 } 
 
 //--------------------------------------------------------------------------------------------------
@@ -654,7 +654,7 @@ class GGS_#(!type_identifier)# final {
   public: ~ GGS_#(!type_identifier)# (void) ;
 
 //--------------------------------- Value test
-  public: GGS_bool is (const Enumeration inTestedValue) const ;
+  public: GGS_Bool is (const Enumeration inTestedValue) const ;
 
 //--------------------------------- Associated values
 #(
@@ -684,7 +684,7 @@ end
 private func enumTypeSpecificImplementationWithAssociatedValues (@string type_name,
                                              ?@string type_identifier,
                                              ?[@enumConstantForGeneration] constant_list,
-                                             ?@bool generate_comparison) -> @string {
+                                             ?@Bool generate_comparison) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
 //  Enum @#(!type_name)#  (with associated values)
@@ -823,8 +823,8 @@ end
 
 )#//--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_#(!type_identifier)#::is (const Enumeration inTestedValue) const {
-  return GGS_bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
+GGS_Bool GGS_#(!type_identifier)#::is (const Enumeration inTestedValue) const {
+  return GGS_Bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
 } 
 
 //--------------------------------------------------------------------------------------------------

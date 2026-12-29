@@ -22,7 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-let @bool gGenerateFewHeaderFiles = true
+let @Bool gGenerateFewHeaderFiles = true
 
 //--------------------------------------------------------------------------------------------------
 
@@ -30,7 +30,7 @@ struct @functionSignatureElement {
   public let @lstring mFormalSelector
   public let @unifiedTypeMapEntry mFormalArgumentType
   public let @string mFormalArgumentName
-  public let @bool isConstant
+  public let @Bool isConstant
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -65,7 +65,7 @@ extension [@functionSignatureElement] {
 
 map @classFunctionMap {
   public let [@functionSignatureElement] argumentTypeList #initArgLabel
-  public let @bool hasCompilerArgument #initArgLabel
+  public let @Bool hasCompilerArgument #initArgLabel
   public let @unifiedTypeMapEntry returnedType #initArgLabel
 
   #insertOrReplaceSetter
@@ -79,13 +79,13 @@ map @classFunctionMap {
 
 map @initializerMap { // Key is argument signature
   public let [@functionSignatureElement] mArgumentTypeList
-  public let @bool hasCompilerArgument #initArgLabel
+  public let @Bool hasCompilerArgument #initArgLabel
 
   #insertSetter insertKey #errorMessage "the '%K' initializer has been already defined"
   #searchMethod searchKey #errorMessage "the '%K' initializer is not declared"
 
   mutating proc enter (?args: [@formalInputParameterAST] inFormalArguments,
-                       ?hasCompilerArg: @bool inHasCompilerArg,
+                       ?hasCompilerArg: @Bool inHasCompilerArg,
                        ?!@unifiedTypeMap ioTypeMap) {
    var [@functionSignatureElement] formalParameterList = @()
     for argument in inFormalArguments do
@@ -127,7 +127,7 @@ enum @methodKind #equatable {
 //--------------------------------------------------------------------------------------------------
 
 struct @optionalMethodSignatureElement {
-  public let @bool mInputArgument // true -> input, false -> output
+  public let @Bool mInputArgument // true -> input, false -> output
   public let @lstring mFormalSelector
   public let @unifiedTypeMapEntry mFormalArgumentType
   public let @string mFormalArgumentName
@@ -143,7 +143,7 @@ map @getterMap {
   public let @methodKind mKind
   public let [@functionSignatureElement] mArgumentTypeList
   public let @location mDeclarationLocation
-  public let @bool mHasCompilerArgument
+  public let @Bool mHasCompilerArgument
   public let @unifiedTypeMapEntry mReturnedType
   public let @methodQualifier mQualifier
 
@@ -171,7 +171,7 @@ struct @formalParameterSignatureElement {
 map @setterMap {
   public let @methodKind mKind
   public let [@formalParameterSignatureElement] mParameterList
-  public let @bool mHasCompilerArgument
+  public let @Bool mHasCompilerArgument
   public let @methodQualifier mQualifier
 
   #insertOrReplaceSetter
@@ -189,7 +189,7 @@ map @instanceMethodMap {
   public let @methodKind mKind
   public let [@formalParameterSignatureElement] mParameterList
   public let @location mDeclarationLocation
-  public let @bool mHasCompilerArgument
+  public let @Bool mHasCompilerArgument
   public let @methodQualifier mQualifier
 
   #insertSetter insertKey #errorMessage "the '%K' instance proc is already declared"
@@ -205,7 +205,7 @@ map @instanceMethodMap {
 
 map @classMethodMap {
   public let [@formalParameterSignatureElement] mParameterList
-  public let @bool mHasCompilerArgument
+  public let @Bool mHasCompilerArgument
   #insertOrReplaceSetter
   #insertSetter insertKey #errorMessage "the '%K' type proc is already declared"
   #searchMethod searchKey #errorMessage "the '%K' type proc is not declared"
@@ -232,8 +232,8 @@ struct @typedProperty {
   public let @unifiedTypeMapEntry typeEntry
   public let @lstring name
   public let @propertyInCollectionInitializationAST initialization
-  public let @bool hasSetter #initArgLabel
-  public let @bool hasSelector #initArgLabel
+  public let @Bool hasSetter #initArgLabel
+  public let @Bool hasSelector #initArgLabel
 }
 
 func [@typedProperty].initializerSignature () -> @string {
@@ -252,7 +252,7 @@ func [@typedProperty].initializerSignature () -> @string {
 
 map @propertyMap {
   public let @AccessControl mAccessControl
-  public let @bool mIsConstant
+  public let @Bool mIsConstant
   public let @unifiedTypeMapEntry mPropertyType
   #insertSetter insertKey #errorMessage "the '%K' property has been already declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' property is not declared"

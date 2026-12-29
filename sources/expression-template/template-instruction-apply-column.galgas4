@@ -79,7 +79,7 @@ final class @templateStringInstructionApplyColumnForGeneration : @templateString
                                         ?!@StringSet _ioInclusionSet,
                                         ?!@u32 _ioTemporaryVariableIndex,
                                         ?!@StringSet _ioUnusedVariableCppNameSet,
-                                        ?!@bool ioUseColumnMarker) {
+                                        ?!@Bool ioUseColumnMarker) {
     ioUseColumnMarker = true
     ioGeneratedCode += inTargetVarCppName + ".appendSpacesUntilColumn (" + inColumnVarCppName + ") ;\n"
   }

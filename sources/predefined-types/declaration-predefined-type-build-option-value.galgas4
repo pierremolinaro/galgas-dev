@@ -55,7 +55,7 @@ final class @buildOptionValueDeclarationAST : @semanticDeclarationAST {
         ?!@semanticContext ioSemanticContext) {
   //---
     var @classFunctionMap classFunctionMap = @()
-    !?ioTypeMap.makeEntry ("bool".nowhere, ?let boolType)
+    !?ioTypeMap.makeEntry ("Bool".nowhere, ?let boolType)
     for boolOption in ioSemanticContext.projectSettings.boolBuildOptionArray do
       !?classFunctionMap.insertKey (
         boolOption.mIdentifier,
@@ -284,8 +284,8 @@ BoolCommandLineOption gBuildOption_#(!sortedOption.mIdentifier.string.identifier
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_#(!type_identifier)#::class_func_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
-  return GGS_bool (gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)#.readProperty_value ()) ;
+GGS_Bool GGS_#(!type_identifier)#::class_func_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
+  return GGS_Bool (gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)#.readProperty_value ()) ;
 }
 
 #(end

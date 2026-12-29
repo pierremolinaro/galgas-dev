@@ -28,7 +28,7 @@ proc testsuite_list() {
   println ("*************************************** begin of list compare")
   let aList = [@string] ["az"]
   let bList = [@string] ["az"]
-  let @bool comp = aList == bList
+  let @Bool comp = aList == bList
   println (comp.description)
   println ("*************************************** begin of collection value")
   var s1 = [@string] ["a"]

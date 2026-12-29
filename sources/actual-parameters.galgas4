@@ -69,7 +69,7 @@ abstract class @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   abstract func isCompatibleWith (?let @formalArgumentPassingModeAST _inFormalPassingMode,
-                                   ?let @string _inSelector) -> @bool
+                                   ?let @string _inSelector) -> @Bool
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -110,7 +110,7 @@ final class @outputActualParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func isCompatibleWith (?let @formalArgumentPassingModeAST inFormalPassingMode,
-                                    ?let @string inSelector) -> @bool {
+                                    ?let @string inSelector) -> @Bool {
     result = (inFormalPassingMode == .argumentConstantIn) || (inFormalPassingMode == .argumentVarIn)
     if result then
       result = self.mActualSelector.string == inSelector
@@ -195,7 +195,7 @@ final class @outputInputActualParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func isCompatibleWith (?let @formalArgumentPassingModeAST inFormalPassingMode,
-                                  ?let @string inSelector) -> @bool {
+                                  ?let @string inSelector) -> @Bool {
     result = inFormalPassingMode == .argumentInOut
     if result then
       result = self.mActualSelector.string == inSelector
@@ -294,7 +294,7 @@ final class @outputInputJokerParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func isCompatibleWith (?let @formalArgumentPassingModeAST inFormalPassingMode,
-                                    ?let @string inSelector) -> @bool {
+                                    ?let @string inSelector) -> @Bool {
     result = inFormalPassingMode == .argumentInOut
     if result then
       result = self.mActualSelector.string == inSelector
@@ -380,7 +380,7 @@ final class @outputInputSelfParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func isCompatibleWith (?let @formalArgumentPassingModeAST inFormalPassingMode,
-                                  ?let @string inSelector) -> @bool {
+                                  ?let @string inSelector) -> @Bool {
     result = inFormalPassingMode == .argumentInOut
     if result then
       result = self.mActualSelector.string == inSelector
@@ -458,7 +458,7 @@ final class @inputActualExistingVariableParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func isCompatibleWith (?let @formalArgumentPassingModeAST inFormalPassingMode,
-                                  ?let @string inSelector) -> @bool {
+                                  ?let @string inSelector) -> @Bool {
     result = inFormalPassingMode == .argumentOut
     if result then
       result = self.mActualSelector.string == inSelector
@@ -548,7 +548,7 @@ final class @inputActualSelfPropertyParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func isCompatibleWith (?let @formalArgumentPassingModeAST inFormalPassingMode,
-                                  ?let @string inSelector) -> @bool {
+                                  ?let @string inSelector) -> @Bool {
     result = inFormalPassingMode == .argumentOut
     if result then
       result = self.mActualSelector.string == inSelector
@@ -639,7 +639,7 @@ final class @inputActualSelfParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func isCompatibleWith (?let @formalArgumentPassingModeAST inFormalPassingMode,
-                                  ?let @string inSelector) -> @bool {
+                                  ?let @string inSelector) -> @Bool {
     result = inFormalPassingMode == .argumentOut
     if result then
       result = self.mActualSelector.string == inSelector
@@ -728,7 +728,7 @@ final class @inputActualNewVariableParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func isCompatibleWith (?let @formalArgumentPassingModeAST inFormalPassingMode,
-                                  ?let @string inSelector) -> @bool {
+                                  ?let @string inSelector) -> @Bool {
     result = inFormalPassingMode == .argumentOut
     if result then
       result = self.mActualSelector.string == inSelector
@@ -823,7 +823,7 @@ final class @inputActualNewConstantParameterAST : @actualParameterAST {
   public let @lstring mActualSelector
   public let @lstring mInputOptionalActualTypeName
   public let @lstring mInputActualParameterName
-  public let @bool mMarkedAsUnused
+  public let @Bool mMarkedAsUnused
   public let [@lstring] mPoisonedVarNameList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -834,7 +834,7 @@ final class @inputActualNewConstantParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func isCompatibleWith (?let @formalArgumentPassingModeAST inFormalPassingMode,
-                                    ?let @string inSelector) -> @bool {
+                                    ?let @string inSelector) -> @Bool {
     result = inFormalPassingMode == .argumentOut
     if result then
       result = self.mActualSelector.string == inSelector
@@ -944,7 +944,7 @@ final class @inputSingleJokerActualParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func isCompatibleWith (?let @formalArgumentPassingModeAST inFormalPassingMode,
-                                    ?let @string inSelector) -> @bool {
+                                    ?let @string inSelector) -> @Bool {
     result = inFormalPassingMode == .argumentOut
     if result then
       result = self.mActualSelector.string == inSelector
@@ -1018,7 +1018,7 @@ final class @inputJokerActualParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func isCompatibleWith (?let @formalArgumentPassingModeAST inFormalPassingMode,
-                                    ?let @string _inSelector) -> @bool {
+                                    ?let @string _inSelector) -> @Bool {
     result = inFormalPassingMode == .argumentOut
   }
 

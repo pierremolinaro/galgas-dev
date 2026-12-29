@@ -59,8 +59,7 @@ final class @templateStringEmitStringForGeneration : @templateStringInstructionF
                                         ?!@StringSet _ioInclusionSet,
                                         ?!@u32 _ioTemporaryVariableIndex,
                                         ?!@StringSet _ioUnusedVariableCppNameSet,
-                                        ?!@bool _ioUseColumnMarker) {
-//    ioGeneratedCode += inTargetVarCppName  + ".appendCString (" + self.mString.utf8RepresentationEscapingQuestionMark + ") ;\n"
+                                        ?!@Bool _ioUseColumnMarker) {
     ioGeneratedCode += inTargetVarCppName  + ".appendCString (" + self.mString.utf8Representation + ") ;\n"
   }
 

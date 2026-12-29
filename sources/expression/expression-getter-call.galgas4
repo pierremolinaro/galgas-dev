@@ -211,7 +211,7 @@ final class @getterCallExpressionForGeneration : @semanticExpressionForGeneratio
   public let [@string] mFieldList
   public let @string mGetterName
   public let [@semanticExpressionForGeneration] mActualArgumentList
-  public let @bool mHasCompilerArgument
+  public let @Bool mHasCompilerArgument
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -249,7 +249,7 @@ final class @getterCallExpressionForGeneration : @semanticExpressionForGeneratio
     case definedAsExtension :
       var @unifiedTypeMapEntry baseType = self.mReceiverExpression.mResultType
      baseType.addHeaderFileName (!?ioInclusionSet)
-      var @bool searching = true
+      var @Bool searching = true
       loop while searching do
         if baseType.definition.superType != .null then
           if baseType.definition.superType.definition.getterMap.contains (self.mGetterName) then

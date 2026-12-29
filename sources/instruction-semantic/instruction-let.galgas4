@@ -20,7 +20,7 @@
 //--------------------------------------------------------------------------------------------------
 
 final class @localVariableOrConstantDeclarationWithAssignmentAST : @semanticInstructionAST {
-  private let @bool mIsConstant
+  private let @Bool mIsConstant
   private let @lstring mOptionalTypeName
   private let @lstring mVariableName
   private let @semanticExpressionAST mSourceExpression
@@ -238,7 +238,7 @@ final class @undefinedLocalConstantDeclarationForGeneration : @semanticInstructi
 
 final class @localVariableOrConstantDeclarationWithSourceExpressionForGeneration : @semanticInstructionForGeneration {
   private let @unifiedTypeMapEntry mTargetType
-  private let @bool mIsConstant
+  private let @Bool mIsConstant
   private let @string mCppVariableName
   private let @semanticExpressionForGeneration mSourceExpression
 }
@@ -249,7 +249,7 @@ override proc @undefinedLocalConstantDeclarationForGeneration.generateInstructio
   ?!@StringSet ioInclusionSet,
   ?!@u32 _ioTemporaryVariableIndex,
   ?!@StringSet _ioUnusedVariableCppNameSet,
-  let @bool _inGenerateSyntaxDirectedTranslationString,
+  let @Bool _inGenerateSyntaxDirectedTranslationString,
   ?!@string ioGeneratedCode) {
   self.mTargetType.addHeaderFileName (!?ioInclusionSet)
   ioGeneratedCode += "GGS_" + self.mTargetType.identifierRepresentation + " " + self.mCppVariableName + " ;\n"
@@ -261,7 +261,7 @@ override proc @localVariableOrConstantDeclarationWithSourceExpressionForGenerati
                                 ?!@StringSet ioInclusionSet,
     								   ?!@u32 ioTemporaryVariableIndex,
                        			?!@StringSet ioUnusedVariableCppNameSet,
-                                let @bool _inGenerateSyntaxDirectedTranslationString,
+                                let @Bool _inGenerateSyntaxDirectedTranslationString,
                                 ?!@string ioGeneratedCode) {
   self.mTargetType.addHeaderFileName (!?ioInclusionSet)
   self.mSourceExpression.generateExpression

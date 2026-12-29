@@ -318,7 +318,7 @@ syntax extension galgas4Syntax {
         or
           selector = "".here
         end
-        let @bool isConstant
+        let @Bool isConstant
         select
           $var$
           isConstant = false

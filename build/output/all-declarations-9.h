@@ -970,12 +970,12 @@ class GGS_type_3F_ {
   }
 
 //--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
+  public: inline GGS_Bool readProperty_isNil (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
   }
 
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
+  public: inline GGS_Bool readProperty_isSome (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
   }
 
   
@@ -1015,11 +1015,11 @@ class cPtr_type : public AbstractStrongPtrClass {
 
 //--------------------------------- Initializers
   public: void type_init_21_typeName_21_isPredefined_21_isConcrete_21_isFinal_21_typeKind_21_generateHeaderInSeparateFile_21_headerFileName_21_headerKind (const class GGS_lstring & inOperand0,
-                                                                                                                                                           const class GGS_bool & inOperand1,
-                                                                                                                                                           const class GGS_bool & inOperand2,
-                                                                                                                                                           const class GGS_bool & inOperand3,
+                                                                                                                                                           const class GGS_Bool & inOperand1,
+                                                                                                                                                           const class GGS_Bool & inOperand2,
+                                                                                                                                                           const class GGS_Bool & inOperand3,
                                                                                                                                                            const class GGS_typeKindEnum & inOperand4,
-                                                                                                                                                           const class GGS_bool & inOperand5,
+                                                                                                                                                           const class GGS_Bool & inOperand5,
                                                                                                                                                            const class GGS_string & inOperand6,
                                                                                                                                                            const class GGS_headerKind & inOperand7,
                                                                                                                                                            Compiler * inCompiler) ;
@@ -1028,13 +1028,13 @@ class cPtr_type : public AbstractStrongPtrClass {
 
 //--- Properties
   public: GGS_lstring mProperty_typeName ;
-  public: GGS_bool mProperty_isPredefined ;
-  public: GGS_bool mProperty_isConcrete ;
-  public: GGS_bool mProperty_isFinal ;
+  public: GGS_Bool mProperty_isPredefined ;
+  public: GGS_Bool mProperty_isConcrete ;
+  public: GGS_Bool mProperty_isFinal ;
   public: GGS_type_3F_ mProperty_superType ;
   public: GGS_typeKindEnum mProperty_typeKind ;
   public: GGS_constantIndexMap mProperty_enumConstantMap ;
-  public: GGS_bool mProperty_supportArrayLiteral ;
+  public: GGS_Bool mProperty_supportArrayLiteral ;
   public: GGS__5B_typedProperty_5D_ mProperty_allTypedPropertyList ;
   public: GGS_propertyMap mProperty_propertyMap ;
   public: GGS__5B_typedProperty_5D_ mProperty_currentTypedPropertyList ;
@@ -1049,7 +1049,7 @@ class cPtr_type : public AbstractStrongPtrClass {
   public: GGS_writeSubscriptMap mProperty_writeSubscriptMap ;
   public: GGS__5B_enumerationDescriptor_5D_ mProperty_enumerationDescriptorList ;
   public: GGS_typeFeatures mProperty_features ;
-  public: GGS_bool mProperty_generateHeaderInSeparateFile ;
+  public: GGS_Bool mProperty_generateHeaderInSeparateFile ;
   public: GGS_type_3F_ mProperty_typeForEnumeratedElement ;
   public: GGS_string mProperty_headerFileName ;
   public: GGS_headerKind mProperty_headerKind ;
@@ -1060,11 +1060,11 @@ class cPtr_type : public AbstractStrongPtrClass {
 
 //--- Constructor
   public: cPtr_type (const GGS_lstring & in_typeName,
-                     const GGS_bool & in_isPredefined,
-                     const GGS_bool & in_isConcrete,
-                     const GGS_bool & in_isFinal,
+                     const GGS_Bool & in_isPredefined,
+                     const GGS_Bool & in_isConcrete,
+                     const GGS_Bool & in_isFinal,
                      const GGS_typeKindEnum & in_typeKind,
-                     const GGS_bool & in_generateHeaderInSeparateFile,
+                     const GGS_Bool & in_generateHeaderInSeparateFile,
                      const GGS_string & in_headerFileName,
                      const GGS_headerKind & in_headerKind,
                      Compiler * inCompiler
@@ -1103,9 +1103,9 @@ class GGS_syntaxDeclarationForGeneration : public GGS_semanticDeclarationForGene
 
   public: class GGS_u_33__32_ readProperty_mSelectMethodCount (void) const ;
 
-  public: class GGS_bool readProperty_mHasIndexing (void) const ;
+  public: class GGS_Bool readProperty_mHasIndexing (void) const ;
 
-  public: class GGS_bool readProperty_mHasTranslateFeature (void) const ;
+  public: class GGS_Bool readProperty_mHasTranslateFeature (void) const ;
 
 
 
@@ -1118,8 +1118,8 @@ class GGS_syntaxDeclarationForGeneration : public GGS_semanticDeclarationForGene
                                                                                                      const class GGS_nonterminalMap & inOperand3,
                                                                                                      const class GGS__5B_ruleDeclarationAST_5D_ & inOperand4,
                                                                                                      const class GGS_u_33__32_ & inOperand5,
-                                                                                                     const class GGS_bool & inOperand6,
-                                                                                                     const class GGS_bool & inOperand7,
+                                                                                                     const class GGS_Bool & inOperand6,
+                                                                                                     const class GGS_Bool & inOperand7,
                                                                                                      Compiler * inCompiler
                                                                                                      COMMA_LOCATION_ARGS) ;
 
@@ -1153,8 +1153,8 @@ class cPtr_syntaxDeclarationForGeneration : public cPtr_semanticDeclarationForGe
                                                                                                const class GGS_nonterminalMap & inOperand3,
                                                                                                const class GGS__5B_ruleDeclarationAST_5D_ & inOperand4,
                                                                                                const class GGS_u_33__32_ & inOperand5,
-                                                                                               const class GGS_bool & inOperand6,
-                                                                                               const class GGS_bool & inOperand7,
+                                                                                               const class GGS_Bool & inOperand6,
+                                                                                               const class GGS_Bool & inOperand7,
                                                                                                Compiler * inCompiler) ;
 
 
@@ -1162,13 +1162,13 @@ class cPtr_syntaxDeclarationForGeneration : public cPtr_semanticDeclarationForGe
   public: virtual class GGS_string getter_getImplementationCppFileName (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension func hasCppHeaderFile
-  public: virtual class GGS_bool getter_hasCppHeaderFile (Compiler * COMMA_LOCATION_ARGS) const override ;
+  public: virtual class GGS_Bool getter_hasCppHeaderFile (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension func headerKind
   public: virtual class GGS_headerKind getter_headerKind (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension func isPredefined
-  public: virtual class GGS_bool getter_isPredefined (Compiler * COMMA_LOCATION_ARGS) const override ;
+  public: virtual class GGS_Bool getter_isPredefined (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc appendDeclaration1
   public: virtual void method_appendDeclaration_31_ (class GGS_StringSet & arg__ioInclusionSet,
@@ -1188,8 +1188,8 @@ class cPtr_syntaxDeclarationForGeneration : public cPtr_semanticDeclarationForGe
   public: GGS_nonterminalMap mProperty_mNonterminalDeclarationMap ;
   public: GGS__5B_ruleDeclarationAST_5D_ mProperty_mRuleDeclarationList ;
   public: GGS_u_33__32_ mProperty_mSelectMethodCount ;
-  public: GGS_bool mProperty_mHasIndexing ;
-  public: GGS_bool mProperty_mHasTranslateFeature ;
+  public: GGS_Bool mProperty_mHasIndexing ;
+  public: GGS_Bool mProperty_mHasTranslateFeature ;
 
 
 //--- Default constructor
@@ -1202,8 +1202,8 @@ class cPtr_syntaxDeclarationForGeneration : public cPtr_semanticDeclarationForGe
                                                const GGS_nonterminalMap & in_mNonterminalDeclarationMap,
                                                const GGS__5B_ruleDeclarationAST_5D_ & in_mRuleDeclarationList,
                                                const GGS_u_33__32_ & in_mSelectMethodCount,
-                                               const GGS_bool & in_mHasIndexing,
-                                               const GGS_bool & in_mHasTranslateFeature,
+                                               const GGS_Bool & in_mHasIndexing,
+                                               const GGS_Bool & in_mHasTranslateFeature,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) ;
 
@@ -1246,7 +1246,7 @@ class GGS_lexiqueDeclarationForGeneration : public GGS_semanticDeclarationWithHe
 
 //--------------------------------- Initializers
   public: static GGS_lexiqueDeclarationForGeneration init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21_ (const class GGS_string & inOperand0,
-                                                                                                                                             const class GGS_bool & inOperand1,
+                                                                                                                                             const class GGS_Bool & inOperand1,
                                                                                                                                              const class GGS_string & inOperand2,
                                                                                                                                              const class GGS_string & inOperand3,
                                                                                                                                              const class GGS_string & inOperand4,
@@ -1281,7 +1281,7 @@ class cPtr_lexiqueDeclarationForGeneration : public cPtr_semanticDeclarationWith
 
 //--------------------------------- Initializers
   public: void lexiqueDeclarationForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21_ (const class GGS_string & inOperand0,
-                                                                                                                                       const class GGS_bool & inOperand1,
+                                                                                                                                       const class GGS_Bool & inOperand1,
                                                                                                                                        const class GGS_string & inOperand2,
                                                                                                                                        const class GGS_string & inOperand3,
                                                                                                                                        const class GGS_string & inOperand4,
@@ -1325,7 +1325,7 @@ class cPtr_lexiqueDeclarationForGeneration : public cPtr_semanticDeclarationWith
 
 //--- Constructor
   public: cPtr_lexiqueDeclarationForGeneration (const GGS_string & in_infoMessage,
-                                                const GGS_bool & in_generateHeader,
+                                                const GGS_Bool & in_generateHeader,
                                                 const GGS_string & in_implementationCppFileName,
                                                 const GGS_string & in_mLexiqueName,
                                                 const GGS_string & in_mSuperLexiqueName,
@@ -1362,7 +1362,7 @@ class GGS_primitiveTypeForGeneration : public GGS_semanticTypeForGeneration {
 
   public: class GGS_string readProperty_mCppDeclarationString (void) const ;
 
-  public: class GGS_bool readProperty_isPackage (void) const ;
+  public: class GGS_Bool readProperty_isPackage (void) const ;
 
 
 
@@ -1373,7 +1373,7 @@ class GGS_primitiveTypeForGeneration : public GGS_semanticTypeForGeneration {
                                                                                               const class GGS_unifiedTypeMapEntry & inOperand1,
                                                                                               const class GGS_string & inOperand2,
                                                                                               const class GGS_string & inOperand3,
-                                                                                              const class GGS_bool & inOperand4,
+                                                                                              const class GGS_Bool & inOperand4,
                                                                                               Compiler * inCompiler
                                                                                               COMMA_LOCATION_ARGS) ;
 
@@ -1405,7 +1405,7 @@ class cPtr_primitiveTypeForGeneration : public cPtr_semanticTypeForGeneration {
                                                                                         const class GGS_unifiedTypeMapEntry & inOperand1,
                                                                                         const class GGS_string & inOperand2,
                                                                                         const class GGS_string & inOperand3,
-                                                                                        const class GGS_bool & inOperand4,
+                                                                                        const class GGS_Bool & inOperand4,
                                                                                         Compiler * inCompiler) ;
 
 
@@ -1416,7 +1416,7 @@ class cPtr_primitiveTypeForGeneration : public cPtr_semanticTypeForGeneration {
 //--- Properties
   public: GGS_string mProperty_mPredefinedTypeName ;
   public: GGS_string mProperty_mCppDeclarationString ;
-  public: GGS_bool mProperty_isPackage ;
+  public: GGS_Bool mProperty_isPackage ;
 
 
 //--- Default constructor
@@ -1427,7 +1427,7 @@ class cPtr_primitiveTypeForGeneration : public cPtr_semanticTypeForGeneration {
                                            const GGS_unifiedTypeMapEntry & in_mSelfTypeEntry,
                                            const GGS_string & in_mPredefinedTypeName,
                                            const GGS_string & in_mCppDeclarationString,
-                                           const GGS_bool & in_isPackage,
+                                           const GGS_Bool & in_isPackage,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) ;
 
@@ -1563,7 +1563,7 @@ class cParser_galgas_34_Syntax {
 
   protected: virtual void nt_factor_indexing (class Lexique_galgasScanner_34_ * inLexique) = 0 ;
 
-  protected: virtual void nt_filewrapper_5F_declaration_ (const class GGS_bool constinArgument0,
+  protected: virtual void nt_filewrapper_5F_declaration_ (const class GGS_Bool constinArgument0,
                                                           class GGS_galgasDeclarationAST & ioArgument1,
                                                           class Lexique_galgasScanner_34_ * inLexique) = 0 ;
 
@@ -1819,7 +1819,7 @@ class cParser_galgas_34_Syntax {
   protected: virtual void nt_semantic_5F_instruction_indexing (class Lexique_galgasScanner_34_ * inLexique) = 0 ;
 
   protected: virtual void nt_semantic_5F_instruction_5F_beginning_5F_with_5F_identifier_ (class GGS_galgasDeclarationAST & ioArgument0,
-                                                                                          const class GGS_bool constinArgument1,
+                                                                                          const class GGS_Bool constinArgument1,
                                                                                           class GGS_semanticInstructionAST & outArgument2,
                                                                                           class Lexique_galgasScanner_34_ * inLexique) = 0 ;
 
@@ -2037,7 +2037,7 @@ class cParser_galgas_34_Syntax {
   protected: void rule_galgas_34_Syntax_semantic_5F_instruction_i11_indexing (Lexique_galgasScanner_34_ * inLexique) ;
 
   protected: void rule_galgas_34_Syntax_semantic_5F_instruction_5F_beginning_5F_with_5F_identifier_i12_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                                                                         const GGS_bool constinArgument1,
+                                                                                                         const GGS_Bool constinArgument1,
                                                                                                          GGS_semanticInstructionAST & outArgument2,
                                                                                                          Lexique_galgasScanner_34_ * inLexique) ;
 
@@ -3105,7 +3105,7 @@ class cParser_galgas_34_Syntax {
 
   protected: void rule_galgas_34_Syntax_declaration_i197_indexing (Lexique_galgasScanner_34_ * inLexique) ;
 
-  protected: void rule_galgas_34_Syntax_filewrapper_5F_declaration_i198_ (const GGS_bool constinArgument0,
+  protected: void rule_galgas_34_Syntax_filewrapper_5F_declaration_i198_ (const GGS_Bool constinArgument0,
                                                                           GGS_galgasDeclarationAST & ioArgument1,
                                                                           Lexique_galgasScanner_34_ * inLexique) ;
 
@@ -3820,7 +3820,7 @@ class GGS_lstring function_makeEmbeddedTypeLName (const class GGS_lstring & cons
 void extensionSetter_getOptionalTypeName (class GGS_galgasDeclarationAST & ioObject,
                                           class GGS_lstring & out_outOptionalTypeName,
                                           const class GGS_lstring constin_inTypeName,
-                                          const class GGS_bool constin_inPredefined,
+                                          const class GGS_Bool constin_inPredefined,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) ;
 

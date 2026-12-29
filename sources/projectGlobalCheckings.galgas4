@@ -156,7 +156,7 @@ proc checkextensionSetterDefinitionForClass
   for entry in descendantClasses do
     let @lstring descendantClassName = entry.definition.typeName
     let [@lstring] overridingMethods = inOverridingExtensionMethodListMap.listForKey (descendantClassName.string)
-    var @bool found = false
+    var @Bool found = false
     for value in overridingMethods while not found do
       found = inAbstractExtensionSetterName.string == value.string
     end
@@ -193,7 +193,7 @@ proc checkExtensionMethodDefinitionForClass
   for entry in descendantClasses do
     let @lstring descendantClassName = entry.definition.typeName
     let [@lstring] overridingMethods = inOverridingExtensionMethodListMap.listForKey (descendantClassName.string)
-    var @bool found = false
+    var @Bool found = false
     for aMethod in overridingMethods while not found do
       found = inAbstractExtensionMethodName.string == aMethod.string
     end
@@ -230,7 +230,7 @@ proc checkExtensionGetterDefinitionForClass
   for classType in descendantClasses do
     let @lstring descendantClassName = classType.definition.typeName
     let [@lstring] overridingReaders = inOverridingExtensionGetterListMap.listForKey (descendantClassName.string)
-    var @bool found = false
+    var @Bool found = false
     for readerName in overridingReaders while not found do
       found = inAbstractExtensionGetterName.string == readerName.string
     end

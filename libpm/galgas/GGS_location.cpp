@@ -133,10 +133,10 @@ bool GGS_location::isValidAndNotNowhere (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_location::getter_isNowhere (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+GGS_Bool GGS_location::getter_isNowhere (UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
   if (mInternalLocation != nullptr) {
-    result = GGS_bool (!mInternalLocation->mSourceText.isValid ()) ;
+    result = GGS_Bool (!mInternalLocation->mSourceText.isValid ()) ;
   }
   return result ;
 }

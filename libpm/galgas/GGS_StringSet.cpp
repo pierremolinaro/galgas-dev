@@ -164,11 +164,11 @@ GGS__5B_string_5D_ GGS_StringSet::getter_array (LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_StringSet::getter_contains (const GGS_string & inKey
+GGS_Bool GGS_StringSet::getter_contains (const GGS_string & inKey
                                          COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inKey.isValid ()) {
-    result = GGS_bool (mSharedMap.contains (inKey.stringValue ())) ;
+    result = GGS_Bool (mSharedMap.contains (inKey.stringValue ())) ;
   }
   return result ;
 }

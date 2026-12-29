@@ -53,10 +53,10 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 class @externProcedureDeclarationAST : @semanticDeclarationAST {
-  protected let @bool isFilePrivate #initArgLabel
+  protected let @Bool isFilePrivate #initArgLabel
   protected let @lstring mRoutineName
   protected let [@formalParameterAST] mFormalArgumentListAST
-  protected let @bool usefullProcedure #initArgLabel
+  protected let @Bool usefullProcedure #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

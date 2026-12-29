@@ -34,7 +34,7 @@ proc appendPredefinedTypesASTs (?!@galgasDeclarationAST ioDeclarations) {
   ioDeclarations.mDeclarationList ++= @U16TypeDeclarationAST (!isPredefined: true)
   ioDeclarations.mDeclarationList ++= @bigintTypeDeclarationAST (!isPredefined: true)
   ioDeclarations.mDeclarationList ++= @BinarySetTypeDeclarationAST (!isPredefined: true)
-  ioDeclarations.mDeclarationList ++= @boolTypeDeclarationAST (!isPredefined: true)
+  ioDeclarations.mDeclarationList ++= @BoolTypeDeclarationAST (!isPredefined: true)
   ioDeclarations.mDeclarationList ++= @charTypeDeclarationAST (!isPredefined: true)
   ioDeclarations.mDeclarationList ++= @DataTypeDeclarationAST (!isPredefined: true)
   ioDeclarations.mDeclarationList ++= @F64TypeDeclarationAST (!isPredefined: true)
@@ -53,7 +53,7 @@ proc appendPredefinedTypesASTs (?!@galgasDeclarationAST ioDeclarations) {
 
   ioDeclarations.mDeclarationList ++= @ApplicationTypeDeclarationAST (!isPredefined: true)
 
-  appendStructASTForTypeWithLocation (!?ioDeclarations.mDeclarationList, "bool")
+  appendStructASTForTypeWithLocation (!?ioDeclarations.mDeclarationList, "Bool")
   appendStructASTForTypeWithLocation (!?ioDeclarations.mDeclarationList, "bigint")
   appendStructASTForTypeWithLocation (!?ioDeclarations.mDeclarationList, "char")
   appendStructASTForTypeWithLocation (!?ioDeclarations.mDeclarationList, "F64")

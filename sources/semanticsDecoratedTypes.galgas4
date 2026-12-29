@@ -29,7 +29,7 @@ proc generateInstructionList
   let [@semanticInstructionForGeneration] inInstructionList,
   ?!@u32 ioTemporaryVariableIndex,
   ?!@StringSet ioUnusedVariableCppNameSet,
-  let @bool inGenerateSyntaxDirectedTranslationString,
+  let @Bool inGenerateSyntaxDirectedTranslationString,
   ?!@string ioGeneratedCode
 ) {
   !?ioGeneratedCode.incIndentation (2)
@@ -83,7 +83,7 @@ struct @formalInputParameterForGeneration {
   public let @unifiedTypeMapEntry mFormalArgumentType
   public let @string mFormalArgumentCppName
   public let @lstring mFormalArgumentName
-  public let @bool mIsConstant
+  public let @Bool mIsConstant
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -142,7 +142,7 @@ abstract class @semanticInstructionForGeneration {
   abstract proc generateInstruction (?!@StringSet ioInclusionSet,
                                      ?!@u32 ioTemporaryVariableIndex,
                                      ?!@StringSet ioUnusedVariableCppNameSet,
-                                     let @bool inGenerateSyntaxDirectedTranslationString,
+                                     let @Bool inGenerateSyntaxDirectedTranslationString,
                                      ?!@string ioGeneratedCode)
 
 }
@@ -167,9 +167,9 @@ abstract class @semanticDeclarationForGeneration {
 
   abstract func getImplementationCppFileName () -> @string
 
-  abstract func hasCppHeaderFile () -> @bool
+  abstract func hasCppHeaderFile () -> @Bool
 
-  abstract func isPredefined () -> @bool
+  abstract func isPredefined () -> @Bool
 
   abstract func headerKind () -> @headerKind
 
@@ -234,13 +234,13 @@ override func @semanticTypeForGeneration.getImplementationCppFileName () -> @str
 
 //--------------------------------------------------------------------------------------------------
 
-override func @semanticTypeForGeneration.hasCppHeaderFile () -> @bool {
+override func @semanticTypeForGeneration.hasCppHeaderFile () -> @Bool {
   result = true
 }
 
 //--------------------------------------------------------------------------------------------------
 
-override func @semanticTypeForGeneration.isPredefined () -> @bool {
+override func @semanticTypeForGeneration.isPredefined () -> @Bool {
   result = self.mSelfTypeEntry.definition.isPredefined
 }
 
@@ -257,7 +257,7 @@ override func @semanticTypeForGeneration.headerKind () -> @headerKind {
 //--------------------------------------------------------------------------------------------------
 
 abstract class @semanticDeclarationWithHeaderForGeneration : @semanticDeclarationForGeneration {
-  public let @bool generateHeader #initArgLabel
+  public let @Bool generateHeader #initArgLabel
   public let @string implementationCppFileName #initArgLabel
 }
 
@@ -269,7 +269,7 @@ override func @semanticDeclarationWithHeaderForGeneration.getImplementationCppFi
 
 //--------------------------------------------------------------------------------------------------
 
-override func @semanticDeclarationWithHeaderForGeneration.hasCppHeaderFile () -> @bool {
+override func @semanticDeclarationWithHeaderForGeneration.hasCppHeaderFile () -> @Bool {
   result = self.generateHeader
 }
 
@@ -281,7 +281,7 @@ override func @semanticDeclarationWithHeaderForGeneration.headerKind () -> @head
 
 //--------------------------------------------------------------------------------------------------
 
-override func @semanticDeclarationWithHeaderForGeneration.isPredefined () -> @bool {
+override func @semanticDeclarationWithHeaderForGeneration.isPredefined () -> @Bool {
   result = false
 }
 

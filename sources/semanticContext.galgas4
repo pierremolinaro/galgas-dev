@@ -72,8 +72,8 @@ map @grammarLabelMap {
 
 map @grammarMap {
   public let @grammarLabelMap mLabelMap
-  public let @bool mHasIndexing
-  public let @bool mHasTranslateFeature
+  public let @Bool mHasIndexing
+  public let @Bool mHasTranslateFeature
   #insertSetter insertGrammar #errorMessage "the '%K' grammar has been already declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' grammar is not declared"
 }
@@ -87,7 +87,7 @@ map @grammarMap {
 map @functionMap {
   public let [@functionSignatureElement] mFunctionSignature
   public let @unifiedTypeMapEntry mResultType
-  public let @bool mIsInternal
+  public let @Bool mIsInternal
   #insertSetter insertKey #errorMessage "the '%K' function has been already declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' function is not declared"
 }
@@ -118,7 +118,7 @@ map @syntaxComponentMap {
   let @lstring mLexiqueName
   let [@nonterminalDeclarationAST] mNonterminalDeclarationList
   let [@syntaxRuleAST] mRuleList
-  let @bool mHasTranslateFeature
+  let @Bool mHasTranslateFeature
   #insertSetter insertKey #errorMessage "the '%K' syntax component has already been parsed"
   #searchMethod searchKey #errorMessage "the '%K' syntax component is not parsed"
 }
@@ -158,7 +158,7 @@ struct @semanticContext {
 
 map @globalConstantMap {
   let @unifiedTypeMapEntry mType
-  let @bool mIsPrivate
+  let @Bool mIsPrivate
   #insertSetter insert #errorMessage "the '%K' global constant has been already declared in %L"
 }
 
@@ -268,12 +268,12 @@ proc addExtensions (let @extensionInitializerForBuildingContext inExtensionIniti
      ?!@semanticContext _ioSemanticContext,
      ?!@unifiedTypeMap ioTypeMap,
      let @lstring inTypeName,
-     ?isClass: let @bool inIsClass,
+     ?isClass: let @Bool inIsClass,
      ?!@initializerMap ioInitializerMap,
      ?!@getterMap ioGetterMap,
      ?!@setterMap ioSetterMap,
      ?!@instanceMethodMap ioInstanceMethodMap,
-     ?acceptSetters: let @bool inAcceptSetters) {
+     ?acceptSetters: let @Bool inAcceptSetters) {
 //-----------------------  Extension getters
   if inExtensionGetterMapForBuildingContext.contains (inTypeName.string) then
     inExtensionGetterMapForBuildingContext.searchKey (inTypeName, ?let extensionGetterMapForType)

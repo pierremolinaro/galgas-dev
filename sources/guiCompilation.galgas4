@@ -327,9 +327,9 @@ private proc guiComponentSemanticAnalysis (let @galgasGUIComponentAST inGUICompo
       end
     end
   //--- Simple attributes
-    var @bool hasAssociatedExtension = false
-    var @bool hasTabViewTitle = false
-    var @bool hasBlockComment = false
+    var @Bool hasAssociatedExtension = false
+    var @Bool hasTabViewTitle = false
+    var @Bool hasBlockComment = false
     var @string tabViewTitle = ""
     var @string blockComment = ""
     for simpleAttr in withLexiqueEntry.mSimpleAttributes do

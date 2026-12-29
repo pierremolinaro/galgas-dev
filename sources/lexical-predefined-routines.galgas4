@@ -26,7 +26,7 @@
 map @lexicalRoutineMap {
   public let [@lexicalRoutineFormalArgumentAST] mLexicalRoutineFormalArgumentList
   public let [@string] mErrorMessageList
-  public let @bool tokenArgument #initArgLabel
+  public let @Bool tokenArgument #initArgLabel
 
   #insertSetter insertKey #errorMessage "the '%K' lexical routine has been already declared"
   #searchMethod searchKey #errorMessage "the '%K' lexical routine is not declared"

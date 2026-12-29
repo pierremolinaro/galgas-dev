@@ -200,16 +200,16 @@ class GGS_U_36__34_ final {
 //--------------------------------- Getters
   public: class GGS_bigint getter_bigint (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_canAdd (const class GGS_U_36__34_ & constinOperand0
+  public: class GGS_Bool getter_canAdd (const class GGS_U_36__34_ & constinOperand0
                                         COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_canDivide (const class GGS_U_36__34_ & constinOperand0
+  public: class GGS_Bool getter_canDivide (const class GGS_U_36__34_ & constinOperand0
                                            COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_canMultiply (const class GGS_U_36__34_ & constinOperand0
+  public: class GGS_Bool getter_canMultiply (const class GGS_U_36__34_ & constinOperand0
                                              COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_canSubstract (const class GGS_U_36__34_ & constinOperand0
+  public: class GGS_Bool getter_canSubstract (const class GGS_U_36__34_ & constinOperand0
                                               COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_F_36__34_ getter_f_36__34_ (LOCATION_ARGS) const ;
@@ -403,7 +403,7 @@ class GGS_string final {
                                              COMMA_LOCATION_ARGS) const ;
 
   public: void method_writeToExecutableFileWhenDifferentContents (class GGS_string constinArgument0,
-                                                                  class GGS_bool & outArgument1,
+                                                                  class GGS_Bool & outArgument1,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) const ;
 
@@ -412,7 +412,7 @@ class GGS_string final {
                                    COMMA_LOCATION_ARGS) const ;
 
   public: void method_writeToFileWhenDifferentContents (class GGS_string constinArgument0,
-                                                        class GGS_bool & outArgument1,
+                                                        class GGS_Bool & outArgument1,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) const ;
 
@@ -439,7 +439,7 @@ class GGS_string final {
                                                             class GGS_string constinArgument5,
                                                             class GGS_string constinArgument6,
                                                             class GGS_string constinArgument7,
-                                                            class GGS_bool constinArgument8,
+                                                            class GGS_Bool constinArgument8,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) ;
 
@@ -479,10 +479,10 @@ class GGS_string final {
   public: class GGS__5B_string_5D_ getter_componentsSeparatedByString (const class GGS_string & constinOperand0
                                                                        COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_containsCharacter (const class GGS_char & constinOperand0
+  public: class GGS_Bool getter_containsCharacter (const class GGS_char & constinOperand0
                                                    COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_containsCharacterInRange (const class GGS_char & constinOperand0,
+  public: class GGS_Bool getter_containsCharacterInRange (const class GGS_char & constinOperand0,
                                                           const class GGS_char & constinOperand1
                                                           COMMA_LOCATION_ARGS) const ;
 
@@ -512,30 +512,30 @@ class GGS_string final {
 
   public: class GGS_string getter_deletingPathExtension (LOCATION_ARGS) const ;
 
-  public: class GGS__5B_string_5D_ getter_directories (const class GGS_bool & constinOperand0
+  public: class GGS__5B_string_5D_ getter_directories (const class GGS_Bool & constinOperand0
                                                        COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_string_5D_ getter_directoriesWithExtensions (const class GGS_bool & constinOperand0,
+  public: class GGS__5B_string_5D_ getter_directoriesWithExtensions (const class GGS_Bool & constinOperand0,
                                                                      const class GGS__5B_string_5D_ & constinOperand1
                                                                      COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_directoryExists (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_directoryExists (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_doesEnvironmentVariableExist (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_doesEnvironmentVariableExist (LOCATION_ARGS) const ;
 
   public: class GGS_F_36__34_ getter_doubleNumber (Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_fileExists (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_fileExists (LOCATION_ARGS) const ;
 
   public: class GGS_string getter_fileNameRepresentation (LOCATION_ARGS) const ;
 
   public: class GGS_char getter_firstCharacterOrNul (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_hasPrefix (const class GGS_string & constinOperand0
+  public: class GGS_Bool getter_hasPrefix (const class GGS_string & constinOperand0
                                            COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_hasSuffix (const class GGS_string & constinOperand0
+  public: class GGS_Bool getter_hasSuffix (const class GGS_string & constinOperand0
                                            COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_lstring getter_here (Compiler * inCompiler
@@ -545,24 +545,24 @@ class GGS_string final {
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_string_5D_ getter_hiddenFiles (const class GGS_bool & constinOperand0
+  public: class GGS__5B_string_5D_ getter_hiddenFiles (const class GGS_Bool & constinOperand0
                                                        COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_string getter_identifierRepresentation (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_isDecimalSigned_36__34_Number (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_isDecimalSigned_36__34_Number (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_isDecimalSignedBigInt (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_isDecimalSignedBigInt (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_isDecimalSignedNumber (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_isDecimalSignedNumber (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_isDecimalUnsigned_36__34_Number (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_isDecimalUnsigned_36__34_Number (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_isDecimalUnsignedNumber (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_isDecimalUnsignedNumber (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_isDoubleNumber (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_isDoubleNumber (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_isSymbolicLink (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_isSymbolicLink (LOCATION_ARGS) const ;
 
   public: class GGS_char getter_lastCharacter (Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const ;
@@ -595,10 +595,10 @@ class GGS_string final {
   public: class GGS_string getter_popen (Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_string_5D_ getter_regularFiles (const class GGS_bool & constinOperand0
+  public: class GGS__5B_string_5D_ getter_regularFiles (const class GGS_Bool & constinOperand0
                                                         COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_string_5D_ getter_regularFilesWithExtensions (const class GGS_bool & constinOperand0,
+  public: class GGS__5B_string_5D_ getter_regularFilesWithExtensions (const class GGS_Bool & constinOperand0,
                                                                       const class GGS__5B_string_5D_ & constinOperand1
                                                                       COMMA_LOCATION_ARGS) const ;
 
@@ -646,7 +646,7 @@ class GGS_string final {
 
   public: class GGS_string getter_uppercased (LOCATION_ARGS) const ;
 
-  public: class GGS_string getter_utf_33__32_Representation (const class GGS_bool & constinOperand0
+  public: class GGS_string getter_utf_33__32_Representation (const class GGS_Bool & constinOperand0
                                                              COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_u_33__32_ getter_utf_38_Length (LOCATION_ARGS) const ;
@@ -799,16 +799,16 @@ class GGS_U_38_ final {
 //--------------------------------- Getters
   public: class GGS_bigint getter_bigint (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_canAdd (const class GGS_U_38_ & constinOperand0
+  public: class GGS_Bool getter_canAdd (const class GGS_U_38_ & constinOperand0
                                         COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_canDivide (const class GGS_U_38_ & constinOperand0
+  public: class GGS_Bool getter_canDivide (const class GGS_U_38_ & constinOperand0
                                            COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_canMultiply (const class GGS_U_38_ & constinOperand0
+  public: class GGS_Bool getter_canMultiply (const class GGS_U_38_ & constinOperand0
                                              COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_canSubstract (const class GGS_U_38_ & constinOperand0
+  public: class GGS_Bool getter_canSubstract (const class GGS_U_38_ & constinOperand0
                                               COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_F_36__34_ getter_f_36__34_ (LOCATION_ARGS) const ;
@@ -973,16 +973,16 @@ class GGS_U_31__36_ final {
 //--------------------------------- Getters
   public: class GGS_bigint getter_bigint (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_canAdd (const class GGS_U_31__36_ & constinOperand0
+  public: class GGS_Bool getter_canAdd (const class GGS_U_31__36_ & constinOperand0
                                         COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_canDivide (const class GGS_U_31__36_ & constinOperand0
+  public: class GGS_Bool getter_canDivide (const class GGS_U_31__36_ & constinOperand0
                                            COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_canMultiply (const class GGS_U_31__36_ & constinOperand0
+  public: class GGS_Bool getter_canMultiply (const class GGS_U_31__36_ & constinOperand0
                                              COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_canSubstract (const class GGS_U_31__36_ & constinOperand0
+  public: class GGS_Bool getter_canSubstract (const class GGS_U_31__36_ & constinOperand0
                                               COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_F_36__34_ getter_f_36__34_ (LOCATION_ARGS) const ;
@@ -1147,7 +1147,7 @@ class GGS_bigint final {
   public: void setter_complementBitAtIndex (class GGS_u_33__32_ constinArgument0
                                             COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setBitAtIndex (class GGS_bool constinArgument0,
+  public: void setter_setBitAtIndex (class GGS_Bool constinArgument0,
                                      class GGS_u_33__32_ constinArgument1
                                      COMMA_LOCATION_ARGS) ;
 
@@ -1164,7 +1164,7 @@ class GGS_bigint final {
 //--------------------------------- Getters
   public: class GGS_bigint getter_abs (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_bitAtIndex (const class GGS_u_33__32_ & constinOperand0
+  public: class GGS_Bool getter_bitAtIndex (const class GGS_u_33__32_ & constinOperand0
                                             COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_u_33__32_ getter_bitCountForSignedRepresentation (LOCATION_ARGS) const ;
@@ -1183,13 +1183,13 @@ class GGS_bigint final {
 
   public: class GGS__5B_u_33__32__5D_ getter_extract_38_ForUnsignedRepresentation (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_fitsInSInt (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_fitsInSInt (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_fitsInSInt_36__34_ (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_fitsInSInt_36__34_ (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_fitsInUInt (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_fitsInUInt (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_fitsInUInt_36__34_ (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_fitsInUInt_36__34_ (LOCATION_ARGS) const ;
 
   public: class GGS_string getter_hexString (LOCATION_ARGS) const ;
 
@@ -1198,7 +1198,7 @@ class GGS_bigint final {
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_isZero (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_isZero (LOCATION_ARGS) const ;
 
   public: class GGS_S_33__32_ getter_s_33__32_ (Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) const ;
@@ -1419,7 +1419,7 @@ class GGS_BinarySet final {
 
   public: class GGS_U_36__34_ getter_compressedValueCount (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_containsValue (const class GGS_U_36__34_ & constinOperand0,
+  public: class GGS_Bool getter_containsValue (const class GGS_U_36__34_ & constinOperand0,
                                                const class GGS_u_33__32_ & constinOperand1,
                                                const class GGS_u_33__32_ & constinOperand2
                                                COMMA_LOCATION_ARGS) const ;
@@ -1454,9 +1454,9 @@ class GGS_BinarySet final {
   public: class GGS_BinarySet getter_implies (const class GGS_BinarySet & constinOperand0
                                               COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_isEmpty (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_isEmpty (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_isFull (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_isFull (LOCATION_ARGS) const ;
 
   public: class GGS_BinarySet getter_lowerOrEqualTo (const class GGS_BinarySet & constinOperand0
                                                      COMMA_LOCATION_ARGS) const ;
@@ -1543,14 +1543,14 @@ class GGS_BinarySet final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//  @bool type
+//  Bool type
 //--------------------------------------------------------------------------------------------------
 
 enum class GalgasBool {boolNotValid, boolFalse, boolTrue} ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_bool final {
+class GGS_Bool final {
 //--------------------------------- Private data members
   private: bool mIsValid ;
   private: bool mBoolValue ;
@@ -1565,38 +1565,38 @@ class GGS_bool final {
   public: inline void drop (void) { mIsValid = false ; }
 
 //--------------------------------- Default constructor
-  public: GGS_bool (void) ;
+  public: GGS_Bool (void) ;
 
 //--------------------------------- Native constructors
-  public: GGS_bool (const bool inValue) ; // Is built
-  public: GGS_bool (const bool inBuilt, const bool inValue) ;
+  public: GGS_Bool (const bool inValue) ; // Is built
+  public: GGS_Bool (const bool inBuilt, const bool inValue) ;
 
 //--------------------------------- Constructor for comparison result
-  public: GGS_bool (const ComparisonKind inComparisonKind,
+  public: GGS_Bool (const ComparisonKind inComparisonKind,
                     const ComparisonResult inComparisonResult) ;
 //-- Start of type generic part
 
 //--------------------------------- Initializers
 //--------------------------------- & operator
-  public: GGS_bool operator_and (const GGS_bool & inOperand
+  public: GGS_Bool operator_and (const GGS_Bool & inOperand
                                  COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- | operator
-  public: GGS_bool operator_or (const GGS_bool & inOperand
+  public: GGS_Bool operator_or (const GGS_Bool & inOperand
                                 COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- ^ operator
-  public: GGS_bool operator_xor (const GGS_bool & inOperand
+  public: GGS_Bool operator_xor (const GGS_Bool & inOperand
                                  COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- not operator
-  public: GGS_bool operator_not (LOCATION_ARGS) const ;
+  public: GGS_Bool operator_not (LOCATION_ARGS) const ;
 
 //--------------------------------- 'description' getter
   public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_bool & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_Bool & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -1666,33 +1666,33 @@ class GGS_char final {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_bool getter_isUnicodeCommand (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_isUnicodeCommand (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_isUnicodeLetter (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_isUnicodeLetter (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_isUnicodeMark (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_isUnicodeMark (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_isUnicodeNumber (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_isUnicodeNumber (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_isUnicodePunctuation (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_isUnicodePunctuation (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_isUnicodeSeparator (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_isUnicodeSeparator (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_isUnicodeSymbol (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_isUnicodeSymbol (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_isalnum (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_isalnum (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_isalpha (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_isalpha (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_iscntrl (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_iscntrl (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_isdigit (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_isdigit (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_islower (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_islower (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_isupper (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_isupper (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_isxdigit (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_isxdigit (LOCATION_ARGS) const ;
 
   public: class GGS_string getter_string (LOCATION_ARGS) const ;
 
@@ -1836,7 +1836,7 @@ class GGS_Data final {
                                    COMMA_LOCATION_ARGS) const ;
 
   public: void method_writeToFileWhenDifferentContents (class GGS_string constinArgument0,
-                                                        class GGS_bool & outArgument1,
+                                                        class GGS_Bool & outArgument1,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) const ;
 
@@ -2064,11 +2064,11 @@ class GGS_filewrapper final {
                                                              Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_directoryExistsAtPath (const class GGS_string & constinOperand0,
+  public: class GGS_Bool getter_directoryExistsAtPath (const class GGS_string & constinOperand0,
                                                        Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_fileExistsAtPath (const class GGS_string & constinOperand0,
+  public: class GGS_Bool getter_fileExistsAtPath (const class GGS_string & constinOperand0,
                                                   Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) const ;
 
@@ -2168,7 +2168,7 @@ class GGS_location {
   public: class GGS_string getter_file (Compiler * inCompiler
                                         COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_isNowhere (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_isNowhere (LOCATION_ARGS) const ;
 
   public: class GGS_location getter_setting (const class GGS_u_33__32_ & constinOperand0
                                              COMMA_LOCATION_ARGS) const ;
@@ -2334,16 +2334,16 @@ class GGS_S_33__32_ final {
 //--------------------------------- Getters
   public: class GGS_bigint getter_bigint (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_canAdd (const class GGS_S_33__32_ & constinOperand0
+  public: class GGS_Bool getter_canAdd (const class GGS_S_33__32_ & constinOperand0
                                         COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_canDivide (const class GGS_S_33__32_ & constinOperand0
+  public: class GGS_Bool getter_canDivide (const class GGS_S_33__32_ & constinOperand0
                                            COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_canMultiply (const class GGS_S_33__32_ & constinOperand0
+  public: class GGS_Bool getter_canMultiply (const class GGS_S_33__32_ & constinOperand0
                                              COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_canSubstract (const class GGS_S_33__32_ & constinOperand0
+  public: class GGS_Bool getter_canSubstract (const class GGS_S_33__32_ & constinOperand0
                                               COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_F_36__34_ getter_f_36__34_ (LOCATION_ARGS) const ;
@@ -2512,16 +2512,16 @@ class GGS_S_36__34_ final {
 //--------------------------------- Getters
   public: class GGS_bigint getter_bigint (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_canAdd (const class GGS_S_36__34_ & constinOperand0
+  public: class GGS_Bool getter_canAdd (const class GGS_S_36__34_ & constinOperand0
                                         COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_canDivide (const class GGS_S_36__34_ & constinOperand0
+  public: class GGS_Bool getter_canDivide (const class GGS_S_36__34_ & constinOperand0
                                            COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_canMultiply (const class GGS_S_36__34_ & constinOperand0
+  public: class GGS_Bool getter_canMultiply (const class GGS_S_36__34_ & constinOperand0
                                              COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_canSubstract (const class GGS_S_36__34_ & constinOperand0
+  public: class GGS_Bool getter_canSubstract (const class GGS_S_36__34_ & constinOperand0
                                               COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_F_36__34_ getter_f_36__34_ (LOCATION_ARGS) const ;
@@ -2694,16 +2694,16 @@ class GGS_u_33__32_ final {
 //--------------------------------- Getters
   public: class GGS_bigint getter_bigint (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_canAdd (const class GGS_u_33__32_ & constinOperand0
+  public: class GGS_Bool getter_canAdd (const class GGS_u_33__32_ & constinOperand0
                                         COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_canDivide (const class GGS_u_33__32_ & constinOperand0
+  public: class GGS_Bool getter_canDivide (const class GGS_u_33__32_ & constinOperand0
                                            COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_canMultiply (const class GGS_u_33__32_ & constinOperand0
+  public: class GGS_Bool getter_canMultiply (const class GGS_u_33__32_ & constinOperand0
                                              COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_canSubstract (const class GGS_u_33__32_ & constinOperand0
+  public: class GGS_Bool getter_canSubstract (const class GGS_u_33__32_ & constinOperand0
                                               COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_F_36__34_ getter_f_36__34_ (LOCATION_ARGS) const ;
@@ -2715,7 +2715,7 @@ class GGS_u_33__32_ final {
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_isUnicodeValueAssigned (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_isUnicodeValueAssigned (LOCATION_ARGS) const ;
 
   public: class GGS_u_33__32_ getter_lsbIndex (Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const ;
@@ -2969,7 +2969,7 @@ class GGS_StringSet final {
 
   public: class GGS__5B_string_5D_ getter_array (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_contains (const class GGS_string & constinOperand0
+  public: class GGS_Bool getter_contains (const class GGS_string & constinOperand0
                                           COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
@@ -3019,7 +3019,7 @@ class GGS_Timer final {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_bool getter_isRunning (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_isRunning (LOCATION_ARGS) const ;
 
   public: class GGS_u_33__32_ getter_msFromStart (LOCATION_ARGS) const ;
 
@@ -3054,9 +3054,9 @@ class GGS_Application final {
 
   public: static class GGS_string class_func_projectVersionString (LOCATION_ARGS) ;
 
-  public: static class GGS_bool class_func_runningOnUnix (LOCATION_ARGS) ;
+  public: static class GGS_Bool class_func_runningOnUnix (LOCATION_ARGS) ;
 
-  public: static class GGS_bool class_func_runningOnWindows (LOCATION_ARGS) ;
+  public: static class GGS_Bool class_func_runningOnWindows (LOCATION_ARGS) ;
 
   public: static class GGS_string class_func_system (LOCATION_ARGS) ;
 
@@ -4008,13 +4008,13 @@ class GGS__5B_u_33__32__5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @lbool struct
+// Phase 1: @lBool struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lbool final {
+class GGS_lBool final {
 //--------------------------------- Properties
-  public: GGS_bool mProperty_bool ;
-  public: inline GGS_bool readProperty_bool (void) const {
+  public: GGS_Bool mProperty_bool ;
+  public: inline GGS_Bool readProperty_bool (void) const {
     return mProperty_bool ;
   }
 
@@ -4028,10 +4028,10 @@ class GGS_lbool final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_lbool (void) ;
+  public: GGS_lBool (void) ;
 
 //--------------------------------- Property setters
-  public: inline void setter_setBool (const GGS_bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setBool (const GGS_Bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_bool = inValue ;
   }
 
@@ -4043,19 +4043,19 @@ class GGS_lbool final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_lbool (const GGS_bool & in_bool,
+  public: GGS_lBool (const GGS_Bool & in_bool,
                      const GGS_location & in_location) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_lbool (const GGS_lbool & inSource) ;
+  public: GGS_lBool (const GGS_lBool & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_lbool & operator = (const GGS_lbool & inSource) ;
+  public: GGS_lBool & operator = (const GGS_lBool & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_lbool init_21__21_ (const class GGS_bool & inOperand0,
+  public: static GGS_lBool init_21__21_ (const class GGS_Bool & inOperand0,
                                          const class GGS_location & inOperand1,
                                          Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) ;
@@ -4064,7 +4064,7 @@ class GGS_lbool final {
   public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_lbool & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_lBool & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -4737,31 +4737,31 @@ class GGS_buildOptionValue  {
 //-- Start of package generic part
 
 //--------------------------------- GALGAS class getters
-  public: static class GGS_bool class_func_checkEntityUsefulness (LOCATION_ARGS) ;
+  public: static class GGS_Bool class_func_checkEntityUsefulness (LOCATION_ARGS) ;
 
-  public: static class GGS_bool class_func_check_5F_big_5F_int (LOCATION_ARGS) ;
+  public: static class GGS_Bool class_func_check_5F_big_5F_int (LOCATION_ARGS) ;
 
   public: static class GGS_string class_func_create_5F_project (LOCATION_ARGS) ;
 
-  public: static class GGS_bool class_func_displayUnicodeLexicalTestFunctions (LOCATION_ARGS) ;
+  public: static class GGS_Bool class_func_displayUnicodeLexicalTestFunctions (LOCATION_ARGS) ;
 
-  public: static class GGS_bool class_func_display_5F_help (LOCATION_ARGS) ;
+  public: static class GGS_Bool class_func_display_5F_help (LOCATION_ARGS) ;
 
-  public: static class GGS_bool class_func_display_5F_version (LOCATION_ARGS) ;
+  public: static class GGS_Bool class_func_display_5F_version (LOCATION_ARGS) ;
 
-  public: static class GGS_bool class_func_do_5F_not_5F_generate_5F_any_5F_file (LOCATION_ARGS) ;
+  public: static class GGS_Bool class_func_do_5F_not_5F_generate_5F_any_5F_file (LOCATION_ARGS) ;
 
-  public: static class GGS_bool class_func_emitClassGraph (LOCATION_ARGS) ;
+  public: static class GGS_Bool class_func_emitClassGraph (LOCATION_ARGS) ;
 
-  public: static class GGS_bool class_func_emitSyntaxDiagrams (LOCATION_ARGS) ;
+  public: static class GGS_Bool class_func_emitSyntaxDiagrams (LOCATION_ARGS) ;
 
   public: static class GGS_string class_func_emit_5F_issue_5F_json_5F_file (LOCATION_ARGS) ;
 
-  public: static class GGS_bool class_func_generateManyFiles (LOCATION_ARGS) ;
+  public: static class GGS_Bool class_func_generateManyFiles (LOCATION_ARGS) ;
 
-  public: static class GGS_bool class_func_generateOneHeader (LOCATION_ARGS) ;
+  public: static class GGS_Bool class_func_generateOneHeader (LOCATION_ARGS) ;
 
-  public: static class GGS_bool class_func_log_5F_file_5F_read (LOCATION_ARGS) ;
+  public: static class GGS_Bool class_func_log_5F_file_5F_read (LOCATION_ARGS) ;
 
   public: static class GGS_u_33__32_ class_func_max_5F_errors (LOCATION_ARGS) ;
 
@@ -4769,25 +4769,25 @@ class GGS_buildOptionValue  {
 
   public: static class GGS_string class_func_mode (LOCATION_ARGS) ;
 
-  public: static class GGS_bool class_func_no_5F_color (LOCATION_ARGS) ;
+  public: static class GGS_Bool class_func_no_5F_color (LOCATION_ARGS) ;
 
-  public: static class GGS_bool class_func_outputConcreteSyntaxTree (LOCATION_ARGS) ;
+  public: static class GGS_Bool class_func_outputConcreteSyntaxTree (LOCATION_ARGS) ;
 
-  public: static class GGS_bool class_func_outputGrammarSwiftDescriptionFile (LOCATION_ARGS) ;
+  public: static class GGS_Bool class_func_outputGrammarSwiftDescriptionFile (LOCATION_ARGS) ;
 
-  public: static class GGS_bool class_func_outputHTMLTypeListFile (LOCATION_ARGS) ;
+  public: static class GGS_Bool class_func_outputHTMLTypeListFile (LOCATION_ARGS) ;
 
-  public: static class GGS_bool class_func_outputHTMLgrammarFile (LOCATION_ARGS) ;
+  public: static class GGS_Bool class_func_outputHTMLgrammarFile (LOCATION_ARGS) ;
 
   public: static class GGS_string class_func_outputKeywordList (LOCATION_ARGS) ;
 
-  public: static class GGS_bool class_func_printPredefinedLexicalActions (LOCATION_ARGS) ;
+  public: static class GGS_Bool class_func_printPredefinedLexicalActions (LOCATION_ARGS) ;
 
-  public: static class GGS_bool class_func_quiet (LOCATION_ARGS) ;
+  public: static class GGS_Bool class_func_quiet (LOCATION_ARGS) ;
 
-  public: static class GGS_bool class_func_treat_5F_warnings_5F_as_5F_error (LOCATION_ARGS) ;
+  public: static class GGS_Bool class_func_treat_5F_warnings_5F_as_5F_error (LOCATION_ARGS) ;
 
-  public: static class GGS_bool class_func_warnsOnOldStyleEnumeration (LOCATION_ARGS) ;
+  public: static class GGS_Bool class_func_warnsOnOldStyleEnumeration (LOCATION_ARGS) ;
 
 //--------------------------------- Class Methods
 
@@ -4884,12 +4884,12 @@ class GGS_bigint_3F_ {
   }
 
 //--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
+  public: inline GGS_Bool readProperty_isNil (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
   }
 
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
+  public: inline GGS_Bool readProperty_isSome (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
   }
 
   

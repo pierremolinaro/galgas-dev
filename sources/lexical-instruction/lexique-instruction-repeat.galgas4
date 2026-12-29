@@ -123,7 +123,7 @@ final class @lexicalRepeatInstructionAST : @lexicalInstructionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func lexicalInstructionUsesLoopLocalVariable () -> @bool {
+  override func lexicalInstructionUsesLoopLocalVariable () -> @Bool {
     result = true
   }
 

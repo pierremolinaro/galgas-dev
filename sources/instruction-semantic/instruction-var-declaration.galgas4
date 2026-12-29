@@ -171,7 +171,7 @@ final class @localVariableDeclarationForGeneration : @semanticInstructionForGene
 override proc @localVariableDeclarationForGeneration.generateInstruction (?!@StringSet ioInclusionSet,
   ?!@u32 _ioTemporaryVariableIndex,
   ?!@StringSet _ioUnusedVariableCppNameSet,
-  let @bool _inGenerateSyntaxDirectedTranslationString,
+  let @Bool _inGenerateSyntaxDirectedTranslationString,
   ?!@string ioGeneratedCode) {
   self.mVariableType.addHeaderFileName (!?ioInclusionSet)
   ioGeneratedCode += "GGS_" + self.mVariableType.identifierRepresentation + " " + self.mCppVariableName + " ;\n"

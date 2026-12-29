@@ -28,8 +28,8 @@ final class @syntaxDeclarationForGeneration : @semanticDeclarationForGeneration 
   public let @nonterminalMap mNonterminalDeclarationMap
   public let [@ruleDeclarationAST] mRuleDeclarationList
   public let @u32 mSelectMethodCount
-  public let @bool mHasIndexing
-  public let @bool mHasTranslateFeature
+  public let @Bool mHasIndexing
+  public let @Bool mHasTranslateFeature
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -39,7 +39,7 @@ final class @syntaxDeclarationForGeneration : @semanticDeclarationForGeneration 
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func hasCppHeaderFile () -> @bool {
+  override func hasCppHeaderFile () -> @Bool {
     result = false
   }
 
@@ -51,7 +51,7 @@ final class @syntaxDeclarationForGeneration : @semanticDeclarationForGeneration 
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func isPredefined () -> @bool {
+  override func isPredefined () -> @Bool {
     result = false
   }
 
@@ -148,16 +148,16 @@ final class @syntaxDeclarationForGeneration : @semanticDeclarationForGeneration 
 //--------------------------------------------------------------------------------------------------
 
 proc generateProcedure
-  (?static:let @bool inGenerateStatic,
+  (?static:let @Bool inGenerateStatic,
   let @string inProcedureMangledName,
   ?!@StringSet ioInclusionSet,
   let [@formalParameterForGeneration] inFormalArgumentList,
   let [@semanticInstructionForGeneration] inInstructionList,
-  let @bool inProcedureIsConst,
+  let @Bool inProcedureIsConst,
   let @string inCompilerTypeName,
-  let @bool inGenerateLocationArgs,
-  let @bool inGenerateResetTemplateString,
-  let @bool inGenerateSyntaxDirectedTranslationString,
+  let @Bool inGenerateLocationArgs,
+  let @Bool inGenerateResetTemplateString,
+  let @Bool inGenerateSyntaxDirectedTranslationString,
   !@string outGeneratedCode
 ) {
 //--- Build unused variable set
@@ -275,8 +275,8 @@ proc generateFunction (let @string inFunctionCppRepresentationName,
                       let @string inCompilerTypeName,
                       let @unifiedTypeMapEntry inResultType,
                       let @string inResultVariableCppName,
-                      ?static: let @bool inIsStatic,
-                      ?const: let @bool inIsConst,
+                      ?static: let @Bool inIsStatic,
+                      ?const: let @Bool inIsConst,
                       !@string outGeneratedCode ) {
   outGeneratedCode = ""
   inResultType.addHeaderFileName (!?ioInclusionSet)
@@ -459,7 +459,7 @@ proc generateExtensionMethodNew (let @unifiedTypeMapEntry inReceiverType,
   !?routineBody.decIndentation (2)
 //--- Generate inclusions
   var @unifiedTypeMapEntry baseType = inReceiverType
-  var @bool searching = true
+  var @Bool searching = true
   loop while searching do
     if baseType.definition.superType != .null then
       if baseType.definition.superType.definition.instanceMethodMap.contains (inMethodName) then
@@ -532,7 +532,7 @@ func unifiedClassBodyForType (?@string type_identifier,
                               [@enumerationDescriptor] enumeration_descriptor_list, // Empty List if cannot be enumerated
                               @typeFeatures supported_operators,
                               @unifiedTypeMapEntry enumerated_object_type,
-                              @bool support_array_literal_value) -> @string {
+                              @Bool support_array_literal_value) -> @string {
   result = """
 //-- Start of type generic part
 
@@ -1085,7 +1085,7 @@ final class @lexiqueDeclarationForGeneration : @semanticDeclarationWithHeaderFor
 final class @primitiveTypeForGeneration : @semanticTypeForGeneration {
   public let @string mPredefinedTypeName
   public let @string mCppDeclarationString
-  public let @bool isPackage #initArgLabel
+  public let @Bool isPackage #initArgLabel
 
   //----------------------------------------------------------------------------------------------
 
@@ -1200,8 +1200,8 @@ private func syntaxAnalyserClassDeclaration (@string component_name,
                                              ?@nonterminalMap nonterminal_map,
                                              ?[@ruleDeclarationAST] rule_declaration_list,
                                              ?[@u32] select_method_list,
-                                             ?@bool has_indexing,
-                                             ?@bool has_translate_feature) -> @string {
+                                             ?@Bool has_indexing,
+                                             ?@Bool has_translate_feature) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
 //

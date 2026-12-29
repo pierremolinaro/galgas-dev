@@ -388,7 +388,7 @@ syntax projectComponentSyntax : projectComponentScanner {
       $"string"$ (?let sourceExtension)
       $#grammar$
       $identifier$ (?let grammarName)
-      let @bool performParsing
+      let @Bool performParsing
       select
         performParsing = true
       or

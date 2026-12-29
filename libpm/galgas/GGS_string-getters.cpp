@@ -43,9 +43,9 @@ GGS_string GGS_string::getter_description (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_string::getter_hasPrefix (const GGS_string & inPrefix
+GGS_Bool GGS_string::getter_hasPrefix (const GGS_string & inPrefix
                                        COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inPrefix.isValid ()) {
     bool r = stringValue().length () >= inPrefix.stringValue ().length () ;
     int32_t idx = 0 ;
@@ -53,16 +53,16 @@ GGS_bool GGS_string::getter_hasPrefix (const GGS_string & inPrefix
       r = stringValue().charAtIndex (idx COMMA_HERE) == inPrefix.stringValue().charAtIndex (idx COMMA_HERE) ;
       idx += 1 ;
     }
-    result = GGS_bool (r) ;
+    result = GGS_Bool (r) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_string::getter_hasSuffix (const GGS_string & inPrefix
+GGS_Bool GGS_string::getter_hasSuffix (const GGS_string & inPrefix
                                        COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inPrefix.isValid ()) {
     bool r = stringValue().length () >= inPrefix.stringValue ().length () ;
     int32_t idx = 0 ;
@@ -71,7 +71,7 @@ GGS_bool GGS_string::getter_hasSuffix (const GGS_string & inPrefix
       r = stringValue().charAtIndex (leftIdx COMMA_HERE) == inPrefix.stringValue().charAtIndex (idx COMMA_HERE) ;
       idx += 1 ;
     }
-    result = GGS_bool (r) ;
+    result = GGS_Bool (r) ;
   }
   return result ;
 }
@@ -126,20 +126,20 @@ GGS_lstring GGS_string::getter_here (Compiler * inCompiler COMMA_LOCATION_ARGS) 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_string::getter_fileExists (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+GGS_Bool GGS_string::getter_fileExists (UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
   if (isValid ()) {
-    result = GGS_bool (FileManager::fileExistsAtPath (mString)) ;
+    result = GGS_Bool (FileManager::fileExistsAtPath (mString)) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_string::getter_directoryExists (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+GGS_Bool GGS_string::getter_directoryExists (UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
   if (isValid ()) {
-    result = GGS_bool (FileManager::directoryExists (mString)) ;
+    result = GGS_Bool (FileManager::directoryExists (mString)) ;
   }
   return result ;
 }
@@ -176,7 +176,7 @@ GGS_string GGS_string::getter_sha_32__35__36_ (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_string::getter_utf_33__32_Representation (const GGS_bool & inAppendZeroTerminator
+GGS_string GGS_string::getter_utf_33__32_Representation (const GGS_Bool & inAppendZeroTerminator
                                                          COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   if (isValid () && inAppendZeroTerminator.isValid ()) {
@@ -661,23 +661,23 @@ GGS_char GGS_string::getter_characterAtIndex (const GGS_u_33__32_ & inIndex,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_string::getter_containsCharacter (const GGS_char & inCharacter
+GGS_Bool GGS_string::getter_containsCharacter (const GGS_char & inCharacter
                                                COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inCharacter.isValid ()) {
-    result = GGS_bool (mString.containsChar (inCharacter.charValue ())) ;
+    result = GGS_Bool (mString.containsChar (inCharacter.charValue ())) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_string::getter_containsCharacterInRange (const GGS_char & inFirstCharacter,
+GGS_Bool GGS_string::getter_containsCharacterInRange (const GGS_char & inFirstCharacter,
                                                       const GGS_char & inLastCharacter
                                                       COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inFirstCharacter.isValid () && inLastCharacter.isValid ()) {
-    result = GGS_bool (mString.containsCharInRange (inFirstCharacter.charValue (), inLastCharacter.charValue ())) ;
+    result = GGS_Bool (mString.containsCharInRange (inFirstCharacter.charValue (), inLastCharacter.charValue ())) ;
   }
   return result ;
 }
@@ -793,7 +793,7 @@ static void recursiveSearchForRegularFiles (const String & inUnixStartPath,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_string_5D_ GGS_string::getter_regularFiles (const GGS_bool & inRecursiveSearch
+GGS__5B_string_5D_ GGS_string::getter_regularFiles (const GGS_Bool & inRecursiveSearch
                                                     COMMA_LOCATION_ARGS) const {
   GGS__5B_string_5D_ result ;
   if (inRecursiveSearch.isValid ()) {
@@ -845,7 +845,7 @@ static void recursiveSearchForHiddenFiles (const String & inUnixStartPath,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_string_5D_ GGS_string::getter_hiddenFiles (const GGS_bool & inRecursiveSearch
+GGS__5B_string_5D_ GGS_string::getter_hiddenFiles (const GGS_Bool & inRecursiveSearch
                                                COMMA_LOCATION_ARGS) const {
   GGS__5B_string_5D_ result ;
   if (inRecursiveSearch.isValid ()) {
@@ -896,7 +896,7 @@ static void recursiveSearchForDirectories (const String & inUnixStartPath,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_string_5D_ GGS_string::getter_directories (const GGS_bool & inRecursiveSearch
+GGS__5B_string_5D_ GGS_string::getter_directories (const GGS_Bool & inRecursiveSearch
                                                    COMMA_LOCATION_ARGS) const {
   GGS__5B_string_5D_ result ;
   if (inRecursiveSearch.isValid ()) {
@@ -961,7 +961,7 @@ static void recursiveSearchForRegularFiles (const String & inUnixStartPath,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_string_5D_ GGS_string::getter_regularFilesWithExtensions (const GGS_bool & inRecursiveSearch,
+GGS__5B_string_5D_ GGS_string::getter_regularFilesWithExtensions (const GGS_Bool & inRecursiveSearch,
                                                                   const GGS__5B_string_5D_ & inExtensionList
                                                                   COMMA_LOCATION_ARGS) const {
   GGS__5B_string_5D_ result ;
@@ -1029,7 +1029,7 @@ static void recursiveSearchForDirectories (const String & inUnixStartPath,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_string_5D_ GGS_string::getter_directoriesWithExtensions (const GGS_bool & inRecursiveSearch,
+GGS__5B_string_5D_ GGS_string::getter_directoriesWithExtensions (const GGS_Bool & inRecursiveSearch,
                                                                  const GGS__5B_string_5D_ & inExtensionList
                                                                  COMMA_LOCATION_ARGS) const {
   GGS__5B_string_5D_ result ;
@@ -1050,10 +1050,10 @@ GGS__5B_string_5D_ GGS_string::getter_directoriesWithExtensions (const GGS_bool 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_string::getter_doesEnvironmentVariableExist (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+GGS_Bool GGS_string::getter_doesEnvironmentVariableExist (UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
   if (isValid ()) {
-    result = GGS_bool (::getenv (mString.cString ()) != nullptr) ;
+    result = GGS_Bool (::getenv (mString.cString ()) != nullptr) ;
   }
   return result ;
 }
@@ -1070,13 +1070,13 @@ GGS_u_33__32_ GGS_string::getter_capacity (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_string::getter_isDecimalUnsignedNumber (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+GGS_Bool GGS_string::getter_isDecimalUnsignedNumber (UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
   if (isValid ()) {
     uint32_t r = 0 ;
     bool ok = false ;
     mString.convertToUInt32 (r, ok) ;
-    result = GGS_bool (ok) ;
+    result = GGS_Bool (ok) ;
   }
   return result ;
 }
@@ -1101,13 +1101,13 @@ GGS_u_33__32_ GGS_string::getter_decimalUnsignedNumber (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_string::getter_isDecimalUnsigned_36__34_Number (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+GGS_Bool GGS_string::getter_isDecimalUnsigned_36__34_Number (UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
   if (isValid ()) {
     uint64_t r = 0 ;
     bool ok = false ;
     mString.convertToUInt64 (r, ok) ;
-    result = GGS_bool (ok) ;
+    result = GGS_Bool (ok) ;
   }
   return result ;
 }
@@ -1132,13 +1132,13 @@ GGS_U_36__34_ GGS_string::getter_decimalUnsigned_36__34_Number (Compiler * inCom
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_string::getter_isDecimalSignedNumber (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+GGS_Bool GGS_string::getter_isDecimalSignedNumber (UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
   if (isValid ()) {
     int32_t r = 0 ;
     bool ok = false ;
     mString.convertToSInt32 (r, ok) ;
-    result = GGS_bool (ok) ;
+    result = GGS_Bool (ok) ;
   }
   return result ;
 }
@@ -1163,13 +1163,13 @@ GGS_S_33__32_ GGS_string::getter_decimalSignedNumber (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_string::getter_isDecimalSigned_36__34_Number (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+GGS_Bool GGS_string::getter_isDecimalSigned_36__34_Number (UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
   if (isValid ()) {
     int64_t r = 0 ;
     bool ok = false ;
     mString.convertToSInt64 (r, ok) ;
-    result = GGS_bool (ok) ;
+    result = GGS_Bool (ok) ;
   }
   return result ;
 }
@@ -1194,8 +1194,8 @@ GGS_S_36__34_ GGS_string::getter_decimalSigned_36__34_Number (Compiler * inCompi
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_string::getter_isDecimalSignedBigInt (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+GGS_Bool GGS_string::getter_isDecimalSignedBigInt (UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
   if (isValid ()) {
     bool ok = mString.length () > 0 ;
   //--- Sign
@@ -1211,7 +1211,7 @@ GGS_bool GGS_string::getter_isDecimalSignedBigInt (UNUSED_LOCATION_ARGS) const {
       idx += 1 ;
       ok = (c.u32 () >= '0') && (c.u32 () <= '9') ;
     }
-    result = GGS_bool (ok) ;
+    result = GGS_Bool (ok) ;
   }
   return result ;
 }
@@ -1253,23 +1253,23 @@ GGS_F_36__34_ GGS_string::getter_doubleNumber (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_string::getter_isDoubleNumber (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+GGS_Bool GGS_string::getter_isDoubleNumber (UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
   if (isValid ()) {
     double doubleValue = 0.0 ;
     bool ok = true ;
     mString.convertToDouble (doubleValue, ok) ;
-    result = GGS_bool (ok) ;
+    result = GGS_Bool (ok) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_string::getter_isSymbolicLink (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+GGS_Bool GGS_string::getter_isSymbolicLink (UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
   if (isValid ()) {
-    result = GGS_bool (FileManager::isSymbolicLink (mString)) ;
+    result = GGS_Bool (FileManager::isSymbolicLink (mString)) ;
   }
   return result ;
 }

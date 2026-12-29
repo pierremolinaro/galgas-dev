@@ -70,7 +70,7 @@ final class @functionCallExpressionAST : @semanticExpressionAST {
       self.mFunctionName,
       ?let [@functionSignatureElement] functionSignature,
       ?let @unifiedTypeMapEntry resultType,
-      ?let @bool isInternal
+      ?let @Bool isInternal
     )
   //--- Check internal
     if isInternal then

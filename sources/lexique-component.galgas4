@@ -217,7 +217,7 @@ syntax extension galgas4Syntax {
       $,$
     end
     $)$
-    let @bool advanceOnMatch
+    let @Bool advanceOnMatch
     select
       $#noAdvanceOnMatch$
       advanceOnMatch = false 
@@ -738,7 +738,7 @@ class Lexique_#(!lexique_identifier)# : public Lexique {
 //--------------------------------------------------------------------------------------------------
 
 private func implementationZone2Galgas3 (?@string lexique_identifier,
-                                         ?@bool use_loop_local_variable,
+                                         ?@Bool use_loop_local_variable,
                                          ?@lexicalAttributeMap lexical_attribute_map,
                                          ?@lexicalMessageMap lexical_message_map,
                                          ?[@terminalAST] terminal_list,

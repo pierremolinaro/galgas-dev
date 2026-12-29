@@ -576,7 +576,7 @@ override proc @binaryOperatorExpressionForGeneration.generateExpression
   self.mRightExpression.generateExpression (!?ioGeneratedCode, !?ioInclusionSet, !?ioTemporaryVariableIndex, !?ioUnusedVariableCppNameSet, ?let rightTemporaryOperand)
 //--- Generate Comparison
   let @string operatorString
-  let @bool hasCompilerOption
+  let @Bool hasCompilerOption
   switch self.mOperator
   case rightShift    :
     operatorString = "right_shift_operation"

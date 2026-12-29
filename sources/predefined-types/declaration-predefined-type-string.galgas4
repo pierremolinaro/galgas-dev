@@ -258,7 +258,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !compilerArg:true
     )
     !?ioTypeMap.makeEntryFromString ("string", ?let @unifiedTypeMapEntry stringType)
-    !?ioTypeMap.makeEntryFromString ("bool", ?let @unifiedTypeMapEntry boolType)
+    !?ioTypeMap.makeEntryFromString ("Bool", ?let @unifiedTypeMapEntry boolType)
     var [@formalParameterSignatureElement] argList = @()
     argList ++= @("".nowhere, stringType, @formalArgumentPassingModeAST. argumentConstantIn, "inStartPath")
     argList ++= @("".nowhere, stringType, @formalArgumentPassingModeAST. argumentConstantIn, "inFileName")
@@ -320,7 +320,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "doesEnvironmentVariableExist",
-      !returnedTypeName:"bool",
+      !returnedTypeName:"Bool",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
@@ -419,7 +419,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap,
       !getterName: "utf32Representation",
       !argSelector: "withZeroTerminator",
-      !argType: "bool",
+      !argType: "Bool",
       !argName: "inAppendZeroTerminator",
       !returnedTypeName:"string",
       !hasCompilerArgument:false
@@ -437,7 +437,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !getterName: "hasPrefix",
       !argSelector: "",
       !argType: "string", !argName: "inPrefix",
-      !returnedTypeName: "bool",
+      !returnedTypeName: "Bool",
       !hasCompilerArgument: false
     )
     enterBaseGetterWithArgument (
@@ -446,7 +446,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !getterName: "hasSuffix",
       !argSelector: "",
       !argType: "string", !argName: "inSuffix",
-      !returnedTypeName: "bool",
+      !returnedTypeName: "Bool",
       !hasCompilerArgument: false
     )
     enterBaseGetterWithoutArgument (
@@ -474,7 +474,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "isDecimalUnsignedNumber",
-      !returnedTypeName:"bool",
+      !returnedTypeName:"Bool",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
@@ -488,7 +488,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "isDecimalUnsigned64Number",
-      !returnedTypeName: "bool",
+      !returnedTypeName: "Bool",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
@@ -502,7 +502,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "isDecimalSignedNumber",
-      !returnedTypeName: "bool",
+      !returnedTypeName: "Bool",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
@@ -516,7 +516,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "isDecimalSigned64Number",
-      !returnedTypeName: "bool",
+      !returnedTypeName: "Bool",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
@@ -537,14 +537,14 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "isDecimalSignedBigInt",
-      !returnedTypeName: "bool",
+      !returnedTypeName: "Bool",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName: "isDoubleNumber",
-      !returnedTypeName: "bool",
+      !returnedTypeName: "Bool",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
@@ -565,21 +565,21 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "isSymbolicLink",
-      !returnedTypeName: "bool",
+      !returnedTypeName: "Bool",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName: "fileExists",
-      !returnedTypeName: "bool",
+      !returnedTypeName: "Bool",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName: "directoryExists",
-      !returnedTypeName: "bool",
+      !returnedTypeName: "Bool",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
@@ -729,7 +729,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !getterName: "containsCharacter",
       !argSelector: "",
       !argType: "char", !argName: "inCharacter",
-      !returnedTypeName:"bool",
+      !returnedTypeName:"Bool",
       !hasCompilerArgument:false
     )
     enterBaseGetterWith2Arguments (
@@ -742,7 +742,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !arg2Selector: "",
       !arg2TypeName: "char",
       !arg2Name: "inLastCharacter",
-      !returnedTypeName:"bool",
+      !returnedTypeName:"Bool",
       !hasCompilerArgument:false
    )
     enterBaseGetterWithArgument (
@@ -856,7 +856,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap,
       !getterName: "regularFiles",
       !argSelector: "",
-      !argType: "bool",
+      !argType: "Bool",
       !argName: "inRecursiveSearch",
       !returnedTypeName:"[string]",
       !hasCompilerArgument:false
@@ -866,7 +866,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap,
       !getterName: "hiddenFiles",
       !argSelector: "",
-      !argType: "bool", !argName: "inRecursiveSearch",
+      !argType: "Bool", !argName: "inRecursiveSearch",
       !returnedTypeName:"[string]",
       !hasCompilerArgument:false
     )
@@ -875,7 +875,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap,
       !getterName: "directories",
       !argSelector: "",
-      !argType: "bool", !argName: "inRecursiveSearch",
+      !argType: "Bool", !argName: "inRecursiveSearch",
       !returnedTypeName:"[string]",
       !hasCompilerArgument:false
     )
@@ -883,7 +883,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "directoriesWithExtensions",
-      !arg1Selector: "", !arg1TypeName: "bool", !arg1Name: "inRecursiveSearch",
+      !arg1Selector: "", !arg1TypeName: "Bool", !arg1Name: "inRecursiveSearch",
       !arg2Selector: "", !arg2TypeName: "[string]", !arg2Name: "inExtensionList",
       !returnedTypeName:"[string]",
       !hasCompilerArgument:false
@@ -892,7 +892,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "regularFilesWithExtensions",
-      !arg1Selector: "recursive", !arg1TypeName: "bool", !arg1Name: "inRecursiveSearch",
+      !arg1Selector: "recursive", !arg1TypeName: "Bool", !arg1Name: "inRecursiveSearch",
       !arg2Selector: "", !arg2TypeName: "[string]", !arg2Name: "inExtensionList",
       !returnedTypeName:"[string]",
       !hasCompilerArgument:false
@@ -1012,7 +1012,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
     argList = @()
     !?ioTypeMap.makeEntryFromString ("string", ?@unifiedTypeMapEntry t)
     argList ++= @("".nowhere, t, @formalArgumentPassingModeAST. argumentConstantIn, "inFilePath")
-    !?ioTypeMap.makeEntryFromString ("bool", ?t)
+    !?ioTypeMap.makeEntryFromString ("Bool", ?t)
     argList ++= @("".nowhere, t, @formalArgumentPassingModeAST. argumentOut, "outFileModified")
     !?instanceMethodMap.insertKey (
       "writeToFileWhenDifferentContents".nowhere,

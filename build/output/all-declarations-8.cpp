@@ -2348,7 +2348,7 @@ GGS_lexicalExplicitTokenListMap_2D_element & GGS_lexicalExplicitTokenListMap_2D_
 
 GGS_lexicalExplicitTokenListMap_2D_element GGS_lexicalExplicitTokenListMap_2D_element::init_21__21__21_atomicSelection (const GGS_lstring & in_lkey,
                                                                                                                         const GGS_lstring & in_mTerminal,
-                                                                                                                        const GGS_bool & in_atomicSelection,
+                                                                                                                        const GGS_Bool & in_atomicSelection,
                                                                                                                         Compiler * inCompiler
                                                                                                                         COMMA_UNUSED_LOCATION_ARGS) {
   GGS_lexicalExplicitTokenListMap_2D_element result ;
@@ -2368,7 +2368,7 @@ void GGS_lexicalExplicitTokenListMap_2D_element::setInitializedProperties (Compi
 
 GGS_lexicalExplicitTokenListMap_2D_element::GGS_lexicalExplicitTokenListMap_2D_element (const GGS_lstring & inOperand0,
                                                                                         const GGS_lstring & inOperand1,
-                                                                                        const GGS_bool & inOperand2) :
+                                                                                        const GGS_Bool & inOperand2) :
 mProperty_lkey (inOperand0),
 mProperty_mTerminal (inOperand1),
 mProperty_atomicSelection (inOperand2) {
@@ -2505,7 +2505,7 @@ GGS_lexicalExplicitTokenListMapMap_2D_element & GGS_lexicalExplicitTokenListMapM
 GGS_lexicalExplicitTokenListMapMap_2D_element GGS_lexicalExplicitTokenListMapMap_2D_element::init_21__21__21__21_ (const GGS_lstring & in_lkey,
                                                                                                                    const GGS_lexicalExplicitTokenListMap & in_mExplicitTokenListMap,
                                                                                                                    const GGS_sortedTokenArray & in_mTokenSortedList,
-                                                                                                                   const GGS_bool & in_mShouldBeGenerated,
+                                                                                                                   const GGS_Bool & in_mShouldBeGenerated,
                                                                                                                    Compiler * inCompiler
                                                                                                                    COMMA_UNUSED_LOCATION_ARGS) {
   GGS_lexicalExplicitTokenListMapMap_2D_element result ;
@@ -2527,7 +2527,7 @@ void GGS_lexicalExplicitTokenListMapMap_2D_element::setInitializedProperties (Co
 GGS_lexicalExplicitTokenListMapMap_2D_element::GGS_lexicalExplicitTokenListMapMap_2D_element (const GGS_lstring & inOperand0,
                                                                                               const GGS_lexicalExplicitTokenListMap & inOperand1,
                                                                                               const GGS_sortedTokenArray & inOperand2,
-                                                                                              const GGS_bool & inOperand3) :
+                                                                                              const GGS_Bool & inOperand3) :
 mProperty_lkey (inOperand0),
 mProperty_mExplicitTokenListMap (inOperand1),
 mProperty_mTokenSortedList (inOperand2),
@@ -2662,7 +2662,7 @@ GGS_lexicalMessageMap_2D_element & GGS_lexicalMessageMap_2D_element::operator = 
 
 GGS_lexicalMessageMap_2D_element GGS_lexicalMessageMap_2D_element::init_21__21__21_ (const GGS_lstring & in_lkey,
                                                                                      const GGS_lstring & in_mLexicalMessage,
-                                                                                     const GGS_bool & in_mMessageIsUsed,
+                                                                                     const GGS_Bool & in_mMessageIsUsed,
                                                                                      Compiler * inCompiler
                                                                                      COMMA_UNUSED_LOCATION_ARGS) {
   GGS_lexicalMessageMap_2D_element result ;
@@ -2682,7 +2682,7 @@ void GGS_lexicalMessageMap_2D_element::setInitializedProperties (Compiler * /* i
 
 GGS_lexicalMessageMap_2D_element::GGS_lexicalMessageMap_2D_element (const GGS_lstring & inOperand0,
                                                                     const GGS_lstring & inOperand1,
-                                                                    const GGS_bool & inOperand2) :
+                                                                    const GGS_Bool & inOperand2) :
 mProperty_lkey (inOperand0),
 mProperty_mLexicalMessage (inOperand1),
 mProperty_mMessageIsUsed (inOperand2) {
@@ -3581,7 +3581,7 @@ GGS_classFunctionMap_2D_element & GGS_classFunctionMap_2D_element::operator = (c
 
 GGS_classFunctionMap_2D_element GGS_classFunctionMap_2D_element::init_21__21_argumentTypeList_21_hasCompilerArgument_21_returnedType (const GGS_lstring & in_lkey,
                                                                                                                                       const GGS__5B_functionSignatureElement_5D_ & in_argumentTypeList,
-                                                                                                                                      const GGS_bool & in_hasCompilerArgument,
+                                                                                                                                      const GGS_Bool & in_hasCompilerArgument,
                                                                                                                                       const GGS_unifiedTypeMapEntry & in_returnedType,
                                                                                                                                       Compiler * inCompiler
                                                                                                                                       COMMA_UNUSED_LOCATION_ARGS) {
@@ -3603,7 +3603,7 @@ void GGS_classFunctionMap_2D_element::setInitializedProperties (Compiler * /* in
 
 GGS_classFunctionMap_2D_element::GGS_classFunctionMap_2D_element (const GGS_lstring & inOperand0,
                                                                   const GGS__5B_functionSignatureElement_5D_ & inOperand1,
-                                                                  const GGS_bool & inOperand2,
+                                                                  const GGS_Bool & inOperand2,
                                                                   const GGS_unifiedTypeMapEntry & inOperand3) :
 mProperty_lkey (inOperand0),
 mProperty_argumentTypeList (inOperand1),
@@ -3739,7 +3739,7 @@ GGS_initializerMap_2D_element & GGS_initializerMap_2D_element::operator = (const
 
 GGS_initializerMap_2D_element GGS_initializerMap_2D_element::init_21__21__21_hasCompilerArgument (const GGS_lstring & in_lkey,
                                                                                                   const GGS__5B_functionSignatureElement_5D_ & in_mArgumentTypeList,
-                                                                                                  const GGS_bool & in_hasCompilerArgument,
+                                                                                                  const GGS_Bool & in_hasCompilerArgument,
                                                                                                   Compiler * inCompiler
                                                                                                   COMMA_UNUSED_LOCATION_ARGS) {
   GGS_initializerMap_2D_element result ;
@@ -3759,7 +3759,7 @@ void GGS_initializerMap_2D_element::setInitializedProperties (Compiler * /* inCo
 
 GGS_initializerMap_2D_element::GGS_initializerMap_2D_element (const GGS_lstring & inOperand0,
                                                               const GGS__5B_functionSignatureElement_5D_ & inOperand1,
-                                                              const GGS_bool & inOperand2) :
+                                                              const GGS_Bool & inOperand2) :
 mProperty_lkey (inOperand0),
 mProperty_mArgumentTypeList (inOperand1),
 mProperty_hasCompilerArgument (inOperand2) {
@@ -3906,7 +3906,7 @@ GGS_getterMap_2D_element GGS_getterMap_2D_element::init_21__21__21__21__21__21__
                                                                                      const GGS_methodKind & in_mKind,
                                                                                      const GGS__5B_functionSignatureElement_5D_ & in_mArgumentTypeList,
                                                                                      const GGS_location & in_mDeclarationLocation,
-                                                                                     const GGS_bool & in_mHasCompilerArgument,
+                                                                                     const GGS_Bool & in_mHasCompilerArgument,
                                                                                      const GGS_unifiedTypeMapEntry & in_mReturnedType,
                                                                                      const GGS_methodQualifier & in_mQualifier,
                                                                                      Compiler * inCompiler
@@ -3934,7 +3934,7 @@ GGS_getterMap_2D_element::GGS_getterMap_2D_element (const GGS_lstring & inOperan
                                                     const GGS_methodKind & inOperand1,
                                                     const GGS__5B_functionSignatureElement_5D_ & inOperand2,
                                                     const GGS_location & inOperand3,
-                                                    const GGS_bool & inOperand4,
+                                                    const GGS_Bool & inOperand4,
                                                     const GGS_unifiedTypeMapEntry & inOperand5,
                                                     const GGS_methodQualifier & inOperand6) :
 mProperty_lkey (inOperand0),
@@ -4084,7 +4084,7 @@ GGS_setterMap_2D_element & GGS_setterMap_2D_element::operator = (const GGS_sette
 GGS_setterMap_2D_element GGS_setterMap_2D_element::init_21__21__21__21__21_ (const GGS_lstring & in_lkey,
                                                                              const GGS_methodKind & in_mKind,
                                                                              const GGS__5B_formalParameterSignatureElement_5D_ & in_mParameterList,
-                                                                             const GGS_bool & in_mHasCompilerArgument,
+                                                                             const GGS_Bool & in_mHasCompilerArgument,
                                                                              const GGS_methodQualifier & in_mQualifier,
                                                                              Compiler * inCompiler
                                                                              COMMA_UNUSED_LOCATION_ARGS) {
@@ -4108,7 +4108,7 @@ void GGS_setterMap_2D_element::setInitializedProperties (Compiler * /* inCompile
 GGS_setterMap_2D_element::GGS_setterMap_2D_element (const GGS_lstring & inOperand0,
                                                     const GGS_methodKind & inOperand1,
                                                     const GGS__5B_formalParameterSignatureElement_5D_ & inOperand2,
-                                                    const GGS_bool & inOperand3,
+                                                    const GGS_Bool & inOperand3,
                                                     const GGS_methodQualifier & inOperand4) :
 mProperty_lkey (inOperand0),
 mProperty_mKind (inOperand1),
@@ -4257,7 +4257,7 @@ GGS_instanceMethodMap_2D_element GGS_instanceMethodMap_2D_element::init_21__21__
                                                                                                  const GGS_methodKind & in_mKind,
                                                                                                  const GGS__5B_formalParameterSignatureElement_5D_ & in_mParameterList,
                                                                                                  const GGS_location & in_mDeclarationLocation,
-                                                                                                 const GGS_bool & in_mHasCompilerArgument,
+                                                                                                 const GGS_Bool & in_mHasCompilerArgument,
                                                                                                  const GGS_methodQualifier & in_mQualifier,
                                                                                                  Compiler * inCompiler
                                                                                                  COMMA_UNUSED_LOCATION_ARGS) {
@@ -4283,7 +4283,7 @@ GGS_instanceMethodMap_2D_element::GGS_instanceMethodMap_2D_element (const GGS_ls
                                                                     const GGS_methodKind & inOperand1,
                                                                     const GGS__5B_formalParameterSignatureElement_5D_ & inOperand2,
                                                                     const GGS_location & inOperand3,
-                                                                    const GGS_bool & inOperand4,
+                                                                    const GGS_Bool & inOperand4,
                                                                     const GGS_methodQualifier & inOperand5) :
 mProperty_lkey (inOperand0),
 mProperty_mKind (inOperand1),
@@ -4423,7 +4423,7 @@ GGS_classMethodMap_2D_element & GGS_classMethodMap_2D_element::operator = (const
 
 GGS_classMethodMap_2D_element GGS_classMethodMap_2D_element::init_21__21__21_ (const GGS_lstring & in_lkey,
                                                                                const GGS__5B_formalParameterSignatureElement_5D_ & in_mParameterList,
-                                                                               const GGS_bool & in_mHasCompilerArgument,
+                                                                               const GGS_Bool & in_mHasCompilerArgument,
                                                                                Compiler * inCompiler
                                                                                COMMA_UNUSED_LOCATION_ARGS) {
   GGS_classMethodMap_2D_element result ;
@@ -4443,7 +4443,7 @@ void GGS_classMethodMap_2D_element::setInitializedProperties (Compiler * /* inCo
 
 GGS_classMethodMap_2D_element::GGS_classMethodMap_2D_element (const GGS_lstring & inOperand0,
                                                               const GGS__5B_formalParameterSignatureElement_5D_ & inOperand1,
-                                                              const GGS_bool & inOperand2) :
+                                                              const GGS_Bool & inOperand2) :
 mProperty_lkey (inOperand0),
 mProperty_mParameterList (inOperand1),
 mProperty_mHasCompilerArgument (inOperand2) {
@@ -4579,7 +4579,7 @@ GGS_propertyMap_2D_element & GGS_propertyMap_2D_element::operator = (const GGS_p
 
 GGS_propertyMap_2D_element GGS_propertyMap_2D_element::init_21__21__21__21_ (const GGS_lstring & in_lkey,
                                                                              const GGS_AccessControl & in_mAccessControl,
-                                                                             const GGS_bool & in_mIsConstant,
+                                                                             const GGS_Bool & in_mIsConstant,
                                                                              const GGS_unifiedTypeMapEntry & in_mPropertyType,
                                                                              Compiler * inCompiler
                                                                              COMMA_UNUSED_LOCATION_ARGS) {
@@ -4601,7 +4601,7 @@ void GGS_propertyMap_2D_element::setInitializedProperties (Compiler * /* inCompi
 
 GGS_propertyMap_2D_element::GGS_propertyMap_2D_element (const GGS_lstring & inOperand0,
                                                         const GGS_AccessControl & inOperand1,
-                                                        const GGS_bool & inOperand2,
+                                                        const GGS_Bool & inOperand2,
                                                         const GGS_unifiedTypeMapEntry & inOperand3) :
 mProperty_lkey (inOperand0),
 mProperty_mAccessControl (inOperand1),
@@ -5506,8 +5506,8 @@ GGS_grammarMap_2D_element & GGS_grammarMap_2D_element::operator = (const GGS_gra
 
 GGS_grammarMap_2D_element GGS_grammarMap_2D_element::init_21__21__21__21_ (const GGS_lstring & in_lkey,
                                                                            const GGS_grammarLabelMap & in_mLabelMap,
-                                                                           const GGS_bool & in_mHasIndexing,
-                                                                           const GGS_bool & in_mHasTranslateFeature,
+                                                                           const GGS_Bool & in_mHasIndexing,
+                                                                           const GGS_Bool & in_mHasTranslateFeature,
                                                                            Compiler * inCompiler
                                                                            COMMA_UNUSED_LOCATION_ARGS) {
   GGS_grammarMap_2D_element result ;
@@ -5528,8 +5528,8 @@ void GGS_grammarMap_2D_element::setInitializedProperties (Compiler * /* inCompil
 
 GGS_grammarMap_2D_element::GGS_grammarMap_2D_element (const GGS_lstring & inOperand0,
                                                       const GGS_grammarLabelMap & inOperand1,
-                                                      const GGS_bool & inOperand2,
-                                                      const GGS_bool & inOperand3) :
+                                                      const GGS_Bool & inOperand2,
+                                                      const GGS_Bool & inOperand3) :
 mProperty_lkey (inOperand0),
 mProperty_mLabelMap (inOperand1),
 mProperty_mHasIndexing (inOperand2),
@@ -5668,7 +5668,7 @@ GGS_functionMap_2D_element & GGS_functionMap_2D_element::operator = (const GGS_f
 GGS_functionMap_2D_element GGS_functionMap_2D_element::init_21__21__21__21_ (const GGS_lstring & in_lkey,
                                                                              const GGS__5B_functionSignatureElement_5D_ & in_mFunctionSignature,
                                                                              const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                                             const GGS_bool & in_mIsInternal,
+                                                                             const GGS_Bool & in_mIsInternal,
                                                                              Compiler * inCompiler
                                                                              COMMA_UNUSED_LOCATION_ARGS) {
   GGS_functionMap_2D_element result ;
@@ -5690,7 +5690,7 @@ void GGS_functionMap_2D_element::setInitializedProperties (Compiler * /* inCompi
 GGS_functionMap_2D_element::GGS_functionMap_2D_element (const GGS_lstring & inOperand0,
                                                         const GGS__5B_functionSignatureElement_5D_ & inOperand1,
                                                         const GGS_unifiedTypeMapEntry & inOperand2,
-                                                        const GGS_bool & inOperand3) :
+                                                        const GGS_Bool & inOperand3) :
 mProperty_lkey (inOperand0),
 mProperty_mFunctionSignature (inOperand1),
 mProperty_mResultType (inOperand2),
@@ -6010,7 +6010,7 @@ GGS_syntaxComponentMap_2D_element GGS_syntaxComponentMap_2D_element::init_21__21
                                                                                                const GGS_lstring & in_mLexiqueName,
                                                                                                const GGS__5B_nonterminalDeclarationAST_5D_ & in_mNonterminalDeclarationList,
                                                                                                const GGS__5B_syntaxRuleAST_5D_ & in_mRuleList,
-                                                                                               const GGS_bool & in_mHasTranslateFeature,
+                                                                                               const GGS_Bool & in_mHasTranslateFeature,
                                                                                                Compiler * inCompiler
                                                                                                COMMA_UNUSED_LOCATION_ARGS) {
   GGS_syntaxComponentMap_2D_element result ;
@@ -6034,7 +6034,7 @@ GGS_syntaxComponentMap_2D_element::GGS_syntaxComponentMap_2D_element (const GGS_
                                                                       const GGS_lstring & inOperand1,
                                                                       const GGS__5B_nonterminalDeclarationAST_5D_ & inOperand2,
                                                                       const GGS__5B_syntaxRuleAST_5D_ & inOperand3,
-                                                                      const GGS_bool & inOperand4) :
+                                                                      const GGS_Bool & inOperand4) :
 mProperty_lkey (inOperand0),
 mProperty_mLexiqueName (inOperand1),
 mProperty_mNonterminalDeclarationList (inOperand2),
@@ -6171,7 +6171,7 @@ GGS_globalConstantMap_2D_element & GGS_globalConstantMap_2D_element::operator = 
 
 GGS_globalConstantMap_2D_element GGS_globalConstantMap_2D_element::init_21__21__21_ (const GGS_lstring & in_lkey,
                                                                                      const GGS_unifiedTypeMapEntry & in_mType,
-                                                                                     const GGS_bool & in_mIsPrivate,
+                                                                                     const GGS_Bool & in_mIsPrivate,
                                                                                      Compiler * inCompiler
                                                                                      COMMA_UNUSED_LOCATION_ARGS) {
   GGS_globalConstantMap_2D_element result ;
@@ -6191,7 +6191,7 @@ void GGS_globalConstantMap_2D_element::setInitializedProperties (Compiler * /* i
 
 GGS_globalConstantMap_2D_element::GGS_globalConstantMap_2D_element (const GGS_lstring & inOperand0,
                                                                     const GGS_unifiedTypeMapEntry & inOperand1,
-                                                                    const GGS_bool & inOperand2) :
+                                                                    const GGS_Bool & inOperand2) :
 mProperty_lkey (inOperand0),
 mProperty_mType (inOperand1),
 mProperty_mIsPrivate (inOperand2) {
@@ -7500,7 +7500,7 @@ GGS_localVarValuation_2D_declared & GGS_localVarValuation_2D_declared::operator 
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_localVarValuation_2D_declared GGS_localVarValuation_2D_declared::init_21_ (const GGS_bool & in_usedInSubscope,
+GGS_localVarValuation_2D_declared GGS_localVarValuation_2D_declared::init_21_ (const GGS_Bool & in_usedInSubscope,
                                                                                Compiler * inCompiler
                                                                                COMMA_UNUSED_LOCATION_ARGS) {
   GGS_localVarValuation_2D_declared result ;
@@ -7516,7 +7516,7 @@ void GGS_localVarValuation_2D_declared::setInitializedProperties (Compiler * /* 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_localVarValuation_2D_declared::GGS_localVarValuation_2D_declared (const GGS_bool & inOperand0) :
+GGS_localVarValuation_2D_declared::GGS_localVarValuation_2D_declared (const GGS_Bool & inOperand0) :
 mProperty_usedInSubscope (inOperand0) {
 }
 
@@ -8131,7 +8131,7 @@ GGS_routineArgumentMap_2D_element & GGS_routineArgumentMap_2D_element::operator 
 
 GGS_routineArgumentMap_2D_element GGS_routineArgumentMap_2D_element::init_21__21__21_ (const GGS_lstring & in_lkey,
                                                                                        const GGS__5B_formalParameterSignatureElement_5D_ & in_mRoutineSignature,
-                                                                                       const GGS_bool & in_mIsFilePrivate,
+                                                                                       const GGS_Bool & in_mIsFilePrivate,
                                                                                        Compiler * inCompiler
                                                                                        COMMA_UNUSED_LOCATION_ARGS) {
   GGS_routineArgumentMap_2D_element result ;
@@ -8151,7 +8151,7 @@ void GGS_routineArgumentMap_2D_element::setInitializedProperties (Compiler * /* 
 
 GGS_routineArgumentMap_2D_element::GGS_routineArgumentMap_2D_element (const GGS_lstring & inOperand0,
                                                                       const GGS__5B_formalParameterSignatureElement_5D_ & inOperand1,
-                                                                      const GGS_bool & inOperand2) :
+                                                                      const GGS_Bool & inOperand2) :
 mProperty_lkey (inOperand0),
 mProperty_mRoutineSignature (inOperand1),
 mProperty_mIsFilePrivate (inOperand2) {
@@ -8360,7 +8360,7 @@ GGS_lexicalRoutineMap_2D_element & GGS_lexicalRoutineMap_2D_element::operator = 
 GGS_lexicalRoutineMap_2D_element GGS_lexicalRoutineMap_2D_element::init_21__21__21__21_tokenArgument (const GGS_lstring & in_lkey,
                                                                                                       const GGS__5B_lexicalRoutineFormalArgumentAST_5D_ & in_mLexicalRoutineFormalArgumentList,
                                                                                                       const GGS__5B_string_5D_ & in_mErrorMessageList,
-                                                                                                      const GGS_bool & in_tokenArgument,
+                                                                                                      const GGS_Bool & in_tokenArgument,
                                                                                                       Compiler * inCompiler
                                                                                                       COMMA_UNUSED_LOCATION_ARGS) {
   GGS_lexicalRoutineMap_2D_element result ;
@@ -8382,7 +8382,7 @@ void GGS_lexicalRoutineMap_2D_element::setInitializedProperties (Compiler * /* i
 GGS_lexicalRoutineMap_2D_element::GGS_lexicalRoutineMap_2D_element (const GGS_lstring & inOperand0,
                                                                     const GGS__5B_lexicalRoutineFormalArgumentAST_5D_ & inOperand1,
                                                                     const GGS__5B_string_5D_ & inOperand2,
-                                                                    const GGS_bool & inOperand3) :
+                                                                    const GGS_Bool & inOperand3) :
 mProperty_lkey (inOperand0),
 mProperty_mLexicalRoutineFormalArgumentList (inOperand1),
 mProperty_mErrorMessageList (inOperand2),
@@ -8957,7 +8957,7 @@ GGS_CommaSeparatedExpressionElement_2D_letVarExpClassCast & GGS_CommaSeparatedEx
 //---Synthetized initializer -----------------------------------------------------------------------
 
 GGS_CommaSeparatedExpressionElement_2D_letVarExpClassCast GGS_CommaSeparatedExpressionElement_2D_letVarExpClassCast::init_21__21__21__21__21_ (const GGS_lstring & in_varName,
-                                                                                                                                               const GGS_bool & in_isConstant,
+                                                                                                                                               const GGS_Bool & in_isConstant,
                                                                                                                                                const GGS_semanticExpressionAST & in_exp,
                                                                                                                                                const GGS_location & in_endOfExp,
                                                                                                                                                const GGS_lstring & in_typeName,
@@ -8981,7 +8981,7 @@ void GGS_CommaSeparatedExpressionElement_2D_letVarExpClassCast::setInitializedPr
 //--------------------------------------------------------------------------------------------------
 
 GGS_CommaSeparatedExpressionElement_2D_letVarExpClassCast::GGS_CommaSeparatedExpressionElement_2D_letVarExpClassCast (const GGS_lstring & inOperand0,
-                                                                                                                      const GGS_bool & inOperand1,
+                                                                                                                      const GGS_Bool & inOperand1,
                                                                                                                       const GGS_semanticExpressionAST & inOperand2,
                                                                                                                       const GGS_location & inOperand3,
                                                                                                                       const GGS_lstring & inOperand4) :
@@ -9126,7 +9126,7 @@ GGS_CommaSeparatedExpressionElement_2D_letVarExpEnumCast & GGS_CommaSeparatedExp
 //---Synthetized initializer -----------------------------------------------------------------------
 
 GGS_CommaSeparatedExpressionElement_2D_letVarExpEnumCast GGS_CommaSeparatedExpressionElement_2D_letVarExpEnumCast::init_21__21__21__21__21_ (const GGS_lstring & in_varName,
-                                                                                                                                             const GGS_bool & in_isConstant,
+                                                                                                                                             const GGS_Bool & in_isConstant,
                                                                                                                                              const GGS_semanticExpressionAST & in_expression,
                                                                                                                                              const GGS_location & in_endOfExpression,
                                                                                                                                              const GGS_lstring & in_enumConstantName,
@@ -9150,7 +9150,7 @@ void GGS_CommaSeparatedExpressionElement_2D_letVarExpEnumCast::setInitializedPro
 //--------------------------------------------------------------------------------------------------
 
 GGS_CommaSeparatedExpressionElement_2D_letVarExpEnumCast::GGS_CommaSeparatedExpressionElement_2D_letVarExpEnumCast (const GGS_lstring & inOperand0,
-                                                                                                                    const GGS_bool & inOperand1,
+                                                                                                                    const GGS_Bool & inOperand1,
                                                                                                                     const GGS_semanticExpressionAST & inOperand2,
                                                                                                                     const GGS_location & inOperand3,
                                                                                                                     const GGS_lstring & inOperand4) :
@@ -9590,7 +9590,7 @@ GGS_CommaSeparatedExpressionElementForGeneration_2D_optionalExp & GGS_CommaSepar
 //---Synthetized initializer -----------------------------------------------------------------------
 
 GGS_CommaSeparatedExpressionElementForGeneration_2D_optionalExp GGS_CommaSeparatedExpressionElementForGeneration_2D_optionalExp::init_21__21__21__21_ (const GGS_string & in_targetVarCppName,
-                                                                                                                                                       const GGS_bool & in_isConstant,
+                                                                                                                                                       const GGS_Bool & in_isConstant,
                                                                                                                                                        const GGS_semanticExpressionForGeneration & in_exp,
                                                                                                                                                        const GGS_unifiedTypeMapEntry & in_targetType,
                                                                                                                                                        Compiler * inCompiler
@@ -9612,7 +9612,7 @@ void GGS_CommaSeparatedExpressionElementForGeneration_2D_optionalExp::setInitial
 //--------------------------------------------------------------------------------------------------
 
 GGS_CommaSeparatedExpressionElementForGeneration_2D_optionalExp::GGS_CommaSeparatedExpressionElementForGeneration_2D_optionalExp (const GGS_string & inOperand0,
-                                                                                                                                  const GGS_bool & inOperand1,
+                                                                                                                                  const GGS_Bool & inOperand1,
                                                                                                                                   const GGS_semanticExpressionForGeneration & inOperand2,
                                                                                                                                   const GGS_unifiedTypeMapEntry & inOperand3) :
 mProperty_targetVarCppName (inOperand0),
@@ -9760,7 +9760,7 @@ GGS_CommaSeparatedExpressionElementForGeneration_2D_letVarExpEnumCast & GGS_Comm
 //---Synthetized initializer -----------------------------------------------------------------------
 
 GGS_CommaSeparatedExpressionElementForGeneration_2D_letVarExpEnumCast GGS_CommaSeparatedExpressionElementForGeneration_2D_letVarExpEnumCast::init_21__21__21__21__21__21__21_ (const GGS_string & in_unwrappedTargetVariableCppName,
-                                                                                                                                                                               const GGS_bool & in_isConstant,
+                                                                                                                                                                               const GGS_Bool & in_isConstant,
                                                                                                                                                                                const GGS_string & in_wrappedTargetVariableCppName,
                                                                                                                                                                                const GGS_unifiedTypeMapEntry & in_wrappedType,
                                                                                                                                                                                const GGS_unifiedTypeMapEntry & in_unwrappedType,
@@ -9788,7 +9788,7 @@ void GGS_CommaSeparatedExpressionElementForGeneration_2D_letVarExpEnumCast::setI
 //--------------------------------------------------------------------------------------------------
 
 GGS_CommaSeparatedExpressionElementForGeneration_2D_letVarExpEnumCast::GGS_CommaSeparatedExpressionElementForGeneration_2D_letVarExpEnumCast (const GGS_string & inOperand0,
-                                                                                                                                              const GGS_bool & inOperand1,
+                                                                                                                                              const GGS_Bool & inOperand1,
                                                                                                                                               const GGS_string & inOperand2,
                                                                                                                                               const GGS_unifiedTypeMapEntry & inOperand3,
                                                                                                                                               const GGS_unifiedTypeMapEntry & inOperand4,
@@ -12076,7 +12076,7 @@ GGS_filewrapperMap_2D_element GGS_filewrapperMap_2D_element::init_21__21__21__21
                                                                                            const GGS__5B_lstring_5D_ & in_mFilewrapperExtensionList,
                                                                                            const GGS_wrapperFileMap & in_mFilewrapperFileMap,
                                                                                            const GGS_wrapperDirectoryMap & in_mFilewrapperDirectoryMap,
-                                                                                           const GGS_bool & in_mIsInternal,
+                                                                                           const GGS_Bool & in_mIsInternal,
                                                                                            Compiler * inCompiler
                                                                                            COMMA_UNUSED_LOCATION_ARGS) {
   GGS_filewrapperMap_2D_element result ;
@@ -12102,7 +12102,7 @@ GGS_filewrapperMap_2D_element::GGS_filewrapperMap_2D_element (const GGS_lstring 
                                                               const GGS__5B_lstring_5D_ & inOperand2,
                                                               const GGS_wrapperFileMap & inOperand3,
                                                               const GGS_wrapperDirectoryMap & inOperand4,
-                                                              const GGS_bool & inOperand5) :
+                                                              const GGS_Bool & inOperand5) :
 mProperty_lkey (inOperand0),
 mProperty_mFilewrapperPath (inOperand1),
 mProperty_mFilewrapperExtensionList (inOperand2),
@@ -12384,7 +12384,7 @@ GGS_wrapperFileMap_2D_element & GGS_wrapperFileMap_2D_element::operator = (const
 
 GGS_wrapperFileMap_2D_element GGS_wrapperFileMap_2D_element::init_21__21__21__21__21_ (const GGS_lstring & in_lkey,
                                                                                        const GGS_string & in_mAbsoluteFilePath,
-                                                                                       const GGS_bool & in_mIsTextFile,
+                                                                                       const GGS_Bool & in_mIsTextFile,
                                                                                        const GGS_u_33__32_ & in_mWrapperDirectoryIndex,
                                                                                        const GGS_u_33__32_ & in_mWrapperFileIndex,
                                                                                        Compiler * inCompiler
@@ -12408,7 +12408,7 @@ void GGS_wrapperFileMap_2D_element::setInitializedProperties (Compiler * /* inCo
 
 GGS_wrapperFileMap_2D_element::GGS_wrapperFileMap_2D_element (const GGS_lstring & inOperand0,
                                                               const GGS_string & inOperand1,
-                                                              const GGS_bool & inOperand2,
+                                                              const GGS_Bool & inOperand2,
                                                               const GGS_u_33__32_ & inOperand3,
                                                               const GGS_u_33__32_ & inOperand4) :
 mProperty_lkey (inOperand0),
@@ -13692,7 +13692,7 @@ GGS_superMethodCallInstructionForGeneration GGS_superMethodCallInstructionForGen
 init_21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
                           const GGS_string & in_mMethodName,
                           const GGS__5B_actualParameterForGeneration_5D_ & in_mActualParameterList,
-                          const GGS_bool & in_mHasCompilerArgument,
+                          const GGS_Bool & in_mHasCompilerArgument,
                           const GGS_unifiedTypeMapEntry & in_mBaseType,
                           Compiler * inCompiler
                           COMMA_LOCATION_ARGS) {
@@ -13710,7 +13710,7 @@ void cPtr_superMethodCallInstructionForGeneration::
 superMethodCallInstructionForGeneration_init_21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
                                                                   const GGS_string & in_mMethodName,
                                                                   const GGS__5B_actualParameterForGeneration_5D_ & in_mActualParameterList,
-                                                                  const GGS_bool & in_mHasCompilerArgument,
+                                                                  const GGS_Bool & in_mHasCompilerArgument,
                                                                   const GGS_unifiedTypeMapEntry & in_mBaseType,
                                                                   Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
@@ -13764,9 +13764,9 @@ GGS__5B_actualParameterForGeneration_5D_ GGS_superMethodCallInstructionForGenera
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_superMethodCallInstructionForGeneration::readProperty_mHasCompilerArgument (void) const {
+GGS_Bool GGS_superMethodCallInstructionForGeneration::readProperty_mHasCompilerArgument (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_bool () ;
+    return GGS_Bool () ;
   }else{
     cPtr_superMethodCallInstructionForGeneration * p = (cPtr_superMethodCallInstructionForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_superMethodCallInstructionForGeneration) ;
@@ -13804,7 +13804,7 @@ mProperty_mBaseType () {
 cPtr_superMethodCallInstructionForGeneration::cPtr_superMethodCallInstructionForGeneration (const GGS_location & in_mInstructionLocation,
                                                                                             const GGS_string & in_mMethodName,
                                                                                             const GGS__5B_actualParameterForGeneration_5D_ & in_mActualParameterList,
-                                                                                            const GGS_bool & in_mHasCompilerArgument,
+                                                                                            const GGS_Bool & in_mHasCompilerArgument,
                                                                                             const GGS_unifiedTypeMapEntry & in_mBaseType,
                                                                                             Compiler * inCompiler
                                                                                             COMMA_LOCATION_ARGS) :
@@ -14960,7 +14960,7 @@ GGS_semanticInstructionAST () {
 
 GGS_opAssignExpressionInstructionAST GGS_opAssignExpressionInstructionAST::
 init_21__21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
-                              const GGS_bool & in_mPrefixedBySelf,
+                              const GGS_Bool & in_mPrefixedBySelf,
                               const GGS_lstring & in_mReceiverName,
                               const GGS__5B_lstring_5D_ & in_mStructAttributeList,
                               const GGS_opAssignmentOperator & in_mOperator,
@@ -14979,7 +14979,7 @@ init_21__21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
 
 void cPtr_opAssignExpressionInstructionAST::
 opAssignExpressionInstructionAST_init_21__21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
-                                                               const GGS_bool & in_mPrefixedBySelf,
+                                                               const GGS_Bool & in_mPrefixedBySelf,
                                                                const GGS_lstring & in_mReceiverName,
                                                                const GGS__5B_lstring_5D_ & in_mStructAttributeList,
                                                                const GGS_opAssignmentOperator & in_mOperator,
@@ -15001,9 +15001,9 @@ GGS_semanticInstructionAST (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_opAssignExpressionInstructionAST::readProperty_mPrefixedBySelf (void) const {
+GGS_Bool GGS_opAssignExpressionInstructionAST::readProperty_mPrefixedBySelf (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_bool () ;
+    return GGS_Bool () ;
   }else{
     cPtr_opAssignExpressionInstructionAST * p = (cPtr_opAssignExpressionInstructionAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_opAssignExpressionInstructionAST) ;
@@ -15075,7 +15075,7 @@ mProperty_mExpression () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_opAssignExpressionInstructionAST::cPtr_opAssignExpressionInstructionAST (const GGS_location & in_mInstructionLocation,
-                                                                              const GGS_bool & in_mPrefixedBySelf,
+                                                                              const GGS_Bool & in_mPrefixedBySelf,
                                                                               const GGS_lstring & in_mReceiverName,
                                                                               const GGS__5B_lstring_5D_ & in_mStructAttributeList,
                                                                               const GGS_opAssignmentOperator & in_mOperator,
@@ -15134,7 +15134,7 @@ GGS_semanticInstructionAST () {
 
 GGS_plusPlusEqualElementInstructionAST GGS_plusPlusEqualElementInstructionAST::
 init_21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
-                          const GGS_bool & in_mPrefixedBySelf,
+                          const GGS_Bool & in_mPrefixedBySelf,
                           const GGS_lstring & in_mReceiverName,
                           const GGS__5B_lstring_5D_ & in_mStructAttributeList,
                           const GGS_semanticExpressionAST & in_mExpression,
@@ -15152,7 +15152,7 @@ init_21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
 
 void cPtr_plusPlusEqualElementInstructionAST::
 plusPlusEqualElementInstructionAST_init_21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
-                                                             const GGS_bool & in_mPrefixedBySelf,
+                                                             const GGS_Bool & in_mPrefixedBySelf,
                                                              const GGS_lstring & in_mReceiverName,
                                                              const GGS__5B_lstring_5D_ & in_mStructAttributeList,
                                                              const GGS_semanticExpressionAST & in_mExpression,
@@ -15172,9 +15172,9 @@ GGS_semanticInstructionAST (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_plusPlusEqualElementInstructionAST::readProperty_mPrefixedBySelf (void) const {
+GGS_Bool GGS_plusPlusEqualElementInstructionAST::readProperty_mPrefixedBySelf (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_bool () ;
+    return GGS_Bool () ;
   }else{
     cPtr_plusPlusEqualElementInstructionAST * p = (cPtr_plusPlusEqualElementInstructionAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_plusPlusEqualElementInstructionAST) ;
@@ -15233,7 +15233,7 @@ mProperty_mExpression () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_plusPlusEqualElementInstructionAST::cPtr_plusPlusEqualElementInstructionAST (const GGS_location & in_mInstructionLocation,
-                                                                                  const GGS_bool & in_mPrefixedBySelf,
+                                                                                  const GGS_Bool & in_mPrefixedBySelf,
                                                                                   const GGS_lstring & in_mReceiverName,
                                                                                   const GGS__5B_lstring_5D_ & in_mStructAttributeList,
                                                                                   const GGS_semanticExpressionAST & in_mExpression,
@@ -15400,7 +15400,7 @@ AbstractStrongPtrClass * cPtr_warningInstructionAST::duplicate (Compiler * inCom
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_generateCode (cPtr_abstractGrammarInstructionSyntaxDirectedTranslationResult * inObject,
-                                       const GGS_bool constin_inGenerateSyntaxDirectedTranslationString,
+                                       const GGS_Bool constin_inGenerateSyntaxDirectedTranslationString,
                                        const GGS_string constin_inAccessMethodName,
                                        GGS_StringSet & io_ioUnusedVariableCppNameSet,
                                        GGS_string & io_ioGeneratedCode,
@@ -16009,7 +16009,7 @@ init_21__21__21__21__21__21__21__21_ (const GGS_location & in_mInstructionLocati
                                       const GGS_string & in_mMethodName,
                                       const GGS_methodKind & in_mKind,
                                       const GGS__5B_actualParameterForGeneration_5D_ & in_mActualParameterList,
-                                      const GGS_bool & in_mHasCompilerArgument,
+                                      const GGS_Bool & in_mHasCompilerArgument,
                                       const GGS_unifiedTypeMapEntry & in_mMethodBaseType,
                                       Compiler * inCompiler
                                       COMMA_LOCATION_ARGS) {
@@ -16030,7 +16030,7 @@ methodCallInstructionForGeneration_init_21__21__21__21__21__21__21__21_ (const G
                                                                          const GGS_string & in_mMethodName,
                                                                          const GGS_methodKind & in_mKind,
                                                                          const GGS__5B_actualParameterForGeneration_5D_ & in_mActualParameterList,
-                                                                         const GGS_bool & in_mHasCompilerArgument,
+                                                                         const GGS_Bool & in_mHasCompilerArgument,
                                                                          const GGS_unifiedTypeMapEntry & in_mMethodBaseType,
                                                                          Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
@@ -16123,9 +16123,9 @@ GGS__5B_actualParameterForGeneration_5D_ GGS_methodCallInstructionForGeneration:
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_methodCallInstructionForGeneration::readProperty_mHasCompilerArgument (void) const {
+GGS_Bool GGS_methodCallInstructionForGeneration::readProperty_mHasCompilerArgument (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_bool () ;
+    return GGS_Bool () ;
   }else{
     cPtr_methodCallInstructionForGeneration * p = (cPtr_methodCallInstructionForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_methodCallInstructionForGeneration) ;
@@ -16169,7 +16169,7 @@ cPtr_methodCallInstructionForGeneration::cPtr_methodCallInstructionForGeneration
                                                                                   const GGS_string & in_mMethodName,
                                                                                   const GGS_methodKind & in_mKind,
                                                                                   const GGS__5B_actualParameterForGeneration_5D_ & in_mActualParameterList,
-                                                                                  const GGS_bool & in_mHasCompilerArgument,
+                                                                                  const GGS_Bool & in_mHasCompilerArgument,
                                                                                   const GGS_unifiedTypeMapEntry & in_mMethodBaseType,
                                                                                   Compiler * inCompiler
                                                                                   COMMA_LOCATION_ARGS) :
@@ -16610,7 +16610,7 @@ GGS_forInstructionEnumeratedObjectAST & GGS_forInstructionEnumeratedObjectAST::o
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_forInstructionEnumeratedObjectAST GGS_forInstructionEnumeratedObjectAST::init_21__21_ (const GGS_bool & in_mAscending,
+GGS_forInstructionEnumeratedObjectAST GGS_forInstructionEnumeratedObjectAST::init_21__21_ (const GGS_Bool & in_mAscending,
                                                                                            const GGS_abstractEnumeratedCollectionAST & in_mEnumeratedCollection,
                                                                                            Compiler * inCompiler
                                                                                            COMMA_UNUSED_LOCATION_ARGS) {
@@ -16628,7 +16628,7 @@ void GGS_forInstructionEnumeratedObjectAST::setInitializedProperties (Compiler *
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_forInstructionEnumeratedObjectAST::GGS_forInstructionEnumeratedObjectAST (const GGS_bool & inOperand0,
+GGS_forInstructionEnumeratedObjectAST::GGS_forInstructionEnumeratedObjectAST (const GGS_Bool & inOperand0,
                                                                               const GGS_abstractEnumeratedCollectionAST & inOperand1) :
 mProperty_mAscending (inOperand0),
 mProperty_mEnumeratedCollection (inOperand1) {
@@ -17364,7 +17364,7 @@ GGS_semanticInstructionAST () {
 
 GGS_setterCallInstructionAST GGS_setterCallInstructionAST::
 init_21__21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
-                              const GGS_bool & in_mPrefixedBySelf,
+                              const GGS_Bool & in_mPrefixedBySelf,
                               const GGS_lstring & in_mReceiverName,
                               const GGS__5B_lstring_5D_ & in_mReceiverStructProperties,
                               const GGS_lstring & in_mSetterName,
@@ -17383,7 +17383,7 @@ init_21__21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
 
 void cPtr_setterCallInstructionAST::
 setterCallInstructionAST_init_21__21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
-                                                       const GGS_bool & in_mPrefixedBySelf,
+                                                       const GGS_Bool & in_mPrefixedBySelf,
                                                        const GGS_lstring & in_mReceiverName,
                                                        const GGS__5B_lstring_5D_ & in_mReceiverStructProperties,
                                                        const GGS_lstring & in_mSetterName,
@@ -17405,9 +17405,9 @@ GGS_semanticInstructionAST (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_setterCallInstructionAST::readProperty_mPrefixedBySelf (void) const {
+GGS_Bool GGS_setterCallInstructionAST::readProperty_mPrefixedBySelf (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_bool () ;
+    return GGS_Bool () ;
   }else{
     cPtr_setterCallInstructionAST * p = (cPtr_setterCallInstructionAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_setterCallInstructionAST) ;
@@ -17479,7 +17479,7 @@ mProperty_mActualParameterList () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_setterCallInstructionAST::cPtr_setterCallInstructionAST (const GGS_location & in_mInstructionLocation,
-                                                              const GGS_bool & in_mPrefixedBySelf,
+                                                              const GGS_Bool & in_mPrefixedBySelf,
                                                               const GGS_lstring & in_mReceiverName,
                                                               const GGS__5B_lstring_5D_ & in_mReceiverStructProperties,
                                                               const GGS_lstring & in_mSetterName,
@@ -17655,7 +17655,7 @@ GGS_semanticInstructionAST () {
 
 GGS_localVariableOrConstantDeclarationWithAssignmentAST GGS_localVariableOrConstantDeclarationWithAssignmentAST::
 init_21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
-                          const GGS_bool & in_mIsConstant,
+                          const GGS_Bool & in_mIsConstant,
                           const GGS_lstring & in_mOptionalTypeName,
                           const GGS_lstring & in_mVariableName,
                           const GGS_semanticExpressionAST & in_mSourceExpression,
@@ -17673,7 +17673,7 @@ init_21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
 
 void cPtr_localVariableOrConstantDeclarationWithAssignmentAST::
 localVariableOrConstantDeclarationWithAssignmentAST_init_21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
-                                                                              const GGS_bool & in_mIsConstant,
+                                                                              const GGS_Bool & in_mIsConstant,
                                                                               const GGS_lstring & in_mOptionalTypeName,
                                                                               const GGS_lstring & in_mVariableName,
                                                                               const GGS_semanticExpressionAST & in_mSourceExpression,
@@ -17693,9 +17693,9 @@ GGS_semanticInstructionAST (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_localVariableOrConstantDeclarationWithAssignmentAST::readProperty_mIsConstant (void) const {
+GGS_Bool GGS_localVariableOrConstantDeclarationWithAssignmentAST::readProperty_mIsConstant (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_bool () ;
+    return GGS_Bool () ;
   }else{
     cPtr_localVariableOrConstantDeclarationWithAssignmentAST * p = (cPtr_localVariableOrConstantDeclarationWithAssignmentAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_localVariableOrConstantDeclarationWithAssignmentAST) ;
@@ -17754,7 +17754,7 @@ mProperty_mSourceExpression () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_localVariableOrConstantDeclarationWithAssignmentAST::cPtr_localVariableOrConstantDeclarationWithAssignmentAST (const GGS_location & in_mInstructionLocation,
-                                                                                                                    const GGS_bool & in_mIsConstant,
+                                                                                                                    const GGS_Bool & in_mIsConstant,
                                                                                                                     const GGS_lstring & in_mOptionalTypeName,
                                                                                                                     const GGS_lstring & in_mVariableName,
                                                                                                                     const GGS_semanticExpressionAST & in_mSourceExpression,

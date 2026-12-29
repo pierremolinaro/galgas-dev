@@ -114,7 +114,7 @@ syntax extension galgas4Syntax {
 struct @switchExtractedValuesAST {
   public let @lstring mExtractedValueTypeName
   public let @lstring mExtractedValueName
-  public let @bool mMarkedAsUnused
+  public let @Bool mMarkedAsUnused
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -319,7 +319,7 @@ final class @switchInstructionForGeneration : @semanticInstructionForGeneration 
   override proc generateInstruction (?!@StringSet ioInclusionSet,
                                        ?!@u32 ioTemporaryVariableIndex,
                                        ?!@StringSet ioUnusedVariableCppNameSet,
-                                       let @bool inGenerateSyntaxDirectedTranslationString,
+                                       let @Bool inGenerateSyntaxDirectedTranslationString,
                                        ?!@string ioGeneratedCode) {
   //--- Switch expression
     self.mSwitchExpression.generateExpression

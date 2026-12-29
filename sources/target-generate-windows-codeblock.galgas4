@@ -98,7 +98,7 @@ private func codeblocks_project (@string project_name,
                                  @string libpm_path,
                                  [@string] hand_coded_source_tool_file_list,
                                  @string hand_coded_source_tool_directory,
-                                 ?windows: @bool generate_for_windows,
+                                 ?windows: @Bool generate_for_windows,
                                  ?platform: @string platform,
                                  ?buildDirName: @string build_dir_name) -> @string {
   result = """
@@ -272,7 +272,7 @@ end
    <Unit filename="#(!libpm_path)#/galgas/GGS_application.cpp" />
    <Unit filename="#(!libpm_path)#/galgas/GGS_bigint.cpp" />
    <Unit filename="#(!libpm_path)#/galgas/GGS_binaryset.cpp" />
-   <Unit filename="#(!libpm_path)#/galgas/GGS_bool.cpp" />
+   <Unit filename="#(!libpm_path)#/galgas/GGS_Bool.cpp" />
    <Unit filename="#(!libpm_path)#/galgas/GGS_char.cpp" />
    <Unit filename="#(!libpm_path)#/galgas/GGS_data.cpp" />
    <Unit filename="#(!libpm_path)#/galgas/GGS_f64.cpp" />

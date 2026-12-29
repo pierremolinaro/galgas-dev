@@ -149,7 +149,7 @@ final class @extensionMethodAST : @semanticDeclarationAST {
     let @unifiedTypeMapEntry selfType = ioTypeMap.typeMapEntryForLKey ( self.mTypeName)
     let @string selfObjectNameString
     let @string selfObjectPropertyAccessorString
-    let @bool implementedAsFunction
+    let @Bool implementedAsFunction
   //--- Check self type is a class
     let isClass = selfType.definition.typeKind is classType
     if isClass then
@@ -226,7 +226,7 @@ override proc @extensionMethodAST.buildExtensionListMaps (
 final class @extensionMethodForGeneration : @semanticDeclarationWithHeaderForGeneration {
   private let @unifiedTypeMapEntry mReceiverType
   private let @string mExtensionMethodName
-  private let @bool mImplementedAsFunction
+  private let @Bool mImplementedAsFunction
   private let [@formalParameterForGeneration] mExtensionMethodFormalParameterList
   private let [@typedProperty] mTypedAttributeList
   private let [@semanticInstructionForGeneration] mSemanticInstructionListForGeneration
@@ -293,7 +293,7 @@ override proc @extensionMethodForGeneration.appendSpecificImplementation (let @u
       entry.mFormalArgumentType.addHeaderFileName (!?ioInclusionSet)
     end
     var @unifiedTypeMapEntry baseType = self.mReceiverType
-    var @bool searching = true
+    var @Bool searching = true
     loop while searching do
       if baseType.definition.superType != .null then
         if baseType.definition.superType.definition.instanceMethodMap.contains (self.mExtensionMethodName) then

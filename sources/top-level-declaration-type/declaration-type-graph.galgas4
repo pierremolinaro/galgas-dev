@@ -290,7 +290,7 @@ final class @graphDeclarationAST : @semanticDeclarationAST {
       !getterName: "isNodeDefined",
       !argumentTypeName: "string",
       !argumentName: "inKey",
-      !returnedTypeName: "bool",
+      !returnedTypeName: "Bool",
       !hasCompilerArgument: false // No compiler argument
     )
   //--- Getter 'locationForKey'
@@ -654,7 +654,7 @@ class GGS_#(!type_identifier)# final {
 //--------------------------------- Getters
   public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_isNodeDefined (const GGS_string & inKey COMMA_LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_isNodeDefined (const GGS_string & inKey COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_#(!string_array_type.identifierRepresentation)# getter_keyList (LOCATION_ARGS) const ;
 
@@ -1093,9 +1093,9 @@ void GGS_#(!type_identifier)#::insulateGraph (LOCATION_ARGS) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_#(!type_identifier)#::getter_isNodeDefined (const GGS_string & inKey
+GGS_Bool GGS_#(!type_identifier)#::getter_isNodeDefined (const GGS_string & inKey
                                                    COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inKey.isValid ()) {
     result = mSharedGraph->isNodeDefined (inKey.stringValue ()) ;
   }

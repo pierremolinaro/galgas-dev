@@ -144,50 +144,50 @@ GGS_u_33__32_ GGS_bigint::getter_bitCountForUnsignedRepresentation (UNUSED_LOCAT
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_bigint::getter_fitsInUInt (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+GGS_Bool GGS_bigint::getter_fitsInUInt (UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
   if (isValid ()) {
-    result = GGS_bool (mValue.fitsInUInt32 ()) ;
+    result = GGS_Bool (mValue.fitsInUInt32 ()) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_bigint::getter_fitsInSInt (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+GGS_Bool GGS_bigint::getter_fitsInSInt (UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
   if (isValid ()) {
-    result = GGS_bool (mValue.fitsInSInt32 ()) ;
+    result = GGS_Bool (mValue.fitsInSInt32 ()) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_bigint::getter_fitsInUInt_36__34_ (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+GGS_Bool GGS_bigint::getter_fitsInUInt_36__34_ (UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
   if (isValid ()) {
-    result = GGS_bool (mValue.fitsInUInt64 ()) ;
+    result = GGS_Bool (mValue.fitsInUInt64 ()) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_bigint::getter_fitsInSInt_36__34_ (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+GGS_Bool GGS_bigint::getter_fitsInSInt_36__34_ (UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
   if (isValid ()) {
-    result = GGS_bool (mValue.fitsInSInt64 ()) ;
+    result = GGS_Bool (mValue.fitsInSInt64 ()) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_bigint::getter_isZero (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+GGS_Bool GGS_bigint::getter_isZero (UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
   if (isValid ()) {
-    result = GGS_bool (mValue.isZero ()) ;
+    result = GGS_Bool (mValue.isZero ()) ;
   }
   return result ;
 }
@@ -413,11 +413,11 @@ GGS_string GGS_bigint::getter_xString (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_bigint::getter_bitAtIndex (const GGS_u_33__32_ & inBitIndex
+GGS_Bool GGS_bigint::getter_bitAtIndex (const GGS_u_33__32_ & inBitIndex
                                               COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inBitIndex.isValid ()) {
-    result = GGS_bool (mValue.bitAtIndex (inBitIndex.u32 ())) ;
+    result = GGS_Bool (mValue.bitAtIndex (inBitIndex.u32 ())) ;
   }
   return result ;
 }
@@ -433,7 +433,7 @@ void GGS_bigint::setter_complementBitAtIndex (const GGS_u_33__32_ inBitIndex
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_bigint::setter_setBitAtIndex (const GGS_bool inBitValue,
+void GGS_bigint::setter_setBitAtIndex (const GGS_Bool inBitValue,
                                             const GGS_u_33__32_ inBitIndex
                                             COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid () && inBitValue.isValid () && inBitIndex.isValid ()) {

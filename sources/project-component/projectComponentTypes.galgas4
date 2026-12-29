@@ -59,7 +59,7 @@ struct @projectBuildOption {
 struct @projectBuildSource {
   let @lstring mSourceExtension
   let @lstring mGrammar
-  let @bool mPerformParsing
+  let @Bool mPerformParsing
   let @lstring mProcedureName
 }
 

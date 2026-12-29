@@ -173,7 +173,7 @@ final class @DataTypeDeclarationAST : @semanticDeclarationAST {
     var [@formalParameterSignatureElement] argList = @()
     !?ioTypeMap.makeEntryFromString ("string", ?@unifiedTypeMapEntry t)
     argList ++= @("".nowhere, t, @formalArgumentPassingModeAST. argumentConstantIn, "inFilePath")
-    !?ioTypeMap.makeEntryFromString ("bool", ?t)
+    !?ioTypeMap.makeEntryFromString ("Bool", ?t)
     argList ++= @("".nowhere, t, @formalArgumentPassingModeAST. argumentOut, "outFileModified")
     !?instanceMethodMap.insertKey (
       "writeToFileWhenDifferentContents".here,

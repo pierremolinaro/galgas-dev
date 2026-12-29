@@ -2154,21 +2154,21 @@ GGS_u_33__32_ UpEnumerator__5B_u_33__32__5D_::current (LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lbool::GGS_lbool (void) :
+GGS_lBool::GGS_lBool (void) :
 mProperty_bool (),
 mProperty_location () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lbool::GGS_lbool (const GGS_lbool & inSource) :
+GGS_lBool::GGS_lBool (const GGS_lBool & inSource) :
 mProperty_bool (inSource.mProperty_bool),
 mProperty_location (inSource.mProperty_location) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lbool & GGS_lbool::operator = (const GGS_lbool & inSource) {
+GGS_lBool & GGS_lBool::operator = (const GGS_lBool & inSource) {
   mProperty_bool = inSource.mProperty_bool ;
   mProperty_location = inSource.mProperty_location ;
   return *this ;
@@ -2176,11 +2176,11 @@ GGS_lbool & GGS_lbool::operator = (const GGS_lbool & inSource) {
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_lbool GGS_lbool::init_21__21_ (const GGS_bool & in_bool,
+GGS_lBool GGS_lBool::init_21__21_ (const GGS_Bool & in_bool,
                                    const GGS_location & in_location,
                                    Compiler * inCompiler
                                    COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_lbool result ;
+  GGS_lBool result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_bool = in_bool ;
   result.mProperty_location = in_location ;
@@ -2189,12 +2189,12 @@ GGS_lbool GGS_lbool::init_21__21_ (const GGS_bool & in_bool,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_lbool::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_lBool::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lbool::GGS_lbool (const GGS_bool & inOperand0,
+GGS_lBool::GGS_lBool (const GGS_Bool & inOperand0,
                       const GGS_location & inOperand1) :
 mProperty_bool (inOperand0),
 mProperty_location (inOperand1) {
@@ -2202,7 +2202,7 @@ mProperty_location (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_lbool::objectCompare (const GGS_lbool & inOperand) const {
+ComparisonResult GGS_lBool::objectCompare (const GGS_lBool & inOperand) const {
    ComparisonResult result = ComparisonResult::operandEqual ;
   if (result == ComparisonResult::operandEqual) {
     result = mProperty_bool.objectCompare (inOperand.mProperty_bool) ;
@@ -2215,25 +2215,25 @@ ComparisonResult GGS_lbool::objectCompare (const GGS_lbool & inOperand) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_lbool::isValid (void) const {
+bool GGS_lBool::isValid (void) const {
   return mProperty_bool.isValid () && mProperty_location.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_lbool::drop (void) {
+void GGS_lBool::drop (void) {
   mProperty_bool.drop () ;
   mProperty_location.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_lbool::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_string GGS_lBool::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@lbool" ;
+    s = "@lBool" ;
   }
   return GGS_string (s) ;
 }
@@ -2940,8 +2940,8 @@ BoolCommandLineOption gBuildOption_display_5F_version (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_buildOptionValue::class_func_display_5F_version (UNUSED_LOCATION_ARGS) {
-  return GGS_bool (gBuildOption_display_5F_version.readProperty_value ()) ;
+GGS_Bool GGS_buildOptionValue::class_func_display_5F_version (UNUSED_LOCATION_ARGS) {
+  return GGS_Bool (gBuildOption_display_5F_version.readProperty_value ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2956,8 +2956,8 @@ BoolCommandLineOption gBuildOption_display_5F_help (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_buildOptionValue::class_func_display_5F_help (UNUSED_LOCATION_ARGS) {
-  return GGS_bool (gBuildOption_display_5F_help.readProperty_value ()) ;
+GGS_Bool GGS_buildOptionValue::class_func_display_5F_help (UNUSED_LOCATION_ARGS) {
+  return GGS_Bool (gBuildOption_display_5F_help.readProperty_value ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2972,8 +2972,8 @@ BoolCommandLineOption gBuildOption_quiet (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_buildOptionValue::class_func_quiet (UNUSED_LOCATION_ARGS) {
-  return GGS_bool (gBuildOption_quiet.readProperty_value ()) ;
+GGS_Bool GGS_buildOptionValue::class_func_quiet (UNUSED_LOCATION_ARGS) {
+  return GGS_Bool (gBuildOption_quiet.readProperty_value ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2988,8 +2988,8 @@ BoolCommandLineOption gBuildOption_outputConcreteSyntaxTree (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_buildOptionValue::class_func_outputConcreteSyntaxTree (UNUSED_LOCATION_ARGS) {
-  return GGS_bool (gBuildOption_outputConcreteSyntaxTree.readProperty_value ()) ;
+GGS_Bool GGS_buildOptionValue::class_func_outputConcreteSyntaxTree (UNUSED_LOCATION_ARGS) {
+  return GGS_Bool (gBuildOption_outputConcreteSyntaxTree.readProperty_value ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3004,8 +3004,8 @@ BoolCommandLineOption gBuildOption_log_5F_file_5F_read (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_buildOptionValue::class_func_log_5F_file_5F_read (UNUSED_LOCATION_ARGS) {
-  return GGS_bool (gBuildOption_log_5F_file_5F_read.readProperty_value ()) ;
+GGS_Bool GGS_buildOptionValue::class_func_log_5F_file_5F_read (UNUSED_LOCATION_ARGS) {
+  return GGS_Bool (gBuildOption_log_5F_file_5F_read.readProperty_value ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3020,8 +3020,8 @@ BoolCommandLineOption gBuildOption_do_5F_not_5F_generate_5F_any_5F_file (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_buildOptionValue::class_func_do_5F_not_5F_generate_5F_any_5F_file (UNUSED_LOCATION_ARGS) {
-  return GGS_bool (gBuildOption_do_5F_not_5F_generate_5F_any_5F_file.readProperty_value ()) ;
+GGS_Bool GGS_buildOptionValue::class_func_do_5F_not_5F_generate_5F_any_5F_file (UNUSED_LOCATION_ARGS) {
+  return GGS_Bool (gBuildOption_do_5F_not_5F_generate_5F_any_5F_file.readProperty_value ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3036,8 +3036,8 @@ BoolCommandLineOption gBuildOption_treat_5F_warnings_5F_as_5F_error (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_buildOptionValue::class_func_treat_5F_warnings_5F_as_5F_error (UNUSED_LOCATION_ARGS) {
-  return GGS_bool (gBuildOption_treat_5F_warnings_5F_as_5F_error.readProperty_value ()) ;
+GGS_Bool GGS_buildOptionValue::class_func_treat_5F_warnings_5F_as_5F_error (UNUSED_LOCATION_ARGS) {
+  return GGS_Bool (gBuildOption_treat_5F_warnings_5F_as_5F_error.readProperty_value ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3052,8 +3052,8 @@ BoolCommandLineOption gBuildOption_no_5F_color (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_buildOptionValue::class_func_no_5F_color (UNUSED_LOCATION_ARGS) {
-  return GGS_bool (gBuildOption_no_5F_color.readProperty_value ()) ;
+GGS_Bool GGS_buildOptionValue::class_func_no_5F_color (UNUSED_LOCATION_ARGS) {
+  return GGS_Bool (gBuildOption_no_5F_color.readProperty_value ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3068,8 +3068,8 @@ BoolCommandLineOption gBuildOption_outputHTMLgrammarFile (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_buildOptionValue::class_func_outputHTMLgrammarFile (UNUSED_LOCATION_ARGS) {
-  return GGS_bool (gBuildOption_outputHTMLgrammarFile.readProperty_value ()) ;
+GGS_Bool GGS_buildOptionValue::class_func_outputHTMLgrammarFile (UNUSED_LOCATION_ARGS) {
+  return GGS_Bool (gBuildOption_outputHTMLgrammarFile.readProperty_value ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3084,8 +3084,8 @@ BoolCommandLineOption gBuildOption_outputGrammarSwiftDescriptionFile (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_buildOptionValue::class_func_outputGrammarSwiftDescriptionFile (UNUSED_LOCATION_ARGS) {
-  return GGS_bool (gBuildOption_outputGrammarSwiftDescriptionFile.readProperty_value ()) ;
+GGS_Bool GGS_buildOptionValue::class_func_outputGrammarSwiftDescriptionFile (UNUSED_LOCATION_ARGS) {
+  return GGS_Bool (gBuildOption_outputGrammarSwiftDescriptionFile.readProperty_value ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3100,8 +3100,8 @@ BoolCommandLineOption gBuildOption_outputHTMLTypeListFile (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_buildOptionValue::class_func_outputHTMLTypeListFile (UNUSED_LOCATION_ARGS) {
-  return GGS_bool (gBuildOption_outputHTMLTypeListFile.readProperty_value ()) ;
+GGS_Bool GGS_buildOptionValue::class_func_outputHTMLTypeListFile (UNUSED_LOCATION_ARGS) {
+  return GGS_Bool (gBuildOption_outputHTMLTypeListFile.readProperty_value ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3116,8 +3116,8 @@ BoolCommandLineOption gBuildOption_printPredefinedLexicalActions (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_buildOptionValue::class_func_printPredefinedLexicalActions (UNUSED_LOCATION_ARGS) {
-  return GGS_bool (gBuildOption_printPredefinedLexicalActions.readProperty_value ()) ;
+GGS_Bool GGS_buildOptionValue::class_func_printPredefinedLexicalActions (UNUSED_LOCATION_ARGS) {
+  return GGS_Bool (gBuildOption_printPredefinedLexicalActions.readProperty_value ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3132,8 +3132,8 @@ BoolCommandLineOption gBuildOption_generateOneHeader (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_buildOptionValue::class_func_generateOneHeader (UNUSED_LOCATION_ARGS) {
-  return GGS_bool (gBuildOption_generateOneHeader.readProperty_value ()) ;
+GGS_Bool GGS_buildOptionValue::class_func_generateOneHeader (UNUSED_LOCATION_ARGS) {
+  return GGS_Bool (gBuildOption_generateOneHeader.readProperty_value ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3148,8 +3148,8 @@ BoolCommandLineOption gBuildOption_generateManyFiles (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_buildOptionValue::class_func_generateManyFiles (UNUSED_LOCATION_ARGS) {
-  return GGS_bool (gBuildOption_generateManyFiles.readProperty_value ()) ;
+GGS_Bool GGS_buildOptionValue::class_func_generateManyFiles (UNUSED_LOCATION_ARGS) {
+  return GGS_Bool (gBuildOption_generateManyFiles.readProperty_value ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3164,8 +3164,8 @@ BoolCommandLineOption gBuildOption_check_5F_big_5F_int (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_buildOptionValue::class_func_check_5F_big_5F_int (UNUSED_LOCATION_ARGS) {
-  return GGS_bool (gBuildOption_check_5F_big_5F_int.readProperty_value ()) ;
+GGS_Bool GGS_buildOptionValue::class_func_check_5F_big_5F_int (UNUSED_LOCATION_ARGS) {
+  return GGS_Bool (gBuildOption_check_5F_big_5F_int.readProperty_value ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3180,8 +3180,8 @@ BoolCommandLineOption gBuildOption_emitSyntaxDiagrams (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_buildOptionValue::class_func_emitSyntaxDiagrams (UNUSED_LOCATION_ARGS) {
-  return GGS_bool (gBuildOption_emitSyntaxDiagrams.readProperty_value ()) ;
+GGS_Bool GGS_buildOptionValue::class_func_emitSyntaxDiagrams (UNUSED_LOCATION_ARGS) {
+  return GGS_Bool (gBuildOption_emitSyntaxDiagrams.readProperty_value ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3196,8 +3196,8 @@ BoolCommandLineOption gBuildOption_emitClassGraph (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_buildOptionValue::class_func_emitClassGraph (UNUSED_LOCATION_ARGS) {
-  return GGS_bool (gBuildOption_emitClassGraph.readProperty_value ()) ;
+GGS_Bool GGS_buildOptionValue::class_func_emitClassGraph (UNUSED_LOCATION_ARGS) {
+  return GGS_Bool (gBuildOption_emitClassGraph.readProperty_value ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3212,8 +3212,8 @@ BoolCommandLineOption gBuildOption_displayUnicodeLexicalTestFunctions (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_buildOptionValue::class_func_displayUnicodeLexicalTestFunctions (UNUSED_LOCATION_ARGS) {
-  return GGS_bool (gBuildOption_displayUnicodeLexicalTestFunctions.readProperty_value ()) ;
+GGS_Bool GGS_buildOptionValue::class_func_displayUnicodeLexicalTestFunctions (UNUSED_LOCATION_ARGS) {
+  return GGS_Bool (gBuildOption_displayUnicodeLexicalTestFunctions.readProperty_value ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3228,8 +3228,8 @@ BoolCommandLineOption gBuildOption_checkEntityUsefulness (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_buildOptionValue::class_func_checkEntityUsefulness (UNUSED_LOCATION_ARGS) {
-  return GGS_bool (gBuildOption_checkEntityUsefulness.readProperty_value ()) ;
+GGS_Bool GGS_buildOptionValue::class_func_checkEntityUsefulness (UNUSED_LOCATION_ARGS) {
+  return GGS_Bool (gBuildOption_checkEntityUsefulness.readProperty_value ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3244,8 +3244,8 @@ BoolCommandLineOption gBuildOption_warnsOnOldStyleEnumeration (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_buildOptionValue::class_func_warnsOnOldStyleEnumeration (UNUSED_LOCATION_ARGS) {
-  return GGS_bool (gBuildOption_warnsOnOldStyleEnumeration.readProperty_value ()) ;
+GGS_Bool GGS_buildOptionValue::class_func_warnsOnOldStyleEnumeration (UNUSED_LOCATION_ARGS) {
+  return GGS_Bool (gBuildOption_warnsOnOldStyleEnumeration.readProperty_value ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------

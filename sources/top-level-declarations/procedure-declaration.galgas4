@@ -187,7 +187,7 @@ final class @procDeclarationAST : @externProcedureDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @routineImplementationForGeneration : @routinePrototypeDeclarationForGeneration {
-  private let @bool mGenerateStatic
+  private let @Bool mGenerateStatic
   private let [@semanticInstructionForGeneration] mRoutineInstructionList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

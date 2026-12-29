@@ -145,7 +145,7 @@ init_21__21__21__21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
                               const GGS_unifiedTypeMapEntry & in_filewrapperType,
                               const GGS_string & in_mFilewrapperName,
                               const GGS_u_33__32_ & in_mFilewrapperFileIndex,
-                              const GGS_bool & in_mIsTextFile,
+                              const GGS_Bool & in_mIsTextFile,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) {
   cPtr_filewrapperStaticPathInExpressionForGeneration * object = nullptr ;
@@ -164,7 +164,7 @@ filewrapperStaticPathInExpressionForGeneration_init_21__21__21__21__21__21_ (con
                                                                              const GGS_unifiedTypeMapEntry & in_filewrapperType,
                                                                              const GGS_string & in_mFilewrapperName,
                                                                              const GGS_u_33__32_ & in_mFilewrapperFileIndex,
-                                                                             const GGS_bool & in_mIsTextFile,
+                                                                             const GGS_Bool & in_mIsTextFile,
                                                                              Compiler * /* inCompiler */) {
   mProperty_mResultType = in_mResultType ;
   mProperty_mLocation = in_mLocation ;
@@ -218,9 +218,9 @@ GGS_u_33__32_ GGS_filewrapperStaticPathInExpressionForGeneration::readProperty_m
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_filewrapperStaticPathInExpressionForGeneration::readProperty_mIsTextFile (void) const {
+GGS_Bool GGS_filewrapperStaticPathInExpressionForGeneration::readProperty_mIsTextFile (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_bool () ;
+    return GGS_Bool () ;
   }else{
     cPtr_filewrapperStaticPathInExpressionForGeneration * p = (cPtr_filewrapperStaticPathInExpressionForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_filewrapperStaticPathInExpressionForGeneration) ;
@@ -247,7 +247,7 @@ cPtr_filewrapperStaticPathInExpressionForGeneration::cPtr_filewrapperStaticPathI
                                                                                                           const GGS_unifiedTypeMapEntry & in_filewrapperType,
                                                                                                           const GGS_string & in_mFilewrapperName,
                                                                                                           const GGS_u_33__32_ & in_mFilewrapperFileIndex,
-                                                                                                          const GGS_bool & in_mIsTextFile,
+                                                                                                          const GGS_Bool & in_mIsTextFile,
                                                                                                           Compiler * inCompiler
                                                                                                           COMMA_LOCATION_ARGS) :
 cPtr_semanticExpressionForGeneration (in_mResultType, in_mLocation, inCompiler COMMA_THERE),
@@ -435,7 +435,7 @@ init_21__21__21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
                           const GGS_location & in_mLocation,
                           const GGS_string & in_initializerName,
                           const GGS__5B_semanticExpressionForGeneration_5D_ & in_mEffectiveParameterList,
-                          const GGS_bool & in_mHasCompilerArgument,
+                          const GGS_Bool & in_mHasCompilerArgument,
                           Compiler * inCompiler
                           COMMA_LOCATION_ARGS) {
   cPtr_initializerCallForGeneration * object = nullptr ;
@@ -453,7 +453,7 @@ initializerCallForGeneration_init_21__21__21__21__21_ (const GGS_unifiedTypeMapE
                                                        const GGS_location & in_mLocation,
                                                        const GGS_string & in_initializerName,
                                                        const GGS__5B_semanticExpressionForGeneration_5D_ & in_mEffectiveParameterList,
-                                                       const GGS_bool & in_mHasCompilerArgument,
+                                                       const GGS_Bool & in_mHasCompilerArgument,
                                                        Compiler * /* inCompiler */) {
   mProperty_mResultType = in_mResultType ;
   mProperty_mLocation = in_mLocation ;
@@ -494,9 +494,9 @@ GGS__5B_semanticExpressionForGeneration_5D_ GGS_initializerCallForGeneration::re
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_initializerCallForGeneration::readProperty_mHasCompilerArgument (void) const {
+GGS_Bool GGS_initializerCallForGeneration::readProperty_mHasCompilerArgument (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_bool () ;
+    return GGS_Bool () ;
   }else{
     cPtr_initializerCallForGeneration * p = (cPtr_initializerCallForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_initializerCallForGeneration) ;
@@ -521,7 +521,7 @@ cPtr_initializerCallForGeneration::cPtr_initializerCallForGeneration (const GGS_
                                                                       const GGS_location & in_mLocation,
                                                                       const GGS_string & in_initializerName,
                                                                       const GGS__5B_semanticExpressionForGeneration_5D_ & in_mEffectiveParameterList,
-                                                                      const GGS_bool & in_mHasCompilerArgument,
+                                                                      const GGS_Bool & in_mHasCompilerArgument,
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) :
 cPtr_semanticExpressionForGeneration (in_mResultType, in_mLocation, inCompiler COMMA_THERE),
@@ -1752,10 +1752,10 @@ AbstractStrongPtrClass * cPtr_falseExpressionForGeneration::duplicate (Compiler 
 //   Extension func @semanticExpressionForGeneration.isTrueExpression
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool cPtr_semanticExpressionForGeneration::getter_isTrueExpression (Compiler */* inCompiler */
+GGS_Bool cPtr_semanticExpressionForGeneration::getter_isTrueExpression (Compiler */* inCompiler */
                                                                         COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ; // Returned variable
-  result = GGS_bool (false) ;
+  GGS_Bool result ; // Returned variable
+  result = GGS_Bool (false) ;
 //---
   return result ;
 }
@@ -1764,10 +1764,10 @@ GGS_bool cPtr_semanticExpressionForGeneration::getter_isTrueExpression (Compiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool callExtensionGetter_isTrueExpression (const cPtr_semanticExpressionForGeneration * inObject,
+GGS_Bool callExtensionGetter_isTrueExpression (const cPtr_semanticExpressionForGeneration * inObject,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (nullptr != inObject) {
     result = inObject->getter_isTrueExpression (inCompiler COMMA_THERE) ;
   }
@@ -3611,8 +3611,8 @@ static const char * gEnumNameArrayFor_binaryOperator [15] = {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_binaryOperator::is (const Enumeration inTestedValue) const {
-  return GGS_bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
+GGS_Bool GGS_binaryOperator::is (const Enumeration inTestedValue) const {
+  return GGS_Bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
 } 
 
 //--------------------------------------------------------------------------------------------------
@@ -5619,8 +5619,8 @@ static const char * gEnumNameArrayFor_comparison [9] = {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_comparison::is (const Enumeration inTestedValue) const {
-  return GGS_bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
+GGS_Bool GGS_comparison::is (const Enumeration inTestedValue) const {
+  return GGS_Bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
 } 
 
 //--------------------------------------------------------------------------------------------------
@@ -7396,7 +7396,7 @@ init_21__21__21__21__21__21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResult
                                       const GGS__5B_string_5D_ & in_mFieldList,
                                       const GGS_string & in_mGetterName,
                                       const GGS__5B_semanticExpressionForGeneration_5D_ & in_mActualArgumentList,
-                                      const GGS_bool & in_mHasCompilerArgument,
+                                      const GGS_Bool & in_mHasCompilerArgument,
                                       Compiler * inCompiler
                                       COMMA_LOCATION_ARGS) {
   cPtr_getterCallExpressionForGeneration * object = nullptr ;
@@ -7417,7 +7417,7 @@ getterCallExpressionForGeneration_init_21__21__21__21__21__21__21__21_ (const GG
                                                                         const GGS__5B_string_5D_ & in_mFieldList,
                                                                         const GGS_string & in_mGetterName,
                                                                         const GGS__5B_semanticExpressionForGeneration_5D_ & in_mActualArgumentList,
-                                                                        const GGS_bool & in_mHasCompilerArgument,
+                                                                        const GGS_Bool & in_mHasCompilerArgument,
                                                                         Compiler * /* inCompiler */) {
   mProperty_mResultType = in_mResultType ;
   mProperty_mLocation = in_mLocation ;
@@ -7497,9 +7497,9 @@ GGS__5B_semanticExpressionForGeneration_5D_ GGS_getterCallExpressionForGeneratio
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_getterCallExpressionForGeneration::readProperty_mHasCompilerArgument (void) const {
+GGS_Bool GGS_getterCallExpressionForGeneration::readProperty_mHasCompilerArgument (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_bool () ;
+    return GGS_Bool () ;
   }else{
     cPtr_getterCallExpressionForGeneration * p = (cPtr_getterCallExpressionForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_getterCallExpressionForGeneration) ;
@@ -7530,7 +7530,7 @@ cPtr_getterCallExpressionForGeneration::cPtr_getterCallExpressionForGeneration (
                                                                                 const GGS__5B_string_5D_ & in_mFieldList,
                                                                                 const GGS_string & in_mGetterName,
                                                                                 const GGS__5B_semanticExpressionForGeneration_5D_ & in_mActualArgumentList,
-                                                                                const GGS_bool & in_mHasCompilerArgument,
+                                                                                const GGS_Bool & in_mHasCompilerArgument,
                                                                                 Compiler * inCompiler
                                                                                 COMMA_LOCATION_ARGS) :
 cPtr_semanticExpressionForGeneration (in_mResultType, in_mLocation, inCompiler COMMA_THERE),
@@ -7587,12 +7587,12 @@ GGS_semanticDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_externFunctionDeclarationAST GGS_externFunctionDeclarationAST::
-init_21_isPredefined_21__21__21__21_usefullFunc_21_isPrivate (const GGS_bool & in_isPredefined,
+init_21_isPredefined_21__21__21__21_usefullFunc_21_isPrivate (const GGS_Bool & in_isPredefined,
                                                               const GGS_lstring & in_mFunctionName,
                                                               const GGS__5B_formalInputParameterAST_5D_ & in_mFormalArgumentList,
                                                               const GGS_lstring & in_mResultTypeName,
-                                                              const GGS_bool & in_usefullFunc,
-                                                              const GGS_bool & in_isPrivate,
+                                                              const GGS_Bool & in_usefullFunc,
+                                                              const GGS_Bool & in_isPrivate,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) {
   cPtr_externFunctionDeclarationAST * object = nullptr ;
@@ -7606,12 +7606,12 @@ init_21_isPredefined_21__21__21__21_usefullFunc_21_isPrivate (const GGS_bool & i
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_externFunctionDeclarationAST::
-externFunctionDeclarationAST_init_21_isPredefined_21__21__21__21_usefullFunc_21_isPrivate (const GGS_bool & in_isPredefined,
+externFunctionDeclarationAST_init_21_isPredefined_21__21__21__21_usefullFunc_21_isPrivate (const GGS_Bool & in_isPredefined,
                                                                                            const GGS_lstring & in_mFunctionName,
                                                                                            const GGS__5B_formalInputParameterAST_5D_ & in_mFormalArgumentList,
                                                                                            const GGS_lstring & in_mResultTypeName,
-                                                                                           const GGS_bool & in_usefullFunc,
-                                                                                           const GGS_bool & in_isPrivate,
+                                                                                           const GGS_Bool & in_usefullFunc,
+                                                                                           const GGS_Bool & in_isPrivate,
                                                                                            Compiler * /* inCompiler */) {
   mProperty_isPredefined = in_isPredefined ;
   mProperty_mFunctionName = in_mFunctionName ;
@@ -7665,9 +7665,9 @@ GGS_lstring GGS_externFunctionDeclarationAST::readProperty_mResultTypeName (void
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_externFunctionDeclarationAST::readProperty_usefullFunc (void) const {
+GGS_Bool GGS_externFunctionDeclarationAST::readProperty_usefullFunc (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_bool () ;
+    return GGS_Bool () ;
   }else{
     cPtr_externFunctionDeclarationAST * p = (cPtr_externFunctionDeclarationAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_externFunctionDeclarationAST) ;
@@ -7677,9 +7677,9 @@ GGS_bool GGS_externFunctionDeclarationAST::readProperty_usefullFunc (void) const
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_externFunctionDeclarationAST::readProperty_isPrivate (void) const {
+GGS_Bool GGS_externFunctionDeclarationAST::readProperty_isPrivate (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_bool () ;
+    return GGS_Bool () ;
   }else{
     cPtr_externFunctionDeclarationAST * p = (cPtr_externFunctionDeclarationAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_externFunctionDeclarationAST) ;
@@ -7702,12 +7702,12 @@ mProperty_isPrivate () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_externFunctionDeclarationAST::cPtr_externFunctionDeclarationAST (const GGS_bool & in_isPredefined,
+cPtr_externFunctionDeclarationAST::cPtr_externFunctionDeclarationAST (const GGS_Bool & in_isPredefined,
                                                                       const GGS_lstring & in_mFunctionName,
                                                                       const GGS__5B_formalInputParameterAST_5D_ & in_mFormalArgumentList,
                                                                       const GGS_lstring & in_mResultTypeName,
-                                                                      const GGS_bool & in_usefullFunc,
-                                                                      const GGS_bool & in_isPrivate,
+                                                                      const GGS_Bool & in_usefullFunc,
+                                                                      const GGS_Bool & in_isPrivate,
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) :
 cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE),
@@ -7762,7 +7762,7 @@ GGS_semanticDeclarationWithHeaderForGeneration () {
 
 GGS_functionPrototypeDeclarationForGeneration GGS_functionPrototypeDeclarationForGeneration::
 init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21_ (const GGS_string & in_infoMessage,
-                                                                                const GGS_bool & in_generateHeader,
+                                                                                const GGS_Bool & in_generateHeader,
                                                                                 const GGS_string & in_implementationCppFileName,
                                                                                 const GGS_string & in_mFunctionName,
                                                                                 const GGS__5B_formalInputParameterForGeneration_5D_ & in_mFormalArgumentList,
@@ -7781,7 +7781,7 @@ init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21_ (
 
 void cPtr_functionPrototypeDeclarationForGeneration::
 functionPrototypeDeclarationForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21_ (const GGS_string & in_infoMessage,
-                                                                                                                          const GGS_bool & in_generateHeader,
+                                                                                                                          const GGS_Bool & in_generateHeader,
                                                                                                                           const GGS_string & in_implementationCppFileName,
                                                                                                                           const GGS_string & in_mFunctionName,
                                                                                                                           const GGS__5B_formalInputParameterForGeneration_5D_ & in_mFormalArgumentList,
@@ -7851,7 +7851,7 @@ mProperty_mReturnType () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_functionPrototypeDeclarationForGeneration::cPtr_functionPrototypeDeclarationForGeneration (const GGS_string & in_infoMessage,
-                                                                                                const GGS_bool & in_generateHeader,
+                                                                                                const GGS_Bool & in_generateHeader,
                                                                                                 const GGS_string & in_implementationCppFileName,
                                                                                                 const GGS_string & in_mFunctionName,
                                                                                                 const GGS__5B_formalInputParameterForGeneration_5D_ & in_mFormalArgumentList,
@@ -7907,7 +7907,7 @@ GGS_semanticDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_overridingExtensionGetterAST GGS_overridingExtensionGetterAST::
-init_21_isPredefined_21__21__21__21__21__21_ (const GGS_bool & in_isPredefined,
+init_21_isPredefined_21__21__21__21__21__21_ (const GGS_Bool & in_isPredefined,
                                               const GGS_lstring & in_mTypeName,
                                               const GGS_lstring & in_mOverridingExtensionGetterName,
                                               const GGS__5B_formalInputParameterAST_5D_ & in_mOverridingExtensionGetterFormalInputParameterList,
@@ -7927,7 +7927,7 @@ init_21_isPredefined_21__21__21__21__21__21_ (const GGS_bool & in_isPredefined,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_overridingExtensionGetterAST::
-overridingExtensionGetterAST_init_21_isPredefined_21__21__21__21__21__21_ (const GGS_bool & in_isPredefined,
+overridingExtensionGetterAST_init_21_isPredefined_21__21__21__21__21__21_ (const GGS_Bool & in_isPredefined,
                                                                            const GGS_lstring & in_mTypeName,
                                                                            const GGS_lstring & in_mOverridingExtensionGetterName,
                                                                            const GGS__5B_formalInputParameterAST_5D_ & in_mOverridingExtensionGetterFormalInputParameterList,
@@ -8038,7 +8038,7 @@ mProperty_mEndOfReaderLocation () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_overridingExtensionGetterAST::cPtr_overridingExtensionGetterAST (const GGS_bool & in_isPredefined,
+cPtr_overridingExtensionGetterAST::cPtr_overridingExtensionGetterAST (const GGS_Bool & in_isPredefined,
                                                                       const GGS_lstring & in_mTypeName,
                                                                       const GGS_lstring & in_mOverridingExtensionGetterName,
                                                                       const GGS__5B_formalInputParameterAST_5D_ & in_mOverridingExtensionGetterFormalInputParameterList,
@@ -8101,7 +8101,7 @@ GGS_semanticDeclarationWithHeaderForGeneration () {
 
 GGS_overrideExtensionGetterForGeneration GGS_overrideExtensionGetterForGeneration::
 init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21__21__21_ (const GGS_string & in_infoMessage,
-                                                                                                    const GGS_bool & in_generateHeader,
+                                                                                                    const GGS_Bool & in_generateHeader,
                                                                                                     const GGS_string & in_implementationCppFileName,
                                                                                                     const GGS_unifiedTypeMapEntry & in_mReceiverType,
                                                                                                     const GGS_string & in_mBaseTypeName,
@@ -8125,7 +8125,7 @@ init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__2
 
 void cPtr_overrideExtensionGetterForGeneration::
 overrideExtensionGetterForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21__21__21_ (const GGS_string & in_infoMessage,
-                                                                                                                                         const GGS_bool & in_generateHeader,
+                                                                                                                                         const GGS_Bool & in_generateHeader,
                                                                                                                                          const GGS_string & in_implementationCppFileName,
                                                                                                                                          const GGS_unifiedTypeMapEntry & in_mReceiverType,
                                                                                                                                          const GGS_string & in_mBaseTypeName,
@@ -8270,7 +8270,7 @@ mProperty_mSemanticInstructionListForGeneration () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_overrideExtensionGetterForGeneration::cPtr_overrideExtensionGetterForGeneration (const GGS_string & in_infoMessage,
-                                                                                      const GGS_bool & in_generateHeader,
+                                                                                      const GGS_Bool & in_generateHeader,
                                                                                       const GGS_string & in_implementationCppFileName,
                                                                                       const GGS_unifiedTypeMapEntry & in_mReceiverType,
                                                                                       const GGS_string & in_mBaseTypeName,
@@ -8341,13 +8341,13 @@ GGS_semanticDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_globalConstantDeclarationAST GGS_globalConstantDeclarationAST::
-init_21_isPredefined_21__21__21__21__21_isPrivate_21_ (const GGS_bool & in_isPredefined,
+init_21_isPredefined_21__21__21__21__21_isPrivate_21_ (const GGS_Bool & in_isPredefined,
                                                        const GGS_lstring & in_mGlobalConstanteName,
                                                        const GGS_lstring & in_mResultTypeName,
                                                        const GGS__5B_semanticInstructionAST_5D_ & in_mFunctionInstructionList,
                                                        const GGS_location & in_mEndOfFunctionInstructionList,
-                                                       const GGS_bool & in_isPrivate,
-                                                       const GGS_bool & in_mIsUsefull,
+                                                       const GGS_Bool & in_isPrivate,
+                                                       const GGS_Bool & in_mIsUsefull,
                                                        Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) {
   cPtr_globalConstantDeclarationAST * object = nullptr ;
@@ -8361,13 +8361,13 @@ init_21_isPredefined_21__21__21__21__21_isPrivate_21_ (const GGS_bool & in_isPre
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_globalConstantDeclarationAST::
-globalConstantDeclarationAST_init_21_isPredefined_21__21__21__21__21_isPrivate_21_ (const GGS_bool & in_isPredefined,
+globalConstantDeclarationAST_init_21_isPredefined_21__21__21__21__21_isPrivate_21_ (const GGS_Bool & in_isPredefined,
                                                                                     const GGS_lstring & in_mGlobalConstanteName,
                                                                                     const GGS_lstring & in_mResultTypeName,
                                                                                     const GGS__5B_semanticInstructionAST_5D_ & in_mFunctionInstructionList,
                                                                                     const GGS_location & in_mEndOfFunctionInstructionList,
-                                                                                    const GGS_bool & in_isPrivate,
-                                                                                    const GGS_bool & in_mIsUsefull,
+                                                                                    const GGS_Bool & in_isPrivate,
+                                                                                    const GGS_Bool & in_mIsUsefull,
                                                                                     Compiler * /* inCompiler */) {
   mProperty_isPredefined = in_isPredefined ;
   mProperty_mGlobalConstanteName = in_mGlobalConstanteName ;
@@ -8434,9 +8434,9 @@ GGS_location GGS_globalConstantDeclarationAST::readProperty_mEndOfFunctionInstru
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_globalConstantDeclarationAST::readProperty_isPrivate (void) const {
+GGS_Bool GGS_globalConstantDeclarationAST::readProperty_isPrivate (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_bool () ;
+    return GGS_Bool () ;
   }else{
     cPtr_globalConstantDeclarationAST * p = (cPtr_globalConstantDeclarationAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_globalConstantDeclarationAST) ;
@@ -8446,9 +8446,9 @@ GGS_bool GGS_globalConstantDeclarationAST::readProperty_isPrivate (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_globalConstantDeclarationAST::readProperty_mIsUsefull (void) const {
+GGS_Bool GGS_globalConstantDeclarationAST::readProperty_mIsUsefull (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_bool () ;
+    return GGS_Bool () ;
   }else{
     cPtr_globalConstantDeclarationAST * p = (cPtr_globalConstantDeclarationAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_globalConstantDeclarationAST) ;
@@ -8472,13 +8472,13 @@ mProperty_mIsUsefull () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_globalConstantDeclarationAST::cPtr_globalConstantDeclarationAST (const GGS_bool & in_isPredefined,
+cPtr_globalConstantDeclarationAST::cPtr_globalConstantDeclarationAST (const GGS_Bool & in_isPredefined,
                                                                       const GGS_lstring & in_mGlobalConstanteName,
                                                                       const GGS_lstring & in_mResultTypeName,
                                                                       const GGS__5B_semanticInstructionAST_5D_ & in_mFunctionInstructionList,
                                                                       const GGS_location & in_mEndOfFunctionInstructionList,
-                                                                      const GGS_bool & in_isPrivate,
-                                                                      const GGS_bool & in_mIsUsefull,
+                                                                      const GGS_Bool & in_isPrivate,
+                                                                      const GGS_Bool & in_mIsUsefull,
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) :
 cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE),
@@ -8535,7 +8535,7 @@ GGS_semanticDeclarationWithHeaderForGeneration () {
 
 GGS_globalConstantDeclarationForGeneration GGS_globalConstantDeclarationForGeneration::
 init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21_ (const GGS_string & in_infoMessage,
-                                                                                    const GGS_bool & in_generateHeader,
+                                                                                    const GGS_Bool & in_generateHeader,
                                                                                     const GGS_string & in_implementationCppFileName,
                                                                                     const GGS_string & in_mFunctionName,
                                                                                     const GGS_unifiedTypeMapEntry & in_mReturnType,
@@ -8555,7 +8555,7 @@ init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__2
 
 void cPtr_globalConstantDeclarationForGeneration::
 globalConstantDeclarationForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21_ (const GGS_string & in_infoMessage,
-                                                                                                                           const GGS_bool & in_generateHeader,
+                                                                                                                           const GGS_Bool & in_generateHeader,
                                                                                                                            const GGS_string & in_implementationCppFileName,
                                                                                                                            const GGS_string & in_mFunctionName,
                                                                                                                            const GGS_unifiedTypeMapEntry & in_mReturnType,
@@ -8640,7 +8640,7 @@ mProperty_mFunctionInstructionList () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_globalConstantDeclarationForGeneration::cPtr_globalConstantDeclarationForGeneration (const GGS_string & in_infoMessage,
-                                                                                          const GGS_bool & in_generateHeader,
+                                                                                          const GGS_Bool & in_generateHeader,
                                                                                           const GGS_string & in_implementationCppFileName,
                                                                                           const GGS_string & in_mFunctionName,
                                                                                           const GGS_unifiedTypeMapEntry & in_mReturnType,
@@ -8699,7 +8699,7 @@ GGS_semanticDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_abstractExtensionMethodAST GGS_abstractExtensionMethodAST::
-init_21_isPredefined_21__21__21_ (const GGS_bool & in_isPredefined,
+init_21_isPredefined_21__21__21_ (const GGS_Bool & in_isPredefined,
                                   const GGS_lstring & in_mTypeName,
                                   const GGS_lstring & in_mAbstractExtensionMethodName,
                                   const GGS__5B_formalParameterAST_5D_ & in_mAbstractExtensionMethodFormalParameterList,
@@ -8716,7 +8716,7 @@ init_21_isPredefined_21__21__21_ (const GGS_bool & in_isPredefined,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_abstractExtensionMethodAST::
-abstractExtensionMethodAST_init_21_isPredefined_21__21__21_ (const GGS_bool & in_isPredefined,
+abstractExtensionMethodAST_init_21_isPredefined_21__21__21_ (const GGS_Bool & in_isPredefined,
                                                              const GGS_lstring & in_mTypeName,
                                                              const GGS_lstring & in_mAbstractExtensionMethodName,
                                                              const GGS__5B_formalParameterAST_5D_ & in_mAbstractExtensionMethodFormalParameterList,
@@ -8782,7 +8782,7 @@ mProperty_mAbstractExtensionMethodFormalParameterList () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_abstractExtensionMethodAST::cPtr_abstractExtensionMethodAST (const GGS_bool & in_isPredefined,
+cPtr_abstractExtensionMethodAST::cPtr_abstractExtensionMethodAST (const GGS_Bool & in_isPredefined,
                                                                   const GGS_lstring & in_mTypeName,
                                                                   const GGS_lstring & in_mAbstractExtensionMethodName,
                                                                   const GGS__5B_formalParameterAST_5D_ & in_mAbstractExtensionMethodFormalParameterList,
@@ -8836,7 +8836,7 @@ GGS_semanticDeclarationWithHeaderForGeneration () {
 
 GGS_abstractExtensionMethodForGeneration GGS_abstractExtensionMethodForGeneration::
 init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21_ (const GGS_string & in_infoMessage,
-                                                                                const GGS_bool & in_generateHeader,
+                                                                                const GGS_Bool & in_generateHeader,
                                                                                 const GGS_string & in_implementationCppFileName,
                                                                                 const GGS_unifiedTypeMapEntry & in_mReceiverType,
                                                                                 const GGS_string & in_mAbstractExtensionMethodName,
@@ -8855,7 +8855,7 @@ init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21_ (
 
 void cPtr_abstractExtensionMethodForGeneration::
 abstractExtensionMethodForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21_ (const GGS_string & in_infoMessage,
-                                                                                                                     const GGS_bool & in_generateHeader,
+                                                                                                                     const GGS_Bool & in_generateHeader,
                                                                                                                      const GGS_string & in_implementationCppFileName,
                                                                                                                      const GGS_unifiedTypeMapEntry & in_mReceiverType,
                                                                                                                      const GGS_string & in_mAbstractExtensionMethodName,
@@ -8925,7 +8925,7 @@ mProperty_mAbstractExtensionMethodFormalParameterList () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_abstractExtensionMethodForGeneration::cPtr_abstractExtensionMethodForGeneration (const GGS_string & in_infoMessage,
-                                                                                      const GGS_bool & in_generateHeader,
+                                                                                      const GGS_Bool & in_generateHeader,
                                                                                       const GGS_string & in_implementationCppFileName,
                                                                                       const GGS_unifiedTypeMapEntry & in_mReceiverType,
                                                                                       const GGS_string & in_mAbstractExtensionMethodName,
@@ -8981,7 +8981,7 @@ GGS_semanticDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_overridingAbstractExtensionMethodAST GGS_overridingAbstractExtensionMethodAST::
-init_21_isPredefined_21__21__21_ (const GGS_bool & in_isPredefined,
+init_21_isPredefined_21__21__21_ (const GGS_Bool & in_isPredefined,
                                   const GGS_lstring & in_mTypeName,
                                   const GGS_lstring & in_mOverridingExtensionMethodName,
                                   const GGS__5B_formalParameterAST_5D_ & in_mOverridingExtensionMethodFormalParameterList,
@@ -8998,7 +8998,7 @@ init_21_isPredefined_21__21__21_ (const GGS_bool & in_isPredefined,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_overridingAbstractExtensionMethodAST::
-overridingAbstractExtensionMethodAST_init_21_isPredefined_21__21__21_ (const GGS_bool & in_isPredefined,
+overridingAbstractExtensionMethodAST_init_21_isPredefined_21__21__21_ (const GGS_Bool & in_isPredefined,
                                                                        const GGS_lstring & in_mTypeName,
                                                                        const GGS_lstring & in_mOverridingExtensionMethodName,
                                                                        const GGS__5B_formalParameterAST_5D_ & in_mOverridingExtensionMethodFormalParameterList,
@@ -9064,7 +9064,7 @@ mProperty_mOverridingExtensionMethodFormalParameterList () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_overridingAbstractExtensionMethodAST::cPtr_overridingAbstractExtensionMethodAST (const GGS_bool & in_isPredefined,
+cPtr_overridingAbstractExtensionMethodAST::cPtr_overridingAbstractExtensionMethodAST (const GGS_Bool & in_isPredefined,
                                                                                       const GGS_lstring & in_mTypeName,
                                                                                       const GGS_lstring & in_mOverridingExtensionMethodName,
                                                                                       const GGS__5B_formalParameterAST_5D_ & in_mOverridingExtensionMethodFormalParameterList,
@@ -9117,7 +9117,7 @@ GGS_semanticDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_extensionSetterAST GGS_extensionSetterAST::
-init_21_isPredefined_21__21__21__21__21_ (const GGS_bool & in_isPredefined,
+init_21_isPredefined_21__21__21__21__21_ (const GGS_Bool & in_isPredefined,
                                           const GGS_lstring & in_mTypeName,
                                           const GGS_lstring & in_mExtensionSetterName,
                                           const GGS__5B_formalParameterAST_5D_ & in_mExtensionSetterFormalParameterList,
@@ -9136,7 +9136,7 @@ init_21_isPredefined_21__21__21__21__21_ (const GGS_bool & in_isPredefined,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_extensionSetterAST::
-extensionSetterAST_init_21_isPredefined_21__21__21__21__21_ (const GGS_bool & in_isPredefined,
+extensionSetterAST_init_21_isPredefined_21__21__21__21__21_ (const GGS_Bool & in_isPredefined,
                                                              const GGS_lstring & in_mTypeName,
                                                              const GGS_lstring & in_mExtensionSetterName,
                                                              const GGS__5B_formalParameterAST_5D_ & in_mExtensionSetterFormalParameterList,
@@ -9232,7 +9232,7 @@ mProperty_mEndOfSetterDeclarationLocation () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_extensionSetterAST::cPtr_extensionSetterAST (const GGS_bool & in_isPredefined,
+cPtr_extensionSetterAST::cPtr_extensionSetterAST (const GGS_Bool & in_isPredefined,
                                                   const GGS_lstring & in_mTypeName,
                                                   const GGS_lstring & in_mExtensionSetterName,
                                                   const GGS__5B_formalParameterAST_5D_ & in_mExtensionSetterFormalParameterList,
@@ -9292,7 +9292,7 @@ GGS_semanticDeclarationWithHeaderForGeneration () {
 
 GGS_extensionSetterForGeneration GGS_extensionSetterForGeneration::
 init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21_ (const GGS_string & in_infoMessage,
-                                                                                        const GGS_bool & in_generateHeader,
+                                                                                        const GGS_Bool & in_generateHeader,
                                                                                         const GGS_string & in_implementationCppFileName,
                                                                                         const GGS_unifiedTypeMapEntry & in_mReceiverType,
                                                                                         const GGS_string & in_mExtensionSetterName,
@@ -9313,7 +9313,7 @@ init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__2
 
 void cPtr_extensionSetterForGeneration::
 extensionSetterForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21_ (const GGS_string & in_infoMessage,
-                                                                                                                     const GGS_bool & in_generateHeader,
+                                                                                                                     const GGS_Bool & in_generateHeader,
                                                                                                                      const GGS_string & in_implementationCppFileName,
                                                                                                                      const GGS_unifiedTypeMapEntry & in_mReceiverType,
                                                                                                                      const GGS_string & in_mExtensionSetterName,
@@ -9413,7 +9413,7 @@ mProperty_mSemanticInstructionListForGeneration () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_extensionSetterForGeneration::cPtr_extensionSetterForGeneration (const GGS_string & in_infoMessage,
-                                                                      const GGS_bool & in_generateHeader,
+                                                                      const GGS_Bool & in_generateHeader,
                                                                       const GGS_string & in_implementationCppFileName,
                                                                       const GGS_unifiedTypeMapEntry & in_mReceiverType,
                                                                       const GGS_string & in_mExtensionSetterName,
@@ -9475,11 +9475,11 @@ GGS_semanticDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_externProcedureDeclarationAST GGS_externProcedureDeclarationAST::
-init_21_isPredefined_21_isFilePrivate_21__21__21_usefullProcedure (const GGS_bool & in_isPredefined,
-                                                                   const GGS_bool & in_isFilePrivate,
+init_21_isPredefined_21_isFilePrivate_21__21__21_usefullProcedure (const GGS_Bool & in_isPredefined,
+                                                                   const GGS_Bool & in_isFilePrivate,
                                                                    const GGS_lstring & in_mRoutineName,
                                                                    const GGS__5B_formalParameterAST_5D_ & in_mFormalArgumentListAST,
-                                                                   const GGS_bool & in_usefullProcedure,
+                                                                   const GGS_Bool & in_usefullProcedure,
                                                                    Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) {
   cPtr_externProcedureDeclarationAST * object = nullptr ;
@@ -9493,11 +9493,11 @@ init_21_isPredefined_21_isFilePrivate_21__21__21_usefullProcedure (const GGS_boo
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_externProcedureDeclarationAST::
-externProcedureDeclarationAST_init_21_isPredefined_21_isFilePrivate_21__21__21_usefullProcedure (const GGS_bool & in_isPredefined,
-                                                                                                 const GGS_bool & in_isFilePrivate,
+externProcedureDeclarationAST_init_21_isPredefined_21_isFilePrivate_21__21__21_usefullProcedure (const GGS_Bool & in_isPredefined,
+                                                                                                 const GGS_Bool & in_isFilePrivate,
                                                                                                  const GGS_lstring & in_mRoutineName,
                                                                                                  const GGS__5B_formalParameterAST_5D_ & in_mFormalArgumentListAST,
-                                                                                                 const GGS_bool & in_usefullProcedure,
+                                                                                                 const GGS_Bool & in_usefullProcedure,
                                                                                                  Compiler * /* inCompiler */) {
   mProperty_isPredefined = in_isPredefined ;
   mProperty_isFilePrivate = in_isFilePrivate ;
@@ -9514,9 +9514,9 @@ GGS_semanticDeclarationAST (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_externProcedureDeclarationAST::readProperty_isFilePrivate (void) const {
+GGS_Bool GGS_externProcedureDeclarationAST::readProperty_isFilePrivate (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_bool () ;
+    return GGS_Bool () ;
   }else{
     cPtr_externProcedureDeclarationAST * p = (cPtr_externProcedureDeclarationAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_externProcedureDeclarationAST) ;
@@ -9550,9 +9550,9 @@ GGS__5B_formalParameterAST_5D_ GGS_externProcedureDeclarationAST::readProperty_m
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_externProcedureDeclarationAST::readProperty_usefullProcedure (void) const {
+GGS_Bool GGS_externProcedureDeclarationAST::readProperty_usefullProcedure (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_bool () ;
+    return GGS_Bool () ;
   }else{
     cPtr_externProcedureDeclarationAST * p = (cPtr_externProcedureDeclarationAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_externProcedureDeclarationAST) ;
@@ -9574,11 +9574,11 @@ mProperty_usefullProcedure () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_externProcedureDeclarationAST::cPtr_externProcedureDeclarationAST (const GGS_bool & in_isPredefined,
-                                                                        const GGS_bool & in_isFilePrivate,
+cPtr_externProcedureDeclarationAST::cPtr_externProcedureDeclarationAST (const GGS_Bool & in_isPredefined,
+                                                                        const GGS_Bool & in_isFilePrivate,
                                                                         const GGS_lstring & in_mRoutineName,
                                                                         const GGS__5B_formalParameterAST_5D_ & in_mFormalArgumentListAST,
-                                                                        const GGS_bool & in_usefullProcedure,
+                                                                        const GGS_Bool & in_usefullProcedure,
                                                                         Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) :
 cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE),
@@ -9631,7 +9631,7 @@ GGS_semanticDeclarationWithHeaderForGeneration () {
 
 GGS_routinePrototypeDeclarationForGeneration GGS_routinePrototypeDeclarationForGeneration::
 init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21_routineMangledName_21_ (const GGS_string & in_infoMessage,
-                                                                                              const GGS_bool & in_generateHeader,
+                                                                                              const GGS_Bool & in_generateHeader,
                                                                                               const GGS_string & in_implementationCppFileName,
                                                                                               const GGS_string & in_routineMangledName,
                                                                                               const GGS__5B_formalParameterForGeneration_5D_ & in_mFormalArgumentList,
@@ -9649,7 +9649,7 @@ init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21_routineMan
 
 void cPtr_routinePrototypeDeclarationForGeneration::
 routinePrototypeDeclarationForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21_routineMangledName_21_ (const GGS_string & in_infoMessage,
-                                                                                                                                       const GGS_bool & in_generateHeader,
+                                                                                                                                       const GGS_Bool & in_generateHeader,
                                                                                                                                        const GGS_string & in_implementationCppFileName,
                                                                                                                                        const GGS_string & in_routineMangledName,
                                                                                                                                        const GGS__5B_formalParameterForGeneration_5D_ & in_mFormalArgumentList,
@@ -9704,7 +9704,7 @@ mProperty_mFormalArgumentList () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_routinePrototypeDeclarationForGeneration::cPtr_routinePrototypeDeclarationForGeneration (const GGS_string & in_infoMessage,
-                                                                                              const GGS_bool & in_generateHeader,
+                                                                                              const GGS_Bool & in_generateHeader,
                                                                                               const GGS_string & in_implementationCppFileName,
                                                                                               const GGS_string & in_routineMangledName,
                                                                                               const GGS__5B_formalParameterForGeneration_5D_ & in_mFormalArgumentList,
@@ -9757,12 +9757,12 @@ GGS_externFunctionDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_functionDeclarationAST GGS_functionDeclarationAST::
-init_21_isPredefined_21__21__21__21_usefullFunc_21_isPrivate_21__21_ (const GGS_bool & in_isPredefined,
+init_21_isPredefined_21__21__21__21_usefullFunc_21_isPrivate_21__21_ (const GGS_Bool & in_isPredefined,
                                                                       const GGS_lstring & in_mFunctionName,
                                                                       const GGS__5B_formalInputParameterAST_5D_ & in_mFormalArgumentList,
                                                                       const GGS_lstring & in_mResultTypeName,
-                                                                      const GGS_bool & in_usefullFunc,
-                                                                      const GGS_bool & in_isPrivate,
+                                                                      const GGS_Bool & in_usefullFunc,
+                                                                      const GGS_Bool & in_isPrivate,
                                                                       const GGS__5B_semanticInstructionAST_5D_ & in_mFunctionInstructionList,
                                                                       const GGS_location & in_mEndOfFunctionInstructionList,
                                                                       Compiler * inCompiler
@@ -9778,12 +9778,12 @@ init_21_isPredefined_21__21__21__21_usefullFunc_21_isPrivate_21__21_ (const GGS_
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_functionDeclarationAST::
-functionDeclarationAST_init_21_isPredefined_21__21__21__21_usefullFunc_21_isPrivate_21__21_ (const GGS_bool & in_isPredefined,
+functionDeclarationAST_init_21_isPredefined_21__21__21__21_usefullFunc_21_isPrivate_21__21_ (const GGS_Bool & in_isPredefined,
                                                                                              const GGS_lstring & in_mFunctionName,
                                                                                              const GGS__5B_formalInputParameterAST_5D_ & in_mFormalArgumentList,
                                                                                              const GGS_lstring & in_mResultTypeName,
-                                                                                             const GGS_bool & in_usefullFunc,
-                                                                                             const GGS_bool & in_isPrivate,
+                                                                                             const GGS_Bool & in_usefullFunc,
+                                                                                             const GGS_Bool & in_isPrivate,
                                                                                              const GGS__5B_semanticInstructionAST_5D_ & in_mFunctionInstructionList,
                                                                                              const GGS_location & in_mEndOfFunctionInstructionList,
                                                                                              Compiler * /* inCompiler */) {
@@ -9839,12 +9839,12 @@ mProperty_mEndOfFunctionInstructionList () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_functionDeclarationAST::cPtr_functionDeclarationAST (const GGS_bool & in_isPredefined,
+cPtr_functionDeclarationAST::cPtr_functionDeclarationAST (const GGS_Bool & in_isPredefined,
                                                           const GGS_lstring & in_mFunctionName,
                                                           const GGS__5B_formalInputParameterAST_5D_ & in_mFormalArgumentList,
                                                           const GGS_lstring & in_mResultTypeName,
-                                                          const GGS_bool & in_usefullFunc,
-                                                          const GGS_bool & in_isPrivate,
+                                                          const GGS_Bool & in_usefullFunc,
+                                                          const GGS_Bool & in_isPrivate,
                                                           const GGS__5B_semanticInstructionAST_5D_ & in_mFunctionInstructionList,
                                                           const GGS_location & in_mEndOfFunctionInstructionList,
                                                           Compiler * inCompiler
@@ -9900,7 +9900,7 @@ GGS_functionPrototypeDeclarationForGeneration () {
 
 GGS_functionImplementationForGeneration GGS_functionImplementationForGeneration::
 init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21_ (const GGS_string & in_infoMessage,
-                                                                                        const GGS_bool & in_generateHeader,
+                                                                                        const GGS_Bool & in_generateHeader,
                                                                                         const GGS_string & in_implementationCppFileName,
                                                                                         const GGS_string & in_mFunctionName,
                                                                                         const GGS__5B_formalInputParameterForGeneration_5D_ & in_mFormalArgumentList,
@@ -9921,7 +9921,7 @@ init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__2
 
 void cPtr_functionImplementationForGeneration::
 functionImplementationForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21_ (const GGS_string & in_infoMessage,
-                                                                                                                            const GGS_bool & in_generateHeader,
+                                                                                                                            const GGS_Bool & in_generateHeader,
                                                                                                                             const GGS_string & in_implementationCppFileName,
                                                                                                                             const GGS_string & in_mFunctionName,
                                                                                                                             const GGS__5B_formalInputParameterForGeneration_5D_ & in_mFormalArgumentList,
@@ -9982,7 +9982,7 @@ mProperty_mFunctionInstructionList () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_functionImplementationForGeneration::cPtr_functionImplementationForGeneration (const GGS_string & in_infoMessage,
-                                                                                    const GGS_bool & in_generateHeader,
+                                                                                    const GGS_Bool & in_generateHeader,
                                                                                     const GGS_string & in_implementationCppFileName,
                                                                                     const GGS_string & in_mFunctionName,
                                                                                     const GGS__5B_formalInputParameterForGeneration_5D_ & in_mFormalArgumentList,
@@ -10041,7 +10041,7 @@ GGS_semanticDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_initializerAST GGS_initializerAST::
-init_21_isPredefined_21__21__21__21_ (const GGS_bool & in_isPredefined,
+init_21_isPredefined_21__21__21__21_ (const GGS_Bool & in_isPredefined,
                                       const GGS_lstring & in_mTypeName,
                                       const GGS__5B_formalInputParameterAST_5D_ & in_mFormalParameterList,
                                       const GGS__5B_semanticInstructionAST_5D_ & in_mInstructionList,
@@ -10059,7 +10059,7 @@ init_21_isPredefined_21__21__21__21_ (const GGS_bool & in_isPredefined,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_initializerAST::
-initializerAST_init_21_isPredefined_21__21__21__21_ (const GGS_bool & in_isPredefined,
+initializerAST_init_21_isPredefined_21__21__21__21_ (const GGS_Bool & in_isPredefined,
                                                      const GGS_lstring & in_mTypeName,
                                                      const GGS__5B_formalInputParameterAST_5D_ & in_mFormalParameterList,
                                                      const GGS__5B_semanticInstructionAST_5D_ & in_mInstructionList,
@@ -10140,7 +10140,7 @@ mProperty_mEndOfInitializerLocation () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_initializerAST::cPtr_initializerAST (const GGS_bool & in_isPredefined,
+cPtr_initializerAST::cPtr_initializerAST (const GGS_Bool & in_isPredefined,
                                           const GGS_lstring & in_mTypeName,
                                           const GGS__5B_formalInputParameterAST_5D_ & in_mFormalParameterList,
                                           const GGS__5B_semanticInstructionAST_5D_ & in_mInstructionList,
@@ -10197,7 +10197,7 @@ GGS_semanticDeclarationWithHeaderForGeneration () {
 
 GGS_extensionInitializerForGeneration GGS_extensionInitializerForGeneration::
 init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21_ (const GGS_string & in_infoMessage,
-                                                                                        const GGS_bool & in_generateHeader,
+                                                                                        const GGS_Bool & in_generateHeader,
                                                                                         const GGS_string & in_implementationCppFileName,
                                                                                         const GGS_unifiedTypeMapEntry & in_mReceiverType,
                                                                                         const GGS_string & in_initializerName,
@@ -10218,7 +10218,7 @@ init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__2
 
 void cPtr_extensionInitializerForGeneration::
 extensionInitializerForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21_ (const GGS_string & in_infoMessage,
-                                                                                                                          const GGS_bool & in_generateHeader,
+                                                                                                                          const GGS_Bool & in_generateHeader,
                                                                                                                           const GGS_string & in_implementationCppFileName,
                                                                                                                           const GGS_unifiedTypeMapEntry & in_mReceiverType,
                                                                                                                           const GGS_string & in_initializerName,
@@ -10318,7 +10318,7 @@ mProperty_semanticInstructionListForGeneration () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_extensionInitializerForGeneration::cPtr_extensionInitializerForGeneration (const GGS_string & in_infoMessage,
-                                                                                const GGS_bool & in_generateHeader,
+                                                                                const GGS_Bool & in_generateHeader,
                                                                                 const GGS_string & in_implementationCppFileName,
                                                                                 const GGS_unifiedTypeMapEntry & in_mReceiverType,
                                                                                 const GGS_string & in_initializerName,
@@ -10380,7 +10380,7 @@ GGS_semanticDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_extensionGetterAST GGS_extensionGetterAST::
-init_21_isPredefined_21__21__21__21__21__21_ (const GGS_bool & in_isPredefined,
+init_21_isPredefined_21__21__21__21__21__21_ (const GGS_Bool & in_isPredefined,
                                               const GGS_lstring & in_mTypeName,
                                               const GGS_lstring & in_mExtensionGetterName,
                                               const GGS__5B_formalInputParameterAST_5D_ & in_mExtensionGetterFormalInputParameterList,
@@ -10400,7 +10400,7 @@ init_21_isPredefined_21__21__21__21__21__21_ (const GGS_bool & in_isPredefined,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_extensionGetterAST::
-extensionGetterAST_init_21_isPredefined_21__21__21__21__21__21_ (const GGS_bool & in_isPredefined,
+extensionGetterAST_init_21_isPredefined_21__21__21__21__21__21_ (const GGS_Bool & in_isPredefined,
                                                                  const GGS_lstring & in_mTypeName,
                                                                  const GGS_lstring & in_mExtensionGetterName,
                                                                  const GGS__5B_formalInputParameterAST_5D_ & in_mExtensionGetterFormalInputParameterList,
@@ -10511,7 +10511,7 @@ mProperty_mEndOfReaderLocation () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_extensionGetterAST::cPtr_extensionGetterAST (const GGS_bool & in_isPredefined,
+cPtr_extensionGetterAST::cPtr_extensionGetterAST (const GGS_Bool & in_isPredefined,
                                                   const GGS_lstring & in_mTypeName,
                                                   const GGS_lstring & in_mExtensionGetterName,
                                                   const GGS__5B_formalInputParameterAST_5D_ & in_mExtensionGetterFormalInputParameterList,
@@ -10574,11 +10574,11 @@ GGS_semanticDeclarationWithHeaderForGeneration () {
 
 GGS_extensionGetterForGeneration GGS_extensionGetterForGeneration::
 init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21__21__21_ (const GGS_string & in_infoMessage,
-                                                                                                    const GGS_bool & in_generateHeader,
+                                                                                                    const GGS_Bool & in_generateHeader,
                                                                                                     const GGS_string & in_implementationCppFileName,
                                                                                                     const GGS_unifiedTypeMapEntry & in_mReceiverType,
                                                                                                     const GGS_string & in_mExtensionGetterName,
-                                                                                                    const GGS_bool & in_mImplementedAsFunction,
+                                                                                                    const GGS_Bool & in_mImplementedAsFunction,
                                                                                                     const GGS_unifiedTypeMapEntry & in_mResultType,
                                                                                                     const GGS_string & in_mResultVarCppName,
                                                                                                     const GGS__5B_formalInputParameterForGeneration_5D_ & in_mExtensionGetterFormalParameterList,
@@ -10598,11 +10598,11 @@ init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__2
 
 void cPtr_extensionGetterForGeneration::
 extensionGetterForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21__21__21_ (const GGS_string & in_infoMessage,
-                                                                                                                                 const GGS_bool & in_generateHeader,
+                                                                                                                                 const GGS_Bool & in_generateHeader,
                                                                                                                                  const GGS_string & in_implementationCppFileName,
                                                                                                                                  const GGS_unifiedTypeMapEntry & in_mReceiverType,
                                                                                                                                  const GGS_string & in_mExtensionGetterName,
-                                                                                                                                 const GGS_bool & in_mImplementedAsFunction,
+                                                                                                                                 const GGS_Bool & in_mImplementedAsFunction,
                                                                                                                                  const GGS_unifiedTypeMapEntry & in_mResultType,
                                                                                                                                  const GGS_string & in_mResultVarCppName,
                                                                                                                                  const GGS__5B_formalInputParameterForGeneration_5D_ & in_mExtensionGetterFormalParameterList,
@@ -10654,9 +10654,9 @@ GGS_string GGS_extensionGetterForGeneration::readProperty_mExtensionGetterName (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_extensionGetterForGeneration::readProperty_mImplementedAsFunction (void) const {
+GGS_Bool GGS_extensionGetterForGeneration::readProperty_mImplementedAsFunction (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_bool () ;
+    return GGS_Bool () ;
   }else{
     cPtr_extensionGetterForGeneration * p = (cPtr_extensionGetterForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_extensionGetterForGeneration) ;
@@ -10743,11 +10743,11 @@ mProperty_mSemanticInstructionListForGeneration () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_extensionGetterForGeneration::cPtr_extensionGetterForGeneration (const GGS_string & in_infoMessage,
-                                                                      const GGS_bool & in_generateHeader,
+                                                                      const GGS_Bool & in_generateHeader,
                                                                       const GGS_string & in_implementationCppFileName,
                                                                       const GGS_unifiedTypeMapEntry & in_mReceiverType,
                                                                       const GGS_string & in_mExtensionGetterName,
-                                                                      const GGS_bool & in_mImplementedAsFunction,
+                                                                      const GGS_Bool & in_mImplementedAsFunction,
                                                                       const GGS_unifiedTypeMapEntry & in_mResultType,
                                                                       const GGS_string & in_mResultVarCppName,
                                                                       const GGS__5B_formalInputParameterForGeneration_5D_ & in_mExtensionGetterFormalParameterList,
@@ -10814,7 +10814,7 @@ GGS_semanticDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_overridingExtensionMethodAST GGS_overridingExtensionMethodAST::
-init_21_isPredefined_21__21__21__21__21_ (const GGS_bool & in_isPredefined,
+init_21_isPredefined_21__21__21__21__21_ (const GGS_Bool & in_isPredefined,
                                           const GGS_lstring & in_mTypeName,
                                           const GGS_lstring & in_mOverridingExtensionMethodName,
                                           const GGS__5B_formalParameterAST_5D_ & in_mOverridingExtensionMethodFormalParameterList,
@@ -10833,7 +10833,7 @@ init_21_isPredefined_21__21__21__21__21_ (const GGS_bool & in_isPredefined,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_overridingExtensionMethodAST::
-overridingExtensionMethodAST_init_21_isPredefined_21__21__21__21__21_ (const GGS_bool & in_isPredefined,
+overridingExtensionMethodAST_init_21_isPredefined_21__21__21__21__21_ (const GGS_Bool & in_isPredefined,
                                                                        const GGS_lstring & in_mTypeName,
                                                                        const GGS_lstring & in_mOverridingExtensionMethodName,
                                                                        const GGS__5B_formalParameterAST_5D_ & in_mOverridingExtensionMethodFormalParameterList,
@@ -10929,7 +10929,7 @@ mProperty_mEndOfMethodLocation () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_overridingExtensionMethodAST::cPtr_overridingExtensionMethodAST (const GGS_bool & in_isPredefined,
+cPtr_overridingExtensionMethodAST::cPtr_overridingExtensionMethodAST (const GGS_Bool & in_isPredefined,
                                                                       const GGS_lstring & in_mTypeName,
                                                                       const GGS_lstring & in_mOverridingExtensionMethodName,
                                                                       const GGS__5B_formalParameterAST_5D_ & in_mOverridingExtensionMethodFormalParameterList,
@@ -10989,7 +10989,7 @@ GGS_semanticDeclarationWithHeaderForGeneration () {
 
 GGS_overridingExtensionMethodForGeneration GGS_overridingExtensionMethodForGeneration::
 init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21_ (const GGS_string & in_infoMessage,
-                                                                                            const GGS_bool & in_generateHeader,
+                                                                                            const GGS_Bool & in_generateHeader,
                                                                                             const GGS_string & in_implementationCppFileName,
                                                                                             const GGS_unifiedTypeMapEntry & in_mReceiverType,
                                                                                             const GGS_string & in_mBaseTypeName,
@@ -11011,7 +11011,7 @@ init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__2
 
 void cPtr_overridingExtensionMethodForGeneration::
 overridingExtensionMethodForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21_ (const GGS_string & in_infoMessage,
-                                                                                                                                   const GGS_bool & in_generateHeader,
+                                                                                                                                   const GGS_Bool & in_generateHeader,
                                                                                                                                    const GGS_string & in_implementationCppFileName,
                                                                                                                                    const GGS_unifiedTypeMapEntry & in_mReceiverType,
                                                                                                                                    const GGS_string & in_mBaseTypeName,
@@ -11126,7 +11126,7 @@ mProperty_mSemanticInstructionListForGeneration () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_overridingExtensionMethodForGeneration::cPtr_overridingExtensionMethodForGeneration (const GGS_string & in_infoMessage,
-                                                                                          const GGS_bool & in_generateHeader,
+                                                                                          const GGS_Bool & in_generateHeader,
                                                                                           const GGS_string & in_implementationCppFileName,
                                                                                           const GGS_unifiedTypeMapEntry & in_mReceiverType,
                                                                                           const GGS_string & in_mBaseTypeName,
@@ -11191,7 +11191,7 @@ GGS_semanticDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_abstractExtensionGetterAST GGS_abstractExtensionGetterAST::
-init_21_isPredefined_21__21__21__21_ (const GGS_bool & in_isPredefined,
+init_21_isPredefined_21__21__21__21_ (const GGS_Bool & in_isPredefined,
                                       const GGS_lstring & in_mTypeName,
                                       const GGS_lstring & in_mAbstractExtensionGetterName,
                                       const GGS__5B_formalInputParameterAST_5D_ & in_mAbstractExtensionGetterFormalInputParameterList,
@@ -11209,7 +11209,7 @@ init_21_isPredefined_21__21__21__21_ (const GGS_bool & in_isPredefined,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_abstractExtensionGetterAST::
-abstractExtensionGetterAST_init_21_isPredefined_21__21__21__21_ (const GGS_bool & in_isPredefined,
+abstractExtensionGetterAST_init_21_isPredefined_21__21__21__21_ (const GGS_Bool & in_isPredefined,
                                                                  const GGS_lstring & in_mTypeName,
                                                                  const GGS_lstring & in_mAbstractExtensionGetterName,
                                                                  const GGS__5B_formalInputParameterAST_5D_ & in_mAbstractExtensionGetterFormalInputParameterList,
@@ -11290,7 +11290,7 @@ mProperty_mAbstractExtensionGetterReturnedTypeName () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_abstractExtensionGetterAST::cPtr_abstractExtensionGetterAST (const GGS_bool & in_isPredefined,
+cPtr_abstractExtensionGetterAST::cPtr_abstractExtensionGetterAST (const GGS_Bool & in_isPredefined,
                                                                   const GGS_lstring & in_mTypeName,
                                                                   const GGS_lstring & in_mAbstractExtensionGetterName,
                                                                   const GGS__5B_formalInputParameterAST_5D_ & in_mAbstractExtensionGetterFormalInputParameterList,
@@ -11347,7 +11347,7 @@ GGS_semanticDeclarationWithHeaderForGeneration () {
 
 GGS_abstractExtensionGetterForGeneration GGS_abstractExtensionGetterForGeneration::
 init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21_ (const GGS_string & in_infoMessage,
-                                                                                    const GGS_bool & in_generateHeader,
+                                                                                    const GGS_Bool & in_generateHeader,
                                                                                     const GGS_string & in_implementationCppFileName,
                                                                                     const GGS_unifiedTypeMapEntry & in_mReceiverType,
                                                                                     const GGS_string & in_mAbstractExtensionGetterName,
@@ -11367,7 +11367,7 @@ init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__2
 
 void cPtr_abstractExtensionGetterForGeneration::
 abstractExtensionGetterForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21_ (const GGS_string & in_infoMessage,
-                                                                                                                         const GGS_bool & in_generateHeader,
+                                                                                                                         const GGS_Bool & in_generateHeader,
                                                                                                                          const GGS_string & in_implementationCppFileName,
                                                                                                                          const GGS_unifiedTypeMapEntry & in_mReceiverType,
                                                                                                                          const GGS_string & in_mAbstractExtensionGetterName,
@@ -11452,7 +11452,7 @@ mProperty_mAbstractExtensionGetterFormalParameterList () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_abstractExtensionGetterForGeneration::cPtr_abstractExtensionGetterForGeneration (const GGS_string & in_infoMessage,
-                                                                                      const GGS_bool & in_generateHeader,
+                                                                                      const GGS_Bool & in_generateHeader,
                                                                                       const GGS_string & in_implementationCppFileName,
                                                                                       const GGS_unifiedTypeMapEntry & in_mReceiverType,
                                                                                       const GGS_string & in_mAbstractExtensionGetterName,
@@ -11511,7 +11511,7 @@ GGS_semanticDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_overridingAbstractExtensionGetterAST GGS_overridingAbstractExtensionGetterAST::
-init_21_isPredefined_21__21__21__21_ (const GGS_bool & in_isPredefined,
+init_21_isPredefined_21__21__21__21_ (const GGS_Bool & in_isPredefined,
                                       const GGS_lstring & in_mTypeName,
                                       const GGS_lstring & in_mAbstractExtensionGetterName,
                                       const GGS__5B_formalInputParameterAST_5D_ & in_mAbstractExtensionGetterFormalInputParameterList,
@@ -11529,7 +11529,7 @@ init_21_isPredefined_21__21__21__21_ (const GGS_bool & in_isPredefined,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_overridingAbstractExtensionGetterAST::
-overridingAbstractExtensionGetterAST_init_21_isPredefined_21__21__21__21_ (const GGS_bool & in_isPredefined,
+overridingAbstractExtensionGetterAST_init_21_isPredefined_21__21__21__21_ (const GGS_Bool & in_isPredefined,
                                                                            const GGS_lstring & in_mTypeName,
                                                                            const GGS_lstring & in_mAbstractExtensionGetterName,
                                                                            const GGS__5B_formalInputParameterAST_5D_ & in_mAbstractExtensionGetterFormalInputParameterList,
@@ -11610,7 +11610,7 @@ mProperty_mAbstractExtensionGetterReturnedTypeName () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_overridingAbstractExtensionGetterAST::cPtr_overridingAbstractExtensionGetterAST (const GGS_bool & in_isPredefined,
+cPtr_overridingAbstractExtensionGetterAST::cPtr_overridingAbstractExtensionGetterAST (const GGS_Bool & in_isPredefined,
                                                                                       const GGS_lstring & in_mTypeName,
                                                                                       const GGS_lstring & in_mAbstractExtensionGetterName,
                                                                                       const GGS__5B_formalInputParameterAST_5D_ & in_mAbstractExtensionGetterFormalInputParameterList,
@@ -11666,11 +11666,11 @@ GGS_externProcedureDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_procDeclarationAST GGS_procDeclarationAST::
-init_21_isPredefined_21_isFilePrivate_21__21__21_usefullProcedure_21__21_ (const GGS_bool & in_isPredefined,
-                                                                           const GGS_bool & in_isFilePrivate,
+init_21_isPredefined_21_isFilePrivate_21__21__21_usefullProcedure_21__21_ (const GGS_Bool & in_isPredefined,
+                                                                           const GGS_Bool & in_isFilePrivate,
                                                                            const GGS_lstring & in_mRoutineName,
                                                                            const GGS__5B_formalParameterAST_5D_ & in_mFormalArgumentListAST,
-                                                                           const GGS_bool & in_usefullProcedure,
+                                                                           const GGS_Bool & in_usefullProcedure,
                                                                            const GGS__5B_semanticInstructionAST_5D_ & in_mRoutineInstructionList,
                                                                            const GGS_location & in_mEndOfRoutineInstructionList,
                                                                            Compiler * inCompiler
@@ -11686,11 +11686,11 @@ init_21_isPredefined_21_isFilePrivate_21__21__21_usefullProcedure_21__21_ (const
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_procDeclarationAST::
-procDeclarationAST_init_21_isPredefined_21_isFilePrivate_21__21__21_usefullProcedure_21__21_ (const GGS_bool & in_isPredefined,
-                                                                                              const GGS_bool & in_isFilePrivate,
+procDeclarationAST_init_21_isPredefined_21_isFilePrivate_21__21__21_usefullProcedure_21__21_ (const GGS_Bool & in_isPredefined,
+                                                                                              const GGS_Bool & in_isFilePrivate,
                                                                                               const GGS_lstring & in_mRoutineName,
                                                                                               const GGS__5B_formalParameterAST_5D_ & in_mFormalArgumentListAST,
-                                                                                              const GGS_bool & in_usefullProcedure,
+                                                                                              const GGS_Bool & in_usefullProcedure,
                                                                                               const GGS__5B_semanticInstructionAST_5D_ & in_mRoutineInstructionList,
                                                                                               const GGS_location & in_mEndOfRoutineInstructionList,
                                                                                               Compiler * /* inCompiler */) {
@@ -11745,11 +11745,11 @@ mProperty_mEndOfRoutineInstructionList () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_procDeclarationAST::cPtr_procDeclarationAST (const GGS_bool & in_isPredefined,
-                                                  const GGS_bool & in_isFilePrivate,
+cPtr_procDeclarationAST::cPtr_procDeclarationAST (const GGS_Bool & in_isPredefined,
+                                                  const GGS_Bool & in_isFilePrivate,
                                                   const GGS_lstring & in_mRoutineName,
                                                   const GGS__5B_formalParameterAST_5D_ & in_mFormalArgumentListAST,
-                                                  const GGS_bool & in_usefullProcedure,
+                                                  const GGS_Bool & in_usefullProcedure,
                                                   const GGS__5B_semanticInstructionAST_5D_ & in_mRoutineInstructionList,
                                                   const GGS_location & in_mEndOfRoutineInstructionList,
                                                   Compiler * inCompiler
@@ -11804,11 +11804,11 @@ GGS_routinePrototypeDeclarationForGeneration () {
 
 GGS_routineImplementationForGeneration GGS_routineImplementationForGeneration::
 init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21_routineMangledName_21__21__21_ (const GGS_string & in_infoMessage,
-                                                                                                      const GGS_bool & in_generateHeader,
+                                                                                                      const GGS_Bool & in_generateHeader,
                                                                                                       const GGS_string & in_implementationCppFileName,
                                                                                                       const GGS_string & in_routineMangledName,
                                                                                                       const GGS__5B_formalParameterForGeneration_5D_ & in_mFormalArgumentList,
-                                                                                                      const GGS_bool & in_mGenerateStatic,
+                                                                                                      const GGS_Bool & in_mGenerateStatic,
                                                                                                       const GGS__5B_semanticInstructionForGeneration_5D_ & in_mRoutineInstructionList,
                                                                                                       Compiler * inCompiler
                                                                                                       COMMA_LOCATION_ARGS) {
@@ -11824,11 +11824,11 @@ init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21_routineMan
 
 void cPtr_routineImplementationForGeneration::
 routineImplementationForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21_routineMangledName_21__21__21_ (const GGS_string & in_infoMessage,
-                                                                                                                                         const GGS_bool & in_generateHeader,
+                                                                                                                                         const GGS_Bool & in_generateHeader,
                                                                                                                                          const GGS_string & in_implementationCppFileName,
                                                                                                                                          const GGS_string & in_routineMangledName,
                                                                                                                                          const GGS__5B_formalParameterForGeneration_5D_ & in_mFormalArgumentList,
-                                                                                                                                         const GGS_bool & in_mGenerateStatic,
+                                                                                                                                         const GGS_Bool & in_mGenerateStatic,
                                                                                                                                          const GGS__5B_semanticInstructionForGeneration_5D_ & in_mRoutineInstructionList,
                                                                                                                                          Compiler * /* inCompiler */) {
   mProperty_infoMessage = in_infoMessage ;
@@ -11848,9 +11848,9 @@ GGS_routinePrototypeDeclarationForGeneration (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_routineImplementationForGeneration::readProperty_mGenerateStatic (void) const {
+GGS_Bool GGS_routineImplementationForGeneration::readProperty_mGenerateStatic (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_bool () ;
+    return GGS_Bool () ;
   }else{
     cPtr_routineImplementationForGeneration * p = (cPtr_routineImplementationForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_routineImplementationForGeneration) ;
@@ -11883,11 +11883,11 @@ mProperty_mRoutineInstructionList () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_routineImplementationForGeneration::cPtr_routineImplementationForGeneration (const GGS_string & in_infoMessage,
-                                                                                  const GGS_bool & in_generateHeader,
+                                                                                  const GGS_Bool & in_generateHeader,
                                                                                   const GGS_string & in_implementationCppFileName,
                                                                                   const GGS_string & in_routineMangledName,
                                                                                   const GGS__5B_formalParameterForGeneration_5D_ & in_mFormalArgumentList,
-                                                                                  const GGS_bool & in_mGenerateStatic,
+                                                                                  const GGS_Bool & in_mGenerateStatic,
                                                                                   const GGS__5B_semanticInstructionForGeneration_5D_ & in_mRoutineInstructionList,
                                                                                   Compiler * inCompiler
                                                                                   COMMA_LOCATION_ARGS) :
@@ -11945,8 +11945,8 @@ static const char * gEnumNameArrayFor_equatableComparableExtension [3] = {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_equatableComparableExtension::is (const Enumeration inTestedValue) const {
-  return GGS_bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
+GGS_Bool GGS_equatableComparableExtension::is (const Enumeration inTestedValue) const {
+  return GGS_Bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
 } 
 
 //--------------------------------------------------------------------------------------------------
@@ -12021,11 +12021,11 @@ GGS_string GGS_equatableExtensionMap::getter_description (UNUSED_LOCATION_ARGS) 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_equatableExtensionMap::getter_contains (const GGS_string & inKey
+GGS_Bool GGS_equatableExtensionMap::getter_contains (const GGS_string & inKey
                                                      COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inKey.isValid ()) {
-    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
+    result = GGS_Bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
   }
   return result ;
 }
@@ -12333,7 +12333,7 @@ GGS_semanticDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_equatableExtensionAST GGS_equatableExtensionAST::
-init_21_isPredefined_21__21_ (const GGS_bool & in_isPredefined,
+init_21_isPredefined_21__21_ (const GGS_Bool & in_isPredefined,
                               const GGS_lstring & in_mTypeName,
                               const GGS_equatableComparableExtension & in_mExtension,
                               Compiler * inCompiler
@@ -12349,7 +12349,7 @@ init_21_isPredefined_21__21_ (const GGS_bool & in_isPredefined,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_equatableExtensionAST::
-equatableExtensionAST_init_21_isPredefined_21__21_ (const GGS_bool & in_isPredefined,
+equatableExtensionAST_init_21_isPredefined_21__21_ (const GGS_Bool & in_isPredefined,
                                                     const GGS_lstring & in_mTypeName,
                                                     const GGS_equatableComparableExtension & in_mExtension,
                                                     Compiler * /* inCompiler */) {
@@ -12400,7 +12400,7 @@ mProperty_mExtension () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_equatableExtensionAST::cPtr_equatableExtensionAST (const GGS_bool & in_isPredefined,
+cPtr_equatableExtensionAST::cPtr_equatableExtensionAST (const GGS_Bool & in_isPredefined,
                                                         const GGS_lstring & in_mTypeName,
                                                         const GGS_equatableComparableExtension & in_mExtension,
                                                         Compiler * inCompiler
@@ -12450,7 +12450,7 @@ GGS_semanticDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_extensionMethodAST GGS_extensionMethodAST::
-init_21_isPredefined_21__21__21__21__21_ (const GGS_bool & in_isPredefined,
+init_21_isPredefined_21__21__21__21__21_ (const GGS_Bool & in_isPredefined,
                                           const GGS_lstring & in_mTypeName,
                                           const GGS_lstring & in_mExtensionMethodName,
                                           const GGS__5B_formalParameterAST_5D_ & in_mExtensionMethodFormalParameterList,
@@ -12469,7 +12469,7 @@ init_21_isPredefined_21__21__21__21__21_ (const GGS_bool & in_isPredefined,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_extensionMethodAST::
-extensionMethodAST_init_21_isPredefined_21__21__21__21__21_ (const GGS_bool & in_isPredefined,
+extensionMethodAST_init_21_isPredefined_21__21__21__21__21_ (const GGS_Bool & in_isPredefined,
                                                              const GGS_lstring & in_mTypeName,
                                                              const GGS_lstring & in_mExtensionMethodName,
                                                              const GGS__5B_formalParameterAST_5D_ & in_mExtensionMethodFormalParameterList,
@@ -12565,7 +12565,7 @@ mProperty_mEndOfMethodLocation () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_extensionMethodAST::cPtr_extensionMethodAST (const GGS_bool & in_isPredefined,
+cPtr_extensionMethodAST::cPtr_extensionMethodAST (const GGS_Bool & in_isPredefined,
                                                   const GGS_lstring & in_mTypeName,
                                                   const GGS_lstring & in_mExtensionMethodName,
                                                   const GGS__5B_formalParameterAST_5D_ & in_mExtensionMethodFormalParameterList,
@@ -12625,11 +12625,11 @@ GGS_semanticDeclarationWithHeaderForGeneration () {
 
 GGS_extensionMethodForGeneration GGS_extensionMethodForGeneration::
 init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21_ (const GGS_string & in_infoMessage,
-                                                                                            const GGS_bool & in_generateHeader,
+                                                                                            const GGS_Bool & in_generateHeader,
                                                                                             const GGS_string & in_implementationCppFileName,
                                                                                             const GGS_unifiedTypeMapEntry & in_mReceiverType,
                                                                                             const GGS_string & in_mExtensionMethodName,
-                                                                                            const GGS_bool & in_mImplementedAsFunction,
+                                                                                            const GGS_Bool & in_mImplementedAsFunction,
                                                                                             const GGS__5B_formalParameterForGeneration_5D_ & in_mExtensionMethodFormalParameterList,
                                                                                             const GGS__5B_typedProperty_5D_ & in_mTypedAttributeList,
                                                                                             const GGS__5B_semanticInstructionForGeneration_5D_ & in_mSemanticInstructionListForGeneration,
@@ -12647,11 +12647,11 @@ init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__2
 
 void cPtr_extensionMethodForGeneration::
 extensionMethodForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21_ (const GGS_string & in_infoMessage,
-                                                                                                                         const GGS_bool & in_generateHeader,
+                                                                                                                         const GGS_Bool & in_generateHeader,
                                                                                                                          const GGS_string & in_implementationCppFileName,
                                                                                                                          const GGS_unifiedTypeMapEntry & in_mReceiverType,
                                                                                                                          const GGS_string & in_mExtensionMethodName,
-                                                                                                                         const GGS_bool & in_mImplementedAsFunction,
+                                                                                                                         const GGS_Bool & in_mImplementedAsFunction,
                                                                                                                          const GGS__5B_formalParameterForGeneration_5D_ & in_mExtensionMethodFormalParameterList,
                                                                                                                          const GGS__5B_typedProperty_5D_ & in_mTypedAttributeList,
                                                                                                                          const GGS__5B_semanticInstructionForGeneration_5D_ & in_mSemanticInstructionListForGeneration,
@@ -12699,9 +12699,9 @@ GGS_string GGS_extensionMethodForGeneration::readProperty_mExtensionMethodName (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_extensionMethodForGeneration::readProperty_mImplementedAsFunction (void) const {
+GGS_Bool GGS_extensionMethodForGeneration::readProperty_mImplementedAsFunction (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_bool () ;
+    return GGS_Bool () ;
   }else{
     cPtr_extensionMethodForGeneration * p = (cPtr_extensionMethodForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_extensionMethodForGeneration) ;
@@ -12762,11 +12762,11 @@ mProperty_mSemanticInstructionListForGeneration () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_extensionMethodForGeneration::cPtr_extensionMethodForGeneration (const GGS_string & in_infoMessage,
-                                                                      const GGS_bool & in_generateHeader,
+                                                                      const GGS_Bool & in_generateHeader,
                                                                       const GGS_string & in_implementationCppFileName,
                                                                       const GGS_unifiedTypeMapEntry & in_mReceiverType,
                                                                       const GGS_string & in_mExtensionMethodName,
-                                                                      const GGS_bool & in_mImplementedAsFunction,
+                                                                      const GGS_Bool & in_mImplementedAsFunction,
                                                                       const GGS__5B_formalParameterForGeneration_5D_ & in_mExtensionMethodFormalParameterList,
                                                                       const GGS__5B_typedProperty_5D_ & in_mTypedAttributeList,
                                                                       const GGS__5B_semanticInstructionForGeneration_5D_ & in_mSemanticInstructionListForGeneration,
@@ -29155,6 +29155,221 @@ const RegularFileWrapper gWrapperFile_125_libpmFileWrapper (
   gWrapperFileContent_125_libpmFileWrapper
 ) ;
 
+//--- File 'galgas/GGS_Bool.cpp'
+
+const char * gWrapperFileContent_105_libpmFileWrapper = 
+  "//--------------------------------------------------------------------------------------------------\n"
+  "//\n"
+  "//  Copyright (C) 2009, ..., 2024 Pierre Molinaro.\n"
+  "//\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "#include \"all-predefined-types.h\"\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "static bool boolValueFromComparisonKindAndComparisonResult (const ComparisonKind inComparisonKind,\n"
+  "                                                            const ComparisonResult inComparisonResult) {\n"
+  "  bool result = false ;\n"
+  "  if (ComparisonResult::invalid != inComparisonResult) {\n"
+  "    switch (inComparisonKind) {\n"
+  "    case ComparisonKind::equal          : result = inComparisonResult == ComparisonResult::operandEqual ; break ;\n"
+  "    case ComparisonKind::notEqual       : result = inComparisonResult != ComparisonResult::operandEqual ; break ;\n"
+  "    case ComparisonKind::greaterOrEqual : result = inComparisonResult >= ComparisonResult::operandEqual ; break ;\n"
+  "    case ComparisonKind::lowerOrEqual   : result = inComparisonResult <= ComparisonResult::operandEqual ; break ;\n"
+  "    case ComparisonKind::greaterThan    : result = inComparisonResult >  ComparisonResult::operandEqual ; break ;\n"
+  "    case ComparisonKind::lowerThan      : result = inComparisonResult <  ComparisonResult::operandEqual ; break ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "//\n"
+  "//                     'GGS_Bool' class                                                       \n"
+  "//\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Bool::GGS_Bool (void) :\n"
+  "mIsValid (false),\n"
+  "mBoolValue (false) {\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Bool::GGS_Bool (const bool inValue) :\n"
+  "mIsValid (true),\n"
+  "mBoolValue (inValue) {\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Bool::GGS_Bool (const bool inIsBuilt,\n"
+  "                    const bool inValue) :\n"
+  "mIsValid (inIsBuilt),\n"
+  "mBoolValue (inValue) {\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Bool::GGS_Bool (const ComparisonKind inComparisonKind,\n"
+  "                          const ComparisonResult inComparisonResult) :\n"
+  "mIsValid (ComparisonResult::invalid != inComparisonResult),\n"
+  "mBoolValue (boolValueFromComparisonKindAndComparisonResult (inComparisonKind, inComparisonResult)) {\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GalgasBool GGS_Bool::boolEnum (void) const {\n"
+  "  GalgasBool result = GalgasBool::boolNotValid ;\n"
+  "  if (isValid ()) {\n"
+  "    result = mBoolValue \? GalgasBool::boolTrue : GalgasBool::boolFalse ;\n"
+  "  }\n"
+  "  return result ;  \n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "ComparisonResult GGS_Bool::objectCompare (const GGS_Bool & inOperand) const {\n"
+  "  ComparisonResult result = ComparisonResult::invalid ;\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    if (mBoolValue < inOperand.mBoolValue) {\n"
+  "      result = ComparisonResult::firstOperandLowerThanSecond ;\n"
+  "    }else if (mBoolValue > inOperand.mBoolValue) {\n"
+  "      result = ComparisonResult::firstOperandGreaterThanSecond ;\n"
+  "    }else{\n"
+  "      result = ComparisonResult::operandEqual ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Bool GGS_Bool::operator_and (const GGS_Bool & inOperand2\n"
+  "                                       COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
+  "  if (isValid () && inOperand2.isValid ()) {\n"
+  "    result = GGS_Bool (mBoolValue && inOperand2.mBoolValue) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Bool GGS_Bool::operator_or (const GGS_Bool & inOperand2\n"
+  "                                      COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
+  "  if (isValid () && (inOperand2.isValid ())) {\n"
+  "    result = GGS_Bool (mBoolValue || inOperand2.mBoolValue) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Bool GGS_Bool::operator_xor (const GGS_Bool & inOperand2\n"
+  "                                       COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
+  "  if (isValid () && inOperand2.isValid ()) {\n"
+  "    result = GGS_Bool (mBoolValue != inOperand2.mBoolValue) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Bool GGS_Bool::operator_not (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_Bool (!mBoolValue) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_string GGS_Bool::getter_string (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_string result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_string (mBoolValue \? \"true\" : \"false\") ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_string GGS_Bool::getter_description (UNUSED_LOCATION_ARGS) const {\n"
+  "  String s ;\n"
+  "  if (isValid ()) {\n"
+  "    s = mBoolValue \? \"true\" : \"false\" ;\n"
+  "  }else{\n"
+  "    s.appendCString (\"<not built>\") ;\n"
+  "  }\n"
+  "  return GGS_string (s) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_u_33__32_ GGS_Bool::getter_u_33__32_ (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_u_33__32_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_u_33__32_ ((uint32_t) (mBoolValue \? 1 : 0)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_bigint GGS_Bool::getter_bigint (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_bigint result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_bigint (BigSigned (true, uint64_t (mBoolValue \? 1 : 0))) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_33__32_ GGS_Bool::getter_s_33__32_ (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_S_33__32_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_S_33__32_ (mBoolValue \? 1 : 0) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_U_36__34_ GGS_Bool::getter_u_36__34_ (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_U_36__34_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_U_36__34_ (mBoolValue \? 1 : 0) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_36__34_ GGS_Bool::getter_s_36__34_ (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_S_36__34_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_S_36__34_ (mBoolValue \? 1 : 0) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+   ;
+
+const RegularFileWrapper gWrapperFile_105_libpmFileWrapper (
+  "GGS_Bool.cpp",
+  "cpp",
+  true, // Text file
+ 7188, // Text length
+  gWrapperFileContent_105_libpmFileWrapper
+) ;
+
 //--- File 'galgas/GGS_StringSet.cpp'
 
 const char * gWrapperFileContent_108_libpmFileWrapper = 
@@ -29324,11 +29539,11 @@ const char * gWrapperFileContent_108_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_StringSet::getter_contains (const GGS_string & inKey\n"
+  "GGS_Bool GGS_StringSet::getter_contains (const GGS_string & inKey\n"
   "                                         COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid () && inKey.isValid ()) {\n"
-  "    result = GGS_bool (mSharedMap.contains (inKey.stringValue ())) ;\n"
+  "    result = GGS_Bool (mSharedMap.contains (inKey.stringValue ())) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -30056,13 +30271,13 @@ const char * gWrapperFileContent_137_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "//GGS_bool GGS_Application::class_func_boolOptionValue (const GGS_string & inDomainName,\n"
+  "//GGS_Bool GGS_Application::class_func_boolOptionValue (const GGS_string & inDomainName,\n"
   "//                                                      const GGS_string & inIdentifier\n"
   "//                                                      COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "//  GGS_bool result ;\n"
+  "//  GGS_Bool result ;\n"
   "//  if (inDomainName.isValid () && inIdentifier.isValid ()) {\n"
   "//    const bool v = BoolCommandLineOption::getBoolOptionValue (inDomainName.stringValue (), inIdentifier.stringValue ()) ;\n"
-  "//    result = GGS_bool (v) ;\n"
+  "//    result = GGS_Bool (v) ;\n"
   "//  }\n"
   "//  return result ;\n"
   "//}\n"
@@ -30071,7 +30286,7 @@ const char * gWrapperFileContent_137_libpmFileWrapper =
   "\n"
   "//void GGS_Application::class_method_setBoolOptionValue (GGS_string inDomainName,\n"
   "//                                                       GGS_string inIdentifier,\n"
-  "//                                                       GGS_bool inValue\n"
+  "//                                                       GGS_Bool inValue\n"
   "//                                                       COMMA_UNUSED_LOCATION_ARGS) {\n"
   "//  if (inDomainName.isValid () && inIdentifier.isValid () && inValue.isValid ()) {\n"
   "//    BoolCommandLineOption::setBoolOptionValue (inDomainName.stringValue (),\n"
@@ -30485,50 +30700,50 @@ const char * gWrapperFileContent_99_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_bigint::getter_fitsInUInt (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "GGS_Bool GGS_bigint::getter_fitsInUInt (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid ()) {\n"
-  "    result = GGS_bool (mValue.fitsInUInt32 ()) ;\n"
+  "    result = GGS_Bool (mValue.fitsInUInt32 ()) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_bigint::getter_fitsInSInt (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "GGS_Bool GGS_bigint::getter_fitsInSInt (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid ()) {\n"
-  "    result = GGS_bool (mValue.fitsInSInt32 ()) ;\n"
+  "    result = GGS_Bool (mValue.fitsInSInt32 ()) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_bigint::getter_fitsInUInt_36__34_ (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "GGS_Bool GGS_bigint::getter_fitsInUInt_36__34_ (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid ()) {\n"
-  "    result = GGS_bool (mValue.fitsInUInt64 ()) ;\n"
+  "    result = GGS_Bool (mValue.fitsInUInt64 ()) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_bigint::getter_fitsInSInt_36__34_ (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "GGS_Bool GGS_bigint::getter_fitsInSInt_36__34_ (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid ()) {\n"
-  "    result = GGS_bool (mValue.fitsInSInt64 ()) ;\n"
+  "    result = GGS_Bool (mValue.fitsInSInt64 ()) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_bigint::getter_isZero (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "GGS_Bool GGS_bigint::getter_isZero (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid ()) {\n"
-  "    result = GGS_bool (mValue.isZero ()) ;\n"
+  "    result = GGS_Bool (mValue.isZero ()) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -30754,11 +30969,11 @@ const char * gWrapperFileContent_99_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_bigint::getter_bitAtIndex (const GGS_u_33__32_ & inBitIndex\n"
+  "GGS_Bool GGS_bigint::getter_bitAtIndex (const GGS_u_33__32_ & inBitIndex\n"
   "                                              COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid () && inBitIndex.isValid ()) {\n"
-  "    result = GGS_bool (mValue.bitAtIndex (inBitIndex.u32 ())) ;\n"
+  "    result = GGS_Bool (mValue.bitAtIndex (inBitIndex.u32 ())) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -30774,7 +30989,7 @@ const char * gWrapperFileContent_99_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "void GGS_bigint::setter_setBitAtIndex (const GGS_bool inBitValue,\n"
+  "void GGS_bigint::setter_setBitAtIndex (const GGS_Bool inBitValue,\n"
   "                                            const GGS_u_33__32_ inBitIndex\n"
   "                                            COMMA_UNUSED_LOCATION_ARGS) {\n"
   "  if (isValid () && inBitValue.isValid () && inBitIndex.isValid ()) {\n"
@@ -31583,16 +31798,16 @@ const char * gWrapperFileContent_121_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_BinarySet::getter_containsValue (const GGS_U_36__34_ & inValue,\n"
+  "GGS_Bool GGS_BinarySet::getter_containsValue (const GGS_U_36__34_ & inValue,\n"
   "                                              const GGS_u_33__32_ & inFirstBit,\n"
   "                                              const GGS_u_33__32_ & inBitCount\n"
   "                                              COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid () && inValue.isValid () && inFirstBit.isValid () && inBitCount.isValid ()) {\n"
   "     const uint64_t value = inValue.u64 () ;\n"
   "     const uint32_t firstBit = inFirstBit.u32 () ;\n"
   "     const uint32_t bitCount = inBitCount.u32 () ;\n"
-  "     result = GGS_bool (mBDD.containsValue64 (value, firstBit, bitCount)) ;\n"
+  "     result = GGS_Bool (mBDD.containsValue64 (value, firstBit, bitCount)) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -31688,20 +31903,20 @@ const char * gWrapperFileContent_121_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_BinarySet::getter_isFull (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "GGS_Bool GGS_BinarySet::getter_isFull (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid ()) {\n"
-  "    result = GGS_bool (mBDD.isTrue ()) ;\n"
+  "    result = GGS_Bool (mBDD.isTrue ()) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_BinarySet::getter_isEmpty (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "GGS_Bool GGS_BinarySet::getter_isEmpty (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid ()) {\n"
-  "    result = GGS_bool (mBDD.isFalse ()) ;\n"
+  "    result = GGS_Bool (mBDD.isFalse ()) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -32269,221 +32484,6 @@ const RegularFileWrapper gWrapperFile_121_libpmFileWrapper (
   gWrapperFileContent_121_libpmFileWrapper
 ) ;
 
-//--- File 'galgas/GGS_bool.cpp'
-
-const char * gWrapperFileContent_105_libpmFileWrapper = 
-  "//--------------------------------------------------------------------------------------------------\n"
-  "//\n"
-  "//  Copyright (C) 2009, ..., 2024 Pierre Molinaro.\n"
-  "//\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "#include \"all-predefined-types.h\"\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "static bool boolValueFromComparisonKindAndComparisonResult (const ComparisonKind inComparisonKind,\n"
-  "                                                            const ComparisonResult inComparisonResult) {\n"
-  "  bool result = false ;\n"
-  "  if (ComparisonResult::invalid != inComparisonResult) {\n"
-  "    switch (inComparisonKind) {\n"
-  "    case ComparisonKind::equal          : result = inComparisonResult == ComparisonResult::operandEqual ; break ;\n"
-  "    case ComparisonKind::notEqual       : result = inComparisonResult != ComparisonResult::operandEqual ; break ;\n"
-  "    case ComparisonKind::greaterOrEqual : result = inComparisonResult >= ComparisonResult::operandEqual ; break ;\n"
-  "    case ComparisonKind::lowerOrEqual   : result = inComparisonResult <= ComparisonResult::operandEqual ; break ;\n"
-  "    case ComparisonKind::greaterThan    : result = inComparisonResult >  ComparisonResult::operandEqual ; break ;\n"
-  "    case ComparisonKind::lowerThan      : result = inComparisonResult <  ComparisonResult::operandEqual ; break ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "//\n"
-  "//                     'GGS_bool' class                                                       \n"
-  "//\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_bool::GGS_bool (void) :\n"
-  "mIsValid (false),\n"
-  "mBoolValue (false) {\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_bool::GGS_bool (const bool inValue) :\n"
-  "mIsValid (true),\n"
-  "mBoolValue (inValue) {\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_bool::GGS_bool (const bool inIsBuilt,\n"
-  "                    const bool inValue) :\n"
-  "mIsValid (inIsBuilt),\n"
-  "mBoolValue (inValue) {\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_bool::GGS_bool (const ComparisonKind inComparisonKind,\n"
-  "                          const ComparisonResult inComparisonResult) :\n"
-  "mIsValid (ComparisonResult::invalid != inComparisonResult),\n"
-  "mBoolValue (boolValueFromComparisonKindAndComparisonResult (inComparisonKind, inComparisonResult)) {\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GalgasBool GGS_bool::boolEnum (void) const {\n"
-  "  GalgasBool result = GalgasBool::boolNotValid ;\n"
-  "  if (isValid ()) {\n"
-  "    result = mBoolValue \? GalgasBool::boolTrue : GalgasBool::boolFalse ;\n"
-  "  }\n"
-  "  return result ;  \n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "ComparisonResult GGS_bool::objectCompare (const GGS_bool & inOperand) const {\n"
-  "  ComparisonResult result = ComparisonResult::invalid ;\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    if (mBoolValue < inOperand.mBoolValue) {\n"
-  "      result = ComparisonResult::firstOperandLowerThanSecond ;\n"
-  "    }else if (mBoolValue > inOperand.mBoolValue) {\n"
-  "      result = ComparisonResult::firstOperandGreaterThanSecond ;\n"
-  "    }else{\n"
-  "      result = ComparisonResult::operandEqual ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_bool GGS_bool::operator_and (const GGS_bool & inOperand2\n"
-  "                                       COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
-  "  if (isValid () && inOperand2.isValid ()) {\n"
-  "    result = GGS_bool (mBoolValue && inOperand2.mBoolValue) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_bool GGS_bool::operator_or (const GGS_bool & inOperand2\n"
-  "                                      COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
-  "  if (isValid () && (inOperand2.isValid ())) {\n"
-  "    result = GGS_bool (mBoolValue || inOperand2.mBoolValue) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_bool GGS_bool::operator_xor (const GGS_bool & inOperand2\n"
-  "                                       COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
-  "  if (isValid () && inOperand2.isValid ()) {\n"
-  "    result = GGS_bool (mBoolValue != inOperand2.mBoolValue) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_bool GGS_bool::operator_not (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_bool (!mBoolValue) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_bool::getter_string (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_string (mBoolValue \? \"true\" : \"false\") ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_bool::getter_description (UNUSED_LOCATION_ARGS) const {\n"
-  "  String s ;\n"
-  "  if (isValid ()) {\n"
-  "    s = mBoolValue \? \"true\" : \"false\" ;\n"
-  "  }else{\n"
-  "    s.appendCString (\"<not built>\") ;\n"
-  "  }\n"
-  "  return GGS_string (s) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_u_33__32_ GGS_bool::getter_u_33__32_ (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_u_33__32_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_u_33__32_ ((uint32_t) (mBoolValue \? 1 : 0)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_bigint GGS_bool::getter_bigint (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bigint result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_bigint (BigSigned (true, uint64_t (mBoolValue \? 1 : 0))) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_33__32_ GGS_bool::getter_s_33__32_ (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_S_33__32_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_S_33__32_ (mBoolValue \? 1 : 0) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_U_36__34_ GGS_bool::getter_u_36__34_ (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_U_36__34_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_U_36__34_ (mBoolValue \? 1 : 0) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_36__34_ GGS_bool::getter_s_36__34_ (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_S_36__34_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_S_36__34_ (mBoolValue \? 1 : 0) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-   ;
-
-const RegularFileWrapper gWrapperFile_105_libpmFileWrapper (
-  "GGS_bool.cpp",
-  "cpp",
-  true, // Text file
- 7188, // Text length
-  gWrapperFileContent_105_libpmFileWrapper
-) ;
-
 //--- File 'galgas/GGS_char.cpp'
 
 const char * gWrapperFileContent_138_libpmFileWrapper = 
@@ -32591,10 +32591,10 @@ const char * gWrapperFileContent_138_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_char::getter_isalnum (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "GGS_Bool GGS_char::getter_isalnum (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid ()) {\n"
-  "    result = GGS_bool (\n"
+  "    result = GGS_Bool (\n"
   "        ((mCharValue.u32 () >= '0') && (mCharValue.u32 () <= '9'))\n"
   "     || ((mCharValue.u32 () >= 'a') && (mCharValue.u32 () <= 'z'))\n"
   "     || ((mCharValue.u32 () >= 'A') && (mCharValue.u32 () <= 'Z'))\n"
@@ -32605,10 +32605,10 @@ const char * gWrapperFileContent_138_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_char::getter_isalpha (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "GGS_Bool GGS_char::getter_isalpha (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid ()) {\n"
-  "    result = GGS_bool (\n"
+  "    result = GGS_Bool (\n"
   "      ((mCharValue.u32 () >= 'a') && (mCharValue.u32 () <= 'z'))\n"
   "      || ((mCharValue.u32 () >= 'A') && (mCharValue.u32 () <= 'Z'))\n"
   "    ) ;\n"
@@ -32618,50 +32618,50 @@ const char * gWrapperFileContent_138_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_char::getter_iscntrl (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "GGS_Bool GGS_char::getter_iscntrl (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid ()) {\n"
-  "    result = GGS_bool (((mCharValue.u32 () >= 1) && (mCharValue.u32 () <= 31)) || (mCharValue.u32 () == 127)) ;\n"
+  "    result = GGS_Bool (((mCharValue.u32 () >= 1) && (mCharValue.u32 () <= 31)) || (mCharValue.u32 () == 127)) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_char::getter_isdigit (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "GGS_Bool GGS_char::getter_isdigit (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid ()) {\n"
-  "    result = GGS_bool  (((mCharValue.u32 () >= '0') && (mCharValue.u32 () <= '9'))) ;\n"
+  "    result = GGS_Bool  (((mCharValue.u32 () >= '0') && (mCharValue.u32 () <= '9'))) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_char::getter_islower (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "GGS_Bool GGS_char::getter_islower (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid ()) {\n"
-  "    result = GGS_bool (((mCharValue.u32 () >= 'a') && (mCharValue.u32 () <= 'z'))) ;\n"
+  "    result = GGS_Bool (((mCharValue.u32 () >= 'a') && (mCharValue.u32 () <= 'z'))) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_char::getter_isupper (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "GGS_Bool GGS_char::getter_isupper (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid ()) {\n"
-  "    result = GGS_bool (((mCharValue.u32 () >= 'A') && (mCharValue.u32 () <= 'Z'))) ;\n"
+  "    result = GGS_Bool (((mCharValue.u32 () >= 'A') && (mCharValue.u32 () <= 'Z'))) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_char::getter_isxdigit (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "GGS_Bool GGS_char::getter_isxdigit (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid ()) {\n"
-  "    result = GGS_bool (((mCharValue.u32 () >= '0') && (mCharValue.u32 () <= '9'))\n"
+  "    result = GGS_Bool (((mCharValue.u32 () >= '0') && (mCharValue.u32 () <= '9'))\n"
   "                               || ((mCharValue.u32 () >= 'a') && (mCharValue.u32 () <= 'f'))\n"
   "                               || ((mCharValue.u32 () >= 'A') && (mCharValue.u32 () <= 'F'))) ;\n"
   "  }\n"
@@ -32670,70 +32670,70 @@ const char * gWrapperFileContent_138_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_char::getter_isUnicodeLetter (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "GGS_Bool GGS_char::getter_isUnicodeLetter (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid ()) {\n"
-  "    result = GGS_bool (mCharValue.isLetter ()) ;\n"
+  "    result = GGS_Bool (mCharValue.isLetter ()) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_char::getter_isUnicodeMark (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "GGS_Bool GGS_char::getter_isUnicodeMark (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid ()) {\n"
-  "    result = GGS_bool (mCharValue.isMark ()) ;\n"
+  "    result = GGS_Bool (mCharValue.isMark ()) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_char::getter_isUnicodeSymbol (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "GGS_Bool GGS_char::getter_isUnicodeSymbol (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid ()) {\n"
-  "    result = GGS_bool (mCharValue.isSymbol ()) ;\n"
+  "    result = GGS_Bool (mCharValue.isSymbol ()) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_char::getter_isUnicodeCommand (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "GGS_Bool GGS_char::getter_isUnicodeCommand (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid ()) {\n"
-  "    result = GGS_bool (mCharValue.isCommand ()) ;\n"
+  "    result = GGS_Bool (mCharValue.isCommand ()) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_char::getter_isUnicodeSeparator (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "GGS_Bool GGS_char::getter_isUnicodeSeparator (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid ()) {\n"
-  "    result = GGS_bool (mCharValue.isSeparator ()) ;\n"
+  "    result = GGS_Bool (mCharValue.isSeparator ()) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_char::getter_isUnicodePunctuation (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "GGS_Bool GGS_char::getter_isUnicodePunctuation (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid ()) {\n"
-  "    result = GGS_bool (mCharValue.isPunctuation ()) ;\n"
+  "    result = GGS_Bool (mCharValue.isPunctuation ()) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_char::getter_isUnicodeNumber (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "GGS_Bool GGS_char::getter_isUnicodeNumber (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid ()) {\n"
-  "    result = GGS_bool (mCharValue.isNumber ()) ;\n"
+  "    result = GGS_Bool (mCharValue.isNumber ()) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -33014,7 +33014,7 @@ const char * gWrapperFileContent_130_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "void GGS_Data::method_writeToFileWhenDifferentContents (GGS_string inFilePath,\n"
-  "                                                        GGS_bool & outFileWritten,\n"
+  "                                                        GGS_Bool & outFileWritten,\n"
   "                                                        Compiler * inCompiler\n"
   "                                                        COMMA_LOCATION_ARGS) const {\n"
   "  outFileWritten.drop () ;\n"
@@ -33027,7 +33027,7 @@ const char * gWrapperFileContent_130_libpmFileWrapper =
   "      FileManager::binaryDataWithContentOfFile (inFilePath.stringValue (), binaryData) ;\n"
   "      needToWrite = mData != binaryData ;\n"
   "    }\n"
-  "    outFileWritten = GGS_bool (needToWrite) ;\n"
+  "    outFileWritten = GGS_Bool (needToWrite) ;\n"
   "    if (needToWrite) {\n"
   "      if (Compiler::performGeneration ()) {\n"
   "        const bool verboseOptionOn = !gBuildOption_quiet.mValue ;\n"
@@ -33890,14 +33890,14 @@ const char * gWrapperFileContent_103_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_filewrapper::getter_directoryExistsAtPath (const GGS_string & inPath,\n"
+  "GGS_Bool GGS_filewrapper::getter_directoryExistsAtPath (const GGS_string & inPath,\n"
   "                                                        Compiler * inCompiler\n"
   "                                                        COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid () && inPath.isValid ()) {\n"
   "    const GGS_string dir = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;\n"
   "    if (dir.isValid ()) {\n"
-  "      result = GGS_bool (getDirectory (dir.stringValue (), mRootDirectoryPtr)) ;\n"
+  "      result = GGS_Bool (getDirectory (dir.stringValue (), mRootDirectoryPtr)) ;\n"
   "    }\n"
   "  }\n"
   "  return result ;\n"
@@ -33905,17 +33905,17 @@ const char * gWrapperFileContent_103_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_filewrapper::getter_fileExistsAtPath (const GGS_string & inPath,\n"
+  "GGS_Bool GGS_filewrapper::getter_fileExistsAtPath (const GGS_string & inPath,\n"
   "                                                   Compiler * inCompiler\n"
   "                                                   COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid () && inPath.isValid ()) {\n"
   "    const GGS_string path = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;\n"
   "    if (path.isValid ()) {\n"
   "      const String directoryPath = path.stringValue ().deletingLastPathComponent () ;\n"
   "      const DirectoryWrapper * dir = getDirectory (directoryPath, mRootDirectoryPtr) ;\n"
   "      const RegularFileWrapper * file = findFileInDirectory (dir, path.stringValue ().lastPathComponent ()) ;\n"
-  "      result = GGS_bool (file != nullptr) ;\n"
+  "      result = GGS_Bool (file != nullptr) ;\n"
   "    }\n"
   "  }\n"
   "  return result ;\n"
@@ -34286,10 +34286,10 @@ const char * gWrapperFileContent_113_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_location::getter_isNowhere (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "GGS_Bool GGS_location::getter_isNowhere (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
   "  if (mInternalLocation != nullptr) {\n"
-  "    result = GGS_bool (!mInternalLocation->mSourceText.isValid ()) ;\n"
+  "    result = GGS_Bool (!mInternalLocation->mSourceText.isValid ()) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -34847,16 +34847,16 @@ const char * gWrapperFileContent_155_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_S_33__32_::getter_canAdd (const GGS_S_33__32_ & inOperand\n"
+  "GGS_Bool GGS_S_33__32_::getter_canAdd (const GGS_S_33__32_ & inOperand\n"
   "                                       COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
   "    const int32_t r = mS32 + inOperand.mS32 ;\n"
   "    const bool signA = mS32 >= 0 ;\n"
   "    const bool signB = inOperand.mS32 >= 0 ;\n"
   "    const bool signR = r >= 0 ;\n"
   "    const bool ovf = (signA == signB) && (signA != signR) ;\n"
-  "    result = GGS_bool (!ovf) ;\n"
+  "    result = GGS_Bool (!ovf) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -34881,13 +34881,13 @@ const char * gWrapperFileContent_155_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_S_33__32_::getter_canSubstract (const GGS_S_33__32_ & inOperand\n"
+  "GGS_Bool GGS_S_33__32_::getter_canSubstract (const GGS_S_33__32_ & inOperand\n"
   "                                             COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
   "    const int32_t r = mS32 - inOperand.mS32 ;\n"
   "    const bool ovf = (mS32 >= inOperand.mS32) != (r >= 0) ;\n"
-  "    result = GGS_bool (!ovf) ;\n"
+  "    result = GGS_Bool (!ovf) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -34937,9 +34937,9 @@ const char * gWrapperFileContent_155_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_S_33__32_::getter_canMultiply (const GGS_S_33__32_ & inOperand\n"
+  "GGS_Bool GGS_S_33__32_::getter_canMultiply (const GGS_S_33__32_ & inOperand\n"
   "                                            COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
   "    const int32_t r = mS32 * inOperand.mS32 ;\n"
   "    bool ovf = false ;\n"
@@ -34948,7 +34948,7 @@ const char * gWrapperFileContent_155_libpmFileWrapper =
   "    }else if (inOperand.mS32 != 0) {\n"
   "      ovf = (r / inOperand.mS32) != mS32 ;\n"
   "    }\n"
-  "    result = GGS_bool (!ovf) ;\n"
+  "    result = GGS_Bool (!ovf) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -34973,12 +34973,12 @@ const char * gWrapperFileContent_155_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_S_33__32_::getter_canDivide (const GGS_S_33__32_ & inOperand\n"
+  "GGS_Bool GGS_S_33__32_::getter_canDivide (const GGS_S_33__32_ & inOperand\n"
   "                                          COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
   "    const bool ok = (mS32 != 0) && !((mS32 == INT32_MIN) && (inOperand.mS32 == -1)) ;\n"
-  "    result = GGS_bool (ok) ;\n"
+  "    result = GGS_Bool (ok) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -35447,16 +35447,16 @@ const char * gWrapperFileContent_120_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_S_36__34_::getter_canAdd (const GGS_S_36__34_ & inOperand\n"
+  "GGS_Bool GGS_S_36__34_::getter_canAdd (const GGS_S_36__34_ & inOperand\n"
   "                                       COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
   "    const int64_t r = mS64 + inOperand.mS64 ;\n"
   "    const bool signA = mS64 >= 0 ;\n"
   "    const bool signB = inOperand.mS64 >= 0 ;\n"
   "    const bool signR = r >= 0 ;\n"
   "    const bool ovf = (signA == signB) && (signA != signR) ;\n"
-  "    result = GGS_bool (!ovf) ;\n"
+  "    result = GGS_Bool (!ovf) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -35484,13 +35484,13 @@ const char * gWrapperFileContent_120_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_S_36__34_::getter_canSubstract (const GGS_S_36__34_ & inOperand\n"
+  "GGS_Bool GGS_S_36__34_::getter_canSubstract (const GGS_S_36__34_ & inOperand\n"
   "                                             COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
   "    const int64_t r = mS64 - inOperand.mS64 ;\n"
   "    const bool ovf = (mS64 >= inOperand.mS64) != (r >= 0) ;\n"
-  "    result = GGS_bool (!ovf) ;\n"
+  "    result = GGS_Bool (!ovf) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -35541,9 +35541,9 @@ const char * gWrapperFileContent_120_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_S_36__34_::getter_canMultiply (const GGS_S_36__34_ & inOperand\n"
+  "GGS_Bool GGS_S_36__34_::getter_canMultiply (const GGS_S_36__34_ & inOperand\n"
   "                                            COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
   "    const int64_t r = mS64 * inOperand.mS64 ;\n"
   "    bool ovf = false ;\n"
@@ -35552,7 +35552,7 @@ const char * gWrapperFileContent_120_libpmFileWrapper =
   "    }else if (inOperand.mS64 != 0) {\n"
   "      ovf = (r / inOperand.mS64) != mS64 ;\n"
   "    }\n"
-  "    result = GGS_bool (!ovf) ;\n"
+  "    result = GGS_Bool (!ovf) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -35577,12 +35577,12 @@ const char * gWrapperFileContent_120_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_S_36__34_::getter_canDivide (const GGS_S_36__34_ & inOperand\n"
+  "GGS_Bool GGS_S_36__34_::getter_canDivide (const GGS_S_36__34_ & inOperand\n"
   "                                          COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
   "    const bool ok = (mS64 != 0) && !((mS64 == INT64_MIN) && (inOperand.mS64 == -1)) ;\n"
-  "    result = GGS_bool (ok) ;\n"
+  "    result = GGS_Bool (ok) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -35796,9 +35796,9 @@ const char * gWrapperFileContent_148_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_string::getter_hasPrefix (const GGS_string & inPrefix\n"
+  "GGS_Bool GGS_string::getter_hasPrefix (const GGS_string & inPrefix\n"
   "                                       COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid () && inPrefix.isValid ()) {\n"
   "    bool r = stringValue().length () >= inPrefix.stringValue ().length () ;\n"
   "    int32_t idx = 0 ;\n"
@@ -35806,16 +35806,16 @@ const char * gWrapperFileContent_148_libpmFileWrapper =
   "      r = stringValue().charAtIndex (idx COMMA_HERE) == inPrefix.stringValue().charAtIndex (idx COMMA_HERE) ;\n"
   "      idx += 1 ;\n"
   "    }\n"
-  "    result = GGS_bool (r) ;\n"
+  "    result = GGS_Bool (r) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_string::getter_hasSuffix (const GGS_string & inPrefix\n"
+  "GGS_Bool GGS_string::getter_hasSuffix (const GGS_string & inPrefix\n"
   "                                       COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid () && inPrefix.isValid ()) {\n"
   "    bool r = stringValue().length () >= inPrefix.stringValue ().length () ;\n"
   "    int32_t idx = 0 ;\n"
@@ -35824,7 +35824,7 @@ const char * gWrapperFileContent_148_libpmFileWrapper =
   "      r = stringValue().charAtIndex (leftIdx COMMA_HERE) == inPrefix.stringValue().charAtIndex (idx COMMA_HERE) ;\n"
   "      idx += 1 ;\n"
   "    }\n"
-  "    result = GGS_bool (r) ;\n"
+  "    result = GGS_Bool (r) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -35879,20 +35879,20 @@ const char * gWrapperFileContent_148_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_string::getter_fileExists (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "GGS_Bool GGS_string::getter_fileExists (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid ()) {\n"
-  "    result = GGS_bool (FileManager::fileExistsAtPath (mString)) ;\n"
+  "    result = GGS_Bool (FileManager::fileExistsAtPath (mString)) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_string::getter_directoryExists (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "GGS_Bool GGS_string::getter_directoryExists (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid ()) {\n"
-  "    result = GGS_bool (FileManager::directoryExists (mString)) ;\n"
+  "    result = GGS_Bool (FileManager::directoryExists (mString)) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -35929,7 +35929,7 @@ const char * gWrapperFileContent_148_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_string::getter_utf_33__32_Representation (const GGS_bool & inAppendZeroTerminator\n"
+  "GGS_string GGS_string::getter_utf_33__32_Representation (const GGS_Bool & inAppendZeroTerminator\n"
   "                                                         COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_string result ;\n"
   "  if (isValid () && inAppendZeroTerminator.isValid ()) {\n"
@@ -36414,23 +36414,23 @@ const char * gWrapperFileContent_148_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_string::getter_containsCharacter (const GGS_char & inCharacter\n"
+  "GGS_Bool GGS_string::getter_containsCharacter (const GGS_char & inCharacter\n"
   "                                               COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid () && inCharacter.isValid ()) {\n"
-  "    result = GGS_bool (mString.containsChar (inCharacter.charValue ())) ;\n"
+  "    result = GGS_Bool (mString.containsChar (inCharacter.charValue ())) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_string::getter_containsCharacterInRange (const GGS_char & inFirstCharacter,\n"
+  "GGS_Bool GGS_string::getter_containsCharacterInRange (const GGS_char & inFirstCharacter,\n"
   "                                                      const GGS_char & inLastCharacter\n"
   "                                                      COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid () && inFirstCharacter.isValid () && inLastCharacter.isValid ()) {\n"
-  "    result = GGS_bool (mString.containsCharInRange (inFirstCharacter.charValue (), inLastCharacter.charValue ())) ;\n"
+  "    result = GGS_Bool (mString.containsCharInRange (inFirstCharacter.charValue (), inLastCharacter.charValue ())) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -36546,7 +36546,7 @@ const char * gWrapperFileContent_148_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS__5B_string_5D_ GGS_string::getter_regularFiles (const GGS_bool & inRecursiveSearch\n"
+  "GGS__5B_string_5D_ GGS_string::getter_regularFiles (const GGS_Bool & inRecursiveSearch\n"
   "                                                    COMMA_LOCATION_ARGS) const {\n"
   "  GGS__5B_string_5D_ result ;\n"
   "  if (inRecursiveSearch.isValid ()) {\n"
@@ -36598,7 +36598,7 @@ const char * gWrapperFileContent_148_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS__5B_string_5D_ GGS_string::getter_hiddenFiles (const GGS_bool & inRecursiveSearch\n"
+  "GGS__5B_string_5D_ GGS_string::getter_hiddenFiles (const GGS_Bool & inRecursiveSearch\n"
   "                                               COMMA_LOCATION_ARGS) const {\n"
   "  GGS__5B_string_5D_ result ;\n"
   "  if (inRecursiveSearch.isValid ()) {\n"
@@ -36649,7 +36649,7 @@ const char * gWrapperFileContent_148_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS__5B_string_5D_ GGS_string::getter_directories (const GGS_bool & inRecursiveSearch\n"
+  "GGS__5B_string_5D_ GGS_string::getter_directories (const GGS_Bool & inRecursiveSearch\n"
   "                                                   COMMA_LOCATION_ARGS) const {\n"
   "  GGS__5B_string_5D_ result ;\n"
   "  if (inRecursiveSearch.isValid ()) {\n"
@@ -36714,7 +36714,7 @@ const char * gWrapperFileContent_148_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS__5B_string_5D_ GGS_string::getter_regularFilesWithExtensions (const GGS_bool & inRecursiveSearch,\n"
+  "GGS__5B_string_5D_ GGS_string::getter_regularFilesWithExtensions (const GGS_Bool & inRecursiveSearch,\n"
   "                                                                  const GGS__5B_string_5D_ & inExtensionList\n"
   "                                                                  COMMA_LOCATION_ARGS) const {\n"
   "  GGS__5B_string_5D_ result ;\n"
@@ -36782,7 +36782,7 @@ const char * gWrapperFileContent_148_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS__5B_string_5D_ GGS_string::getter_directoriesWithExtensions (const GGS_bool & inRecursiveSearch,\n"
+  "GGS__5B_string_5D_ GGS_string::getter_directoriesWithExtensions (const GGS_Bool & inRecursiveSearch,\n"
   "                                                                 const GGS__5B_string_5D_ & inExtensionList\n"
   "                                                                 COMMA_LOCATION_ARGS) const {\n"
   "  GGS__5B_string_5D_ result ;\n"
@@ -36803,10 +36803,10 @@ const char * gWrapperFileContent_148_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_string::getter_doesEnvironmentVariableExist (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "GGS_Bool GGS_string::getter_doesEnvironmentVariableExist (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid ()) {\n"
-  "    result = GGS_bool (::getenv (mString.cString ()) != nullptr) ;\n"
+  "    result = GGS_Bool (::getenv (mString.cString ()) != nullptr) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -36823,13 +36823,13 @@ const char * gWrapperFileContent_148_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_string::getter_isDecimalUnsignedNumber (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "GGS_Bool GGS_string::getter_isDecimalUnsignedNumber (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid ()) {\n"
   "    uint32_t r = 0 ;\n"
   "    bool ok = false ;\n"
   "    mString.convertToUInt32 (r, ok) ;\n"
-  "    result = GGS_bool (ok) ;\n"
+  "    result = GGS_Bool (ok) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -36854,13 +36854,13 @@ const char * gWrapperFileContent_148_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_string::getter_isDecimalUnsigned_36__34_Number (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "GGS_Bool GGS_string::getter_isDecimalUnsigned_36__34_Number (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid ()) {\n"
   "    uint64_t r = 0 ;\n"
   "    bool ok = false ;\n"
   "    mString.convertToUInt64 (r, ok) ;\n"
-  "    result = GGS_bool (ok) ;\n"
+  "    result = GGS_Bool (ok) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -36885,13 +36885,13 @@ const char * gWrapperFileContent_148_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_string::getter_isDecimalSignedNumber (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "GGS_Bool GGS_string::getter_isDecimalSignedNumber (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid ()) {\n"
   "    int32_t r = 0 ;\n"
   "    bool ok = false ;\n"
   "    mString.convertToSInt32 (r, ok) ;\n"
-  "    result = GGS_bool (ok) ;\n"
+  "    result = GGS_Bool (ok) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -36916,13 +36916,13 @@ const char * gWrapperFileContent_148_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_string::getter_isDecimalSigned_36__34_Number (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "GGS_Bool GGS_string::getter_isDecimalSigned_36__34_Number (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid ()) {\n"
   "    int64_t r = 0 ;\n"
   "    bool ok = false ;\n"
   "    mString.convertToSInt64 (r, ok) ;\n"
-  "    result = GGS_bool (ok) ;\n"
+  "    result = GGS_Bool (ok) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -36947,8 +36947,8 @@ const char * gWrapperFileContent_148_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_string::getter_isDecimalSignedBigInt (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "GGS_Bool GGS_string::getter_isDecimalSignedBigInt (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid ()) {\n"
   "    bool ok = mString.length () > 0 ;\n"
   "  //--- Sign\n"
@@ -36964,7 +36964,7 @@ const char * gWrapperFileContent_148_libpmFileWrapper =
   "      idx += 1 ;\n"
   "      ok = (c.u32 () >= '0') && (c.u32 () <= '9') ;\n"
   "    }\n"
-  "    result = GGS_bool (ok) ;\n"
+  "    result = GGS_Bool (ok) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -37006,23 +37006,23 @@ const char * gWrapperFileContent_148_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_string::getter_isDoubleNumber (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "GGS_Bool GGS_string::getter_isDoubleNumber (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid ()) {\n"
   "    double doubleValue = 0.0 ;\n"
   "    bool ok = true ;\n"
   "    mString.convertToDouble (doubleValue, ok) ;\n"
-  "    result = GGS_bool (ok) ;\n"
+  "    result = GGS_Bool (ok) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_string::getter_isSymbolicLink (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "GGS_Bool GGS_string::getter_isSymbolicLink (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid ()) {\n"
-  "    result = GGS_bool (FileManager::isSymbolicLink (mString)) ;\n"
+  "    result = GGS_Bool (FileManager::isSymbolicLink (mString)) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -37687,7 +37687,7 @@ const char * gWrapperFileContent_119_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "void GGS_string::method_writeToFileWhenDifferentContents (GGS_string inFilePath,\n"
-  "                                                             GGS_bool & outFileWritten,\n"
+  "                                                             GGS_Bool & outFileWritten,\n"
   "                                                             Compiler * inCompiler\n"
   "                                                             COMMA_LOCATION_ARGS) const {\n"
   "  if (isValid () && inFilePath.isValid ()) {\n"
@@ -37698,7 +37698,7 @@ const char * gWrapperFileContent_119_libpmFileWrapper =
   "      const String readContents = FileManager::stringWithContentOfFile (inFilePath.mString) ;\n"
   "      needToWrite = mString.compare (readContents) != 0 ;\n"
   "    }\n"
-  "    outFileWritten = GGS_bool (needToWrite) ;\n"
+  "    outFileWritten = GGS_Bool (needToWrite) ;\n"
   "    if (needToWrite) {\n"
   "      if (Compiler::performGeneration ()) {\n"
   "        const bool verboseOptionOn = true ;\n"
@@ -37759,7 +37759,7 @@ const char * gWrapperFileContent_119_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "void GGS_string::method_writeToExecutableFileWhenDifferentContents (GGS_string inFilePath,\n"
-  "                                                                       GGS_bool & outFileWritten,\n"
+  "                                                                       GGS_Bool & outFileWritten,\n"
   "                                                                       Compiler * inCompiler\n"
   "                                                                       COMMA_LOCATION_ARGS) const {\n"
   "  if (isValid () && inFilePath.isValid ()) {\n"
@@ -37770,7 +37770,7 @@ const char * gWrapperFileContent_119_libpmFileWrapper =
   "      const String readContents = FileManager::stringWithContentOfFile (inFilePath.mString) ;\n"
   "      needToWrite = mString.compare (readContents) != 0 ;\n"
   "    }\n"
-  "    outFileWritten = GGS_bool (needToWrite) ;\n"
+  "    outFileWritten = GGS_Bool (needToWrite) ;\n"
   "    if (needToWrite) {\n"
   "      if (Compiler::performGeneration ()) {\n"
   "        const bool verboseOptionOn = true ;\n"
@@ -38165,7 +38165,7 @@ const char * gWrapperFileContent_119_libpmFileWrapper =
   "                                                          GGS_string inGeneratedZone2,\n"
   "                                                          GGS_string inDefaultUserZone2,\n"
   "                                                          GGS_string inGeneratedZone3,\n"
-  "                                                          GGS_bool inMakeExecutable,\n"
+  "                                                          GGS_Bool inMakeExecutable,\n"
   "                                                          Compiler * inCompiler\n"
   "                                                          COMMA_UNUSED_LOCATION_ARGS) {\n"
   "  const bool built = (inStartPath.isValid ())\n"
@@ -38270,10 +38270,10 @@ const char * gWrapperFileContent_123_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_Timer::getter_isRunning (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "GGS_Bool GGS_Timer::getter_isRunning (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid ()) {\n"
-  "    result = GGS_bool (mTimer.isRunning ()) ;\n"
+  "    result = GGS_Bool (mTimer.isRunning ()) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -38623,13 +38623,13 @@ const char * gWrapperFileContent_107_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_U_31__36_::getter_canAdd (const GGS_U_31__36_ & inOperand\n"
+  "GGS_Bool GGS_U_31__36_::getter_canAdd (const GGS_U_31__36_ & inOperand\n"
   "                                       COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
   "    uint32_t r ;\n"
   "    const bool ovf = __builtin_add_overflow (mU16, inOperand.mU16, &r) ;\n"
-  "    result = GGS_bool (!ovf) ;\n"
+  "    result = GGS_Bool (!ovf) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -38722,11 +38722,11 @@ const char * gWrapperFileContent_107_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_U_31__36_::getter_canSubstract (const GGS_U_31__36_ & inOperand\n"
+  "GGS_Bool GGS_U_31__36_::getter_canSubstract (const GGS_U_31__36_ & inOperand\n"
   "                                             COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
-  "    result = GGS_bool (mU16 >= inOperand.mU16) ;\n"
+  "    result = GGS_Bool (mU16 >= inOperand.mU16) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -38771,13 +38771,13 @@ const char * gWrapperFileContent_107_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_U_31__36_::getter_canMultiply (const GGS_U_31__36_ & inOperand\n"
+  "GGS_Bool GGS_U_31__36_::getter_canMultiply (const GGS_U_31__36_ & inOperand\n"
   "                                            COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
   "    uint32_t r ;\n"
   "    const bool ovf = __builtin_mul_overflow (mU16, inOperand.mU16, &r) ;\n"
-  "    result = GGS_bool (!ovf) ;\n"
+  "    result = GGS_Bool (!ovf) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -38800,11 +38800,11 @@ const char * gWrapperFileContent_107_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_U_31__36_::getter_canDivide (const GGS_U_31__36_ & inOperand\n"
+  "GGS_Bool GGS_U_31__36_::getter_canDivide (const GGS_U_31__36_ & inOperand\n"
   "                                          COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
-  "    result = GGS_bool (inOperand.mU16 != 0) ;\n"
+  "    result = GGS_Bool (inOperand.mU16 != 0) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -39268,8 +39268,8 @@ const char * gWrapperFileContent_142_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_u_33__32_::getter_isUnicodeValueAssigned (UNUSED_LOCATION_ARGS) const {\n"
-  "  return GGS_bool (utf32 (mU32).isAssigned ()) ;\n"
+  "GGS_Bool GGS_u_33__32_::getter_isUnicodeValueAssigned (UNUSED_LOCATION_ARGS) const {\n"
+  "  return GGS_Bool (utf32 (mU32).isAssigned ()) ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -39298,13 +39298,13 @@ const char * gWrapperFileContent_142_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_u_33__32_::getter_canAdd (const GGS_u_33__32_ & inOperand\n"
+  "GGS_Bool GGS_u_33__32_::getter_canAdd (const GGS_u_33__32_ & inOperand\n"
   "                                  COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
   "    uint32_t r ;\n"
   "    const bool ovf = __builtin_add_overflow (mU32, inOperand.mU32, &r) ;\n"
-  "    result = GGS_bool (!ovf) ;\n"
+  "    result = GGS_Bool (!ovf) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -39397,11 +39397,11 @@ const char * gWrapperFileContent_142_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_u_33__32_::getter_canSubstract (const GGS_u_33__32_ & inOperand\n"
+  "GGS_Bool GGS_u_33__32_::getter_canSubstract (const GGS_u_33__32_ & inOperand\n"
   "                                        COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
-  "    result = GGS_bool (mU32 >= inOperand.mU32) ;\n"
+  "    result = GGS_Bool (mU32 >= inOperand.mU32) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -39446,13 +39446,13 @@ const char * gWrapperFileContent_142_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_u_33__32_::getter_canMultiply (const GGS_u_33__32_ & inOperand\n"
+  "GGS_Bool GGS_u_33__32_::getter_canMultiply (const GGS_u_33__32_ & inOperand\n"
   "                                       COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
   "    uint32_t r ;\n"
   "    const bool ovf = __builtin_mul_overflow (mU32, inOperand.mU32, &r) ;\n"
-  "    result = GGS_bool (!ovf) ;\n"
+  "    result = GGS_Bool (!ovf) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -39475,11 +39475,11 @@ const char * gWrapperFileContent_142_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_u_33__32_::getter_canDivide (const GGS_u_33__32_ & inOperand\n"
+  "GGS_Bool GGS_u_33__32_::getter_canDivide (const GGS_u_33__32_ & inOperand\n"
   "                                     COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
-  "    result = GGS_bool (inOperand.mU32 != 0) ;\n"
+  "    result = GGS_Bool (inOperand.mU32 != 0) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -39839,13 +39839,13 @@ const char * gWrapperFileContent_115_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_U_36__34_::getter_canMultiply (const GGS_U_36__34_ & inOperand\n"
+  "GGS_Bool GGS_U_36__34_::getter_canMultiply (const GGS_U_36__34_ & inOperand\n"
   "                                            COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
   "    const uint64_t r = mU64 * inOperand.mU64 ;\n"
   "    const bool ovf = (inOperand.mU64 != 0) && ((r / inOperand.mU64) != mU64) ;\n"
-  "    result = GGS_bool (!ovf) ;\n"
+  "    result = GGS_Bool (!ovf) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -39868,11 +39868,11 @@ const char * gWrapperFileContent_115_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_U_36__34_::getter_canDivide (const GGS_U_36__34_ & inOperand\n"
+  "GGS_Bool GGS_U_36__34_::getter_canDivide (const GGS_U_36__34_ & inOperand\n"
   "                                          COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
-  "    result = GGS_bool (inOperand.mU64 != 0) ;\n"
+  "    result = GGS_Bool (inOperand.mU64 != 0) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -39983,13 +39983,13 @@ const char * gWrapperFileContent_115_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_U_36__34_::getter_canAdd (const GGS_U_36__34_ & inOperand\n"
+  "GGS_Bool GGS_U_36__34_::getter_canAdd (const GGS_U_36__34_ & inOperand\n"
   "                                       COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
   "    const uint64_t r = mU64 + inOperand.mU64 ;\n"
   "    const bool ovf = r < mU64 ;\n"
-  "    result = GGS_bool (!ovf) ;\n"
+  "    result = GGS_Bool (!ovf) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -40034,11 +40034,11 @@ const char * gWrapperFileContent_115_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_U_36__34_::getter_canSubstract (const GGS_U_36__34_ & inOperand\n"
+  "GGS_Bool GGS_U_36__34_::getter_canSubstract (const GGS_U_36__34_ & inOperand\n"
   "                                             COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
-  "    result = GGS_bool (mU64 >= inOperand.mU64) ;\n"
+  "    result = GGS_Bool (mU64 >= inOperand.mU64) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -40543,13 +40543,13 @@ const char * gWrapperFileContent_140_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_U_38_::getter_canAdd (const GGS_U_38_ & inOperand\n"
+  "GGS_Bool GGS_U_38_::getter_canAdd (const GGS_U_38_ & inOperand\n"
   "                                   COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
   "    uint32_t r ;\n"
   "    const bool ovf = __builtin_add_overflow (mU8, inOperand.mU8, &r) ;\n"
-  "    result = GGS_bool (!ovf) ;\n"
+  "    result = GGS_Bool (!ovf) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -40642,11 +40642,11 @@ const char * gWrapperFileContent_140_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_U_38_::getter_canSubstract (const GGS_U_38_ & inOperand\n"
+  "GGS_Bool GGS_U_38_::getter_canSubstract (const GGS_U_38_ & inOperand\n"
   "                                         COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
-  "    result = GGS_bool (mU8 >= inOperand.mU8) ;\n"
+  "    result = GGS_Bool (mU8 >= inOperand.mU8) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -40691,13 +40691,13 @@ const char * gWrapperFileContent_140_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_U_38_::getter_canMultiply (const GGS_U_38_ & inOperand\n"
+  "GGS_Bool GGS_U_38_::getter_canMultiply (const GGS_U_38_ & inOperand\n"
   "                                        COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
   "    uint32_t r ;\n"
   "    const bool ovf = __builtin_mul_overflow (mU8, inOperand.mU8, &r) ;\n"
-  "    result = GGS_bool (!ovf) ;\n"
+  "    result = GGS_Bool (!ovf) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -40720,11 +40720,11 @@ const char * gWrapperFileContent_140_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_bool GGS_U_38_::getter_canDivide (const GGS_U_38_ & inOperand\n"
+  "GGS_Bool GGS_U_38_::getter_canDivide (const GGS_U_38_ & inOperand\n"
   "                                      COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_bool result ;\n"
+  "  GGS_Bool result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
-  "    result = GGS_bool (inOperand.mU8 != 0) ;\n"
+  "    result = GGS_Bool (inOperand.mU8 != 0) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -43399,7 +43399,7 @@ const char * gWrapperFileContent_104_libpmFileWrapper =
   "    if (produceSyntaxTree) {\n"
   "      syntaxTreeDescriptionString.appendCString (\"}\\n\") ;\n"
   "      const String dotFilePath = sourceFilePath ().deletingPathExtension () + String (\".dot\") ;\n"
-  "      GGS_bool fileWritten ;\n"
+  "      GGS_Bool fileWritten ;\n"
   "      GGS_string (syntaxTreeDescriptionString).method_writeToFileWhenDifferentContents (GGS_string (dotFilePath), fileWritten, this COMMA_HERE) ;\n"
   "    }\n"
   "  //--- Set current read location to 0\n"
@@ -43721,7 +43721,7 @@ const char * gWrapperFileContent_104_libpmFileWrapper =
   "    if (produceSyntaxTree) {\n"
   "      syntaxTreeDescriptionString.appendCString (\"}\\n\") ;\n"
   "      const String dotFilePath = sourceFilePath ().deletingPathExtension () + \".dot\" ;\n"
-  "      GGS_bool fileWritten ;\n"
+  "      GGS_Bool fileWritten ;\n"
   "      GGS_string (syntaxTreeDescriptionString).method_writeToFileWhenDifferentContents (GGS_string (dotFilePath), fileWritten, this COMMA_HERE) ;\n"
   "    }\n"
   "    if (executionModeIsSyntaxAnalysisOnly ()) {\n"
@@ -48969,11 +48969,11 @@ static const RegularFileWrapper * gWrapperAllFiles_libpmFileWrapper_9 [59] = {
   & gWrapperFile_145_libpmFileWrapper,
   & gWrapperFile_149_libpmFileWrapper,
   & gWrapperFile_125_libpmFileWrapper,
+  & gWrapperFile_105_libpmFileWrapper,
   & gWrapperFile_108_libpmFileWrapper,
   & gWrapperFile_137_libpmFileWrapper,
   & gWrapperFile_99_libpmFileWrapper,
   & gWrapperFile_121_libpmFileWrapper,
-  & gWrapperFile_105_libpmFileWrapper,
   & gWrapperFile_138_libpmFileWrapper,
   & gWrapperFile_130_libpmFileWrapper,
   & gWrapperFile_126_libpmFileWrapper,

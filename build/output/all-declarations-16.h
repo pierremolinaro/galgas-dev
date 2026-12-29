@@ -24,8 +24,8 @@ void routine_semanticAnalysisOfSyntaxComponent_3F__26__3F__3F__3F__3F__3F__26__3
                                                                                                         const class GGS_predefinedTypes constinArgument8,
                                                                                                         const class GGS_terminalMap constinArgument9,
                                                                                                         const class GGS_StringSet constinArgument10,
-                                                                                                        const class GGS_bool constinArgument11,
-                                                                                                        const class GGS_bool constinArgument12,
+                                                                                                        const class GGS_Bool constinArgument11,
+                                                                                                        const class GGS_Bool constinArgument12,
                                                                                                         class GGS_syntaxDeclarationForGeneration & outArgument13,
                                                                                                         Compiler * inCompiler
                                                                                                         COMMA_LOCATION_ARGS) ;
@@ -62,7 +62,7 @@ void routine_semanticAnalysisOfRuleLabel_3F__26__3F__3F__3F__26__3F__3F__3F__3F_
                                                                                                               const class GGS_analysisContext constinArgument4,
                                                                                                               class GGS_unifiedTypeMap & ioArgument5,
                                                                                                               const class GGS_terminalMap constinArgument6,
-                                                                                                              const class GGS_bool constinArgument7,
+                                                                                                              const class GGS_Bool constinArgument7,
                                                                                                               const class GGS_string constinArgument8,
                                                                                                               const class GGS_nonterminalMap constinArgument9,
                                                                                                               const class GGS_string constinArgument10,
@@ -91,7 +91,7 @@ class GGS_string function_arrayTypeHeader_31_ (const class GGS_string & constinA
 
 class GGS_string function_arrayTypeSpecificImplementation (const class GGS_string & constinArgument0,
                                                            const class GGS_string & constinArgument1,
-                                                           const class GGS_bool & constinArgument2,
+                                                           const class GGS_Bool & constinArgument2,
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) ;
 
@@ -153,9 +153,9 @@ class GGS_string function_structTypeSpecificImplementation (const class GGS_stri
                                                             const class GGS__5B_typedProperty_5D_ & constinArgument2,
                                                             const class GGS__5B_typedProperty_5D_ & constinArgument3,
                                                             const class GGS_string & constinArgument4,
-                                                            const class GGS_bool & constinArgument5,
-                                                            const class GGS_bool & constinArgument6,
-                                                            const class GGS_bool & constinArgument7,
+                                                            const class GGS_Bool & constinArgument5,
+                                                            const class GGS_Bool & constinArgument6,
+                                                            const class GGS_Bool & constinArgument7,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) ;
 
@@ -185,7 +185,7 @@ class GGS_string function_enumTypeHeader_31_WithAssociatedValues (const class GG
 class GGS_string function_enumTypeSpecificImplementationNoAssociatedValues (const class GGS_string & constinArgument0,
                                                                             const class GGS_string & constinArgument1,
                                                                             const class GGS__5B_enumConstantForGeneration_5D_ & constinArgument2,
-                                                                            const class GGS_bool & constinArgument3,
+                                                                            const class GGS_Bool & constinArgument3,
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) ;
 
@@ -196,7 +196,7 @@ class GGS_string function_enumTypeSpecificImplementationNoAssociatedValues (cons
 class GGS_string function_enumTypeSpecificImplementationWithAssociatedValues (const class GGS_string & constinArgument0,
                                                                               const class GGS_string & constinArgument1,
                                                                               const class GGS__5B_enumConstantForGeneration_5D_ & constinArgument2,
-                                                                              const class GGS_bool & constinArgument3,
+                                                                              const class GGS_Bool & constinArgument3,
                                                                               Compiler * inCompiler
                                                                               COMMA_LOCATION_ARGS) ;
 
@@ -217,7 +217,7 @@ class GGS_string function_optionSetTypeSpecificImplementation (const class GGS_s
                                                                const class GGS_string & constinArgument1,
                                                                const class GGS__5B_lstring_5D_ & constinArgument2,
                                                                const class GGS_bigint & constinArgument3,
-                                                               const class GGS_bool & constinArgument4,
+                                                               const class GGS_Bool & constinArgument4,
                                                                Compiler * inCompiler
                                                                COMMA_LOCATION_ARGS) ;
 
@@ -272,7 +272,7 @@ class GGS_string function_optionalTypeHeader_31_ (const class GGS_string & const
 class GGS_string function_optionalTypeSpecificImplementation (const class GGS_string & constinArgument0,
                                                               const class GGS_string & constinArgument1,
                                                               const class GGS_string & constinArgument2,
-                                                              const class GGS_bool & constinArgument3,
+                                                              const class GGS_Bool & constinArgument3,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) ;
 
@@ -315,7 +315,7 @@ class GGS_string function_mapTypeHeader_31_ (const class GGS_string & constinArg
                                              const class GGS__5B_enumerationDescriptor_5D_ & constinArgument1,
                                              const class GGS_unifiedTypeMapEntry & constinArgument2,
                                              const class GGS_string & constinArgument3,
-                                             const class GGS_bool & constinArgument4,
+                                             const class GGS_Bool & constinArgument4,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) ;
 
@@ -332,9 +332,9 @@ class GGS_string function_mapTypeSpecificImplementation (const class GGS_string 
                                                          const class GGS__5B_mapAccessorAST_5D_ & constinArgument6,
                                                          const class GGS__5B_mapAccessorAST_5D_ & constinArgument7,
                                                          const class GGS__5B_mapAccessorAST_5D_ & constinArgument8,
-                                                         const class GGS_bool & constinArgument9,
-                                                         const class GGS_bool & constinArgument10,
-                                                         const class GGS_bool & constinArgument11,
+                                                         const class GGS_Bool & constinArgument9,
+                                                         const class GGS_Bool & constinArgument10,
+                                                         const class GGS_Bool & constinArgument11,
                                                          Compiler * inCompiler
                                                          COMMA_LOCATION_ARGS) ;
 

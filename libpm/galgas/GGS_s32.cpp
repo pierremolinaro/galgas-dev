@@ -287,16 +287,16 @@ GGS_S_33__32_ GGS_S_33__32_::add_operation (const GGS_S_33__32_ & inOperand,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_S_33__32_::getter_canAdd (const GGS_S_33__32_ & inOperand
+GGS_Bool GGS_S_33__32_::getter_canAdd (const GGS_S_33__32_ & inOperand
                                        COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inOperand.isValid ()) {
     const int32_t r = mS32 + inOperand.mS32 ;
     const bool signA = mS32 >= 0 ;
     const bool signB = inOperand.mS32 >= 0 ;
     const bool signR = r >= 0 ;
     const bool ovf = (signA == signB) && (signA != signR) ;
-    result = GGS_bool (!ovf) ;
+    result = GGS_Bool (!ovf) ;
   }
   return result ;
 }
@@ -321,13 +321,13 @@ GGS_S_33__32_ GGS_S_33__32_::subtract_operation (const GGS_S_33__32_ & inOperand
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_S_33__32_::getter_canSubstract (const GGS_S_33__32_ & inOperand
+GGS_Bool GGS_S_33__32_::getter_canSubstract (const GGS_S_33__32_ & inOperand
                                              COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inOperand.isValid ()) {
     const int32_t r = mS32 - inOperand.mS32 ;
     const bool ovf = (mS32 >= inOperand.mS32) != (r >= 0) ;
-    result = GGS_bool (!ovf) ;
+    result = GGS_Bool (!ovf) ;
   }
   return result ;
 }
@@ -377,9 +377,9 @@ GGS_S_33__32_ GGS_S_33__32_::multiply_operation (const GGS_S_33__32_ & inOperand
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_S_33__32_::getter_canMultiply (const GGS_S_33__32_ & inOperand
+GGS_Bool GGS_S_33__32_::getter_canMultiply (const GGS_S_33__32_ & inOperand
                                             COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inOperand.isValid ()) {
     const int32_t r = mS32 * inOperand.mS32 ;
     bool ovf = false ;
@@ -388,7 +388,7 @@ GGS_bool GGS_S_33__32_::getter_canMultiply (const GGS_S_33__32_ & inOperand
     }else if (inOperand.mS32 != 0) {
       ovf = (r / inOperand.mS32) != mS32 ;
     }
-    result = GGS_bool (!ovf) ;
+    result = GGS_Bool (!ovf) ;
   }
   return result ;
 }
@@ -413,12 +413,12 @@ GGS_S_33__32_ GGS_S_33__32_::divide_operation (const GGS_S_33__32_ & inOperand,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_S_33__32_::getter_canDivide (const GGS_S_33__32_ & inOperand
+GGS_Bool GGS_S_33__32_::getter_canDivide (const GGS_S_33__32_ & inOperand
                                           COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inOperand.isValid ()) {
     const bool ok = (mS32 != 0) && !((mS32 == INT32_MIN) && (inOperand.mS32 == -1)) ;
-    result = GGS_bool (ok) ;
+    result = GGS_Bool (ok) ;
   }
   return result ;
 }

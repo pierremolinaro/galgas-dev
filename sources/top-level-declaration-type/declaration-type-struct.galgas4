@@ -76,7 +76,7 @@ final class @structDeclarationAST : @semanticDeclarationAST {
   private let [@propertyInCollectionAST] mStructurePropertyListAST
   private let @string enumeratedElementTypeName #initArgLabel // Empty string if not enumerable
   private let @structComparison comparison #initArgLabel
-  private let @bool isUsefullStruct #initArgLabel
+  private let @Bool isUsefullStruct #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -358,8 +358,8 @@ final class @structTypeForGeneration : @semanticTypeForGeneration {
   private let [@typedProperty] mTypedPropertyList
   private let [@typedProperty] mConstructorArgumentList
   private let @string mConstructorInitializationCode
-  private let @bool mConstructorNeedsCompilerVar
-  private let @bool synthetizeAnInitializer
+  private let @Bool mConstructorNeedsCompilerVar
+  private let @Bool synthetizeAnInitializer
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -472,9 +472,9 @@ private func structTypeSpecificImplementation (@string type_name,
                                                ?[@typedProperty] property_list,
                                                ?[@typedProperty] initializer_argument_list,
                                                ?@string constructor_initialization_code,
-                                               ?@bool constructor_needs_compiler_var,
-                                               ?@bool generate_synthetized_initializer,
-                                               ?@bool generate_comparison) -> @string {
+                                               ?@Bool constructor_needs_compiler_var,
+                                               ?@Bool generate_synthetized_initializer,
+                                               ?@Bool generate_comparison) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
 

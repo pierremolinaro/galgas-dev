@@ -26,7 +26,7 @@ proc enterClassFunctionWithoutArgument (?!@classFunctionMap ioClassFunctionMap,
   ?!@unifiedTypeMap ioUnifiedTypeMap,
   ?name:let @string inClassFunctionName,
   ?resultTypeName:let @string inReturnedTypeName,
-  ?hasLexiqueArg:let @bool inHasLexiqueArgument) {
+  ?hasLexiqueArg:let @Bool inHasLexiqueArgument) {
   !?ioUnifiedTypeMap.makeEntryFromString (
     inReturnedTypeName,
     ?let @unifiedTypeMapEntry returnedTypeIndex
@@ -48,7 +48,7 @@ proc enterClassFunctionWithArgument (
   ?argTypeName:let @string inArgument1TypeName,
   ?argName:let @string inArgument1Name,
   ?resultTypeName:let @string inReturnedTypeName,
-  ?hasLexiqueArg:let @bool inHasLexiqueArgument) {
+  ?hasLexiqueArg:let @Bool inHasLexiqueArgument) {
   !?ioUnifiedTypeMap.makeEntryFromString (inReturnedTypeName, ?let returnedTypeIndex)
   !?ioUnifiedTypeMap.makeEntryFromString (inArgument1TypeName, ?let t)
   !?ioClassFunctionMap.insertOrReplace
@@ -71,7 +71,7 @@ proc enterClassFunctionWith2Arguments (?!@classFunctionMap ioClassFunctionMap,
                                        ?argTypeName2:let @string inArgument2TypeName,
                                        ?argName2:let @string inArgument2Name,
                                        ?resultTypeName:let @string inReturnedTypeName,
-                                       ?hasLexiqueArg:let @bool inHasLexiqueArgument) {
+                                       ?hasLexiqueArg:let @Bool inHasLexiqueArgument) {
   !?ioUnifiedTypeMap.makeEntryFromString (inReturnedTypeName, ?let returnedTypeIndex)
   var argumentTypeList = [@functionSignatureElement] ()
   var @unifiedTypeMapEntry t
@@ -102,7 +102,7 @@ proc enterClassFunctionWith3Arguments (?!@classFunctionMap ioClassFunctionMap,
                                        ?argTypeName3:let @string inArgument3TypeName,
                                        ?argName3:let @string inArgument3Name,
                                        ?resultTypeName:let @string inReturnedTypeName,
-                                       ?hasLexiqueArg:let @bool inHasLexiqueArgument) {
+                                       ?hasLexiqueArg:let @Bool inHasLexiqueArgument) {
   !?ioUnifiedTypeMap.makeEntryFromString (inReturnedTypeName, ?let returnedTypeIndex)
   !?ioUnifiedTypeMap.makeEntryFromString (inArgument1TypeName, ?var t)
   var [@functionSignatureElement] argumentTypeList = @()

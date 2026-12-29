@@ -21,7 +21,7 @@
 
 abstract class @semanticDeclarationAST {
 
-  protected let @bool isPredefined #initArgLabel
+  protected let @Bool isPredefined #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

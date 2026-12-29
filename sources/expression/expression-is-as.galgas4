@@ -105,7 +105,7 @@ final class @asClassCastingInExpressionAST : @semanticExpressionAST {
     if expression.mResultType.definition.typeKind is classType then
     //--- Check expression type is a descendant of named type
       var @unifiedTypeMapEntry t = type
-      var @bool found = t == expression.mResultType
+      var @Bool found = t == expression.mResultType
       loop
       while (not found) & t.definition.superType != .null do
         t = t.definition.superType
@@ -175,7 +175,7 @@ final class @isInstanceOfClassInExpressionAST : @semanticExpressionAST {
     if expression.mResultType.definition.typeKind is classType then
     //--- Check expression type is a descendant of named type
       var @unifiedTypeMapEntry t = castType
-      var @bool found = t == expression.mResultType
+      var @Bool found = t == expression.mResultType
       loop while (not found) & t.definition.superType != .null do
         t = t.definition.superType
         found = t == expression.mResultType
@@ -292,7 +292,7 @@ final class @isInstanceOfClassInExpressionForGeneration : @semanticExpressionFor
     )
   //--- Generated test
     self.mCastType.addHeaderFileName (!?ioInclusionSet)
-    outCppExpression = "GGS_bool (nullptr != dynamic_cast <const cPtr_"
+    outCppExpression = "GGS_Bool (nullptr != dynamic_cast <const cPtr_"
     + typeNameRepresentation
     + " *> (" + receiverExpression + ".ptr ()))"
   }

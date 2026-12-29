@@ -148,7 +148,7 @@ final class @superInitInstructionForGeneration : @semanticInstructionForGenerati
   override proc generateInstruction (?!@StringSet ioInclusionSet,
                                        ?!@u32 ioTemporaryVariableIndex,
                                        ?!@StringSet ioUnusedVariableCppNameSet,
-                                       let @bool _inGenerateSyntaxDirectedTranslationString,
+                                       let @Bool _inGenerateSyntaxDirectedTranslationString,
                                        ?!@string ioGeneratedCode) {
     var [@string] getterArgumentCppNameList = @()
     for expression in self.mActualParameterList do

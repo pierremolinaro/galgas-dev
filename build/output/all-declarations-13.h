@@ -15,7 +15,7 @@
 
 void routine_enterInstanceMethodWithoutArgument_26__3F_methodName_3F_ (class GGS_instanceMethodMap & ioArgument0,
                                                                        const class GGS_string constinArgument1,
-                                                                       const class GGS_bool constinArgument2,
+                                                                       const class GGS_Bool constinArgument2,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) ;
 
@@ -28,7 +28,7 @@ void routine_enterInstanceMethodWithInputArgument_26__26__3F_inputArgTypeName_3F
                                                                                                                  const class GGS_string constinArgument2,
                                                                                                                  const class GGS_string constinArgument3,
                                                                                                                  const class GGS_string constinArgument4,
-                                                                                                                 const class GGS_bool constinArgument5,
+                                                                                                                 const class GGS_Bool constinArgument5,
                                                                                                                  Compiler * inCompiler
                                                                                                                  COMMA_LOCATION_ARGS) ;
 
@@ -40,7 +40,7 @@ void routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_return
                                                                                                                    class GGS_unifiedTypeMap & ioArgument1,
                                                                                                                    const class GGS_string constinArgument2,
                                                                                                                    const class GGS_string constinArgument3,
-                                                                                                                   const class GGS_bool constinArgument4,
+                                                                                                                   const class GGS_Bool constinArgument4,
                                                                                                                    Compiler * inCompiler
                                                                                                                    COMMA_LOCATION_ARGS) ;
 
@@ -52,7 +52,7 @@ void routine_enterInheritedGetterWithoutArgument_26__26__3F_getterName_3F_return
                                                                                                                    class GGS_unifiedTypeMap & ioArgument1,
                                                                                                                    const class GGS_string constinArgument2,
                                                                                                                    const class GGS_string constinArgument3,
-                                                                                                                   const class GGS_bool constinArgument4,
+                                                                                                                   const class GGS_Bool constinArgument4,
                                                                                                                    Compiler * inCompiler
                                                                                                                    COMMA_LOCATION_ARGS) ;
 
@@ -66,7 +66,7 @@ void routine_enterInheritedGetterWithArgument_26__26__3F_getterName_3F_argumentT
                                                                                                                                                     const class GGS_string constinArgument3,
                                                                                                                                                     const class GGS_string constinArgument4,
                                                                                                                                                     const class GGS_string constinArgument5,
-                                                                                                                                                    const class GGS_bool constinArgument6,
+                                                                                                                                                    const class GGS_Bool constinArgument6,
                                                                                                                                                     Compiler * inCompiler
                                                                                                                                                     COMMA_LOCATION_ARGS) ;
 
@@ -80,7 +80,7 @@ void routine_enterBaseGetterWithArgument_26__26__3F_getterName_3F_argumentTypeNa
                                                                                                                                                const class GGS_string constinArgument3,
                                                                                                                                                const class GGS_string constinArgument4,
                                                                                                                                                const class GGS_string constinArgument5,
-                                                                                                                                               const class GGS_bool constinArgument6,
+                                                                                                                                               const class GGS_Bool constinArgument6,
                                                                                                                                                Compiler * inCompiler
                                                                                                                                                COMMA_LOCATION_ARGS) ;
 
@@ -96,7 +96,7 @@ void routine_enterBaseGetterWith_32_Arguments_26__26__3F__3F__3F__3F__3F__3F_ret
                                                                                                                       const class GGS_string constinArgument5,
                                                                                                                       const class GGS_string constinArgument6,
                                                                                                                       const class GGS_string constinArgument7,
-                                                                                                                      const class GGS_bool constinArgument8,
+                                                                                                                      const class GGS_Bool constinArgument8,
                                                                                                                       Compiler * inCompiler
                                                                                                                       COMMA_LOCATION_ARGS) ;
 
@@ -108,7 +108,7 @@ void routine_enterBaseGetterWithoutArgument_26__26__3F_getterName_3F_returnedTyp
                                                                                                               class GGS_unifiedTypeMap & ioArgument1,
                                                                                                               const class GGS_string constinArgument2,
                                                                                                               const class GGS_string constinArgument3,
-                                                                                                              const class GGS_bool constinArgument4,
+                                                                                                              const class GGS_Bool constinArgument4,
                                                                                                               Compiler * inCompiler
                                                                                                               COMMA_LOCATION_ARGS) ;
 
@@ -123,7 +123,7 @@ void routine_enterBaseGetterWithArgument_26__26__3F_getterName_3F_argSelector_3F
                                                                                                                                                 const class GGS_string constinArgument4,
                                                                                                                                                 const class GGS_string constinArgument5,
                                                                                                                                                 const class GGS_string constinArgument6,
-                                                                                                                                                const class GGS_bool constinArgument7,
+                                                                                                                                                const class GGS_Bool constinArgument7,
                                                                                                                                                 Compiler * inCompiler
                                                                                                                                                 COMMA_LOCATION_ARGS) ;
 
@@ -137,7 +137,7 @@ void routine_enterBaseFinalGetterWithArgument_26__26__3F_getterName_3F__3F__3F_r
                                                                                                                         const class GGS_string constinArgument3,
                                                                                                                         const class GGS_string constinArgument4,
                                                                                                                         const class GGS_string constinArgument5,
-                                                                                                                        const class GGS_bool constinArgument6,
+                                                                                                                        const class GGS_Bool constinArgument6,
                                                                                                                         Compiler * inCompiler
                                                                                                                         COMMA_LOCATION_ARGS) ;
 
@@ -155,7 +155,7 @@ void routine_enterBaseGetterWith_32_Arguments_26__26__3F_getterName_3F_arg_31_Se
                                                                                                                                                                                                                           const class GGS_string constinArgument7,
                                                                                                                                                                                                                           const class GGS_string constinArgument8,
                                                                                                                                                                                                                           const class GGS_string constinArgument9,
-                                                                                                                                                                                                                          const class GGS_bool constinArgument10,
+                                                                                                                                                                                                                          const class GGS_Bool constinArgument10,
                                                                                                                                                                                                                           Compiler * inCompiler
                                                                                                                                                                                                                           COMMA_LOCATION_ARGS) ;
 
@@ -171,7 +171,7 @@ void routine_enterBaseFinalGetterWith_32_Arguments_26__26__3F_getterName_3F__3F_
                                                                                                                                      const class GGS_string constinArgument5,
                                                                                                                                      const class GGS_string constinArgument6,
                                                                                                                                      const class GGS_string constinArgument7,
-                                                                                                                                     const class GGS_bool constinArgument8,
+                                                                                                                                     const class GGS_Bool constinArgument8,
                                                                                                                                      Compiler * inCompiler
                                                                                                                                      COMMA_LOCATION_ARGS) ;
 
@@ -189,7 +189,7 @@ void routine_enterBaseFinalGetterWith_33_Arguments_26__26__3F__3F__3F__3F__3F__3
                                                                                                                                    const class GGS_string constinArgument7,
                                                                                                                                    const class GGS_string constinArgument8,
                                                                                                                                    const class GGS_string constinArgument9,
-                                                                                                                                   const class GGS_bool constinArgument10,
+                                                                                                                                   const class GGS_Bool constinArgument10,
                                                                                                                                    Compiler * inCompiler
                                                                                                                                    COMMA_LOCATION_ARGS) ;
 
@@ -220,12 +220,12 @@ void routine_addExtensions_3F__3F__3F__3F__26__26__3F__3F_isClass_26__26__26__26
                                                                                                     class GGS_semanticContext & ioArgument4,
                                                                                                     class GGS_unifiedTypeMap & ioArgument5,
                                                                                                     const class GGS_lstring constinArgument6,
-                                                                                                    const class GGS_bool constinArgument7,
+                                                                                                    const class GGS_Bool constinArgument7,
                                                                                                     class GGS_initializerMap & ioArgument8,
                                                                                                     class GGS_getterMap & ioArgument9,
                                                                                                     class GGS_setterMap & ioArgument10,
                                                                                                     class GGS_instanceMethodMap & ioArgument11,
-                                                                                                    const class GGS_bool constinArgument12,
+                                                                                                    const class GGS_Bool constinArgument12,
                                                                                                     Compiler * inCompiler
                                                                                                     COMMA_LOCATION_ARGS) ;
 
@@ -237,7 +237,7 @@ void routine_enterClassFunctionWithoutArgument_26__26__3F_name_3F_resultTypeName
                                                                                                    class GGS_unifiedTypeMap & ioArgument1,
                                                                                                    const class GGS_string constinArgument2,
                                                                                                    const class GGS_string constinArgument3,
-                                                                                                   const class GGS_bool constinArgument4,
+                                                                                                   const class GGS_Bool constinArgument4,
                                                                                                    Compiler * inCompiler
                                                                                                    COMMA_LOCATION_ARGS) ;
 
@@ -286,7 +286,7 @@ void routine_enterClassFunctionWith_33_Arguments_26__26__3F_name_3F_label_31__3F
                                                                                                                                                                                                                                                   const class GGS_string constinArgument10,
                                                                                                                                                                                                                                                   const class GGS_string constinArgument11,
                                                                                                                                                                                                                                                   const class GGS_string constinArgument12,
-                                                                                                                                                                                                                                                  const class GGS_bool constinArgument13,
+                                                                                                                                                                                                                                                  const class GGS_Bool constinArgument13,
                                                                                                                                                                                                                                                   Compiler * inCompiler
                                                                                                                                                                                                                                                   COMMA_LOCATION_ARGS) ;
 
@@ -310,7 +310,7 @@ class GGS_lstring function_timer_5F_type_5F_name (Compiler * inCompiler
 
 void routine_enterModifierWithoutArgument_26__3F__3F_compilerArg (class GGS_setterMap & ioArgument0,
                                                                   const class GGS_string constinArgument1,
-                                                                  const class GGS_bool constinArgument2,
+                                                                  const class GGS_Bool constinArgument2,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) ;
 
@@ -338,7 +338,7 @@ void routine_enterClassFunctionWithArgument_26__26__3F_name_3F_argTypeName_3F_ar
                                                                                                                           const class GGS_string constinArgument3,
                                                                                                                           const class GGS_string constinArgument4,
                                                                                                                           const class GGS_string constinArgument5,
-                                                                                                                          const class GGS_bool constinArgument6,
+                                                                                                                          const class GGS_Bool constinArgument6,
                                                                                                                           Compiler * inCompiler
                                                                                                                           COMMA_LOCATION_ARGS) ;
 
@@ -356,7 +356,7 @@ void routine_enterClassFunctionWith_32_Arguments_26__26__3F_name_3F_argLabel_31_
                                                                                                                                                                                                          const class GGS_string constinArgument7,
                                                                                                                                                                                                          const class GGS_string constinArgument8,
                                                                                                                                                                                                          const class GGS_string constinArgument9,
-                                                                                                                                                                                                         const class GGS_bool constinArgument10,
+                                                                                                                                                                                                         const class GGS_Bool constinArgument10,
                                                                                                                                                                                                          Compiler * inCompiler
                                                                                                                                                                                                          COMMA_LOCATION_ARGS) ;
 
@@ -369,7 +369,7 @@ void routine_enterModifierWithInputArgument_26__26__3F_argTypeName_3F_argName_3F
                                                                                                             const class GGS_string constinArgument2,
                                                                                                             const class GGS_string constinArgument3,
                                                                                                             const class GGS_string constinArgument4,
-                                                                                                            const class GGS_bool constinArgument5,
+                                                                                                            const class GGS_Bool constinArgument5,
                                                                                                             Compiler * inCompiler
                                                                                                             COMMA_LOCATION_ARGS) ;
 
@@ -384,7 +384,7 @@ void routine_enterModifierWithOutputAndInputArguments_26__26__3F_outputArgTypeNa
                                                                                                                                                                       const class GGS_string constinArgument4,
                                                                                                                                                                       const class GGS_string constinArgument5,
                                                                                                                                                                       const class GGS_string constinArgument6,
-                                                                                                                                                                      const class GGS_bool constinArgument7,
+                                                                                                                                                                      const class GGS_Bool constinArgument7,
                                                                                                                                                                       Compiler * inCompiler
                                                                                                                                                                       COMMA_LOCATION_ARGS) ;
 
@@ -399,7 +399,7 @@ void routine_enterModifierWith_32_InputArguments_26__26__3F_arg_31_TypeName_3F_a
                                                                                                                                                            const class GGS_string constinArgument4,
                                                                                                                                                            const class GGS_string constinArgument5,
                                                                                                                                                            const class GGS_string constinArgument6,
-                                                                                                                                                           const class GGS_bool constinArgument7,
+                                                                                                                                                           const class GGS_Bool constinArgument7,
                                                                                                                                                            Compiler * inCompiler
                                                                                                                                                            COMMA_LOCATION_ARGS) ;
 
@@ -764,7 +764,7 @@ class GGS_string function_programFileImplementation (const class GGS_string & co
 //   Routine convertBigInt&&?fromType
 //--------------------------------------------------------------------------------------------------
 
-void routine_convertBigInt_26__26__3F_fromType (class GGS_bool & ioArgument0,
+void routine_convertBigInt_26__26__3F_fromType (class GGS_Bool & ioArgument0,
                                                 class GGS_semanticExpressionForGeneration & ioArgument1,
                                                 const class GGS_unifiedTypeMapEntry constinArgument2,
                                                 Compiler * inCompiler

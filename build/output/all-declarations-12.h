@@ -18,7 +18,7 @@ void routine_enterClassMethodWithInputArgument_26__26__3F_methodName_3F_argType_
                                                                                                                 const class GGS_string constinArgument2,
                                                                                                                 const class GGS_string constinArgument3,
                                                                                                                 const class GGS_string constinArgument4,
-                                                                                                                const class GGS_bool constinArgument5,
+                                                                                                                const class GGS_Bool constinArgument5,
                                                                                                                 Compiler * inCompiler
                                                                                                                 COMMA_LOCATION_ARGS) ;
 
@@ -30,7 +30,7 @@ void routine_enterClassMethodWithStringInputArgument_26__26__3F_classMethod_3F_a
                                                                                                        class GGS_unifiedTypeMap & ioArgument1,
                                                                                                        const class GGS_string constinArgument2,
                                                                                                        const class GGS_string constinArgument3,
-                                                                                                       const class GGS_bool constinArgument4,
+                                                                                                       const class GGS_Bool constinArgument4,
                                                                                                        Compiler * inCompiler
                                                                                                        COMMA_LOCATION_ARGS) ;
 
@@ -43,8 +43,8 @@ class GGS_string function_syntaxAnalyserClassDeclaration (const class GGS_string
                                                           const class GGS_nonterminalMap & constinArgument2,
                                                           const class GGS__5B_ruleDeclarationAST_5D_ & constinArgument3,
                                                           const class GGS__5B_u_33__32__5D_ & constinArgument4,
-                                                          const class GGS_bool & constinArgument5,
-                                                          const class GGS_bool & constinArgument6,
+                                                          const class GGS_Bool & constinArgument5,
+                                                          const class GGS_Bool & constinArgument6,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) ;
 
@@ -61,16 +61,16 @@ class GGS__5B_semanticInstructionForGeneration_5D_ function_syntaxSignatureOfIns
 //   Routine generateProcedure?static?&???????!
 //--------------------------------------------------------------------------------------------------
 
-void routine_generateProcedure_3F_static_3F__26__3F__3F__3F__3F__3F__3F__3F__21_ (const class GGS_bool constinArgument0,
+void routine_generateProcedure_3F_static_3F__26__3F__3F__3F__3F__3F__3F__3F__21_ (const class GGS_Bool constinArgument0,
                                                                                   const class GGS_string constinArgument1,
                                                                                   class GGS_StringSet & ioArgument2,
                                                                                   const class GGS__5B_formalParameterForGeneration_5D_ constinArgument3,
                                                                                   const class GGS__5B_semanticInstructionForGeneration_5D_ constinArgument4,
-                                                                                  const class GGS_bool constinArgument5,
+                                                                                  const class GGS_Bool constinArgument5,
                                                                                   const class GGS_string constinArgument6,
-                                                                                  const class GGS_bool constinArgument7,
-                                                                                  const class GGS_bool constinArgument8,
-                                                                                  const class GGS_bool constinArgument9,
+                                                                                  const class GGS_Bool constinArgument7,
+                                                                                  const class GGS_Bool constinArgument8,
+                                                                                  const class GGS_Bool constinArgument9,
                                                                                   class GGS_string & outArgument10,
                                                                                   Compiler * inCompiler
                                                                                   COMMA_LOCATION_ARGS) ;
@@ -86,8 +86,8 @@ void routine_generateFunction_3F__26__3F__3F__3F__3F__3F__3F_static_3F_const_21_
                                                                                   const class GGS_string constinArgument4,
                                                                                   const class GGS_unifiedTypeMapEntry constinArgument5,
                                                                                   const class GGS_string constinArgument6,
-                                                                                  const class GGS_bool constinArgument7,
-                                                                                  const class GGS_bool constinArgument8,
+                                                                                  const class GGS_Bool constinArgument7,
+                                                                                  const class GGS_Bool constinArgument8,
                                                                                   class GGS_string & outArgument9,
                                                                                   Compiler * inCompiler
                                                                                   COMMA_LOCATION_ARGS) ;
@@ -136,7 +136,7 @@ class GGS_string function_unifiedClassBodyForType (const class GGS_string & cons
                                                    const class GGS__5B_enumerationDescriptor_5D_ & constinArgument9,
                                                    const class GGS_typeFeatures & constinArgument10,
                                                    const class GGS_unifiedTypeMapEntry & constinArgument11,
-                                                   const class GGS_bool & constinArgument12,
+                                                   const class GGS_Bool & constinArgument12,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) ;
 
@@ -345,7 +345,7 @@ void routine_generateSemanticDeclarationsGalgas_33__3F__3F__3F__26_swift_26__26_
 //  Function gGenerateFewHeaderFiles
 //--------------------------------------------------------------------------------------------------
 
-class GGS_bool function_gGenerateFewHeaderFiles (Compiler * inCompiler
+class GGS_Bool function_gGenerateFewHeaderFiles (Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
@@ -652,7 +652,7 @@ void routine_analyzeSyntaxInstructionList_3F__26__3F__26__3F__3F__3F__3F__3F__3F
                                                                                                        class GGS_usefulEntitiesGraph & ioArgument1,
                                                                                                        const class GGS_analysisContext constinArgument2,
                                                                                                        class GGS_unifiedTypeMap & ioArgument3,
-                                                                                                       const class GGS_bool constinArgument4,
+                                                                                                       const class GGS_Bool constinArgument4,
                                                                                                        const class GGS_terminalMap constinArgument5,
                                                                                                        const class GGS_string constinArgument6,
                                                                                                        const class GGS_nonterminalMap constinArgument7,
@@ -670,7 +670,7 @@ void routine_analyzeSyntaxInstructionList_3F__26__3F__26__3F__3F__3F__3F__3F__3F
 //  Function compareSyntaxSignature
 //--------------------------------------------------------------------------------------------------
 
-class GGS_bool function_compareSyntaxSignature (const class GGS__5B_semanticInstructionForGeneration_5D_ & constinArgument0,
+class GGS_Bool function_compareSyntaxSignature (const class GGS__5B_semanticInstructionForGeneration_5D_ & constinArgument0,
                                                 const class GGS__5B_semanticInstructionForGeneration_5D_ & constinArgument1,
                                                 const class GGS_location & constinArgument2,
                                                 Compiler * inCompiler
