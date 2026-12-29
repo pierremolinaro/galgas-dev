@@ -6953,15 +6953,15 @@ class cPtr_u_38_TypeDeclarationAST : public cPtr_semanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @binarysetTypeDeclarationAST reference class
+// Phase 1: @BinarySetTypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_binarysetTypeDeclarationAST : public GGS_semanticDeclarationAST {
+class GGS_BinarySetTypeDeclarationAST : public GGS_semanticDeclarationAST {
 //--------------------------------- Default constructor
-  public: GGS_binarysetTypeDeclarationAST (void) ;
+  public: GGS_BinarySetTypeDeclarationAST (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_binarysetTypeDeclarationAST (const class cPtr_binarysetTypeDeclarationAST * inSourcePtr) ;
+  public: GGS_BinarySetTypeDeclarationAST (const class cPtr_BinarySetTypeDeclarationAST * inSourcePtr) ;
 
 //--------------------------------- Property access
 
@@ -6969,12 +6969,12 @@ class GGS_binarysetTypeDeclarationAST : public GGS_semanticDeclarationAST {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_binarysetTypeDeclarationAST init_21_isPredefined (const class GGS_bool & inOperand0,
+  public: static GGS_BinarySetTypeDeclarationAST init_21_isPredefined (const class GGS_bool & inOperand0,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_binarysetTypeDeclarationAST & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_BinarySetTypeDeclarationAST & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -6991,13 +6991,13 @@ class GGS_binarysetTypeDeclarationAST : public GGS_semanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @binarysetTypeDeclarationAST class
+// Phase 2: pointer class for @BinarySetTypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_binarysetTypeDeclarationAST : public cPtr_semanticDeclarationAST {
+class cPtr_BinarySetTypeDeclarationAST : public cPtr_semanticDeclarationAST {
 
 //--------------------------------- Initializers
-  public: void binarysetTypeDeclarationAST_init_21_isPredefined (const class GGS_bool & inOperand0,
+  public: void BinarySetTypeDeclarationAST_init_21_isPredefined (const class GGS_bool & inOperand0,
                                                                  Compiler * inCompiler) ;
 
 
@@ -7043,10 +7043,10 @@ class cPtr_binarysetTypeDeclarationAST : public cPtr_semanticDeclarationAST {
 
 
 //--- Default constructor
-  public: cPtr_binarysetTypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_BinarySetTypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_binarysetTypeDeclarationAST (const GGS_bool & in_isPredefined,
+  public: cPtr_BinarySetTypeDeclarationAST (const GGS_bool & in_isPredefined,
                                             Compiler * inCompiler
                                             COMMA_LOCATION_ARGS) ;
 
@@ -7054,7 +7054,7 @@ class cPtr_binarysetTypeDeclarationAST : public cPtr_semanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@binarysetTypeDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@BinarySetTypeDeclarationAST" ; }
 
 
 

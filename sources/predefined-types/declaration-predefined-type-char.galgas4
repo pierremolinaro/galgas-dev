@@ -43,8 +43,7 @@ final class @charTypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterDeclarationInGraph
-    (?!@semanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
+  override proc enterDeclarationInGraph (?!@semanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
     ?!@equatableExtensionMap _ioEquatableExtensionMap,
     ?!@extensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
     ?!@extensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,

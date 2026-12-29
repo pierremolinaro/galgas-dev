@@ -9532,10 +9532,10 @@ AbstractStrongPtrClass * cPtr_u_38_TypeDeclarationAST::duplicate (Compiler * inC
 }
 
 //--------------------------------------------------------------------------------------------------
-// @binarysetTypeDeclarationAST reference class
+// @BinarySetTypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_binarysetTypeDeclarationAST::objectCompare (const GGS_binarysetTypeDeclarationAST & inOperand) const {
+ComparisonResult GGS_BinarySetTypeDeclarationAST::objectCompare (const GGS_BinarySetTypeDeclarationAST & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {
     const size_t myObjectPtr = size_t (mObjectPtr) ;
@@ -9553,49 +9553,49 @@ ComparisonResult GGS_binarysetTypeDeclarationAST::objectCompare (const GGS_binar
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_binarysetTypeDeclarationAST::GGS_binarysetTypeDeclarationAST (void) :
+GGS_BinarySetTypeDeclarationAST::GGS_BinarySetTypeDeclarationAST (void) :
 GGS_semanticDeclarationAST () {
 }
 
 //--- Synthetized initializer ----------------------------------------------------------------------
 
-GGS_binarysetTypeDeclarationAST GGS_binarysetTypeDeclarationAST::
+GGS_BinarySetTypeDeclarationAST GGS_BinarySetTypeDeclarationAST::
 init_21_isPredefined (const GGS_bool & in_isPredefined,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
-  cPtr_binarysetTypeDeclarationAST * object = nullptr ;
-  macroMyNew (object, cPtr_binarysetTypeDeclarationAST (inCompiler COMMA_THERE)) ;
-  object->binarysetTypeDeclarationAST_init_21_isPredefined (in_isPredefined, inCompiler) ;
-  const GGS_binarysetTypeDeclarationAST result (object) ;
+  cPtr_BinarySetTypeDeclarationAST * object = nullptr ;
+  macroMyNew (object, cPtr_BinarySetTypeDeclarationAST (inCompiler COMMA_THERE)) ;
+  object->BinarySetTypeDeclarationAST_init_21_isPredefined (in_isPredefined, inCompiler) ;
+  const GGS_BinarySetTypeDeclarationAST result (object) ;
   macroDetachSharedObject (object) ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_binarysetTypeDeclarationAST::
-binarysetTypeDeclarationAST_init_21_isPredefined (const GGS_bool & in_isPredefined,
+void cPtr_BinarySetTypeDeclarationAST::
+BinarySetTypeDeclarationAST_init_21_isPredefined (const GGS_bool & in_isPredefined,
                                                   Compiler * /* inCompiler */) {
   mProperty_isPredefined = in_isPredefined ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_binarysetTypeDeclarationAST::GGS_binarysetTypeDeclarationAST (const cPtr_binarysetTypeDeclarationAST * inSourcePtr) :
+GGS_BinarySetTypeDeclarationAST::GGS_BinarySetTypeDeclarationAST (const cPtr_BinarySetTypeDeclarationAST * inSourcePtr) :
 GGS_semanticDeclarationAST (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_binarysetTypeDeclarationAST) ;
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_BinarySetTypeDeclarationAST) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @binarysetTypeDeclarationAST class
+//Pointer class for @BinarySetTypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
-cPtr_binarysetTypeDeclarationAST::cPtr_binarysetTypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_BinarySetTypeDeclarationAST::cPtr_BinarySetTypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
 cPtr_semanticDeclarationAST (inCompiler COMMA_THERE) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_binarysetTypeDeclarationAST::cPtr_binarysetTypeDeclarationAST (const GGS_bool & in_isPredefined,
+cPtr_BinarySetTypeDeclarationAST::cPtr_BinarySetTypeDeclarationAST (const GGS_bool & in_isPredefined,
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) :
 cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE) {
@@ -9604,9 +9604,9 @@ cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE) {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractStrongPtrClass * cPtr_binarysetTypeDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+AbstractStrongPtrClass * cPtr_BinarySetTypeDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
   AbstractStrongPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_binarysetTypeDeclarationAST (mProperty_isPredefined, inCompiler COMMA_THERE)) ;
+  macroMyNew (ptr, cPtr_BinarySetTypeDeclarationAST (mProperty_isPredefined, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
 

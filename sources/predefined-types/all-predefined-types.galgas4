@@ -33,7 +33,7 @@ proc appendPredefinedTypesASTs (?!@galgasDeclarationAST ioDeclarations) {
 
   ioDeclarations.mDeclarationList ++= @u16TypeDeclarationAST (!isPredefined: true)
   ioDeclarations.mDeclarationList ++= @bigintTypeDeclarationAST (!isPredefined: true)
-  ioDeclarations.mDeclarationList ++= @binarysetTypeDeclarationAST (!isPredefined: true)
+  ioDeclarations.mDeclarationList ++= @BinarySetTypeDeclarationAST (!isPredefined: true)
   ioDeclarations.mDeclarationList ++= @boolTypeDeclarationAST (!isPredefined: true)
   ioDeclarations.mDeclarationList ++= @charTypeDeclarationAST (!isPredefined: true)
   ioDeclarations.mDeclarationList ++= @DataTypeDeclarationAST (!isPredefined: true)
