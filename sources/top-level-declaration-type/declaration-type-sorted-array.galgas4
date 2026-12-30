@@ -33,7 +33,7 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <sorted_array_sort_descriptor> (?![@sortedArraySortDescriptorAST] ioSortedListSortDescriptorList) {
-    $identifier$ (?let @lString propertyName)
+    $identifier$ (?let @LocatedString propertyName)
     let @Bool ascending
     select
       $<$
@@ -53,15 +53,15 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 struct @sortedArraySortDescriptorAST {
-  public let @lString mSortedAttributeName
+  public let @LocatedString mSortedAttributeName
   public let @Bool mAscending
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class @sortedArrayTypeDeclarationAST : @semanticDeclarationAST {
-  private let @lString sortedArrayTypeName #initArgLabel
-  private let @lString elementTypeName #initArgLabel
+  private let @LocatedString sortedArrayTypeName #initArgLabel
+  private let @LocatedString elementTypeName #initArgLabel
   private let [@sortedArraySortDescriptorAST] sortDescriptorList #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -95,9 +95,9 @@ final class @sortedArrayTypeDeclarationAST : @semanticDeclarationAST {
                     ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
                     ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
                     ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lString ("@" + self.sortedArrayTypeName, self.sortedArrayTypeName.location)
+    let key = @LocatedString ("@" + self.sortedArrayTypeName, self.sortedArrayTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
-    let elementKey = @lString ("@" + self.elementTypeName, self.elementTypeName.location)
+    let elementKey = @LocatedString ("@" + self.elementTypeName, self.elementTypeName.location)
     !?ioSemanticTypePrecedenceGraph.noteNode (@("@" + self.elementTypeName, self.elementTypeName))
     !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: elementKey)
   }
@@ -278,7 +278,7 @@ final class @sortedArrayTypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@LocatedString] ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                   let @String _inProductDirectory,
                                   let @semanticContext _inSemanticContext,

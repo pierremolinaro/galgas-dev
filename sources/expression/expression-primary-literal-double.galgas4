@@ -21,7 +21,7 @@
 //--------------------------------------------------------------------------------------------------
 
 final class @literalDoubleExpressionAST : @semanticExpressionAST {
-  private let @lF64 mValue
+  private let @LocatedF64 mValue
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -34,7 +34,7 @@ syntax extension galgas4Syntax {
 
   rule <primary> (?!@galgasDeclarationAST _ioDeclarations,
                  !@semanticExpressionAST outExpression ) {
-    $literalDouble$ (?let @lF64 literalDouble)
+    $literalDouble$ (?let @LocatedF64 literalDouble)
     outExpression = @literalDoubleExpressionAST (literalDouble)
   }
 
@@ -54,7 +54,7 @@ override proc @literalDoubleExpressionAST.enterExpressionInSemanticContext
 //································································································
 
 override proc @literalDoubleExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let @lString _inUsefulnessCallerEntityName,
+  (?usefulnessCallerEntityName: let @LocatedString _inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
   ?inferenceType: let @unifiedTypeMapEntry _inType,
   let @analysisContext inAnalysisContext,

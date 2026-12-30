@@ -20,11 +20,11 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-proc [@actualParameterAST].analyzeRoutineArguments (let @lString inUsefulnessCallerEntityName,
+proc [@actualParameterAST].analyzeRoutineArguments (let @LocatedString inUsefulnessCallerEntityName,
                                 ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                 let @analysisContext inAnalysisContext,
                                 ?!@unifiedTypeMap ioTypeMap,
-                                let @lString inRoutineName,
+                                let @LocatedString inRoutineName,
                                 ?invokedEntityNameForErrorSignaling: let @String inInvokedEntityName,
                                 let [@formalParameterSignatureElement] inRoutineSignature,
                                 ?!@localVarManager ioVariableMap,
@@ -78,11 +78,11 @@ abstract class @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   abstract proc checkAgainstFormalArgument (
-    let @lString inUsefulnessCallerEntityName,
+    let @LocatedString inUsefulnessCallerEntityName,
     ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
     let @analysisContext inAnalysisContext,
     ?!@unifiedTypeMap ioTypeMap,
-    let @lString inFormalSelector,
+    let @LocatedString inFormalSelector,
     let @unifiedTypeMapEntry inFormalArgumentType,
     let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
     ?!@localVarManager ioVariableMap,
@@ -97,7 +97,7 @@ abstract class @actualParameterAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @outputActualParameterAST : @actualParameterAST {
-  public let @lString mActualSelector
+  public let @LocatedString mActualSelector
   public let @semanticExpressionAST mOutputActualParameterExpression
   public let @Location mEndOfExpressionLocation
 
@@ -130,11 +130,11 @@ final class @outputActualParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc checkAgainstFormalArgument (
-                                  let @lString inUsefulnessCallerEntityName,
+                                  let @LocatedString inUsefulnessCallerEntityName,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                   let @analysisContext inAnalysisContext,
                                   ?!@unifiedTypeMap ioTypeMap,
-                                  let @lString inFormalSelector,
+                                  let @LocatedString inFormalSelector,
                                   let @unifiedTypeMapEntry inFormalArgumentType,
                                   let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
                                   ?!@localVarManager ioVariableMap,
@@ -183,9 +183,9 @@ final class @outputActualParameterAST : @actualParameterAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @outputInputActualParameterAST : @actualParameterAST {
-  public let @lString mActualSelector
-  public let @lString mOutputInputActualParameterName
-  public let [@lString] mStructAttributeList
+  public let @LocatedString mActualSelector
+  public let @LocatedString mOutputInputActualParameterName
+  public let [@LocatedString] mStructAttributeList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -211,11 +211,11 @@ final class @outputInputActualParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc checkAgainstFormalArgument (
-                              let @lString _inUsefulnessCallerEntityName,
+                              let @LocatedString _inUsefulnessCallerEntityName,
                               ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
                               let @analysisContext inAnalysisContext,
                               ?!@unifiedTypeMap _ioTypeMap,
-                              let @lString inFormalSelector,
+                              let @LocatedString inFormalSelector,
                               let @unifiedTypeMapEntry inFormalArgumentType,
                               let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
                               ?!@localVarManager ioVariableMap,
@@ -282,7 +282,7 @@ final class @outputInputActualParameterAST : @actualParameterAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @outputInputJokerParameterAST : @actualParameterAST {
-  public let @lString mActualSelector
+  public let @LocatedString mActualSelector
   public let @semanticExpressionAST expression
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -310,11 +310,11 @@ final class @outputInputJokerParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc checkAgainstFormalArgument (
-                                  let @lString inUsefulnessCallerEntityName,
+                                  let @LocatedString inUsefulnessCallerEntityName,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                   let @analysisContext inAnalysisContext,
                                   ?!@unifiedTypeMap ioTypeMap,
-                                  let @lString inFormalSelector,
+                                  let @LocatedString inFormalSelector,
                                   let @unifiedTypeMapEntry inFormalArgumentType,
                                   let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
                                   ?!@localVarManager ioVariableMap,
@@ -370,7 +370,7 @@ final class @outputInputJokerParameterAST : @actualParameterAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @outputInputSelfParameterAST : @actualParameterAST {
-  public let @lString mActualSelector
+  public let @LocatedString mActualSelector
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -396,11 +396,11 @@ final class @outputInputSelfParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc checkAgainstFormalArgument (
-                            let @lString _inUsefulnessCallerEntityName,
+                            let @LocatedString _inUsefulnessCallerEntityName,
                             ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
                             let @analysisContext inAnalysisContext,
                                   ?!@unifiedTypeMap _ioTypeMap,
-                            let @lString inFormalSelector,
+                            let @LocatedString inFormalSelector,
                             let @unifiedTypeMapEntry inFormalArgumentType,
                             let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
                             ?!@localVarManager _ioVariableMap,
@@ -446,9 +446,9 @@ final class @outputInputSelfParameterAST : @actualParameterAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @inputActualExistingVariableParameterAST : @actualParameterAST {
-  public let @lString mActualSelector
-  public let @lString mInputActualParameterName
-  public let [@lString] mPoisonedVarNameList
+  public let @LocatedString mActualSelector
+  public let @LocatedString mInputActualParameterName
+  public let [@LocatedString] mPoisonedVarNameList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -474,11 +474,11 @@ final class @inputActualExistingVariableParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc checkAgainstFormalArgument (
-    let @lString _inUsefulnessCallerEntityName,
+    let @LocatedString _inUsefulnessCallerEntityName,
     ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
     let @analysisContext _inAnalysisContext,
                                   ?!@unifiedTypeMap _ioTypeMap,
-    let @lString inFormalSelector,
+    let @LocatedString inFormalSelector,
     let @unifiedTypeMapEntry inFormalArgumentType,
     let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
     ?!@localVarManager ioVariableMap,
@@ -536,9 +536,9 @@ final class @inputActualExistingVariableParameterAST : @actualParameterAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @inputActualSelfPropertyParameterAST : @actualParameterAST {
-  public let @lString mActualSelector
-  public let @lString mInputActualSelfPropertyName
-  public let [@lString] mPoisonedVarNameList
+  public let @LocatedString mActualSelector
+  public let @LocatedString mInputActualSelfPropertyName
+  public let [@LocatedString] mPoisonedVarNameList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -564,11 +564,11 @@ final class @inputActualSelfPropertyParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc checkAgainstFormalArgument (
-    let @lString _inUsefulnessCallerEntityName,
+    let @LocatedString _inUsefulnessCallerEntityName,
     ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
     let @analysisContext inAnalysisContext,
                                   ?!@unifiedTypeMap _ioTypeMap,
-    let @lString inFormalSelector,
+    let @LocatedString inFormalSelector,
     let @unifiedTypeMapEntry inFormalArgumentType,
     let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
     ?!@localVarManager ioVariableMap,
@@ -627,9 +627,9 @@ final class @inputActualSelfPropertyParameterAST : @actualParameterAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @inputActualSelfParameterAST : @actualParameterAST {
-  public let @lString mActualSelector
+  public let @LocatedString mActualSelector
   public let @Location mSelfLocation
-  public let [@lString] mPoisonedVarNameList
+  public let [@LocatedString] mPoisonedVarNameList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -655,11 +655,11 @@ final class @inputActualSelfParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc checkAgainstFormalArgument (
-    let @lString _inUsefulnessCallerEntityName,
+    let @LocatedString _inUsefulnessCallerEntityName,
     ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
     let @analysisContext inAnalysisContext,
                                   ?!@unifiedTypeMap _ioTypeMap,
-    let @lString inFormalSelector,
+    let @LocatedString inFormalSelector,
     let @unifiedTypeMapEntry inFormalArgumentType,
     let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
     ?!@localVarManager ioVariableMap,
@@ -715,10 +715,10 @@ final class @inputActualSelfParameterAST : @actualParameterAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @inputActualNewVariableParameterAST : @actualParameterAST {
-  public let @lString mActualSelector
-  public let @lString mInputOptionalActualTypeName
-  public let @lString mInputActualParameterName
-  public let [@lString] mPoisonedVarNameList
+  public let @LocatedString mActualSelector
+  public let @LocatedString mInputOptionalActualTypeName
+  public let @LocatedString mInputActualParameterName
+  public let [@LocatedString] mPoisonedVarNameList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -744,11 +744,11 @@ final class @inputActualNewVariableParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc checkAgainstFormalArgument (
-    let @lString _inUsefulnessCallerEntityName,
+    let @LocatedString _inUsefulnessCallerEntityName,
     ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
     let @analysisContext _inAnalysisContext,
     ?!@unifiedTypeMap ioTypeMap,
-    let @lString inFormalSelector,
+    let @LocatedString inFormalSelector,
     let @unifiedTypeMapEntry inFormalArgumentType,
     let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
     ?!@localVarManager ioVariableMap,
@@ -820,11 +820,11 @@ final class @inputActualNewVariableParameterAST : @actualParameterAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @inputActualNewConstantParameterAST : @actualParameterAST {
-  public let @lString mActualSelector
-  public let @lString mInputOptionalActualTypeName
-  public let @lString mInputActualParameterName
+  public let @LocatedString mActualSelector
+  public let @LocatedString mInputOptionalActualTypeName
+  public let @LocatedString mInputActualParameterName
   public let @Bool mMarkedAsUnused
-  public let [@lString] mPoisonedVarNameList
+  public let [@LocatedString] mPoisonedVarNameList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -850,11 +850,11 @@ final class @inputActualNewConstantParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc checkAgainstFormalArgument (
-    let @lString _inUsefulnessCallerEntityName,
+    let @LocatedString _inUsefulnessCallerEntityName,
     ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
     let @analysisContext _inAnalysisContext,
                                   ?!@unifiedTypeMap ioTypeMap,
-    let @lString inFormalSelector,
+    let @LocatedString inFormalSelector,
     let @unifiedTypeMapEntry inFormalArgumentType,
     let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
     ?!@localVarManager ioVariableMap,
@@ -933,8 +933,8 @@ final class @inputActualNewConstantParameterAST : @actualParameterAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @inputSingleJokerActualParameterAST : @actualParameterAST {
-  public let @lString mActualSelector
-  public let [@lString] mPoisonedVarNameList
+  public let @LocatedString mActualSelector
+  public let [@LocatedString] mPoisonedVarNameList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -960,11 +960,11 @@ final class @inputSingleJokerActualParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc checkAgainstFormalArgument (
-                                  let @lString _inUsefulnessCallerEntityName,
+                                  let @LocatedString _inUsefulnessCallerEntityName,
                                   ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
                                   let @analysisContext _inAnalysisContext,
                                   ?!@unifiedTypeMap _ioTypeMap,
-                                  let @lString inFormalSelector,
+                                  let @LocatedString inFormalSelector,
                                   let @unifiedTypeMapEntry inFormalArgumentType,
                                   let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
                                   ?!@localVarManager ioVariableMap,
@@ -1030,11 +1030,11 @@ final class @inputJokerActualParameterAST : @actualParameterAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkAgainstFormalArgument (let @lString _inUsefulnessCallerEntityName,
+  override proc checkAgainstFormalArgument (let @LocatedString _inUsefulnessCallerEntityName,
                                               ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
                                               let @analysisContext _inAnalysisContext,
                                               ?!@unifiedTypeMap _ioTypeMap,
-                                              let @lString _inFormalSelector,
+                                              let @LocatedString _inFormalSelector,
                                               let @unifiedTypeMapEntry inFormalArgumentType,
                                               let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
      				    		   ?!@localVarManager _ioVariableMap,

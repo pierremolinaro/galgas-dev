@@ -20,22 +20,22 @@
 //--------------------------------------------------------------------------------------------------
 
 struct @guiSimpleAttributeAST {
-  public let @lString mKey
-  public let @lString mValue
+  public let @LocatedString mKey
+  public let @LocatedString mValue
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct @guiCompoundAttributeAST {
-  public let @lString mKey
-  public let @lString mAttributeName
-  public let @lString mValue
+  public let @LocatedString mKey
+  public let @LocatedString mAttributeName
+  public let @LocatedString mValue
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct @terminalLabelAST {
-  public let @lString mTerminal
+  public let @LocatedString mTerminal
   public let @U32 mDisplayFlags
 }
 
@@ -50,7 +50,7 @@ struct @guiLabelAST {
 //--------------------------------------------------------------------------------------------------
 
 struct @withLexiqueAST {
-  public let @lString mLexiqueFileName
+  public let @LocatedString mLexiqueFileName
   public let [@guiLabelAST] mLabels
   public let [@guiSimpleAttributeAST] mSimpleAttributes
   public let [@guiCompoundAttributeAST] mCompoundAttributes
@@ -85,14 +85,14 @@ struct @importedLexiqueAST {
 //--------------------------------------------------------------------------------------------------
 
 struct @projectIndexingDescriptorAST {
-  let @lString mProjectFileExtension
-  let @lString indexingPathSuffix
+  let @LocatedString mProjectFileExtension
+  let @LocatedString indexingPathSuffix
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct @galgasGUIComponentAST {
-  public let @lString mGUIComponentName
+  public let @LocatedString mGUIComponentName
   public let [@guiSimpleAttributeAST] mGlobalSimpleAttributeList
   public let [@withLexiqueAST] mWithLexiqueList
   public let [@projectIndexingDescriptorAST] mProjectIndexingDescriptorList
@@ -106,7 +106,7 @@ syntax extension galgas4Syntax {
 
   rule <declaration> (?!@galgasDeclarationAST ioDeclarations) {
     $gui$
-    $identifier$ (?let @lString mGUIName)
+    $identifier$ (?let @LocatedString mGUIName)
     ${$
     var [@guiSimpleAttributeAST] simpleGlobalAttributes = @()
     var [@withLexiqueAST] withLexiqueList = @()
@@ -139,7 +139,7 @@ syntax extension galgas4Syntax {
   rule <gui_with_lexique_declaration> (?![@withLexiqueAST] ioWithLexiqueList ) {
     $with$
     $lexique$
-    $identifier$ (?let @lString lexiqueReference)
+    $identifier$ (?let @LocatedString lexiqueReference)
     var [@guiLabelAST] labels = @()
     var [@guiSimpleAttributeAST] simpleAttributes = @()
     var [@guiCompoundAttributeAST] compoundAttributes = @()
@@ -156,7 +156,7 @@ syntax extension galgas4Syntax {
       end
       var [@terminalLabelAST] terminalList = @()
       repeat
-        $\$terminal\$$ (?let  @lString terminal)
+        $\$terminal\$$ (?let  @LocatedString terminal)
         let @U32 displayFlags
         select
           displayFlags = 0 // Default
@@ -183,20 +183,20 @@ syntax extension galgas4Syntax {
       end
       labels ++= @(displayStyle, terminalList, @Location.here)
     while
-      $identifier$ (?let @lString key)
-      $literal-string$ (?let @lString name)
+      $identifier$ (?let @LocatedString key)
+      $literal-string$ (?let @LocatedString name)
       $:$
-      var value = @lString ("", @Location.here)
+      var value = @LocatedString ("", @Location.here)
       repeat
-        $literal-string$ (?let @lString v)
-        value = @lString (value.string + v.string, v.location)
+        $literal-string$ (?let @LocatedString v)
+        value = @LocatedString (value.string + v.string, v.location)
       while
       end
       compoundAttributes ++= @(key, name, value)
     while
-      $identifier$ (?let @lString name)
+      $identifier$ (?let @LocatedString name)
       $:$
-      $literal-string$ (?let @lString value)
+      $literal-string$ (?let @LocatedString value)
       simpleAttributes ++= @(name, value)
     end
     $}$
@@ -206,12 +206,12 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <gui_attributes> (?![@guiSimpleAttributeAST] ioSimpleGlobalAttributes) {
-    $identifier$ (?let @lString mKey)
+    $identifier$ (?let @LocatedString mKey)
     $:$
-    var mValue = @lString ("", .here)
+    var mValue = @LocatedString ("", .here)
     repeat
-      $literal-string$ (?let @lString value)
-      mValue = @lString (mValue.string + value.string, value.location)
+      $literal-string$ (?let @LocatedString value)
+      mValue = @LocatedString (mValue.string + value.string, value.location)
     while
     end
     ioSimpleGlobalAttributes ++= @(mKey, mValue)

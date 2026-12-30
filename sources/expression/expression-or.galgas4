@@ -120,7 +120,7 @@ override proc @orExpressionAST.enterExpressionInSemanticContext
 //································································································
 
 override proc @orExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
+  (?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   ?inferenceType: let @unifiedTypeMapEntry inInferenceType,
   let @analysisContext inAnalysisContext,
@@ -176,7 +176,7 @@ override proc @orShortExpressionAST.enterExpressionInSemanticContext
 //································································································
 
 override proc @orShortExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
+  (?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   ?inferenceType: let @unifiedTypeMapEntry inInferenceType,
   let @analysisContext inAnalysisContext,
@@ -231,7 +231,7 @@ override proc @xorExpressionAST.enterExpressionInSemanticContext
 //································································································
 
 override proc @xorExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
+  (?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   ?inferenceType: let @unifiedTypeMapEntry inInferenceType,
   let @analysisContext inAnalysisContext,
@@ -288,7 +288,7 @@ override proc @closedSliceExpressionAST.enterExpressionInSemanticContext
 //································································································
 
 override proc @closedSliceExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
+  (?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   ?inferenceType: let @unifiedTypeMapEntry _inInferenceType,
   let @analysisContext inAnalysisContext,
@@ -346,7 +346,7 @@ override proc @openedSliceExpressionAST.enterExpressionInSemanticContext
 //································································································
 
 override proc @openedSliceExpressionAST.analyzeSemanticExpression
-                                              (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
+                                              (?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
                                               ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                               ?inferenceType: let @unifiedTypeMapEntry _inInferenceType,
                                               let @analysisContext inAnalysisContext,

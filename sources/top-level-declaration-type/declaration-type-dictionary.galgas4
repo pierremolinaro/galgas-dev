@@ -25,7 +25,7 @@ func makeDictionaryTypeName (?let @String inKeyTypeName, ?let @String inValueTyp
 
 //--------------------------------------------------------------------------------------------------
 
-func makeDictionaryTypeLName (?let @lString inKeyTypeName, ?let @lString inValueTypeName) -> @lString {
+func makeDictionaryTypeLName (?let @LocatedString inKeyTypeName, ?let @LocatedString inValueTypeName) -> @LocatedString {
   result = @(
     makeDictionaryTypeName (inKeyTypeName, inValueTypeName),
     inKeyTypeName.location.union (inValueTypeName)
@@ -37,9 +37,9 @@ func makeDictionaryTypeLName (?let @lString inKeyTypeName, ?let @lString inValue
 //--------------------------------------------------------------------------------------------------
 
 final class @dictionaryDeclarationAST : @semanticDeclarationAST {
-  private let @lString dictionaryTypeName #initArgLabel
-  private let @lString keyTypeName #initArgLabel
-  private let @lString valueTypeName #initArgLabel
+  private let @LocatedString dictionaryTypeName #initArgLabel
+  private let @LocatedString keyTypeName #initArgLabel
+  private let @LocatedString valueTypeName #initArgLabel
   private let @Bool equatable #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -81,10 +81,10 @@ final class @dictionaryDeclarationAST : @semanticDeclarationAST {
     ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
     ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList
    ) {
-    let key = @lString ("@" + self.dictionaryTypeName, self.dictionaryTypeName.location)
+    let key = @LocatedString ("@" + self.dictionaryTypeName, self.dictionaryTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
-    !?ioSemanticTypePrecedenceGraph.noteNode (@lString ("@" + self.keyTypeName, self.keyTypeName))
-    !?ioSemanticTypePrecedenceGraph.noteNode (@lString ("@" + self.valueTypeName, self.valueTypeName))
+    !?ioSemanticTypePrecedenceGraph.noteNode (@LocatedString ("@" + self.keyTypeName, self.keyTypeName))
+    !?ioSemanticTypePrecedenceGraph.noteNode (@LocatedString ("@" + self.valueTypeName, self.valueTypeName))
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -244,7 +244,7 @@ final class @dictionaryDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@LocatedString] ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                   @String _inProductDirectory,
                                   @semanticContext _inSemanticContext,

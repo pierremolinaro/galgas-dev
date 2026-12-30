@@ -23,7 +23,7 @@ syntax extension galgas4Syntax {
 
   rule <declaration> (?!@galgasDeclarationAST ioDeclarations) {
     $struct$
-    $@type$ (?let @lString structTypeName) indexing (structDefinition)
+    $@type$ (?let @LocatedString structTypeName) indexing (structDefinition)
     let @structComparison comparison
     select
       comparison = .none
@@ -72,7 +72,7 @@ enum @structComparison {
 //--------------------------------------------------------------------------------------------------
 
 final class @structDeclarationAST : @semanticDeclarationAST {
-  public let @lString structTypeName
+  public let @LocatedString structTypeName
   private let [@propertyInCollectionAST] mStructurePropertyListAST
   private let @String enumeratedElementTypeName #initArgLabel // Empty string if not enumerable
   private let @structComparison comparison #initArgLabel
@@ -103,10 +103,10 @@ final class @structDeclarationAST : @semanticDeclarationAST {
     ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
     ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
     ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lString ("@" + self.structTypeName, self.structTypeName.location)
+    let key = @LocatedString ("@" + self.structTypeName, self.structTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
     for property in self.mStructurePropertyListAST do
-      let propertyKey = @lString ("@" + property.typeName, property.typeName.location)
+      let propertyKey = @LocatedString ("@" + property.typeName, property.typeName.location)
       !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: propertyKey)
     end
   }
@@ -242,7 +242,7 @@ final class @structDeclarationAST : @semanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc semanticAnalysis
-              (?![@lString] ioUsefulnessRootEntities,
+              (?![@LocatedString] ioUsefulnessRootEntities,
               ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
               let @String _inProductDirectory,
               let @semanticContext inSemanticContext,

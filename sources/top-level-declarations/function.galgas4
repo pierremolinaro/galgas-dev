@@ -102,7 +102,7 @@ final class @functionDeclarationAST : @externFunctionDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@LocatedString] ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                   let @String _inProductDirectory,
                                   let @semanticContext inSemanticContext,

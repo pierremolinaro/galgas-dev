@@ -8,7 +8,7 @@ proc bugMap() {
   !?a.put (@("var", .here), "Hello")
   let @myMap b = a
   var @myMap c = @myMap (!overridenMap: b)
-  !?c.setValueForKey ("World", @lString ("var", .here))
+  !?c.setValueForKey ("World", @LocatedString ("var", .here))
   println (a.description)
 }
 

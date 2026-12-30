@@ -190,7 +190,7 @@ proc buildLocalVariableMapAndSignature (let @semanticContext _inSemanticContext,
 
 //--------------------------------------------------------------------------------------------------
 
-proc analyzeRoutineBody (let @lString inUsefulnessCallerEntityName,
+proc analyzeRoutineBody (let @LocatedString inUsefulnessCallerEntityName,
                          ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                          let @analysisContext inAnalysisContext,
                          ?!@unifiedTypeMap ioTypeMap,
@@ -243,13 +243,13 @@ proc analyzeRoutineBody (let @lString inUsefulnessCallerEntityName,
 
 //--------------------------------------------------------------------------------------------------
 
-proc analyzeFunctionBody (let @lString inUsefulnessCallerEntityName,
+proc analyzeFunctionBody (let @LocatedString inUsefulnessCallerEntityName,
                           ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                           let @analysisContext inAnalysisContext,
                           ?!@unifiedTypeMap ioTypeMap,
                           let [@formalInputParameterAST] inFunctionSignature,
                           let [@semanticInstructionAST] inInstructionList,
-                          let @lString inResultTypeName,
+                          let @LocatedString inResultTypeName,
                           let @Location inEndOfFunctionLocation,
                           !signatureIR: [@formalInputParameterForGeneration] outSignatureForGeneration,
                           !@unifiedTypeMapEntry outReturnedType,
@@ -324,7 +324,7 @@ proc analyzeFunctionBody (let @lString inUsefulnessCallerEntityName,
 //--------------------------------------------------------------------------------------------------
 
 override proc @galgas3SyntaxComponentAST.semanticAnalysis
-  (?![@lString] _ioUsefulnessRootEntities,
+  (?![@LocatedString] _ioUsefulnessRootEntities,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   let @String _inProductDirectory,
   let @semanticContext inSemanticContext,
@@ -390,18 +390,18 @@ func buildPredefinedTypes (?let @unifiedTypeMap inTypeMap) -> @predefinedTypes {
     inTypeMap.typeMapEntryForLKey ("S64".here),
     inTypeMap.typeMapEntryForLKey ("F64".here),
     inTypeMap.typeMapEntryForLKey ("LocatedBool".here),
-    inTypeMap.typeMapEntryForLKey ("lChar".here),
-    inTypeMap.typeMapEntryForLKey ("lString".here),
-    inTypeMap.typeMapEntryForLKey ("lU32".here),
-    inTypeMap.typeMapEntryForLKey ("lS32".here),
-    inTypeMap.typeMapEntryForLKey ("lU64".here),
-    inTypeMap.typeMapEntryForLKey ("lS64".here),
-    inTypeMap.typeMapEntryForLKey ("lF64".here),
-    inTypeMap.typeMapEntryForLKey ("lBigInt".here),
+    inTypeMap.typeMapEntryForLKey ("LocatedChar".here),
+    inTypeMap.typeMapEntryForLKey ("LocatedString".here),
+    inTypeMap.typeMapEntryForLKey ("LocatedU32".here),
+    inTypeMap.typeMapEntryForLKey ("LocatedS32".here),
+    inTypeMap.typeMapEntryForLKey ("LocatedU64".here),
+    inTypeMap.typeMapEntryForLKey ("LocatedS64".here),
+    inTypeMap.typeMapEntryForLKey ("LocatedF64".here),
+    inTypeMap.typeMapEntryForLKey ("LocatedBigInt".here),
     inTypeMap.typeMapEntryForLKey ("BigInt".here),
     inTypeMap.typeMapEntryForLKey ("StringSet".here),
     inTypeMap.typeMapEntryForLKey ("[String]".here),
-    inTypeMap.typeMapEntryForLKey ("[lString]".here)
+    inTypeMap.typeMapEntryForLKey ("[LocatedString]".here)
   )
 }
 
@@ -430,7 +430,7 @@ map @nonterminalMap {
 //--------------------------------------------------------------------------------------------------
 
 struct @ruleLabelImplementationAST {
-  public let @lString mLabelName
+  public let @LocatedString mLabelName
   public let [@formalParameterForGeneration] mSignatureForGeneration
   public let [@formalParameterSignatureElement] mSignature
   public let @Location mEndOfArgumentLocation
@@ -452,7 +452,7 @@ struct @ruleDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 proc enterNonterminalNonTerminalInMapAndCheck
-  (let @lString inNonTerminalName,
+  (let @LocatedString inNonTerminalName,
   let @nonterminalLabelMap inNonterminalLabelMap,
   ?!@nonterminalMap ioNonterminalDeclarationMap ) {
   if let entry = ioNonterminalDeclarationMap [inNonTerminalName.string] then
@@ -527,7 +527,7 @@ proc buildNonterminalDeclarationsMap
 //--------------------------------------------------------------------------------------------------
 
 override proc @semanticInstructionAST.analyzeSyntaxInstruction
-  (let @lString inUsefulnessCallerEntityName,
+  (let @LocatedString inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   let @analysisContext inAnalysisContext,
   ?!@unifiedTypeMap ioTypeMap,
@@ -824,7 +824,7 @@ override proc @grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst.
 //--------------------------------------------------------------------------------------------------
 
 proc analyzeSyntaxInstructionList
-  (let @lString inUsefulnessCallerEntityName,
+  (let @LocatedString inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   let @analysisContext inAnalysisContext,
                                 ?!@unifiedTypeMap ioTypeMap,
@@ -871,7 +871,7 @@ proc analyzeSyntaxInstructionList
 //--------------------------------------------------------------------------------------------------
 
 proc semanticAnalysisOfRuleLabel
-  (let @lString inUsefulnessCallerEntityName,
+  (let @LocatedString inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   let [@formalParameterAST] inFormalArguments,
   let [@syntaxInstructionAST] inSyntaxInstructionList,
@@ -932,7 +932,7 @@ proc semanticAnalysisOfRuleLabel
 //--------------------------------------------------------------------------------------------------
 
 private proc semanticAnalysisOfSyntaxComponent
-  (let @lString inSyntaxComponentUsefulnessName,
+  (let @LocatedString inSyntaxComponentUsefulnessName,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   let [@nonterminalDeclarationAST] inNonterminalDeclarationList,
   let [@syntaxRuleAST] inRuleList,

@@ -58,7 +58,7 @@ abstract class @semanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   abstract proc semanticAnalysis (
-    ?![@lString] ioUsefulnessRootEntities,
+    ?![@LocatedString] ioUsefulnessRootEntities,
     ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
     let @String inProductDirectory,
     let @semanticContext _inSemanticContext,

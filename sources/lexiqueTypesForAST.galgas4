@@ -24,48 +24,48 @@
 //--------------------------------------------------------------------------------------------------
 
 struct @lexicalMessageDeclarationAST {
-  public let @lString mMessageName
-  public let @lString mMessageValue
+  public let @LocatedString mMessageName
+  public let @LocatedString mMessageValue
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct @lexicalAttributeAST {
-  public let @lString mTypeName
-  public let @lString mName
+  public let @LocatedString mTypeName
+  public let @LocatedString mName
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct @terminalDeclarationAST {
-  public let @lString mName
+  public let @LocatedString mName
   public let [@sentLexicalAttributeAST] mSentAttributeList
-  public let @lString mSyntaxErrorMessage
-  public let @lString mStyle // Empty string if no style
+  public let @LocatedString mSyntaxErrorMessage
+  public let @LocatedString mStyle // Empty string if no style
   public let @Bool nonAtomicSelection #initArgLabel
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct @lexicalListEntryAST {
-  public let @lString mEntrySpelling
-  public let @lString mTerminalSpelling
+  public let @LocatedString mEntrySpelling
+  public let @LocatedString mTerminalSpelling
   public let @Bool nonAtomicSelection #initArgLabel
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct @sentLexicalAttributeAST {
-  public let @lString mFormalSelector
-  public let @lString mAttributeName
+  public let @LocatedString mFormalSelector
+  public let @LocatedString mAttributeName
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct @lexicalListDeclarationAST {
-  public let @lString mName
-  public let @lString mStyle // Empty string if no style
-  public let @lString mSyntaxErrorMessage
+  public let @LocatedString mName
+  public let @LocatedString mStyle // Empty string if no style
+  public let @LocatedString mSyntaxErrorMessage
   public let [@sentLexicalAttributeAST] mSentAttributeList
   public let [@lexicalListEntryAST] mEntryList
 }
@@ -73,8 +73,8 @@ struct @lexicalListDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 struct @lexicalSendSearchAST {
-  let @lString mAttributeName
-  let @lString mSearchListName
+  let @LocatedString mAttributeName
+  let @LocatedString mSearchListName
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -87,7 +87,7 @@ abstract class @lexicalSendDefaultActionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @lexicalSendTerminalByDefaultAST : @lexicalSendDefaultActionAST {
-  private let @lString mDefaultSentTerminal
+  private let @LocatedString mDefaultSentTerminal
 
   override proc checkLexicalDefaultAction
     (?!@lexiqueAnalysisContext ioLexiqueAnalysisContext ) {
@@ -99,7 +99,7 @@ final class @lexicalSendTerminalByDefaultAST : @lexicalSendDefaultActionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @lexicalErrorByDefaultAST : @lexicalSendDefaultActionAST {
-  private let @lString mDefaultErrorMessageName
+  private let @LocatedString mDefaultErrorMessageName
 
   override proc checkLexicalDefaultAction (?!@lexiqueAnalysisContext ioLexiqueAnalysisContext) {
     !?ioLexiqueAnalysisContext.mLexicalMessageMap.setMMessageIsUsedForKey (true, self.mDefaultErrorMessageName.string)
@@ -124,8 +124,8 @@ struct @lexicalSelectBranchAST {
 //--------------------------------------------------------------------------------------------------
 
 struct @indexingAST {
-  public let @lString mIndexName
-  public let @lString mIndexComment
+  public let @LocatedString mIndexName
+  public let @LocatedString mIndexComment
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -135,7 +135,7 @@ struct @indexingAST {
 //--------------------------------------------------------------------------------------------------
 
 struct @lexicalSentValue {
-  public let @lString mLexicalFormalSelector
+  public let @LocatedString mLexicalFormalSelector
   public let @String mLexicalAttributeName
   public let @lexicalTypeEnum mLexicalType
 }

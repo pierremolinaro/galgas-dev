@@ -20,10 +20,10 @@
 //--------------------------------------------------------------------------------------------------
 
 final class @overridingAbstractExtensionGetterAST : @semanticDeclarationAST {
-  private let @lString mTypeName
-  private let @lString mAbstractExtensionGetterName
+  private let @LocatedString mTypeName
+  private let @LocatedString mAbstractExtensionGetterName
   private let [@formalInputParameterAST] mAbstractExtensionGetterFormalInputParameterList
-  private let @lString mAbstractExtensionGetterReturnedTypeName
+  private let @LocatedString mAbstractExtensionGetterReturnedTypeName
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -59,7 +59,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <method_declaration> (let @lString inTypeName,
+  rule <method_declaration> (let @LocatedString inTypeName,
                              ?!@galgasDeclarationAST ioDeclarations) {
     $override$
     $abstract$
@@ -138,7 +138,7 @@ override proc @overridingAbstractExtensionGetterAST.enterDeclarationInSemanticCo
 //--------------------------------------------------------------------------------------------------
 
 override proc @overridingAbstractExtensionGetterAST.semanticAnalysis (
-  ?![@lString] _ioUsefulnessRootEntities,
+  ?![@LocatedString] _ioUsefulnessRootEntities,
   ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
   let @String _inProductDirectory,
   let @semanticContext _inSemanticContext,

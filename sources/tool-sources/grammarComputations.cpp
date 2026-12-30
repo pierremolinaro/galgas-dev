@@ -299,8 +299,8 @@ static void
 analyzeGrammar (Compiler * inCompiler,
                 const String & inHTMLFilePath,
                 const GGS_unusedNonTerminalSymbolMapForGrammarAnalysis & inUnusedNonTerminalSymbolsForGrammar,
-                const GGS_lString & inTargetFileName,
-                const GGS_lString & inGrammarClass,
+                const GGS_LocatedString & inTargetFileName,
+                const GGS_LocatedString & inGrammarClass,
                 const GGS_U_33__32_ & inOriginalGrammarStartSymbol,
                 const String & inLexiqueName,
                 const GGS_Location & inErrorLocation,
@@ -644,8 +644,8 @@ analyzeGrammar (Compiler * inCompiler,
 
 //--------------------------------------------------------------------------------------------------
 
-void routine_grammarAnalysisAndGeneration_3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__21__21__21_ (const class GGS_lString constinArgument0,
-                                                                                                   const class GGS_lString constinArgument1,
+void routine_grammarAnalysisAndGeneration_3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__21__21__21_ (const class GGS_LocatedString constinArgument0,
+                                                                                                   const class GGS_LocatedString constinArgument1,
                                                                                                    const class GGS_U_33__32_ constinArgument2,
                                                                                                    const class GGS_String constinArgument3,
                                                                                                    const class GGS_terminalSymbolsMapForGrammarAnalysis constinArgument4,
@@ -662,8 +662,8 @@ void routine_grammarAnalysisAndGeneration_3F__3F__3F__3F__3F__3F__3F__3F__3F__3F
                                                                                                    COMMA_LOCATION_ARGS) ;
 
 void
-routine_grammarAnalysisAndGeneration_3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__21__21__21_ (const GGS_lString inTargetFileName,
-                                      const GGS_lString inGrammarClass,
+routine_grammarAnalysisAndGeneration_3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__21__21__21_ (const GGS_LocatedString inTargetFileName,
+                                      const GGS_LocatedString inGrammarClass,
                                       const GGS_U_33__32_ inOriginalGrammarStartSymbol,
                                       const GGS_String inLexiqueName,
                                       const GGS_terminalSymbolsMapForGrammarAnalysis inTerminalSymbolMap,
@@ -747,7 +747,7 @@ routine_grammarAnalysisAndGeneration_3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__21_
 //    swiftDescription.appendString (grammarName) ;
 //    swiftDescription.appendString ("_startSymbol : ") ;
 //    swiftDescription.appendString (grammarName) ;
-//    const GGS_lString startSymbol = inNonTerminalSymbolSortedListForGrammarAnalysis.sortedElementArray () (int32_t (inOriginalGrammarStartSymbol.u32()) COMMA_HERE).mProperty_mNonTerminalSymbol ;
+//    const GGS_LocatedString startSymbol = inNonTerminalSymbolSortedListForGrammarAnalysis.sortedElementArray () (int32_t (inOriginalGrammarStartSymbol.u32()) COMMA_HERE).mProperty_mNonTerminalSymbol ;
 //    swiftDescription.appendString ("_terminal = .`") ;
 //    swiftDescription.appendString (startSymbol.mProperty_string.stringValue ()) ;
 //    swiftDescription.appendString ("` \n\n") ;

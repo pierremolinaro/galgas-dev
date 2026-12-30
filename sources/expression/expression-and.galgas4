@@ -107,7 +107,7 @@ override proc @andExpressionAST.enterExpressionInSemanticContext
 //································································································
 
 override proc @andExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
+  (?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   ?inferenceType: let @unifiedTypeMapEntry inInferenceType,
   let @analysisContext inAnalysisContext,
@@ -164,7 +164,7 @@ override proc @andShortExpressionAST.enterExpressionInSemanticContext
 //································································································
 
 override proc @andShortExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
+  (?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   ?inferenceType: let @unifiedTypeMapEntry inInferenceType,
   let @analysisContext inAnalysisContext,

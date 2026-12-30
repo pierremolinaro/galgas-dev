@@ -54,7 +54,7 @@ final class @syntaxSendInstructionAST : @syntaxInstructionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSyntaxInstruction (let @lString inUsefulnessCallerEntityName,
+  override proc analyzeSyntaxInstruction (let @LocatedString inUsefulnessCallerEntityName,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                   let @analysisContext inAnalysisContext,
                                   ?!@unifiedTypeMap ioTypeMap,

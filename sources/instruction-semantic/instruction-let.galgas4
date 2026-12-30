@@ -21,22 +21,22 @@
 
 final class @localVariableOrConstantDeclarationWithAssignmentAST : @semanticInstructionAST {
   private let @Bool mIsConstant
-  private let @lString mOptionalTypeName
-  private let @lString mVariableName
+  private let @LocatedString mOptionalTypeName
+  private let @LocatedString mVariableName
   private let @semanticExpressionAST mSourceExpression
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class @undefinedLocalConstantDeclarationAST : @semanticInstructionAST {
-  private let @lString mConstantTypeName
-  private let @lString mConstantName
+  private let @LocatedString mConstantTypeName
+  private let @LocatedString mConstantName
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class @localConstantDeclarationWithAssignmentAST : @semanticInstructionAST {
-  private let @lString mVariableName
+  private let @LocatedString mVariableName
   private let @semanticExpressionAST mSourceExpression
 }
 
@@ -116,7 +116,7 @@ override proc @localVariableOrConstantDeclarationWithAssignmentAST.enterInstruct
 //--------------------------------------------------------------------------------------------------
 
 override proc @undefinedLocalConstantDeclarationAST.analyzeSemanticInstruction (
-                        let @lString _inUsefulnessCallerEntityName,
+                        let @LocatedString _inUsefulnessCallerEntityName,
                         ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
                         let @analysisContext _inAnalysisContext,
                         ?!@unifiedTypeMap ioTypeMap,
@@ -141,7 +141,7 @@ override proc @undefinedLocalConstantDeclarationAST.analyzeSemanticInstruction (
 //·································································································
 
 override proc @localConstantDeclarationWithAssignmentAST.analyzeSemanticInstruction (
-                        let @lString inUsefulnessCallerEntityName,
+                        let @LocatedString inUsefulnessCallerEntityName,
                         ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                         let @analysisContext inAnalysisContext,
                         ?!@unifiedTypeMap ioTypeMap,
@@ -178,7 +178,7 @@ override proc @localConstantDeclarationWithAssignmentAST.analyzeSemanticInstruct
 //·································································································
 
 override proc @localVariableOrConstantDeclarationWithAssignmentAST.analyzeSemanticInstruction (
-                        let @lString inUsefulnessCallerEntityName,
+                        let @LocatedString inUsefulnessCallerEntityName,
                         ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                         let @analysisContext inAnalysisContext,
                         ?!@unifiedTypeMap ioTypeMap,

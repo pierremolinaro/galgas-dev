@@ -56,30 +56,30 @@ final class @grammarInstructionSyntaxDirectedTranslationDropResult :
 
 final class @grammarInstructionSyntaxDirectedTranslationResultInVar :
   @abstractGrammarInstructionSyntaxDirectedTranslationResult {
-  private let @lString mActualParameterName
+  private let @LocatedString mActualParameterName
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class @grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar :
   @abstractGrammarInstructionSyntaxDirectedTranslationResult {
-  private let @lString mActualParameterTypeName
-  private let @lString mActualParameterName
+  private let @LocatedString mActualParameterTypeName
+  private let @LocatedString mActualParameterName
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class @grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst :
   @abstractGrammarInstructionSyntaxDirectedTranslationResult {
-  private let @lString mActualParameterTypeName
-  private let @lString mActualParameterName
+  private let @LocatedString mActualParameterTypeName
+  private let @LocatedString mActualParameterName
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class @grammarInFileInstructionAST : @semanticInstructionAST {
-  private let @lString mGrammarComponentName
-  private let @lString mLabelName
+  private let @LocatedString mGrammarComponentName
+  private let @LocatedString mLabelName
   private let @semanticExpressionAST mSourceExpression
   private let @Location mEndOfSourceExpression
   private let [@actualParameterAST] mActualParameterList
@@ -89,8 +89,8 @@ final class @grammarInFileInstructionAST : @semanticInstructionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @grammarInStringInstructionAST : @semanticInstructionAST {
-  private let @lString mGrammarComponentName
-  private let @lString mLabelName
+  private let @LocatedString mGrammarComponentName
+  private let @LocatedString mLabelName
   private let @semanticExpressionAST mSourceExpression
   private let @Location mEndOfSourceExpression
   private let @semanticExpressionAST mNameExpression
@@ -111,8 +111,8 @@ syntax extension galgas4Syntax {
                                !@semanticInstructionAST outInstruction) {
     $grammar$
     let instructionLocation = @Location.here
-    $identifier$ (?let @lString grammarComponentName) indexing (grammarComponentReference)
-    let @lString labelName
+    $identifier$ (?let @LocatedString grammarComponentName) indexing (grammarComponentReference)
+    let @LocatedString labelName
     select
       labelName = "".here
     or
@@ -128,8 +128,8 @@ syntax extension galgas4Syntax {
   rule <grammar_instruction_core> (?!@galgasDeclarationAST ioDeclarations,
                                    let @Location inInstructionLocation,
                                    let [@actualParameterAST] actualParameterList,
-                                   let @lString inGrammarComponentName,
-                                   let @lString inLabelName,
+                                   let @LocatedString inGrammarComponentName,
+                                   let @LocatedString inLabelName,
                                    !@semanticInstructionAST outInstruction) {
     $in$
     <expression> (!?ioDeclarations, ?let @semanticExpressionAST sourceExpression)
@@ -158,8 +158,8 @@ syntax extension galgas4Syntax {
   rule <grammar_instruction_core> (?!@galgasDeclarationAST ioDeclarations,
                                    let @Location inInstructionLocation,
                                    let [@actualParameterAST] actualParameterList,
-                                   let @lString inGrammarComponentName,
-                                   let @lString inLabelName,
+                                   let @LocatedString inGrammarComponentName,
+                                   let @LocatedString inLabelName,
                                    !@semanticInstructionAST outInstruction) {
     $on$
     <expression> (!?ioDeclarations, ?let @semanticExpressionAST sourceExpression)
@@ -217,7 +217,7 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 override proc @grammarInFileInstructionAST.analyzeSemanticInstruction (
-                        let @lString inUsefulnessCallerEntityName,
+                        let @LocatedString inUsefulnessCallerEntityName,
                         ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                         let @analysisContext inAnalysisContext,
                         ?!@unifiedTypeMap ioTypeMap,
@@ -260,10 +260,10 @@ override proc @grammarInFileInstructionAST.analyzeSemanticInstruction (
     !?ioVariableMap,
     ?let @semanticExpressionForGeneration sourceExpression
   )
-//--- Check source expression type: @lString for file, @String for source string itself
+//--- Check source expression type: @LocatedString for file, @String for source string itself
   if sourceExpression.mResultType != inAnalysisContext.predefinedTypes.mLStringType then
     error self.mEndOfSourceExpression
-    :"this expression is the source file path and its type should be '@lString', but it is '@"
+    :"this expression is the source file path and its type should be '@LocatedString', but it is '@"
      + sourceExpression.mResultType.definition.typeName.string + "'"
     
   end
@@ -294,7 +294,7 @@ override proc @grammarInFileInstructionAST.analyzeSemanticInstruction (
 //·································································································
 
 override proc @grammarInStringInstructionAST.analyzeSemanticInstruction (
-                        let @lString inUsefulnessCallerEntityName,
+                        let @LocatedString inUsefulnessCallerEntityName,
                         ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                         let @analysisContext inAnalysisContext,
                         ?!@unifiedTypeMap ioTypeMap,

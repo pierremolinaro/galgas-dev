@@ -20,7 +20,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-private let @lString application_type_name = "Application".nowhere
+private let @LocatedString application_type_name = "Application".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
@@ -51,7 +51,7 @@ final class @ApplicationTypeDeclarationAST : @semanticDeclarationAST {
     ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
     ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
     ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lString ("@" + application_type_name.string, .nowhere)
+    let key = @LocatedString ("@" + application_type_name.string, .nowhere)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
@@ -215,7 +215,7 @@ final class @ApplicationTypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@LocatedString] ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                   let @String _inProductDirectory,
                                   let @semanticContext _inSemanticContext,

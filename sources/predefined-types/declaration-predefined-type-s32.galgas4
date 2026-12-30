@@ -22,7 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-private let @lString s32_type_name = "S32".nowhere
+private let @LocatedString s32_type_name = "S32".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
@@ -53,7 +53,7 @@ final class @S32TypeDeclarationAST : @semanticDeclarationAST {
     ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
     ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
     ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lString ("@" + s32_type_name.string, .nowhere)
+    let key = @LocatedString ("@" + s32_type_name.string, .nowhere)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
@@ -254,7 +254,7 @@ final class @S32TypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@LocatedString] ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                   let @String _inProductDirectory,
                                   let @semanticContext _inSemanticContext,

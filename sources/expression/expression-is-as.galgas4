@@ -72,7 +72,7 @@ syntax extension galgas4Syntax {
 final class @asClassCastingInExpressionAST : @semanticExpressionAST {
   private let @semanticExpressionAST mReceiverExpression
   private let @Location mEndOfReceiverExpression
-  private let @lString mTypeName
+  private let @LocatedString mTypeName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -82,7 +82,7 @@ final class @asClassCastingInExpressionAST : @semanticExpressionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
+  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
                                            ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                            ?inferenceType: let @unifiedTypeMapEntry _inType,
                                            let @analysisContext inAnalysisContext,
@@ -142,7 +142,7 @@ final class @asClassCastingInExpressionAST : @semanticExpressionAST {
 final class @isInstanceOfClassInExpressionAST : @semanticExpressionAST {
   private let @semanticExpressionAST mReceiverExpression
   private let @Location mEndOfReceiverExpression
-  private let @lString mTypeName
+  private let @LocatedString mTypeName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -152,7 +152,7 @@ final class @isInstanceOfClassInExpressionAST : @semanticExpressionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
+  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
                                            ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                            ?inferenceType: let @unifiedTypeMapEntry _inType,
                                            let @analysisContext inAnalysisContext,
@@ -208,7 +208,7 @@ final class @isInstanceOfClassInExpressionAST : @semanticExpressionAST {
 final class @isInstanceOfEnumInExpressionAST : @semanticExpressionAST {
   private let @semanticExpressionAST mReceiverExpression
   private let @Location mEndOfReceiverExpression
-  private let @lString mEnumConstantName
+  private let @LocatedString mEnumConstantName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -218,7 +218,7 @@ final class @isInstanceOfEnumInExpressionAST : @semanticExpressionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
+  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
                                            ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                            ?inferenceType: let @unifiedTypeMapEntry _inType,
                                            let @analysisContext inAnalysisContext,

@@ -55,7 +55,7 @@ override proc @unaryPlusExpressionAST.enterExpressionInSemanticContext
 //································································································
 
 override proc @unaryPlusExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
+  (?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   ?inferenceType: let @unifiedTypeMapEntry _inType,
   let @analysisContext inAnalysisContext,

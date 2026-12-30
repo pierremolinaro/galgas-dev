@@ -20,7 +20,7 @@
 
 final class @getterCallExpressionAST : @semanticExpressionAST {
   private let @semanticExpressionAST mReceiver
-  private let @lString mGetterName
+  private let @LocatedString mGetterName
   private let [@actualOutputArgumentAST] mActualArgumentList
   private let @Location mExpressionLocation
 
@@ -34,7 +34,7 @@ final class @getterCallExpressionAST : @semanticExpressionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticExpression
-                          (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
+                          (?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
                           ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                           ?inferenceType: let @unifiedTypeMapEntry _inType,
                           let @analysisContext inAnalysisContext,

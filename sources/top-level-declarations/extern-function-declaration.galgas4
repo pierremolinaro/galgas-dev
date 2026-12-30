@@ -58,9 +58,9 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 class @externFunctionDeclarationAST : @semanticDeclarationAST {
-  public let @lString mFunctionName
+  public let @LocatedString mFunctionName
   public let [@formalInputParameterAST] mFormalArgumentList
-  public let @lString mResultTypeName
+  public let @LocatedString mResultTypeName
   public let @Bool usefullFunc #initArgLabel
   private let @Bool isPrivate #initArgLabel
 
@@ -112,7 +112,7 @@ class @externFunctionDeclarationAST : @semanticDeclarationAST {
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@LocatedString] ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                   @String _inProductDirectory,
                                   @semanticContext _inSemanticContext,

@@ -96,14 +96,14 @@ syntax extension galgas4Syntax {
 
 enum @assignmentSupplementAST {
   case none
-  case property (@lString name)
+  case property (@LocatedString name)
   case subcript ([@actualOutputArgumentAST] subscriptArgs, @Location errorLocation)
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class @assignmentInstructionAST : @semanticInstructionAST {
-  private let @lString mTargetVariableName
+  private let @LocatedString mTargetVariableName
   private let @assignmentSupplementAST mSupplement
   private let @semanticExpressionAST mSourceExpression
 
@@ -116,7 +116,7 @@ final class @assignmentInstructionAST : @semanticInstructionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticInstruction (
-                        let @lString inUsefulnessCallerEntityName,
+                        let @LocatedString inUsefulnessCallerEntityName,
                         ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                         let @analysisContext inAnalysisContext,
                         ?!@unifiedTypeMap ioTypeMap,
@@ -139,7 +139,7 @@ final class @assignmentInstructionAST : @semanticInstructionAST {
       end
     case subcript (subcriptArgs, errorLocation) :
       let writeSubcriptMap = targetType.definition.writeSubscriptMap
-      let lkey = @lString (subcriptArgs.subcriptSignature, errorLocation)
+      let lkey = @LocatedString (subcriptArgs.subcriptSignature, errorLocation)
       writeSubcriptMap.searchKey (lkey, ?let formalArgs, ?targetType)
       var [@collectionValueElementForGeneration] expressionListForGeneration
       if subcriptArgs.count != formalArgs.count then
@@ -232,7 +232,7 @@ final class @assignmentInstructionAST : @semanticInstructionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @selfPropertyAssignmentInstructionAST : @semanticInstructionAST {
-  private let @lString mTargetSelfPropertyName
+  private let @LocatedString mTargetSelfPropertyName
   private let @assignmentSupplementAST mSupplement
   private let @semanticExpressionAST mSourceExpression
 
@@ -245,7 +245,7 @@ final class @selfPropertyAssignmentInstructionAST : @semanticInstructionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticInstruction (
-                        let @lString inUsefulnessCallerEntityName,
+                        let @LocatedString inUsefulnessCallerEntityName,
                         ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                         let @analysisContext inAnalysisContext,
                         ?!@unifiedTypeMap ioTypeMap,
@@ -277,7 +277,7 @@ final class @selfPropertyAssignmentInstructionAST : @semanticInstructionAST {
         end
       case subcript (subcriptArgs, errorLocation) :
         let writeSubcriptMap = targetType.definition.writeSubscriptMap
-        let lkey = @lString (subcriptArgs.subcriptSignature, errorLocation)
+        let lkey = @LocatedString (subcriptArgs.subcriptSignature, errorLocation)
         writeSubcriptMap.searchKey (lkey, ?let formalArgs, ?targetType)
         var [@collectionValueElementForGeneration] expressionListForGeneration
         if subcriptArgs.count != formalArgs.count then

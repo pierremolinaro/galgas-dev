@@ -48,8 +48,8 @@ syntax extension galgas4Syntax {
       finalClass = false
     end
     $class$
-    $@type$ (?let @lString className) indexing (classDefinition)
-    let @lString superClassName // Empty if no super class
+    $@type$ (?let @LocatedString className) indexing (classDefinition)
+    let @LocatedString superClassName // Empty if no super class
     select
       superClassName = "".nowhere
     or
@@ -96,8 +96,8 @@ syntax extension galgas4Syntax {
 final class @classDeclarationAST : @semanticDeclarationAST {
   private let @Bool mIsAbstract
   private let @Bool mIsFinal
-  private let @lString mClassTypeName
-  private let @lString mSuperClassName // Empty if no super class
+  private let @LocatedString mClassTypeName
+  private let @LocatedString mSuperClassName // Empty if no super class
   private let @Bool mGenerateInSeparateFile
   private let [@propertyInCollectionAST] mPropertyList
   private let @Bool clonable
@@ -133,7 +133,7 @@ final class @classDeclarationAST : @semanticDeclarationAST {
             ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
             ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
             ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lString ("@" + self.mClassTypeName, self.mClassTypeName.location)
+    let key = @LocatedString ("@" + self.mClassTypeName, self.mClassTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   //--- Add edge from super class
     if self.mSuperClassName.string != "" then
@@ -144,7 +144,7 @@ final class @classDeclarationAST : @semanticDeclarationAST {
     end
   //--- Add edge from property types, note type if optional type
     for property in self.mPropertyList do
-      let propertyKey = @lString ("@" + property.typeName, self.mSuperClassName.location)
+      let propertyKey = @LocatedString ("@" + property.typeName, self.mSuperClassName.location)
       if property.typeName.string.lastCharacter == '?' then
         !?ioSemanticTypePrecedenceGraph.noteNode (propertyKey)
       else
@@ -362,7 +362,7 @@ final class @classDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@LocatedString] ioUsefulnessRootEntities,
                 ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                 let @String _inProductDirectory,
                 let @semanticContext inSemanticContext,
@@ -622,7 +622,7 @@ final class @classTypeForGeneration : @semanticTypeForGeneration {
 
 //--------------------------------------------------------------------------------------------------
 
-func generateClassGetterDeclaration (?let @lString inGetterName,
+func generateClassGetterDeclaration (?let @LocatedString inGetterName,
                                     ?let [@functionSignatureElement] inArgumentTypeList,
                                     ?let @Bool inHasCompilerArgument,
                                     ?let @unifiedTypeMapEntry inReturnedType,
@@ -674,7 +674,7 @@ func generateClassGetterDeclaration (?let @lString inGetterName,
 
 //--------------------------------------------------------------------------------------------------
 
-func generateClassInstanceMethodDeclaration (?let @lString inMethodName,
+func generateClassInstanceMethodDeclaration (?let @LocatedString inMethodName,
                                             ?let [@formalParameterSignatureElement] inArgumentTypeList,
                                             ?let @Bool inHasCompilerArgument,
                                             ?let @methodQualifier inQualifier ) -> @String {

@@ -57,8 +57,8 @@ void appendFixItActions (GenericArray <FixItDescription> & ioArray,
 
 void appendFixItActions (GenericArray <FixItDescription> & ioArray,
                          const EnumFixItKind inKind,
-                         const GGS__5B_lString_5D_ & inList) {
-  UpEnumerator__5B_lString_5D_ enumerator (inList) ;
+                         const GGS__5B_LocatedString_5D_ & inList) {
+  UpEnumerator__5B_LocatedString_5D_ enumerator (inList) ;
   while (enumerator.hasCurrentObject ()) {
     const String s = enumerator.current (HERE).mProperty_string.stringValue () ;
     ioArray.appendObject (FixItDescription (inKind, s)) ;

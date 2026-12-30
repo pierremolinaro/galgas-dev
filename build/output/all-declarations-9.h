@@ -21,7 +21,7 @@ class GGS_localConstantDeclarationWithAssignmentAST : public GGS_semanticInstruc
   public: GGS_localConstantDeclarationWithAssignmentAST (const class cPtr_localConstantDeclarationWithAssignmentAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-  public: class GGS_lString readProperty_mVariableName (void) const ;
+  public: class GGS_LocatedString readProperty_mVariableName (void) const ;
 
   public: class GGS_semanticExpressionAST readProperty_mSourceExpression (void) const ;
 
@@ -31,7 +31,7 @@ class GGS_localConstantDeclarationWithAssignmentAST : public GGS_semanticInstruc
 
 //--------------------------------- Initializers
   public: static GGS_localConstantDeclarationWithAssignmentAST init_21__21__21_ (const class GGS_Location & inOperand0,
-                                                                                 const class GGS_lString & inOperand1,
+                                                                                 const class GGS_LocatedString & inOperand1,
                                                                                  const class GGS_semanticExpressionAST & inOperand2,
                                                                                  Compiler * inCompiler
                                                                                  COMMA_LOCATION_ARGS) ;
@@ -61,13 +61,13 @@ class cPtr_localConstantDeclarationWithAssignmentAST : public cPtr_semanticInstr
 
 //--------------------------------- Initializers
   public: void localConstantDeclarationWithAssignmentAST_init_21__21__21_ (const class GGS_Location & inOperand0,
-                                                                           const class GGS_lString & inOperand1,
+                                                                           const class GGS_LocatedString & inOperand1,
                                                                            const class GGS_semanticExpressionAST & inOperand2,
                                                                            Compiler * inCompiler) ;
 
 
 //--- Extension proc analyzeSemanticInstruction
-  public: virtual void method_analyzeSemanticInstruction (const class GGS_lString arg_inUsefulnessCallerEntityName,
+  public: virtual void method_analyzeSemanticInstruction (const class GGS_LocatedString arg_inUsefulnessCallerEntityName,
            class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
            const class GGS_analysisContext arg_inAnalysisContext,
            class GGS_unifiedTypeMap & arg_ioTypeMap,
@@ -81,7 +81,7 @@ class cPtr_localConstantDeclarationWithAssignmentAST : public cPtr_semanticInstr
 
 
 //--- Properties
-  public: GGS_lString mProperty_mVariableName ;
+  public: GGS_LocatedString mProperty_mVariableName ;
   public: GGS_semanticExpressionAST mProperty_mSourceExpression ;
 
 
@@ -90,7 +90,7 @@ class cPtr_localConstantDeclarationWithAssignmentAST : public cPtr_semanticInstr
 
 //--- Constructor
   public: cPtr_localConstantDeclarationWithAssignmentAST (const GGS_Location & in_mInstructionLocation,
-                                                          const GGS_lString & in_mVariableName,
+                                                          const GGS_LocatedString & in_mVariableName,
                                                           const GGS_semanticExpressionAST & in_mSourceExpression,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) ;
@@ -118,7 +118,7 @@ class GGS_dropInstructionAST : public GGS_semanticInstructionAST {
   public: GGS_dropInstructionAST (const class cPtr_dropInstructionAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-  public: class GGS__5B_lString_5D_ readProperty_mDropList (void) const ;
+  public: class GGS__5B_LocatedString_5D_ readProperty_mDropList (void) const ;
 
 
 
@@ -126,7 +126,7 @@ class GGS_dropInstructionAST : public GGS_semanticInstructionAST {
 
 //--------------------------------- Initializers
   public: static GGS_dropInstructionAST init_21__21_ (const class GGS_Location & inOperand0,
-                                                      const class GGS__5B_lString_5D_ & inOperand1,
+                                                      const class GGS__5B_LocatedString_5D_ & inOperand1,
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) ;
 
@@ -155,12 +155,12 @@ class cPtr_dropInstructionAST : public cPtr_semanticInstructionAST {
 
 //--------------------------------- Initializers
   public: void dropInstructionAST_init_21__21_ (const class GGS_Location & inOperand0,
-                                                const class GGS__5B_lString_5D_ & inOperand1,
+                                                const class GGS__5B_LocatedString_5D_ & inOperand1,
                                                 Compiler * inCompiler) ;
 
 
 //--- Extension proc analyzeSemanticInstruction
-  public: virtual void method_analyzeSemanticInstruction (const class GGS_lString arg_inUsefulnessCallerEntityName,
+  public: virtual void method_analyzeSemanticInstruction (const class GGS_LocatedString arg_inUsefulnessCallerEntityName,
            class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
            const class GGS_analysisContext arg_inAnalysisContext,
            class GGS_unifiedTypeMap & arg_ioTypeMap,
@@ -174,7 +174,7 @@ class cPtr_dropInstructionAST : public cPtr_semanticInstructionAST {
 
 
 //--- Properties
-  public: GGS__5B_lString_5D_ mProperty_mDropList ;
+  public: GGS__5B_LocatedString_5D_ mProperty_mDropList ;
 
 
 //--- Default constructor
@@ -182,7 +182,7 @@ class cPtr_dropInstructionAST : public cPtr_semanticInstructionAST {
 
 //--- Constructor
   public: cPtr_dropInstructionAST (const GGS_Location & in_mInstructionLocation,
-                                   const GGS__5B_lString_5D_ & in_mDropList,
+                                   const GGS__5B_LocatedString_5D_ & in_mDropList,
                                    Compiler * inCompiler
                                    COMMA_LOCATION_ARGS) ;
 
@@ -209,7 +209,7 @@ class GGS_localVariableDeclarationWithAssignmentAST : public GGS_semanticInstruc
   public: GGS_localVariableDeclarationWithAssignmentAST (const class cPtr_localVariableDeclarationWithAssignmentAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-  public: class GGS_lString readProperty_mVariableName (void) const ;
+  public: class GGS_LocatedString readProperty_mVariableName (void) const ;
 
   public: class GGS_semanticExpressionAST readProperty_mSourceExpression (void) const ;
 
@@ -219,7 +219,7 @@ class GGS_localVariableDeclarationWithAssignmentAST : public GGS_semanticInstruc
 
 //--------------------------------- Initializers
   public: static GGS_localVariableDeclarationWithAssignmentAST init_21__21__21_ (const class GGS_Location & inOperand0,
-                                                                                 const class GGS_lString & inOperand1,
+                                                                                 const class GGS_LocatedString & inOperand1,
                                                                                  const class GGS_semanticExpressionAST & inOperand2,
                                                                                  Compiler * inCompiler
                                                                                  COMMA_LOCATION_ARGS) ;
@@ -249,13 +249,13 @@ class cPtr_localVariableDeclarationWithAssignmentAST : public cPtr_semanticInstr
 
 //--------------------------------- Initializers
   public: void localVariableDeclarationWithAssignmentAST_init_21__21__21_ (const class GGS_Location & inOperand0,
-                                                                           const class GGS_lString & inOperand1,
+                                                                           const class GGS_LocatedString & inOperand1,
                                                                            const class GGS_semanticExpressionAST & inOperand2,
                                                                            Compiler * inCompiler) ;
 
 
 //--- Extension proc analyzeSemanticInstruction
-  public: virtual void method_analyzeSemanticInstruction (const class GGS_lString arg_inUsefulnessCallerEntityName,
+  public: virtual void method_analyzeSemanticInstruction (const class GGS_LocatedString arg_inUsefulnessCallerEntityName,
            class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
            const class GGS_analysisContext arg_inAnalysisContext,
            class GGS_unifiedTypeMap & arg_ioTypeMap,
@@ -269,7 +269,7 @@ class cPtr_localVariableDeclarationWithAssignmentAST : public cPtr_semanticInstr
 
 
 //--- Properties
-  public: GGS_lString mProperty_mVariableName ;
+  public: GGS_LocatedString mProperty_mVariableName ;
   public: GGS_semanticExpressionAST mProperty_mSourceExpression ;
 
 
@@ -278,7 +278,7 @@ class cPtr_localVariableDeclarationWithAssignmentAST : public cPtr_semanticInstr
 
 //--- Constructor
   public: cPtr_localVariableDeclarationWithAssignmentAST (const GGS_Location & in_mInstructionLocation,
-                                                          const GGS_lString & in_mVariableName,
+                                                          const GGS_LocatedString & in_mVariableName,
                                                           const GGS_semanticExpressionAST & in_mSourceExpression,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) ;
@@ -306,9 +306,9 @@ class GGS_localVariableDeclarationNoAssignmentAST : public GGS_semanticInstructi
   public: GGS_localVariableDeclarationNoAssignmentAST (const class cPtr_localVariableDeclarationNoAssignmentAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-  public: class GGS_lString readProperty_mTypeName (void) const ;
+  public: class GGS_LocatedString readProperty_mTypeName (void) const ;
 
-  public: class GGS_lString readProperty_mVariableName (void) const ;
+  public: class GGS_LocatedString readProperty_mVariableName (void) const ;
 
 
 
@@ -316,8 +316,8 @@ class GGS_localVariableDeclarationNoAssignmentAST : public GGS_semanticInstructi
 
 //--------------------------------- Initializers
   public: static GGS_localVariableDeclarationNoAssignmentAST init_21__21__21_ (const class GGS_Location & inOperand0,
-                                                                               const class GGS_lString & inOperand1,
-                                                                               const class GGS_lString & inOperand2,
+                                                                               const class GGS_LocatedString & inOperand1,
+                                                                               const class GGS_LocatedString & inOperand2,
                                                                                Compiler * inCompiler
                                                                                COMMA_LOCATION_ARGS) ;
 
@@ -346,13 +346,13 @@ class cPtr_localVariableDeclarationNoAssignmentAST : public cPtr_semanticInstruc
 
 //--------------------------------- Initializers
   public: void localVariableDeclarationNoAssignmentAST_init_21__21__21_ (const class GGS_Location & inOperand0,
-                                                                         const class GGS_lString & inOperand1,
-                                                                         const class GGS_lString & inOperand2,
+                                                                         const class GGS_LocatedString & inOperand1,
+                                                                         const class GGS_LocatedString & inOperand2,
                                                                          Compiler * inCompiler) ;
 
 
 //--- Extension proc analyzeSemanticInstruction
-  public: virtual void method_analyzeSemanticInstruction (const class GGS_lString arg_inUsefulnessCallerEntityName,
+  public: virtual void method_analyzeSemanticInstruction (const class GGS_LocatedString arg_inUsefulnessCallerEntityName,
            class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
            const class GGS_analysisContext arg_inAnalysisContext,
            class GGS_unifiedTypeMap & arg_ioTypeMap,
@@ -366,8 +366,8 @@ class cPtr_localVariableDeclarationNoAssignmentAST : public cPtr_semanticInstruc
 
 
 //--- Properties
-  public: GGS_lString mProperty_mTypeName ;
-  public: GGS_lString mProperty_mVariableName ;
+  public: GGS_LocatedString mProperty_mTypeName ;
+  public: GGS_LocatedString mProperty_mVariableName ;
 
 
 //--- Default constructor
@@ -375,8 +375,8 @@ class cPtr_localVariableDeclarationNoAssignmentAST : public cPtr_semanticInstruc
 
 //--- Constructor
   public: cPtr_localVariableDeclarationNoAssignmentAST (const GGS_Location & in_mInstructionLocation,
-                                                        const GGS_lString & in_mTypeName,
-                                                        const GGS_lString & in_mVariableName,
+                                                        const GGS_LocatedString & in_mTypeName,
+                                                        const GGS_LocatedString & in_mVariableName,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) ;
 
@@ -449,7 +449,7 @@ class cPtr_selfAssignmentInstructionAST : public cPtr_semanticInstructionAST {
 
 
 //--- Extension proc analyzeSemanticInstruction
-  public: virtual void method_analyzeSemanticInstruction (const class GGS_lString arg_inUsefulnessCallerEntityName,
+  public: virtual void method_analyzeSemanticInstruction (const class GGS_LocatedString arg_inUsefulnessCallerEntityName,
            class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
            const class GGS_analysisContext arg_inAnalysisContext,
            class GGS_unifiedTypeMap & arg_ioTypeMap,
@@ -542,7 +542,7 @@ class cPtr_superInitInstructionAST : public cPtr_semanticInstructionAST {
 
 
 //--- Extension proc analyzeSemanticInstruction
-  public: virtual void method_analyzeSemanticInstruction (const class GGS_lString arg_inUsefulnessCallerEntityName,
+  public: virtual void method_analyzeSemanticInstruction (const class GGS_LocatedString arg_inUsefulnessCallerEntityName,
            class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
            const class GGS_analysisContext arg_inAnalysisContext,
            class GGS_unifiedTypeMap & arg_ioTypeMap,
@@ -591,9 +591,9 @@ class GGS_typeMethodCallInstructionAST : public GGS_semanticInstructionAST {
   public: GGS_typeMethodCallInstructionAST (const class cPtr_typeMethodCallInstructionAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-  public: class GGS_lString readProperty_mTypeName (void) const ;
+  public: class GGS_LocatedString readProperty_mTypeName (void) const ;
 
-  public: class GGS_lString readProperty_mMethodName (void) const ;
+  public: class GGS_LocatedString readProperty_mMethodName (void) const ;
 
   public: class GGS__5B_actualParameterAST_5D_ readProperty_mActualParameterList (void) const ;
 
@@ -603,8 +603,8 @@ class GGS_typeMethodCallInstructionAST : public GGS_semanticInstructionAST {
 
 //--------------------------------- Initializers
   public: static GGS_typeMethodCallInstructionAST init_21__21__21__21_ (const class GGS_Location & inOperand0,
-                                                                        const class GGS_lString & inOperand1,
-                                                                        const class GGS_lString & inOperand2,
+                                                                        const class GGS_LocatedString & inOperand1,
+                                                                        const class GGS_LocatedString & inOperand2,
                                                                         const class GGS__5B_actualParameterAST_5D_ & inOperand3,
                                                                         Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) ;
@@ -634,14 +634,14 @@ class cPtr_typeMethodCallInstructionAST : public cPtr_semanticInstructionAST {
 
 //--------------------------------- Initializers
   public: void typeMethodCallInstructionAST_init_21__21__21__21_ (const class GGS_Location & inOperand0,
-                                                                  const class GGS_lString & inOperand1,
-                                                                  const class GGS_lString & inOperand2,
+                                                                  const class GGS_LocatedString & inOperand1,
+                                                                  const class GGS_LocatedString & inOperand2,
                                                                   const class GGS__5B_actualParameterAST_5D_ & inOperand3,
                                                                   Compiler * inCompiler) ;
 
 
 //--- Extension proc analyzeSemanticInstruction
-  public: virtual void method_analyzeSemanticInstruction (const class GGS_lString arg_inUsefulnessCallerEntityName,
+  public: virtual void method_analyzeSemanticInstruction (const class GGS_LocatedString arg_inUsefulnessCallerEntityName,
            class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
            const class GGS_analysisContext arg_inAnalysisContext,
            class GGS_unifiedTypeMap & arg_ioTypeMap,
@@ -655,8 +655,8 @@ class cPtr_typeMethodCallInstructionAST : public cPtr_semanticInstructionAST {
 
 
 //--- Properties
-  public: GGS_lString mProperty_mTypeName ;
-  public: GGS_lString mProperty_mMethodName ;
+  public: GGS_LocatedString mProperty_mTypeName ;
+  public: GGS_LocatedString mProperty_mMethodName ;
   public: GGS__5B_actualParameterAST_5D_ mProperty_mActualParameterList ;
 
 
@@ -665,8 +665,8 @@ class cPtr_typeMethodCallInstructionAST : public cPtr_semanticInstructionAST {
 
 //--- Constructor
   public: cPtr_typeMethodCallInstructionAST (const GGS_Location & in_mInstructionLocation,
-                                             const GGS_lString & in_mTypeName,
-                                             const GGS_lString & in_mMethodName,
+                                             const GGS_LocatedString & in_mTypeName,
+                                             const GGS_LocatedString & in_mMethodName,
                                              const GGS__5B_actualParameterAST_5D_ & in_mActualParameterList,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) ;
@@ -694,7 +694,7 @@ class GGS_assignmentInstructionAST : public GGS_semanticInstructionAST {
   public: GGS_assignmentInstructionAST (const class cPtr_assignmentInstructionAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-  public: class GGS_lString readProperty_mTargetVariableName (void) const ;
+  public: class GGS_LocatedString readProperty_mTargetVariableName (void) const ;
 
   public: class GGS_assignmentSupplementAST readProperty_mSupplement (void) const ;
 
@@ -706,7 +706,7 @@ class GGS_assignmentInstructionAST : public GGS_semanticInstructionAST {
 
 //--------------------------------- Initializers
   public: static GGS_assignmentInstructionAST init_21__21__21__21_ (const class GGS_Location & inOperand0,
-                                                                    const class GGS_lString & inOperand1,
+                                                                    const class GGS_LocatedString & inOperand1,
                                                                     const class GGS_assignmentSupplementAST & inOperand2,
                                                                     const class GGS_semanticExpressionAST & inOperand3,
                                                                     Compiler * inCompiler
@@ -737,14 +737,14 @@ class cPtr_assignmentInstructionAST : public cPtr_semanticInstructionAST {
 
 //--------------------------------- Initializers
   public: void assignmentInstructionAST_init_21__21__21__21_ (const class GGS_Location & inOperand0,
-                                                              const class GGS_lString & inOperand1,
+                                                              const class GGS_LocatedString & inOperand1,
                                                               const class GGS_assignmentSupplementAST & inOperand2,
                                                               const class GGS_semanticExpressionAST & inOperand3,
                                                               Compiler * inCompiler) ;
 
 
 //--- Extension proc analyzeSemanticInstruction
-  public: virtual void method_analyzeSemanticInstruction (const class GGS_lString arg_inUsefulnessCallerEntityName,
+  public: virtual void method_analyzeSemanticInstruction (const class GGS_LocatedString arg_inUsefulnessCallerEntityName,
            class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
            const class GGS_analysisContext arg_inAnalysisContext,
            class GGS_unifiedTypeMap & arg_ioTypeMap,
@@ -758,7 +758,7 @@ class cPtr_assignmentInstructionAST : public cPtr_semanticInstructionAST {
 
 
 //--- Properties
-  public: GGS_lString mProperty_mTargetVariableName ;
+  public: GGS_LocatedString mProperty_mTargetVariableName ;
   public: GGS_assignmentSupplementAST mProperty_mSupplement ;
   public: GGS_semanticExpressionAST mProperty_mSourceExpression ;
 
@@ -768,7 +768,7 @@ class cPtr_assignmentInstructionAST : public cPtr_semanticInstructionAST {
 
 //--- Constructor
   public: cPtr_assignmentInstructionAST (const GGS_Location & in_mInstructionLocation,
-                                         const GGS_lString & in_mTargetVariableName,
+                                         const GGS_LocatedString & in_mTargetVariableName,
                                          const GGS_assignmentSupplementAST & in_mSupplement,
                                          const GGS_semanticExpressionAST & in_mSourceExpression,
                                          Compiler * inCompiler
@@ -797,7 +797,7 @@ class GGS_selfPropertyAssignmentInstructionAST : public GGS_semanticInstructionA
   public: GGS_selfPropertyAssignmentInstructionAST (const class cPtr_selfPropertyAssignmentInstructionAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-  public: class GGS_lString readProperty_mTargetSelfPropertyName (void) const ;
+  public: class GGS_LocatedString readProperty_mTargetSelfPropertyName (void) const ;
 
   public: class GGS_assignmentSupplementAST readProperty_mSupplement (void) const ;
 
@@ -809,7 +809,7 @@ class GGS_selfPropertyAssignmentInstructionAST : public GGS_semanticInstructionA
 
 //--------------------------------- Initializers
   public: static GGS_selfPropertyAssignmentInstructionAST init_21__21__21__21_ (const class GGS_Location & inOperand0,
-                                                                                const class GGS_lString & inOperand1,
+                                                                                const class GGS_LocatedString & inOperand1,
                                                                                 const class GGS_assignmentSupplementAST & inOperand2,
                                                                                 const class GGS_semanticExpressionAST & inOperand3,
                                                                                 Compiler * inCompiler
@@ -840,14 +840,14 @@ class cPtr_selfPropertyAssignmentInstructionAST : public cPtr_semanticInstructio
 
 //--------------------------------- Initializers
   public: void selfPropertyAssignmentInstructionAST_init_21__21__21__21_ (const class GGS_Location & inOperand0,
-                                                                          const class GGS_lString & inOperand1,
+                                                                          const class GGS_LocatedString & inOperand1,
                                                                           const class GGS_assignmentSupplementAST & inOperand2,
                                                                           const class GGS_semanticExpressionAST & inOperand3,
                                                                           Compiler * inCompiler) ;
 
 
 //--- Extension proc analyzeSemanticInstruction
-  public: virtual void method_analyzeSemanticInstruction (const class GGS_lString arg_inUsefulnessCallerEntityName,
+  public: virtual void method_analyzeSemanticInstruction (const class GGS_LocatedString arg_inUsefulnessCallerEntityName,
            class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
            const class GGS_analysisContext arg_inAnalysisContext,
            class GGS_unifiedTypeMap & arg_ioTypeMap,
@@ -861,7 +861,7 @@ class cPtr_selfPropertyAssignmentInstructionAST : public cPtr_semanticInstructio
 
 
 //--- Properties
-  public: GGS_lString mProperty_mTargetSelfPropertyName ;
+  public: GGS_LocatedString mProperty_mTargetSelfPropertyName ;
   public: GGS_assignmentSupplementAST mProperty_mSupplement ;
   public: GGS_semanticExpressionAST mProperty_mSourceExpression ;
 
@@ -871,7 +871,7 @@ class cPtr_selfPropertyAssignmentInstructionAST : public cPtr_semanticInstructio
 
 //--- Constructor
   public: cPtr_selfPropertyAssignmentInstructionAST (const GGS_Location & in_mInstructionLocation,
-                                                     const GGS_lString & in_mTargetSelfPropertyName,
+                                                     const GGS_LocatedString & in_mTargetSelfPropertyName,
                                                      const GGS_assignmentSupplementAST & in_mSupplement,
                                                      const GGS_semanticExpressionAST & in_mSourceExpression,
                                                      Compiler * inCompiler
@@ -903,7 +903,7 @@ class cGrammar_projectComponentGrammar : public cParser_projectComponentSyntax {
 
 //--- Start symbol
   public: static void performSourceFileParsing_ (Compiler * inCompiler,
-                                                 GGS_lString inFileName,
+                                                 GGS_LocatedString inFileName,
                                                  GGS_projectSettings & outArgument0
                                                  COMMA_LOCATION_ARGS) ;
 
@@ -1014,7 +1014,7 @@ class GGS_type_3F_ {
 class cPtr_type : public AbstractStrongPtrClass {
 
 //--------------------------------- Initializers
-  public: void type_init_21_typeName_21_isPredefined_21_isConcrete_21_isFinal_21_typeKind_21_generateHeaderInSeparateFile_21_headerFileName_21_headerKind (const class GGS_lString & inOperand0,
+  public: void type_init_21_typeName_21_isPredefined_21_isConcrete_21_isFinal_21_typeKind_21_generateHeaderInSeparateFile_21_headerFileName_21_headerKind (const class GGS_LocatedString & inOperand0,
                                                                                                                                                            const class GGS_Bool & inOperand1,
                                                                                                                                                            const class GGS_Bool & inOperand2,
                                                                                                                                                            const class GGS_Bool & inOperand3,
@@ -1027,7 +1027,7 @@ class cPtr_type : public AbstractStrongPtrClass {
 
 
 //--- Properties
-  public: GGS_lString mProperty_typeName ;
+  public: GGS_LocatedString mProperty_typeName ;
   public: GGS_Bool mProperty_isPredefined ;
   public: GGS_Bool mProperty_isConcrete ;
   public: GGS_Bool mProperty_isFinal ;
@@ -1059,7 +1059,7 @@ class cPtr_type : public AbstractStrongPtrClass {
   public: cPtr_type (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_type (const GGS_lString & in_typeName,
+  public: cPtr_type (const GGS_LocatedString & in_typeName,
                      const GGS_Bool & in_isPredefined,
                      const GGS_Bool & in_isConcrete,
                      const GGS_Bool & in_isFinal,
@@ -1596,15 +1596,15 @@ class cParser_galgas_34_Syntax {
   protected: virtual void nt_grammar_5F_instruction_5F_core_ (class GGS_galgasDeclarationAST & ioArgument0,
                                                               const class GGS_Location constinArgument1,
                                                               const class GGS__5B_actualParameterAST_5D_ constinArgument2,
-                                                              const class GGS_lString constinArgument3,
-                                                              const class GGS_lString constinArgument4,
+                                                              const class GGS_LocatedString constinArgument3,
+                                                              const class GGS_LocatedString constinArgument4,
                                                               class GGS_semanticInstructionAST & outArgument5,
                                                               class Lexique_galgasScanner_34_ * inLexique) = 0 ;
 
   protected: virtual void nt_grammar_5F_instruction_5F_core_indexing (class Lexique_galgasScanner_34_ * inLexique) = 0 ;
 
   protected: virtual void nt_grammar_5F_start_5F_symbol_5F_label_ (class GGS_galgasDeclarationAST & ioArgument0,
-                                                                   const class GGS_lString constinArgument1,
+                                                                   const class GGS_LocatedString constinArgument1,
                                                                    class GGS__5B_nonTerminalLabelAST_5D_ & ioArgument2,
                                                                    class Lexique_galgasScanner_34_ * inLexique) = 0 ;
 
@@ -1638,7 +1638,7 @@ class cParser_galgas_34_Syntax {
   protected: virtual void nt_issue_5F_fixit_indexing (class Lexique_galgasScanner_34_ * inLexique) = 0 ;
 
   protected: virtual void nt_label_5F_formal_5F_parameter_ (class GGS_galgasDeclarationAST & ioArgument0,
-                                                            class GGS_lString & outArgument1,
+                                                            class GGS_LocatedString & outArgument1,
                                                             class GGS__5B_formalParameterAST_5D_ & ioArgument2,
                                                             class Lexique_galgasScanner_34_ * inLexique) = 0 ;
 
@@ -1719,7 +1719,7 @@ class cParser_galgas_34_Syntax {
 
   protected: virtual void nt_map_5F_insert_5F_setter_5F_declaration_indexing (class Lexique_galgasScanner_34_ * inLexique) = 0 ;
 
-  protected: virtual void nt_method_5F_declaration_ (const class GGS_lString constinArgument0,
+  protected: virtual void nt_method_5F_declaration_ (const class GGS_LocatedString constinArgument0,
                                                      class GGS_galgasDeclarationAST & ioArgument1,
                                                      class Lexique_galgasScanner_34_ * inLexique) = 0 ;
 
@@ -1743,7 +1743,7 @@ class cParser_galgas_34_Syntax {
 
   protected: virtual void nt_output_5F_expression_5F_list_indexing (class Lexique_galgasScanner_34_ * inLexique) = 0 ;
 
-  protected: virtual void nt_poisoned_5F_var_5F_list_ (class GGS__5B_lString_5D_ & outArgument0,
+  protected: virtual void nt_poisoned_5F_var_5F_list_ (class GGS__5B_LocatedString_5D_ & outArgument0,
                                                        class Lexique_galgasScanner_34_ * inLexique) = 0 ;
 
   protected: virtual void nt_poisoned_5F_var_5F_list_indexing (class Lexique_galgasScanner_34_ * inLexique) = 0 ;
@@ -1760,15 +1760,15 @@ class cParser_galgas_34_Syntax {
 
   protected: virtual void nt_primary_5F_beginning_5F_by_5F_dot_indexing (class Lexique_galgasScanner_34_ * inLexique) = 0 ;
 
-  protected: virtual void nt_primary_5F_beginning_5F_by_5F_type_ (const class GGS_lString constinArgument0,
+  protected: virtual void nt_primary_5F_beginning_5F_by_5F_type_ (const class GGS_LocatedString constinArgument0,
                                                                   class GGS_galgasDeclarationAST & ioArgument1,
                                                                   class GGS_semanticExpressionAST & outArgument2,
                                                                   class Lexique_galgasScanner_34_ * inLexique) = 0 ;
 
   protected: virtual void nt_primary_5F_beginning_5F_by_5F_type_indexing (class Lexique_galgasScanner_34_ * inLexique) = 0 ;
 
-  protected: virtual void nt_primary_5F_beginning_5F_by_5F_type_5F_dot_5F_name_ (const class GGS_lString constinArgument0,
-                                                                                 const class GGS_lString constinArgument1,
+  protected: virtual void nt_primary_5F_beginning_5F_by_5F_type_5F_dot_5F_name_ (const class GGS_LocatedString constinArgument0,
+                                                                                 const class GGS_LocatedString constinArgument1,
                                                                                  class GGS_galgasDeclarationAST & ioArgument2,
                                                                                  class GGS_semanticExpressionAST & outArgument3,
                                                                                  class Lexique_galgasScanner_34_ * inLexique) = 0 ;
@@ -1838,12 +1838,12 @@ class cParser_galgas_34_Syntax {
   protected: virtual void nt_simple_5F_expression_indexing (class Lexique_galgasScanner_34_ * inLexique) = 0 ;
 
   protected: virtual void nt_simple_5F_type_5F_definition_ (class GGS_galgasDeclarationAST & ioArgument0,
-                                                            class GGS_lString & outArgument1,
+                                                            class GGS_LocatedString & outArgument1,
                                                             class Lexique_galgasScanner_34_ * inLexique) = 0 ;
 
   protected: virtual void nt_simple_5F_type_5F_definition_indexing (class Lexique_galgasScanner_34_ * inLexique) = 0 ;
 
-  protected: virtual void nt_simple_5F_type_5F_followed_5F_by_5F_dot_5F_type_ (const class GGS_lString constinArgument0,
+  protected: virtual void nt_simple_5F_type_5F_followed_5F_by_5F_dot_5F_type_ (const class GGS_LocatedString constinArgument0,
                                                                                class GGS_galgasDeclarationAST & ioArgument1,
                                                                                class GGS_semanticExpressionAST & outArgument2,
                                                                                class Lexique_galgasScanner_34_ * inLexique) = 0 ;
@@ -1861,7 +1861,7 @@ class cParser_galgas_34_Syntax {
   protected: virtual void nt_start_5F_symbol_indexing (class Lexique_galgasScanner_34_ * inLexique) = 0 ;
 
   protected: virtual void nt_switch_5F_case_ (class GGS_galgasDeclarationAST & ioArgument0,
-                                              class GGS__5B_lString_5D_ & outArgument1,
+                                              class GGS__5B_LocatedString_5D_ & outArgument1,
                                               class GGS__5B_switchExtractedValuesAST_5D_ & outArgument2,
                                               class Lexique_galgasScanner_34_ * inLexique) = 0 ;
 
@@ -1898,7 +1898,7 @@ class cParser_galgas_34_Syntax {
   protected: virtual void nt_syntax_5F_rule_5F_declaration_indexing (class Lexique_galgasScanner_34_ * inLexique) = 0 ;
 
   protected: virtual void nt_syntax_5F_rule_5F_label_ (class GGS_galgasDeclarationAST & ioArgument0,
-                                                       const class GGS_lString constinArgument1,
+                                                       const class GGS_LocatedString constinArgument1,
                                                        class GGS__5B_syntaxRuleLabelAST_5D_ & ioArgument2,
                                                        class Lexique_galgasScanner_34_ * inLexique) = 0 ;
 
@@ -1934,7 +1934,7 @@ class cParser_galgas_34_Syntax {
 
   protected: virtual void nt_template_5F_string_5F_instruction_5F_list_indexing (class Lexique_galgasScanner_34_ * inLexique) = 0 ;
 
-  protected: virtual void nt_template_5F_switch_5F_case_ (class GGS__5B_lString_5D_ & outArgument0,
+  protected: virtual void nt_template_5F_switch_5F_case_ (class GGS__5B_LocatedString_5D_ & outArgument0,
                                                           class GGS__5B_switchExtractedValuesAST_5D_ & outArgument1,
                                                           class Lexique_galgasScanner_34_ * inLexique) = 0 ;
 
@@ -1957,7 +1957,7 @@ class cParser_galgas_34_Syntax {
   protected: virtual void nt_terminal_5F_instruction_5F_indexing_indexing (class Lexique_galgasScanner_34_ * inLexique) = 0 ;
 
   protected: virtual void nt_type_5F_definition_ (class GGS_galgasDeclarationAST & ioArgument0,
-                                                  class GGS_lString & outArgument1,
+                                                  class GGS_LocatedString & outArgument1,
                                                   class Lexique_galgasScanner_34_ * inLexique) = 0 ;
 
   protected: virtual void nt_type_5F_definition_indexing (class Lexique_galgasScanner_34_ * inLexique) = 0 ;
@@ -2058,8 +2058,8 @@ class cParser_galgas_34_Syntax {
   protected: void rule_galgas_34_Syntax_grammar_5F_instruction_5F_core_i15_ (GGS_galgasDeclarationAST & ioArgument0,
                                                                              const GGS_Location constinArgument1,
                                                                              const GGS__5B_actualParameterAST_5D_ constinArgument2,
-                                                                             const GGS_lString constinArgument3,
-                                                                             const GGS_lString constinArgument4,
+                                                                             const GGS_LocatedString constinArgument3,
+                                                                             const GGS_LocatedString constinArgument4,
                                                                              GGS_semanticInstructionAST & outArgument5,
                                                                              Lexique_galgasScanner_34_ * inLexique) ;
 
@@ -2068,8 +2068,8 @@ class cParser_galgas_34_Syntax {
   protected: void rule_galgas_34_Syntax_grammar_5F_instruction_5F_core_i16_ (GGS_galgasDeclarationAST & ioArgument0,
                                                                              const GGS_Location constinArgument1,
                                                                              const GGS__5B_actualParameterAST_5D_ constinArgument2,
-                                                                             const GGS_lString constinArgument3,
-                                                                             const GGS_lString constinArgument4,
+                                                                             const GGS_LocatedString constinArgument3,
+                                                                             const GGS_LocatedString constinArgument4,
                                                                              GGS_semanticInstructionAST & outArgument5,
                                                                              Lexique_galgasScanner_34_ * inLexique) ;
 
@@ -2124,7 +2124,7 @@ class cParser_galgas_34_Syntax {
   protected: void rule_galgas_34_Syntax_semantic_5F_instruction_i24_indexing (Lexique_galgasScanner_34_ * inLexique) ;
 
   protected: void rule_galgas_34_Syntax_switch_5F_case_i25_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                             GGS__5B_lString_5D_ & outArgument1,
+                                                             GGS__5B_LocatedString_5D_ & outArgument1,
                                                              GGS__5B_switchExtractedValuesAST_5D_ & outArgument2,
                                                              Lexique_galgasScanner_34_ * inLexique) ;
 
@@ -2366,12 +2366,12 @@ class cParser_galgas_34_Syntax {
 
   protected: void rule_galgas_34_Syntax_formal_5F_input_5F_parameter_5F_list_i68_indexing (Lexique_galgasScanner_34_ * inLexique) ;
 
-  protected: void rule_galgas_34_Syntax_poisoned_5F_var_5F_list_i69_ (GGS__5B_lString_5D_ & outArgument0,
+  protected: void rule_galgas_34_Syntax_poisoned_5F_var_5F_list_i69_ (GGS__5B_LocatedString_5D_ & outArgument0,
                                                                       Lexique_galgasScanner_34_ * inLexique) ;
 
   protected: void rule_galgas_34_Syntax_poisoned_5F_var_5F_list_i69_indexing (Lexique_galgasScanner_34_ * inLexique) ;
 
-  protected: void rule_galgas_34_Syntax_poisoned_5F_var_5F_list_i70_ (GGS__5B_lString_5D_ & outArgument0,
+  protected: void rule_galgas_34_Syntax_poisoned_5F_var_5F_list_i70_ (GGS__5B_LocatedString_5D_ & outArgument0,
                                                                       Lexique_galgasScanner_34_ * inLexique) ;
 
   protected: void rule_galgas_34_Syntax_poisoned_5F_var_5F_list_i70_indexing (Lexique_galgasScanner_34_ * inLexique) ;
@@ -2426,63 +2426,63 @@ class cParser_galgas_34_Syntax {
   protected: void rule_galgas_34_Syntax_declaration_i79_indexing (Lexique_galgasScanner_34_ * inLexique) ;
 
   protected: void rule_galgas_34_Syntax_grammar_5F_start_5F_symbol_5F_label_i80_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                                                  const GGS_lString constinArgument1,
+                                                                                  const GGS_LocatedString constinArgument1,
                                                                                   GGS__5B_nonTerminalLabelAST_5D_ & ioArgument2,
                                                                                   Lexique_galgasScanner_34_ * inLexique) ;
 
   protected: void rule_galgas_34_Syntax_grammar_5F_start_5F_symbol_5F_label_i80_indexing (Lexique_galgasScanner_34_ * inLexique) ;
 
   protected: void rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i81_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                                           GGS_lString & outArgument1,
+                                                                           GGS_LocatedString & outArgument1,
                                                                            GGS__5B_formalParameterAST_5D_ & ioArgument2,
                                                                            Lexique_galgasScanner_34_ * inLexique) ;
 
   protected: void rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i81_indexing (Lexique_galgasScanner_34_ * inLexique) ;
 
   protected: void rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i82_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                                           GGS_lString & outArgument1,
+                                                                           GGS_LocatedString & outArgument1,
                                                                            GGS__5B_formalParameterAST_5D_ & ioArgument2,
                                                                            Lexique_galgasScanner_34_ * inLexique) ;
 
   protected: void rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i82_indexing (Lexique_galgasScanner_34_ * inLexique) ;
 
   protected: void rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i83_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                                           GGS_lString & outArgument1,
+                                                                           GGS_LocatedString & outArgument1,
                                                                            GGS__5B_formalParameterAST_5D_ & ioArgument2,
                                                                            Lexique_galgasScanner_34_ * inLexique) ;
 
   protected: void rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i83_indexing (Lexique_galgasScanner_34_ * inLexique) ;
 
   protected: void rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i84_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                                           GGS_lString & outArgument1,
+                                                                           GGS_LocatedString & outArgument1,
                                                                            GGS__5B_formalParameterAST_5D_ & ioArgument2,
                                                                            Lexique_galgasScanner_34_ * inLexique) ;
 
   protected: void rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i84_indexing (Lexique_galgasScanner_34_ * inLexique) ;
 
   protected: void rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i85_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                                           GGS_lString & outArgument1,
+                                                                           GGS_LocatedString & outArgument1,
                                                                            GGS__5B_formalParameterAST_5D_ & ioArgument2,
                                                                            Lexique_galgasScanner_34_ * inLexique) ;
 
   protected: void rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i85_indexing (Lexique_galgasScanner_34_ * inLexique) ;
 
   protected: void rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i86_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                                           GGS_lString & outArgument1,
+                                                                           GGS_LocatedString & outArgument1,
                                                                            GGS__5B_formalParameterAST_5D_ & ioArgument2,
                                                                            Lexique_galgasScanner_34_ * inLexique) ;
 
   protected: void rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i86_indexing (Lexique_galgasScanner_34_ * inLexique) ;
 
   protected: void rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i87_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                                           GGS_lString & outArgument1,
+                                                                           GGS_LocatedString & outArgument1,
                                                                            GGS__5B_formalParameterAST_5D_ & ioArgument2,
                                                                            Lexique_galgasScanner_34_ * inLexique) ;
 
   protected: void rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i87_indexing (Lexique_galgasScanner_34_ * inLexique) ;
 
   protected: void rule_galgas_34_Syntax_label_5F_formal_5F_parameter_i88_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                                           GGS_lString & outArgument1,
+                                                                           GGS_LocatedString & outArgument1,
                                                                            GGS__5B_formalParameterAST_5D_ & ioArgument2,
                                                                            Lexique_galgasScanner_34_ * inLexique) ;
 
@@ -2524,7 +2524,7 @@ class cParser_galgas_34_Syntax {
 
   protected: void rule_galgas_34_Syntax_template_5F_string_5F_instruction_i94_indexing (Lexique_galgasScanner_34_ * inLexique) ;
 
-  protected: void rule_galgas_34_Syntax_template_5F_switch_5F_case_i95_ (GGS__5B_lString_5D_ & outArgument0,
+  protected: void rule_galgas_34_Syntax_template_5F_switch_5F_case_i95_ (GGS__5B_LocatedString_5D_ & outArgument0,
                                                                          GGS__5B_switchExtractedValuesAST_5D_ & outArgument1,
                                                                          Lexique_galgasScanner_34_ * inLexique) ;
 
@@ -2644,8 +2644,8 @@ class cParser_galgas_34_Syntax {
 
   protected: void rule_galgas_34_Syntax_primary_5F_beginning_5F_by_5F_dot_i116_indexing (Lexique_galgasScanner_34_ * inLexique) ;
 
-  protected: void rule_galgas_34_Syntax_primary_5F_beginning_5F_by_5F_type_5F_dot_5F_name_i117_ (const GGS_lString constinArgument0,
-                                                                                                 const GGS_lString constinArgument1,
+  protected: void rule_galgas_34_Syntax_primary_5F_beginning_5F_by_5F_type_5F_dot_5F_name_i117_ (const GGS_LocatedString constinArgument0,
+                                                                                                 const GGS_LocatedString constinArgument1,
                                                                                                  GGS_galgasDeclarationAST & ioArgument2,
                                                                                                  GGS_semanticExpressionAST & outArgument3,
                                                                                                  Lexique_galgasScanner_34_ * inLexique) ;
@@ -2658,7 +2658,7 @@ class cParser_galgas_34_Syntax {
 
   protected: void rule_galgas_34_Syntax_primary_i118_indexing (Lexique_galgasScanner_34_ * inLexique) ;
 
-  protected: void rule_galgas_34_Syntax_primary_5F_beginning_5F_by_5F_type_i119_ (const GGS_lString constinArgument0,
+  protected: void rule_galgas_34_Syntax_primary_5F_beginning_5F_by_5F_type_i119_ (const GGS_LocatedString constinArgument0,
                                                                                   GGS_galgasDeclarationAST & ioArgument1,
                                                                                   GGS_semanticExpressionAST & outArgument2,
                                                                                   Lexique_galgasScanner_34_ * inLexique) ;
@@ -2737,7 +2737,7 @@ class cParser_galgas_34_Syntax {
 
   protected: void rule_galgas_34_Syntax_primary_i131_indexing (Lexique_galgasScanner_34_ * inLexique) ;
 
-  protected: void rule_galgas_34_Syntax_simple_5F_type_5F_followed_5F_by_5F_dot_5F_type_i132_ (const GGS_lString constinArgument0,
+  protected: void rule_galgas_34_Syntax_simple_5F_type_5F_followed_5F_by_5F_dot_5F_type_i132_ (const GGS_LocatedString constinArgument0,
                                                                                                GGS_galgasDeclarationAST & ioArgument1,
                                                                                                GGS_semanticExpressionAST & outArgument2,
                                                                                                Lexique_galgasScanner_34_ * inLexique) ;
@@ -2756,7 +2756,7 @@ class cParser_galgas_34_Syntax {
 
   protected: void rule_galgas_34_Syntax_primary_i134_indexing (Lexique_galgasScanner_34_ * inLexique) ;
 
-  protected: void rule_galgas_34_Syntax_primary_5F_beginning_5F_by_5F_type_i135_ (const GGS_lString constinArgument0,
+  protected: void rule_galgas_34_Syntax_primary_5F_beginning_5F_by_5F_type_i135_ (const GGS_LocatedString constinArgument0,
                                                                                   GGS_galgasDeclarationAST & ioArgument1,
                                                                                   GGS_semanticExpressionAST & outArgument2,
                                                                                   Lexique_galgasScanner_34_ * inLexique) ;
@@ -2875,7 +2875,7 @@ class cParser_galgas_34_Syntax {
 
   protected: void rule_galgas_34_Syntax_declaration_i154_indexing (Lexique_galgasScanner_34_ * inLexique) ;
 
-  protected: void rule_galgas_34_Syntax_method_5F_declaration_i155_ (const GGS_lString constinArgument0,
+  protected: void rule_galgas_34_Syntax_method_5F_declaration_i155_ (const GGS_LocatedString constinArgument0,
                                                                      GGS_galgasDeclarationAST & ioArgument1,
                                                                      Lexique_galgasScanner_34_ * inLexique) ;
 
@@ -2891,7 +2891,7 @@ class cParser_galgas_34_Syntax {
 
   protected: void rule_galgas_34_Syntax_declaration_i157_indexing (Lexique_galgasScanner_34_ * inLexique) ;
 
-  protected: void rule_galgas_34_Syntax_method_5F_declaration_i158_ (const GGS_lString constinArgument0,
+  protected: void rule_galgas_34_Syntax_method_5F_declaration_i158_ (const GGS_LocatedString constinArgument0,
                                                                      GGS_galgasDeclarationAST & ioArgument1,
                                                                      Lexique_galgasScanner_34_ * inLexique) ;
 
@@ -2902,7 +2902,7 @@ class cParser_galgas_34_Syntax {
 
   protected: void rule_galgas_34_Syntax_declaration_i159_indexing (Lexique_galgasScanner_34_ * inLexique) ;
 
-  protected: void rule_galgas_34_Syntax_method_5F_declaration_i160_ (const GGS_lString constinArgument0,
+  protected: void rule_galgas_34_Syntax_method_5F_declaration_i160_ (const GGS_LocatedString constinArgument0,
                                                                      GGS_galgasDeclarationAST & ioArgument1,
                                                                      Lexique_galgasScanner_34_ * inLexique) ;
 
@@ -2913,7 +2913,7 @@ class cParser_galgas_34_Syntax {
 
   protected: void rule_galgas_34_Syntax_declaration_i161_indexing (Lexique_galgasScanner_34_ * inLexique) ;
 
-  protected: void rule_galgas_34_Syntax_method_5F_declaration_i162_ (const GGS_lString constinArgument0,
+  protected: void rule_galgas_34_Syntax_method_5F_declaration_i162_ (const GGS_LocatedString constinArgument0,
                                                                      GGS_galgasDeclarationAST & ioArgument1,
                                                                      Lexique_galgasScanner_34_ * inLexique) ;
 
@@ -2934,7 +2934,7 @@ class cParser_galgas_34_Syntax {
 
   protected: void rule_galgas_34_Syntax_declaration_i165_indexing (Lexique_galgasScanner_34_ * inLexique) ;
 
-  protected: void rule_galgas_34_Syntax_method_5F_declaration_i166_ (const GGS_lString constinArgument0,
+  protected: void rule_galgas_34_Syntax_method_5F_declaration_i166_ (const GGS_LocatedString constinArgument0,
                                                                      GGS_galgasDeclarationAST & ioArgument1,
                                                                      Lexique_galgasScanner_34_ * inLexique) ;
 
@@ -2945,7 +2945,7 @@ class cParser_galgas_34_Syntax {
 
   protected: void rule_galgas_34_Syntax_declaration_i167_indexing (Lexique_galgasScanner_34_ * inLexique) ;
 
-  protected: void rule_galgas_34_Syntax_method_5F_declaration_i168_ (const GGS_lString constinArgument0,
+  protected: void rule_galgas_34_Syntax_method_5F_declaration_i168_ (const GGS_LocatedString constinArgument0,
                                                                      GGS_galgasDeclarationAST & ioArgument1,
                                                                      Lexique_galgasScanner_34_ * inLexique) ;
 
@@ -2956,13 +2956,13 @@ class cParser_galgas_34_Syntax {
 
   protected: void rule_galgas_34_Syntax_declaration_i169_indexing (Lexique_galgasScanner_34_ * inLexique) ;
 
-  protected: void rule_galgas_34_Syntax_method_5F_declaration_i170_ (const GGS_lString constinArgument0,
+  protected: void rule_galgas_34_Syntax_method_5F_declaration_i170_ (const GGS_LocatedString constinArgument0,
                                                                      GGS_galgasDeclarationAST & ioArgument1,
                                                                      Lexique_galgasScanner_34_ * inLexique) ;
 
   protected: void rule_galgas_34_Syntax_method_5F_declaration_i170_indexing (Lexique_galgasScanner_34_ * inLexique) ;
 
-  protected: void rule_galgas_34_Syntax_method_5F_declaration_i171_ (const GGS_lString constinArgument0,
+  protected: void rule_galgas_34_Syntax_method_5F_declaration_i171_ (const GGS_LocatedString constinArgument0,
                                                                      GGS_galgasDeclarationAST & ioArgument1,
                                                                      Lexique_galgasScanner_34_ * inLexique) ;
 
@@ -2973,7 +2973,7 @@ class cParser_galgas_34_Syntax {
 
   protected: void rule_galgas_34_Syntax_declaration_i172_indexing (Lexique_galgasScanner_34_ * inLexique) ;
 
-  protected: void rule_galgas_34_Syntax_method_5F_declaration_i173_ (const GGS_lString constinArgument0,
+  protected: void rule_galgas_34_Syntax_method_5F_declaration_i173_ (const GGS_LocatedString constinArgument0,
                                                                      GGS_galgasDeclarationAST & ioArgument1,
                                                                      Lexique_galgasScanner_34_ * inLexique) ;
 
@@ -2999,7 +2999,7 @@ class cParser_galgas_34_Syntax {
 
   protected: void rule_galgas_34_Syntax_declaration_i177_indexing (Lexique_galgasScanner_34_ * inLexique) ;
 
-  protected: void rule_galgas_34_Syntax_method_5F_declaration_i178_ (const GGS_lString constinArgument0,
+  protected: void rule_galgas_34_Syntax_method_5F_declaration_i178_ (const GGS_LocatedString constinArgument0,
                                                                      GGS_galgasDeclarationAST & ioArgument1,
                                                                      Lexique_galgasScanner_34_ * inLexique) ;
 
@@ -3037,25 +3037,25 @@ class cParser_galgas_34_Syntax {
   protected: void rule_galgas_34_Syntax_declaration_i184_indexing (Lexique_galgasScanner_34_ * inLexique) ;
 
   protected: void rule_galgas_34_Syntax_type_5F_definition_i185_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                                  GGS_lString & outArgument1,
+                                                                  GGS_LocatedString & outArgument1,
                                                                   Lexique_galgasScanner_34_ * inLexique) ;
 
   protected: void rule_galgas_34_Syntax_type_5F_definition_i185_indexing (Lexique_galgasScanner_34_ * inLexique) ;
 
   protected: void rule_galgas_34_Syntax_simple_5F_type_5F_definition_i186_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                                            GGS_lString & outArgument1,
+                                                                            GGS_LocatedString & outArgument1,
                                                                             Lexique_galgasScanner_34_ * inLexique) ;
 
   protected: void rule_galgas_34_Syntax_simple_5F_type_5F_definition_i186_indexing (Lexique_galgasScanner_34_ * inLexique) ;
 
   protected: void rule_galgas_34_Syntax_simple_5F_type_5F_definition_i187_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                                            GGS_lString & outArgument1,
+                                                                            GGS_LocatedString & outArgument1,
                                                                             Lexique_galgasScanner_34_ * inLexique) ;
 
   protected: void rule_galgas_34_Syntax_simple_5F_type_5F_definition_i187_indexing (Lexique_galgasScanner_34_ * inLexique) ;
 
   protected: void rule_galgas_34_Syntax_simple_5F_type_5F_definition_i188_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                                            GGS_lString & outArgument1,
+                                                                            GGS_LocatedString & outArgument1,
                                                                             Lexique_galgasScanner_34_ * inLexique) ;
 
   protected: void rule_galgas_34_Syntax_simple_5F_type_5F_definition_i188_indexing (Lexique_galgasScanner_34_ * inLexique) ;
@@ -3182,7 +3182,7 @@ class cParser_galgas_34_Syntax {
   protected: void rule_galgas_34_Syntax_nonterminal_5F_declaration_i211_indexing (Lexique_galgasScanner_34_ * inLexique) ;
 
   protected: void rule_galgas_34_Syntax_syntax_5F_rule_5F_label_i212_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                                       const GGS_lString constinArgument1,
+                                                                       const GGS_LocatedString constinArgument1,
                                                                        GGS__5B_syntaxRuleLabelAST_5D_ & ioArgument2,
                                                                        Lexique_galgasScanner_34_ * inLexique) ;
 
@@ -3694,7 +3694,7 @@ class GGS_superMethodCallInstructionAST : public GGS_semanticInstructionAST {
   public: GGS_superMethodCallInstructionAST (const class cPtr_superMethodCallInstructionAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-  public: class GGS_lString readProperty_mMethodName (void) const ;
+  public: class GGS_LocatedString readProperty_mMethodName (void) const ;
 
   public: class GGS__5B_actualParameterAST_5D_ readProperty_mActualParameterList (void) const ;
 
@@ -3704,7 +3704,7 @@ class GGS_superMethodCallInstructionAST : public GGS_semanticInstructionAST {
 
 //--------------------------------- Initializers
   public: static GGS_superMethodCallInstructionAST init_21__21__21_ (const class GGS_Location & inOperand0,
-                                                                     const class GGS_lString & inOperand1,
+                                                                     const class GGS_LocatedString & inOperand1,
                                                                      const class GGS__5B_actualParameterAST_5D_ & inOperand2,
                                                                      Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) ;
@@ -3734,13 +3734,13 @@ class cPtr_superMethodCallInstructionAST : public cPtr_semanticInstructionAST {
 
 //--------------------------------- Initializers
   public: void superMethodCallInstructionAST_init_21__21__21_ (const class GGS_Location & inOperand0,
-                                                               const class GGS_lString & inOperand1,
+                                                               const class GGS_LocatedString & inOperand1,
                                                                const class GGS__5B_actualParameterAST_5D_ & inOperand2,
                                                                Compiler * inCompiler) ;
 
 
 //--- Extension proc analyzeSemanticInstruction
-  public: virtual void method_analyzeSemanticInstruction (const class GGS_lString arg_inUsefulnessCallerEntityName,
+  public: virtual void method_analyzeSemanticInstruction (const class GGS_LocatedString arg_inUsefulnessCallerEntityName,
            class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
            const class GGS_analysisContext arg_inAnalysisContext,
            class GGS_unifiedTypeMap & arg_ioTypeMap,
@@ -3754,7 +3754,7 @@ class cPtr_superMethodCallInstructionAST : public cPtr_semanticInstructionAST {
 
 
 //--- Properties
-  public: GGS_lString mProperty_mMethodName ;
+  public: GGS_LocatedString mProperty_mMethodName ;
   public: GGS__5B_actualParameterAST_5D_ mProperty_mActualParameterList ;
 
 
@@ -3763,7 +3763,7 @@ class cPtr_superMethodCallInstructionAST : public cPtr_semanticInstructionAST {
 
 //--- Constructor
   public: cPtr_superMethodCallInstructionAST (const GGS_Location & in_mInstructionLocation,
-                                              const GGS_lString & in_mMethodName,
+                                              const GGS_LocatedString & in_mMethodName,
                                               const GGS__5B_actualParameterAST_5D_ & in_mActualParameterList,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) ;
@@ -3783,9 +3783,9 @@ class cPtr_superMethodCallInstructionAST : public cPtr_semanticInstructionAST {
 //  Function makeArrayTypeLName
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lString function_makeArrayTypeLName (const class GGS_lString & constinArgument0,
-                                               Compiler * inCompiler
-                                               COMMA_LOCATION_ARGS) ;
+class GGS_LocatedString function_makeArrayTypeLName (const class GGS_LocatedString & constinArgument0,
+                                                     Compiler * inCompiler
+                                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function makeArrayTypeName
@@ -3799,27 +3799,27 @@ class GGS_String function_makeArrayTypeName (const class GGS_String & constinArg
 //  Function makeDictionaryTypeLName
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lString function_makeDictionaryTypeLName (const class GGS_lString & constinArgument0,
-                                                    const class GGS_lString & constinArgument1,
-                                                    Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) ;
+class GGS_LocatedString function_makeDictionaryTypeLName (const class GGS_LocatedString & constinArgument0,
+                                                          const class GGS_LocatedString & constinArgument1,
+                                                          Compiler * inCompiler
+                                                          COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function makeEmbeddedTypeLName
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lString function_makeEmbeddedTypeLName (const class GGS_lString & constinArgument0,
-                                                  const class GGS_lString & constinArgument1,
-                                                  Compiler * inCompiler
-                                                  COMMA_LOCATION_ARGS) ;
+class GGS_LocatedString function_makeEmbeddedTypeLName (const class GGS_LocatedString & constinArgument0,
+                                                        const class GGS_LocatedString & constinArgument1,
+                                                        Compiler * inCompiler
+                                                        COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //   Extension mutating proc @galgasDeclarationAST.getOptionalTypeName
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_getOptionalTypeName (class GGS_galgasDeclarationAST & ioObject,
-                                          class GGS_lString & out_outOptionalTypeName,
-                                          const class GGS_lString constin_inTypeName,
+                                          class GGS_LocatedString & out_outOptionalTypeName,
+                                          const class GGS_LocatedString constin_inTypeName,
                                           const class GGS_Bool constin_inPredefined,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) ;
@@ -3830,7 +3830,7 @@ void extensionSetter_getOptionalTypeName (class GGS_galgasDeclarationAST & ioObj
 
 void extensionSetter_insertKey (class GGS_syntaxExtensions & ioObject,
                                 const class GGS_String constin_inKey,
-                                const class GGS_lString constin_inSyntaxComponentName,
+                                const class GGS_LocatedString constin_inSyntaxComponentName,
                                 const class GGS__5B_nonterminalDeclarationAST_5D_ constin_inNonterminalDeclarationList,
                                 const class GGS__5B_syntaxRuleAST_5D_ constin_inRuleList,
                                 Compiler * inCompiler

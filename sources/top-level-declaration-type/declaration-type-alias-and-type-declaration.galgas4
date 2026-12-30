@@ -19,8 +19,8 @@
 //   EMBEDDED TYPE NAME UTILITIES
 //--------------------------------------------------------------------------------------------------
 
-func makeEmbeddedTypeLName (?outer: let @lString inOuterTypeName,
-                            ?inner: let @lString inInnerTypeName ) -> @lString {
+func makeEmbeddedTypeLName (?outer: let @LocatedString inOuterTypeName,
+                            ?inner: let @LocatedString inInnerTypeName ) -> @LocatedString {
   result = @(
     makeEmbeddedTypeName (!outer: inOuterTypeName, !inner: inInnerTypeName),
     inOuterTypeName.location.union (inInnerTypeName)
@@ -44,7 +44,7 @@ func makeOptionalTypeName (?forTypeNamed: let @String inTypeName ) -> @String {
 
 //--------------------------------------------------------------------------------------------------
 
-func makeOptionalTypeLName (?forTypeNamed: let @lString inTypeName ) -> @lString {
+func makeOptionalTypeLName (?forTypeNamed: let @LocatedString inTypeName ) -> @LocatedString {
   result = inTypeName
   result.string += "?"
 }
@@ -59,7 +59,7 @@ func makeEmbeddedElementTypeName (?let @String inTypeName ) -> @String {
 
 //--------------------------------------------------------------------------------------------------
 
-func makeEmbeddedElementTypeLName (?let @lString inTypeName ) -> @lString {
+func makeEmbeddedElementTypeLName (?let @LocatedString inTypeName ) -> @LocatedString {
   result = @(makeEmbeddedElementTypeName (inTypeName), inTypeName)
 }
 
@@ -75,7 +75,7 @@ syntax extension galgas4Syntax {
 //    $typealias$
 //    $@type$ ?let aliasTypeName indexing dictionaryDefinition
 //    $=$
-//    <type_definition> !?ioDeclarations ?let @lString definedTypeName
+//    <type_definition> !?ioDeclarations ?let @LocatedString definedTypeName
 //    ioDeclarations.mDeclarationList += !@typealiasDeclarationAST {
 //      !isPredefined: false // Is not predefined
 //      !aliasTypeName
@@ -86,7 +86,7 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <type_definition> (?!@galgasDeclarationAST ioDeclarations,
-                          !@lString outTypeName) {
+                          !@LocatedString outTypeName) {
     <simple_type_definition> (!?ioDeclarations, ?outTypeName)
     repeat
     while
@@ -118,14 +118,14 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <simple_type_definition> (?!@galgasDeclarationAST _ioDeclarations,
-                                !@lString outTypeName) {
+                                !@LocatedString outTypeName) {
     $@type$ (?outTypeName)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <simple_type_definition> (?!@galgasDeclarationAST ioDeclarations,
-                                 !@lString outTypeName) {
+                                 !@LocatedString outTypeName) {
     $[$
     <type_definition> (!?ioDeclarations, ?outTypeName)
     select
@@ -162,7 +162,7 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <simple_type_definition> (?!@galgasDeclarationAST ioDeclarations,
-                                !@lString outTypeName) {
+                                !@LocatedString outTypeName) {
     $($
     repeat
       <type_definition> (!?ioDeclarations, ?outTypeName)

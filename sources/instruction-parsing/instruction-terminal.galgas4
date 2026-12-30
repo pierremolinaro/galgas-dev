@@ -23,7 +23,7 @@ syntax extension galgas4Syntax {
 
   rule <syntax_instruction> (?!@galgasDeclarationAST ioDeclarations,
                              !@syntaxInstructionAST outInstruction) {
-    $\$terminal\$$ (?let @lString terminalName) indexing (terminalReference)
+    $\$terminal\$$ (?let @LocatedString terminalName) indexing (terminalReference)
     <actual_input_parameter_list> (!?ioDeclarations, ?let actualInputParameterList)
     <terminal_instruction_indexing> (?let indexNameList)
   //--- Get syntax directed translation result string
@@ -56,8 +56,8 @@ syntax extension galgas4Syntax {
       $indexing$
       $($
       repeat
-        $identifier$ (?let @lString indexName) indexing (indexingNameReference)
-        let @lString postfixName
+        $identifier$ (?let @LocatedString indexName) indexing (indexingNameReference)
+        let @LocatedString postfixName
         select
           postfixName = "".nowhere
         or
@@ -80,7 +80,7 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class @terminalCheckInstructionAST : @syntaxInstructionAST {
-  private let @lString mTerminalName
+  private let @LocatedString mTerminalName
   private let [@actualInputParameterAST] mActualInputParameterList
   private let [@LStringLString] mIndexingKeyList // Empty list if no index
   private let @abstractGrammarInstructionSyntaxDirectedTranslationResult mGrammarInstructionSyntaxDirectedTranslationPreceedingDelimitor
@@ -110,7 +110,7 @@ final class @terminalCheckInstructionAST : @syntaxInstructionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSyntaxInstruction (
-    let @lString _inUsefulnessCallerEntityName,
+    let @LocatedString _inUsefulnessCallerEntityName,
     ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
     let @analysisContext inAnalysisContext,
                                   ?!@unifiedTypeMap ioTypeMap,
@@ -190,7 +190,7 @@ final class @terminalCheckInstructionAST : @syntaxInstructionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @terminalInstructionForGrammarAnalysis : @abstractSyntaxInstructionForGrammarAnalysis {
-  public let @lString mTerminalSymbolName
+  public let @LocatedString mTerminalSymbolName
   public let @U32 mTerminalSymbolIndex
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -238,7 +238,7 @@ struct @terminalCheckAssignement {
 //--------------------------------------------------------------------------------------------------
 
 final class @terminalCheckInstructionForGeneration : @syntaxInstructionForGeneration {
-  private let @lString mTerminalName
+  private let @LocatedString mTerminalName
   private let @String mLexiqueIdentifier
   private let [@terminalCheckAssignement] mTerminalCheckAssignementList
   private let [@LStringLString] mIndexingKeyList

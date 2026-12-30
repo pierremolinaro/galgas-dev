@@ -10,7 +10,7 @@ class cPtr_terminalInstructionForGrammarAnalysis : public cPtr_abstractSyntaxIns
 
 //--------------------------------- Initializers
   public: void terminalInstructionForGrammarAnalysis_init_21__21__21_ (const class GGS_Location & inOperand0,
-                                                                       const class GGS_lString & inOperand1,
+                                                                       const class GGS_LocatedString & inOperand1,
                                                                        const class GGS_U_33__32_ & inOperand2,
                                                                        Compiler * inCompiler) ;
 
@@ -49,7 +49,7 @@ class cPtr_terminalInstructionForGrammarAnalysis : public cPtr_abstractSyntaxIns
 
 //--- END OF USER ZONE 2
 //--- Properties
-  public: GGS_lString mProperty_mTerminalSymbolName ;
+  public: GGS_LocatedString mProperty_mTerminalSymbolName ;
   public: GGS_U_33__32_ mProperty_mTerminalSymbolIndex ;
 
 
@@ -58,7 +58,7 @@ class cPtr_terminalInstructionForGrammarAnalysis : public cPtr_abstractSyntaxIns
 
 //--- Constructor
   public: cPtr_terminalInstructionForGrammarAnalysis (const GGS_Location & in_mStartLocation,
-                                                      const GGS_lString & in_mTerminalSymbolName,
+                                                      const GGS_LocatedString & in_mTerminalSymbolName,
                                                       const GGS_U_33__32_ & in_mTerminalSymbolIndex,
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) ;

@@ -50,7 +50,7 @@ syntax extension galgas4Syntax {
                      !@semanticExpressionAST outExpression)
 
   rule <type_definition> (?!@galgasDeclarationAST ioDeclarations,
-                          !@lString outTypeName)
+                          !@LocatedString outTypeName)
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

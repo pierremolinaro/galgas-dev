@@ -68,7 +68,7 @@ override proc @warningInstructionAST.enterInstructionInSemanticContext (?!@unifi
 //--------------------------------------------------------------------------------------------------
 
 override proc @warningInstructionAST.analyzeSemanticInstruction (
-                        let @lString inUsefulnessCallerEntityName,
+                        let @LocatedString inUsefulnessCallerEntityName,
                         ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                         let @analysisContext inAnalysisContext,
                         ?!@unifiedTypeMap ioTypeMap,

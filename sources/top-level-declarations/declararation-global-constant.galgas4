@@ -100,8 +100,8 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class @globalConstantDeclarationAST : @semanticDeclarationAST {
-  private let @lString mGlobalConstanteName
-  private let @lString mResultTypeName
+  private let @LocatedString mGlobalConstanteName
+  private let @LocatedString mResultTypeName
   private let [@semanticInstructionAST] mFunctionInstructionList
   private let @Location mEndOfFunctionInstructionList
   private let @Bool isPrivate #initArgLabel
@@ -143,7 +143,7 @@ final class @globalConstantDeclarationAST : @semanticDeclarationAST {
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@LocatedString] ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
     let @String _inProductDirectory,
     let @semanticContext inSemanticContext,

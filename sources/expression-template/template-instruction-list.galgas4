@@ -54,7 +54,7 @@ abstract class @templateStringAbstractInstructionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  abstract proc templateInstructionAnalysis (@lString inUsefulnessCallerEntityName,
+  abstract proc templateInstructionAnalysis (@LocatedString inUsefulnessCallerEntityName,
                                              ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                              @analysisContext inAnalysisContext,
                                              ?!@unifiedTypeMap ioTypeMap,
@@ -115,7 +115,7 @@ extension [@templateStringInstructionForGeneration] {
 
 //--------------------------------------------------------------------------------------------------
 
-proc analyzeTemplateInstructionListWithoutBranch (let @lString inUsefulnessCallerEntityName,
+proc analyzeTemplateInstructionListWithoutBranch (let @LocatedString inUsefulnessCallerEntityName,
                                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                                   let @analysisContext inAnalysisContext,
                                                   ?!@unifiedTypeMap ioTypeMap,

@@ -24,7 +24,7 @@
 
 struct @localConstant {
   public let @unifiedTypeMapEntry mType
-  public let @lString mName
+  public let @LocatedString mName
   public let @Bool mNoWarningIfUnused
   public let @String mCppName
 }
@@ -32,7 +32,7 @@ struct @localConstant {
 //--------------------------------------------------------------------------------------------------
 
 proc analyzeSemanticInstructionList
-  (let @lString inUsefulnessCallerEntityName,
+  (let @LocatedString inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   let @analysisContext inAnalysisContext,
                                 ?!@unifiedTypeMap ioTypeMap,
@@ -61,7 +61,7 @@ proc analyzeSemanticInstructionList
 
 //--------------------------------------------------------------------------------------------------
 
-proc analyzeSemanticInstructionListWithoutBranch (let @lString inUsefulnessCallerEntityName,
+proc analyzeSemanticInstructionListWithoutBranch (let @LocatedString inUsefulnessCallerEntityName,
                                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                                   let @analysisContext inAnalysisContext,
                                                   ?!@unifiedTypeMap ioTypeMap,

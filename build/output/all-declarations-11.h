@@ -22,7 +22,7 @@ void extensionSetter_removeAll (class GGS_semanticContext & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertDeclaredLocalVariable (class GGS_localVarManager & ioObject,
-                                                  const class GGS_lString constin_inVarName,
+                                                  const class GGS_LocatedString constin_inVarName,
                                                   const class GGS_unifiedTypeMapEntry constin_inType,
                                                   const class GGS_String constin_inCppName,
                                                   const class GGS_String constin_inNameForCheckingFormalParameterUsing,
@@ -34,7 +34,7 @@ void extensionSetter_insertDeclaredLocalVariable (class GGS_localVarManager & io
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertUsedLocalConstant (class GGS_localVarManager & ioObject,
-                                              const class GGS_lString constin_inVarName,
+                                              const class GGS_LocatedString constin_inVarName,
                                               const class GGS_unifiedTypeMapEntry constin_inType,
                                               const class GGS_String constin_inCppName,
                                               const class GGS_String constin_inNameForCheckingFormalParameterUsing,
@@ -46,7 +46,7 @@ void extensionSetter_insertUsedLocalConstant (class GGS_localVarManager & ioObje
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertDeclaredLocalConstant (class GGS_localVarManager & ioObject,
-                                                  const class GGS_lString constin_inVarName,
+                                                  const class GGS_LocatedString constin_inVarName,
                                                   const class GGS_unifiedTypeMapEntry constin_inType,
                                                   const class GGS_String constin_inCppName,
                                                   const class GGS_String constin_inNameForCheckingFormalParameterUsing,
@@ -58,7 +58,7 @@ void extensionSetter_insertDeclaredLocalConstant (class GGS_localVarManager & io
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertInputFormalArgumentDeclaredAsUnused (class GGS_localVarManager & ioObject,
-                                                                const class GGS_lString constin_inVarName,
+                                                                const class GGS_LocatedString constin_inVarName,
                                                                 const class GGS_unifiedTypeMapEntry constin_inType,
                                                                 const class GGS_String constin_inCppName,
                                                                 const class GGS_String constin_inNameForCheckingFormalParameterUsing,
@@ -70,7 +70,7 @@ void extensionSetter_insertInputFormalArgumentDeclaredAsUnused (class GGS_localV
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertInputFormalArgument (class GGS_localVarManager & ioObject,
-                                                const class GGS_lString constin_inVarName,
+                                                const class GGS_LocatedString constin_inVarName,
                                                 const class GGS_unifiedTypeMapEntry constin_inType,
                                                 const class GGS_String constin_inCppName,
                                                 const class GGS_String constin_inNameForCheckingFormalParameterUsing,
@@ -82,7 +82,7 @@ void extensionSetter_insertInputFormalArgument (class GGS_localVarManager & ioOb
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertConstantInputFormalArgumentDeclaredAsUnused (class GGS_localVarManager & ioObject,
-                                                                        const class GGS_lString constin_inVarName,
+                                                                        const class GGS_LocatedString constin_inVarName,
                                                                         const class GGS_unifiedTypeMapEntry constin_inType,
                                                                         const class GGS_String constin_inCppName,
                                                                         const class GGS_String constin_inNameForCheckingFormalParameterUsing,
@@ -94,7 +94,7 @@ void extensionSetter_insertConstantInputFormalArgumentDeclaredAsUnused (class GG
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertConstantInputFormalArgument (class GGS_localVarManager & ioObject,
-                                                        const class GGS_lString constin_inVarName,
+                                                        const class GGS_LocatedString constin_inVarName,
                                                         const class GGS_unifiedTypeMapEntry constin_inType,
                                                         const class GGS_String constin_inCppName,
                                                         const class GGS_String constin_inNameForCheckingFormalParameterUsing,
@@ -106,7 +106,7 @@ void extensionSetter_insertConstantInputFormalArgument (class GGS_localVarManage
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertOutputFormalArgument (class GGS_localVarManager & ioObject,
-                                                 const class GGS_lString constin_inVarName,
+                                                 const class GGS_LocatedString constin_inVarName,
                                                  const class GGS_unifiedTypeMapEntry constin_inType,
                                                  const class GGS_String constin_inCppName,
                                                  const class GGS_String constin_inNameForCheckingFormalParameterUsing,
@@ -118,7 +118,7 @@ void extensionSetter_insertOutputFormalArgument (class GGS_localVarManager & ioO
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertInputOutputFormalArgumentDeclaredAsUnused (class GGS_localVarManager & ioObject,
-                                                                      const class GGS_lString constin_inVarName,
+                                                                      const class GGS_LocatedString constin_inVarName,
                                                                       const class GGS_unifiedTypeMapEntry constin_inType,
                                                                       const class GGS_String constin_inCppName,
                                                                       const class GGS_String constin_inNameForCheckingFormalParameterUsing,
@@ -130,7 +130,7 @@ void extensionSetter_insertInputOutputFormalArgumentDeclaredAsUnused (class GGS_
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertInputOutputFormalArgument (class GGS_localVarManager & ioObject,
-                                                      const class GGS_lString constin_inVarName,
+                                                      const class GGS_LocatedString constin_inVarName,
                                                       const class GGS_unifiedTypeMapEntry constin_inType,
                                                       const class GGS_String constin_inCppName,
                                                       const class GGS_String constin_inNameForCheckingFormalParameterUsing,
@@ -142,7 +142,7 @@ void extensionSetter_insertInputOutputFormalArgument (class GGS_localVarManager 
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertNonMutableProperty (class GGS_localVarManager & ioObject,
-                                               const class GGS_lString constin_inVarName,
+                                               const class GGS_LocatedString constin_inVarName,
                                                const class GGS_unifiedTypeMapEntry constin_inType,
                                                const class GGS_String constin_inCppName,
                                                const class GGS_String constin_inNameForCheckingFormalParameterUsing,
@@ -154,7 +154,7 @@ void extensionSetter_insertNonMutableProperty (class GGS_localVarManager & ioObj
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertMutableProperty (class GGS_localVarManager & ioObject,
-                                            const class GGS_lString constin_inVarName,
+                                            const class GGS_LocatedString constin_inVarName,
                                             const class GGS_unifiedTypeMapEntry constin_inType,
                                             const class GGS_String constin_inCppName,
                                             const class GGS_String constin_inNameForCheckingFormalParameterUsing,
@@ -215,7 +215,7 @@ void extensionMethod_checkSelfObjectIsFullyInitialized (const class GGS_localVar
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_neutralAccess (class GGS_localVarManager & ioObject,
-                                    const class GGS_lString constin_inVarName,
+                                    const class GGS_LocatedString constin_inVarName,
                                     class GGS_unifiedTypeMapEntry & out_outType,
                                     class GGS_String & out_outCppName,
                                     class GGS_String & out_outNameForCheckingFormalParameterUsing,
@@ -227,7 +227,7 @@ void extensionSetter_neutralAccess (class GGS_localVarManager & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_searchForDropAccess (class GGS_localVarManager & ioObject,
-                                          const class GGS_lString constin_inVarName,
+                                          const class GGS_LocatedString constin_inVarName,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) ;
 
@@ -236,7 +236,7 @@ void extensionSetter_searchForDropAccess (class GGS_localVarManager & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_searchForWriteAccess (class GGS_localVarManager & ioObject,
-                                           const class GGS_lString constin_inVarName,
+                                           const class GGS_LocatedString constin_inVarName,
                                            class GGS_unifiedTypeMapEntry & out_outType,
                                            class GGS_String & out_outCppName,
                                            class GGS_String & out_outNameForCheckingFormalParameterUsing,
@@ -248,7 +248,7 @@ void extensionSetter_searchForWriteAccess (class GGS_localVarManager & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_searchForReadAccess (class GGS_localVarManager & ioObject,
-                                          const class GGS_lString constin_inVarName,
+                                          const class GGS_LocatedString constin_inVarName,
                                           class GGS_unifiedTypeMapEntry & out_outType,
                                           class GGS_String & out_outCppName,
                                           class GGS_String & out_outNameForCheckingFormalParameterUsing,
@@ -260,7 +260,7 @@ void extensionSetter_searchForReadAccess (class GGS_localVarManager & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_searchForReadWriteAccess (class GGS_localVarManager & ioObject,
-                                               const class GGS_lString constin_inVarName,
+                                               const class GGS_LocatedString constin_inVarName,
                                                class GGS_unifiedTypeMapEntry & out_outType,
                                                class GGS_String & out_outCppName,
                                                class GGS_String & out_outNameForCheckingFormalParameterUsing,
@@ -281,7 +281,7 @@ void extensionMethod_checkAutomatonStates (const class GGS_localVarManager inObj
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_declareNewType (class GGS_unifiedTypeMap & ioObject,
-                                     const class GGS_lString constin_inTypeName,
+                                     const class GGS_LocatedString constin_inTypeName,
                                      const class GGS_Bool constin_isPredefined,
                                      const class GGS_Bool constin_isConcrete,
                                      const class GGS_Bool constin_isFinal,
@@ -311,7 +311,7 @@ class GGS_String function_gSyntaxDirectedTranslationResultVarName (Compiler * in
 //   Routine analyzeErrorOrWarningInstruction?&?&?????&!!!
 //--------------------------------------------------------------------------------------------------
 
-void routine_analyzeErrorOrWarningInstruction_3F__26__3F__26__3F__3F__3F__3F__3F__26__21__21__21_ (const class GGS_lString constinArgument0,
+void routine_analyzeErrorOrWarningInstruction_3F__26__3F__26__3F__3F__3F__3F__3F__26__21__21__21_ (const class GGS_LocatedString constinArgument0,
                                                                                                    class GGS_usefulEntitiesGraph & ioArgument1,
                                                                                                    const class GGS_analysisContext constinArgument2,
                                                                                                    class GGS_unifiedTypeMap & ioArgument3,
@@ -331,23 +331,23 @@ void routine_analyzeErrorOrWarningInstruction_3F__26__3F__26__3F__3F__3F__3F__3F
 //  Function procedureNameForUsefulEntitiesGraph
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lString function_procedureNameForUsefulEntitiesGraph (const class GGS_lString & constinArgument0,
-                                                                Compiler * inCompiler
-                                                                COMMA_LOCATION_ARGS) ;
+class GGS_LocatedString function_procedureNameForUsefulEntitiesGraph (const class GGS_LocatedString & constinArgument0,
+                                                                      Compiler * inCompiler
+                                                                      COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function grammarNameForUsefulEntitiesGraph
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lString function_grammarNameForUsefulEntitiesGraph (const class GGS_lString & constinArgument0,
-                                                              Compiler * inCompiler
-                                                              COMMA_LOCATION_ARGS) ;
+class GGS_LocatedString function_grammarNameForUsefulEntitiesGraph (const class GGS_LocatedString & constinArgument0,
+                                                                    Compiler * inCompiler
+                                                                    COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //   Routine analyzeSemanticInstructionListWithoutBranch?&?&?localConstantList?&!
 //--------------------------------------------------------------------------------------------------
 
-void routine_analyzeSemanticInstructionListWithoutBranch_3F__26__3F__26__3F_localConstantList_3F__26__21_ (const class GGS_lString constinArgument0,
+void routine_analyzeSemanticInstructionListWithoutBranch_3F__26__3F__26__3F_localConstantList_3F__26__21_ (const class GGS_LocatedString constinArgument0,
                                                                                                            class GGS_usefulEntitiesGraph & ioArgument1,
                                                                                                            const class GGS_analysisContext constinArgument2,
                                                                                                            class GGS_unifiedTypeMap & ioArgument3,
@@ -362,7 +362,7 @@ void routine_analyzeSemanticInstructionListWithoutBranch_3F__26__3F__26__3F_loca
 //   Routine analyzeSemanticInstructionList?&?&?localConstantList??&!
 //--------------------------------------------------------------------------------------------------
 
-void routine_analyzeSemanticInstructionList_3F__26__3F__26__3F_localConstantList_3F__3F__26__21_ (const class GGS_lString constinArgument0,
+void routine_analyzeSemanticInstructionList_3F__26__3F__26__3F_localConstantList_3F__3F__26__21_ (const class GGS_LocatedString constinArgument0,
                                                                                                   class GGS_usefulEntitiesGraph & ioArgument1,
                                                                                                   const class GGS_analysisContext constinArgument2,
                                                                                                   class GGS_unifiedTypeMap & ioArgument3,
@@ -446,9 +446,9 @@ class GGS_String function_implementationZone_32_Galgas_33_ (const class GGS_Stri
 //  Function lexiqueNameForUsefulEntitiesGraph
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lString function_lexiqueNameForUsefulEntitiesGraph (const class GGS_lString & constinArgument0,
-                                                              Compiler * inCompiler
-                                                              COMMA_LOCATION_ARGS) ;
+class GGS_LocatedString function_lexiqueNameForUsefulEntitiesGraph (const class GGS_LocatedString & constinArgument0,
+                                                                    Compiler * inCompiler
+                                                                    COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function lexiqueSwiftUIImplementationZone2

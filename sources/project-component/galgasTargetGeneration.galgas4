@@ -53,7 +53,7 @@ proc updateGalgasTargets (?absoluteBuildDir: let @String inAbsoluteBuildDirector
   )
   ioAllProductFileSet ++= "project_header.h"
 //---------------------------------------------------------- macCodeSign
-  let @lString macCodeSign
+  let @LocatedString macCodeSign
   if inProjectSettings.macAppCodeSign.string != "" then
     macCodeSign = inProjectSettings.macAppCodeSign
   else

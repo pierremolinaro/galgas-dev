@@ -1548,7 +1548,7 @@ generate_LR1_grammar_cpp_file (const PureBNFproductionsList & inProductionRules,
           ioCppFileContents.appendString (inSyntaxDirectedTranslationVarName) ;
           ioCppFileContents.appendCString (",\n                                ") ;
         }
-        ioCppFileContents.appendCString ("GGS_lString inFilePath") ;
+        ioCppFileContents.appendCString ("GGS_LocatedString inFilePath") ;
         UpEnumerator__5B_signatureElementForGrammarAnalysis_5D_ parametre (currentAltForNonTerminal.current (HERE).mProperty_mFormalParametersList) ;
         int16_t numeroParametre = 1 ;
         while (parametre.hasCurrentObject ()) {

@@ -85,12 +85,12 @@ syntax extension galgas4Syntax {
       $*$
       result = @grammarInstructionSyntaxDirectedTranslationDropResult (@Location.here)
     or
-      <type_definition> (!?ioDeclarations, ?let @lString actualParameterTypeName)
+      <type_definition> (!?ioDeclarations, ?let @LocatedString actualParameterTypeName)
       $identifier$ (?let actualParameterName)
       result = @grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar (actualParameterTypeName, actualParameterName)
     or
       $let$
-      <type_definition> (!?ioDeclarations, ?let @lString actualParameterTypeName)
+      <type_definition> (!?ioDeclarations, ?let @LocatedString actualParameterTypeName)
       $identifier$ (?let actualParameterName)
       result = @grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst (actualParameterTypeName, actualParameterName)
     or
@@ -121,7 +121,7 @@ syntax extension galgas4Syntax {
         or
           $?selector:$ (?let selector)
           $var$
-          let @lString actualParameterTypeName
+          let @LocatedString actualParameterTypeName
           select
             actualParameterTypeName = "".nowhere
           or
@@ -135,7 +135,7 @@ syntax extension galgas4Syntax {
           $?$
           let selector = "".here
           $var$
-          let @lString actualParameterTypeName
+          let @LocatedString actualParameterTypeName
           select
             actualParameterTypeName = "".nowhere
           or
@@ -148,7 +148,7 @@ syntax extension galgas4Syntax {
         or
           $?selector:$ (?let selector)
           $let$
-          let @lString actualParameterTypeName
+          let @LocatedString actualParameterTypeName
           select
             actualParameterTypeName = "".nowhere
           or
@@ -162,7 +162,7 @@ syntax extension galgas4Syntax {
           $?$
           let selector = "".here
           $let$
-          let @lString actualParameterTypeName
+          let @LocatedString actualParameterTypeName
           select
             actualParameterTypeName = "".nowhere
           or

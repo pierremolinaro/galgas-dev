@@ -1,7 +1,7 @@
 
 
 proc testsuite_bigint_type() {
-  println ("*************************************** begin of @BigInt test")
+  println ("*************************************** begin of @LocatedBigInt test")
   println ("--- construction")
   println (@BigInt.zero.string)
   println ((1234).string)

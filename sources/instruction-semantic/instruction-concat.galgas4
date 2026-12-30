@@ -42,9 +42,9 @@ syntax extension galgas4Syntax {
   rule <semantic_instruction_beginning_with_identifier> (?!@galgasDeclarationAST ioDeclarations,
                                                          ?prefixedBySelf: let @Bool inHasSelfPrefix,
                                                          !@semanticInstructionAST outInstruction) {
-    $identifier$ (?let @lString receiverName)
+    $identifier$ (?let @LocatedString receiverName)
     let instructionLocation = @Location.here
-    var [@lString] propertyList = @()
+    var [@LocatedString] propertyList = @()
     repeat
     while
       $.$
@@ -250,8 +250,8 @@ enum @opAssignmentOperator {
 
 final class @opAssignExpressionInstructionAST : @semanticInstructionAST {
   private let @Bool mPrefixedBySelf
-  private let @lString mReceiverName
-  private let [@lString] mStructAttributeList
+  private let @LocatedString mReceiverName
+  private let [@LocatedString] mStructAttributeList
   private let @opAssignmentOperator mOperator
   private let @semanticExpressionAST mExpression
 
@@ -264,7 +264,7 @@ final class @opAssignExpressionInstructionAST : @semanticInstructionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticInstruction (
-                        let @lString inUsefulnessCallerEntityName,
+                        let @LocatedString inUsefulnessCallerEntityName,
                         ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                         let @analysisContext inAnalysisContext,
                         ?!@unifiedTypeMap ioTypeMap,
@@ -350,8 +350,8 @@ final class @opAssignExpressionInstructionAST : @semanticInstructionAST {
 
 final class @plusPlusEqualElementInstructionAST : @semanticInstructionAST {
   private let @Bool mPrefixedBySelf
-  private let @lString mReceiverName
-  private let [@lString] mStructAttributeList
+  private let @LocatedString mReceiverName
+  private let [@LocatedString] mStructAttributeList
   private let @semanticExpressionAST mExpression
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -363,7 +363,7 @@ final class @plusPlusEqualElementInstructionAST : @semanticInstructionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticInstruction (
-                        let @lString inUsefulnessCallerEntityName,
+                        let @LocatedString inUsefulnessCallerEntityName,
                         ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                         let @analysisContext inAnalysisContext,
                         ?!@unifiedTypeMap ioTypeMap,
@@ -456,7 +456,7 @@ final class @opAssignInstructionForGeneration : @semanticInstructionForGeneratio
   private let @unifiedTypeMapEntry mTargetType
   private let @String mTargetVariableCppName
   private let @String mNameForCheckingFormalParameterUsing
-  private let [@lString] mStructAttributeList
+  private let [@LocatedString] mStructAttributeList
   private let @semanticExpressionForGeneration mSourceExpression
   private let @String mGeneratedMethod
 
@@ -498,7 +498,7 @@ final class @plusPlusAssignInstructionForGeneration : @semanticInstructionForGen
   private let @unifiedTypeMapEntry mTargetType
   private let @String mTargetVariableCppName
   private let @String mNameForCheckingFormalParameterUsing
-  private let [@lString] mStructAttributeList
+  private let [@LocatedString] mStructAttributeList
   private let @semanticExpressionForGeneration mSourceExpression
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

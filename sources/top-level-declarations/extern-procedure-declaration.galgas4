@@ -35,7 +35,7 @@ syntax extension galgas4Syntax {
       end
       isUsefull = true
     end
-    $identifier$ (?let @lString mActionName) indexing (routineDefinition)
+    $identifier$ (?let @LocatedString mActionName) indexing (routineDefinition)
     <formal_parameter_list> (!?ioDeclarations, ?let [@formalParameterAST] mFormalParameterList)
     ioDeclarations.mDeclarationList ++= @externProcedureDeclarationAST (
       !isPredefined: false,
@@ -54,7 +54,7 @@ syntax extension galgas4Syntax {
 
 class @externProcedureDeclarationAST : @semanticDeclarationAST {
   protected let @Bool isFilePrivate #initArgLabel
-  protected let @lString mRoutineName
+  protected let @LocatedString mRoutineName
   protected let [@formalParameterAST] mFormalArgumentListAST
   protected let @Bool usefullProcedure #initArgLabel
 
@@ -107,7 +107,7 @@ class @externProcedureDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@LocatedString] ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                   let @String _inProductDirectory,
                                   let @semanticContext _inSemanticContext,

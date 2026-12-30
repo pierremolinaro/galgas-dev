@@ -23,7 +23,7 @@ syntax extension galgas4Syntax {
 
   rule <syntax_instruction> (?!@galgasDeclarationAST ioDeclarations,
                             !@syntaxInstructionAST outInstruction ) {
-    $<non_terminal>$ (?let @lString mNonterminalName) indexing (ruleReference)
+    $<non_terminal>$ (?let @LocatedString mNonterminalName) indexing (ruleReference)
     <actual_parameter_list_with_parenthesis> (!?ioDeclarations, ?let [@actualParameterAST] mActualParameterList)
   //--- Get syntax directed translation result string
     let @abstractGrammarInstructionSyntaxDirectedTranslationResult grammarInstructionSyntaxDirectedTranslationResult
@@ -50,7 +50,7 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class @nonterminalCallInstruction : @syntaxInstructionAST {
-  private let @lString mNonterminalName
+  private let @LocatedString mNonterminalName
   private let [@actualParameterAST] mActualParameterList
   private let @abstractGrammarInstructionSyntaxDirectedTranslationResult mGrammarInstructionSyntaxDirectedTranslationResult
 
@@ -71,7 +71,7 @@ final class @nonterminalCallInstruction : @syntaxInstructionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSyntaxInstruction (let @lString inUsefulnessCallerEntityName,
+  override proc analyzeSyntaxInstruction (let @LocatedString inUsefulnessCallerEntityName,
                                            ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                            let @analysisContext inAnalysisContext,
                                            ?!@unifiedTypeMap ioTypeMap,

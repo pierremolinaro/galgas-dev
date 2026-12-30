@@ -27,7 +27,7 @@ let @Bool gGenerateFewHeaderFiles = true
 //--------------------------------------------------------------------------------------------------
 
 struct @functionSignatureElement {
-  public let @lString mFormalSelector
+  public let @LocatedString mFormalSelector
   public let @unifiedTypeMapEntry mFormalArgumentType
   public let @String mFormalArgumentName
   public let @Bool isConstant
@@ -128,7 +128,7 @@ enum @methodKind #equatable {
 
 struct @optionalMethodSignatureElement {
   public let @Bool mInputArgument // true -> input, false -> output
-  public let @lString mFormalSelector
+  public let @LocatedString mFormalSelector
   public let @unifiedTypeMapEntry mFormalArgumentType
   public let @String mFormalArgumentName
 }
@@ -160,7 +160,7 @@ map @getterMap {
 //--------------------------------------------------------------------------------------------------
 
 struct @formalParameterSignatureElement {
-  public let @lString mFormalSelector
+  public let @LocatedString mFormalSelector
   public let @unifiedTypeMapEntry mFormalArgumentType
   public let @formalArgumentPassingModeAST mFormalArgumentPassingMode
   public let @String mFormalArgumentName
@@ -230,7 +230,7 @@ struct @enumerationDescriptor {
 
 struct @typedProperty {
   public let @unifiedTypeMapEntry typeEntry
-  public let @lString name
+  public let @LocatedString name
   public let @propertyInCollectionInitializationAST initialization
   public let @Bool hasSetter #initArgLabel
   public let @Bool hasSelector #initArgLabel

@@ -23,11 +23,11 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <method_declaration> (let @lString inTypeName,
+  rule <method_declaration> (let @LocatedString inTypeName,
                              ?!@galgasDeclarationAST ioDeclarations) {
     $abstract$
     $proc$
-    $identifier$ (?let @lString methodName) indexing (abstractExtensionMethodDefinition)
+    $identifier$ (?let @LocatedString methodName) indexing (abstractExtensionMethodDefinition)
     <formal_parameter_list> (!?ioDeclarations, ?let [@formalParameterAST] formalParameterList)
     ioDeclarations.mDeclarationList ++= @abstractExtensionMethodAST (
       !isPredefined: false,
@@ -46,8 +46,8 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class @abstractExtensionMethodAST : @semanticDeclarationAST {
-  public let @lString mTypeName
-  public let @lString mAbstractExtensionMethodName
+  public let @LocatedString mTypeName
+  public let @LocatedString mAbstractExtensionMethodName
   public let [@formalParameterAST] mAbstractExtensionMethodFormalParameterList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -60,7 +60,7 @@ final class @abstractExtensionMethodAST : @semanticDeclarationAST {
     ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
     ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
     ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lString (
+    let key = @LocatedString (
       "extension proc @" + self.mTypeName + " " + self.mAbstractExtensionMethodName,
       self.mAbstractExtensionMethodName.location
     )
@@ -110,7 +110,7 @@ final class @abstractExtensionMethodAST : @semanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc semanticAnalysis (
-    ?![@lString] _ioUsefulnessRootEntities,
+    ?![@LocatedString] _ioUsefulnessRootEntities,
     ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
     let @String _inProductDirectory,
     let @semanticContext _inSemanticContext,

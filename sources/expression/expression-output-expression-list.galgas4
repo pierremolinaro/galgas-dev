@@ -20,7 +20,7 @@
 //--------------------------------------------------------------------------------------------------
 
 struct @actualOutputArgumentAST {
-  public let @lString mActualSelector
+  public let @LocatedString mActualSelector
   public let @semanticExpressionAST mExpression
   public let @Location mEndOfExpressionLocation
 }
@@ -64,7 +64,7 @@ syntax extension galgas4Syntax {
     outExpressionList = @()
     select
       repeat
-        let @lString selector
+        let @LocatedString selector
         select
           $!selector:$ (?selector)
 //        or § 
@@ -88,7 +88,7 @@ syntax extension galgas4Syntax {
                                            ![@actualOutputArgumentAST] outExpressionList) {
     outExpressionList = @()
     repeat
-      let @lString selector
+      let @LocatedString selector
       select
         $!selector:$ (?selector)
 //      or §

@@ -27,12 +27,12 @@
 //----------------------------------------------------------------------------------------------
 
 struct @genericExtensionMethodListMap {
-  private(set) var [@String : [@lString]] dictionary = @()
+  private(set) var [@String : [@LocatedString]] dictionary = @()
 
   //·····························································································
 
   mutating proc insertKey (let @String inKey,
-                           let @lString inValue ) {
+                           let @LocatedString inValue ) {
     var aList = self.dictionary [inKey, !default: []]
     aList ++= inValue
     self.dictionary [inKey] = aList
@@ -40,7 +40,7 @@ struct @genericExtensionMethodListMap {
 
   //·····························································································
 
-  func listForKey (?let @String inKey ) -> [@lString] {
+  func listForKey (?let @String inKey ) -> [@LocatedString] {
     result = self.dictionary [inKey, !default: []]
   }
 
@@ -147,15 +147,15 @@ map @extensionGetterMapForGlobalCheckings {
 proc checkextensionSetterDefinitionForClass
   (let @String inClassNameForErrorSignaling,
   let @String inClassName,
-  let @lString inAbstractExtensionSetterName,
+  let @LocatedString inAbstractExtensionSetterName,
   let @descendantClassListMap inDescendantClassListMap,
   let @genericExtensionMethodListMap inOverridingExtensionMethodListMap,
   let @unifiedTypeMap inUnifiedTypeMap
 ) {
   let [@unifiedTypeMapEntry] descendantClasses = inDescendantClassListMap.listForKey (inClassName)
   for entry in descendantClasses do
-    let @lString descendantClassName = entry.definition.typeName
-    let [@lString] overridingMethods = inOverridingExtensionMethodListMap.listForKey (descendantClassName.string)
+    let @LocatedString descendantClassName = entry.definition.typeName
+    let [@LocatedString] overridingMethods = inOverridingExtensionMethodListMap.listForKey (descendantClassName.string)
     var @Bool found = false
     for value in overridingMethods while not found do
       found = inAbstractExtensionSetterName.string == value.string
@@ -184,15 +184,15 @@ proc checkextensionSetterDefinitionForClass
 proc checkExtensionMethodDefinitionForClass
   (let @String inClassNameForErrorSignaling,
   let @String inClassName,
-  let @lString inAbstractExtensionMethodName,
+  let @LocatedString inAbstractExtensionMethodName,
   let @descendantClassListMap inDescendantClassListMap,
   let @genericExtensionMethodListMap inOverridingExtensionMethodListMap,
   let @unifiedTypeMap inUnifiedTypeMap
 ) {
   let [@unifiedTypeMapEntry] descendantClasses = inDescendantClassListMap.listForKey (inClassName)
   for entry in descendantClasses do
-    let @lString descendantClassName = entry.definition.typeName
-    let [@lString] overridingMethods = inOverridingExtensionMethodListMap.listForKey (descendantClassName.string)
+    let @LocatedString descendantClassName = entry.definition.typeName
+    let [@LocatedString] overridingMethods = inOverridingExtensionMethodListMap.listForKey (descendantClassName.string)
     var @Bool found = false
     for aMethod in overridingMethods while not found do
       found = inAbstractExtensionMethodName.string == aMethod.string
@@ -221,15 +221,15 @@ proc checkExtensionMethodDefinitionForClass
 proc checkExtensionGetterDefinitionForClass
   (let @String inClassNameForErrorSignaling,
   let @String inClassName,
-  let @lString inAbstractExtensionGetterName,
+  let @LocatedString inAbstractExtensionGetterName,
   let @descendantClassListMap inDescendantClassListMap,
   let @genericExtensionMethodListMap inOverridingExtensionGetterListMap,
   let @unifiedTypeMap inUnifiedTypeMap
 ) {
   let [@unifiedTypeMapEntry] descendantClasses = inDescendantClassListMap.listForKey (inClassName)
   for classType in descendantClasses do
-    let @lString descendantClassName = classType.definition.typeName
-    let [@lString] overridingReaders = inOverridingExtensionGetterListMap.listForKey (descendantClassName.string)
+    let @LocatedString descendantClassName = classType.definition.typeName
+    let [@LocatedString] overridingReaders = inOverridingExtensionGetterListMap.listForKey (descendantClassName.string)
     var @Bool found = false
     for readerName in overridingReaders while not found do
       found = inAbstractExtensionGetterName.string == readerName.string

@@ -41,8 +41,8 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class @lexicalRewindInstructionAST : @lexicalInstructionAST {
-  private let @lString mLexicalTagName
-  private let @lString mTerminalName
+  private let @LocatedString mLexicalTagName
+  private let @LocatedString mTerminalName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

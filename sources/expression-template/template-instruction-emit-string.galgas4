@@ -24,7 +24,7 @@
 //--------------------------------------------------------------------------------------------------
 
 final class @templateStringEmitStringAST : @templateStringAbstractInstructionAST {
-  private let @lString mString
+  private let @LocatedString mString
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -33,7 +33,7 @@ final class @templateStringEmitStringAST : @templateStringAbstractInstructionAST
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc templateInstructionAnalysis (let @lString _inUsefulnessCallerEntityName,
+  override proc templateInstructionAnalysis (let @LocatedString _inUsefulnessCallerEntityName,
                                              ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
                                              let @analysisContext _inAnalysisContext,
                                              ?!@unifiedTypeMap _ioTypeMap,

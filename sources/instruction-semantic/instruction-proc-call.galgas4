@@ -20,7 +20,7 @@
 //--------------------------------------------------------------------------------------------------
 
 final class @procCallInstructionAST : @semanticInstructionAST {
-  private let @lString mRoutineName
+  private let @LocatedString mRoutineName
   private let [@actualParameterAST] mActualParameterList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -33,7 +33,7 @@ final class @procCallInstructionAST : @semanticInstructionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSemanticInstruction (let @lString inUsefulnessCallerEntityName,
+  override proc analyzeSemanticInstruction (let @LocatedString inUsefulnessCallerEntityName,
                                               ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                               let @analysisContext inAnalysisContext,
                                               ?!@unifiedTypeMap ioTypeMap,
@@ -86,7 +86,7 @@ final class @procCallInstructionAST : @semanticInstructionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @procCallInstructionForGeneration : @semanticInstructionForGeneration {
-  private let @lString routineMangledName #initArgLabel
+  private let @LocatedString routineMangledName #initArgLabel
   private let [@actualParameterForGeneration] mActualParameterList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

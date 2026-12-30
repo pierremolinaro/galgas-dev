@@ -21,7 +21,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <method_declaration>  (let @lString inTypeName,
+  rule <method_declaration>  (let @LocatedString inTypeName,
                               ?!@galgasDeclarationAST ioDeclarations) {
     $init$
     let initLocation = @Location.here
@@ -48,7 +48,7 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class @initializerAST : @semanticDeclarationAST {
-  private let @lString mTypeName
+  private let @LocatedString mTypeName
   private let [@formalInputParameterAST] mFormalParameterList
   private let [@semanticInstructionAST] mInstructionList
   private let @Location mEndOfInitializerLocation
@@ -72,7 +72,7 @@ final class @initializerAST : @semanticDeclarationAST {
           ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
           ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
           ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lString (self.keyRepresentation, self.mTypeName.location)
+    let key = @LocatedString (self.keyRepresentation, self.mTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
     !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: @("@" + self.mTypeName, self.mTypeName))
   //---
@@ -84,7 +84,7 @@ final class @initializerAST : @semanticDeclarationAST {
     end
     var entry = ioExtensionInitializerForBuildingContext [!searchKey: self.mTypeName]
     !?entry.mExtensionInitializerMapForType.insertKey (
-      @lString (self.mFormalParameterList.initializerSignature, self.mTypeName.location),
+      @LocatedString (self.mFormalParameterList.initializerSignature, self.mTypeName.location),
       self.mFormalParameterList
     )
     !?ioExtensionInitializerForBuildingContext.replaceKey (!with: entry)
@@ -104,7 +104,7 @@ final class @initializerAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lString] _ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@LocatedString] _ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                   @String _inProductDirectory,
                                   @semanticContext inSemanticContext,
@@ -169,7 +169,7 @@ final class @initializerAST : @semanticDeclarationAST {
 
 //--------------------------------------------------------------------------------------------------
 
-private proc analyzeInitializerBody (let @lString inUsefulnessCallerEntityName,
+private proc analyzeInitializerBody (let @LocatedString inUsefulnessCallerEntityName,
                         ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                         let @analysisContext inAnalysisContext,
                         ?!@unifiedTypeMap ioTypeMap,

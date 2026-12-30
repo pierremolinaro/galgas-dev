@@ -73,7 +73,7 @@ final class @lexicalOrExpressionAST : @lexicalExpressionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @lexicalCharacterSetMatchAST : @lexicalExpressionAST {
-  private let @lString mCharacterSetName
+  private let @LocatedString mCharacterSetName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -104,7 +104,7 @@ final class @lexicalCharacterSetMatchAST : @lexicalExpressionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @lexicalCharacterMatchAST : @lexicalExpressionAST {
-  private let @lChar mCharacter
+  private let @LocatedChar mCharacter
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -136,8 +136,8 @@ final class @lexicalCharacterMatchAST : @lexicalExpressionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @lexicalCharacterIntervalMatchAST : @lexicalExpressionAST {
-  private let @lChar mLowerBound
-  private let @lChar mUpperBound
+  private let @LocatedChar mLowerBound
+  private let @LocatedChar mUpperBound
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -175,7 +175,7 @@ final class @lexicalCharacterIntervalMatchAST : @lexicalExpressionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @lexicalStringMatchAST : @lexicalExpressionAST {
-  private let @lString mString
+  private let @LocatedString mString
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -206,9 +206,9 @@ final class @lexicalStringMatchAST : @lexicalExpressionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @lexicalStringNotMatchAST : @lexicalExpressionAST {
-  private let [@lString] mStringArray
+  private let [@LocatedString] mStringArray
   private let @Bool advanceOnMatch
-  private let @lString mErrorMessage
+  private let @LocatedString mErrorMessage
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

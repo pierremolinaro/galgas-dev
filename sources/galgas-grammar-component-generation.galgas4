@@ -27,7 +27,7 @@ final class @grammarForGeneration : @semanticDeclarationWithHeaderForGeneration 
   private let @String mLexiqueName
   private let @nonTerminalSymbolMapForGrammarAnalysis mNonTerminalMapForGrammarAnalysis
   private let [@nonTerminalToAdd] mNonTerminalToAddList
-  private let [@lString] mSyntaxComponents
+  private let [@LocatedString] mSyntaxComponents
   private let @String mStartSymbolName
   private let @Bool mHasTranslateFeature
   private let @String mCppFileContents
@@ -113,7 +113,7 @@ private func grammarZone3HeaderGalgas3 (@String lexique_identifier,
                                         ?@String start_symbol_name,
                                         ?@Bool has_translate_feature,
                                         ?@String grammar_name,
-                                        ?[@lString] syntax_components) -> @String {
+                                        ?[@LocatedString] syntax_components) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //  GRAMMAR #(!grammar_name)#
@@ -159,7 +159,7 @@ for (lkey, *, mNonterminalSymbolParametersMap) in non_terminal_map do
       if has_translate_feature then
         )#String & #(!gSyntaxDirectedTranslationResultVarName)#,\n#(!^ 
       end
-      )#GGS_lString inFileName#(
+      )#GGS_LocatedString inFileName#(
       for formal in label_mFormalParametersList do (idx)
         )#,\n#(!^
         if formal.mFormalArgumentPassingModeForGrammarAnalysis == .argumentConstantIn then

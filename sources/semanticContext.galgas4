@@ -115,7 +115,7 @@ map @lexiqueComponentMapForSemanticAnalysis {
 //--------------------------------------------------------------------------------------------------
 
 map @syntaxComponentMap {
-  let @lString mLexiqueName
+  let @LocatedString mLexiqueName
   let [@nonterminalDeclarationAST] mNonterminalDeclarationList
   let [@syntaxRuleAST] mRuleList
   let @Bool mHasTranslateFeature
@@ -227,7 +227,7 @@ map @extensionSetterMapForBuildingContext {
 //--------------------------------------------------------------------------------------------------
 
 map @extensionGetterMapForType {
-  public let @lString mResultTypeName
+  public let @LocatedString mResultTypeName
   public let [@formalInputParameterAST] mInputFormalParameterList
   public let @methodQualifier mQualifier
   #insertSetter insertKey #errorMessage "the '%K' func has been already declared in %L"
@@ -267,7 +267,7 @@ proc addExtensions (let @extensionInitializerForBuildingContext inExtensionIniti
      let @extensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
      ?!@semanticContext _ioSemanticContext,
      ?!@unifiedTypeMap ioTypeMap,
-     let @lString inTypeName,
+     let @LocatedString inTypeName,
      ?isClass: let @Bool inIsClass,
      ?!@initializerMap ioInitializerMap,
      ?!@getterMap ioGetterMap,

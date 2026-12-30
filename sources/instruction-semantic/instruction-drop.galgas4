@@ -20,7 +20,7 @@
 //--------------------------------------------------------------------------------------------------
 
 final class @dropInstructionAST : @semanticInstructionAST {
-  private let [@lString] mDropList
+  private let [@LocatedString] mDropList
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -35,7 +35,7 @@ syntax extension galgas4Syntax {
                                !@semanticInstructionAST outInstruction) {
     $drop$
     let instructionLocation = @Location.here
-    var [@lString] dropList = @()
+    var [@LocatedString] dropList = @()
     repeat
       $identifier$ (?let variableName)
       dropList ++= variableName
@@ -60,7 +60,7 @@ override proc @dropInstructionAST.enterInstructionInSemanticContext (?!@unifiedT
 //! SEMANTICS
 //--------------------------------------------------------------------------------------------------
 
-override proc @dropInstructionAST.analyzeSemanticInstruction (let @lString _inUsefulnessCallerEntityName,
+override proc @dropInstructionAST.analyzeSemanticInstruction (let @LocatedString _inUsefulnessCallerEntityName,
                                                                 ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
                                                                 let @analysisContext _inAnalysisContext,
                     						                          ?!@unifiedTypeMap _ioTypeMap,

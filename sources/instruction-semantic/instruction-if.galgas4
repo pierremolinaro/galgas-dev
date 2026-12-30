@@ -109,7 +109,7 @@ final class @ifInstructionAST : @semanticInstructionAST {
   //
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSemanticInstruction (let @lString inUsefulnessCallerEntityName,
+  override proc analyzeSemanticInstruction (let @LocatedString inUsefulnessCallerEntityName,
                             ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                             let @analysisContext inAnalysisContext,
                             ?!@unifiedTypeMap ioTypeMap,

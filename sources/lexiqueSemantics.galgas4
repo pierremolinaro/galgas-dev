@@ -19,7 +19,7 @@
 //--------------------------------------------------------------------------------------------------
 
 struct @terminalAST {
-  public let @lString mTerminalName
+  public let @LocatedString mTerminalName
   public let [@lexicalSentValue] mSentAttributeList
   public let @String mSyntaxErrorMessage
   public let @Bool atomicSelection #initArgLabel // True if atomic selection in source editor
@@ -29,7 +29,7 @@ struct @terminalAST {
 //--------------------------------------------------------------------------------------------------
 
 map @lexicalExplicitTokenListMap {
-  public let @lString mTerminal
+  public let @LocatedString mTerminal
   public let @Bool atomicSelection #initArgLabel // True if atomic selection in source editor
   #insertSetter insertKey #errorMessage "the '%K' terminal has been already declared in the list"
   #searchMethod searchKey #errorMessage "the '%K' terminal is not declared"
@@ -60,7 +60,7 @@ map @lexicalExplicitTokenListMapMap {
 //--------------------------------------------------------------------------------------------------
 
 map @lexicalMessageMap {
-  public let @lString mLexicalMessage
+  public let @LocatedString mLexicalMessage
   public let @Bool mMessageIsUsed
   #insertSetter insertKey #errorMessage "the '%K' message has been already declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' message is not declared"

@@ -30,7 +30,7 @@ struct @unifiedTypeMap {
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  mutating proc declareNewType (?typeName: @lString inTypeName,
+  mutating proc declareNewType (?typeName: @LocatedString inTypeName,
                                 ?isPredefined: @Bool isPredefined,
                                 ?isConcrete: @Bool isConcrete, // false if abstract class
                                 ?isFinal: @Bool isFinal, // true if not class
@@ -59,7 +59,7 @@ struct @unifiedTypeMap {
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func unsolvedEntryList () -> [@lString] {
+  func unsolvedEntryList () -> [@LocatedString] {
     result = @()
     for (lkey, mElement) in self.mMapEx do
       if mElement.mDefinition is unsolved then
@@ -70,7 +70,7 @@ struct @unifiedTypeMap {
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  mutating proc makeEntry (let @lString inLKey, !@unifiedTypeMapEntry outEntry) {
+  mutating proc makeEntry (let @LocatedString inLKey, !@unifiedTypeMapEntry outEntry) {
     if inLKey.string == "" then
       outEntry = .null
     elsif let node = self.mMapEx [inLKey] then
@@ -98,7 +98,7 @@ struct @unifiedTypeMap {
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func typeMapEntryForLKey (?let @lString inLKey) -> @unifiedTypeMapEntry {
+  func typeMapEntryForLKey (?let @LocatedString inLKey) -> @unifiedTypeMapEntry {
     if inLKey.string == "" then
       result = .null
     elsif let node = self.mMapEx [inLKey] then
@@ -111,7 +111,7 @@ struct @unifiedTypeMap {
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  mutating proc insertType (let @lString inTypeName, let @unifiedTypeDefinition inTypeDefinition) {
+  mutating proc insertType (let @LocatedString inTypeName, let @unifiedTypeDefinition inTypeDefinition) {
     if let node = self.mMapEx [inTypeName] then
       switch node.mElement.mDefinition
       case solved (*) :
@@ -128,7 +128,7 @@ struct @unifiedTypeMap {
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func typeDefinition (?let @lString inLKey) -> @unifiedTypeDefinition {
+  func typeDefinition (?let @LocatedString inLKey) -> @unifiedTypeDefinition {
     if let node = self.mMapEx [inLKey] then
       switch node.mElement.mDefinition
       case solved (definition) :

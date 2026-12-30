@@ -25,7 +25,7 @@ syntax extension galgas4Syntax {
 
   rule <declaration> (?!@galgasDeclarationAST ioDeclarations) {
     $graph$
-    $@type$ (?let @lString graphTypeName) indexing (graphDefinition)
+    $@type$ (?let @LocatedString graphTypeName) indexing (graphDefinition)
     $:$
     <type_definition> (!?ioDeclarations, ?let elementTypeName)
     let arrayTypeName = makeArrayTypeLName (elementTypeName)
@@ -38,14 +38,14 @@ syntax extension galgas4Syntax {
         !isUsefull: false
       )
     end
-  //--- Add [@lString] type, if needed
-    let lstringArrayTypeName = makeArrayTypeName ("lString")
+  //--- Add [@LocatedString] type, if needed
+    let lstringArrayTypeName = makeArrayTypeName ("LocatedString")
     if not ioDeclarations.implicitTypeDeclarationSet.contains (lstringArrayTypeName) then
       ioDeclarations.implicitTypeDeclarationSet ++= lstringArrayTypeName
       ioDeclarations.mDeclarationList ++= @arrayTypeDeclarationAST (
         !isPredefined: false,
         !arrayTypeName: lstringArrayTypeName.nowhere,
-        !elementTypeName: "lString".nowhere,
+        !elementTypeName: "LocatedString".nowhere,
         !isUsefull: false
       )
     end
@@ -54,9 +54,9 @@ syntax extension galgas4Syntax {
     repeat
     while
       $#insertSetter$
-      $identifier$ (?let @lString insertName)
+      $identifier$ (?let @LocatedString insertName)
       $#errorMessage$
-      $literal-string$ (?let @lString errorMessage)
+      $literal-string$ (?let @LocatedString errorMessage)
       graphInsertModifierList ++= @(insertName, errorMessage)
     end
     $}$
@@ -78,16 +78,16 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 struct @graphInsertModifier {
-  let @lString mInsertModifierName
-  let @lString mInsertErrorMessage
+  let @LocatedString mInsertModifierName
+  let @LocatedString mInsertErrorMessage
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class @graphDeclarationAST : @semanticDeclarationAST {
-  private let @lString mGraphTypeName
-  private let @lString mAssociatedArrayTypeName
-  private let @lString mAssociatedElementTypeName
+  private let @LocatedString mGraphTypeName
+  private let @LocatedString mAssociatedArrayTypeName
+  private let @LocatedString mAssociatedElementTypeName
   private let [@graphInsertModifier] mInsertModifierList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -121,12 +121,12 @@ final class @graphDeclarationAST : @semanticDeclarationAST {
     ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
     ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
     ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lString ("@" + self.mGraphTypeName, self.mGraphTypeName.location)
+    let key = @LocatedString ("@" + self.mGraphTypeName, self.mGraphTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
-    let arrayTypeKey = @lString ("@" + self.mAssociatedArrayTypeName, self.mAssociatedArrayTypeName.location)
+    let arrayTypeKey = @LocatedString ("@" + self.mAssociatedArrayTypeName, self.mAssociatedArrayTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: arrayTypeKey)
-    let lstringArrayTypeName = makeArrayTypeLName ("lString".nowhere)
-    let lstringArrayTypeKey = @lString ("@" + lstringArrayTypeName, lstringArrayTypeName.location)
+    let lstringArrayTypeName = makeArrayTypeLName ("LocatedString".nowhere)
+    let lstringArrayTypeKey = @LocatedString ("@" + lstringArrayTypeName, lstringArrayTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: lstringArrayTypeKey)
   }
 
@@ -142,15 +142,15 @@ final class @graphDeclarationAST : @semanticDeclarationAST {
   //--- string type Entry
     !?ioTypeMap.makeEntryFromString ("String", ?let @unifiedTypeMapEntry stringTypeEntry)
   //--- lstring type Entry
-    !?ioTypeMap.makeEntryFromString ("lString", ?let @unifiedTypeMapEntry lstringTypeEntry)
+    !?ioTypeMap.makeEntryFromString ("LocatedString", ?let @unifiedTypeMapEntry lstringTypeEntry)
   //--- Graph type Entry
     !?ioTypeMap.makeEntry (self.mGraphTypeName, ?*)
   //--- Associated array type Entry
     !?ioTypeMap.makeEntry (self.mAssociatedArrayTypeName, ?let @unifiedTypeMapEntry associatedArrayType)
   //--- Associated element type Entry
     !?ioTypeMap.makeEntry (self.mAssociatedElementTypeName, ?let @unifiedTypeMapEntry associatedElementType)
-  //--- [@lString] type Entry
-    !?ioTypeMap.makeEntryFromString (makeArrayTypeLName ("lString".nowhere), ?let @unifiedTypeMapEntry lstringArrayTypeEntry)
+  //--- [@LocatedString] type Entry
+    !?ioTypeMap.makeEntryFromString (makeArrayTypeLName ("LocatedString".nowhere), ?let @unifiedTypeMapEntry lstringArrayTypeEntry)
   //---
     commonGetterMapForAllTypes (!?ioTypeMap, ?var @getterMap getterMap )
     var @setterMap setterMap = @()
@@ -272,7 +272,7 @@ final class @graphDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "undefinedNodeReferenceList",
-      !returnedTypeName: "[lString]",
+      !returnedTypeName: "[LocatedString]",
       !hasCompilerArgument:false // No compiler argument
     )
   //--- Getter 'graphviz'
@@ -316,7 +316,7 @@ final class @graphDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "lkeyList",
-      !returnedTypeName: "[lString]",
+      !returnedTypeName: "[LocatedString]",
       !hasCompilerArgument: false // No compiler argument
     )
   //--- Getter 'egdes'
@@ -333,7 +333,7 @@ final class @graphDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap,
       !getterName: "subgraphFromNodes",
       !arg1Selector: "",
-      !arg1TypeName: "[lString]",
+      !arg1TypeName: "[LocatedString]",
       !arg1Name: "inStartNodeLStringList",
       !arg2Selector: "",
       !arg2TypeName: "StringSet",
@@ -346,9 +346,9 @@ final class @graphDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "accessibleNodesFrom",
-      !arg1Selector: "", !arg1TypeName: "[lString]", !arg1Name: "inStartNodeStringList",
+      !arg1Selector: "", !arg1TypeName: "[LocatedString]", !arg1Name: "inStartNodeStringList",
       !arg2Selector: "", !arg2TypeName: "StringSet", !arg2Name: "inNodesToExclude",
-      !returnedTypeName: "[lString]",
+      !returnedTypeName: "[LocatedString]",
       !hasCompilerArgument: true // has compiler argument
     )
   //--- mutating proc 'enterNode'
@@ -485,7 +485,7 @@ final class @graphDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@LocatedString] ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                   let @String _inProductDirectory,
                                   let @semanticContext _inSemanticContext,
@@ -516,7 +516,7 @@ final class @graphDeclarationAST : @semanticDeclarationAST {
     let graphTypeEntry = ioTypeMap.typeMapEntryForLKey (self.mGraphTypeName)
     let associatedArrayType = ioTypeMap.typeMapEntryForLKey (self.mAssociatedArrayTypeName)
     let associatedListElementTypeEntry = ioTypeMap.typeMapEntryForLKey (self.mAssociatedElementTypeName)
-    let lstringArrayTypeEntry = ioTypeMap.typeMapEntryForLKey (makeArrayTypeLName ("lString".nowhere))
+    let lstringArrayTypeEntry = ioTypeMap.typeMapEntryForLKey (makeArrayTypeLName ("LocatedString".nowhere))
     let stringArrayTypeEntry = ioTypeMap.typeMapEntryForLKey (makeArrayTypeLName ("String".nowhere))
   //--- Analyze insert methods
     let @StringSet reservedModifierNames = ["noteNode", "addArc"]
@@ -673,8 +673,8 @@ class GGS_#(!type_identifier)# final {
   public: GGS__5B_StringString_5D_ getter_edges (UNUSED_LOCATION_ARGS) const ;
 
 //--------------------------------- Setters
-  public: void setter_addEdge (const class GGS_lString & inSourceNodeKey,
-                               const class GGS_lString & inTargetNodeKey
+  public: void setter_addEdge (const class GGS_LocatedString & inSourceNodeKey,
+                               const class GGS_LocatedString & inTargetNodeKey
                                COMMA_LOCATION_ARGS) ;
 
   public: void setter_removeEdgesToNode (const GGS_String & inNodeName,
@@ -701,13 +701,13 @@ class GGS_#(!type_identifier)# final {
 
   private: void insulateGraph (LOCATION_ARGS) ;
 
-  protected: void internalAddNode (const GGS_lString & inKey,
+  protected: void internalAddNode (const GGS_LocatedString & inKey,
                                    const char * inErrorMessage,
                                    const GGS_#(!associated_element_type.identifierRepresentation)# & inElement,
                                    Compiler * inCompiler
                                    COMMA_LOCATION_ARGS) ;
 
-  public: void setter_noteNode (const GGS_lString & inKey
+  public: void setter_noteNode (const GGS_LocatedString & inKey
                                 COMMA_LOCATION_ARGS) ;
 
   public: GGS_#(!lstring_array_type.identifierRepresentation)# getter_undefinedNodeReferenceList (LOCATION_ARGS) const ;
@@ -833,7 +833,7 @@ class SharedGraph_#(!type_identifier)# : public SharedObject {
                                           const String & inKey,
                                           bool & ioExtension) ;
 
-  public: void internalAddNode (const GGS_lString & inKey,
+  public: void internalAddNode (const GGS_LocatedString & inKey,
                                 const char * inErrorMessage,
                                 const GGS_#(!associated_element_type.identifierRepresentation)# & inElement,
                                 Compiler * inCompiler
@@ -1200,7 +1200,7 @@ GGS_#(!lstring_array_type.identifierRepresentation)# SharedGraph_#(!type_identif
     if (! loc.isValid ()) {
       loc = GGS_Location::class_func_nowhere (HERE) ;
     }
-    result.plusPlusAssignOperation (GGS_lString (p->mKey, loc) COMMA_HERE) ;
+    result.plusPlusAssignOperation (GGS_LocatedString (p->mKey, loc) COMMA_HERE) ;
   }
   return result ;
 }
@@ -1333,7 +1333,7 @@ void SharedGraph_#(!type_identifier)#::subGraph (GGS_#(!type_identifier)# & outR
   for (int32_t i=0 ; i<nodeArray.count () ; i++) {
     const uint32_t nodeIndex = nodeArray (i COMMA_HERE) ;
     const GraphNode_#(!type_identifier)# * nodePtr = mNodeArray ((int32_t) nodeIndex COMMA_THERE) ;
-    GGS_lString lkey ;
+    GGS_LocatedString lkey ;
     lkey.mProperty_string = nodePtr->mKey ;
     lkey.mProperty_location = nodePtr->mDefinitionLocation ;
     outResultingGraph.internalAddNode (
@@ -1349,12 +1349,12 @@ void SharedGraph_#(!type_identifier)#::subGraph (GGS_#(!type_identifier)# & outR
   for (int32_t i=0 ; i<edgeArray.count () ; i++) {
     const uint32_t sourceNodeIndex = edgeArray (i COMMA_HERE).mSource ;
     const GraphNode_#(!type_identifier)# * sourceNodePtr = mNodeArray ((int32_t) sourceNodeIndex COMMA_THERE) ;
-    GGS_lString source ;
+    GGS_LocatedString source ;
     source.mProperty_string = sourceNodePtr->mKey ;
     source.mProperty_location = sourceNodePtr->mDefinitionLocation ;
     const uint32_t targetNodeIndex = edgeArray (i COMMA_HERE).mTarget ;
     const GraphNode_#(!type_identifier)# * targetNodePtr = mNodeArray ((int32_t) targetNodeIndex COMMA_THERE) ;
-    GGS_lString target ;
+    GGS_LocatedString target ;
     target.mProperty_string = targetNodePtr->mKey ;
     target.mProperty_location = targetNodePtr->mDefinitionLocation ;
     outResultingGraph.setter_addEdge (source, target COMMA_THERE) ;
@@ -1570,7 +1570,7 @@ GraphNode_#(!type_identifier)# * SharedGraph_#(!type_identifier)#::findOrAddNode
 
 //--------------------------------------------------------------------------------------------------
 
-void SharedGraph_#(!type_identifier)#::internalAddNode (const GGS_lString & inKey,
+void SharedGraph_#(!type_identifier)#::internalAddNode (const GGS_LocatedString & inKey,
                                    const char * inErrorMessage,
                                    const GGS_#(!associated_element_type.identifierRepresentation)# & inElement,
                                    Compiler * inCompiler
@@ -1581,7 +1581,7 @@ void SharedGraph_#(!type_identifier)#::internalAddNode (const GGS_lString & inKe
     node->mDefinitionLocation = inKey.mProperty_location ;
     node->mIsDefined = true ;
   }else{ // Error : node redefinition
-    GGS_lString existingKey ;
+    GGS_LocatedString existingKey ;
     existingKey.mProperty_location = node->mDefinitionLocation ;
     existingKey.mProperty_string = GGS_String (node->mKey) ;
     inCompiler->semanticErrorWith_K_L_message (existingKey, inErrorMessage, inKey.mProperty_location COMMA_THERE) ;
@@ -1590,7 +1590,7 @@ void SharedGraph_#(!type_identifier)#::internalAddNode (const GGS_lString & inKe
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_#(!type_identifier)#::internalAddNode (const GGS_lString & inKey,
+void GGS_#(!type_identifier)#::internalAddNode (const GGS_LocatedString & inKey,
                                        const char * inErrorMessage,
                                        const GGS_#(!associated_element_type.identifierRepresentation)# & inElement,
                                        Compiler * inCompiler
@@ -1616,7 +1616,7 @@ void GGS_#(!type_identifier)#::internalAddNode (const GGS_lString & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_#(!type_identifier)#::setter_noteNode (const GGS_lString & inKey
+void GGS_#(!type_identifier)#::setter_noteNode (const GGS_LocatedString & inKey
                                        COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
     insulateGraph (THERE) ;
@@ -1657,8 +1657,8 @@ void SharedGraph_#(!type_identifier)#::addEdge (const String & inSourceNodeKey,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_#(!type_identifier)#::setter_addEdge (const GGS_lString & inSourceNodeKey,
-                                      const GGS_lString & inTargetNodeKey
+void GGS_#(!type_identifier)#::setter_addEdge (const GGS_LocatedString & inSourceNodeKey,
+                                      const GGS_LocatedString & inTargetNodeKey
                                       COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid () && inSourceNodeKey.isValid () && inTargetNodeKey.isValid ()) {
     insulateGraph (HERE) ;
@@ -1810,7 +1810,7 @@ void SharedGraph_#(!type_identifier)#::internalFindCircularities (GGS_#(!associa
     const uint32_t nodeIndex = nodeArray (i COMMA_HERE) ;
     const GraphNode_#(!type_identifier)# * nodePtr = mNodeArray ((int32_t) nodeIndex COMMA_HERE) ;
     outInfoList.plusPlusAssignOperation (nodePtr->mElement COMMA_HERE) ;
-    GGS_lString lkey ;
+    GGS_LocatedString lkey ;
     lkey.mProperty_location = nodePtr->mDefinitionLocation ;
     lkey.mProperty_string = GGS_String (nodePtr->mKey) ;
     outNodeKeyList.plusPlusAssignOperation (lkey COMMA_HERE) ;
@@ -1846,7 +1846,7 @@ void SharedGraph_#(!type_identifier)#::internalNodesWithNoPredecessor (GGS_#(!as
     const uint32_t nodeIndex = nodeArray (i COMMA_HERE) ;
     const GraphNode_#(!type_identifier)# * nodePtr = mNodeArray ((int32_t) nodeIndex COMMA_HERE) ;
     outInfoList.plusPlusAssignOperation (nodePtr->mElement COMMA_HERE) ;
-    GGS_lString lkey ;
+    GGS_LocatedString lkey ;
     lkey.mProperty_location = nodePtr->mDefinitionLocation ;
     lkey.mProperty_string = GGS_String (nodePtr->mKey) ;
     outNodeKeyList.plusPlusAssignOperation (lkey COMMA_HERE) ;
@@ -1882,7 +1882,7 @@ void SharedGraph_#(!type_identifier)#::internalNodesWithNoSuccessor (GGS_#(!asso
     const uint32_t nodeIndex = nodeArray (i COMMA_HERE) ;
     const GraphNode_#(!type_identifier)# * nodePtr = mNodeArray ((int32_t) nodeIndex COMMA_HERE) ;
     outInfoList.plusPlusAssignOperation (nodePtr->mElement COMMA_HERE) ;
-    GGS_lString lkey ;
+    GGS_LocatedString lkey ;
     lkey.mProperty_location = nodePtr->mDefinitionLocation ;
     lkey.mProperty_string = GGS_String (nodePtr->mKey) ;
     outNodeKeyList.plusPlusAssignOperation (lkey COMMA_HERE) ;
@@ -1922,7 +1922,7 @@ void SharedGraph_#(!type_identifier)#::internalTopologicalSort (GGS_#(!associate
     const uint32_t nodeIndex = sortedNodes (i COMMA_HERE) ;
     const GraphNode_#(!type_identifier)# * nodePtr = mNodeArray ((int32_t) nodeIndex COMMA_HERE) ;
     outSortedList.plusPlusAssignOperation (nodePtr->mElement COMMA_HERE) ;
-    GGS_lString lkey ;
+    GGS_LocatedString lkey ;
     lkey.mProperty_location = nodePtr->mDefinitionLocation ;
     lkey.mProperty_string = GGS_String (nodePtr->mKey) ;
     outSortedNodeKeyList.plusPlusAssignOperation (lkey COMMA_HERE) ;
@@ -1934,7 +1934,7 @@ void SharedGraph_#(!type_identifier)#::internalTopologicalSort (GGS_#(!associate
     const uint32_t nodeIndex = unsortedNodes (i COMMA_HERE) ;
     const GraphNode_#(!type_identifier)# * nodePtr = mNodeArray ((int32_t) nodeIndex COMMA_HERE) ;
     outUnsortedList.plusPlusAssignOperation (nodePtr->mElement COMMA_HERE) ;
-    GGS_lString lkey ;
+    GGS_LocatedString lkey ;
     lkey.mProperty_location = nodePtr->mDefinitionLocation ;
     lkey.mProperty_string = GGS_String (nodePtr->mKey) ;
     outUnsortedNodeKeyList.plusPlusAssignOperation (lkey COMMA_HERE) ;
@@ -1992,7 +1992,7 @@ void SharedGraph_#(!type_identifier)#::internalDepthFirstTopologicalSort (GGS_#(
     const uint32_t nodeIndex = sortedNodes (i COMMA_HERE) ;
     const GraphNode_#(!type_identifier)# * nodePtr = mNodeArray ((int32_t) nodeIndex COMMA_HERE) ;
     outSortedList.plusPlusAssignOperation (nodePtr->mElement COMMA_HERE) ;
-    GGS_lString lkey ;
+    GGS_LocatedString lkey ;
     lkey.mProperty_location = nodePtr->mDefinitionLocation ;
     lkey.mProperty_string = GGS_String (nodePtr->mKey) ;
     outSortedNodeKeyList.plusPlusAssignOperation (lkey COMMA_HERE) ;
@@ -2004,7 +2004,7 @@ void SharedGraph_#(!type_identifier)#::internalDepthFirstTopologicalSort (GGS_#(
     const uint32_t nodeIndex = unsortedNodes (i COMMA_HERE) ;
     const GraphNode_#(!type_identifier)# * nodePtr = mNodeArray ((int32_t) nodeIndex COMMA_HERE) ;
     outUnsortedList.plusPlusAssignOperation (nodePtr->mElement COMMA_HERE) ;
-    GGS_lString lkey ;
+    GGS_LocatedString lkey ;
     lkey.mProperty_location = nodePtr->mDefinitionLocation ;
     lkey.mProperty_string = GGS_String (nodePtr->mKey) ;
     outUnsortedNodeKeyList.plusPlusAssignOperation (lkey COMMA_HERE) ;
@@ -2053,7 +2053,7 @@ static void buildUndefinedNodeReferenceList (const GraphNode_#(!type_identifier)
   if (nullptr != inNode) {
     buildUndefinedNodeReferenceList (inNode->mInfPtr, ioResult) ;
     if (!inNode->mIsDefined) {
-      GGS_lString lkey ;
+      GGS_LocatedString lkey ;
       lkey.mProperty_string = GGS_String (inNode->mKey) ;
       for (int32_t i=0 ; i < inNode->mReferenceLocationArray.count () ; i++) {
         lkey.mProperty_location = inNode->mReferenceLocationArray (i COMMA_HERE) ;
@@ -2159,7 +2159,7 @@ GGS_#(!type_identifier)# GGS_#(!type_identifier)#::init (LOCATION_ARGS) {
 #(for entry in insert_modifier_list do
 )#//--------------------------------------------------------------------------------------------------
 
-void GGS_#(!type_identifier)#::setter_#(!entry.mInsertModifierName.string.identifierRepresentation)# (#(?^)#GGS_lString inKey#(
+void GGS_#(!type_identifier)#::setter_#(!entry.mInsertModifierName.string.identifierRepresentation)# (#(?^)#GGS_LocatedString inKey#(
   )#,\n#(!^)#GGS_#(!associated_element_type.identifierRepresentation)# inElement#(
   )#,\n#(!^)#Compiler * inCompiler\n#(
   !^)#COMMA_LOCATION_ARGS) {

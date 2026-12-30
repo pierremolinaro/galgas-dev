@@ -34,7 +34,7 @@ syntax extension galgas4Syntax {
       $case$
       <switch_case> (
         !?ioDeclarations,
-        ?let [@lString] constantNameList,
+        ?let [@LocatedString] constantNameList,
         ?let [@switchExtractedValuesAST] associatedValuesExtraction)
       $:$
       <semantic_instruction_list> (!?ioDeclarations, ?let instructions)
@@ -55,11 +55,11 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <switch_case> (?!@galgasDeclarationAST ioDeclarations,
-                      ![@lString] outConstantNameList,
+                      ![@LocatedString] outConstantNameList,
                       ![@switchExtractedValuesAST] outAssociatedValuesExtraction) {
     outConstantNameList = @()
     repeat
-      $identifier$ (?let @lString constantName)
+      $identifier$ (?let @LocatedString constantName)
       !?outConstantNameList.append (constantName)
     while
       $,$
@@ -86,13 +86,13 @@ syntax extension galgas4Syntax {
           $*$
           outAssociatedValuesExtraction ++= @("".here, "".here, false)
          or
-          let @lString typeName
+          let @LocatedString typeName
           select
             <type_definition> (!?ioDeclarations, ?typeName)
           or
             typeName = "".here
           end
-          $identifier$ (?let @lString constantName)
+          $identifier$ (?let @LocatedString constantName)
           let constantMarkedAsUnused = constantName.string.hasPrefix ("_")
           outAssociatedValuesExtraction ++= @(typeName, constantName, constantMarkedAsUnused)
         end
@@ -112,15 +112,15 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 struct @switchExtractedValuesAST {
-  public let @lString mExtractedValueTypeName
-  public let @lString mExtractedValueName
+  public let @LocatedString mExtractedValueTypeName
+  public let @LocatedString mExtractedValueName
   public let @Bool mMarkedAsUnused
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct @switchBranchAST {
-  public let [@lString] mSwitchConstantList
+  public let [@LocatedString] mSwitchConstantList
   public let [@switchExtractedValuesAST] mAssociatedValuesExtraction
   public let [@semanticInstructionAST] mInstructions
   public let @Location mEndOfBranch
@@ -145,7 +145,7 @@ final class @switchInstructionAST : @semanticInstructionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSemanticInstruction (let @lString inUsefulnessCallerEntityName,
+  override proc analyzeSemanticInstruction (let @LocatedString inUsefulnessCallerEntityName,
                             ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                             let @analysisContext inAnalysisContext,
                             ?!@unifiedTypeMap ioTypeMap,
@@ -301,7 +301,7 @@ struct @extractedAssociatedValueForGeneration {
 //--------------------------------------------------------------------------------------------------
 
 struct @switchBranchForGeneration {
-  public let [@lString] mSwitchConstantList
+  public let [@LocatedString] mSwitchConstantList
   public let [@extractedAssociatedValueForGeneration] mExtractedAssociatedValuesForGeneration
   public let @U32 mEndOfBranchLocationIndex
   public let [@semanticInstructionForGeneration] mInstructions

@@ -76,7 +76,7 @@ syntax extension galgas4Syntax {
 final class @structPropertyAccessExpressionAST : @semanticExpressionAST {
   private let @Location operatorLocation
   private let @semanticExpressionAST mExpression
-  private let @lString propertyName
+  private let @LocatedString propertyName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -86,7 +86,7 @@ final class @structPropertyAccessExpressionAST : @semanticExpressionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticExpression
-                      (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
+                      (?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
                       ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                       ?inferenceType: let @unifiedTypeMapEntry _inType,
                       let @analysisContext inAnalysisContext,
@@ -211,7 +211,7 @@ final class @subcriptReadAccessExpressionAST : @semanticExpressionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticExpression
-                                  (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
+                                  (?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                   ?inferenceType: let @unifiedTypeMapEntry _inType,
                                   let @analysisContext inAnalysisContext,

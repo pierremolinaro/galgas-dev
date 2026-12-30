@@ -21,7 +21,7 @@
 //--------------------------------------------------------------------------------------------------
 
 final class @buildOptionValueDeclarationAST : @semanticDeclarationAST {
-  private let @lString buildOptionValueName
+  private let @LocatedString buildOptionValueName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -39,7 +39,7 @@ final class @buildOptionValueDeclarationAST : @semanticDeclarationAST {
         ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
         ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
         ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList ) {
-    let key = @lString ("@" + self.buildOptionValueName, self.buildOptionValueName.location)
+    let key = @LocatedString ("@" + self.buildOptionValueName, self.buildOptionValueName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
@@ -122,7 +122,7 @@ final class @buildOptionValueDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@LocatedString] ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                   let @String _inProductDirectory,
                                   let @semanticContext inSemanticContext,

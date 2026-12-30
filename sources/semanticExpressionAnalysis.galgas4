@@ -81,7 +81,7 @@ proc checkAssignmentTypeWithImplicitGetterCall (?targetType: @unifiedTypeMapEntr
     then targetTypeDef.unwrappedType
     else inTargetType
   end
-//--- Assignment from a @BigInt ?
+//--- Assignment from a BigInt ?
   var handled = false
   convertBigInt (!?handled, !?ioExpression, !fromType: targetTypeForBigIntAssignment) 
 //--- Assignment to optional ?

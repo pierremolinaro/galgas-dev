@@ -89,7 +89,7 @@ proc buildFromGalgas4Source (?sourceFilePath: @String inSourceFilePath) {
 //
 //--------------------------------------------------------------------------------------------------
 
-private proc parseAndAnalyzeProject (let @lString inProjectSourceFilePath,
+private proc parseAndAnalyzeProject (let @LocatedString inProjectSourceFilePath,
                                      let @String inSourceToAnalyze) {
   if not @buildOptionValue.quiet then
     println ("*** Parsing project files")
@@ -119,7 +119,7 @@ private proc parseAndAnalyzeProject (let @lString inProjectSourceFilePath,
 
 //--------------------------------------------------------------------------------------------------
 
-private proc compileProject (let @lString inProjectSourceFilePath,
+private proc compileProject (let @LocatedString inProjectSourceFilePath,
                              let @String inSourceToAnalyze,
                              let @projectSettings inProjectSettings) {
   var @galgasDeclarationAST declarationAST = @()
@@ -144,7 +144,7 @@ extern proc #usefull print (let @String inString)
   let projectSourceList = sourceDirectory.regularFilesWithExtensions (!recursive: true, ["galgas4"])
   for partialPath in projectSourceList do
     let absoluteSourcePath = partialPath.absolutePathFromPath (sourceDirectory)
-    grammar galgas4Grammar (!?declarationAST) in @lString (absoluteSourcePath, .nowhere)
+    grammar galgas4Grammar (!?declarationAST) in @LocatedString (absoluteSourcePath, .nowhere)
   end
 //--- Enumerate hand coded source files
   let toolCppDirectory = sourceDirectory + "/tool-sources"
@@ -168,7 +168,7 @@ extern proc #usefull print (let @String inString)
   let absoluteBuildDirectory = inProjectSourceFilePath.string.deletingLastPathComponent + "/" + buildDirectoryName
   let productDirectory = absoluteBuildDirectory + "/output"
   let [@String] appProductFileList = @()
-  var [@lString] usefulnessRootEntities = @()
+  var [@LocatedString] usefulnessRootEntities = @()
   var @semanticContext semanticContext
   var @unifiedTypeMap typeMap
   var [@semanticDeclarationForGeneration] semanticDeclarationSortedListForGeneration

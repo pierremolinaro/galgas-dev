@@ -13,17 +13,17 @@
 //   Routine analyzeInitializerInvocation?&??&&???!!!!
 //--------------------------------------------------------------------------------------------------
 
-void routine_analyzeInitializerInvocation_3F__26__3F__3F__26__26__3F__3F__3F__21__21__21__21_ (const class GGS_lString constinArgument0,
+void routine_analyzeInitializerInvocation_3F__26__3F__3F__26__26__3F__3F__3F__21__21__21__21_ (const class GGS_LocatedString constinArgument0,
                                                                                                class GGS_usefulEntitiesGraph & ioArgument1,
                                                                                                const class GGS_unifiedTypeMapEntry constinArgument2,
                                                                                                const class GGS_analysisContext constinArgument3,
                                                                                                class GGS_unifiedTypeMap & ioArgument4,
                                                                                                class GGS_localVarManager & ioArgument5,
-                                                                                               const class GGS_lString constinArgument6,
+                                                                                               const class GGS_LocatedString constinArgument6,
                                                                                                const class GGS__5B_actualOutputArgumentAST_5D_ constinArgument7,
                                                                                                const class GGS_Location constinArgument8,
                                                                                                class GGS_unifiedTypeMapEntry & outArgument9,
-                                                                                               class GGS_lString & outArgument10,
+                                                                                               class GGS_LocatedString & outArgument10,
                                                                                                class GGS__5B_semanticExpressionForGeneration_5D_ & outArgument11,
                                                                                                class GGS_Bool & outArgument12,
                                                                                                Compiler * inCompiler
@@ -43,13 +43,13 @@ class GGS_String function_functionDeclarationGeneration (const class GGS_String 
 //   Routine analyzeFunctionBody?&?&????!signatureIR!!!
 //--------------------------------------------------------------------------------------------------
 
-void routine_analyzeFunctionBody_3F__26__3F__26__3F__3F__3F__3F__21_signatureIR_21__21__21_ (const class GGS_lString constinArgument0,
+void routine_analyzeFunctionBody_3F__26__3F__26__3F__3F__3F__3F__21_signatureIR_21__21__21_ (const class GGS_LocatedString constinArgument0,
                                                                                              class GGS_usefulEntitiesGraph & ioArgument1,
                                                                                              const class GGS_analysisContext constinArgument2,
                                                                                              class GGS_unifiedTypeMap & ioArgument3,
                                                                                              const class GGS__5B_formalInputParameterAST_5D_ constinArgument4,
                                                                                              const class GGS__5B_semanticInstructionAST_5D_ constinArgument5,
-                                                                                             const class GGS_lString constinArgument6,
+                                                                                             const class GGS_LocatedString constinArgument6,
                                                                                              const class GGS_Location constinArgument7,
                                                                                              class GGS__5B_formalInputParameterForGeneration_5D_ & outArgument8,
                                                                                              class GGS_unifiedTypeMapEntry & outArgument9,
@@ -158,7 +158,7 @@ class GGS_String function_extensionMethodAsFunctionImplementation (const class G
 //   Routine analyzeInitializerBody?&?&???!!
 //--------------------------------------------------------------------------------------------------
 
-void routine_analyzeInitializerBody_3F__26__3F__26__3F__3F__3F__21__21_ (const class GGS_lString constinArgument0,
+void routine_analyzeInitializerBody_3F__26__3F__26__3F__3F__3F__21__21_ (const class GGS_LocatedString constinArgument0,
                                                                          class GGS_usefulEntitiesGraph & ioArgument1,
                                                                          const class GGS_analysisContext constinArgument2,
                                                                          class GGS_unifiedTypeMap & ioArgument3,
@@ -273,7 +273,7 @@ class GGS_String function_routineImplementation (const class GGS_String & consti
 //--------------------------------------------------------------------------------------------------
 
 void routine_handleEquatableComparableExtension_26__3F__26__3F_acceptEquatable_3F_acceptComparable (class GGS_equatableExtensionMap & ioArgument0,
-                                                                                                    const class GGS_lString constinArgument1,
+                                                                                                    const class GGS_LocatedString constinArgument1,
                                                                                                     class GGS_typeFeatures & ioArgument2,
                                                                                                     const class GGS_Bool constinArgument3,
                                                                                                     const class GGS_Bool constinArgument4,

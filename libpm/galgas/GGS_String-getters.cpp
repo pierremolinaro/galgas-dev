@@ -104,8 +104,8 @@ GGS_String GGS_String::getter_HTMLRepresentation (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lString GGS_String::getter_nowhere (LOCATION_ARGS) const {
-  GGS_lString result ;
+GGS_LocatedString GGS_String::getter_nowhere (LOCATION_ARGS) const {
+  GGS_LocatedString result ;
   if (isValid ()) {
     result.mProperty_string = * this ;
     result.mProperty_location = GGS_Location::class_func_nowhere (THERE) ;
@@ -115,8 +115,8 @@ GGS_lString GGS_String::getter_nowhere (LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lString GGS_String::getter_here (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  GGS_lString result ;
+GGS_LocatedString GGS_String::getter_here (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  GGS_LocatedString result ;
   if (isValid ()) {
     result.mProperty_string = * this ;
     result.mProperty_location = GGS_Location::class_func_here (inCompiler COMMA_THERE) ;

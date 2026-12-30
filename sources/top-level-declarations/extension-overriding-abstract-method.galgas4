@@ -20,8 +20,8 @@
 //--------------------------------------------------------------------------------------------------
 
 final class @overridingAbstractExtensionMethodAST : @semanticDeclarationAST {
-  public let @lString mTypeName
-  public let @lString mOverridingExtensionMethodName
+  public let @LocatedString mTypeName
+  public let @LocatedString mOverridingExtensionMethodName
   public let [@formalParameterAST] mOverridingExtensionMethodFormalParameterList
 }
 
@@ -45,7 +45,7 @@ syntax extension galgas4Syntax {
       typeName = makeEmbeddedTypeLName (!outer: typeName, !inner: t)
       $.$
     end
-    $identifier$ (?let @lString methodName) indexing (overrideAbstractExtensionMethodDefinition)
+    $identifier$ (?let @LocatedString methodName) indexing (overrideAbstractExtensionMethodDefinition)
     <formal_parameter_list>(!?ioDeclarations, ?let [@formalParameterAST] formalParameterList)
     ioDeclarations.mDeclarationList ++= @overridingAbstractExtensionMethodAST (
       !isPredefined: false,
@@ -57,7 +57,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <method_declaration> (let @lString inTypeName,
+  rule <method_declaration> (let @LocatedString inTypeName,
                              ?!@galgasDeclarationAST ioDeclarations) {
     $override$
     $abstract$
@@ -69,7 +69,7 @@ syntax extension galgas4Syntax {
       typeName = makeEmbeddedTypeLName (!outer: typeName, !inner: t)
       $.$
     end
-    $identifier$ (?let @lString methodName) indexing (overrideAbstractExtensionMethodDefinition)
+    $identifier$ (?let @LocatedString methodName) indexing (overrideAbstractExtensionMethodDefinition)
     <formal_parameter_list> (!?ioDeclarations, ?let [@formalParameterAST] formalParameterList)
     ioDeclarations.mDeclarationList ++= @overridingAbstractExtensionMethodAST (
       !isPredefined: false,
@@ -139,7 +139,7 @@ override proc @overridingAbstractExtensionMethodAST.enterDeclarationInSemanticCo
 //--------------------------------------------------------------------------------------------------
 
 override proc @overridingAbstractExtensionMethodAST.semanticAnalysis (
-  ?![@lString] _ioUsefulnessRootEntities,
+  ?![@LocatedString] _ioUsefulnessRootEntities,
   ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
   let @String _inProductDirectory,
   let @semanticContext inSemanticContext,

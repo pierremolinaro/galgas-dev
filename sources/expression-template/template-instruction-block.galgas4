@@ -70,7 +70,7 @@ final class @templateStringBlockInstructionAST : @templateStringAbstractInstruct
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc templateInstructionAnalysis (let @lString inUsefulnessCallerEntityName,
+  override proc templateInstructionAnalysis (let @LocatedString inUsefulnessCallerEntityName,
                                              ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                              let @analysisContext inAnalysisContext,
                                              ?!@unifiedTypeMap ioTypeMap,

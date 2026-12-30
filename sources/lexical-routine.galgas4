@@ -23,7 +23,7 @@
 
 struct @lexicalRoutineAST {
 
-  let @lString mLexicalRoutineName
+  let @LocatedString mLexicalRoutineName
   let [@lexicalInstructionAST] mInstructionList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

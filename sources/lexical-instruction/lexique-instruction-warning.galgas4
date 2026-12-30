@@ -37,7 +37,7 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class @lexicalWarningInstructionAST : @lexicalInstructionAST {
-  private let @lString mWarningMessageName
+  private let @LocatedString mWarningMessageName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

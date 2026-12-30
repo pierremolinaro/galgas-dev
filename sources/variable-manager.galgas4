@@ -43,7 +43,7 @@ struct @localVarManager {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  mutating proc insertDeclaredLocalVariable (let @lString inVarName,
+  mutating proc insertDeclaredLocalVariable (let @LocatedString inVarName,
                                              let @unifiedTypeMapEntry inType,
                                              let @String inCppName,
                                              let @String inNameForCheckingFormalParameterUsing) {
@@ -60,7 +60,7 @@ struct @localVarManager {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 
-  mutating proc insertInitializedLocalVariable (let @lString inVarName,
+  mutating proc insertInitializedLocalVariable (let @LocatedString inVarName,
                                                 ?warnsIfNotMutated: let @Bool inWarnsIfNotMutated,
                                                 let @unifiedTypeMapEntry inType,
                                                 let @String inCppName,
@@ -79,7 +79,7 @@ struct @localVarManager {
   //! LOCAL CONSTANT
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  mutating proc insertUsedLocalConstant (let @lString inVarName,
+  mutating proc insertUsedLocalConstant (let @LocatedString inVarName,
                                          let @unifiedTypeMapEntry inType,
                                          ?cppName: @String inCppName,
                                          ?nameForCheckingVarUsing: let @String inNameForCheckingFormalParameterUsing) {
@@ -95,7 +95,7 @@ struct @localVarManager {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  mutating proc insertInitializedLocalConstant (let @lString inVarName,
+  mutating proc insertInitializedLocalConstant (let @LocatedString inVarName,
                                                 let @unifiedTypeMapEntry inType,
                                                 let @String inCppName,
                                                 let @String inNameForCheckingFormalParameterUsing) {
@@ -112,7 +112,7 @@ struct @localVarManager {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 
-  mutating proc insertDeclaredLocalConstant (let @lString inVarName,
+  mutating proc insertDeclaredLocalConstant (let @LocatedString inVarName,
                                              let @unifiedTypeMapEntry inType,
                                              let @String inCppName,
                                              let @String inNameForCheckingFormalParameterUsing) {
@@ -130,7 +130,7 @@ struct @localVarManager {
   //! INPUT FORMAL ARGUMENT
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  mutating proc insertInputFormalArgumentDeclaredAsUnused (let @lString inVarName,
+  mutating proc insertInputFormalArgumentDeclaredAsUnused (let @LocatedString inVarName,
                                                            let @unifiedTypeMapEntry inType,
                                                            let @String inCppName,
                                                            let @String inNameForCheckingFormalParameterUsing) {
@@ -147,7 +147,7 @@ struct @localVarManager {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 
-  mutating proc insertInputFormalArgument (let @lString inVarName,
+  mutating proc insertInputFormalArgument (let @LocatedString inVarName,
                                            let @unifiedTypeMapEntry inType,
                                            let @String inCppName,
                                            let @String inNameForCheckingFormalParameterUsing) {
@@ -163,7 +163,7 @@ struct @localVarManager {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  mutating proc insertConstantInputFormalArgumentDeclaredAsUnused (let @lString inVarName,
+  mutating proc insertConstantInputFormalArgumentDeclaredAsUnused (let @LocatedString inVarName,
                                                                    let @unifiedTypeMapEntry inType,
                                                                    let @String inCppName,
                                                                    @String inNameForCheckingFormalParameterUsing) {
@@ -180,7 +180,7 @@ struct @localVarManager {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 
-  mutating proc insertConstantInputFormalArgument (let @lString inVarName,
+  mutating proc insertConstantInputFormalArgument (let @LocatedString inVarName,
                                                    let @unifiedTypeMapEntry inType,
                                                    let @String inCppName,
                                                    let @String inNameForCheckingFormalParameterUsing) {
@@ -198,7 +198,7 @@ struct @localVarManager {
   //! OUTPUT FORMAL ARGUMENT
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  mutating proc insertOutputFormalArgument (let @lString inVarName,
+  mutating proc insertOutputFormalArgument (let @LocatedString inVarName,
                                             let @unifiedTypeMapEntry inType,
                                             let @String inCppName,
                                             let @String inNameForCheckingFormalParameterUsing) {
@@ -216,7 +216,7 @@ struct @localVarManager {
   //! INPUT OUTPUT FORMAL ARGUMENT
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  mutating proc insertInputOutputFormalArgumentDeclaredAsUnused (let @lString inVarName,
+  mutating proc insertInputOutputFormalArgumentDeclaredAsUnused (let @LocatedString inVarName,
                                                                  let @unifiedTypeMapEntry inType,
                                                                  let @String inCppName,
                                                                  let @String inNameForCheckingFormalParameterUsing) {
@@ -233,7 +233,7 @@ struct @localVarManager {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 
-  mutating proc insertInputOutputFormalArgument (let @lString inVarName,
+  mutating proc insertInputOutputFormalArgument (let @LocatedString inVarName,
                                                  let @unifiedTypeMapEntry inType,
                                                  let @String inCppName,
                                                  let @String inNameForCheckingFormalParameterUsing) {
@@ -252,7 +252,7 @@ struct @localVarManager {
   //! PROPERTY
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  mutating proc insertNonMutableProperty (let @lString inVarName,
+  mutating proc insertNonMutableProperty (let @LocatedString inVarName,
                                           let @unifiedTypeMapEntry inType,
                                           let @String inCppName,
                                           let @String inNameForCheckingFormalParameterUsing) {
@@ -270,7 +270,7 @@ struct @localVarManager {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 
-  mutating proc insertMutableProperty (let @lString inVarName,
+  mutating proc insertMutableProperty (let @LocatedString inVarName,
                                        let @unifiedTypeMapEntry inType,
                                        let @String inCppName,
                                        let @String inNameForCheckingFormalParameterUsing) {
@@ -295,7 +295,7 @@ struct @localVarManager {
                                                let @String inCppName,
                                                let @String inNameForCheckingFormalParameterUsing,
                                                ?initialized: let @Bool inInitialized) {
-    let varName = @lString ("self." + inPropertyName, inErrorLocation)
+    let varName = @LocatedString ("self." + inPropertyName, inErrorLocation)
     !?self.mCurrentManager.insertKey (
       varName,
       inType,
@@ -445,7 +445,7 @@ proc @currentVarManager.checkSelfObjectIsFullyInitialized (let @Location inError
 //! NEUTRAL ACCESS
 //--------------------------------------------------------------------------------------------------
 
-mutating proc @localVarManager.neutralAccess (let @lString inVarName,
+mutating proc @localVarManager.neutralAccess (let @LocatedString inVarName,
                                       !@unifiedTypeMapEntry outType,
                                       !@String outCppName,
                                       !@String outNameForCheckingFormalParameterUsing) {
@@ -459,7 +459,7 @@ mutating proc @localVarManager.neutralAccess (let @lString inVarName,
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc @currentVarManager.neutralAccess (let @lString inVarName,
+mutating proc @currentVarManager.neutralAccess (let @LocatedString inVarName,
                                         !@unifiedTypeMapEntry outType,
                                         !@String outCppName,
                                         !@String outNameForCheckingFormalParameterUsing) {
@@ -480,7 +480,7 @@ mutating proc @currentVarManager.neutralAccess (let @lString inVarName,
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc [@scopeLocalVarMap].neutralAccess (let @lString inVarName,
+mutating proc [@scopeLocalVarMap].neutralAccess (let @LocatedString inVarName,
                                              let @U32 inIndex,
                                              !@unifiedTypeMapEntry outType,
                                              !@String outCppName,
@@ -504,13 +504,13 @@ mutating proc [@scopeLocalVarMap].neutralAccess (let @lString inVarName,
 //! DROP ACCESS
 //--------------------------------------------------------------------------------------------------
 
-mutating proc @localVarManager.searchForDropAccess (let @lString inVarName) {
+mutating proc @localVarManager.searchForDropAccess (let @LocatedString inVarName) {
   !?self.mCurrentManager.searchForDropAccess (inVarName)
 }
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc @currentVarManager.searchForDropAccess (let @lString inVarName) {
+mutating proc @currentVarManager.searchForDropAccess (let @LocatedString inVarName) {
   if let varDescriptor = self.mLocalVarMap [inVarName] then
     varDescriptor.mState.checkFinalState (inVarName, varDescriptor.mAttributes)
     !?self.mLocalVarMap.removeKey (inVarName, ?5*)
@@ -531,7 +531,7 @@ mutating proc @currentVarManager.searchForDropAccess (let @lString inVarName) {
 //! WRITE ACCESS
 //--------------------------------------------------------------------------------------------------
 
-mutating proc @localVarManager.searchForWriteAccess (let @lString inVarName,
+mutating proc @localVarManager.searchForWriteAccess (let @LocatedString inVarName,
                                              !@unifiedTypeMapEntry outType,
                                              !@String outCppName,
                                              !@String outNameForCheckingFormalParameterUsing) {
@@ -545,7 +545,7 @@ mutating proc @localVarManager.searchForWriteAccess (let @lString inVarName,
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc @currentVarManager.searchForWriteAccess (let @lString inVarName,
+mutating proc @currentVarManager.searchForWriteAccess (let @LocatedString inVarName,
                                                !@unifiedTypeMapEntry outType,
                                                !@String outCppName,
                                                !@String outNameForCheckingFormalParameterUsing) {
@@ -565,7 +565,7 @@ mutating proc @currentVarManager.searchForWriteAccess (let @lString inVarName,
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc [@scopeLocalVarMap].writeAccessInSubMap (let @lString inVarName,
+mutating proc [@scopeLocalVarMap].writeAccessInSubMap (let @LocatedString inVarName,
                                                    let @U32 inIndex,
                                                    !@unifiedTypeMapEntry outType,
                                                    !@String outCppName,
@@ -593,7 +593,7 @@ mutating proc [@scopeLocalVarMap].writeAccessInSubMap (let @lString inVarName,
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc @localVarValuation.writeTransition (let @lString inVarName,
+mutating proc @localVarValuation.writeTransition (let @LocatedString inVarName,
                                           ?inOverridenMap: let @Bool inOverridenMap,
                                           let @localVariableAttributes inAttributes) {
   switch self
@@ -628,7 +628,7 @@ mutating proc @localVarValuation.writeTransition (let @lString inVarName,
 //! READ ACCESS
 //--------------------------------------------------------------------------------------------------
 
-mutating proc @localVarManager.searchForReadAccess (let @lString inVarName,
+mutating proc @localVarManager.searchForReadAccess (let @LocatedString inVarName,
                                             !@unifiedTypeMapEntry outType,
                                             !@String outCppName,
                                             !@String outNameForCheckingFormalParameterUsing) {
@@ -637,7 +637,7 @@ mutating proc @localVarManager.searchForReadAccess (let @lString inVarName,
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc @currentVarManager.searchForReadAccess (let @lString inVarName,
+mutating proc @currentVarManager.searchForReadAccess (let @LocatedString inVarName,
                                               !@unifiedTypeMapEntry outType,
                                               !@String outCppName,
                                               !@String outNameForCheckingFormalParameterUsing) {
@@ -657,7 +657,7 @@ mutating proc @currentVarManager.searchForReadAccess (let @lString inVarName,
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc [@scopeLocalVarMap].readAccess (let @lString inVarName,
+mutating proc [@scopeLocalVarMap].readAccess (let @LocatedString inVarName,
                                           let @U32 inIndex,
                                           !@unifiedTypeMapEntry outType,
                                           !@String outCppName,
@@ -685,7 +685,7 @@ mutating proc [@scopeLocalVarMap].readAccess (let @lString inVarName,
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc @localVarValuation.readTransition (let @lString inVarName,
+mutating proc @localVarValuation.readTransition (let @LocatedString inVarName,
                                          let @localVariableAttributes inAttributes) {
   switch self
   case invalid :
@@ -712,7 +712,7 @@ mutating proc @localVarValuation.readTransition (let @lString inVarName,
 //! READ WRITE ACCESS
 //--------------------------------------------------------------------------------------------------
 
-mutating proc @localVarManager.searchForReadWriteAccess (let @lString inVarName,
+mutating proc @localVarManager.searchForReadWriteAccess (let @LocatedString inVarName,
                                                  !@unifiedTypeMapEntry outType,
                                                  !@String outCppName,
                                                  !@String outNameForCheckingFormalParameterUsing) {
@@ -721,7 +721,7 @@ mutating proc @localVarManager.searchForReadWriteAccess (let @lString inVarName,
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc @currentVarManager.searchForReadWriteAccess (let @lString inVarName,
+mutating proc @currentVarManager.searchForReadWriteAccess (let @LocatedString inVarName,
                                                    !@unifiedTypeMapEntry outType,
                                                    !@String outCppName,
                                                    !@String outNameForCheckingFormalParameterUsing) {
@@ -748,7 +748,7 @@ mutating proc @currentVarManager.searchForReadWriteAccess (let @lString inVarNam
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc [@scopeLocalVarMap].readWriteAccess (let @lString inVarName,
+mutating proc [@scopeLocalVarMap].readWriteAccess (let @LocatedString inVarName,
                                                let @U32 inIndex,
                                                !@unifiedTypeMapEntry outType,
                                                !@String outCppName,
@@ -776,7 +776,7 @@ mutating proc [@scopeLocalVarMap].readWriteAccess (let @lString inVarName,
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc @localVarValuation.readWriteTransition (let @lString inVarName,
+mutating proc @localVarValuation.readWriteTransition (let @LocatedString inVarName,
                                               ?inOverridenMap: let @Bool inOverridenMap,
                                               let @localVariableAttributes inAttributes) {
   !?self.readTransition (inVarName, inAttributes)
@@ -808,7 +808,7 @@ mutating proc @currentVarManager.closeScope (let @Location inErrorLocation) {
 //! INSERT KEY
 //--------------------------------------------------------------------------------------------------
 
-mutating proc @currentVarManager.insertKey (let @lString inVarName,
+mutating proc @currentVarManager.insertKey (let @LocatedString inVarName,
                                     let @unifiedTypeMapEntry inType,
                                     let @String inCppName,
                                     let @String inNameForCheckingFormalParameterUsing,
@@ -828,7 +828,7 @@ mutating proc @currentVarManager.insertKey (let @lString inVarName,
 //! CHECK FINAL STATE
 //--------------------------------------------------------------------------------------------------
 
-proc @localVarValuation.checkFinalState (let @lString inVarName ,let @localVariableAttributes inAttributes) {
+proc @localVarValuation.checkFinalState (let @LocatedString inVarName ,let @localVariableAttributes inAttributes) {
   switch self
   case invalid :
   case declared (usedInOtherBlock) : // The variable has no value

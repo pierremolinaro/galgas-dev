@@ -303,7 +303,7 @@ void Compiler::emitSemanticError (const GGS_Location & inErrorLocation,
 
 //--------------------------------------------------------------------------------------------------
 
-void Compiler::semanticErrorWith_K_message (const GGS_lString & inKey,
+void Compiler::semanticErrorWith_K_message (const GGS_LocatedString & inKey,
                                             GenericUniqueArray <String> & ioNearestKeyArray,
                                             const char * in_K_ErrorMessage
                                             COMMA_LOCATION_ARGS) {
@@ -338,7 +338,7 @@ void Compiler::semanticErrorWith_K_message (const GGS_lString & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-void Compiler::semanticErrorWith_K_L_message (const GGS_lString & inKey,
+void Compiler::semanticErrorWith_K_L_message (const GGS_LocatedString & inKey,
                                               const char * in_K_L_ErrorMessage,
                                               const GGS_Location & inExistingKeyLocation
                                               COMMA_LOCATION_ARGS) {
@@ -376,7 +376,7 @@ void Compiler::semanticErrorWith_K_L_message (const GGS_lString & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-void Compiler::semanticWarningWith_K_L_message (const GGS_lString & inKey,
+void Compiler::semanticWarningWith_K_L_message (const GGS_LocatedString & inKey,
                                                 const char * in_K_L_ErrorMessage,
                                                 const GGS_Location & inExistingKeyLocation
                                                 COMMA_LOCATION_ARGS) {

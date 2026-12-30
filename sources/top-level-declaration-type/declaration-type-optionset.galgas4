@@ -25,7 +25,7 @@ syntax extension galgas4Syntax {
 
   rule <declaration> (?!@galgasDeclarationAST ioDeclarations) {
     $optionset$
-    $@type$ (?let @lString optionSetTypeName) indexing (structDefinition)
+    $@type$ (?let @LocatedString optionSetTypeName) indexing (structDefinition)
     let @Bool isEquatable
     select
       isEquatable = false
@@ -34,7 +34,7 @@ syntax extension galgas4Syntax {
       isEquatable = true
     end
     ${$
-    var [@lString] slotList = @()
+    var [@LocatedString] slotList = @()
     repeat
     while
       $case$
@@ -64,8 +64,8 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class @optionSetDeclarationAST : @semanticDeclarationAST {
-  private let @lString mOptionSetTypeName
-  private let [@lString] mFlagList
+  private let @LocatedString mOptionSetTypeName
+  private let [@LocatedString] mFlagList
   private let @Bool isEquatable #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -93,7 +93,7 @@ final class @optionSetDeclarationAST : @semanticDeclarationAST {
     ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
     ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
     ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lString ("@" + self.mOptionSetTypeName, self.mOptionSetTypeName.location)
+    let key = @LocatedString ("@" + self.mOptionSetTypeName, self.mOptionSetTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
@@ -226,7 +226,7 @@ final class @optionSetDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@LocatedString] ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                   let @String _inProductDirectory,
                                   let @semanticContext _inSemanticContext,
@@ -271,7 +271,7 @@ final class @optionSetDeclarationAST : @semanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @optionSetTypeForGeneration : @semanticTypeForGeneration {
-  private let [@lString] mFlagList
+  private let [@LocatedString] mFlagList
   private let @Bool equatable
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -350,7 +350,7 @@ class GGS_#(!type_identifier)# final {
 
 private func optionSetTypeSpecificImplementation (@String type_name,
                                                   ?@String type_identifier,
-                                                  ?[@lString] slot_list,
+                                                  ?[@LocatedString] slot_list,
                                                   ?@BigInt full_set,
                                                   ?@Bool equatable) -> @String {
   result = """

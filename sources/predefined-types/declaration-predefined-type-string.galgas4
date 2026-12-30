@@ -20,7 +20,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-private let @lString string_type_name = "String".nowhere
+private let @LocatedString string_type_name = "String".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
@@ -57,7 +57,7 @@ final class @StringTypeDeclarationAST : @semanticDeclarationAST {
     ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
     ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
     ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lString ("@" + string_type_name.string, .nowhere)
+    let key = @LocatedString ("@" + string_type_name.string, .nowhere)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
@@ -306,14 +306,14 @@ final class @StringTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "nowhere",
-      !returnedTypeName:"lString",
+      !returnedTypeName:"LocatedString",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName: "here",
-      !returnedTypeName:"lString",
+      !returnedTypeName:"LocatedString",
       !hasCompilerArgument:true
     )
     enterBaseGetterWithoutArgument (
@@ -1090,7 +1090,7 @@ final class @StringTypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@LocatedString] ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                   let @String _inProductDirectory,
                                   let @semanticContext _inSemanticContext,

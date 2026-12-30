@@ -59,7 +59,7 @@ override proc @literalStringExpressionAST.enterExpressionInSemanticContext
 //································································································
 
 override proc @literalStringExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let @lString _inUsefulnessCallerEntityName,
+  (?usefulnessCallerEntityName: let @LocatedString _inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
   ?inferenceType: let @unifiedTypeMapEntry _inType,
   let @analysisContext inAnalysisContext,

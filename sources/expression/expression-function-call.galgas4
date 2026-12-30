@@ -25,7 +25,7 @@ syntax extension galgas4Syntax {
 
   rule <primary> (?!@galgasDeclarationAST ioDeclarations,
                  !@semanticExpressionAST outExpression ) {
-    $identifier$ (?let @lString functionName) indexing (functionCall)
+    $identifier$ (?let @LocatedString functionName) indexing (functionCall)
     $($
     <output_expression_list> (!?ioDeclarations, ?let [@actualOutputArgumentAST] expressionList)
     $)$
@@ -41,7 +41,7 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class @functionCallExpressionAST : @semanticExpressionAST {
-  private let @lString mFunctionName
+  private let @LocatedString mFunctionName
   private let [@actualOutputArgumentAST] mExpressionList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -56,7 +56,7 @@ final class @functionCallExpressionAST : @semanticExpressionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
+  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
                                            ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                            ?inferenceType: let @unifiedTypeMapEntry _inType,
                                            let @analysisContext inAnalysisContext,

@@ -25,7 +25,7 @@ syntax extension galgas4Syntax {
 
   rule <declaration> (?!@galgasDeclarationAST ioDeclarations) {
     $func$
-    <simple_type_definition> (!?ioDeclarations, ?var @lString typeName)
+    <simple_type_definition> (!?ioDeclarations, ?var @LocatedString typeName)
     $.$
     repeat
     while
@@ -33,7 +33,7 @@ syntax extension galgas4Syntax {
       typeName = makeEmbeddedTypeLName (!outer: typeName, !inner: t)
       $.$
     end
-    $identifier$ (?let @lString getterName) indexing (extensionGetterDefinition)
+    $identifier$ (?let @LocatedString getterName) indexing (extensionGetterDefinition)
     <formal_input_parameter_list> (!?ioDeclarations, ?let formalInputParameterList)
     $->$
     <type_definition> (!?ioDeclarations, ?let returnedTypeName)
@@ -54,7 +54,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <method_declaration> (let @lString inTypeName,
+  rule <method_declaration> (let @LocatedString inTypeName,
                              ?!@galgasDeclarationAST ioDeclarations) {
     $func$
     var typeName = inTypeName
@@ -64,7 +64,7 @@ syntax extension galgas4Syntax {
       typeName = makeEmbeddedTypeLName (!outer: typeName, !inner: t)
       $.$
     end
-    $identifier$ (?let @lString getterName) indexing (extensionGetterDefinition)
+    $identifier$ (?let @LocatedString getterName) indexing (extensionGetterDefinition)
     <formal_input_parameter_list> (!?ioDeclarations, ?let formalInputParameterList)
     $->$
     <type_definition> (!?ioDeclarations, ?let returnedTypeName)
@@ -92,10 +92,10 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class @extensionGetterAST : @semanticDeclarationAST {
-  private let @lString mTypeName
-  private let @lString mExtensionGetterName
+  private let @LocatedString mTypeName
+  private let @LocatedString mExtensionGetterName
   private let [@formalInputParameterAST] mExtensionGetterFormalInputParameterList
-  private let @lString mExtensionGetterReturnedTypeName
+  private let @LocatedString mExtensionGetterReturnedTypeName
   private let [@semanticInstructionAST] mExtensionGetterInstructionList
   private let @Location mEndOfReaderLocation
 
@@ -115,7 +115,7 @@ final class @extensionGetterAST : @semanticDeclarationAST {
         ?!@extensionGetterMapForBuildingContext ioExtensionGetterMapForBuildingContext,
         ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
         ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lString ("extension func @" + self.mTypeName + " " + self.mExtensionGetterName, self.mExtensionGetterName.location)
+    let key = @LocatedString ("extension func @" + self.mTypeName + " " + self.mExtensionGetterName, self.mExtensionGetterName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
     !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: @("@" + self.mTypeName, self.mTypeName.location))
   //---
@@ -156,7 +156,7 @@ final class @extensionGetterAST : @semanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 override proc @extensionGetterAST.semanticAnalysis (
-  ?![@lString] _ioUsefulnessRootEntities,
+  ?![@LocatedString] _ioUsefulnessRootEntities,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   let @String _inProductDirectory,
   let @semanticContext inSemanticContext,

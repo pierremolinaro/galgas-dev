@@ -93,21 +93,21 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 struct @associatedValue {
-  public let @lString typeName
-  public let @lString valueName
+  public let @LocatedString typeName
+  public let @LocatedString valueName
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct @enumConstant {
-  public let @lString name
+  public let @LocatedString name
   public let [@associatedValue] associatedValueTypeList
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class @enumDeclarationAST : @semanticDeclarationAST {
-  private let @lString enumTypeName
+  private let @LocatedString enumTypeName
   private let [@enumConstant] mConstantList
   private let @structComparison comparison #initArgLabel
 
@@ -153,7 +153,7 @@ final class @enumDeclarationAST : @semanticDeclarationAST {
   override proc addAssociatedElement (?!@galgasDeclarationAST ioDeclarations) {
     for constant in self.mConstantList do
       if constant.associatedValueTypeList.count > 0 then
-        let associatedTypeName = @lString (
+        let associatedTypeName = @LocatedString (
           makeEmbeddedTypeName (!outer: self.enumTypeName, !inner: constant.name),
           constant.name
         )
@@ -196,14 +196,14 @@ final class @enumDeclarationAST : @semanticDeclarationAST {
         ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
         ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
         ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList ) {
-    let key = @lString ("@" + self.enumTypeName, self.enumTypeName.location)
+    let key = @LocatedString ("@" + self.enumTypeName, self.enumTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   //--- There is a circular reference if all constants names current type in associated values
     var circularReference = true
     for constant in self.mConstantList while circularReference do
       var namesCurrentType = false
       for associatedValue in constant.associatedValueTypeList while not namesCurrentType do
-        let propertyKey = @lString ("@" + associatedValue.typeName, associatedValue.typeName)
+        let propertyKey = @LocatedString ("@" + associatedValue.typeName, associatedValue.typeName)
         if propertyKey.string == key.string then
           namesCurrentType = true
         end
@@ -216,7 +216,7 @@ final class @enumDeclarationAST : @semanticDeclarationAST {
     if circularReference then
       for constant in self.mConstantList do
         for associatedValue in constant.associatedValueTypeList do
-          let propertyKey = @lString ("@" + associatedValue.typeName, associatedValue.typeName)
+          let propertyKey = @LocatedString ("@" + associatedValue.typeName, associatedValue.typeName)
           if propertyKey.string != key.string then
             !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: propertyKey)
           end
@@ -332,7 +332,7 @@ final class @enumDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@LocatedString] ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                   @String _inProductDirectory,
                                   @semanticContext _inSemanticContext,

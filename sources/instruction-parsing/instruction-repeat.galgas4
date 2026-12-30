@@ -108,7 +108,7 @@ override proc @repeatInstruction.transformInstructionForGrammarAnalysis
 //--------------------------------------------------------------------------------------------------
 
 override proc @repeatInstruction.analyzeSyntaxInstruction
-  (let @lString inUsefulnessCallerEntityName,
+  (let @LocatedString inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   let @analysisContext inAnalysisContext,
                                 ?!@unifiedTypeMap ioTypeMap,

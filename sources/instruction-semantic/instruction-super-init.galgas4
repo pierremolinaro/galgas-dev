@@ -56,7 +56,7 @@ final class @superInitInstructionAST : @semanticInstructionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticInstruction  (
-                        let @lString inUsefulnessCallerEntityName,
+                        let @LocatedString inUsefulnessCallerEntityName,
                         ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                         let @analysisContext inAnalysisContext,
                         ?!@unifiedTypeMap ioTypeMap,
@@ -71,7 +71,7 @@ final class @superInitInstructionAST : @semanticInstructionAST {
         let superTypeDefinition = superType.definition
       //--- Check super initializer is defined
         let superClassInitializerMap = superTypeDefinition.initializerMap
-        let signature = @lString (self.mActualParameterList.initializerSignature, self.mInstructionLocation)
+        let signature = @LocatedString (self.mActualParameterList.initializerSignature, self.mInstructionLocation)
         superClassInitializerMap.searchKey (signature, ?let formalSignature, ?hasCompilerArgument: *)
       //--- Mark all super properties are defined
         for superProperty in superTypeDefinition.allTypedPropertyList do

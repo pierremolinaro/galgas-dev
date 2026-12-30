@@ -4,7 +4,7 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-private let @lString u8_type_name = "U8".nowhere
+private let @LocatedString u8_type_name = "U8".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
@@ -35,7 +35,7 @@ final class @U8TypeDeclarationAST : @semanticDeclarationAST {
     ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
     ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
     ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lString ("@" + u8_type_name.string, .nowhere)
+    let key = @LocatedString ("@" + u8_type_name.string, .nowhere)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
@@ -237,7 +237,7 @@ final class @U8TypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@LocatedString] ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                   let @String _inProductDirectory,
                                   let @semanticContext _inSemanticContext,

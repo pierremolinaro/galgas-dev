@@ -28,7 +28,7 @@ struct @syntaxExtensions {
   //·····························································································
 
   mutating proc insertKey (let @String inKey,
-                    let @lString inSyntaxComponentName,
+                    let @LocatedString inSyntaxComponentName,
                     let [@nonterminalDeclarationAST] inNonterminalDeclarationList,
                     let [@syntaxRuleAST] inRuleList) {
     var array = self.dictionary [inKey, !default: []]
@@ -52,7 +52,7 @@ abstract class @semanticExpressionAST {
 
   abstract proc enterExpressionInSemanticContext (?!@unifiedTypeMap ioTypeMap)
 
-  abstract proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
+  abstract proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
                                            ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                            ?inferenceType: let @unifiedTypeMapEntry inType,
                                            let @analysisContext inAnalysisContext,
@@ -104,10 +104,10 @@ func @formalArgumentPassingModeAST.formalArgumentMessage () -> @String {
 //--------------------------------------------------------------------------------------------------
 
 struct @formalParameterAST {
-  public let @lString mFormalSelector
+  public let @LocatedString mFormalSelector
   public let @formalArgumentPassingModeAST mFormalArgumentPassingMode
-  public let @lString mFormalArgumentTypeName
-  public let @lString mFormalArgumentName
+  public let @LocatedString mFormalArgumentTypeName
+  public let @LocatedString mFormalArgumentName
   public let @Bool mIsUnused
 }
 
@@ -138,9 +138,9 @@ func [@formalParameterAST].keyRepresentation () -> @String {
 //--------------------------------------------------------------------------------------------------
 
 struct @formalInputParameterAST {
-  public let @lString mFormalSelector
-  public let @lString mFormalArgumentTypeName
-  public let @lString mFormalArgumentName
+  public let @LocatedString mFormalSelector
+  public let @LocatedString mFormalArgumentTypeName
+  public let @LocatedString mFormalArgumentName
   public let @Bool mIsUnused
   public let @Bool mIsConstant
 }
@@ -176,27 +176,27 @@ final class @inputParameterAnonymousVariable : @abstractInputParameter {
 //--------------------------------------------------------------------------------------------------
 
 final class @inputParameterVariable : @abstractInputParameter {
-  public let @lString mActualParameterName
+  public let @LocatedString mActualParameterName
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class @inputParameterDeclaredVariable : @abstractInputParameter {
-  public let @lString mActualParameterTypeName
-  public let @lString mActualParameterName
+  public let @LocatedString mActualParameterTypeName
+  public let @LocatedString mActualParameterName
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class @inputParameterDeclaredConstant : @abstractInputParameter {
-  public let @lString mActualParameterTypeName
-  public let @lString mActualParameterName
+  public let @LocatedString mActualParameterTypeName
+  public let @LocatedString mActualParameterName
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct @actualInputParameterAST {
-  public let @lString mActualSelector
+  public let @LocatedString mActualSelector
   public let @abstractInputParameter mInputParameter
 }
 
@@ -205,7 +205,7 @@ struct @actualInputParameterAST {
 abstract class @syntaxInstructionAST {
   public let @Location mInstructionLocation
 
-  abstract proc analyzeSyntaxInstruction (let @lString inUsefulnessCallerEntityName,
+  abstract proc analyzeSyntaxInstruction (let @LocatedString inUsefulnessCallerEntityName,
                                           ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                           let @analysisContext inAnalysisContext,
                                           ?!@unifiedTypeMap ioTypeMap,
@@ -232,7 +232,7 @@ abstract class @semanticInstructionAST : @syntaxInstructionAST {
 
   abstract proc enterInstructionInSemanticContext (?!@unifiedTypeMap ioTypeMap)
 
-  abstract proc analyzeSemanticInstruction (let @lString inUsefulnessCallerEntityName,
+  abstract proc analyzeSemanticInstruction (let @LocatedString inUsefulnessCallerEntityName,
                                             ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                             let @analysisContext inAnalysisContext,
                                             ?!@unifiedTypeMap ioTypeMap,
@@ -247,7 +247,7 @@ abstract class @semanticInstructionAST : @syntaxInstructionAST {
 //--------------------------------------------------------------------------------------------------
 
 struct @nonTerminalLabelAST {
-  public let @lString mLabelName
+  public let @LocatedString mLabelName
   public let [@formalParameterAST] mFormalArgumentList
   public let @Location mEndOfArgumentLocation
 }
@@ -255,14 +255,14 @@ struct @nonTerminalLabelAST {
 //--------------------------------------------------------------------------------------------------
 
 struct @nonterminalDeclarationAST {
-  public let @lString mNonterminalName
+  public let @LocatedString mNonterminalName
   public let [@nonTerminalLabelAST] mLabels
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct @syntaxRuleLabelAST {
-  public let @lString mLabelName
+  public let @LocatedString mLabelName
   public let [@formalParameterAST] mFormalArguments
   public let @Location mEndOfArgumentLocation
   public let [@syntaxInstructionAST] mSyntaxInstructionList
@@ -272,7 +272,7 @@ struct @syntaxRuleLabelAST {
 //--------------------------------------------------------------------------------------------------
 
 struct @syntaxRuleAST {
-  public let @lString mNonterminalName
+  public let @LocatedString mNonterminalName
   public let [@syntaxRuleLabelAST] mLabelList
 }
 
@@ -290,8 +290,8 @@ struct @SyntaxInstructionListAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @galgas3SyntaxComponentAST : @semanticDeclarationAST {
-  public let @lString mSyntaxComponentName
-  public let @lString mLexiqueName
+  public let @LocatedString mSyntaxComponentName
+  public let @LocatedString mLexiqueName
   public let [@nonterminalDeclarationAST] mNonterminalDeclarationList
   public let [@syntaxRuleAST] mRuleList
   public let @Bool mHasTranslateFeature
@@ -306,7 +306,7 @@ final class @galgas3SyntaxComponentAST : @semanticDeclarationAST {
     ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
     ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
     ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList ) {
-    let key = @lString ("syntax " + self.mSyntaxComponentName, self.mSyntaxComponentName.location)
+    let key = @LocatedString ("syntax " + self.mSyntaxComponentName, self.mSyntaxComponentName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
     !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: @("lexique " + self.mLexiqueName, self.mLexiqueName.location))
     for aRule in self.mRuleList do
@@ -328,8 +328,8 @@ final class @galgas3SyntaxComponentAST : @semanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 struct @syntaxComponentAST {
-  public let @lString mSyntaxComponentName
-  public let @lString mImportedLexiqueFilePath
+  public let @LocatedString mSyntaxComponentName
+  public let @LocatedString mImportedLexiqueFilePath
   public let [@nonterminalDeclarationAST] mNonterminalDeclarationList
   public let [@syntaxRuleAST] mRuleList
   public let @Bool mHasTranslateFeature
@@ -338,7 +338,7 @@ struct @syntaxComponentAST {
 //--------------------------------------------------------------------------------------------------
 
 struct @galgas3SyntaxExtensionAST {
-  public let @lString mSyntaxComponentName
+  public let @LocatedString mSyntaxComponentName
   public let [@nonterminalDeclarationAST] mNonterminalDeclarationList
   public let [@syntaxRuleAST] mRuleList
 }
@@ -362,8 +362,8 @@ struct @galgasDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  mutating proc getOptionalTypeName (!@lString outOptionalTypeName,
-                                     ?forTypeNamed: @lString inTypeName,
+  mutating proc getOptionalTypeName (!@LocatedString outOptionalTypeName,
+                                     ?forTypeNamed: @LocatedString inTypeName,
                                      ?isPredefined: let @Bool inPredefined) {
     outOptionalTypeName = makeOptionalTypeLName (!forTypeNamed: inTypeName)
     if not self.implicitTypeDeclarationSet.contains (outOptionalTypeName.string) then

@@ -25,7 +25,7 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <lexical_instruction> (?![@lexicalInstructionAST] ioInstructionList) {
-    $identifier$ (?let @lString actionName)
+    $identifier$ (?let @LocatedString actionName)
     var [@abstractLexicalRoutineActualArgumentAST] actualArgumentList = @()
     $($
     repeat
@@ -37,15 +37,15 @@ syntax extension galgas4Syntax {
     while
       $!?$
       let passingModeLocation = @Location.here
-      $identifier$ (?let @lString attributeName)
+      $identifier$ (?let @LocatedString attributeName)
       actualArgumentList ++= @lexicalAttributeInputOutputArgumentAST (passingModeLocation, attributeName)
     end
-    var [@lString] errorMessageList = @()
+    var [@LocatedString] errorMessageList = @()
     select
     or
       $error$
       repeat
-        $identifier$ (?let @lString errorMessageName)
+        $identifier$ (?let @LocatedString errorMessageName)
         errorMessageList ++= errorMessageName
       while
         $,$
@@ -94,7 +94,7 @@ abstract class @abstractLexicalRoutineActualArgumentAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @lexicalAttributeInputOutputArgumentAST : @abstractLexicalRoutineActualArgumentAST {
-  private let @lString mAttributeName
+  private let @LocatedString mAttributeName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -177,9 +177,9 @@ final class @lexicalFormalInputArgumentAST : @abstractLexicalRoutineActualArgume
 //--------------------------------------------------------------------------------------------------
 
 final class @lexicalRoutineCallInstructionAST : @lexicalInstructionAST {
-  private let @lString mRoutineName
+  private let @LocatedString mRoutineName
   private let [@abstractLexicalRoutineActualArgumentAST] mActualArgumentList
-  private let [@lString] mErrorMessageList
+  private let [@LocatedString] mErrorMessageList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

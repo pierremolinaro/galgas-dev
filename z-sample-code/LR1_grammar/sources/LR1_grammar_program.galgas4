@@ -1,6 +1,6 @@
 //case . "LR1_grammar"
 //#errorMessage "an '.LR1_grammar' source file"
-//?sourceFilePath:@lString inSourceFile {
+//?sourceFilePath:@LocatedString inSourceFile {
 //  grammar LR1_grammar_grammar () in inSourceFile
 //}
 

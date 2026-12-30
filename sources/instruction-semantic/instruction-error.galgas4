@@ -31,7 +31,7 @@ enum @fixitElementAST {
 final class @errorInstructionAST : @semanticInstructionAST {
   private let @semanticExpressionAST mLocationExpression
   private let @semanticExpressionAST mMessageExpression
-  private let [@lString] mBuiltVariableList
+  private let [@LocatedString] mBuiltVariableList
   private let [@fixitElementAST] mFixitListAST
 }
 
@@ -90,7 +90,7 @@ syntax extension galgas4Syntax {
     <expression> (!?ioDeclarations, ?let @semanticExpressionAST mReceiverExpression)
     $:$
     <expression> (!?ioDeclarations, ?let @semanticExpressionAST mErrorExpression)
-    var builtVariableList = [@lString] ()
+    var builtVariableList = [@LocatedString] ()
     select
     or
       $spoil$
@@ -154,7 +154,7 @@ enum @fixitElementForGeneration {
 
 //--------------------------------------------------------------------------------------------------
 
-proc analyzeErrorOrWarningInstruction (let @lString inUsefulnessCallerEntityName,
+proc analyzeErrorOrWarningInstruction (let @LocatedString inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   let @analysisContext inAnalysisContext,
   ?!@unifiedTypeMap ioTypeMap,
@@ -215,7 +215,7 @@ proc analyzeErrorOrWarningInstruction (let @lString inUsefulnessCallerEntityName
        && (expression.mResultType != inAnalysisContext.predefinedTypes.mStringSetType)
        && (expression.mResultType != inAnalysisContext.predefinedTypes.mStringType) then
         error errorLocation : "expression type is @" + expression.mResultType.definition.typeName.string
-         + ", it should be an @String, @StringSet, [@String] or [@lString]"
+         + ", it should be an @String, @StringSet, [@String] or [@LocatedString]"
         
       end
       outFixitListForGeneration ++= .fixItReplace (!exp:expression)
@@ -234,7 +234,7 @@ proc analyzeErrorOrWarningInstruction (let @lString inUsefulnessCallerEntityName
        && (expression.mResultType != inAnalysisContext.predefinedTypes.mStringSetType)
        && (expression.mResultType != inAnalysisContext.predefinedTypes.mStringType) then
         error errorLocation : "expression type is @" + expression.mResultType.definition.typeName.string
-         + ", it should be an @String, @StringSet, [@String] or [@lString]"
+         + ", it should be an @String, @StringSet, [@String] or [@LocatedString]"
         
       end
       outFixitListForGeneration ++= .fixItInsertBefore (!exp:expression)
@@ -253,7 +253,7 @@ proc analyzeErrorOrWarningInstruction (let @lString inUsefulnessCallerEntityName
        && (expression.mResultType != inAnalysisContext.predefinedTypes.mStringSetType)
        && (expression.mResultType != inAnalysisContext.predefinedTypes.mStringType) then
         error errorLocation : "expression type is @" + expression.mResultType.definition.typeName.string
-         + ", it should be an @String, @StringSet, [@String] or [@lString]"
+         + ", it should be an @String, @StringSet, [@String] or [@LocatedString]"
         
       end
       outFixitListForGeneration ++= .fixItInsertAfter (!exp:expression)
@@ -271,7 +271,7 @@ proc analyzeErrorOrWarningInstruction (let @lString inUsefulnessCallerEntityName
 //·································································································
 
 override proc @errorInstructionAST.analyzeSemanticInstruction (
-                        let @lString inUsefulnessCallerEntityName,
+                        let @LocatedString inUsefulnessCallerEntityName,
                         ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                         let @analysisContext inAnalysisContext,
                         ?!@unifiedTypeMap ioTypeMap,

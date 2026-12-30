@@ -34,8 +34,8 @@ void routine_emitClassGraphFile_3F__3F_ (const class GGS_String constinArgument0
 //   Routine grammarAnalysisAndGeneration??????????!!!
 //--------------------------------------------------------------------------------------------------
 
-void routine_grammarAnalysisAndGeneration_3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__21__21__21_ (const class GGS_lString constinArgument0,
-                                                                                               const class GGS_lString constinArgument1,
+void routine_grammarAnalysisAndGeneration_3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__21__21__21_ (const class GGS_LocatedString constinArgument0,
+                                                                                               const class GGS_LocatedString constinArgument1,
                                                                                                const class GGS_U_33__32_ constinArgument2,
                                                                                                const class GGS_String constinArgument3,
                                                                                                const class GGS_terminalSymbolsMapForGrammarAnalysis constinArgument4,
@@ -54,7 +54,7 @@ void routine_grammarAnalysisAndGeneration_3F__3F__3F__3F__3F__3F__3F__3F__3F__3F
 //   Routine analyzeTemplateInstructionListWithoutBranch?&?&?localConstantList?&!
 //--------------------------------------------------------------------------------------------------
 
-void routine_analyzeTemplateInstructionListWithoutBranch_3F__26__3F__26__3F_localConstantList_3F__26__21_ (const class GGS_lString constinArgument0,
+void routine_analyzeTemplateInstructionListWithoutBranch_3F__26__3F__26__3F_localConstantList_3F__26__21_ (const class GGS_LocatedString constinArgument0,
                                                                                                            class GGS_usefulEntitiesGraph & ioArgument1,
                                                                                                            const class GGS_analysisContext constinArgument2,
                                                                                                            class GGS_unifiedTypeMap & ioArgument3,
@@ -284,7 +284,7 @@ class GGS_String function_grammarZone_33_HeaderGalgas_33_ (const class GGS_Strin
                                                            const class GGS_String & constinArgument3,
                                                            const class GGS_Bool & constinArgument4,
                                                            const class GGS_String & constinArgument5,
-                                                           const class GGS__5B_lString_5D_ & constinArgument6,
+                                                           const class GGS__5B_LocatedString_5D_ & constinArgument6,
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) ;
 
@@ -360,14 +360,14 @@ class GGS_String function_clean_5F_x_38__36_linux_33__32__5F_on_5F_mac (Compiler
 //   Routine analyzeConstructorInvocation?&??&&???!!!!!
 //--------------------------------------------------------------------------------------------------
 
-void routine_analyzeConstructorInvocation_3F__26__3F__3F__26__26__3F__3F__3F__21__21__21__21__21_ (const class GGS_lString constinArgument0,
+void routine_analyzeConstructorInvocation_3F__26__3F__3F__26__26__3F__3F__3F__21__21__21__21__21_ (const class GGS_LocatedString constinArgument0,
                                                                                                    class GGS_usefulEntitiesGraph & ioArgument1,
                                                                                                    const class GGS_unifiedTypeMapEntry constinArgument2,
                                                                                                    const class GGS_analysisContext constinArgument3,
                                                                                                    class GGS_unifiedTypeMap & ioArgument4,
                                                                                                    class GGS_localVarManager & ioArgument5,
-                                                                                                   const class GGS_lString constinArgument6,
-                                                                                                   const class GGS_lString constinArgument7,
+                                                                                                   const class GGS_LocatedString constinArgument6,
+                                                                                                   const class GGS_LocatedString constinArgument7,
                                                                                                    const class GGS__5B_actualOutputArgumentAST_5D_ constinArgument8,
                                                                                                    class GGS_unifiedTypeMapEntry & outArgument9,
                                                                                                    class GGS_unifiedTypeMapEntry & outArgument10,

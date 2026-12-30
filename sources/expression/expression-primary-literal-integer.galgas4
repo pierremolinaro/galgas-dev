@@ -23,7 +23,7 @@ syntax extension galgas4Syntax {
 
   rule <primary> (?!@galgasDeclarationAST _ioDeclarations,
                  !@semanticExpressionAST outExpression ) {
-    $literalInt$ (?let @lBigInt literalInt)
+    $literalInt$ (?let @LocatedBigInt literalInt)
     outExpression = @literalBigIntExpressionAST (literalInt)
   }
 
@@ -36,7 +36,7 @@ syntax extension galgas4Syntax {
 //································································································
 
 final class @literalBigIntExpressionAST : @semanticExpressionAST {
-  private let @lBigInt mValue
+  private let @LocatedBigInt mValue
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -45,7 +45,7 @@ final class @literalBigIntExpressionAST : @semanticExpressionAST {
 
 //································································································
 
-  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @lString _inUsefulnessCallerEntityName,
+  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @LocatedString _inUsefulnessCallerEntityName,
                                            ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
                                            ?inferenceType: let @unifiedTypeMapEntry _inType,
                                            let @analysisContext inAnalysisContext,

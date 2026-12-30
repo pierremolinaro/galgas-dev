@@ -28,10 +28,10 @@ syntax extension galgas4Syntax {
                      !@semanticExpressionAST outExpressionAST)
 
   rule <type_definition> (?!@galgasDeclarationAST ioDeclarations,
-                          !@lString outTypeName)
+                          !@LocatedString outTypeName)
 
   rule <simple_type_definition> (?!@galgasDeclarationAST _ioDeclarations,
-                                 !@lString outTypeName)
+                                 !@LocatedString outTypeName)
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   //          F O R M A L    P A R A M E T E R    L I S T
@@ -44,7 +44,7 @@ syntax extension galgas4Syntax {
     select
     or
       repeat
-        let @lString selector
+        let @LocatedString selector
         let @formalArgumentPassingModeAST formalParameterPassingMode
         select
           $?selector:$ (?selector)
@@ -96,7 +96,7 @@ syntax extension galgas4Syntax {
           formalParameterPassingMode = .argumentConstantIn
         end
         <type_definition> (!?ioDeclarations, ?let formalParameterTypeName)
-        $identifier$ (?let @lString formalParameterName)
+        $identifier$ (?let @LocatedString formalParameterName)
         let isUnused = formalParameterName.string.hasPrefix ("_")
         outFormalParameterList ++= @(
           selector,
@@ -137,7 +137,7 @@ syntax extension galgas4Syntax {
 
   rule <actual_parameter> (?!@galgasDeclarationAST ioDeclarations,
                           ?![@actualParameterAST] ioActualParameterList ) {
-    let @lString selector
+    let @LocatedString selector
     select
       $?selector:$ (?selector)
     or
@@ -192,7 +192,7 @@ syntax extension galgas4Syntax {
       )
     or // input parameter, new variable
       $var$
-      let @lString declarationTypeName
+      let @LocatedString declarationTypeName
       select
         declarationTypeName = "".nowhere
       or
@@ -218,7 +218,7 @@ syntax extension galgas4Syntax {
       )
     or // input parameter, new constant
       $let$
-      let @lString declarationTypeName
+      let @LocatedString declarationTypeName
       select
         declarationTypeName = "".nowhere
       or
@@ -243,7 +243,7 @@ syntax extension galgas4Syntax {
 
   rule <actual_parameter> (?!@galgasDeclarationAST ioDeclarations,
                           ?![@actualParameterAST] ioActualParameterList ) {
-    let @lString selector
+    let @LocatedString selector
     select
       $!?selector:$ (?selector)
     or
@@ -252,7 +252,7 @@ syntax extension galgas4Syntax {
     end
     select
       $identifier$ (?let outputInputActualParameterName)
-      var structAttributeList = [@lString] ()
+      var structAttributeList = [@LocatedString] ()
       repeat
       while
         $.$
@@ -280,7 +280,7 @@ syntax extension galgas4Syntax {
 
   rule <actual_parameter> (?!@galgasDeclarationAST ioDeclarations,
                           ?![@actualParameterAST] ioActualParameterList ) {
-    let @lString selector
+    let @LocatedString selector
     select
       $!selector:$ (?selector)
 //    or §
@@ -309,7 +309,7 @@ syntax extension galgas4Syntax {
     select
     or
       repeat
-        let @lString selector
+        let @LocatedString selector
         select
           $?selector:$ (?selector)
         or
@@ -329,7 +329,7 @@ syntax extension galgas4Syntax {
           isConstant = true
         end
         <type_definition> (!?ioDeclarations, ?let formalParameterTypeName)
-        $identifier$ (?let @lString formalParameterName)
+        $identifier$ (?let @LocatedString formalParameterName)
         let isUnused = formalParameterName.string.hasPrefix ("_")
         outFormalInputParameterList ++= @(
           selector,
@@ -347,13 +347,13 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <poisoned_var_list> (![@lString] outPoisonedVarNameList ) {
+  rule <poisoned_var_list> (![@LocatedString] outPoisonedVarNameList ) {
     outPoisonedVarNameList = @()
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <poisoned_var_list> (![@lString] outPoisonedVarNameList ) {
+  rule <poisoned_var_list> (![@LocatedString] outPoisonedVarNameList ) {
     outPoisonedVarNameList = @()
     $spoil$
     $($

@@ -4,7 +4,7 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-proc compileSemanticDeclarationsGalgas (?![@lString] ioUsefulnessRootEntities,
+proc compileSemanticDeclarationsGalgas (?![@LocatedString] ioUsefulnessRootEntities,
                             ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                             let @String inProductDirectory,
                             let @galgasDeclarationAST inSemanticDeclarations,

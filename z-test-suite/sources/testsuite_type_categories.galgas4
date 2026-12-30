@@ -9,7 +9,7 @@ proc testsuite_type_categories() {
   !?aList.append (3)
   !?aList.append (4)
   print ("Sum 1 + 2 + 3 + 4 = ") ; println (aList.sum.description)
-  print ("Hello !") ; println (@lString ("Hello", .here).op.description)
+  print ("Hello !") ; println (@LocatedString ("Hello", .here).op.description)
   let @U64 v
   let cst = 7
   cst.u64.square (?v)
@@ -18,9 +18,9 @@ proc testsuite_type_categories() {
   aList.sum (?u)
   println (u.description)
   let @String s
-  let strcst = @lString ("Hello", .here) ; strcst.op (?s)
+  let strcst = @LocatedString ("Hello", .here) ; strcst.op (?s)
   println (s.description)
-  var ls = @lString ("Hello", .here)
+  var ls = @LocatedString ("Hello", .here)
   !?ls.appendInt (3)
   println (ls.description)
   !?aList.appendSquare (9)
@@ -41,7 +41,7 @@ func [@U32].sum() -> @U32 {
   end
 }
 
-func @lString.op() -> @String {
+func @LocatedString.op() -> @String {
   result = self.string + " !"
 }
 
@@ -57,12 +57,12 @@ proc [@U32].sum (!@U32 outResult) {
   end
 }
 
-proc @lString.op (!@String outResult) {
+proc @LocatedString.op (!@String outResult) {
   outResult = self.string + " !"
 }
 
 //----------- Extension setters
-mutating proc @lString.appendInt (@U32 inValue) {
+mutating proc @LocatedString.appendInt (@U32 inValue) {
   self.string += inValue.string
 }
 

@@ -24,7 +24,7 @@
 
 class GGS_Location ;
 class GGS_String ;
-class GGS_lString ;
+class GGS_LocatedString ;
 
 //--------------------------------------------------------------------------------------------------
 //                 Compiler class
@@ -146,19 +146,19 @@ class Compiler : public SharedObject {
                                   COMMA_LOCATION_ARGS) ;
 
 //--- Emit an error message with an error message that contains %K espace sequence
-  public: void semanticErrorWith_K_message (const GGS_lString & inKey,
+  public: void semanticErrorWith_K_message (const GGS_LocatedString & inKey,
                                             GenericUniqueArray <String> & ioNearestKeyArray,
                                             const char * in_K_ErrorMessage
                                             COMMA_LOCATION_ARGS) ;
 
 //--- Emit an error message with an error message that contains %K and %L espace sequences
-  public: void semanticErrorWith_K_L_message (const GGS_lString & inKey,
+  public: void semanticErrorWith_K_L_message (const GGS_LocatedString & inKey,
                                               const char * in_K_L_ErrorMessage,
                                               const GGS_Location & inExistingKeyLocation
                                               COMMA_LOCATION_ARGS) ;
 
 //--- Emit an warning message with an error message that contains %K and %L espace sequences
-  public: void semanticWarningWith_K_L_message (const GGS_lString & inKey,
+  public: void semanticWarningWith_K_L_message (const GGS_LocatedString & inKey,
                                                 const char * in_K_L_ErrorMessage,
                                                 const GGS_Location & inExistingKeyLocation
                                                 COMMA_LOCATION_ARGS) ;

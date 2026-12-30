@@ -52,7 +52,7 @@ final class @templateStringInstructionAcquireColumnAST : @templateStringAbstract
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc templateInstructionAnalysis (let @lString _inUsefulnessCallerEntityName,
+  override proc templateInstructionAnalysis (let @LocatedString _inUsefulnessCallerEntityName,
                                              ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
                                              let @analysisContext _inAnalysisContext,
                                              ?!@unifiedTypeMap _ioTypeMap,

@@ -25,7 +25,7 @@ syntax extension galgas4Syntax {
 
   rule <declaration> (?!@galgasDeclarationAST ioDeclarations) {
     $map$
-    $@type$ (?let @lString mapTypeName) indexing (mapDefinition, structDefinition ".element")
+    $@type$ (?let @LocatedString mapTypeName) indexing (mapDefinition, structDefinition ".element")
     let @Bool isEquatable
     select
       isEquatable = false
@@ -86,9 +86,9 @@ syntax extension galgas4Syntax {
 
   rule <search_method_declaration> (?![@mapAccessorAST] ioMapSearchMethodListAST) {
     $#searchMethod$
-    $identifier$ (?let @lString methodName)
+    $identifier$ (?let @LocatedString methodName)
     $#errorMessage$
-    $literal-string$ (?let @lString errorMessage)
+    $literal-string$ (?let @LocatedString errorMessage)
     ioMapSearchMethodListAST ++= @(methodName, errorMessage)
   }
 
@@ -96,9 +96,9 @@ syntax extension galgas4Syntax {
 
   rule <search_subcript_declaration> (?![@mapAccessorAST] ioMapSearchSubcriptListAST) {
     $#searchSubscript$
-    $identifier$ (?let @lString methodName)
+    $identifier$ (?let @LocatedString methodName)
     $#errorMessage$
-    $literal-string$ (?let @lString errorMessage)
+    $literal-string$ (?let @LocatedString errorMessage)
     ioMapSearchSubcriptListAST ++= @(methodName, errorMessage)
   }
 
@@ -106,9 +106,9 @@ syntax extension galgas4Syntax {
 
   rule <remove_setter_declaration> (?![@mapAccessorAST] ioMapRemoveMethodListAST) {
     $#removeSetter$
-    $identifier$ (?let @lString mMethodName)
+    $identifier$ (?let @LocatedString mMethodName)
     $#errorMessage$
-    $literal-string$ (?let @lString mErrorMessage)
+    $literal-string$ (?let @LocatedString mErrorMessage)
     ioMapRemoveMethodListAST ++= @(mMethodName, mErrorMessage)
   }
 
@@ -116,9 +116,9 @@ syntax extension galgas4Syntax {
 
   rule <replace_setter_declaration> (?![@mapAccessorAST] ioMapReplaceMethodListAST) {
     $#replaceSetter$
-    $identifier$ (?let @lString mMethodName)
+    $identifier$ (?let @LocatedString mMethodName)
     $#errorMessage$
-    $literal-string$ (?let @lString mErrorMessage)
+    $literal-string$ (?let @LocatedString mErrorMessage)
     ioMapReplaceMethodListAST ++= @(mMethodName, mErrorMessage)
   }
 
@@ -133,12 +133,12 @@ syntax extension galgas4Syntax {
 
   rule <map_insert_setter_declaration> (?![@insertSetterAST] ioMapMethodList) {
     $#insertSetter$
-    $identifier$ (?let @lString mMethodName)
+    $identifier$ (?let @LocatedString mMethodName)
     $#errorMessage$
-    $literal-string$ (?let @lString mErrorMessage)
-    let @lString mShadowErrorMessage
+    $literal-string$ (?let @LocatedString mErrorMessage)
+    let @LocatedString mShadowErrorMessage
     select
-      mShadowErrorMessage = @lString ("", @Location.here)
+      mShadowErrorMessage = @LocatedString ("", @Location.here)
     or
       $,$
       $literal-string$ (? mShadowErrorMessage)
@@ -158,16 +158,16 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 struct @insertSetterAST {
-  public let @lString mInsertMethodName
-  public let @lString mErrorMessage
-  public let @lString mShadowErrorMessage
+  public let @LocatedString mInsertMethodName
+  public let @LocatedString mErrorMessage
+  public let @LocatedString mShadowErrorMessage
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct @mapAccessorAST {
-  public let @lString mName
-  public let @lString mErrorMessage
+  public let @LocatedString mName
+  public let @LocatedString mErrorMessage
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -185,7 +185,7 @@ map @searchMethodMap {
 //--------------------------------------------------------------------------------------------------
 
 final class @mapDeclarationAST : @semanticDeclarationAST {
-  private let @lString mMapTypeName
+  private let @LocatedString mMapTypeName
   private let [@propertyInCollectionAST] mPropertyList
   private let [@insertSetterAST] mInsertSetterList
   private let [@mapAccessorAST] mSearchMethodList
@@ -223,7 +223,7 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
     var structAttributeList = [@propertyInCollectionAST] ()
     structAttributeList ++= @(
       !mutability: .constantProperty,
-      !typeName: "lString".nowhere,
+      !typeName: "LocatedString".nowhere,
       !name: "lkey".nowhere,
       .publicAccess,
       !hasSelector: false,
@@ -261,10 +261,10 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
                                          ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
                                          ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
                                          ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lString ("@" + self.mMapTypeName, self.mMapTypeName.location)
+    let key = @LocatedString ("@" + self.mMapTypeName, self.mMapTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
     for property in self.mPropertyList do
-      !?ioSemanticTypePrecedenceGraph.noteNode (@lString ("@" + property.typeName, property.typeName.location))
+      !?ioSemanticTypePrecedenceGraph.noteNode (@LocatedString ("@" + property.typeName, property.typeName.location))
     end
   }
 
@@ -283,7 +283,7 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
   //--- string type index
     !?ioTypeMap.makeEntryFromString ("String", ?let stringTypeIndex)
   //--- lstring type index
-    !?ioTypeMap.makeEntryFromString ("lString", ?let lstringTypeIndex)
+    !?ioTypeMap.makeEntryFromString ("LocatedString", ?let lstringTypeIndex)
   //--- Enumeration description
     var [@enumerationDescriptor] enumerationDescriptor = [@(lstringTypeIndex, "lkey")]
   //---
@@ -330,7 +330,7 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "keyList",
-      !returnedTypeName: "[lString]",
+      !returnedTypeName: "[LocatedString]",
       !hasCompilerArgument: false
     )
     enterBaseGetterWithArgument (
@@ -477,7 +477,7 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
     if self.mInsertOrReplaceDeclarationListAST.count >= 1 then
       let insertOrReplaceLocation = self.mInsertOrReplaceDeclarationListAST.first
       !?setterMap.insertOrReplace (
-        @lString ("insertOrReplace", insertOrReplaceLocation),
+        @LocatedString ("insertOrReplace", insertOrReplaceLocation),
         .definedAsMember,
         insertMethodFormalArgumentList,
         false,
@@ -486,7 +486,7 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
     end
   //--------- Enter "set...Attribute...forKey" setters, and 'with' accessor
     for property in self.mPropertyList do
-      let accessorName = @lString (
+      let accessorName = @LocatedString (
         "set" + property.name.string.capitalizingFirstCharacter + "ForKey",
         property.name.location
       )
@@ -605,7 +605,7 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@LocatedString] ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                   @String _inProductDirectory,
                                   @semanticContext _inSemanticContext,
@@ -728,7 +728,7 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
 
 //--------------------------------------------------------------------------------------------------
 
-proc check_K_escapeCharacters (let @lString inString) {  //--- Check escape sequences : only %K or %%
+proc check_K_escapeCharacters (let @LocatedString inString) {  //--- Check escape sequences : only %K or %%
   for components in inString.string.componentsSeparatedByString ("%%") do
     var [@String] explodedArray = components.componentsSeparatedByString ("%")
     !?explodedArray.removeFirst (?*)
@@ -745,7 +745,7 @@ proc check_K_escapeCharacters (let @lString inString) {  //--- Check escape sequ
 
 //--------------------------------------------------------------------------------------------------
 
-proc check_K_L_escapeCharacters (let @lString inString) {  //--- Check escape sequences : only %K, %L or %%
+proc check_K_L_escapeCharacters (let @LocatedString inString) {  //--- Check escape sequences : only %K, %L or %%
   for components in inString.string.componentsSeparatedByString ("%%") do
     var [@String] explodedArray = components.componentsSeparatedByString ("%")
     !?explodedArray.removeFirst (?*)
@@ -770,7 +770,7 @@ private let @StringSet kForbiddenKeysForMap = ["lkey", "description", "object"]
 
 final class @mapTypeForGeneration : @semanticTypeForGeneration {
   private let @unifiedTypeMapEntry mElementTypeEntry
-  private let @lString mMapTypeName
+  private let @LocatedString mMapTypeName
   private let [@typedProperty] mTypedAttributeList
   private let [@insertSetterAST] mInsertSetterList
   private let [@mapAccessorAST] mSearchMethodList
@@ -1125,10 +1125,10 @@ GGS_Location GGS_#(!type_identifier)#::getter_locationForKey (#(?^)#const GGS_St
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lString_5D_ GGS_#(!type_identifier)#::getter_keyList (LOCATION_ARGS) const {
-  GGS__5B_lString_5D_ result ;
+GGS__5B_LocatedString_5D_ GGS_#(!type_identifier)#::getter_keyList (LOCATION_ARGS) const {
+  GGS__5B_LocatedString_5D_ result ;
   if (isValid ()) {
-    result = GGS__5B_lString_5D_::init (THERE) ;
+    result = GGS__5B_LocatedString_5D_::init (THERE) ;
     mSharedRoot->populateKeyList (result) ;
   }
   return result ;
@@ -1169,7 +1169,7 @@ void GGS_#(!type_identifier)#::performInsert (const GGS_#(!element_type_identifi
       existingNode
       COMMA_THERE
     ) ;
-    const GGS_lString lkey = inElement.mProperty_lkey ;
+    const GGS_LocatedString lkey = inElement.mProperty_lkey ;
     if (existingNode.isNotNil ()) {
       const GGS_Location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
       inCompiler->semanticErrorWith_K_L_message (lkey, inInsertErrorMessage, lstring_existingKey_location COMMA_THERE) ;
@@ -1259,7 +1259,7 @@ GGS_#(!optional_element_type_identifier)# GGS_#(!type_identifier)#::readSubscrip
 #(for entry in search_subcript_list do
 )#//--------------------------------------------------------------------------------------------------
 
-GGS_#(!element_type_identifier)# GGS_#(!type_identifier)#::readSubscript__3F_#(!entry.mName.string.identifierRepresentation)# (#(?^)#const GGS_lString & inLKey,
+GGS_#(!element_type_identifier)# GGS_#(!type_identifier)#::readSubscript__3F_#(!entry.mName.string.identifierRepresentation)# (#(?^)#const GGS_LocatedString & inLKey,
     #(!^)#Compiler * inCompiler
     #(!^)#COMMA_LOCATION_ARGS) const {
   GGS_#(!element_type_identifier)# result ;
@@ -1284,7 +1284,7 @@ end
 for entry in insert_setter_list do
 )#//--------------------------------------------------------------------------------------------------
 
-void GGS_#(!type_identifier)#::setter_#(!entry.mInsertMethodName.string.identifierRepresentation)# (#(?^)#GGS_lString inLKey#(
+void GGS_#(!type_identifier)#::setter_#(!entry.mInsertMethodName.string.identifierRepresentation)# (#(?^)#GGS_LocatedString inLKey#(
 for property in property_list do (idx)
 )#,\n#(!^)#GGS_#(!property.typeEntry.identifierRepresentation)# inArgument#(!idx.string
 end
@@ -1307,7 +1307,7 @@ if entry.mShadowErrorMessage.string.count == 0 then
 for entry in search_method_list do
 )#//--------------------------------------------------------------------------------------------------
 
-void GGS_#(!type_identifier)#::method_#(!entry.mName.string.identifierRepresentation)# (#(?^)#GGS_lString inLKey#(
+void GGS_#(!type_identifier)#::method_#(!entry.mName.string.identifierRepresentation)# (#(?^)#GGS_LocatedString inLKey#(
   for property in property_list
     do (idx) )#,\n#(!^)#GGS_#(!property.typeEntry.identifierRepresentation)# & outArgument#(!idx.string
   end
@@ -1339,7 +1339,7 @@ end
 
 for entry in remove_setter_list do
   )#//--------------------------------------------------------------------------------------------------\n\n#(
-  )#void GGS_#(!type_identifier)#::setter_#(!entry.mName.string.identifierRepresentation)# (#(?^)#GGS_lString inLKey#(
+  )#void GGS_#(!type_identifier)#::setter_#(!entry.mName.string.identifierRepresentation)# (#(?^)#GGS_LocatedString inLKey#(
   for property in property_list do (idx)
     )#,\n#(!^)#GGS_#(!property.typeEntry.identifierRepresentation)# & outArgument#(!idx.string
   end
@@ -1401,7 +1401,7 @@ end
 
 if has_insert_or_replace then
   )#//--------------------------------------------------------------------------------------------------\n\n#(
-  )#void GGS_#(!type_identifier)#::setter_insertOrReplace (#(?^)#GGS_lString inLKey#(
+  )#void GGS_#(!type_identifier)#::setter_insertOrReplace (#(?^)#GGS_LocatedString inLKey#(
   for property in property_list
     do (idx) )#,\n#(!^)#GGS_#(!property.typeEntry.identifierRepresentation)# inArgument#(!idx.string
   end
@@ -1482,7 +1482,7 @@ GGS_#(!element_type_identifier)# DownEnumerator_#(!type_identifier)#::current (L
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lString DownEnumerator_#(!type_identifier)#::current_lkey (LOCATION_ARGS) const {
+GGS_LocatedString DownEnumerator_#(!type_identifier)#::current_lkey (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
 }
 
@@ -1513,7 +1513,7 @@ GGS_#(!element_type_identifier)# UpEnumerator_#(!type_identifier)#::current (LOC
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lString UpEnumerator_#(!type_identifier)#::current_lkey (LOCATION_ARGS) const {
+GGS_LocatedString UpEnumerator_#(!type_identifier)#::current_lkey (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
 }
 

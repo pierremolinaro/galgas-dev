@@ -21,7 +21,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <method_declaration> (let @lString inTypeName,
+  rule <method_declaration> (let @LocatedString inTypeName,
                              ?!@galgasDeclarationAST ioDeclarations) {
     $abstract$
     $func$
@@ -47,10 +47,10 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class @abstractExtensionGetterAST : @semanticDeclarationAST {
-  private let @lString mTypeName
-  private let @lString mAbstractExtensionGetterName
+  private let @LocatedString mTypeName
+  private let @LocatedString mAbstractExtensionGetterName
   private let [@formalInputParameterAST] mAbstractExtensionGetterFormalInputParameterList
-  private let @lString mAbstractExtensionGetterReturnedTypeName
+  private let @LocatedString mAbstractExtensionGetterReturnedTypeName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -69,7 +69,7 @@ final class @abstractExtensionGetterAST : @semanticDeclarationAST {
               ?!@extensionGetterMapForBuildingContext ioExtensionGetterMapForBuildingContext,
               ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
               ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lString (
+    let key = @LocatedString (
       "extension func @" + self.mTypeName + " " + self.mAbstractExtensionGetterName,
       self.mAbstractExtensionGetterName.location
     )
@@ -103,7 +103,7 @@ final class @abstractExtensionGetterAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lString] _ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@LocatedString] _ioUsefulnessRootEntities,
     ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
     let @String _inProductDirectory,
     let @semanticContext _inSemanticContext,

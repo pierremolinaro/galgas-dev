@@ -35,7 +35,7 @@ syntax extension galgas4Syntax {
     while
       $case$
       <template_switch_case> (
-        ?let [@lString] constantNameList,
+        ?let [@LocatedString] constantNameList,
         ?let [@switchExtractedValuesAST] associatedValuesExtraction
       )
       $:$
@@ -53,11 +53,11 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <template_switch_case> (![@lString] outConstantNameList,
+  rule <template_switch_case> (![@LocatedString] outConstantNameList,
                                ![@switchExtractedValuesAST] outAssociatedValuesExtraction ) {
     outConstantNameList = @()
     repeat
-      $identifier$ (?let @lString constantName)
+      $identifier$ (?let @LocatedString constantName)
       !?outConstantNameList.append (constantName)
     while
       $,$
@@ -77,13 +77,13 @@ syntax extension galgas4Syntax {
           $*$
           outAssociatedValuesExtraction ++= @("".here, "".here, false)
          or
-          let @lString typeName
+          let @LocatedString typeName
           select
             $@type$ (?typeName)
           or
             typeName = "".here
           end
-          $identifier$ (?let @lString constantName)
+          $identifier$ (?let @LocatedString constantName)
           let constantMarkedAsUnused = constantName.string.hasPrefix ("_")
           outAssociatedValuesExtraction ++= @(typeName, constantName, constantMarkedAsUnused)
         end
@@ -102,7 +102,7 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 struct @templateStringInstructionSwitchBranchAST {
-  public let [@lString] constantList
+  public let [@LocatedString] constantList
   public let [@switchExtractedValuesAST] associatedValuesExtraction
   public let [@templateStringAbstractInstructionAST] instructionList
   public let @Location endOfBranch
@@ -127,7 +127,7 @@ final class @templateStringInstructionSwitchAST : @templateStringAbstractInstruc
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc templateInstructionAnalysis (let @lString inUsefulnessCallerEntityName,
+  override proc templateInstructionAnalysis (let @LocatedString inUsefulnessCallerEntityName,
                                              ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                              let @analysisContext inAnalysisContext,
                                              ?!@unifiedTypeMap ioTypeMap,
@@ -255,7 +255,7 @@ final class @templateStringInstructionSwitchAST : @templateStringAbstractInstruc
 //--------------------------------------------------------------------------------------------------
 
 struct @templateStringInstructionSwitchBranchForGeneration {
-  public let [@lString] mConstantList
+  public let [@LocatedString] mConstantList
   public let [@extractedAssociatedValueForGeneration] mExtractedAssociatedValuesForGeneration
   public let @U32 mEndOfBranchLocationIndex
   public let [@templateStringInstructionForGeneration] mInstructionList

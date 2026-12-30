@@ -36,7 +36,7 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class @varInExpressionAST : @semanticExpressionAST {
-  private let @lString mVarName
+  private let @LocatedString mVarName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -46,7 +46,7 @@ final class @varInExpressionAST : @semanticExpressionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticExpression (
-        ?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
+        ?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
         ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
         ?inferenceType: let @unifiedTypeMapEntry _inType,
         let @analysisContext _inAnalysisContext,

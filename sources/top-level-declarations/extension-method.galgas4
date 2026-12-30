@@ -23,7 +23,7 @@ syntax extension galgas4Syntax {
 
   rule <declaration> (?!@galgasDeclarationAST ioDeclarations) {
     $proc$
-    <simple_type_definition> (!?ioDeclarations, ?var @lString typeName)
+    <simple_type_definition> (!?ioDeclarations, ?var @LocatedString typeName)
     $.$
     repeat
     while
@@ -31,7 +31,7 @@ syntax extension galgas4Syntax {
       typeName = makeEmbeddedTypeLName (!outer: typeName, !inner: t)
       $.$
     end
-    $identifier$ (?let @lString methodName) indexing (extensionMethodDefinition)
+    $identifier$ (?let @LocatedString methodName) indexing (extensionMethodDefinition)
     <formal_parameter_list> (!?ioDeclarations, ?let [@formalParameterAST] formalParameterList)
     ${$
     <semantic_instruction_list> (!?ioDeclarations, ?let [@semanticInstructionAST] routineInstructionList)
@@ -49,10 +49,10 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <method_declaration> (let @lString inTypeName,
+  rule <method_declaration> (let @LocatedString inTypeName,
                              ?!@galgasDeclarationAST ioDeclarations) {
     $proc$
-    $identifier$ (?let @lString methodName) indexing (extensionMethodDefinition)
+    $identifier$ (?let @LocatedString methodName) indexing (extensionMethodDefinition)
     <formal_parameter_list> (!?ioDeclarations, ?let [@formalParameterAST] formalParameterList)
     ${$
     <semantic_instruction_list> (!?ioDeclarations, ?let [@semanticInstructionAST] routineInstructionList)
@@ -75,8 +75,8 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class @extensionMethodAST : @semanticDeclarationAST {
-  private let @lString mTypeName
-  private let @lString mExtensionMethodName
+  private let @LocatedString mTypeName
+  private let @LocatedString mExtensionMethodName
   private let [@formalParameterAST] mExtensionMethodFormalParameterList
   private let [@semanticInstructionAST] mExtensionMethodInstructionList
   private let @Location mEndOfMethodLocation
@@ -97,7 +97,7 @@ final class @extensionMethodAST : @semanticDeclarationAST {
      ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
      ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
      ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lString (
+    let key = @LocatedString (
       "extension proc @" + self.mTypeName + " " + self.mExtensionMethodName,
       self.mExtensionMethodName.location
     )
@@ -133,7 +133,7 @@ final class @extensionMethodAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lString] _ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@LocatedString] _ioUsefulnessRootEntities,
                                     ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                     let @String _inProductDirectory,
                                     let @semanticContext inSemanticContext,

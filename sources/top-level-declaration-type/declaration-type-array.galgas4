@@ -25,15 +25,15 @@ func makeArrayTypeName (?let @String inTypeName) -> @String {
 
 //--------------------------------------------------------------------------------------------------
 
-func makeArrayTypeLName (?let @lString inTypeName) -> @lString {
+func makeArrayTypeLName (?let @LocatedString inTypeName) -> @LocatedString {
   result = @(makeArrayTypeName (inTypeName), inTypeName)
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class @arrayTypeDeclarationAST : @semanticDeclarationAST {
-  private let @lString arrayTypeName #initArgLabel
-  private let @lString elementTypeName #initArgLabel
+  private let @LocatedString arrayTypeName #initArgLabel
+  private let @LocatedString elementTypeName #initArgLabel
   private let @Bool isUsefull #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -67,9 +67,9 @@ final class @arrayTypeDeclarationAST : @semanticDeclarationAST {
                     ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
                     ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
                     ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lString ("@" + self.arrayTypeName, self.arrayTypeName.location)
+    let key = @LocatedString ("@" + self.arrayTypeName, self.arrayTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
-    !?ioSemanticTypePrecedenceGraph.noteNode (@lString ("@" + self.elementTypeName, self.elementTypeName))
+    !?ioSemanticTypePrecedenceGraph.noteNode (@LocatedString ("@" + self.elementTypeName, self.elementTypeName))
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -273,7 +273,7 @@ final class @arrayTypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@LocatedString] ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                   let @String _inProductDirectory,
                                   let @semanticContext _inSemanticContext,

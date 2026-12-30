@@ -27,7 +27,7 @@ syntax extension galgas4Syntax {
   rule <primary_beginning_by_dot> (?!@galgasDeclarationAST ioDeclarations,
                                   !@semanticExpressionAST outExpression ) {
   //--- Initializer name
-    $identifier$ (?let @lString classFuncName)
+    $identifier$ (?let @LocatedString classFuncName)
   //--- Actual arguments
     let startOfExpression = @Location.here
     let [@actualOutputArgumentAST] expressionList
@@ -47,8 +47,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <primary_beginning_by_type_dot_name> (let @lString inTypeName,
-                                             let @lString inClassFunctionName,
+  rule <primary_beginning_by_type_dot_name> (let @LocatedString inTypeName,
+                                             let @LocatedString inClassFunctionName,
                                              ?!@galgasDeclarationAST ioDeclarations,
                                              !@semanticExpressionAST outExpression ) {
   //--- Actual arguments
@@ -74,8 +74,8 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class @classFuncExpressionAST : @semanticExpressionAST {
-  private let @lString typeName
-  private let @lString classFuncName
+  private let @LocatedString typeName
+  private let @LocatedString classFuncName
   private let [@actualOutputArgumentAST] expressions
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -90,7 +90,7 @@ final class @classFuncExpressionAST : @semanticExpressionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticExpression (
-                          ?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
+                          ?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
                           ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                           ?inferenceType: let @unifiedTypeMapEntry inType,
                           let @analysisContext inAnalysisContext,
@@ -136,14 +136,14 @@ final class @classFuncExpressionAST : @semanticExpressionAST {
 
 //--------------------------------------------------------------------------------------------------
 
-private proc analyzeConstructorInvocation (let @lString inUsefulnessCallerEntityName,
+private proc analyzeConstructorInvocation (let @LocatedString inUsefulnessCallerEntityName,
                       ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                       let @unifiedTypeMapEntry inType,
                       let @analysisContext inAnalysisContext,
                       ?!@unifiedTypeMap ioTypeMap,
                       ?!@localVarManager ioVariableMap,
-                      let @lString inTypeName,
-                      let @lString inConstructorName,
+                      let @LocatedString inTypeName,
+                      let @LocatedString inConstructorName,
                       let [@actualOutputArgumentAST] inInitializerEffectiveParameterExpressions,
                       !@unifiedTypeMapEntry outReturnedType,
                       !@unifiedTypeMapEntry outConstructorType,

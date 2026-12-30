@@ -46,50 +46,50 @@ syntax projectComponentSyntax : projectComponentScanner {
     var [@projectBuildOption] stringBuildOptionArray = @()
     var [@projectBuildOption] u32BuildOptionArray = @()
   //--- Predefined options
-    boolBuildOptionArray ++= @("display_version".here, @lChar ('\0', .here), "version".here, "Display version".here)
+    boolBuildOptionArray ++= @("display_version".here, @LocatedChar ('\0', .here), "version".here, "Display version".here)
   //---
-    boolBuildOptionArray ++= @("display_help".here, @lChar ('\0', .here), "help".here, "Display help".here)
+    boolBuildOptionArray ++= @("display_help".here, @LocatedChar ('\0', .here), "help".here, "Display help".here)
   //---
-    boolBuildOptionArray ++= @("quiet".here, @lChar ('q', .here), "quiet".here, "Quiet output".here)
+    boolBuildOptionArray ++= @("quiet".here, @LocatedChar ('q', .here), "quiet".here, "Quiet output".here)
   //---
     stringBuildOptionArray ++= @(
       "emit_issue_json_file".here,
-      @lChar ('\0', .here),
+      @LocatedChar ('\0', .here),
       "emit-issue-json-file".here,
       "Emit a JSON file that contains all compilation issues".here
     )
   //---
     boolBuildOptionArray ++= @(
       "outputConcreteSyntaxTree".here,
-      @lChar ('\0', .here),
+      @LocatedChar ('\0', .here),
       "output-concrete-syntax-tree".here,
       "Generate the concrete syntax tree, in .dot format (suitable for Graphviz)".here
     )
   //---
     boolBuildOptionArray ++= @(
       "log_file_read".here,
-      @lChar ('\0', .here),
+      @LocatedChar ('\0', .here),
       "log-file-read".here,
       "Log every file read".here
     )
   //---
     boolBuildOptionArray ++= @(
       "do_not_generate_any_file".here,
-      @lChar ('\0', .here),
+      @LocatedChar ('\0', .here),
       "no-file-generation".here,
       "Do not generate any file".here
     )
   //---
     boolBuildOptionArray ++= @(
       "treat_warnings_as_error".here,
-      @lChar ('\0', .here),
+      @LocatedChar ('\0', .here),
       "Werror".here,
       "Treat warnings as errors".here
     )
   //---
     boolBuildOptionArray ++= @(
       "no_color".here,
-      @lChar ('\0', .here),
+      @LocatedChar ('\0', .here),
       "no-color".here,
       "Do not issue colored messages (Unix Only)".here
     )
@@ -97,7 +97,7 @@ syntax projectComponentSyntax : projectComponentScanner {
 //    if @Application.runningOnWindows then
 //      boolBuildOptionArray ++= @(
 //        "no_dialog".here,
-//        @lChar ('\0', .here),
+//        @LocatedChar ('\0', .here),
 //        "no-dialog".here,
 //        "Do Not Display any dialog when no input file (Windows only)".here
 //      )
@@ -105,28 +105,28 @@ syntax projectComponentSyntax : projectComponentScanner {
   //---
     u32BuildOptionArray ++= @(
       "max_errors".here,
-      @lChar ('\0', .here),
+      @LocatedChar ('\0', .here),
       "max-errors".here,
       "Stop after the given number of errors has been reached".here
     )
   //---
     u32BuildOptionArray ++= @(
       "max_warnings".here,
-      @lChar ('\0', .here),
+      @LocatedChar ('\0', .here),
       "max-warnings".here,
       "Stop after the given number of warnings has been reached".here
     )
   //---
     stringBuildOptionArray ++= @(
       "outputKeywordList".here,
-      @lChar ('\0', .here),
+      @LocatedChar ('\0', .here),
       "output-keyword-list-file".here,
       "Output a Latex file containing keyword list".here
     )
   //---
     stringBuildOptionArray ++= @(
       "mode".here,
-      @lChar ('\0', .here),
+      @LocatedChar ('\0', .here),
       "mode".here,
       "'lexical-only', 'syntax-only' or 'latex'".here
     )
@@ -154,26 +154,26 @@ syntax projectComponentSyntax : projectComponentScanner {
 //      generateFeatureList ++= "quietOutputByDefault".here
     while
       $#u32-build-option$
-      $identifier$ (?let @lString optionIdentifier)
+      $identifier$ (?let @LocatedString optionIdentifier)
       if optionIdentifierSet.contains (optionIdentifier.string) then
         error optionIdentifier : "duplicated option identifier"
       end 
       optionIdentifierSet ++= optionIdentifier.string
       $:$
-      let @lChar invocationChar
+      let @LocatedChar invocationChar
       select
         $'char'$ (?invocationChar)
       or
-        invocationChar = @lChar ('\0', .here)
+        invocationChar = @LocatedChar ('\0', .here)
       end
-      let @lString invocationString
+      let @LocatedString invocationString
       select
         $literal-string$ (?invocationString)
       or
         invocationString = "".here
       end
       $->$
-      $literal-string$ (?let @lString explanationString)
+      $literal-string$ (?let @LocatedString explanationString)
       u32BuildOptionArray ++= @(optionIdentifier, invocationChar, invocationString, explanationString)
       if invocationString.string != "" then
         if optionInvocationStringSet.contains (invocationString.string) then
@@ -192,26 +192,26 @@ syntax projectComponentSyntax : projectComponentScanner {
       end
     while
       $#string-build-option$
-      $identifier$ (?let @lString optionIdentifier)
+      $identifier$ (?let @LocatedString optionIdentifier)
       if optionIdentifierSet.contains (optionIdentifier.string) then
         error optionIdentifier : "duplicated option identifier"
       end 
       optionIdentifierSet ++= optionIdentifier.string
       $:$
-      let @lChar invocationChar
+      let @LocatedChar invocationChar
       select
         $'char'$ (?invocationChar)
       or
-        invocationChar = @lChar ('\0', .here)
+        invocationChar = @LocatedChar ('\0', .here)
       end
-      let @lString invocationString
+      let @LocatedString invocationString
       select
         $literal-string$ (?invocationString)
       or
         invocationString = "".here
       end
       $->$
-      $literal-string$ (?let @lString explanationString)
+      $literal-string$ (?let @LocatedString explanationString)
       stringBuildOptionArray ++= @(optionIdentifier, invocationChar, invocationString, explanationString)
       if invocationString.string != "" then
         if optionInvocationStringSet.contains (invocationString.string) then
@@ -230,26 +230,26 @@ syntax projectComponentSyntax : projectComponentScanner {
       end
     while
       $#bool-build-option$
-      $identifier$ (?let @lString optionIdentifier)
+      $identifier$ (?let @LocatedString optionIdentifier)
       if optionIdentifierSet.contains (optionIdentifier.string) then
         error optionIdentifier : "duplicated option identifier"
       end 
       optionIdentifierSet ++= optionIdentifier.string
       $:$
-      let @lChar invocationChar
+      let @LocatedChar invocationChar
       select
         $'char'$ (?invocationChar)
       or
-        invocationChar = @lChar ('\0', .here)
+        invocationChar = @LocatedChar ('\0', .here)
       end
-      let @lString invocationString
+      let @LocatedString invocationString
       select
         $literal-string$ (?invocationString)
       or
         invocationString = "".here
       end
       $->$
-      $literal-string$ (?let @lString explanationString)
+      $literal-string$ (?let @LocatedString explanationString)
       boolBuildOptionArray ++= @(optionIdentifier, invocationChar, invocationString, explanationString)
       if invocationString.string != "" then
         if optionInvocationStringSet.contains (invocationString.string) then
@@ -268,14 +268,14 @@ syntax projectComponentSyntax : projectComponentScanner {
       end
     while
       $#lexical-style$
-      $identifier$ (?let @lString styleName)
+      $identifier$ (?let @LocatedString styleName)
       $:$
-      $literal-string$ (?let @lString styleComment)
+      $literal-string$ (?let @LocatedString styleComment)
       !?lexicalStyleMap.insert (styleName, styleComment, lexicalStyleMap.count + 1)
     while
       $#productName$
       $:$
-      $literal-string$ (?let @lString featureValue)
+      $literal-string$ (?let @LocatedString featureValue)
       if productNameDefined then
         error featureValue : "duplicated attribute"
       end
@@ -359,7 +359,7 @@ syntax projectComponentSyntax : projectComponentScanner {
     while
       $#macAppBundleBaseName$
       $:$
-      $literal-string$ (?let @lString featureValue)
+      $literal-string$ (?let @LocatedString featureValue)
       if macAppBundleBaseNameDefined then
         error featureValue : "duplicated attribute"
       end
@@ -368,7 +368,7 @@ syntax projectComponentSyntax : projectComponentScanner {
     while
       $#libpmCustomPath$
       $:$
-      $literal-string$ (?let @lString featureValue)
+      $literal-string$ (?let @LocatedString featureValue)
       if libpmCustomPathDefined then
         error featureValue : "duplicated attribute"
       end
@@ -377,7 +377,7 @@ syntax projectComponentSyntax : projectComponentScanner {
     while
       $#macCodeSign$
       $:$
-      $literal-string$ (?let @lString featureValue)
+      $literal-string$ (?let @LocatedString featureValue)
       if macAppCodeSignDefined then
         error featureValue : "duplicated attribute"
       end

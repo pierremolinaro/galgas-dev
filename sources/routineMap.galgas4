@@ -20,8 +20,8 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-func routineMangledName (?let @lString inRoutineName,
-                        ?let [@formalParameterSignatureElement] inRoutineFormalParameters ) -> @lString {
+func routineMangledName (?let @LocatedString inRoutineName,
+                        ?let [@formalParameterSignatureElement] inRoutineFormalParameters ) -> @LocatedString {
   var str = inRoutineName.string
   for parameter in inRoutineFormalParameters do
     switch parameter.mFormalArgumentPassingMode
@@ -65,7 +65,7 @@ struct @routineMap {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  mutating proc insertKey (let @lString inRoutineName,
+  mutating proc insertKey (let @LocatedString inRoutineName,
                            let [@formalParameterSignatureElement] inRoutineSignature,
                            ?isFilePrivate: let @Bool inIsFilePrivate) {
     var @routineArgumentMap routineArgumentMap
@@ -89,11 +89,11 @@ struct @routineMap {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  proc searchKey (let @lString inRoutineName,
+  proc searchKey (let @LocatedString inRoutineName,
                   ?actualParameters: [@actualParameterAST] inActualParameterList,
                   ![@formalParameterSignatureElement] outRoutineSignature,
                   !isFilePrivate: @Bool outIsFilePrivate,
-                  !routineMangledName: @lString outRoutineMangledName) {
+                  !routineMangledName: @LocatedString outRoutineMangledName) {
     if let routine = self.mInternalRoutineMap [inRoutineName] then
       outIsFilePrivate = false
       outRoutineSignature = @()
@@ -141,11 +141,11 @@ struct @routineMap {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  proc searchForFormalParameters (let @lString inRoutineName,
+  proc searchForFormalParameters (let @LocatedString inRoutineName,
                                   ?formalParameters: [@formalParameterSignatureElement] inFormalParameterList,
                                   ![@formalParameterSignatureElement] outRoutineSignature,
                                   !isFilePrivate: @Bool outIsFilePrivate,
-                                  !routineMangledName: @lString outRoutineMangledName) {
+                                  !routineMangledName: @LocatedString outRoutineMangledName) {
     if let routine = self.mInternalRoutineMap [inRoutineName] then
       outIsFilePrivate = false
       outRoutineSignature = @()

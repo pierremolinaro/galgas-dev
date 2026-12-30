@@ -1,6 +1,6 @@
 //case . "SLR_expression"
 //#errorMessage "an '.SLR_expression' source file"
-//?sourceFilePath:@lString inSourceFile {
+//?sourceFilePath:@LocatedString inSourceFile {
 //  grammar SLR_expression_grammar () in inSourceFile
 //}
 

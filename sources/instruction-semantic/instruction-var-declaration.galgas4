@@ -20,15 +20,15 @@
 //--------------------------------------------------------------------------------------------------
 
 final class @localVariableDeclarationWithAssignmentAST : @semanticInstructionAST {
-  private let @lString mVariableName
+  private let @LocatedString mVariableName
   private let @semanticExpressionAST mSourceExpression
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class @localVariableDeclarationNoAssignmentAST : @semanticInstructionAST {
-  private let @lString mTypeName
-  private let @lString mVariableName
+  private let @LocatedString mTypeName
+  private let @LocatedString mVariableName
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -89,7 +89,7 @@ override proc @localVariableDeclarationWithAssignmentAST.enterInstructionInSeman
 //--------------------------------------------------------------------------------------------------
 
 override proc @localVariableDeclarationWithAssignmentAST.analyzeSemanticInstruction (
-                        let @lString inUsefulnessCallerEntityName,
+                        let @LocatedString inUsefulnessCallerEntityName,
                         ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                         let @analysisContext inAnalysisContext,
                         ?!@unifiedTypeMap ioTypeMap,
@@ -136,7 +136,7 @@ override proc @localVariableDeclarationNoAssignmentAST.enterInstructionInSemanti
 //--------------------------------------------------------------------------------------------------
 
 override proc @localVariableDeclarationNoAssignmentAST.analyzeSemanticInstruction (
-                        let @lString _inUsefulnessCallerEntityName,
+                        let @LocatedString _inUsefulnessCallerEntityName,
                         ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
                         let @analysisContext _inAnalysisContext,
                         ?!@unifiedTypeMap ioTypeMap,

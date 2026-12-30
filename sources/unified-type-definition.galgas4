@@ -26,7 +26,7 @@ class @type {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  public let @lString typeName #initArgLabel
+  public let @LocatedString typeName #initArgLabel
   public let @Bool isPredefined #initArgLabel
   public let @Bool isConcrete #initArgLabel // false if abstract class
   public let @Bool isFinal #initArgLabel // true if not class
@@ -62,7 +62,7 @@ class @type {
 //--------------------------------------------------------------------------------------------------
 
 struct @unifiedTypeDefinition {
-  public let @lString typeName #initArgLabel
+  public let @LocatedString typeName #initArgLabel
   public let @Bool isPredefined #initArgLabel
   public let @Bool isConcrete #initArgLabel // false if abstract class
   public let @Bool isFinal #initArgLabel // true if not class

@@ -13,7 +13,7 @@
 //   Routine semanticAnalysisOfSyntaxComponent?&?????&?????!
 //--------------------------------------------------------------------------------------------------
 
-void routine_semanticAnalysisOfSyntaxComponent_3F__26__3F__3F__3F__3F__3F__26__3F__3F__3F__3F__3F__21_ (const class GGS_lString constinArgument0,
+void routine_semanticAnalysisOfSyntaxComponent_3F__26__3F__3F__3F__3F__3F__26__3F__3F__3F__3F__3F__21_ (const class GGS_LocatedString constinArgument0,
                                                                                                         class GGS_usefulEntitiesGraph & ioArgument1,
                                                                                                         const class GGS__5B_nonterminalDeclarationAST_5D_ constinArgument2,
                                                                                                         const class GGS__5B_syntaxRuleAST_5D_ constinArgument3,
@@ -34,7 +34,7 @@ void routine_semanticAnalysisOfSyntaxComponent_3F__26__3F__3F__3F__3F__3F__26__3
 //   Routine enterNonterminalNonTerminalInMapAndCheck??&
 //--------------------------------------------------------------------------------------------------
 
-void routine_enterNonterminalNonTerminalInMapAndCheck_3F__3F__26_ (const class GGS_lString constinArgument0,
+void routine_enterNonterminalNonTerminalInMapAndCheck_3F__3F__26_ (const class GGS_LocatedString constinArgument0,
                                                                    const class GGS_nonterminalLabelMap constinArgument1,
                                                                    class GGS_nonterminalMap & ioArgument2,
                                                                    Compiler * inCompiler
@@ -55,7 +55,7 @@ void routine_buildNonterminalDeclarationsMap_3F__3F__26__21_ (const class GGS__5
 //   Routine semanticAnalysisOfRuleLabel?&???&???????&!!!
 //--------------------------------------------------------------------------------------------------
 
-void routine_semanticAnalysisOfRuleLabel_3F__26__3F__3F__3F__26__3F__3F__3F__3F__3F__3F__3F__26__21__21__21_ (const class GGS_lString constinArgument0,
+void routine_semanticAnalysisOfRuleLabel_3F__26__3F__3F__3F__26__3F__3F__3F__3F__3F__3F__3F__26__21__21__21_ (const class GGS_LocatedString constinArgument0,
                                                                                                               class GGS_usefulEntitiesGraph & ioArgument1,
                                                                                                               const class GGS__5B_formalParameterAST_5D_ constinArgument2,
                                                                                                               const class GGS__5B_syntaxInstructionAST_5D_ constinArgument3,
@@ -215,7 +215,7 @@ class GGS_String function_optionSetTypeHeader_31_ (const class GGS_String & cons
 
 class GGS_String function_optionSetTypeSpecificImplementation (const class GGS_String & constinArgument0,
                                                                const class GGS_String & constinArgument1,
-                                                               const class GGS__5B_lString_5D_ & constinArgument2,
+                                                               const class GGS__5B_LocatedString_5D_ & constinArgument2,
                                                                const class GGS_BigInt & constinArgument3,
                                                                const class GGS_Bool & constinArgument4,
                                                                Compiler * inCompiler
@@ -225,7 +225,7 @@ class GGS_String function_optionSetTypeSpecificImplementation (const class GGS_S
 //   Routine check_K_L_escapeCharacters?
 //--------------------------------------------------------------------------------------------------
 
-void routine_check_5F_K_5F_L_5F_escapeCharacters_3F_ (const class GGS_lString constinArgument0,
+void routine_check_5F_K_5F_L_5F_escapeCharacters_3F_ (const class GGS_LocatedString constinArgument0,
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) ;
 
@@ -288,9 +288,9 @@ class GGS_String function_makeEmbeddedElementTypeName (const class GGS_String & 
 //  Function makeEmbeddedElementTypeLName
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lString function_makeEmbeddedElementTypeLName (const class GGS_lString & constinArgument0,
-                                                         Compiler * inCompiler
-                                                         COMMA_LOCATION_ARGS) ;
+class GGS_LocatedString function_makeEmbeddedElementTypeLName (const class GGS_LocatedString & constinArgument0,
+                                                               Compiler * inCompiler
+                                                               COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function kForbiddenKeysForMap
@@ -303,7 +303,7 @@ class GGS_StringSet function_kForbiddenKeysForMap (Compiler * inCompiler
 //   Routine check_K_escapeCharacters?
 //--------------------------------------------------------------------------------------------------
 
-void routine_check_5F_K_5F_escapeCharacters_3F_ (const class GGS_lString constinArgument0,
+void routine_check_5F_K_5F_escapeCharacters_3F_ (const class GGS_LocatedString constinArgument0,
                                                  Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) ;
 

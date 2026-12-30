@@ -28,7 +28,7 @@ syntax extension galgas4Syntax {
     $filewrapper$
     $@type$ (?let filewrapperName) indexing (filewrapperReference)
     $[$
-    $literal-string$ (?let @lString filePath)
+    $literal-string$ (?let @LocatedString filePath)
     $]$
     outExpression = @filewrapperInExpressionAST (
       filewrapperName,
@@ -45,8 +45,8 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class @filewrapperInExpressionAST : @semanticExpressionAST {
-  private let @lString mFilewrapperName
-  private let @lString mFilewrapperPath
+  private let @LocatedString mFilewrapperName
+  private let @LocatedString mFilewrapperPath
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -55,7 +55,7 @@ final class @filewrapperInExpressionAST : @semanticExpressionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @lString _inUsefulnessCallerEntityName,
+  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @LocatedString _inUsefulnessCallerEntityName,
                                            ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
                                            ?inferenceType: let @unifiedTypeMapEntry _inType,
                                            let @analysisContext inAnalysisContext,
@@ -109,7 +109,7 @@ final class @filewrapperInExpressionAST : @semanticExpressionAST {
     let @U32 fileIndex
     let @Bool isTextFile
     if filewrapperFileMap.contains (fileName) then
-      filewrapperFileMap.searchKey (@lString (fileName, @Location.here), ?*, ?isTextFile, ?*, ?fileIndex)
+      filewrapperFileMap.searchKey (@LocatedString (fileName, @Location.here), ?*, ?isTextFile, ?*, ?fileIndex)
     else
       error self.mFilewrapperPath
       : "the '" + fileName + "' file does not exist in the '" + builtPath + "' directory of '" + self.mFilewrapperName + "' filewrapper"

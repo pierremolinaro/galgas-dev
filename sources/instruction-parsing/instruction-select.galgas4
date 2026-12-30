@@ -95,7 +95,7 @@ override proc @selectInstruction.transformInstructionForGrammarAnalysis
 //--------------------------------------------------------------------------------------------------
 
 override proc @selectInstruction.analyzeSyntaxInstruction
-  (let @lString inUsefulnessCallerEntityName,
+  (let @LocatedString inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   let @analysisContext inAnalysisContext,
                                 ?!@unifiedTypeMap ioTypeMap,

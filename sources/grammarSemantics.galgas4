@@ -47,7 +47,7 @@ abstract class @abstractSyntaxInstructionForGrammarAnalysis #generatedInSeparate
 //--------------------------------------------------------------------------------------------------
 
 struct @productionRuleForGrammarAnalysis {
-  public let @lString mLeftNonterminalSymbol
+  public let @LocatedString mLeftNonterminalSymbol
   public let @U32 mLeftNonterminalSymbolIndex
   public let [@abstractSyntaxInstructionForGrammarAnalysis] mInstructionList
   public let @U32 mProductionIndex
@@ -67,7 +67,7 @@ map @unusedNonTerminalSymbolMapForGrammarAnalysis {
 //--------------------------------------------------------------------------------------------------
 
 struct @sortedNonTerminalSymbolForGrammarAnalysis {
-  let @lString mNonTerminalSymbol
+  let @LocatedString mNonTerminalSymbol
   let @U32 mNonTerminalIndex
   let @nonterminalSymbolLabelMapForGrammarAnalysis mNonterminalSymbolParametersMap
 }
@@ -83,7 +83,7 @@ sortedarray @nonTerminalSymbolSortedArrayForGrammarAnalysis : @sortedNonTerminal
 //--------------------------------------------------------------------------------------------------
 
 final class @nonTerminalInstructionForGrammarAnalysis : @abstractSyntaxInstructionForGrammarAnalysis {
-  public let @lString mNonterminalSymbolName
+  public let @LocatedString mNonterminalSymbolName
   public let @U32 mNonterminalSymbolIndex
 }
 
@@ -127,7 +127,7 @@ final class @repeatInstructionForGrammarAnalysis : @abstractSyntaxInstructionFor
 
 struct @syntaxComponentForGrammarAnalysis {
   public let [@productionRuleForGrammarAnalysis] mProductionRulesList
-  public let @lString mSyntaxComponentName
+  public let @LocatedString mSyntaxComponentName
 }
 
 //--------------------------------------------------------------------------------------------------

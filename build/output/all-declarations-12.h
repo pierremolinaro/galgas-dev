@@ -194,7 +194,7 @@ void routine_emitProductionRulesInTexFile_3F__3F__3F__3F__3F_ (const class GGS_S
                                                                const class GGS_String constinArgument1,
                                                                const class GGS_nonTerminalSymbolMapForGrammarAnalysis constinArgument2,
                                                                const class GGS__5B_syntaxComponentForGrammarAnalysis_5D_ constinArgument3,
-                                                               const class GGS_lString constinArgument4,
+                                                               const class GGS_LocatedString constinArgument4,
                                                                Compiler * inCompiler
                                                                COMMA_LOCATION_ARGS) ;
 
@@ -202,7 +202,7 @@ void routine_emitProductionRulesInTexFile_3F__3F__3F__3F__3F_ (const class GGS_S
 //  Function stringSetFrom
 //--------------------------------------------------------------------------------------------------
 
-class GGS_StringSet function_stringSetFrom (const class GGS__5B_lString_5D_ & constinArgument0,
+class GGS_StringSet function_stringSetFrom (const class GGS__5B_LocatedString_5D_ & constinArgument0,
                                             Compiler * inCompiler
                                             COMMA_LOCATION_ARGS) ;
 
@@ -211,7 +211,7 @@ class GGS_StringSet function_stringSetFrom (const class GGS__5B_lString_5D_ & co
 //--------------------------------------------------------------------------------------------------
 
 void routine_checkUsefulEntities_3F__3F__3F_ (const class GGS_usefulEntitiesGraph constinArgument0,
-                                              const class GGS__5B_lString_5D_ constinArgument1,
+                                              const class GGS__5B_LocatedString_5D_ constinArgument1,
                                               const class GGS_String constinArgument2,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) ;
@@ -220,83 +220,83 @@ void routine_checkUsefulEntities_3F__3F__3F_ (const class GGS_usefulEntitiesGrap
 //  Function getterNameForUsefulEntitiesGraph
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lString function_getterNameForUsefulEntitiesGraph (const class GGS_String & constinArgument0,
-                                                             const class GGS_lString & constinArgument1,
-                                                             Compiler * inCompiler
-                                                             COMMA_LOCATION_ARGS) ;
+class GGS_LocatedString function_getterNameForUsefulEntitiesGraph (const class GGS_String & constinArgument0,
+                                                                   const class GGS_LocatedString & constinArgument1,
+                                                                   Compiler * inCompiler
+                                                                   COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function setterNameForUsefulEntitiesGraph
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lString function_setterNameForUsefulEntitiesGraph (const class GGS_String & constinArgument0,
-                                                             const class GGS_lString & constinArgument1,
-                                                             Compiler * inCompiler
-                                                             COMMA_LOCATION_ARGS) ;
+class GGS_LocatedString function_setterNameForUsefulEntitiesGraph (const class GGS_String & constinArgument0,
+                                                                   const class GGS_LocatedString & constinArgument1,
+                                                                   Compiler * inCompiler
+                                                                   COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function methodNameForUsefulEntitiesGraph
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lString function_methodNameForUsefulEntitiesGraph (const class GGS_String & constinArgument0,
-                                                             const class GGS_lString & constinArgument1,
-                                                             Compiler * inCompiler
-                                                             COMMA_LOCATION_ARGS) ;
+class GGS_LocatedString function_methodNameForUsefulEntitiesGraph (const class GGS_String & constinArgument0,
+                                                                   const class GGS_LocatedString & constinArgument1,
+                                                                   Compiler * inCompiler
+                                                                   COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function initializerNameForUsefulEntitiesGraph
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lString function_initializerNameForUsefulEntitiesGraph (const class GGS_lString & constinArgument0,
-                                                                  const class GGS_String & constinArgument1,
-                                                                  Compiler * inCompiler
-                                                                  COMMA_LOCATION_ARGS) ;
+class GGS_LocatedString function_initializerNameForUsefulEntitiesGraph (const class GGS_LocatedString & constinArgument0,
+                                                                        const class GGS_String & constinArgument1,
+                                                                        Compiler * inCompiler
+                                                                        COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function equatableNameForUsefulEntitiesGraph
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lString function_equatableNameForUsefulEntitiesGraph (const class GGS_lString & constinArgument0,
-                                                                Compiler * inCompiler
-                                                                COMMA_LOCATION_ARGS) ;
+class GGS_LocatedString function_equatableNameForUsefulEntitiesGraph (const class GGS_LocatedString & constinArgument0,
+                                                                      Compiler * inCompiler
+                                                                      COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function syntaxNameForUsefulEntitiesGraph
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lString function_syntaxNameForUsefulEntitiesGraph (const class GGS_lString & constinArgument0,
-                                                             Compiler * inCompiler
-                                                             COMMA_LOCATION_ARGS) ;
+class GGS_LocatedString function_syntaxNameForUsefulEntitiesGraph (const class GGS_LocatedString & constinArgument0,
+                                                                   Compiler * inCompiler
+                                                                   COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function functionNameForUsefulEntitiesGraph
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lString function_functionNameForUsefulEntitiesGraph (const class GGS_lString & constinArgument0,
-                                                               Compiler * inCompiler
-                                                               COMMA_LOCATION_ARGS) ;
+class GGS_LocatedString function_functionNameForUsefulEntitiesGraph (const class GGS_LocatedString & constinArgument0,
+                                                                     Compiler * inCompiler
+                                                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function typeNameForUsefulEntitiesGraph
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lString function_typeNameForUsefulEntitiesGraph (const class GGS_lString & constinArgument0,
-                                                           Compiler * inCompiler
-                                                           COMMA_LOCATION_ARGS) ;
+class GGS_LocatedString function_typeNameForUsefulEntitiesGraph (const class GGS_LocatedString & constinArgument0,
+                                                                 Compiler * inCompiler
+                                                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function beforeNameForUsefulEntitiesGraph
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lString function_beforeNameForUsefulEntitiesGraph (const class GGS_Location & constinArgument0,
-                                                             Compiler * inCompiler
-                                                             COMMA_LOCATION_ARGS) ;
+class GGS_LocatedString function_beforeNameForUsefulEntitiesGraph (const class GGS_Location & constinArgument0,
+                                                                   Compiler * inCompiler
+                                                                   COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //   Routine compileSemanticDeclarationsGalgas&&???!!!
 //--------------------------------------------------------------------------------------------------
 
-void routine_compileSemanticDeclarationsGalgas_26__26__3F__3F__3F__21__21__21_ (class GGS__5B_lString_5D_ & ioArgument0,
+void routine_compileSemanticDeclarationsGalgas_26__26__3F__3F__3F__21__21__21_ (class GGS__5B_LocatedString_5D_ & ioArgument0,
                                                                                 class GGS_usefulEntitiesGraph & ioArgument1,
                                                                                 const class GGS_String constinArgument2,
                                                                                 const class GGS_galgasDeclarationAST constinArgument3,
@@ -505,7 +505,7 @@ void routine_buildProject_3F__3F_sourceFilePath (const class GGS_projectSettings
 //   Routine parseAndAnalyzeProject??
 //--------------------------------------------------------------------------------------------------
 
-void routine_parseAndAnalyzeProject_3F__3F_ (const class GGS_lString constinArgument0,
+void routine_parseAndAnalyzeProject_3F__3F_ (const class GGS_LocatedString constinArgument0,
                                              const class GGS_String constinArgument1,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) ;
@@ -522,7 +522,7 @@ void routine_buildFromGalgas_34_Source_3F_sourceFilePath (const class GGS_String
 //   Routine compileProject???
 //--------------------------------------------------------------------------------------------------
 
-void routine_compileProject_3F__3F__3F_ (const class GGS_lString constinArgument0,
+void routine_compileProject_3F__3F__3F_ (const class GGS_LocatedString constinArgument0,
                                          const class GGS_String constinArgument1,
                                          const class GGS_projectSettings constinArgument2,
                                          Compiler * inCompiler
@@ -569,7 +569,7 @@ void routine_compileAllGuiComponentFromASTGalgas_33__3F__3F__21_ (const class GG
 //   Routine compileProgramComponentGalgas3&&???&?!
 //--------------------------------------------------------------------------------------------------
 
-void routine_compileProgramComponentGalgas_33__26__26__3F__3F__3F__26__3F__21_ (class GGS__5B_lString_5D_ & ioArgument0,
+void routine_compileProgramComponentGalgas_33__26__26__3F__3F__3F__26__3F__21_ (class GGS__5B_LocatedString_5D_ & ioArgument0,
                                                                                 class GGS_usefulEntitiesGraph & ioArgument1,
                                                                                 const class GGS__5B_prologueEpilogueAST_5D_ constinArgument2,
                                                                                 const class GGS_semanticContext constinArgument3,
@@ -648,7 +648,7 @@ class GGS_String function_swiftui_5F_gui_5F_implementation (const class GGS_guiA
 //   Routine analyzeSyntaxInstructionList?&?&????????&&!
 //--------------------------------------------------------------------------------------------------
 
-void routine_analyzeSyntaxInstructionList_3F__26__3F__26__3F__3F__3F__3F__3F__3F__3F__3F__26__26__21_ (const class GGS_lString constinArgument0,
+void routine_analyzeSyntaxInstructionList_3F__26__3F__26__3F__3F__3F__3F__3F__3F__3F__3F__26__26__21_ (const class GGS_LocatedString constinArgument0,
                                                                                                        class GGS_usefulEntitiesGraph & ioArgument1,
                                                                                                        const class GGS_analysisContext constinArgument2,
                                                                                                        class GGS_unifiedTypeMap & ioArgument3,

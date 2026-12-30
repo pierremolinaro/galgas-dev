@@ -20,10 +20,10 @@
 //--------------------------------------------------------------------------------------------------
 
 final class @overridingExtensionGetterAST : @semanticDeclarationAST {
-  private let @lString mTypeName
-  private let @lString mOverridingExtensionGetterName
+  private let @LocatedString mTypeName
+  private let @LocatedString mOverridingExtensionGetterName
   private let [@formalInputParameterAST] mOverridingExtensionGetterFormalInputParameterList
-  private let @lString mOverridingExtensionGetterReturnedTypeName
+  private let @LocatedString mOverridingExtensionGetterReturnedTypeName
   private let [@semanticInstructionAST] mOverridingExtensionGetterInstructionList
   private let @Location mEndOfReaderLocation
 }
@@ -47,7 +47,7 @@ syntax extension galgas4Syntax {
       typeName = makeEmbeddedTypeLName (!outer: typeName, !inner: t)
       $.$
     end
-    $identifier$ (?let @lString getterName) indexing (overrideExtensionGetterDefinition)
+    $identifier$ (?let @LocatedString getterName) indexing (overrideExtensionGetterDefinition)
     <formal_input_parameter_list> (!?ioDeclarations, ?let formalInputParameterList)
     $->$
     <type_definition> (!?ioDeclarations, ?let returnedTypeName)
@@ -68,11 +68,11 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <method_declaration> (let @lString inTypeName,
+  rule <method_declaration> (let @LocatedString inTypeName,
                              ?!@galgasDeclarationAST ioDeclarations) {
     $override$
     $func$
-    $identifier$ (?let @lString getterName) indexing (overrideExtensionGetterDefinition)
+    $identifier$ (?let @LocatedString getterName) indexing (overrideExtensionGetterDefinition)
     <formal_input_parameter_list> (!?ioDeclarations, ?let formalInputParameterList)
     $->$
     <type_definition> (!?ioDeclarations, ?let returnedTypeName)
@@ -152,7 +152,7 @@ override proc @overridingExtensionGetterAST.enterDeclarationInSemanticContext (
 //--------------------------------------------------------------------------------------------------
 
 override proc @overridingExtensionGetterAST.semanticAnalysis (
-  ?![@lString] _ioUsefulnessRootEntities,
+  ?![@LocatedString] _ioUsefulnessRootEntities,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   let @String _inProductDirectory,
   let @semanticContext inSemanticContext,

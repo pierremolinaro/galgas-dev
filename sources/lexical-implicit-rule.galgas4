@@ -24,7 +24,7 @@
 //--------------------------------------------------------------------------------------------------
 
 final class @lexicalImplicitRuleAST : @abstractLexicalRuleAST {
-  private let @lString mListName
+  private let @LocatedString mListName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

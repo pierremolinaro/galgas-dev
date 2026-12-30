@@ -129,7 +129,7 @@ class GGS_String function_referenceClassTypeSpecificImplementation (const class 
 //  Function generateClassGetterDeclaration
 //--------------------------------------------------------------------------------------------------
 
-class GGS_String function_generateClassGetterDeclaration (const class GGS_lString & constinArgument0,
+class GGS_String function_generateClassGetterDeclaration (const class GGS_LocatedString & constinArgument0,
                                                           const class GGS__5B_functionSignatureElement_5D_ & constinArgument1,
                                                           const class GGS_Bool & constinArgument2,
                                                           const class GGS_unifiedTypeMapEntry & constinArgument3,
@@ -141,7 +141,7 @@ class GGS_String function_generateClassGetterDeclaration (const class GGS_lStrin
 //  Function generateClassInstanceMethodDeclaration
 //--------------------------------------------------------------------------------------------------
 
-class GGS_String function_generateClassInstanceMethodDeclaration (const class GGS_lString & constinArgument0,
+class GGS_String function_generateClassInstanceMethodDeclaration (const class GGS_LocatedString & constinArgument0,
                                                                   const class GGS__5B_formalParameterSignatureElement_5D_ & constinArgument1,
                                                                   const class GGS_Bool & constinArgument2,
                                                                   const class GGS_methodQualifier & constinArgument3,
@@ -165,7 +165,7 @@ class GGS_String function_externTypeHeader_31_ (const class GGS_String & constin
 
 void routine_checkextensionSetterDefinitionForClass_3F__3F__3F__3F__3F__3F_ (const class GGS_String constinArgument0,
                                                                              const class GGS_String constinArgument1,
-                                                                             const class GGS_lString constinArgument2,
+                                                                             const class GGS_LocatedString constinArgument2,
                                                                              const class GGS_descendantClassListMap constinArgument3,
                                                                              const class GGS_genericExtensionMethodListMap constinArgument4,
                                                                              const class GGS_unifiedTypeMap constinArgument5,
@@ -178,7 +178,7 @@ void routine_checkextensionSetterDefinitionForClass_3F__3F__3F__3F__3F__3F_ (con
 
 void routine_checkExtensionMethodDefinitionForClass_3F__3F__3F__3F__3F__3F_ (const class GGS_String constinArgument0,
                                                                              const class GGS_String constinArgument1,
-                                                                             const class GGS_lString constinArgument2,
+                                                                             const class GGS_LocatedString constinArgument2,
                                                                              const class GGS_descendantClassListMap constinArgument3,
                                                                              const class GGS_genericExtensionMethodListMap constinArgument4,
                                                                              const class GGS_unifiedTypeMap constinArgument5,
@@ -191,7 +191,7 @@ void routine_checkExtensionMethodDefinitionForClass_3F__3F__3F__3F__3F__3F_ (con
 
 void routine_checkExtensionGetterDefinitionForClass_3F__3F__3F__3F__3F__3F_ (const class GGS_String constinArgument0,
                                                                              const class GGS_String constinArgument1,
-                                                                             const class GGS_lString constinArgument2,
+                                                                             const class GGS_LocatedString constinArgument2,
                                                                              const class GGS_descendantClassListMap constinArgument3,
                                                                              const class GGS_genericExtensionMethodListMap constinArgument4,
                                                                              const class GGS_unifiedTypeMap constinArgument5,

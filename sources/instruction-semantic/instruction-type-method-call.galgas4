@@ -20,8 +20,8 @@
 //--------------------------------------------------------------------------------------------------
 
 final class @typeMethodCallInstructionAST : @semanticInstructionAST {
-  private let @lString mTypeName
-  private let @lString mMethodName
+  private let @LocatedString mTypeName
+  private let @LocatedString mMethodName
   private let [@actualParameterAST] mActualParameterList
 }
 
@@ -36,9 +36,9 @@ syntax extension galgas4Syntax {
   rule <semantic_instruction> (?!@galgasDeclarationAST ioDeclarations,
                                !@semanticInstructionAST outInstruction) {
     let instructionLocation = @Location.here
-    $@type$ (?let @lString mTypeName) indexing (typeReferenceInTypeMethod)
+    $@type$ (?let @LocatedString mTypeName) indexing (typeReferenceInTypeMethod)
     $.$
-    $identifier$ (?let @lString mMethodName)
+    $identifier$ (?let @LocatedString mMethodName)
     <actual_parameter_list_with_parenthesis> (!?ioDeclarations, ?let [@actualParameterAST] actualParameterList)
     outInstruction = @typeMethodCallInstructionAST (
       instructionLocation,
@@ -67,7 +67,7 @@ override proc @typeMethodCallInstructionAST.enterInstructionInSemanticContext (?
 //--------------------------------------------------------------------------------------------------
 
 override proc @typeMethodCallInstructionAST.analyzeSemanticInstruction (
-                        let @lString inUsefulnessCallerEntityName,
+                        let @LocatedString inUsefulnessCallerEntityName,
                         ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                         let @analysisContext inAnalysisContext,
                         ?!@unifiedTypeMap ioTypeMap,
@@ -104,8 +104,8 @@ override proc @typeMethodCallInstructionAST.analyzeSemanticInstruction (
 //--------------------------------------------------------------------------------------------------
 
 final class @typeMethodCallInstructionForGeneration : @semanticInstructionForGeneration {
-  private let @lString mTypeName
-  private let @lString mMethodName
+  private let @LocatedString mTypeName
+  private let @LocatedString mMethodName
   private let [@actualParameterForGeneration] mActualParameterList
   private let @Bool mHasCompilerArgument
 }

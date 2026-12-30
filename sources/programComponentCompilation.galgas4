@@ -27,7 +27,7 @@
 //--------------------------------------------------------------------------------------------------
 
 proc compileBeforeClauseGalgas3
-  (?![@lString] ioUsefulnessRootEntities,
+  (?![@LocatedString] ioUsefulnessRootEntities,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   let @analysisContext inAnalysisContext,
                                 ?!@unifiedTypeMap ioTypeMap,
@@ -84,7 +84,7 @@ struct @buildRuleGeneration {
 //
 //--------------------------------------------------------------------------------------------------
 
-proc compileProgramComponentGalgas3 (?![@lString] ioUsefulnessRootEntities,
+proc compileProgramComponentGalgas3 (?![@LocatedString] ioUsefulnessRootEntities,
                                      ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                      let [@prologueEpilogueAST] inPrologueList,
                                      let @semanticContext inSemanticContext,
@@ -238,7 +238,7 @@ for buildRule in build_rule_array do
 )#
 //--------------------------------------------------------------------------------------------------
 
-static void buildRule_#(!buildRule.mSourceFileExtension.identifierRepresentation)# (#(?^)#const GGS_lString & inSourceFilePath,
+static void buildRule_#(!buildRule.mSourceFileExtension.identifierRepresentation)# (#(?^)#const GGS_LocatedString & inSourceFilePath,
      #(!^)#Compiler * inCompiler
      #(!^)#COMMA_LOCATION_ARGS) {
 #(if buildRule.mPerformParsing then
@@ -331,7 +331,7 @@ int mainForLIBPM (int inArgc, const char * inArgv []) {
         const String fileExtension = sourceFilesArray (i COMMA_HERE).pathExtension () ;
         const GGS_String sfp = GGS_String (sourceFilesArray (i COMMA_HERE)) ;
         const GGS_Location location = commonCompiler->here () ;
-        const GGS_lString sourceFilePath (sfp, location) ;
+        const GGS_LocatedString sourceFilePath (sfp, location) ;
 #(if build_rule_array.count > 0 then
 )#        int r = 0 ;
         #(

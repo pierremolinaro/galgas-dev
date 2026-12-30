@@ -25,7 +25,7 @@ syntax extension galgas4Syntax {
 
   rule <for_instruction_element> (?!@galgasDeclarationAST ioDeclarations,
                                   ?![@forInstructionEnumeratedObjectElementAST] ioElementList) {
-    let @lString typeName
+    let @LocatedString typeName
     select
       typeName = "".nowhere
     or
@@ -35,7 +35,7 @@ syntax extension galgas4Syntax {
       $*$
       ioElementList ++= @(typeName, true, "".here)
     or
-      $identifier$ (?let @lString constantName)
+      $identifier$ (?let @LocatedString constantName)
       let isUnused = constantName.string.hasPrefix ("_")
       ioElementList ++= @(typeName, isUnused, constantName)
     end
@@ -67,13 +67,13 @@ syntax extension galgas4Syntax {
 
   rule <for_instruction_enumerated_object> (?!@galgasDeclarationAST ioDeclarations,
                                             !@abstractEnumeratedCollectionAST outEnumeratedObject) {
-    let @lString typeName
+    let @LocatedString typeName
     select
       typeName = "".nowhere
     or
       <type_definition> (!?ioDeclarations, ?typeName)
     end
-    let @lString enumerationVariable
+    let @LocatedString enumerationVariable
     select
       $*$
       enumerationVariable = "".here
@@ -127,9 +127,9 @@ syntax extension galgas4Syntax {
     end
     let endof_before_branch = @Location.here
     $do$
-    let @lString indexVariableName
+    let @LocatedString indexVariableName
     select
-      indexVariableName = @lString ("", @Location.here)
+      indexVariableName = @LocatedString ("", @Location.here)
     or
       $($
       $identifier$ (?indexVariableName)
@@ -182,9 +182,9 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 struct @forInstructionEnumeratedObjectElementAST {
-  public let @lString mOptionalTypeName // Empty string if joker
+  public let @LocatedString mOptionalTypeName // Empty string if joker
   public let @Bool mDeclaredAsUnused // true if joker
-  public let @lString mOptionalConstantName  // Empty string if joker
+  public let @LocatedString mOptionalConstantName  // Empty string if joker
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -197,7 +197,7 @@ abstract class @abstractEnumeratedCollectionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  abstract proc analyzeEnumeration (let @lString inUsefulnessCallerEntityName,
+  abstract proc analyzeEnumeration (let @LocatedString inUsefulnessCallerEntityName,
                                     ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                     let @analysisContext inAnalysisContext,
                                     ?!@unifiedTypeMap ioTypeMap,
@@ -213,8 +213,8 @@ abstract class @abstractEnumeratedCollectionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @enumeratedCollectionVarInExpAST : @abstractEnumeratedCollectionAST {
-  private let @lString mEnumerationOptionalTypeName // Empty string if implicit
-  private let @lString mEnumerationVariable  // Empty string if joker
+  private let @LocatedString mEnumerationOptionalTypeName // Empty string if implicit
+  private let @LocatedString mEnumerationVariable  // Empty string if joker
   private let @semanticExpressionAST mEnumeratedExpression
   private let @Location mEndOfEnumerationExpression
 
@@ -226,7 +226,7 @@ final class @enumeratedCollectionVarInExpAST : @abstractEnumeratedCollectionAST 
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeEnumeration (let @lString inUsefulnessCallerEntityName,
+  override proc analyzeEnumeration (let @LocatedString inUsefulnessCallerEntityName,
                                     ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                     let @analysisContext inAnalysisContext,
                                     ?!@unifiedTypeMap ioTypeMap,
@@ -280,7 +280,7 @@ final class @enumeratedCollectionCstListInExpAST : @abstractEnumeratedCollection
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeEnumeration (let @lString inUsefulnessCallerEntityName,
+  override proc analyzeEnumeration (let @LocatedString inUsefulnessCallerEntityName,
                                     ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                     let @analysisContext inAnalysisContext,
                                     ?!@unifiedTypeMap ioTypeMap,
@@ -308,7 +308,7 @@ final class @enumeratedCollectionCstListInExpAST : @abstractEnumeratedCollection
         let currentTypedAttributeList = outEnumerationExpression.mResultType.definition.enumerationDescriptorList
         for property in currentTypedAttributeList do
          !?ioVariableMap.insertUsedLocalConstant (
-           @lString (property.mEnumerationName, self.mEndOfEnumerationExpression),
+           @LocatedString (property.mEnumerationName, self.mEndOfEnumerationExpression),
            property.mEnumeratedType,
            !cppName: outEnumeratorCppName +".current_" + property.mEnumerationName.identifierRepresentation + " (HERE)",
            !nameForCheckingVarUsing: outEnumeratorCppName +".current_" + property.mEnumerationName.identifierRepresentation + " (HERE)"
@@ -364,7 +364,7 @@ struct @forInstructionEnumeratedObjectAST {
 
 final class @forInstructionAST : @semanticInstructionAST {
   private let [@forInstructionEnumeratedObjectAST] mEnumeratedObjectList
-  private let @lString mIndexVariableName
+  private let @LocatedString mIndexVariableName
   private let @semanticExpressionAST mWhileExpression
   private let @Location mEndOf_while_expression
   private let [@semanticInstructionAST] mBeforeInstructionList
@@ -392,7 +392,7 @@ final class @forInstructionAST : @semanticInstructionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSemanticInstruction (let @lString inUsefulnessCallerEntityName,
+  override proc analyzeSemanticInstruction (let @LocatedString inUsefulnessCallerEntityName,
                                             ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                             let @analysisContext inAnalysisContext,
                                             ?!@unifiedTypeMap ioTypeMap,

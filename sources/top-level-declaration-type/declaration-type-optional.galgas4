@@ -18,8 +18,8 @@
 //--------------------------------------------------------------------------------------------------
 
 final class @optionalTypeDeclarationAST : @semanticDeclarationAST {
-  private let @lString optionalTypeName #initArgLabel
-  private let @lString unwrappedTypeName #initArgLabel
+  private let @LocatedString optionalTypeName #initArgLabel
+  private let @LocatedString unwrappedTypeName #initArgLabel
   private let @Bool isUsefull #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -53,9 +53,9 @@ final class @optionalTypeDeclarationAST : @semanticDeclarationAST {
     ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
     ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
     ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let selfKey = @lString ("@" + self.optionalTypeName, self.optionalTypeName.location)
+    let selfKey = @LocatedString ("@" + self.optionalTypeName, self.optionalTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (selfKey, self)
-    let unwrappedKey = @lString ("@" + self.unwrappedTypeName, self.unwrappedTypeName.location)
+    let unwrappedKey = @LocatedString ("@" + self.unwrappedTypeName, self.unwrappedTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addEdge (!from: selfKey, !to: unwrappedKey)
   }
 
@@ -158,7 +158,7 @@ final class @optionalTypeDeclarationAST : @semanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc semanticAnalysis (
-    ?![@lString] ioUsefulnessRootEntities,
+    ?![@LocatedString] ioUsefulnessRootEntities,
     ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
     let @String _inProductDirectory,
     let @semanticContext _inSemanticContext,

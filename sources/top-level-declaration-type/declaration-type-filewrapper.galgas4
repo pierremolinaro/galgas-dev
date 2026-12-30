@@ -41,20 +41,20 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <filewrapper_declaration> (?private: @Bool inIsPrivate, ?!@galgasDeclarationAST ioDeclarations) {
-    $@type$ (?let @lString filewrapperName) indexing (filewrapperDefinition)
+    $@type$ (?let @LocatedString filewrapperName) indexing (filewrapperDefinition)
     $:$
-    $literal-string$ (?let @lString filewrapperPath)
-    var [@lString] filewrapperTextFileExtensionList = []
-    var [@lString] filewrapperBinaryFileExtensionList = []
+    $literal-string$ (?let @LocatedString filewrapperPath)
+    var [@LocatedString] filewrapperTextFileExtensionList = []
+    var [@LocatedString] filewrapperBinaryFileExtensionList = []
     ${$
     repeat
     while
       $#textFileExtension$
-      $literal-string$ (?let @lString pathExtension)
+      $literal-string$ (?let @LocatedString pathExtension)
       filewrapperTextFileExtensionList ++= pathExtension
     while
       $#binaryFileExtension$
-      $literal-string$ (?let @lString pathExtension)
+      $literal-string$ (?let @LocatedString pathExtension)
       filewrapperBinaryFileExtensionList ++= pathExtension
     end
     $}$
@@ -78,8 +78,8 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 map @filewrapperMap {
-  public let @lString mFilewrapperPath
-  public let [@lString] mFilewrapperExtensionList
+  public let @LocatedString mFilewrapperPath
+  public let [@LocatedString] mFilewrapperExtensionList
   public let @wrapperFileMap mFilewrapperFileMap
   public let @wrapperDirectoryMap mFilewrapperDirectoryMap
   public let @Bool mIsInternal
@@ -98,10 +98,10 @@ map @wrapperExtensionMap {
 final class @filewrapperDeclarationAST : @semanticDeclarationAST {
   private let @Bool mIsInternal
   private let @String mSourceFileAbsolutePath
-  private let @lString mFilewrapperName
-  private let @lString mFilewrapperPath
-  private let [@lString] mFilewrapperTextFileExtensionList
-  private let [@lString] mFilewrapperBinaryFileExtensionList
+  private let @LocatedString mFilewrapperName
+  private let @LocatedString mFilewrapperPath
+  private let [@LocatedString] mFilewrapperTextFileExtensionList
+  private let [@LocatedString] mFilewrapperBinaryFileExtensionList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -134,7 +134,7 @@ final class @filewrapperDeclarationAST : @semanticDeclarationAST {
                      ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
                      ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
                      ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lString ("@" + self.mFilewrapperName, self.mFilewrapperName.location)
+    let key = @LocatedString ("@" + self.mFilewrapperName, self.mFilewrapperName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
@@ -257,7 +257,7 @@ final class @filewrapperDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lString] _ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@LocatedString] _ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                   let @String _inProductDirectory,
                                   let @semanticContext _inSemanticContext,
@@ -571,7 +571,7 @@ private proc recursivelyEnumerateDirectories (let @String inAbsoluteSourcePath,
     if inTextFileExtensionMap.contains (value.pathExtension) then
       let @String absoluteFilePath = inAbsoluteSourcePath + "/" + value
       !?outWrapperFileMap.insertKey
-        (@lString (value, @Location.here),
+        (@LocatedString (value, @Location.here),
         absoluteFilePath,
         true, // Text File
         currentDirectoryIndex,
@@ -581,7 +581,7 @@ private proc recursivelyEnumerateDirectories (let @String inAbsoluteSourcePath,
     elsif inBinaryFileExtensionMap.contains (value.pathExtension) then
       let @String absoluteFilePath = inAbsoluteSourcePath + "/" + value
       !?outWrapperFileMap.insertKey
-        (@lString (value, @Location.here),
+        (@LocatedString (value, @Location.here),
         absoluteFilePath,
         false, // Binary file
         currentDirectoryIndex,
