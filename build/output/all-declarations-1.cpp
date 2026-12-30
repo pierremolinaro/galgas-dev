@@ -9854,7 +9854,7 @@ GGS_Location GGS_LexicalStyleMap::getter_locationForKey (const GGS_String & inKe
                                                          COMMA_LOCATION_ARGS) const {
   GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_LexicalStyleMap_2D_ELEMENT> info = infoForKey (inKey.stringValue ()) ;
+    const SharedGenericPtrWithValueSemantics <GGS_LexicalStyleMap_5F_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
       String message = "'locationForKey' map reader run-time error: the '" ;
       message.appendString (inKey.stringValue ()) ;
@@ -9893,18 +9893,18 @@ void GGS_LexicalStyleMap::drop (void)  {
 //--------------------------------------------------------------------------------------------------
 
 void GGS_LexicalStyleMap::build (LOCATION_ARGS) {
-  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_LexicalStyleMap_2D_ELEMENT>>::make (THERE) ;
+  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_LexicalStyleMap_5F_element>>::make (THERE) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_LexicalStyleMap::performInsert (const GGS_LexicalStyleMap_2D_ELEMENT & inElement,
+void GGS_LexicalStyleMap::performInsert (const GGS_LexicalStyleMap_5F_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) {
   if (isValid () && inElement.mProperty_lkey.isValid ()) {
-    OptionalSharedRef <GenericMapNode <GGS_LexicalStyleMap_2D_ELEMENT>> existingNode ;
+    OptionalSharedRef <GenericMapNode <GGS_LexicalStyleMap_5F_element>> existingNode ;
     const bool allowReplacing = false ;
     mSharedRoot.insulate (THERE) ;
     mSharedRoot->insertOrReplaceInfo (
@@ -9929,12 +9929,12 @@ void GGS_LexicalStyleMap::performInsert (const GGS_LexicalStyleMap_2D_ELEMENT & 
 
 //--------------------------------------------------------------------------------------------------
 
-const SharedGenericPtrWithValueSemantics <GGS_LexicalStyleMap_2D_ELEMENT>
+const SharedGenericPtrWithValueSemantics <GGS_LexicalStyleMap_5F_element>
 GGS_LexicalStyleMap::infoForKey (const String & inKey) const {
   if (mSharedRoot.isNotNil ()) {
     return mSharedRoot->infoForKey (inKey) ;
   }else{
-    return SharedGenericPtrWithValueSemantics <GGS_LexicalStyleMap_2D_ELEMENT> () ;
+    return SharedGenericPtrWithValueSemantics <GGS_LexicalStyleMap_5F_element> () ;
   }
 }
 
@@ -9950,12 +9950,12 @@ int32_t GGS_LexicalStyleMap::count (void) const  {
 
 //--------------------------------------------------------------------------------------------------
 
-GenericArray <SharedGenericPtrWithValueSemantics <GGS_LexicalStyleMap_2D_ELEMENT>>
+GenericArray <SharedGenericPtrWithValueSemantics <GGS_LexicalStyleMap_5F_element>>
 GGS_LexicalStyleMap::sortedInfoArray (void) const {
   if (mSharedRoot.isNotNil ()) {
     return mSharedRoot->sortedInfoArray () ;
   }else{
-    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_LexicalStyleMap_2D_ELEMENT>> () ;
+    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_LexicalStyleMap_5F_element>> () ;
   }
 }
 
@@ -9980,16 +9980,16 @@ void GGS_LexicalStyleMap::findNearestKey (const String & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalStyleMap_2D_ELEMENT_3F_ GGS_LexicalStyleMap::readSubscript__3F_ (const class GGS_String & inKey,
+GGS_LexicalStyleMap_5F_element_3F_ GGS_LexicalStyleMap::readSubscript__3F_ (const class GGS_String & inKey,
                       Compiler * /* inCompiler */
                       COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_LexicalStyleMap_2D_ELEMENT_3F_ result ;
+  GGS_LexicalStyleMap_5F_element_3F_ result ;
   if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_LexicalStyleMap_2D_ELEMENT> info = infoForKey (inKey.stringValue ()) ;
+    const SharedGenericPtrWithValueSemantics <GGS_LexicalStyleMap_5F_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
-      result = GGS_LexicalStyleMap_2D_ELEMENT_3F_::init_nil () ;
+      result = GGS_LexicalStyleMap_5F_element_3F_::init_nil () ;
     }else{
-      GGS_LexicalStyleMap_2D_ELEMENT element ;
+      GGS_LexicalStyleMap_5F_element element ;
       element.mProperty_lkey = info->mProperty_lkey ;
       element.mProperty_mComment = info->mProperty_mComment ;
       element.mProperty_mStyleIndex = info->mProperty_mStyleIndex ;
@@ -10006,7 +10006,7 @@ void GGS_LexicalStyleMap::setter_insert (GGS_LocatedString inLKey,
                                          GGS_U_33__32_ inArgument1,
                                          Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) {
-  const GGS_LexicalStyleMap_2D_ELEMENT element (inLKey, inArgument0, inArgument1) ;
+  const GGS_LexicalStyleMap_5F_element element (inLKey, inArgument0, inArgument1) ;
   const char * kInsertErrorMessage = "the '%K' style is already declared in %L" ;
   const char * kShadowErrorMessage = nullptr ;
   performInsert (element, kInsertErrorMessage, kShadowErrorMessage, inCompiler COMMA_THERE) ;
@@ -10019,7 +10019,7 @@ void GGS_LexicalStyleMap::method_search (GGS_LocatedString inLKey,
                                          GGS_U_33__32_ & outArgument1,
                                          Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) const {
-  SharedGenericPtrWithValueSemantics <GGS_LexicalStyleMap_2D_ELEMENT> info ;
+  SharedGenericPtrWithValueSemantics <GGS_LexicalStyleMap_5F_element> info ;
   if (isValid () && inLKey.isValid ()) {
     const String key = inLKey.mProperty_string.stringValue () ;
     info = infoForKey (key) ;
@@ -10047,7 +10047,7 @@ void GGS_LexicalStyleMap::setter_setMCommentForKey (GGS_LocatedString inValue,
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_LexicalStyleMap_2D_ELEMENT>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_LexicalStyleMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -10067,7 +10067,7 @@ void GGS_LexicalStyleMap::setter_setMStyleIndexForKey (GGS_U_33__32_ inValue,
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_LexicalStyleMap_2D_ELEMENT>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_LexicalStyleMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -10090,7 +10090,7 @@ mIndex (0) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalStyleMap_2D_ELEMENT DownEnumerator_LexicalStyleMap::current (LOCATION_ARGS) const {
+GGS_LexicalStyleMap_5F_element DownEnumerator_LexicalStyleMap::current (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE).value () ;
 }
 
@@ -10123,7 +10123,7 @@ mIndex (0) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalStyleMap_2D_ELEMENT UpEnumerator_LexicalStyleMap::current (LOCATION_ARGS) const {
+GGS_LexicalStyleMap_5F_element UpEnumerator_LexicalStyleMap::current (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE).value () ;
 }
 
@@ -13021,7 +13021,7 @@ GGS_Location GGS_ConstantIndexMap::getter_locationForKey (const GGS_String & inK
                                                           COMMA_LOCATION_ARGS) const {
   GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_ConstantIndexMap_2D_ELEMENT> info = infoForKey (inKey.stringValue ()) ;
+    const SharedGenericPtrWithValueSemantics <GGS_ConstantIndexMap_5F_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
       String message = "'locationForKey' map reader run-time error: the '" ;
       message.appendString (inKey.stringValue ()) ;
@@ -13060,18 +13060,18 @@ void GGS_ConstantIndexMap::drop (void)  {
 //--------------------------------------------------------------------------------------------------
 
 void GGS_ConstantIndexMap::build (LOCATION_ARGS) {
-  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_ConstantIndexMap_2D_ELEMENT>>::make (THERE) ;
+  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_ConstantIndexMap_5F_element>>::make (THERE) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ConstantIndexMap::performInsert (const GGS_ConstantIndexMap_2D_ELEMENT & inElement,
+void GGS_ConstantIndexMap::performInsert (const GGS_ConstantIndexMap_5F_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) {
   if (isValid () && inElement.mProperty_lkey.isValid ()) {
-    OptionalSharedRef <GenericMapNode <GGS_ConstantIndexMap_2D_ELEMENT>> existingNode ;
+    OptionalSharedRef <GenericMapNode <GGS_ConstantIndexMap_5F_element>> existingNode ;
     const bool allowReplacing = false ;
     mSharedRoot.insulate (THERE) ;
     mSharedRoot->insertOrReplaceInfo (
@@ -13096,12 +13096,12 @@ void GGS_ConstantIndexMap::performInsert (const GGS_ConstantIndexMap_2D_ELEMENT 
 
 //--------------------------------------------------------------------------------------------------
 
-const SharedGenericPtrWithValueSemantics <GGS_ConstantIndexMap_2D_ELEMENT>
+const SharedGenericPtrWithValueSemantics <GGS_ConstantIndexMap_5F_element>
 GGS_ConstantIndexMap::infoForKey (const String & inKey) const {
   if (mSharedRoot.isNotNil ()) {
     return mSharedRoot->infoForKey (inKey) ;
   }else{
-    return SharedGenericPtrWithValueSemantics <GGS_ConstantIndexMap_2D_ELEMENT> () ;
+    return SharedGenericPtrWithValueSemantics <GGS_ConstantIndexMap_5F_element> () ;
   }
 }
 
@@ -13117,12 +13117,12 @@ int32_t GGS_ConstantIndexMap::count (void) const  {
 
 //--------------------------------------------------------------------------------------------------
 
-GenericArray <SharedGenericPtrWithValueSemantics <GGS_ConstantIndexMap_2D_ELEMENT>>
+GenericArray <SharedGenericPtrWithValueSemantics <GGS_ConstantIndexMap_5F_element>>
 GGS_ConstantIndexMap::sortedInfoArray (void) const {
   if (mSharedRoot.isNotNil ()) {
     return mSharedRoot->sortedInfoArray () ;
   }else{
-    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_ConstantIndexMap_2D_ELEMENT>> () ;
+    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_ConstantIndexMap_5F_element>> () ;
   }
 }
 
@@ -13147,16 +13147,16 @@ void GGS_ConstantIndexMap::findNearestKey (const String & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ConstantIndexMap_2D_ELEMENT_3F_ GGS_ConstantIndexMap::readSubscript__3F_ (const class GGS_String & inKey,
+GGS_ConstantIndexMap_5F_element_3F_ GGS_ConstantIndexMap::readSubscript__3F_ (const class GGS_String & inKey,
                       Compiler * /* inCompiler */
                       COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_ConstantIndexMap_2D_ELEMENT_3F_ result ;
+  GGS_ConstantIndexMap_5F_element_3F_ result ;
   if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_ConstantIndexMap_2D_ELEMENT> info = infoForKey (inKey.stringValue ()) ;
+    const SharedGenericPtrWithValueSemantics <GGS_ConstantIndexMap_5F_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
-      result = GGS_ConstantIndexMap_2D_ELEMENT_3F_::init_nil () ;
+      result = GGS_ConstantIndexMap_5F_element_3F_::init_nil () ;
     }else{
-      GGS_ConstantIndexMap_2D_ELEMENT element ;
+      GGS_ConstantIndexMap_5F_element element ;
       element.mProperty_lkey = info->mProperty_lkey ;
       element.mProperty_mIndex = info->mProperty_mIndex ;
       element.mProperty_mAssociatedTypeList = info->mProperty_mAssociatedTypeList ;
@@ -13173,7 +13173,7 @@ void GGS_ConstantIndexMap::setter_insertKey (GGS_LocatedString inLKey,
                                              GGS__5B_AssociatedValueDescriptor_5D_ inArgument1,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) {
-  const GGS_ConstantIndexMap_2D_ELEMENT element (inLKey, inArgument0, inArgument1) ;
+  const GGS_ConstantIndexMap_5F_element element (inLKey, inArgument0, inArgument1) ;
   const char * kInsertErrorMessage = "the '%K' constant is already declared" ;
   const char * kShadowErrorMessage = nullptr ;
   performInsert (element, kInsertErrorMessage, kShadowErrorMessage, inCompiler COMMA_THERE) ;
@@ -13186,7 +13186,7 @@ void GGS_ConstantIndexMap::method_searchKey (GGS_LocatedString inLKey,
                                              GGS__5B_AssociatedValueDescriptor_5D_ & outArgument1,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const {
-  SharedGenericPtrWithValueSemantics <GGS_ConstantIndexMap_2D_ELEMENT> info ;
+  SharedGenericPtrWithValueSemantics <GGS_ConstantIndexMap_5F_element> info ;
   if (isValid () && inLKey.isValid ()) {
     const String key = inLKey.mProperty_string.stringValue () ;
     info = infoForKey (key) ;
@@ -13214,7 +13214,7 @@ void GGS_ConstantIndexMap::setter_setMIndexForKey (GGS_U_33__32_ inValue,
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_ConstantIndexMap_2D_ELEMENT>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_ConstantIndexMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -13234,7 +13234,7 @@ void GGS_ConstantIndexMap::setter_setMAssociatedTypeListForKey (GGS__5B_Associat
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_ConstantIndexMap_2D_ELEMENT>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_ConstantIndexMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -13256,8 +13256,8 @@ ComparisonResult GGS_ConstantIndexMap::objectCompare (const GGS_ConstantIndexMap
       result = ComparisonResult::firstOperandGreaterThanSecond ;
     }else{
       result = ComparisonResult::operandEqual ;
-      const GenericArray <SharedGenericPtrWithValueSemantics <GGS_ConstantIndexMap_2D_ELEMENT>> left = sortedInfoArray () ;
-      const GenericArray <SharedGenericPtrWithValueSemantics <GGS_ConstantIndexMap_2D_ELEMENT>> right = inOperand.sortedInfoArray () ;
+      const GenericArray <SharedGenericPtrWithValueSemantics <GGS_ConstantIndexMap_5F_element>> left = sortedInfoArray () ;
+      const GenericArray <SharedGenericPtrWithValueSemantics <GGS_ConstantIndexMap_5F_element>> right = inOperand.sortedInfoArray () ;
       for (int32_t i = 0 ; (i < count ()) && (result == ComparisonResult::operandEqual) ; i++) {
         result = left (i COMMA_HERE).value ().objectCompare (right (i COMMA_HERE).value ()) ;
       }
@@ -13278,7 +13278,7 @@ mIndex (0) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ConstantIndexMap_2D_ELEMENT DownEnumerator_ConstantIndexMap::current (LOCATION_ARGS) const {
+GGS_ConstantIndexMap_5F_element DownEnumerator_ConstantIndexMap::current (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE).value () ;
 }
 
@@ -13311,7 +13311,7 @@ mIndex (0) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ConstantIndexMap_2D_ELEMENT UpEnumerator_ConstantIndexMap::current (LOCATION_ARGS) const {
+GGS_ConstantIndexMap_5F_element UpEnumerator_ConstantIndexMap::current (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE).value () ;
 }
 
@@ -13419,7 +13419,7 @@ GGS_Location GGS_PropertyMap::getter_locationForKey (const GGS_String & inKey,
                                                      COMMA_LOCATION_ARGS) const {
   GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_PropertyMap_2D_ELEMENT> info = infoForKey (inKey.stringValue ()) ;
+    const SharedGenericPtrWithValueSemantics <GGS_PropertyMap_5F_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
       String message = "'locationForKey' map reader run-time error: the '" ;
       message.appendString (inKey.stringValue ()) ;
@@ -13458,18 +13458,18 @@ void GGS_PropertyMap::drop (void)  {
 //--------------------------------------------------------------------------------------------------
 
 void GGS_PropertyMap::build (LOCATION_ARGS) {
-  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_PropertyMap_2D_ELEMENT>>::make (THERE) ;
+  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_PropertyMap_5F_element>>::make (THERE) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_PropertyMap::performInsert (const GGS_PropertyMap_2D_ELEMENT & inElement,
+void GGS_PropertyMap::performInsert (const GGS_PropertyMap_5F_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) {
   if (isValid () && inElement.mProperty_lkey.isValid ()) {
-    OptionalSharedRef <GenericMapNode <GGS_PropertyMap_2D_ELEMENT>> existingNode ;
+    OptionalSharedRef <GenericMapNode <GGS_PropertyMap_5F_element>> existingNode ;
     const bool allowReplacing = false ;
     mSharedRoot.insulate (THERE) ;
     mSharedRoot->insertOrReplaceInfo (
@@ -13494,12 +13494,12 @@ void GGS_PropertyMap::performInsert (const GGS_PropertyMap_2D_ELEMENT & inElemen
 
 //--------------------------------------------------------------------------------------------------
 
-const SharedGenericPtrWithValueSemantics <GGS_PropertyMap_2D_ELEMENT>
+const SharedGenericPtrWithValueSemantics <GGS_PropertyMap_5F_element>
 GGS_PropertyMap::infoForKey (const String & inKey) const {
   if (mSharedRoot.isNotNil ()) {
     return mSharedRoot->infoForKey (inKey) ;
   }else{
-    return SharedGenericPtrWithValueSemantics <GGS_PropertyMap_2D_ELEMENT> () ;
+    return SharedGenericPtrWithValueSemantics <GGS_PropertyMap_5F_element> () ;
   }
 }
 
@@ -13515,12 +13515,12 @@ int32_t GGS_PropertyMap::count (void) const  {
 
 //--------------------------------------------------------------------------------------------------
 
-GenericArray <SharedGenericPtrWithValueSemantics <GGS_PropertyMap_2D_ELEMENT>>
+GenericArray <SharedGenericPtrWithValueSemantics <GGS_PropertyMap_5F_element>>
 GGS_PropertyMap::sortedInfoArray (void) const {
   if (mSharedRoot.isNotNil ()) {
     return mSharedRoot->sortedInfoArray () ;
   }else{
-    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_PropertyMap_2D_ELEMENT>> () ;
+    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_PropertyMap_5F_element>> () ;
   }
 }
 
@@ -13545,16 +13545,16 @@ void GGS_PropertyMap::findNearestKey (const String & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_PropertyMap_2D_ELEMENT_3F_ GGS_PropertyMap::readSubscript__3F_ (const class GGS_String & inKey,
+GGS_PropertyMap_5F_element_3F_ GGS_PropertyMap::readSubscript__3F_ (const class GGS_String & inKey,
                       Compiler * /* inCompiler */
                       COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_PropertyMap_2D_ELEMENT_3F_ result ;
+  GGS_PropertyMap_5F_element_3F_ result ;
   if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_PropertyMap_2D_ELEMENT> info = infoForKey (inKey.stringValue ()) ;
+    const SharedGenericPtrWithValueSemantics <GGS_PropertyMap_5F_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
-      result = GGS_PropertyMap_2D_ELEMENT_3F_::init_nil () ;
+      result = GGS_PropertyMap_5F_element_3F_::init_nil () ;
     }else{
-      GGS_PropertyMap_2D_ELEMENT element ;
+      GGS_PropertyMap_5F_element element ;
       element.mProperty_lkey = info->mProperty_lkey ;
       element.mProperty_mAccessControl = info->mProperty_mAccessControl ;
       element.mProperty_mIsConstant = info->mProperty_mIsConstant ;
@@ -13573,7 +13573,7 @@ void GGS_PropertyMap::setter_insertKey (GGS_LocatedString inLKey,
                                         GGS_UnifiedTypeMapEntry inArgument2,
                                         Compiler * inCompiler
                                         COMMA_LOCATION_ARGS) {
-  const GGS_PropertyMap_2D_ELEMENT element (inLKey, inArgument0, inArgument1, inArgument2) ;
+  const GGS_PropertyMap_5F_element element (inLKey, inArgument0, inArgument1, inArgument2) ;
   const char * kInsertErrorMessage = "the '%K' property has been already declared in %L" ;
   const char * kShadowErrorMessage = nullptr ;
   performInsert (element, kInsertErrorMessage, kShadowErrorMessage, inCompiler COMMA_THERE) ;
@@ -13587,7 +13587,7 @@ void GGS_PropertyMap::method_searchKey (GGS_LocatedString inLKey,
                                         GGS_UnifiedTypeMapEntry & outArgument2,
                                         Compiler * inCompiler
                                         COMMA_LOCATION_ARGS) const {
-  SharedGenericPtrWithValueSemantics <GGS_PropertyMap_2D_ELEMENT> info ;
+  SharedGenericPtrWithValueSemantics <GGS_PropertyMap_5F_element> info ;
   if (isValid () && inLKey.isValid ()) {
     const String key = inLKey.mProperty_string.stringValue () ;
     info = infoForKey (key) ;
@@ -13617,7 +13617,7 @@ void GGS_PropertyMap::setter_setMAccessControlForKey (GGS_AccessControl inValue,
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_PropertyMap_2D_ELEMENT>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_PropertyMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -13637,7 +13637,7 @@ void GGS_PropertyMap::setter_setMIsConstantForKey (GGS_Bool inValue,
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_PropertyMap_2D_ELEMENT>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_PropertyMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -13657,7 +13657,7 @@ void GGS_PropertyMap::setter_setMPropertyTypeForKey (GGS_UnifiedTypeMapEntry inV
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_PropertyMap_2D_ELEMENT>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_PropertyMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -13680,7 +13680,7 @@ mIndex (0) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_PropertyMap_2D_ELEMENT DownEnumerator_PropertyMap::current (LOCATION_ARGS) const {
+GGS_PropertyMap_5F_element DownEnumerator_PropertyMap::current (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE).value () ;
 }
 
@@ -13719,7 +13719,7 @@ mIndex (0) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_PropertyMap_2D_ELEMENT UpEnumerator_PropertyMap::current (LOCATION_ARGS) const {
+GGS_PropertyMap_5F_element UpEnumerator_PropertyMap::current (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE).value () ;
 }
 
@@ -13833,7 +13833,7 @@ GGS_Location GGS_InitializerMap::getter_locationForKey (const GGS_String & inKey
                                                         COMMA_LOCATION_ARGS) const {
   GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_InitializerMap_2D_ELEMENT> info = infoForKey (inKey.stringValue ()) ;
+    const SharedGenericPtrWithValueSemantics <GGS_InitializerMap_5F_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
       String message = "'locationForKey' map reader run-time error: the '" ;
       message.appendString (inKey.stringValue ()) ;
@@ -13872,18 +13872,18 @@ void GGS_InitializerMap::drop (void)  {
 //--------------------------------------------------------------------------------------------------
 
 void GGS_InitializerMap::build (LOCATION_ARGS) {
-  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_InitializerMap_2D_ELEMENT>>::make (THERE) ;
+  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_InitializerMap_5F_element>>::make (THERE) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_InitializerMap::performInsert (const GGS_InitializerMap_2D_ELEMENT & inElement,
+void GGS_InitializerMap::performInsert (const GGS_InitializerMap_5F_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) {
   if (isValid () && inElement.mProperty_lkey.isValid ()) {
-    OptionalSharedRef <GenericMapNode <GGS_InitializerMap_2D_ELEMENT>> existingNode ;
+    OptionalSharedRef <GenericMapNode <GGS_InitializerMap_5F_element>> existingNode ;
     const bool allowReplacing = false ;
     mSharedRoot.insulate (THERE) ;
     mSharedRoot->insertOrReplaceInfo (
@@ -13908,12 +13908,12 @@ void GGS_InitializerMap::performInsert (const GGS_InitializerMap_2D_ELEMENT & in
 
 //--------------------------------------------------------------------------------------------------
 
-const SharedGenericPtrWithValueSemantics <GGS_InitializerMap_2D_ELEMENT>
+const SharedGenericPtrWithValueSemantics <GGS_InitializerMap_5F_element>
 GGS_InitializerMap::infoForKey (const String & inKey) const {
   if (mSharedRoot.isNotNil ()) {
     return mSharedRoot->infoForKey (inKey) ;
   }else{
-    return SharedGenericPtrWithValueSemantics <GGS_InitializerMap_2D_ELEMENT> () ;
+    return SharedGenericPtrWithValueSemantics <GGS_InitializerMap_5F_element> () ;
   }
 }
 
@@ -13929,12 +13929,12 @@ int32_t GGS_InitializerMap::count (void) const  {
 
 //--------------------------------------------------------------------------------------------------
 
-GenericArray <SharedGenericPtrWithValueSemantics <GGS_InitializerMap_2D_ELEMENT>>
+GenericArray <SharedGenericPtrWithValueSemantics <GGS_InitializerMap_5F_element>>
 GGS_InitializerMap::sortedInfoArray (void) const {
   if (mSharedRoot.isNotNil ()) {
     return mSharedRoot->sortedInfoArray () ;
   }else{
-    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_InitializerMap_2D_ELEMENT>> () ;
+    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_InitializerMap_5F_element>> () ;
   }
 }
 
@@ -13959,16 +13959,16 @@ void GGS_InitializerMap::findNearestKey (const String & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_InitializerMap_2D_ELEMENT_3F_ GGS_InitializerMap::readSubscript__3F_ (const class GGS_String & inKey,
+GGS_InitializerMap_5F_element_3F_ GGS_InitializerMap::readSubscript__3F_ (const class GGS_String & inKey,
                       Compiler * /* inCompiler */
                       COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_InitializerMap_2D_ELEMENT_3F_ result ;
+  GGS_InitializerMap_5F_element_3F_ result ;
   if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_InitializerMap_2D_ELEMENT> info = infoForKey (inKey.stringValue ()) ;
+    const SharedGenericPtrWithValueSemantics <GGS_InitializerMap_5F_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
-      result = GGS_InitializerMap_2D_ELEMENT_3F_::init_nil () ;
+      result = GGS_InitializerMap_5F_element_3F_::init_nil () ;
     }else{
-      GGS_InitializerMap_2D_ELEMENT element ;
+      GGS_InitializerMap_5F_element element ;
       element.mProperty_lkey = info->mProperty_lkey ;
       element.mProperty_mArgumentTypeList = info->mProperty_mArgumentTypeList ;
       element.mProperty_hasCompilerArgument = info->mProperty_hasCompilerArgument ;
@@ -13985,7 +13985,7 @@ void GGS_InitializerMap::setter_insertKey (GGS_LocatedString inLKey,
                                            GGS_Bool inArgument1,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) {
-  const GGS_InitializerMap_2D_ELEMENT element (inLKey, inArgument0, inArgument1) ;
+  const GGS_InitializerMap_5F_element element (inLKey, inArgument0, inArgument1) ;
   const char * kInsertErrorMessage = "the '%K' initializer has been already defined" ;
   const char * kShadowErrorMessage = nullptr ;
   performInsert (element, kInsertErrorMessage, kShadowErrorMessage, inCompiler COMMA_THERE) ;
@@ -13998,7 +13998,7 @@ void GGS_InitializerMap::method_searchKey (GGS_LocatedString inLKey,
                                            GGS_Bool & outArgument1,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) const {
-  SharedGenericPtrWithValueSemantics <GGS_InitializerMap_2D_ELEMENT> info ;
+  SharedGenericPtrWithValueSemantics <GGS_InitializerMap_5F_element> info ;
   if (isValid () && inLKey.isValid ()) {
     const String key = inLKey.mProperty_string.stringValue () ;
     info = infoForKey (key) ;
@@ -14026,7 +14026,7 @@ void GGS_InitializerMap::setter_setMArgumentTypeListForKey (GGS__5B_FunctionSign
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_InitializerMap_2D_ELEMENT>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_InitializerMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -14046,7 +14046,7 @@ void GGS_InitializerMap::setter_setHasCompilerArgumentForKey (GGS_Bool inValue,
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_InitializerMap_2D_ELEMENT>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_InitializerMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -14069,7 +14069,7 @@ mIndex (0) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_InitializerMap_2D_ELEMENT DownEnumerator_InitializerMap::current (LOCATION_ARGS) const {
+GGS_InitializerMap_5F_element DownEnumerator_InitializerMap::current (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE).value () ;
 }
 
@@ -14102,7 +14102,7 @@ mIndex (0) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_InitializerMap_2D_ELEMENT UpEnumerator_InitializerMap::current (LOCATION_ARGS) const {
+GGS_InitializerMap_5F_element UpEnumerator_InitializerMap::current (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE).value () ;
 }
 
@@ -14210,7 +14210,7 @@ GGS_Location GGS_ClassFunctionMap::getter_locationForKey (const GGS_String & inK
                                                           COMMA_LOCATION_ARGS) const {
   GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_ClassFunctionMap_2D_ELEMENT> info = infoForKey (inKey.stringValue ()) ;
+    const SharedGenericPtrWithValueSemantics <GGS_ClassFunctionMap_5F_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
       String message = "'locationForKey' map reader run-time error: the '" ;
       message.appendString (inKey.stringValue ()) ;
@@ -14249,18 +14249,18 @@ void GGS_ClassFunctionMap::drop (void)  {
 //--------------------------------------------------------------------------------------------------
 
 void GGS_ClassFunctionMap::build (LOCATION_ARGS) {
-  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_ClassFunctionMap_2D_ELEMENT>>::make (THERE) ;
+  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_ClassFunctionMap_5F_element>>::make (THERE) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ClassFunctionMap::performInsert (const GGS_ClassFunctionMap_2D_ELEMENT & inElement,
+void GGS_ClassFunctionMap::performInsert (const GGS_ClassFunctionMap_5F_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) {
   if (isValid () && inElement.mProperty_lkey.isValid ()) {
-    OptionalSharedRef <GenericMapNode <GGS_ClassFunctionMap_2D_ELEMENT>> existingNode ;
+    OptionalSharedRef <GenericMapNode <GGS_ClassFunctionMap_5F_element>> existingNode ;
     const bool allowReplacing = false ;
     mSharedRoot.insulate (THERE) ;
     mSharedRoot->insertOrReplaceInfo (
@@ -14285,12 +14285,12 @@ void GGS_ClassFunctionMap::performInsert (const GGS_ClassFunctionMap_2D_ELEMENT 
 
 //--------------------------------------------------------------------------------------------------
 
-const SharedGenericPtrWithValueSemantics <GGS_ClassFunctionMap_2D_ELEMENT>
+const SharedGenericPtrWithValueSemantics <GGS_ClassFunctionMap_5F_element>
 GGS_ClassFunctionMap::infoForKey (const String & inKey) const {
   if (mSharedRoot.isNotNil ()) {
     return mSharedRoot->infoForKey (inKey) ;
   }else{
-    return SharedGenericPtrWithValueSemantics <GGS_ClassFunctionMap_2D_ELEMENT> () ;
+    return SharedGenericPtrWithValueSemantics <GGS_ClassFunctionMap_5F_element> () ;
   }
 }
 
@@ -14306,12 +14306,12 @@ int32_t GGS_ClassFunctionMap::count (void) const  {
 
 //--------------------------------------------------------------------------------------------------
 
-GenericArray <SharedGenericPtrWithValueSemantics <GGS_ClassFunctionMap_2D_ELEMENT>>
+GenericArray <SharedGenericPtrWithValueSemantics <GGS_ClassFunctionMap_5F_element>>
 GGS_ClassFunctionMap::sortedInfoArray (void) const {
   if (mSharedRoot.isNotNil ()) {
     return mSharedRoot->sortedInfoArray () ;
   }else{
-    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_ClassFunctionMap_2D_ELEMENT>> () ;
+    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_ClassFunctionMap_5F_element>> () ;
   }
 }
 
@@ -14336,16 +14336,16 @@ void GGS_ClassFunctionMap::findNearestKey (const String & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ClassFunctionMap_2D_ELEMENT_3F_ GGS_ClassFunctionMap::readSubscript__3F_ (const class GGS_String & inKey,
+GGS_ClassFunctionMap_5F_element_3F_ GGS_ClassFunctionMap::readSubscript__3F_ (const class GGS_String & inKey,
                       Compiler * /* inCompiler */
                       COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_ClassFunctionMap_2D_ELEMENT_3F_ result ;
+  GGS_ClassFunctionMap_5F_element_3F_ result ;
   if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_ClassFunctionMap_2D_ELEMENT> info = infoForKey (inKey.stringValue ()) ;
+    const SharedGenericPtrWithValueSemantics <GGS_ClassFunctionMap_5F_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
-      result = GGS_ClassFunctionMap_2D_ELEMENT_3F_::init_nil () ;
+      result = GGS_ClassFunctionMap_5F_element_3F_::init_nil () ;
     }else{
-      GGS_ClassFunctionMap_2D_ELEMENT element ;
+      GGS_ClassFunctionMap_5F_element element ;
       element.mProperty_lkey = info->mProperty_lkey ;
       element.mProperty_argumentTypeList = info->mProperty_argumentTypeList ;
       element.mProperty_hasCompilerArgument = info->mProperty_hasCompilerArgument ;
@@ -14364,7 +14364,7 @@ void GGS_ClassFunctionMap::setter_insertKey (GGS_LocatedString inLKey,
                                              GGS_UnifiedTypeMapEntry inArgument2,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) {
-  const GGS_ClassFunctionMap_2D_ELEMENT element (inLKey, inArgument0, inArgument1, inArgument2) ;
+  const GGS_ClassFunctionMap_5F_element element (inLKey, inArgument0, inArgument1, inArgument2) ;
   const char * kInsertErrorMessage = "the '%K' class function has been already defined" ;
   const char * kShadowErrorMessage = nullptr ;
   performInsert (element, kInsertErrorMessage, kShadowErrorMessage, inCompiler COMMA_THERE) ;
@@ -14378,7 +14378,7 @@ void GGS_ClassFunctionMap::method_searchKey (GGS_LocatedString inLKey,
                                              GGS_UnifiedTypeMapEntry & outArgument2,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const {
-  SharedGenericPtrWithValueSemantics <GGS_ClassFunctionMap_2D_ELEMENT> info ;
+  SharedGenericPtrWithValueSemantics <GGS_ClassFunctionMap_5F_element> info ;
   if (isValid () && inLKey.isValid ()) {
     const String key = inLKey.mProperty_string.stringValue () ;
     info = infoForKey (key) ;
@@ -14406,8 +14406,8 @@ void GGS_ClassFunctionMap::setter_insertOrReplace (GGS_LocatedString inLKey,
                                                    GGS_Bool inArgument1,
                                                    GGS_UnifiedTypeMapEntry inArgument2
                                                    COMMA_LOCATION_ARGS) {
-  const GGS_ClassFunctionMap_2D_ELEMENT element (inLKey, inArgument0, inArgument1, inArgument2) ;
-  OptionalSharedRef <GenericMapNode <GGS_ClassFunctionMap_2D_ELEMENT>> unusedExistingNode ;
+  const GGS_ClassFunctionMap_5F_element element (inLKey, inArgument0, inArgument1, inArgument2) ;
+  OptionalSharedRef <GenericMapNode <GGS_ClassFunctionMap_5F_element>> unusedExistingNode ;
   const bool allowReplacing = true ;
   mSharedRoot.insulate (THERE) ;
   mSharedRoot->insertOrReplaceInfo (element, allowReplacing, unusedExistingNode COMMA_THERE) ;
@@ -14422,7 +14422,7 @@ void GGS_ClassFunctionMap::setter_setArgumentTypeListForKey (GGS__5B_FunctionSig
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_ClassFunctionMap_2D_ELEMENT>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_ClassFunctionMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -14442,7 +14442,7 @@ void GGS_ClassFunctionMap::setter_setHasCompilerArgumentForKey (GGS_Bool inValue
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_ClassFunctionMap_2D_ELEMENT>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_ClassFunctionMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -14462,7 +14462,7 @@ void GGS_ClassFunctionMap::setter_setReturnedTypeForKey (GGS_UnifiedTypeMapEntry
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_ClassFunctionMap_2D_ELEMENT>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_ClassFunctionMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -14485,7 +14485,7 @@ mIndex (0) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ClassFunctionMap_2D_ELEMENT DownEnumerator_ClassFunctionMap::current (LOCATION_ARGS) const {
+GGS_ClassFunctionMap_5F_element DownEnumerator_ClassFunctionMap::current (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE).value () ;
 }
 
@@ -14524,7 +14524,7 @@ mIndex (0) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ClassFunctionMap_2D_ELEMENT UpEnumerator_ClassFunctionMap::current (LOCATION_ARGS) const {
+GGS_ClassFunctionMap_5F_element UpEnumerator_ClassFunctionMap::current (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE).value () ;
 }
 
@@ -14638,7 +14638,7 @@ GGS_Location GGS_GetterMap::getter_locationForKey (const GGS_String & inKey,
                                                    COMMA_LOCATION_ARGS) const {
   GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_GetterMap_2D_ELEMENT> info = infoForKey (inKey.stringValue ()) ;
+    const SharedGenericPtrWithValueSemantics <GGS_GetterMap_5F_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
       String message = "'locationForKey' map reader run-time error: the '" ;
       message.appendString (inKey.stringValue ()) ;
@@ -14677,18 +14677,18 @@ void GGS_GetterMap::drop (void)  {
 //--------------------------------------------------------------------------------------------------
 
 void GGS_GetterMap::build (LOCATION_ARGS) {
-  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_GetterMap_2D_ELEMENT>>::make (THERE) ;
+  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_GetterMap_5F_element>>::make (THERE) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_GetterMap::performInsert (const GGS_GetterMap_2D_ELEMENT & inElement,
+void GGS_GetterMap::performInsert (const GGS_GetterMap_5F_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) {
   if (isValid () && inElement.mProperty_lkey.isValid ()) {
-    OptionalSharedRef <GenericMapNode <GGS_GetterMap_2D_ELEMENT>> existingNode ;
+    OptionalSharedRef <GenericMapNode <GGS_GetterMap_5F_element>> existingNode ;
     const bool allowReplacing = false ;
     mSharedRoot.insulate (THERE) ;
     mSharedRoot->insertOrReplaceInfo (
@@ -14713,12 +14713,12 @@ void GGS_GetterMap::performInsert (const GGS_GetterMap_2D_ELEMENT & inElement,
 
 //--------------------------------------------------------------------------------------------------
 
-const SharedGenericPtrWithValueSemantics <GGS_GetterMap_2D_ELEMENT>
+const SharedGenericPtrWithValueSemantics <GGS_GetterMap_5F_element>
 GGS_GetterMap::infoForKey (const String & inKey) const {
   if (mSharedRoot.isNotNil ()) {
     return mSharedRoot->infoForKey (inKey) ;
   }else{
-    return SharedGenericPtrWithValueSemantics <GGS_GetterMap_2D_ELEMENT> () ;
+    return SharedGenericPtrWithValueSemantics <GGS_GetterMap_5F_element> () ;
   }
 }
 
@@ -14734,12 +14734,12 @@ int32_t GGS_GetterMap::count (void) const  {
 
 //--------------------------------------------------------------------------------------------------
 
-GenericArray <SharedGenericPtrWithValueSemantics <GGS_GetterMap_2D_ELEMENT>>
+GenericArray <SharedGenericPtrWithValueSemantics <GGS_GetterMap_5F_element>>
 GGS_GetterMap::sortedInfoArray (void) const {
   if (mSharedRoot.isNotNil ()) {
     return mSharedRoot->sortedInfoArray () ;
   }else{
-    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_GetterMap_2D_ELEMENT>> () ;
+    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_GetterMap_5F_element>> () ;
   }
 }
 
@@ -14764,16 +14764,16 @@ void GGS_GetterMap::findNearestKey (const String & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_GetterMap_2D_ELEMENT_3F_ GGS_GetterMap::readSubscript__3F_ (const class GGS_String & inKey,
+GGS_GetterMap_5F_element_3F_ GGS_GetterMap::readSubscript__3F_ (const class GGS_String & inKey,
                       Compiler * /* inCompiler */
                       COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_GetterMap_2D_ELEMENT_3F_ result ;
+  GGS_GetterMap_5F_element_3F_ result ;
   if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_GetterMap_2D_ELEMENT> info = infoForKey (inKey.stringValue ()) ;
+    const SharedGenericPtrWithValueSemantics <GGS_GetterMap_5F_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
-      result = GGS_GetterMap_2D_ELEMENT_3F_::init_nil () ;
+      result = GGS_GetterMap_5F_element_3F_::init_nil () ;
     }else{
-      GGS_GetterMap_2D_ELEMENT element ;
+      GGS_GetterMap_5F_element element ;
       element.mProperty_lkey = info->mProperty_lkey ;
       element.mProperty_mKind = info->mProperty_mKind ;
       element.mProperty_mArgumentTypeList = info->mProperty_mArgumentTypeList ;
@@ -14798,7 +14798,7 @@ void GGS_GetterMap::setter_insertKey (GGS_LocatedString inLKey,
                                       GGS_MethodQualifier inArgument5,
                                       Compiler * inCompiler
                                       COMMA_LOCATION_ARGS) {
-  const GGS_GetterMap_2D_ELEMENT element (inLKey, inArgument0, inArgument1, inArgument2, inArgument3, inArgument4, inArgument5) ;
+  const GGS_GetterMap_5F_element element (inLKey, inArgument0, inArgument1, inArgument2, inArgument3, inArgument4, inArgument5) ;
   const char * kInsertErrorMessage = "the '%K' func is already declared" ;
   const char * kShadowErrorMessage = nullptr ;
   performInsert (element, kInsertErrorMessage, kShadowErrorMessage, inCompiler COMMA_THERE) ;
@@ -14815,7 +14815,7 @@ void GGS_GetterMap::method_searchKey (GGS_LocatedString inLKey,
                                       GGS_MethodQualifier & outArgument5,
                                       Compiler * inCompiler
                                       COMMA_LOCATION_ARGS) const {
-  SharedGenericPtrWithValueSemantics <GGS_GetterMap_2D_ELEMENT> info ;
+  SharedGenericPtrWithValueSemantics <GGS_GetterMap_5F_element> info ;
   if (isValid () && inLKey.isValid ()) {
     const String key = inLKey.mProperty_string.stringValue () ;
     info = infoForKey (key) ;
@@ -14852,8 +14852,8 @@ void GGS_GetterMap::setter_insertOrReplace (GGS_LocatedString inLKey,
                                             GGS_UnifiedTypeMapEntry inArgument4,
                                             GGS_MethodQualifier inArgument5
                                             COMMA_LOCATION_ARGS) {
-  const GGS_GetterMap_2D_ELEMENT element (inLKey, inArgument0, inArgument1, inArgument2, inArgument3, inArgument4, inArgument5) ;
-  OptionalSharedRef <GenericMapNode <GGS_GetterMap_2D_ELEMENT>> unusedExistingNode ;
+  const GGS_GetterMap_5F_element element (inLKey, inArgument0, inArgument1, inArgument2, inArgument3, inArgument4, inArgument5) ;
+  OptionalSharedRef <GenericMapNode <GGS_GetterMap_5F_element>> unusedExistingNode ;
   const bool allowReplacing = true ;
   mSharedRoot.insulate (THERE) ;
   mSharedRoot->insertOrReplaceInfo (element, allowReplacing, unusedExistingNode COMMA_THERE) ;
@@ -14868,7 +14868,7 @@ void GGS_GetterMap::setter_setMKindForKey (GGS_MethodKind inValue,
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_GetterMap_2D_ELEMENT>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_GetterMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -14888,7 +14888,7 @@ void GGS_GetterMap::setter_setMArgumentTypeListForKey (GGS__5B_FunctionSignature
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_GetterMap_2D_ELEMENT>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_GetterMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -14908,7 +14908,7 @@ void GGS_GetterMap::setter_setMDeclarationLocationForKey (GGS_Location inValue,
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_GetterMap_2D_ELEMENT>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_GetterMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -14928,7 +14928,7 @@ void GGS_GetterMap::setter_setMHasCompilerArgumentForKey (GGS_Bool inValue,
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_GetterMap_2D_ELEMENT>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_GetterMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -14948,7 +14948,7 @@ void GGS_GetterMap::setter_setMReturnedTypeForKey (GGS_UnifiedTypeMapEntry inVal
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_GetterMap_2D_ELEMENT>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_GetterMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -14968,7 +14968,7 @@ void GGS_GetterMap::setter_setMQualifierForKey (GGS_MethodQualifier inValue,
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_GetterMap_2D_ELEMENT>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_GetterMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -14991,7 +14991,7 @@ mIndex (0) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_GetterMap_2D_ELEMENT DownEnumerator_GetterMap::current (LOCATION_ARGS) const {
+GGS_GetterMap_5F_element DownEnumerator_GetterMap::current (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE).value () ;
 }
 
@@ -15048,7 +15048,7 @@ mIndex (0) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_GetterMap_2D_ELEMENT UpEnumerator_GetterMap::current (LOCATION_ARGS) const {
+GGS_GetterMap_5F_element UpEnumerator_GetterMap::current (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE).value () ;
 }
 
@@ -15180,7 +15180,7 @@ GGS_Location GGS_SetterMap::getter_locationForKey (const GGS_String & inKey,
                                                    COMMA_LOCATION_ARGS) const {
   GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_SetterMap_2D_ELEMENT> info = infoForKey (inKey.stringValue ()) ;
+    const SharedGenericPtrWithValueSemantics <GGS_SetterMap_5F_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
       String message = "'locationForKey' map reader run-time error: the '" ;
       message.appendString (inKey.stringValue ()) ;
@@ -15219,18 +15219,18 @@ void GGS_SetterMap::drop (void)  {
 //--------------------------------------------------------------------------------------------------
 
 void GGS_SetterMap::build (LOCATION_ARGS) {
-  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_SetterMap_2D_ELEMENT>>::make (THERE) ;
+  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_SetterMap_5F_element>>::make (THERE) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_SetterMap::performInsert (const GGS_SetterMap_2D_ELEMENT & inElement,
+void GGS_SetterMap::performInsert (const GGS_SetterMap_5F_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) {
   if (isValid () && inElement.mProperty_lkey.isValid ()) {
-    OptionalSharedRef <GenericMapNode <GGS_SetterMap_2D_ELEMENT>> existingNode ;
+    OptionalSharedRef <GenericMapNode <GGS_SetterMap_5F_element>> existingNode ;
     const bool allowReplacing = false ;
     mSharedRoot.insulate (THERE) ;
     mSharedRoot->insertOrReplaceInfo (
@@ -15255,12 +15255,12 @@ void GGS_SetterMap::performInsert (const GGS_SetterMap_2D_ELEMENT & inElement,
 
 //--------------------------------------------------------------------------------------------------
 
-const SharedGenericPtrWithValueSemantics <GGS_SetterMap_2D_ELEMENT>
+const SharedGenericPtrWithValueSemantics <GGS_SetterMap_5F_element>
 GGS_SetterMap::infoForKey (const String & inKey) const {
   if (mSharedRoot.isNotNil ()) {
     return mSharedRoot->infoForKey (inKey) ;
   }else{
-    return SharedGenericPtrWithValueSemantics <GGS_SetterMap_2D_ELEMENT> () ;
+    return SharedGenericPtrWithValueSemantics <GGS_SetterMap_5F_element> () ;
   }
 }
 
@@ -15276,12 +15276,12 @@ int32_t GGS_SetterMap::count (void) const  {
 
 //--------------------------------------------------------------------------------------------------
 
-GenericArray <SharedGenericPtrWithValueSemantics <GGS_SetterMap_2D_ELEMENT>>
+GenericArray <SharedGenericPtrWithValueSemantics <GGS_SetterMap_5F_element>>
 GGS_SetterMap::sortedInfoArray (void) const {
   if (mSharedRoot.isNotNil ()) {
     return mSharedRoot->sortedInfoArray () ;
   }else{
-    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_SetterMap_2D_ELEMENT>> () ;
+    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_SetterMap_5F_element>> () ;
   }
 }
 
@@ -15306,16 +15306,16 @@ void GGS_SetterMap::findNearestKey (const String & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_SetterMap_2D_ELEMENT_3F_ GGS_SetterMap::readSubscript__3F_ (const class GGS_String & inKey,
+GGS_SetterMap_5F_element_3F_ GGS_SetterMap::readSubscript__3F_ (const class GGS_String & inKey,
                       Compiler * /* inCompiler */
                       COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_SetterMap_2D_ELEMENT_3F_ result ;
+  GGS_SetterMap_5F_element_3F_ result ;
   if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_SetterMap_2D_ELEMENT> info = infoForKey (inKey.stringValue ()) ;
+    const SharedGenericPtrWithValueSemantics <GGS_SetterMap_5F_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
-      result = GGS_SetterMap_2D_ELEMENT_3F_::init_nil () ;
+      result = GGS_SetterMap_5F_element_3F_::init_nil () ;
     }else{
-      GGS_SetterMap_2D_ELEMENT element ;
+      GGS_SetterMap_5F_element element ;
       element.mProperty_lkey = info->mProperty_lkey ;
       element.mProperty_mKind = info->mProperty_mKind ;
       element.mProperty_mParameterList = info->mProperty_mParameterList ;
@@ -15336,7 +15336,7 @@ void GGS_SetterMap::setter_insertKey (GGS_LocatedString inLKey,
                                       GGS_MethodQualifier inArgument3,
                                       Compiler * inCompiler
                                       COMMA_LOCATION_ARGS) {
-  const GGS_SetterMap_2D_ELEMENT element (inLKey, inArgument0, inArgument1, inArgument2, inArgument3) ;
+  const GGS_SetterMap_5F_element element (inLKey, inArgument0, inArgument1, inArgument2, inArgument3) ;
   const char * kInsertErrorMessage = "the '%K' mutating proc is already declared" ;
   const char * kShadowErrorMessage = nullptr ;
   performInsert (element, kInsertErrorMessage, kShadowErrorMessage, inCompiler COMMA_THERE) ;
@@ -15351,7 +15351,7 @@ void GGS_SetterMap::method_searchKey (GGS_LocatedString inLKey,
                                       GGS_MethodQualifier & outArgument3,
                                       Compiler * inCompiler
                                       COMMA_LOCATION_ARGS) const {
-  SharedGenericPtrWithValueSemantics <GGS_SetterMap_2D_ELEMENT> info ;
+  SharedGenericPtrWithValueSemantics <GGS_SetterMap_5F_element> info ;
   if (isValid () && inLKey.isValid ()) {
     const String key = inLKey.mProperty_string.stringValue () ;
     info = infoForKey (key) ;
@@ -15382,8 +15382,8 @@ void GGS_SetterMap::setter_insertOrReplace (GGS_LocatedString inLKey,
                                             GGS_Bool inArgument2,
                                             GGS_MethodQualifier inArgument3
                                             COMMA_LOCATION_ARGS) {
-  const GGS_SetterMap_2D_ELEMENT element (inLKey, inArgument0, inArgument1, inArgument2, inArgument3) ;
-  OptionalSharedRef <GenericMapNode <GGS_SetterMap_2D_ELEMENT>> unusedExistingNode ;
+  const GGS_SetterMap_5F_element element (inLKey, inArgument0, inArgument1, inArgument2, inArgument3) ;
+  OptionalSharedRef <GenericMapNode <GGS_SetterMap_5F_element>> unusedExistingNode ;
   const bool allowReplacing = true ;
   mSharedRoot.insulate (THERE) ;
   mSharedRoot->insertOrReplaceInfo (element, allowReplacing, unusedExistingNode COMMA_THERE) ;
@@ -15398,7 +15398,7 @@ void GGS_SetterMap::setter_setMKindForKey (GGS_MethodKind inValue,
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_SetterMap_2D_ELEMENT>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_SetterMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -15418,7 +15418,7 @@ void GGS_SetterMap::setter_setMParameterListForKey (GGS__5B_FormalParameterSigna
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_SetterMap_2D_ELEMENT>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_SetterMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -15438,7 +15438,7 @@ void GGS_SetterMap::setter_setMHasCompilerArgumentForKey (GGS_Bool inValue,
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_SetterMap_2D_ELEMENT>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_SetterMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -15458,7 +15458,7 @@ void GGS_SetterMap::setter_setMQualifierForKey (GGS_MethodQualifier inValue,
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_SetterMap_2D_ELEMENT>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_SetterMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -15481,7 +15481,7 @@ mIndex (0) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_SetterMap_2D_ELEMENT DownEnumerator_SetterMap::current (LOCATION_ARGS) const {
+GGS_SetterMap_5F_element DownEnumerator_SetterMap::current (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE).value () ;
 }
 
@@ -15526,7 +15526,7 @@ mIndex (0) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_SetterMap_2D_ELEMENT UpEnumerator_SetterMap::current (LOCATION_ARGS) const {
+GGS_SetterMap_5F_element UpEnumerator_SetterMap::current (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE).value () ;
 }
 
@@ -15646,7 +15646,7 @@ GGS_Location GGS_InstanceMethodMap::getter_locationForKey (const GGS_String & in
                                                            COMMA_LOCATION_ARGS) const {
   GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_InstanceMethodMap_2D_ELEMENT> info = infoForKey (inKey.stringValue ()) ;
+    const SharedGenericPtrWithValueSemantics <GGS_InstanceMethodMap_5F_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
       String message = "'locationForKey' map reader run-time error: the '" ;
       message.appendString (inKey.stringValue ()) ;
@@ -15685,18 +15685,18 @@ void GGS_InstanceMethodMap::drop (void)  {
 //--------------------------------------------------------------------------------------------------
 
 void GGS_InstanceMethodMap::build (LOCATION_ARGS) {
-  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_InstanceMethodMap_2D_ELEMENT>>::make (THERE) ;
+  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_InstanceMethodMap_5F_element>>::make (THERE) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_InstanceMethodMap::performInsert (const GGS_InstanceMethodMap_2D_ELEMENT & inElement,
+void GGS_InstanceMethodMap::performInsert (const GGS_InstanceMethodMap_5F_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) {
   if (isValid () && inElement.mProperty_lkey.isValid ()) {
-    OptionalSharedRef <GenericMapNode <GGS_InstanceMethodMap_2D_ELEMENT>> existingNode ;
+    OptionalSharedRef <GenericMapNode <GGS_InstanceMethodMap_5F_element>> existingNode ;
     const bool allowReplacing = false ;
     mSharedRoot.insulate (THERE) ;
     mSharedRoot->insertOrReplaceInfo (
@@ -15721,12 +15721,12 @@ void GGS_InstanceMethodMap::performInsert (const GGS_InstanceMethodMap_2D_ELEMEN
 
 //--------------------------------------------------------------------------------------------------
 
-const SharedGenericPtrWithValueSemantics <GGS_InstanceMethodMap_2D_ELEMENT>
+const SharedGenericPtrWithValueSemantics <GGS_InstanceMethodMap_5F_element>
 GGS_InstanceMethodMap::infoForKey (const String & inKey) const {
   if (mSharedRoot.isNotNil ()) {
     return mSharedRoot->infoForKey (inKey) ;
   }else{
-    return SharedGenericPtrWithValueSemantics <GGS_InstanceMethodMap_2D_ELEMENT> () ;
+    return SharedGenericPtrWithValueSemantics <GGS_InstanceMethodMap_5F_element> () ;
   }
 }
 
@@ -15742,12 +15742,12 @@ int32_t GGS_InstanceMethodMap::count (void) const  {
 
 //--------------------------------------------------------------------------------------------------
 
-GenericArray <SharedGenericPtrWithValueSemantics <GGS_InstanceMethodMap_2D_ELEMENT>>
+GenericArray <SharedGenericPtrWithValueSemantics <GGS_InstanceMethodMap_5F_element>>
 GGS_InstanceMethodMap::sortedInfoArray (void) const {
   if (mSharedRoot.isNotNil ()) {
     return mSharedRoot->sortedInfoArray () ;
   }else{
-    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_InstanceMethodMap_2D_ELEMENT>> () ;
+    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_InstanceMethodMap_5F_element>> () ;
   }
 }
 
@@ -15772,16 +15772,16 @@ void GGS_InstanceMethodMap::findNearestKey (const String & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_InstanceMethodMap_2D_ELEMENT_3F_ GGS_InstanceMethodMap::readSubscript__3F_ (const class GGS_String & inKey,
+GGS_InstanceMethodMap_5F_element_3F_ GGS_InstanceMethodMap::readSubscript__3F_ (const class GGS_String & inKey,
                       Compiler * /* inCompiler */
                       COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_InstanceMethodMap_2D_ELEMENT_3F_ result ;
+  GGS_InstanceMethodMap_5F_element_3F_ result ;
   if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_InstanceMethodMap_2D_ELEMENT> info = infoForKey (inKey.stringValue ()) ;
+    const SharedGenericPtrWithValueSemantics <GGS_InstanceMethodMap_5F_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
-      result = GGS_InstanceMethodMap_2D_ELEMENT_3F_::init_nil () ;
+      result = GGS_InstanceMethodMap_5F_element_3F_::init_nil () ;
     }else{
-      GGS_InstanceMethodMap_2D_ELEMENT element ;
+      GGS_InstanceMethodMap_5F_element element ;
       element.mProperty_lkey = info->mProperty_lkey ;
       element.mProperty_mKind = info->mProperty_mKind ;
       element.mProperty_mParameterList = info->mProperty_mParameterList ;
@@ -15804,7 +15804,7 @@ void GGS_InstanceMethodMap::setter_insertKey (GGS_LocatedString inLKey,
                                               GGS_MethodQualifier inArgument4,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) {
-  const GGS_InstanceMethodMap_2D_ELEMENT element (inLKey, inArgument0, inArgument1, inArgument2, inArgument3, inArgument4) ;
+  const GGS_InstanceMethodMap_5F_element element (inLKey, inArgument0, inArgument1, inArgument2, inArgument3, inArgument4) ;
   const char * kInsertErrorMessage = "the '%K' instance proc is already declared" ;
   const char * kShadowErrorMessage = nullptr ;
   performInsert (element, kInsertErrorMessage, kShadowErrorMessage, inCompiler COMMA_THERE) ;
@@ -15820,7 +15820,7 @@ void GGS_InstanceMethodMap::method_searchKey (GGS_LocatedString inLKey,
                                               GGS_MethodQualifier & outArgument4,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) const {
-  SharedGenericPtrWithValueSemantics <GGS_InstanceMethodMap_2D_ELEMENT> info ;
+  SharedGenericPtrWithValueSemantics <GGS_InstanceMethodMap_5F_element> info ;
   if (isValid () && inLKey.isValid ()) {
     const String key = inLKey.mProperty_string.stringValue () ;
     info = infoForKey (key) ;
@@ -15855,7 +15855,7 @@ void GGS_InstanceMethodMap::method_searchInheritedKey (GGS_LocatedString inLKey,
                                                        GGS_MethodQualifier & outArgument4,
                                                        Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) const {
-  SharedGenericPtrWithValueSemantics <GGS_InstanceMethodMap_2D_ELEMENT> info ;
+  SharedGenericPtrWithValueSemantics <GGS_InstanceMethodMap_5F_element> info ;
   if (isValid () && inLKey.isValid ()) {
     const String key = inLKey.mProperty_string.stringValue () ;
     info = infoForKey (key) ;
@@ -15889,7 +15889,7 @@ void GGS_InstanceMethodMap::setter_setMKindForKey (GGS_MethodKind inValue,
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_InstanceMethodMap_2D_ELEMENT>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_InstanceMethodMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -15909,7 +15909,7 @@ void GGS_InstanceMethodMap::setter_setMParameterListForKey (GGS__5B_FormalParame
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_InstanceMethodMap_2D_ELEMENT>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_InstanceMethodMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -15929,7 +15929,7 @@ void GGS_InstanceMethodMap::setter_setMDeclarationLocationForKey (GGS_Location i
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_InstanceMethodMap_2D_ELEMENT>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_InstanceMethodMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -15949,7 +15949,7 @@ void GGS_InstanceMethodMap::setter_setMHasCompilerArgumentForKey (GGS_Bool inVal
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_InstanceMethodMap_2D_ELEMENT>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_InstanceMethodMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -15969,7 +15969,7 @@ void GGS_InstanceMethodMap::setter_setMQualifierForKey (GGS_MethodQualifier inVa
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_InstanceMethodMap_2D_ELEMENT>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_InstanceMethodMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -15992,7 +15992,7 @@ mIndex (0) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_InstanceMethodMap_2D_ELEMENT DownEnumerator_InstanceMethodMap::current (LOCATION_ARGS) const {
+GGS_InstanceMethodMap_5F_element DownEnumerator_InstanceMethodMap::current (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE).value () ;
 }
 
@@ -16043,7 +16043,7 @@ mIndex (0) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_InstanceMethodMap_2D_ELEMENT UpEnumerator_InstanceMethodMap::current (LOCATION_ARGS) const {
+GGS_InstanceMethodMap_5F_element UpEnumerator_InstanceMethodMap::current (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE).value () ;
 }
 
@@ -16169,7 +16169,7 @@ GGS_Location GGS_ClassMethodMap::getter_locationForKey (const GGS_String & inKey
                                                         COMMA_LOCATION_ARGS) const {
   GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_ClassMethodMap_2D_ELEMENT> info = infoForKey (inKey.stringValue ()) ;
+    const SharedGenericPtrWithValueSemantics <GGS_ClassMethodMap_5F_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
       String message = "'locationForKey' map reader run-time error: the '" ;
       message.appendString (inKey.stringValue ()) ;
@@ -16208,18 +16208,18 @@ void GGS_ClassMethodMap::drop (void)  {
 //--------------------------------------------------------------------------------------------------
 
 void GGS_ClassMethodMap::build (LOCATION_ARGS) {
-  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_ClassMethodMap_2D_ELEMENT>>::make (THERE) ;
+  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_ClassMethodMap_5F_element>>::make (THERE) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ClassMethodMap::performInsert (const GGS_ClassMethodMap_2D_ELEMENT & inElement,
+void GGS_ClassMethodMap::performInsert (const GGS_ClassMethodMap_5F_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) {
   if (isValid () && inElement.mProperty_lkey.isValid ()) {
-    OptionalSharedRef <GenericMapNode <GGS_ClassMethodMap_2D_ELEMENT>> existingNode ;
+    OptionalSharedRef <GenericMapNode <GGS_ClassMethodMap_5F_element>> existingNode ;
     const bool allowReplacing = false ;
     mSharedRoot.insulate (THERE) ;
     mSharedRoot->insertOrReplaceInfo (
@@ -16244,12 +16244,12 @@ void GGS_ClassMethodMap::performInsert (const GGS_ClassMethodMap_2D_ELEMENT & in
 
 //--------------------------------------------------------------------------------------------------
 
-const SharedGenericPtrWithValueSemantics <GGS_ClassMethodMap_2D_ELEMENT>
+const SharedGenericPtrWithValueSemantics <GGS_ClassMethodMap_5F_element>
 GGS_ClassMethodMap::infoForKey (const String & inKey) const {
   if (mSharedRoot.isNotNil ()) {
     return mSharedRoot->infoForKey (inKey) ;
   }else{
-    return SharedGenericPtrWithValueSemantics <GGS_ClassMethodMap_2D_ELEMENT> () ;
+    return SharedGenericPtrWithValueSemantics <GGS_ClassMethodMap_5F_element> () ;
   }
 }
 
@@ -16265,12 +16265,12 @@ int32_t GGS_ClassMethodMap::count (void) const  {
 
 //--------------------------------------------------------------------------------------------------
 
-GenericArray <SharedGenericPtrWithValueSemantics <GGS_ClassMethodMap_2D_ELEMENT>>
+GenericArray <SharedGenericPtrWithValueSemantics <GGS_ClassMethodMap_5F_element>>
 GGS_ClassMethodMap::sortedInfoArray (void) const {
   if (mSharedRoot.isNotNil ()) {
     return mSharedRoot->sortedInfoArray () ;
   }else{
-    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_ClassMethodMap_2D_ELEMENT>> () ;
+    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_ClassMethodMap_5F_element>> () ;
   }
 }
 
@@ -16295,16 +16295,16 @@ void GGS_ClassMethodMap::findNearestKey (const String & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ClassMethodMap_2D_ELEMENT_3F_ GGS_ClassMethodMap::readSubscript__3F_ (const class GGS_String & inKey,
+GGS_ClassMethodMap_5F_element_3F_ GGS_ClassMethodMap::readSubscript__3F_ (const class GGS_String & inKey,
                       Compiler * /* inCompiler */
                       COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_ClassMethodMap_2D_ELEMENT_3F_ result ;
+  GGS_ClassMethodMap_5F_element_3F_ result ;
   if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_ClassMethodMap_2D_ELEMENT> info = infoForKey (inKey.stringValue ()) ;
+    const SharedGenericPtrWithValueSemantics <GGS_ClassMethodMap_5F_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
-      result = GGS_ClassMethodMap_2D_ELEMENT_3F_::init_nil () ;
+      result = GGS_ClassMethodMap_5F_element_3F_::init_nil () ;
     }else{
-      GGS_ClassMethodMap_2D_ELEMENT element ;
+      GGS_ClassMethodMap_5F_element element ;
       element.mProperty_lkey = info->mProperty_lkey ;
       element.mProperty_mParameterList = info->mProperty_mParameterList ;
       element.mProperty_mHasCompilerArgument = info->mProperty_mHasCompilerArgument ;
@@ -16321,7 +16321,7 @@ void GGS_ClassMethodMap::setter_insertKey (GGS_LocatedString inLKey,
                                            GGS_Bool inArgument1,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) {
-  const GGS_ClassMethodMap_2D_ELEMENT element (inLKey, inArgument0, inArgument1) ;
+  const GGS_ClassMethodMap_5F_element element (inLKey, inArgument0, inArgument1) ;
   const char * kInsertErrorMessage = "the '%K' type proc is already declared" ;
   const char * kShadowErrorMessage = nullptr ;
   performInsert (element, kInsertErrorMessage, kShadowErrorMessage, inCompiler COMMA_THERE) ;
@@ -16334,7 +16334,7 @@ void GGS_ClassMethodMap::method_searchKey (GGS_LocatedString inLKey,
                                            GGS_Bool & outArgument1,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) const {
-  SharedGenericPtrWithValueSemantics <GGS_ClassMethodMap_2D_ELEMENT> info ;
+  SharedGenericPtrWithValueSemantics <GGS_ClassMethodMap_5F_element> info ;
   if (isValid () && inLKey.isValid ()) {
     const String key = inLKey.mProperty_string.stringValue () ;
     info = infoForKey (key) ;
@@ -16359,8 +16359,8 @@ void GGS_ClassMethodMap::setter_insertOrReplace (GGS_LocatedString inLKey,
                                                  GGS__5B_FormalParameterSignatureElement_5D_ inArgument0,
                                                  GGS_Bool inArgument1
                                                  COMMA_LOCATION_ARGS) {
-  const GGS_ClassMethodMap_2D_ELEMENT element (inLKey, inArgument0, inArgument1) ;
-  OptionalSharedRef <GenericMapNode <GGS_ClassMethodMap_2D_ELEMENT>> unusedExistingNode ;
+  const GGS_ClassMethodMap_5F_element element (inLKey, inArgument0, inArgument1) ;
+  OptionalSharedRef <GenericMapNode <GGS_ClassMethodMap_5F_element>> unusedExistingNode ;
   const bool allowReplacing = true ;
   mSharedRoot.insulate (THERE) ;
   mSharedRoot->insertOrReplaceInfo (element, allowReplacing, unusedExistingNode COMMA_THERE) ;
@@ -16375,7 +16375,7 @@ void GGS_ClassMethodMap::setter_setMParameterListForKey (GGS__5B_FormalParameter
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_ClassMethodMap_2D_ELEMENT>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_ClassMethodMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -16395,7 +16395,7 @@ void GGS_ClassMethodMap::setter_setMHasCompilerArgumentForKey (GGS_Bool inValue,
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_ClassMethodMap_2D_ELEMENT>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_ClassMethodMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -16418,7 +16418,7 @@ mIndex (0) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ClassMethodMap_2D_ELEMENT DownEnumerator_ClassMethodMap::current (LOCATION_ARGS) const {
+GGS_ClassMethodMap_5F_element DownEnumerator_ClassMethodMap::current (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE).value () ;
 }
 
@@ -16451,7 +16451,7 @@ mIndex (0) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ClassMethodMap_2D_ELEMENT UpEnumerator_ClassMethodMap::current (LOCATION_ARGS) const {
+GGS_ClassMethodMap_5F_element UpEnumerator_ClassMethodMap::current (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE).value () ;
 }
 
@@ -16559,7 +16559,7 @@ GGS_Location GGS_ReadSubscriptMap::getter_locationForKey (const GGS_String & inK
                                                           COMMA_LOCATION_ARGS) const {
   GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_ReadSubscriptMap_2D_ELEMENT> info = infoForKey (inKey.stringValue ()) ;
+    const SharedGenericPtrWithValueSemantics <GGS_ReadSubscriptMap_5F_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
       String message = "'locationForKey' map reader run-time error: the '" ;
       message.appendString (inKey.stringValue ()) ;
@@ -16598,18 +16598,18 @@ void GGS_ReadSubscriptMap::drop (void)  {
 //--------------------------------------------------------------------------------------------------
 
 void GGS_ReadSubscriptMap::build (LOCATION_ARGS) {
-  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_ReadSubscriptMap_2D_ELEMENT>>::make (THERE) ;
+  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_ReadSubscriptMap_5F_element>>::make (THERE) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ReadSubscriptMap::performInsert (const GGS_ReadSubscriptMap_2D_ELEMENT & inElement,
+void GGS_ReadSubscriptMap::performInsert (const GGS_ReadSubscriptMap_5F_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) {
   if (isValid () && inElement.mProperty_lkey.isValid ()) {
-    OptionalSharedRef <GenericMapNode <GGS_ReadSubscriptMap_2D_ELEMENT>> existingNode ;
+    OptionalSharedRef <GenericMapNode <GGS_ReadSubscriptMap_5F_element>> existingNode ;
     const bool allowReplacing = false ;
     mSharedRoot.insulate (THERE) ;
     mSharedRoot->insertOrReplaceInfo (
@@ -16634,12 +16634,12 @@ void GGS_ReadSubscriptMap::performInsert (const GGS_ReadSubscriptMap_2D_ELEMENT 
 
 //--------------------------------------------------------------------------------------------------
 
-const SharedGenericPtrWithValueSemantics <GGS_ReadSubscriptMap_2D_ELEMENT>
+const SharedGenericPtrWithValueSemantics <GGS_ReadSubscriptMap_5F_element>
 GGS_ReadSubscriptMap::infoForKey (const String & inKey) const {
   if (mSharedRoot.isNotNil ()) {
     return mSharedRoot->infoForKey (inKey) ;
   }else{
-    return SharedGenericPtrWithValueSemantics <GGS_ReadSubscriptMap_2D_ELEMENT> () ;
+    return SharedGenericPtrWithValueSemantics <GGS_ReadSubscriptMap_5F_element> () ;
   }
 }
 
@@ -16655,12 +16655,12 @@ int32_t GGS_ReadSubscriptMap::count (void) const  {
 
 //--------------------------------------------------------------------------------------------------
 
-GenericArray <SharedGenericPtrWithValueSemantics <GGS_ReadSubscriptMap_2D_ELEMENT>>
+GenericArray <SharedGenericPtrWithValueSemantics <GGS_ReadSubscriptMap_5F_element>>
 GGS_ReadSubscriptMap::sortedInfoArray (void) const {
   if (mSharedRoot.isNotNil ()) {
     return mSharedRoot->sortedInfoArray () ;
   }else{
-    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_ReadSubscriptMap_2D_ELEMENT>> () ;
+    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_ReadSubscriptMap_5F_element>> () ;
   }
 }
 
@@ -16685,16 +16685,16 @@ void GGS_ReadSubscriptMap::findNearestKey (const String & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ReadSubscriptMap_2D_ELEMENT_3F_ GGS_ReadSubscriptMap::readSubscript__3F_ (const class GGS_String & inKey,
+GGS_ReadSubscriptMap_5F_element_3F_ GGS_ReadSubscriptMap::readSubscript__3F_ (const class GGS_String & inKey,
                       Compiler * /* inCompiler */
                       COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_ReadSubscriptMap_2D_ELEMENT_3F_ result ;
+  GGS_ReadSubscriptMap_5F_element_3F_ result ;
   if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_ReadSubscriptMap_2D_ELEMENT> info = infoForKey (inKey.stringValue ()) ;
+    const SharedGenericPtrWithValueSemantics <GGS_ReadSubscriptMap_5F_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
-      result = GGS_ReadSubscriptMap_2D_ELEMENT_3F_::init_nil () ;
+      result = GGS_ReadSubscriptMap_5F_element_3F_::init_nil () ;
     }else{
-      GGS_ReadSubscriptMap_2D_ELEMENT element ;
+      GGS_ReadSubscriptMap_5F_element element ;
       element.mProperty_lkey = info->mProperty_lkey ;
       element.mProperty_argumentTypeList = info->mProperty_argumentTypeList ;
       element.mProperty_valueType = info->mProperty_valueType ;
@@ -16711,7 +16711,7 @@ void GGS_ReadSubscriptMap::setter_insertKey (GGS_LocatedString inLKey,
                                              GGS_UnifiedTypeMapEntry inArgument1,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) {
-  const GGS_ReadSubscriptMap_2D_ELEMENT element (inLKey, inArgument0, inArgument1) ;
+  const GGS_ReadSubscriptMap_5F_element element (inLKey, inArgument0, inArgument1) ;
   const char * kInsertErrorMessage = "the '%K' subcript has been already defined" ;
   const char * kShadowErrorMessage = nullptr ;
   performInsert (element, kInsertErrorMessage, kShadowErrorMessage, inCompiler COMMA_THERE) ;
@@ -16724,7 +16724,7 @@ void GGS_ReadSubscriptMap::method_searchKey (GGS_LocatedString inLKey,
                                              GGS_UnifiedTypeMapEntry & outArgument1,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const {
-  SharedGenericPtrWithValueSemantics <GGS_ReadSubscriptMap_2D_ELEMENT> info ;
+  SharedGenericPtrWithValueSemantics <GGS_ReadSubscriptMap_5F_element> info ;
   if (isValid () && inLKey.isValid ()) {
     const String key = inLKey.mProperty_string.stringValue () ;
     info = infoForKey (key) ;
@@ -16752,7 +16752,7 @@ void GGS_ReadSubscriptMap::setter_setArgumentTypeListForKey (GGS__5B_FunctionSig
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_ReadSubscriptMap_2D_ELEMENT>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_ReadSubscriptMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -16772,7 +16772,7 @@ void GGS_ReadSubscriptMap::setter_setValueTypeForKey (GGS_UnifiedTypeMapEntry in
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_ReadSubscriptMap_2D_ELEMENT>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_ReadSubscriptMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -16795,7 +16795,7 @@ mIndex (0) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ReadSubscriptMap_2D_ELEMENT DownEnumerator_ReadSubscriptMap::current (LOCATION_ARGS) const {
+GGS_ReadSubscriptMap_5F_element DownEnumerator_ReadSubscriptMap::current (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE).value () ;
 }
 
@@ -16828,7 +16828,7 @@ mIndex (0) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ReadSubscriptMap_2D_ELEMENT UpEnumerator_ReadSubscriptMap::current (LOCATION_ARGS) const {
+GGS_ReadSubscriptMap_5F_element UpEnumerator_ReadSubscriptMap::current (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE).value () ;
 }
 
@@ -16936,7 +16936,7 @@ GGS_Location GGS_WriteSubscriptMap::getter_locationForKey (const GGS_String & in
                                                            COMMA_LOCATION_ARGS) const {
   GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_WriteSubscriptMap_2D_ELEMENT> info = infoForKey (inKey.stringValue ()) ;
+    const SharedGenericPtrWithValueSemantics <GGS_WriteSubscriptMap_5F_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
       String message = "'locationForKey' map reader run-time error: the '" ;
       message.appendString (inKey.stringValue ()) ;
@@ -16975,18 +16975,18 @@ void GGS_WriteSubscriptMap::drop (void)  {
 //--------------------------------------------------------------------------------------------------
 
 void GGS_WriteSubscriptMap::build (LOCATION_ARGS) {
-  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_WriteSubscriptMap_2D_ELEMENT>>::make (THERE) ;
+  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_WriteSubscriptMap_5F_element>>::make (THERE) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_WriteSubscriptMap::performInsert (const GGS_WriteSubscriptMap_2D_ELEMENT & inElement,
+void GGS_WriteSubscriptMap::performInsert (const GGS_WriteSubscriptMap_5F_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) {
   if (isValid () && inElement.mProperty_lkey.isValid ()) {
-    OptionalSharedRef <GenericMapNode <GGS_WriteSubscriptMap_2D_ELEMENT>> existingNode ;
+    OptionalSharedRef <GenericMapNode <GGS_WriteSubscriptMap_5F_element>> existingNode ;
     const bool allowReplacing = false ;
     mSharedRoot.insulate (THERE) ;
     mSharedRoot->insertOrReplaceInfo (
@@ -17011,12 +17011,12 @@ void GGS_WriteSubscriptMap::performInsert (const GGS_WriteSubscriptMap_2D_ELEMEN
 
 //--------------------------------------------------------------------------------------------------
 
-const SharedGenericPtrWithValueSemantics <GGS_WriteSubscriptMap_2D_ELEMENT>
+const SharedGenericPtrWithValueSemantics <GGS_WriteSubscriptMap_5F_element>
 GGS_WriteSubscriptMap::infoForKey (const String & inKey) const {
   if (mSharedRoot.isNotNil ()) {
     return mSharedRoot->infoForKey (inKey) ;
   }else{
-    return SharedGenericPtrWithValueSemantics <GGS_WriteSubscriptMap_2D_ELEMENT> () ;
+    return SharedGenericPtrWithValueSemantics <GGS_WriteSubscriptMap_5F_element> () ;
   }
 }
 
@@ -17032,12 +17032,12 @@ int32_t GGS_WriteSubscriptMap::count (void) const  {
 
 //--------------------------------------------------------------------------------------------------
 
-GenericArray <SharedGenericPtrWithValueSemantics <GGS_WriteSubscriptMap_2D_ELEMENT>>
+GenericArray <SharedGenericPtrWithValueSemantics <GGS_WriteSubscriptMap_5F_element>>
 GGS_WriteSubscriptMap::sortedInfoArray (void) const {
   if (mSharedRoot.isNotNil ()) {
     return mSharedRoot->sortedInfoArray () ;
   }else{
-    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_WriteSubscriptMap_2D_ELEMENT>> () ;
+    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_WriteSubscriptMap_5F_element>> () ;
   }
 }
 
@@ -17062,16 +17062,16 @@ void GGS_WriteSubscriptMap::findNearestKey (const String & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_WriteSubscriptMap_2D_ELEMENT_3F_ GGS_WriteSubscriptMap::readSubscript__3F_ (const class GGS_String & inKey,
+GGS_WriteSubscriptMap_5F_element_3F_ GGS_WriteSubscriptMap::readSubscript__3F_ (const class GGS_String & inKey,
                       Compiler * /* inCompiler */
                       COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_WriteSubscriptMap_2D_ELEMENT_3F_ result ;
+  GGS_WriteSubscriptMap_5F_element_3F_ result ;
   if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_WriteSubscriptMap_2D_ELEMENT> info = infoForKey (inKey.stringValue ()) ;
+    const SharedGenericPtrWithValueSemantics <GGS_WriteSubscriptMap_5F_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
-      result = GGS_WriteSubscriptMap_2D_ELEMENT_3F_::init_nil () ;
+      result = GGS_WriteSubscriptMap_5F_element_3F_::init_nil () ;
     }else{
-      GGS_WriteSubscriptMap_2D_ELEMENT element ;
+      GGS_WriteSubscriptMap_5F_element element ;
       element.mProperty_lkey = info->mProperty_lkey ;
       element.mProperty_argumentTypeList = info->mProperty_argumentTypeList ;
       element.mProperty_valueType = info->mProperty_valueType ;
@@ -17088,7 +17088,7 @@ void GGS_WriteSubscriptMap::setter_insertKey (GGS_LocatedString inLKey,
                                               GGS_UnifiedTypeMapEntry inArgument1,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) {
-  const GGS_WriteSubscriptMap_2D_ELEMENT element (inLKey, inArgument0, inArgument1) ;
+  const GGS_WriteSubscriptMap_5F_element element (inLKey, inArgument0, inArgument1) ;
   const char * kInsertErrorMessage = "the '%K' subcript has been already defined" ;
   const char * kShadowErrorMessage = nullptr ;
   performInsert (element, kInsertErrorMessage, kShadowErrorMessage, inCompiler COMMA_THERE) ;
@@ -17101,7 +17101,7 @@ void GGS_WriteSubscriptMap::method_searchKey (GGS_LocatedString inLKey,
                                               GGS_UnifiedTypeMapEntry & outArgument1,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) const {
-  SharedGenericPtrWithValueSemantics <GGS_WriteSubscriptMap_2D_ELEMENT> info ;
+  SharedGenericPtrWithValueSemantics <GGS_WriteSubscriptMap_5F_element> info ;
   if (isValid () && inLKey.isValid ()) {
     const String key = inLKey.mProperty_string.stringValue () ;
     info = infoForKey (key) ;
@@ -17129,7 +17129,7 @@ void GGS_WriteSubscriptMap::setter_setArgumentTypeListForKey (GGS__5B_FunctionSi
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_WriteSubscriptMap_2D_ELEMENT>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_WriteSubscriptMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -17149,7 +17149,7 @@ void GGS_WriteSubscriptMap::setter_setValueTypeForKey (GGS_UnifiedTypeMapEntry i
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_WriteSubscriptMap_2D_ELEMENT>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_WriteSubscriptMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -17172,7 +17172,7 @@ mIndex (0) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_WriteSubscriptMap_2D_ELEMENT DownEnumerator_WriteSubscriptMap::current (LOCATION_ARGS) const {
+GGS_WriteSubscriptMap_5F_element DownEnumerator_WriteSubscriptMap::current (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE).value () ;
 }
 
@@ -17205,7 +17205,7 @@ mIndex (0) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_WriteSubscriptMap_2D_ELEMENT UpEnumerator_WriteSubscriptMap::current (LOCATION_ARGS) const {
+GGS_WriteSubscriptMap_5F_element UpEnumerator_WriteSubscriptMap::current (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE).value () ;
 }
 

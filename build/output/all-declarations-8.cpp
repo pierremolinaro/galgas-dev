@@ -1,21 +1,21 @@
 #include "all-declarations-8.h"
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementAST_2D_FIXITREPLACE::GGS_FixitElementAST_2D_FIXITREPLACE (void) :
+GGS_FixitElementAST_5F_fixItReplace::GGS_FixitElementAST_5F_fixItReplace (void) :
 mProperty_exp (),
 mProperty_errorLocation () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementAST_2D_FIXITREPLACE::GGS_FixitElementAST_2D_FIXITREPLACE (const GGS_FixitElementAST_2D_FIXITREPLACE & inSource) :
+GGS_FixitElementAST_5F_fixItReplace::GGS_FixitElementAST_5F_fixItReplace (const GGS_FixitElementAST_5F_fixItReplace & inSource) :
 mProperty_exp (inSource.mProperty_exp),
 mProperty_errorLocation (inSource.mProperty_errorLocation) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementAST_2D_FIXITREPLACE & GGS_FixitElementAST_2D_FIXITREPLACE::operator = (const GGS_FixitElementAST_2D_FIXITREPLACE & inSource) {
+GGS_FixitElementAST_5F_fixItReplace & GGS_FixitElementAST_5F_fixItReplace::operator = (const GGS_FixitElementAST_5F_fixItReplace & inSource) {
   mProperty_exp = inSource.mProperty_exp ;
   mProperty_errorLocation = inSource.mProperty_errorLocation ;
   return *this ;
@@ -23,11 +23,11 @@ GGS_FixitElementAST_2D_FIXITREPLACE & GGS_FixitElementAST_2D_FIXITREPLACE::opera
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_FixitElementAST_2D_FIXITREPLACE GGS_FixitElementAST_2D_FIXITREPLACE::init_21__21_ (const GGS_SemanticExpressionAST & in_exp,
+GGS_FixitElementAST_5F_fixItReplace GGS_FixitElementAST_5F_fixItReplace::init_21__21_ (const GGS_SemanticExpressionAST & in_exp,
                                                                                        const GGS_Location & in_errorLocation,
                                                                                        Compiler * inCompiler
                                                                                        COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_FixitElementAST_2D_FIXITREPLACE result ;
+  GGS_FixitElementAST_5F_fixItReplace result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_exp = in_exp ;
   result.mProperty_errorLocation = in_errorLocation ;
@@ -36,12 +36,12 @@ GGS_FixitElementAST_2D_FIXITREPLACE GGS_FixitElementAST_2D_FIXITREPLACE::init_21
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_FixitElementAST_2D_FIXITREPLACE::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_FixitElementAST_5F_fixItReplace::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementAST_2D_FIXITREPLACE::GGS_FixitElementAST_2D_FIXITREPLACE (const GGS_SemanticExpressionAST & inOperand0,
+GGS_FixitElementAST_5F_fixItReplace::GGS_FixitElementAST_5F_fixItReplace (const GGS_SemanticExpressionAST & inOperand0,
                                                                           const GGS_Location & inOperand1) :
 mProperty_exp (inOperand0),
 mProperty_errorLocation (inOperand1) {
@@ -49,56 +49,56 @@ mProperty_errorLocation (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_FixitElementAST_2D_FIXITREPLACE::isValid (void) const {
+bool GGS_FixitElementAST_5F_fixItReplace::isValid (void) const {
   return mProperty_exp.isValid () && mProperty_errorLocation.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_FixitElementAST_2D_FIXITREPLACE::drop (void) {
+void GGS_FixitElementAST_5F_fixItReplace::drop (void) {
   mProperty_exp.drop () ;
   mProperty_errorLocation.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_FixitElementAST_2D_FIXITREPLACE::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_FixitElementAST_5F_fixItReplace::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@FixitElementAST-FIXITREPLACE" ;
+    s = "@FixitElementAST_fixItReplace" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @FixitElementAST-FIXITREPLACE?
+//Optional @FixitElementAST_fixItReplace?
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementAST_2D_FIXITREPLACE_3F_::GGS_FixitElementAST_2D_FIXITREPLACE_3F_ (void) :
+GGS_FixitElementAST_5F_fixItReplace_3F_::GGS_FixitElementAST_5F_fixItReplace_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementAST_2D_FIXITREPLACE_3F_::GGS_FixitElementAST_2D_FIXITREPLACE_3F_ (const GGS_FixitElementAST_2D_FIXITREPLACE & inSource) :
+GGS_FixitElementAST_5F_fixItReplace_3F_::GGS_FixitElementAST_5F_fixItReplace_3F_ (const GGS_FixitElementAST_5F_fixItReplace & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementAST_2D_FIXITREPLACE_3F_ GGS_FixitElementAST_2D_FIXITREPLACE_3F_::init_nil (void) {
-  GGS_FixitElementAST_2D_FIXITREPLACE_3F_ result ;
+GGS_FixitElementAST_5F_fixItReplace_3F_ GGS_FixitElementAST_5F_fixItReplace_3F_::init_nil (void) {
+  GGS_FixitElementAST_5F_fixItReplace_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_FixitElementAST_2D_FIXITREPLACE_3F_::isValid (void) const {
+bool GGS_FixitElementAST_5F_fixItReplace_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -115,20 +115,20 @@ bool GGS_FixitElementAST_2D_FIXITREPLACE_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_FixitElementAST_2D_FIXITREPLACE_3F_::isValuated (void) const {
+bool GGS_FixitElementAST_5F_fixItReplace_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_FixitElementAST_2D_FIXITREPLACE_3F_::drop (void) {
+void GGS_FixitElementAST_5F_fixItReplace_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_FixitElementAST_2D_FIXITREPLACE () ;
+  mValue = GGS_FixitElementAST_5F_fixItReplace () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_FixitElementAST_2D_FIXITREPLACE_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_FixitElementAST_5F_fixItReplace_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -146,21 +146,21 @@ GGS_String GGS_FixitElementAST_2D_FIXITREPLACE_3F_::getter_description (UNUSED_L
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementAST_2D_FIXITINSERTAFTER::GGS_FixitElementAST_2D_FIXITINSERTAFTER (void) :
+GGS_FixitElementAST_5F_fixItInsertAfter::GGS_FixitElementAST_5F_fixItInsertAfter (void) :
 mProperty_exp (),
 mProperty_errorLocation () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementAST_2D_FIXITINSERTAFTER::GGS_FixitElementAST_2D_FIXITINSERTAFTER (const GGS_FixitElementAST_2D_FIXITINSERTAFTER & inSource) :
+GGS_FixitElementAST_5F_fixItInsertAfter::GGS_FixitElementAST_5F_fixItInsertAfter (const GGS_FixitElementAST_5F_fixItInsertAfter & inSource) :
 mProperty_exp (inSource.mProperty_exp),
 mProperty_errorLocation (inSource.mProperty_errorLocation) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementAST_2D_FIXITINSERTAFTER & GGS_FixitElementAST_2D_FIXITINSERTAFTER::operator = (const GGS_FixitElementAST_2D_FIXITINSERTAFTER & inSource) {
+GGS_FixitElementAST_5F_fixItInsertAfter & GGS_FixitElementAST_5F_fixItInsertAfter::operator = (const GGS_FixitElementAST_5F_fixItInsertAfter & inSource) {
   mProperty_exp = inSource.mProperty_exp ;
   mProperty_errorLocation = inSource.mProperty_errorLocation ;
   return *this ;
@@ -168,11 +168,11 @@ GGS_FixitElementAST_2D_FIXITINSERTAFTER & GGS_FixitElementAST_2D_FIXITINSERTAFTE
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_FixitElementAST_2D_FIXITINSERTAFTER GGS_FixitElementAST_2D_FIXITINSERTAFTER::init_21__21_ (const GGS_SemanticExpressionAST & in_exp,
+GGS_FixitElementAST_5F_fixItInsertAfter GGS_FixitElementAST_5F_fixItInsertAfter::init_21__21_ (const GGS_SemanticExpressionAST & in_exp,
                                                                                                const GGS_Location & in_errorLocation,
                                                                                                Compiler * inCompiler
                                                                                                COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_FixitElementAST_2D_FIXITINSERTAFTER result ;
+  GGS_FixitElementAST_5F_fixItInsertAfter result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_exp = in_exp ;
   result.mProperty_errorLocation = in_errorLocation ;
@@ -181,12 +181,12 @@ GGS_FixitElementAST_2D_FIXITINSERTAFTER GGS_FixitElementAST_2D_FIXITINSERTAFTER:
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_FixitElementAST_2D_FIXITINSERTAFTER::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_FixitElementAST_5F_fixItInsertAfter::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementAST_2D_FIXITINSERTAFTER::GGS_FixitElementAST_2D_FIXITINSERTAFTER (const GGS_SemanticExpressionAST & inOperand0,
+GGS_FixitElementAST_5F_fixItInsertAfter::GGS_FixitElementAST_5F_fixItInsertAfter (const GGS_SemanticExpressionAST & inOperand0,
                                                                                   const GGS_Location & inOperand1) :
 mProperty_exp (inOperand0),
 mProperty_errorLocation (inOperand1) {
@@ -194,56 +194,56 @@ mProperty_errorLocation (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_FixitElementAST_2D_FIXITINSERTAFTER::isValid (void) const {
+bool GGS_FixitElementAST_5F_fixItInsertAfter::isValid (void) const {
   return mProperty_exp.isValid () && mProperty_errorLocation.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_FixitElementAST_2D_FIXITINSERTAFTER::drop (void) {
+void GGS_FixitElementAST_5F_fixItInsertAfter::drop (void) {
   mProperty_exp.drop () ;
   mProperty_errorLocation.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_FixitElementAST_2D_FIXITINSERTAFTER::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_FixitElementAST_5F_fixItInsertAfter::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@FixitElementAST-FIXITINSERTAFTER" ;
+    s = "@FixitElementAST_fixItInsertAfter" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @FixitElementAST-FIXITINSERTAFTER?
+//Optional @FixitElementAST_fixItInsertAfter?
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementAST_2D_FIXITINSERTAFTER_3F_::GGS_FixitElementAST_2D_FIXITINSERTAFTER_3F_ (void) :
+GGS_FixitElementAST_5F_fixItInsertAfter_3F_::GGS_FixitElementAST_5F_fixItInsertAfter_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementAST_2D_FIXITINSERTAFTER_3F_::GGS_FixitElementAST_2D_FIXITINSERTAFTER_3F_ (const GGS_FixitElementAST_2D_FIXITINSERTAFTER & inSource) :
+GGS_FixitElementAST_5F_fixItInsertAfter_3F_::GGS_FixitElementAST_5F_fixItInsertAfter_3F_ (const GGS_FixitElementAST_5F_fixItInsertAfter & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementAST_2D_FIXITINSERTAFTER_3F_ GGS_FixitElementAST_2D_FIXITINSERTAFTER_3F_::init_nil (void) {
-  GGS_FixitElementAST_2D_FIXITINSERTAFTER_3F_ result ;
+GGS_FixitElementAST_5F_fixItInsertAfter_3F_ GGS_FixitElementAST_5F_fixItInsertAfter_3F_::init_nil (void) {
+  GGS_FixitElementAST_5F_fixItInsertAfter_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_FixitElementAST_2D_FIXITINSERTAFTER_3F_::isValid (void) const {
+bool GGS_FixitElementAST_5F_fixItInsertAfter_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -260,20 +260,20 @@ bool GGS_FixitElementAST_2D_FIXITINSERTAFTER_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_FixitElementAST_2D_FIXITINSERTAFTER_3F_::isValuated (void) const {
+bool GGS_FixitElementAST_5F_fixItInsertAfter_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_FixitElementAST_2D_FIXITINSERTAFTER_3F_::drop (void) {
+void GGS_FixitElementAST_5F_fixItInsertAfter_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_FixitElementAST_2D_FIXITINSERTAFTER () ;
+  mValue = GGS_FixitElementAST_5F_fixItInsertAfter () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_FixitElementAST_2D_FIXITINSERTAFTER_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_FixitElementAST_5F_fixItInsertAfter_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -291,21 +291,21 @@ GGS_String GGS_FixitElementAST_2D_FIXITINSERTAFTER_3F_::getter_description (UNUS
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementAST_2D_FIXITINSERTBEFORE::GGS_FixitElementAST_2D_FIXITINSERTBEFORE (void) :
+GGS_FixitElementAST_5F_fixItInsertBefore::GGS_FixitElementAST_5F_fixItInsertBefore (void) :
 mProperty_exp (),
 mProperty_errorLocation () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementAST_2D_FIXITINSERTBEFORE::GGS_FixitElementAST_2D_FIXITINSERTBEFORE (const GGS_FixitElementAST_2D_FIXITINSERTBEFORE & inSource) :
+GGS_FixitElementAST_5F_fixItInsertBefore::GGS_FixitElementAST_5F_fixItInsertBefore (const GGS_FixitElementAST_5F_fixItInsertBefore & inSource) :
 mProperty_exp (inSource.mProperty_exp),
 mProperty_errorLocation (inSource.mProperty_errorLocation) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementAST_2D_FIXITINSERTBEFORE & GGS_FixitElementAST_2D_FIXITINSERTBEFORE::operator = (const GGS_FixitElementAST_2D_FIXITINSERTBEFORE & inSource) {
+GGS_FixitElementAST_5F_fixItInsertBefore & GGS_FixitElementAST_5F_fixItInsertBefore::operator = (const GGS_FixitElementAST_5F_fixItInsertBefore & inSource) {
   mProperty_exp = inSource.mProperty_exp ;
   mProperty_errorLocation = inSource.mProperty_errorLocation ;
   return *this ;
@@ -313,11 +313,11 @@ GGS_FixitElementAST_2D_FIXITINSERTBEFORE & GGS_FixitElementAST_2D_FIXITINSERTBEF
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_FixitElementAST_2D_FIXITINSERTBEFORE GGS_FixitElementAST_2D_FIXITINSERTBEFORE::init_21__21_ (const GGS_SemanticExpressionAST & in_exp,
+GGS_FixitElementAST_5F_fixItInsertBefore GGS_FixitElementAST_5F_fixItInsertBefore::init_21__21_ (const GGS_SemanticExpressionAST & in_exp,
                                                                                                  const GGS_Location & in_errorLocation,
                                                                                                  Compiler * inCompiler
                                                                                                  COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_FixitElementAST_2D_FIXITINSERTBEFORE result ;
+  GGS_FixitElementAST_5F_fixItInsertBefore result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_exp = in_exp ;
   result.mProperty_errorLocation = in_errorLocation ;
@@ -326,12 +326,12 @@ GGS_FixitElementAST_2D_FIXITINSERTBEFORE GGS_FixitElementAST_2D_FIXITINSERTBEFOR
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_FixitElementAST_2D_FIXITINSERTBEFORE::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_FixitElementAST_5F_fixItInsertBefore::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementAST_2D_FIXITINSERTBEFORE::GGS_FixitElementAST_2D_FIXITINSERTBEFORE (const GGS_SemanticExpressionAST & inOperand0,
+GGS_FixitElementAST_5F_fixItInsertBefore::GGS_FixitElementAST_5F_fixItInsertBefore (const GGS_SemanticExpressionAST & inOperand0,
                                                                                     const GGS_Location & inOperand1) :
 mProperty_exp (inOperand0),
 mProperty_errorLocation (inOperand1) {
@@ -339,56 +339,56 @@ mProperty_errorLocation (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_FixitElementAST_2D_FIXITINSERTBEFORE::isValid (void) const {
+bool GGS_FixitElementAST_5F_fixItInsertBefore::isValid (void) const {
   return mProperty_exp.isValid () && mProperty_errorLocation.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_FixitElementAST_2D_FIXITINSERTBEFORE::drop (void) {
+void GGS_FixitElementAST_5F_fixItInsertBefore::drop (void) {
   mProperty_exp.drop () ;
   mProperty_errorLocation.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_FixitElementAST_2D_FIXITINSERTBEFORE::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_FixitElementAST_5F_fixItInsertBefore::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@FixitElementAST-FIXITINSERTBEFORE" ;
+    s = "@FixitElementAST_fixItInsertBefore" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @FixitElementAST-FIXITINSERTBEFORE?
+//Optional @FixitElementAST_fixItInsertBefore?
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementAST_2D_FIXITINSERTBEFORE_3F_::GGS_FixitElementAST_2D_FIXITINSERTBEFORE_3F_ (void) :
+GGS_FixitElementAST_5F_fixItInsertBefore_3F_::GGS_FixitElementAST_5F_fixItInsertBefore_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementAST_2D_FIXITINSERTBEFORE_3F_::GGS_FixitElementAST_2D_FIXITINSERTBEFORE_3F_ (const GGS_FixitElementAST_2D_FIXITINSERTBEFORE & inSource) :
+GGS_FixitElementAST_5F_fixItInsertBefore_3F_::GGS_FixitElementAST_5F_fixItInsertBefore_3F_ (const GGS_FixitElementAST_5F_fixItInsertBefore & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementAST_2D_FIXITINSERTBEFORE_3F_ GGS_FixitElementAST_2D_FIXITINSERTBEFORE_3F_::init_nil (void) {
-  GGS_FixitElementAST_2D_FIXITINSERTBEFORE_3F_ result ;
+GGS_FixitElementAST_5F_fixItInsertBefore_3F_ GGS_FixitElementAST_5F_fixItInsertBefore_3F_::init_nil (void) {
+  GGS_FixitElementAST_5F_fixItInsertBefore_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_FixitElementAST_2D_FIXITINSERTBEFORE_3F_::isValid (void) const {
+bool GGS_FixitElementAST_5F_fixItInsertBefore_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -405,20 +405,20 @@ bool GGS_FixitElementAST_2D_FIXITINSERTBEFORE_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_FixitElementAST_2D_FIXITINSERTBEFORE_3F_::isValuated (void) const {
+bool GGS_FixitElementAST_5F_fixItInsertBefore_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_FixitElementAST_2D_FIXITINSERTBEFORE_3F_::drop (void) {
+void GGS_FixitElementAST_5F_fixItInsertBefore_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_FixitElementAST_2D_FIXITINSERTBEFORE () ;
+  mValue = GGS_FixitElementAST_5F_fixItInsertBefore () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_FixitElementAST_2D_FIXITINSERTBEFORE_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_FixitElementAST_5F_fixItInsertBefore_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -436,29 +436,29 @@ GGS_String GGS_FixitElementAST_2D_FIXITINSERTBEFORE_3F_::getter_description (UNU
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementForGeneration_2D_FIXITREPLACE::GGS_FixitElementForGeneration_2D_FIXITREPLACE (void) :
+GGS_FixitElementForGeneration_5F_fixItReplace::GGS_FixitElementForGeneration_5F_fixItReplace (void) :
 mProperty_exp () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementForGeneration_2D_FIXITREPLACE::GGS_FixitElementForGeneration_2D_FIXITREPLACE (const GGS_FixitElementForGeneration_2D_FIXITREPLACE & inSource) :
+GGS_FixitElementForGeneration_5F_fixItReplace::GGS_FixitElementForGeneration_5F_fixItReplace (const GGS_FixitElementForGeneration_5F_fixItReplace & inSource) :
 mProperty_exp (inSource.mProperty_exp) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementForGeneration_2D_FIXITREPLACE & GGS_FixitElementForGeneration_2D_FIXITREPLACE::operator = (const GGS_FixitElementForGeneration_2D_FIXITREPLACE & inSource) {
+GGS_FixitElementForGeneration_5F_fixItReplace & GGS_FixitElementForGeneration_5F_fixItReplace::operator = (const GGS_FixitElementForGeneration_5F_fixItReplace & inSource) {
   mProperty_exp = inSource.mProperty_exp ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_FixitElementForGeneration_2D_FIXITREPLACE GGS_FixitElementForGeneration_2D_FIXITREPLACE::init_21_ (const GGS_SemanticExpressionForGeneration & in_exp,
+GGS_FixitElementForGeneration_5F_fixItReplace GGS_FixitElementForGeneration_5F_fixItReplace::init_21_ (const GGS_SemanticExpressionForGeneration & in_exp,
                                                                                                        Compiler * inCompiler
                                                                                                        COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_FixitElementForGeneration_2D_FIXITREPLACE result ;
+  GGS_FixitElementForGeneration_5F_fixItReplace result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_exp = in_exp ;
   return result ;
@@ -466,66 +466,66 @@ GGS_FixitElementForGeneration_2D_FIXITREPLACE GGS_FixitElementForGeneration_2D_F
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_FixitElementForGeneration_2D_FIXITREPLACE::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_FixitElementForGeneration_5F_fixItReplace::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementForGeneration_2D_FIXITREPLACE::GGS_FixitElementForGeneration_2D_FIXITREPLACE (const GGS_SemanticExpressionForGeneration & inOperand0) :
+GGS_FixitElementForGeneration_5F_fixItReplace::GGS_FixitElementForGeneration_5F_fixItReplace (const GGS_SemanticExpressionForGeneration & inOperand0) :
 mProperty_exp (inOperand0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_FixitElementForGeneration_2D_FIXITREPLACE::isValid (void) const {
+bool GGS_FixitElementForGeneration_5F_fixItReplace::isValid (void) const {
   return mProperty_exp.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_FixitElementForGeneration_2D_FIXITREPLACE::drop (void) {
+void GGS_FixitElementForGeneration_5F_fixItReplace::drop (void) {
   mProperty_exp.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_FixitElementForGeneration_2D_FIXITREPLACE::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_FixitElementForGeneration_5F_fixItReplace::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@FixitElementForGeneration-FIXITREPLACE" ;
+    s = "@FixitElementForGeneration_fixItReplace" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @FixitElementForGeneration-FIXITREPLACE?
+//Optional @FixitElementForGeneration_fixItReplace?
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementForGeneration_2D_FIXITREPLACE_3F_::GGS_FixitElementForGeneration_2D_FIXITREPLACE_3F_ (void) :
+GGS_FixitElementForGeneration_5F_fixItReplace_3F_::GGS_FixitElementForGeneration_5F_fixItReplace_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementForGeneration_2D_FIXITREPLACE_3F_::GGS_FixitElementForGeneration_2D_FIXITREPLACE_3F_ (const GGS_FixitElementForGeneration_2D_FIXITREPLACE & inSource) :
+GGS_FixitElementForGeneration_5F_fixItReplace_3F_::GGS_FixitElementForGeneration_5F_fixItReplace_3F_ (const GGS_FixitElementForGeneration_5F_fixItReplace & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementForGeneration_2D_FIXITREPLACE_3F_ GGS_FixitElementForGeneration_2D_FIXITREPLACE_3F_::init_nil (void) {
-  GGS_FixitElementForGeneration_2D_FIXITREPLACE_3F_ result ;
+GGS_FixitElementForGeneration_5F_fixItReplace_3F_ GGS_FixitElementForGeneration_5F_fixItReplace_3F_::init_nil (void) {
+  GGS_FixitElementForGeneration_5F_fixItReplace_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_FixitElementForGeneration_2D_FIXITREPLACE_3F_::isValid (void) const {
+bool GGS_FixitElementForGeneration_5F_fixItReplace_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -542,20 +542,20 @@ bool GGS_FixitElementForGeneration_2D_FIXITREPLACE_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_FixitElementForGeneration_2D_FIXITREPLACE_3F_::isValuated (void) const {
+bool GGS_FixitElementForGeneration_5F_fixItReplace_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_FixitElementForGeneration_2D_FIXITREPLACE_3F_::drop (void) {
+void GGS_FixitElementForGeneration_5F_fixItReplace_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_FixitElementForGeneration_2D_FIXITREPLACE () ;
+  mValue = GGS_FixitElementForGeneration_5F_fixItReplace () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_FixitElementForGeneration_2D_FIXITREPLACE_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_FixitElementForGeneration_5F_fixItReplace_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -573,29 +573,29 @@ GGS_String GGS_FixitElementForGeneration_2D_FIXITREPLACE_3F_::getter_description
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementForGeneration_2D_FIXITINSERTBEFORE::GGS_FixitElementForGeneration_2D_FIXITINSERTBEFORE (void) :
+GGS_FixitElementForGeneration_5F_fixItInsertBefore::GGS_FixitElementForGeneration_5F_fixItInsertBefore (void) :
 mProperty_exp () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementForGeneration_2D_FIXITINSERTBEFORE::GGS_FixitElementForGeneration_2D_FIXITINSERTBEFORE (const GGS_FixitElementForGeneration_2D_FIXITINSERTBEFORE & inSource) :
+GGS_FixitElementForGeneration_5F_fixItInsertBefore::GGS_FixitElementForGeneration_5F_fixItInsertBefore (const GGS_FixitElementForGeneration_5F_fixItInsertBefore & inSource) :
 mProperty_exp (inSource.mProperty_exp) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementForGeneration_2D_FIXITINSERTBEFORE & GGS_FixitElementForGeneration_2D_FIXITINSERTBEFORE::operator = (const GGS_FixitElementForGeneration_2D_FIXITINSERTBEFORE & inSource) {
+GGS_FixitElementForGeneration_5F_fixItInsertBefore & GGS_FixitElementForGeneration_5F_fixItInsertBefore::operator = (const GGS_FixitElementForGeneration_5F_fixItInsertBefore & inSource) {
   mProperty_exp = inSource.mProperty_exp ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_FixitElementForGeneration_2D_FIXITINSERTBEFORE GGS_FixitElementForGeneration_2D_FIXITINSERTBEFORE::init_21_ (const GGS_SemanticExpressionForGeneration & in_exp,
+GGS_FixitElementForGeneration_5F_fixItInsertBefore GGS_FixitElementForGeneration_5F_fixItInsertBefore::init_21_ (const GGS_SemanticExpressionForGeneration & in_exp,
                                                                                                                  Compiler * inCompiler
                                                                                                                  COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_FixitElementForGeneration_2D_FIXITINSERTBEFORE result ;
+  GGS_FixitElementForGeneration_5F_fixItInsertBefore result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_exp = in_exp ;
   return result ;
@@ -603,66 +603,66 @@ GGS_FixitElementForGeneration_2D_FIXITINSERTBEFORE GGS_FixitElementForGeneration
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_FixitElementForGeneration_2D_FIXITINSERTBEFORE::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_FixitElementForGeneration_5F_fixItInsertBefore::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementForGeneration_2D_FIXITINSERTBEFORE::GGS_FixitElementForGeneration_2D_FIXITINSERTBEFORE (const GGS_SemanticExpressionForGeneration & inOperand0) :
+GGS_FixitElementForGeneration_5F_fixItInsertBefore::GGS_FixitElementForGeneration_5F_fixItInsertBefore (const GGS_SemanticExpressionForGeneration & inOperand0) :
 mProperty_exp (inOperand0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_FixitElementForGeneration_2D_FIXITINSERTBEFORE::isValid (void) const {
+bool GGS_FixitElementForGeneration_5F_fixItInsertBefore::isValid (void) const {
   return mProperty_exp.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_FixitElementForGeneration_2D_FIXITINSERTBEFORE::drop (void) {
+void GGS_FixitElementForGeneration_5F_fixItInsertBefore::drop (void) {
   mProperty_exp.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_FixitElementForGeneration_2D_FIXITINSERTBEFORE::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_FixitElementForGeneration_5F_fixItInsertBefore::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@FixitElementForGeneration-FIXITINSERTBEFORE" ;
+    s = "@FixitElementForGeneration_fixItInsertBefore" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @FixitElementForGeneration-FIXITINSERTBEFORE?
+//Optional @FixitElementForGeneration_fixItInsertBefore?
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementForGeneration_2D_FIXITINSERTBEFORE_3F_::GGS_FixitElementForGeneration_2D_FIXITINSERTBEFORE_3F_ (void) :
+GGS_FixitElementForGeneration_5F_fixItInsertBefore_3F_::GGS_FixitElementForGeneration_5F_fixItInsertBefore_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementForGeneration_2D_FIXITINSERTBEFORE_3F_::GGS_FixitElementForGeneration_2D_FIXITINSERTBEFORE_3F_ (const GGS_FixitElementForGeneration_2D_FIXITINSERTBEFORE & inSource) :
+GGS_FixitElementForGeneration_5F_fixItInsertBefore_3F_::GGS_FixitElementForGeneration_5F_fixItInsertBefore_3F_ (const GGS_FixitElementForGeneration_5F_fixItInsertBefore & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementForGeneration_2D_FIXITINSERTBEFORE_3F_ GGS_FixitElementForGeneration_2D_FIXITINSERTBEFORE_3F_::init_nil (void) {
-  GGS_FixitElementForGeneration_2D_FIXITINSERTBEFORE_3F_ result ;
+GGS_FixitElementForGeneration_5F_fixItInsertBefore_3F_ GGS_FixitElementForGeneration_5F_fixItInsertBefore_3F_::init_nil (void) {
+  GGS_FixitElementForGeneration_5F_fixItInsertBefore_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_FixitElementForGeneration_2D_FIXITINSERTBEFORE_3F_::isValid (void) const {
+bool GGS_FixitElementForGeneration_5F_fixItInsertBefore_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -679,20 +679,20 @@ bool GGS_FixitElementForGeneration_2D_FIXITINSERTBEFORE_3F_::isValid (void) cons
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_FixitElementForGeneration_2D_FIXITINSERTBEFORE_3F_::isValuated (void) const {
+bool GGS_FixitElementForGeneration_5F_fixItInsertBefore_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_FixitElementForGeneration_2D_FIXITINSERTBEFORE_3F_::drop (void) {
+void GGS_FixitElementForGeneration_5F_fixItInsertBefore_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_FixitElementForGeneration_2D_FIXITINSERTBEFORE () ;
+  mValue = GGS_FixitElementForGeneration_5F_fixItInsertBefore () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_FixitElementForGeneration_2D_FIXITINSERTBEFORE_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_FixitElementForGeneration_5F_fixItInsertBefore_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -710,29 +710,29 @@ GGS_String GGS_FixitElementForGeneration_2D_FIXITINSERTBEFORE_3F_::getter_descri
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementForGeneration_2D_FIXITINSERTAFTER::GGS_FixitElementForGeneration_2D_FIXITINSERTAFTER (void) :
+GGS_FixitElementForGeneration_5F_fixItInsertAfter::GGS_FixitElementForGeneration_5F_fixItInsertAfter (void) :
 mProperty_exp () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementForGeneration_2D_FIXITINSERTAFTER::GGS_FixitElementForGeneration_2D_FIXITINSERTAFTER (const GGS_FixitElementForGeneration_2D_FIXITINSERTAFTER & inSource) :
+GGS_FixitElementForGeneration_5F_fixItInsertAfter::GGS_FixitElementForGeneration_5F_fixItInsertAfter (const GGS_FixitElementForGeneration_5F_fixItInsertAfter & inSource) :
 mProperty_exp (inSource.mProperty_exp) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementForGeneration_2D_FIXITINSERTAFTER & GGS_FixitElementForGeneration_2D_FIXITINSERTAFTER::operator = (const GGS_FixitElementForGeneration_2D_FIXITINSERTAFTER & inSource) {
+GGS_FixitElementForGeneration_5F_fixItInsertAfter & GGS_FixitElementForGeneration_5F_fixItInsertAfter::operator = (const GGS_FixitElementForGeneration_5F_fixItInsertAfter & inSource) {
   mProperty_exp = inSource.mProperty_exp ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_FixitElementForGeneration_2D_FIXITINSERTAFTER GGS_FixitElementForGeneration_2D_FIXITINSERTAFTER::init_21_ (const GGS_SemanticExpressionForGeneration & in_exp,
+GGS_FixitElementForGeneration_5F_fixItInsertAfter GGS_FixitElementForGeneration_5F_fixItInsertAfter::init_21_ (const GGS_SemanticExpressionForGeneration & in_exp,
                                                                                                                Compiler * inCompiler
                                                                                                                COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_FixitElementForGeneration_2D_FIXITINSERTAFTER result ;
+  GGS_FixitElementForGeneration_5F_fixItInsertAfter result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_exp = in_exp ;
   return result ;
@@ -740,66 +740,66 @@ GGS_FixitElementForGeneration_2D_FIXITINSERTAFTER GGS_FixitElementForGeneration_
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_FixitElementForGeneration_2D_FIXITINSERTAFTER::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_FixitElementForGeneration_5F_fixItInsertAfter::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementForGeneration_2D_FIXITINSERTAFTER::GGS_FixitElementForGeneration_2D_FIXITINSERTAFTER (const GGS_SemanticExpressionForGeneration & inOperand0) :
+GGS_FixitElementForGeneration_5F_fixItInsertAfter::GGS_FixitElementForGeneration_5F_fixItInsertAfter (const GGS_SemanticExpressionForGeneration & inOperand0) :
 mProperty_exp (inOperand0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_FixitElementForGeneration_2D_FIXITINSERTAFTER::isValid (void) const {
+bool GGS_FixitElementForGeneration_5F_fixItInsertAfter::isValid (void) const {
   return mProperty_exp.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_FixitElementForGeneration_2D_FIXITINSERTAFTER::drop (void) {
+void GGS_FixitElementForGeneration_5F_fixItInsertAfter::drop (void) {
   mProperty_exp.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_FixitElementForGeneration_2D_FIXITINSERTAFTER::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_FixitElementForGeneration_5F_fixItInsertAfter::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@FixitElementForGeneration-FIXITINSERTAFTER" ;
+    s = "@FixitElementForGeneration_fixItInsertAfter" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @FixitElementForGeneration-FIXITINSERTAFTER?
+//Optional @FixitElementForGeneration_fixItInsertAfter?
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementForGeneration_2D_FIXITINSERTAFTER_3F_::GGS_FixitElementForGeneration_2D_FIXITINSERTAFTER_3F_ (void) :
+GGS_FixitElementForGeneration_5F_fixItInsertAfter_3F_::GGS_FixitElementForGeneration_5F_fixItInsertAfter_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementForGeneration_2D_FIXITINSERTAFTER_3F_::GGS_FixitElementForGeneration_2D_FIXITINSERTAFTER_3F_ (const GGS_FixitElementForGeneration_2D_FIXITINSERTAFTER & inSource) :
+GGS_FixitElementForGeneration_5F_fixItInsertAfter_3F_::GGS_FixitElementForGeneration_5F_fixItInsertAfter_3F_ (const GGS_FixitElementForGeneration_5F_fixItInsertAfter & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FixitElementForGeneration_2D_FIXITINSERTAFTER_3F_ GGS_FixitElementForGeneration_2D_FIXITINSERTAFTER_3F_::init_nil (void) {
-  GGS_FixitElementForGeneration_2D_FIXITINSERTAFTER_3F_ result ;
+GGS_FixitElementForGeneration_5F_fixItInsertAfter_3F_ GGS_FixitElementForGeneration_5F_fixItInsertAfter_3F_::init_nil (void) {
+  GGS_FixitElementForGeneration_5F_fixItInsertAfter_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_FixitElementForGeneration_2D_FIXITINSERTAFTER_3F_::isValid (void) const {
+bool GGS_FixitElementForGeneration_5F_fixItInsertAfter_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -816,20 +816,20 @@ bool GGS_FixitElementForGeneration_2D_FIXITINSERTAFTER_3F_::isValid (void) const
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_FixitElementForGeneration_2D_FIXITINSERTAFTER_3F_::isValuated (void) const {
+bool GGS_FixitElementForGeneration_5F_fixItInsertAfter_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_FixitElementForGeneration_2D_FIXITINSERTAFTER_3F_::drop (void) {
+void GGS_FixitElementForGeneration_5F_fixItInsertAfter_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_FixitElementForGeneration_2D_FIXITINSERTAFTER () ;
+  mValue = GGS_FixitElementForGeneration_5F_fixItInsertAfter () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_FixitElementForGeneration_2D_FIXITINSERTAFTER_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_FixitElementForGeneration_5F_fixItInsertAfter_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -847,29 +847,29 @@ GGS_String GGS_FixitElementForGeneration_2D_FIXITINSERTAFTER_3F_::getter_descrip
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AssignmentSupplementAST_2D_PROPERTY::GGS_AssignmentSupplementAST_2D_PROPERTY (void) :
+GGS_AssignmentSupplementAST_5F_property::GGS_AssignmentSupplementAST_5F_property (void) :
 mProperty_name () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AssignmentSupplementAST_2D_PROPERTY::GGS_AssignmentSupplementAST_2D_PROPERTY (const GGS_AssignmentSupplementAST_2D_PROPERTY & inSource) :
+GGS_AssignmentSupplementAST_5F_property::GGS_AssignmentSupplementAST_5F_property (const GGS_AssignmentSupplementAST_5F_property & inSource) :
 mProperty_name (inSource.mProperty_name) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AssignmentSupplementAST_2D_PROPERTY & GGS_AssignmentSupplementAST_2D_PROPERTY::operator = (const GGS_AssignmentSupplementAST_2D_PROPERTY & inSource) {
+GGS_AssignmentSupplementAST_5F_property & GGS_AssignmentSupplementAST_5F_property::operator = (const GGS_AssignmentSupplementAST_5F_property & inSource) {
   mProperty_name = inSource.mProperty_name ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_AssignmentSupplementAST_2D_PROPERTY GGS_AssignmentSupplementAST_2D_PROPERTY::init_21_ (const GGS_LocatedString & in_name,
+GGS_AssignmentSupplementAST_5F_property GGS_AssignmentSupplementAST_5F_property::init_21_ (const GGS_LocatedString & in_name,
                                                                                            Compiler * inCompiler
                                                                                            COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_AssignmentSupplementAST_2D_PROPERTY result ;
+  GGS_AssignmentSupplementAST_5F_property result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_name = in_name ;
   return result ;
@@ -877,66 +877,66 @@ GGS_AssignmentSupplementAST_2D_PROPERTY GGS_AssignmentSupplementAST_2D_PROPERTY:
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_AssignmentSupplementAST_2D_PROPERTY::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_AssignmentSupplementAST_5F_property::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AssignmentSupplementAST_2D_PROPERTY::GGS_AssignmentSupplementAST_2D_PROPERTY (const GGS_LocatedString & inOperand0) :
+GGS_AssignmentSupplementAST_5F_property::GGS_AssignmentSupplementAST_5F_property (const GGS_LocatedString & inOperand0) :
 mProperty_name (inOperand0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_AssignmentSupplementAST_2D_PROPERTY::isValid (void) const {
+bool GGS_AssignmentSupplementAST_5F_property::isValid (void) const {
   return mProperty_name.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_AssignmentSupplementAST_2D_PROPERTY::drop (void) {
+void GGS_AssignmentSupplementAST_5F_property::drop (void) {
   mProperty_name.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_AssignmentSupplementAST_2D_PROPERTY::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_AssignmentSupplementAST_5F_property::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@AssignmentSupplementAST-PROPERTY" ;
+    s = "@AssignmentSupplementAST_property" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @AssignmentSupplementAST-PROPERTY?
+//Optional @AssignmentSupplementAST_property?
 //--------------------------------------------------------------------------------------------------
 
-GGS_AssignmentSupplementAST_2D_PROPERTY_3F_::GGS_AssignmentSupplementAST_2D_PROPERTY_3F_ (void) :
+GGS_AssignmentSupplementAST_5F_property_3F_::GGS_AssignmentSupplementAST_5F_property_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AssignmentSupplementAST_2D_PROPERTY_3F_::GGS_AssignmentSupplementAST_2D_PROPERTY_3F_ (const GGS_AssignmentSupplementAST_2D_PROPERTY & inSource) :
+GGS_AssignmentSupplementAST_5F_property_3F_::GGS_AssignmentSupplementAST_5F_property_3F_ (const GGS_AssignmentSupplementAST_5F_property & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AssignmentSupplementAST_2D_PROPERTY_3F_ GGS_AssignmentSupplementAST_2D_PROPERTY_3F_::init_nil (void) {
-  GGS_AssignmentSupplementAST_2D_PROPERTY_3F_ result ;
+GGS_AssignmentSupplementAST_5F_property_3F_ GGS_AssignmentSupplementAST_5F_property_3F_::init_nil (void) {
+  GGS_AssignmentSupplementAST_5F_property_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_AssignmentSupplementAST_2D_PROPERTY_3F_::isValid (void) const {
+bool GGS_AssignmentSupplementAST_5F_property_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -953,20 +953,20 @@ bool GGS_AssignmentSupplementAST_2D_PROPERTY_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_AssignmentSupplementAST_2D_PROPERTY_3F_::isValuated (void) const {
+bool GGS_AssignmentSupplementAST_5F_property_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_AssignmentSupplementAST_2D_PROPERTY_3F_::drop (void) {
+void GGS_AssignmentSupplementAST_5F_property_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_AssignmentSupplementAST_2D_PROPERTY () ;
+  mValue = GGS_AssignmentSupplementAST_5F_property () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_AssignmentSupplementAST_2D_PROPERTY_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_AssignmentSupplementAST_5F_property_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -984,21 +984,21 @@ GGS_String GGS_AssignmentSupplementAST_2D_PROPERTY_3F_::getter_description (UNUS
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AssignmentSupplementAST_2D_SUBCRIPT::GGS_AssignmentSupplementAST_2D_SUBCRIPT (void) :
+GGS_AssignmentSupplementAST_5F_subcript::GGS_AssignmentSupplementAST_5F_subcript (void) :
 mProperty_subscriptArgs (),
 mProperty_errorLocation () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AssignmentSupplementAST_2D_SUBCRIPT::GGS_AssignmentSupplementAST_2D_SUBCRIPT (const GGS_AssignmentSupplementAST_2D_SUBCRIPT & inSource) :
+GGS_AssignmentSupplementAST_5F_subcript::GGS_AssignmentSupplementAST_5F_subcript (const GGS_AssignmentSupplementAST_5F_subcript & inSource) :
 mProperty_subscriptArgs (inSource.mProperty_subscriptArgs),
 mProperty_errorLocation (inSource.mProperty_errorLocation) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AssignmentSupplementAST_2D_SUBCRIPT & GGS_AssignmentSupplementAST_2D_SUBCRIPT::operator = (const GGS_AssignmentSupplementAST_2D_SUBCRIPT & inSource) {
+GGS_AssignmentSupplementAST_5F_subcript & GGS_AssignmentSupplementAST_5F_subcript::operator = (const GGS_AssignmentSupplementAST_5F_subcript & inSource) {
   mProperty_subscriptArgs = inSource.mProperty_subscriptArgs ;
   mProperty_errorLocation = inSource.mProperty_errorLocation ;
   return *this ;
@@ -1006,11 +1006,11 @@ GGS_AssignmentSupplementAST_2D_SUBCRIPT & GGS_AssignmentSupplementAST_2D_SUBCRIP
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_AssignmentSupplementAST_2D_SUBCRIPT GGS_AssignmentSupplementAST_2D_SUBCRIPT::init_21__21_ (const GGS__5B_ActualOutputArgumentAST_5D_ & in_subscriptArgs,
+GGS_AssignmentSupplementAST_5F_subcript GGS_AssignmentSupplementAST_5F_subcript::init_21__21_ (const GGS__5B_ActualOutputArgumentAST_5D_ & in_subscriptArgs,
                                                                                                const GGS_Location & in_errorLocation,
                                                                                                Compiler * inCompiler
                                                                                                COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_AssignmentSupplementAST_2D_SUBCRIPT result ;
+  GGS_AssignmentSupplementAST_5F_subcript result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_subscriptArgs = in_subscriptArgs ;
   result.mProperty_errorLocation = in_errorLocation ;
@@ -1019,12 +1019,12 @@ GGS_AssignmentSupplementAST_2D_SUBCRIPT GGS_AssignmentSupplementAST_2D_SUBCRIPT:
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_AssignmentSupplementAST_2D_SUBCRIPT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_AssignmentSupplementAST_5F_subcript::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AssignmentSupplementAST_2D_SUBCRIPT::GGS_AssignmentSupplementAST_2D_SUBCRIPT (const GGS__5B_ActualOutputArgumentAST_5D_ & inOperand0,
+GGS_AssignmentSupplementAST_5F_subcript::GGS_AssignmentSupplementAST_5F_subcript (const GGS__5B_ActualOutputArgumentAST_5D_ & inOperand0,
                                                                                   const GGS_Location & inOperand1) :
 mProperty_subscriptArgs (inOperand0),
 mProperty_errorLocation (inOperand1) {
@@ -1032,56 +1032,56 @@ mProperty_errorLocation (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_AssignmentSupplementAST_2D_SUBCRIPT::isValid (void) const {
+bool GGS_AssignmentSupplementAST_5F_subcript::isValid (void) const {
   return mProperty_subscriptArgs.isValid () && mProperty_errorLocation.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_AssignmentSupplementAST_2D_SUBCRIPT::drop (void) {
+void GGS_AssignmentSupplementAST_5F_subcript::drop (void) {
   mProperty_subscriptArgs.drop () ;
   mProperty_errorLocation.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_AssignmentSupplementAST_2D_SUBCRIPT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_AssignmentSupplementAST_5F_subcript::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@AssignmentSupplementAST-SUBCRIPT" ;
+    s = "@AssignmentSupplementAST_subcript" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @AssignmentSupplementAST-SUBCRIPT?
+//Optional @AssignmentSupplementAST_subcript?
 //--------------------------------------------------------------------------------------------------
 
-GGS_AssignmentSupplementAST_2D_SUBCRIPT_3F_::GGS_AssignmentSupplementAST_2D_SUBCRIPT_3F_ (void) :
+GGS_AssignmentSupplementAST_5F_subcript_3F_::GGS_AssignmentSupplementAST_5F_subcript_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AssignmentSupplementAST_2D_SUBCRIPT_3F_::GGS_AssignmentSupplementAST_2D_SUBCRIPT_3F_ (const GGS_AssignmentSupplementAST_2D_SUBCRIPT & inSource) :
+GGS_AssignmentSupplementAST_5F_subcript_3F_::GGS_AssignmentSupplementAST_5F_subcript_3F_ (const GGS_AssignmentSupplementAST_5F_subcript & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AssignmentSupplementAST_2D_SUBCRIPT_3F_ GGS_AssignmentSupplementAST_2D_SUBCRIPT_3F_::init_nil (void) {
-  GGS_AssignmentSupplementAST_2D_SUBCRIPT_3F_ result ;
+GGS_AssignmentSupplementAST_5F_subcript_3F_ GGS_AssignmentSupplementAST_5F_subcript_3F_::init_nil (void) {
+  GGS_AssignmentSupplementAST_5F_subcript_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_AssignmentSupplementAST_2D_SUBCRIPT_3F_::isValid (void) const {
+bool GGS_AssignmentSupplementAST_5F_subcript_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -1098,20 +1098,20 @@ bool GGS_AssignmentSupplementAST_2D_SUBCRIPT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_AssignmentSupplementAST_2D_SUBCRIPT_3F_::isValuated (void) const {
+bool GGS_AssignmentSupplementAST_5F_subcript_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_AssignmentSupplementAST_2D_SUBCRIPT_3F_::drop (void) {
+void GGS_AssignmentSupplementAST_5F_subcript_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_AssignmentSupplementAST_2D_SUBCRIPT () ;
+  mValue = GGS_AssignmentSupplementAST_5F_subcript () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_AssignmentSupplementAST_2D_SUBCRIPT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_AssignmentSupplementAST_5F_subcript_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -1129,29 +1129,29 @@ GGS_String GGS_AssignmentSupplementAST_2D_SUBCRIPT_3F_::getter_description (UNUS
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AssignmentSupplementIR_2D_PROPERTY::GGS_AssignmentSupplementIR_2D_PROPERTY (void) :
+GGS_AssignmentSupplementIR_5F_property::GGS_AssignmentSupplementIR_5F_property (void) :
 mProperty_name () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AssignmentSupplementIR_2D_PROPERTY::GGS_AssignmentSupplementIR_2D_PROPERTY (const GGS_AssignmentSupplementIR_2D_PROPERTY & inSource) :
+GGS_AssignmentSupplementIR_5F_property::GGS_AssignmentSupplementIR_5F_property (const GGS_AssignmentSupplementIR_5F_property & inSource) :
 mProperty_name (inSource.mProperty_name) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AssignmentSupplementIR_2D_PROPERTY & GGS_AssignmentSupplementIR_2D_PROPERTY::operator = (const GGS_AssignmentSupplementIR_2D_PROPERTY & inSource) {
+GGS_AssignmentSupplementIR_5F_property & GGS_AssignmentSupplementIR_5F_property::operator = (const GGS_AssignmentSupplementIR_5F_property & inSource) {
   mProperty_name = inSource.mProperty_name ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_AssignmentSupplementIR_2D_PROPERTY GGS_AssignmentSupplementIR_2D_PROPERTY::init_21_ (const GGS_String & in_name,
+GGS_AssignmentSupplementIR_5F_property GGS_AssignmentSupplementIR_5F_property::init_21_ (const GGS_String & in_name,
                                                                                          Compiler * inCompiler
                                                                                          COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_AssignmentSupplementIR_2D_PROPERTY result ;
+  GGS_AssignmentSupplementIR_5F_property result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_name = in_name ;
   return result ;
@@ -1159,66 +1159,66 @@ GGS_AssignmentSupplementIR_2D_PROPERTY GGS_AssignmentSupplementIR_2D_PROPERTY::i
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_AssignmentSupplementIR_2D_PROPERTY::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_AssignmentSupplementIR_5F_property::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AssignmentSupplementIR_2D_PROPERTY::GGS_AssignmentSupplementIR_2D_PROPERTY (const GGS_String & inOperand0) :
+GGS_AssignmentSupplementIR_5F_property::GGS_AssignmentSupplementIR_5F_property (const GGS_String & inOperand0) :
 mProperty_name (inOperand0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_AssignmentSupplementIR_2D_PROPERTY::isValid (void) const {
+bool GGS_AssignmentSupplementIR_5F_property::isValid (void) const {
   return mProperty_name.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_AssignmentSupplementIR_2D_PROPERTY::drop (void) {
+void GGS_AssignmentSupplementIR_5F_property::drop (void) {
   mProperty_name.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_AssignmentSupplementIR_2D_PROPERTY::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_AssignmentSupplementIR_5F_property::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@AssignmentSupplementIR-PROPERTY" ;
+    s = "@AssignmentSupplementIR_property" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @AssignmentSupplementIR-PROPERTY?
+//Optional @AssignmentSupplementIR_property?
 //--------------------------------------------------------------------------------------------------
 
-GGS_AssignmentSupplementIR_2D_PROPERTY_3F_::GGS_AssignmentSupplementIR_2D_PROPERTY_3F_ (void) :
+GGS_AssignmentSupplementIR_5F_property_3F_::GGS_AssignmentSupplementIR_5F_property_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AssignmentSupplementIR_2D_PROPERTY_3F_::GGS_AssignmentSupplementIR_2D_PROPERTY_3F_ (const GGS_AssignmentSupplementIR_2D_PROPERTY & inSource) :
+GGS_AssignmentSupplementIR_5F_property_3F_::GGS_AssignmentSupplementIR_5F_property_3F_ (const GGS_AssignmentSupplementIR_5F_property & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AssignmentSupplementIR_2D_PROPERTY_3F_ GGS_AssignmentSupplementIR_2D_PROPERTY_3F_::init_nil (void) {
-  GGS_AssignmentSupplementIR_2D_PROPERTY_3F_ result ;
+GGS_AssignmentSupplementIR_5F_property_3F_ GGS_AssignmentSupplementIR_5F_property_3F_::init_nil (void) {
+  GGS_AssignmentSupplementIR_5F_property_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_AssignmentSupplementIR_2D_PROPERTY_3F_::isValid (void) const {
+bool GGS_AssignmentSupplementIR_5F_property_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -1235,20 +1235,20 @@ bool GGS_AssignmentSupplementIR_2D_PROPERTY_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_AssignmentSupplementIR_2D_PROPERTY_3F_::isValuated (void) const {
+bool GGS_AssignmentSupplementIR_5F_property_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_AssignmentSupplementIR_2D_PROPERTY_3F_::drop (void) {
+void GGS_AssignmentSupplementIR_5F_property_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_AssignmentSupplementIR_2D_PROPERTY () ;
+  mValue = GGS_AssignmentSupplementIR_5F_property () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_AssignmentSupplementIR_2D_PROPERTY_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_AssignmentSupplementIR_5F_property_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -1266,21 +1266,21 @@ GGS_String GGS_AssignmentSupplementIR_2D_PROPERTY_3F_::getter_description (UNUSE
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AssignmentSupplementIR_2D_SUBCRIPT::GGS_AssignmentSupplementIR_2D_SUBCRIPT (void) :
+GGS_AssignmentSupplementIR_5F_subcript::GGS_AssignmentSupplementIR_5F_subcript (void) :
 mProperty_expressions (),
 mProperty_subcriptSignature () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AssignmentSupplementIR_2D_SUBCRIPT::GGS_AssignmentSupplementIR_2D_SUBCRIPT (const GGS_AssignmentSupplementIR_2D_SUBCRIPT & inSource) :
+GGS_AssignmentSupplementIR_5F_subcript::GGS_AssignmentSupplementIR_5F_subcript (const GGS_AssignmentSupplementIR_5F_subcript & inSource) :
 mProperty_expressions (inSource.mProperty_expressions),
 mProperty_subcriptSignature (inSource.mProperty_subcriptSignature) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AssignmentSupplementIR_2D_SUBCRIPT & GGS_AssignmentSupplementIR_2D_SUBCRIPT::operator = (const GGS_AssignmentSupplementIR_2D_SUBCRIPT & inSource) {
+GGS_AssignmentSupplementIR_5F_subcript & GGS_AssignmentSupplementIR_5F_subcript::operator = (const GGS_AssignmentSupplementIR_5F_subcript & inSource) {
   mProperty_expressions = inSource.mProperty_expressions ;
   mProperty_subcriptSignature = inSource.mProperty_subcriptSignature ;
   return *this ;
@@ -1288,11 +1288,11 @@ GGS_AssignmentSupplementIR_2D_SUBCRIPT & GGS_AssignmentSupplementIR_2D_SUBCRIPT:
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_AssignmentSupplementIR_2D_SUBCRIPT GGS_AssignmentSupplementIR_2D_SUBCRIPT::init_21__21_ (const GGS__5B_CollectionValueElementForGeneration_5D_ & in_expressions,
+GGS_AssignmentSupplementIR_5F_subcript GGS_AssignmentSupplementIR_5F_subcript::init_21__21_ (const GGS__5B_CollectionValueElementForGeneration_5D_ & in_expressions,
                                                                                              const GGS_String & in_subcriptSignature,
                                                                                              Compiler * inCompiler
                                                                                              COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_AssignmentSupplementIR_2D_SUBCRIPT result ;
+  GGS_AssignmentSupplementIR_5F_subcript result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_expressions = in_expressions ;
   result.mProperty_subcriptSignature = in_subcriptSignature ;
@@ -1301,12 +1301,12 @@ GGS_AssignmentSupplementIR_2D_SUBCRIPT GGS_AssignmentSupplementIR_2D_SUBCRIPT::i
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_AssignmentSupplementIR_2D_SUBCRIPT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_AssignmentSupplementIR_5F_subcript::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AssignmentSupplementIR_2D_SUBCRIPT::GGS_AssignmentSupplementIR_2D_SUBCRIPT (const GGS__5B_CollectionValueElementForGeneration_5D_ & inOperand0,
+GGS_AssignmentSupplementIR_5F_subcript::GGS_AssignmentSupplementIR_5F_subcript (const GGS__5B_CollectionValueElementForGeneration_5D_ & inOperand0,
                                                                                 const GGS_String & inOperand1) :
 mProperty_expressions (inOperand0),
 mProperty_subcriptSignature (inOperand1) {
@@ -1314,56 +1314,56 @@ mProperty_subcriptSignature (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_AssignmentSupplementIR_2D_SUBCRIPT::isValid (void) const {
+bool GGS_AssignmentSupplementIR_5F_subcript::isValid (void) const {
   return mProperty_expressions.isValid () && mProperty_subcriptSignature.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_AssignmentSupplementIR_2D_SUBCRIPT::drop (void) {
+void GGS_AssignmentSupplementIR_5F_subcript::drop (void) {
   mProperty_expressions.drop () ;
   mProperty_subcriptSignature.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_AssignmentSupplementIR_2D_SUBCRIPT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_AssignmentSupplementIR_5F_subcript::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@AssignmentSupplementIR-SUBCRIPT" ;
+    s = "@AssignmentSupplementIR_subcript" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @AssignmentSupplementIR-SUBCRIPT?
+//Optional @AssignmentSupplementIR_subcript?
 //--------------------------------------------------------------------------------------------------
 
-GGS_AssignmentSupplementIR_2D_SUBCRIPT_3F_::GGS_AssignmentSupplementIR_2D_SUBCRIPT_3F_ (void) :
+GGS_AssignmentSupplementIR_5F_subcript_3F_::GGS_AssignmentSupplementIR_5F_subcript_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AssignmentSupplementIR_2D_SUBCRIPT_3F_::GGS_AssignmentSupplementIR_2D_SUBCRIPT_3F_ (const GGS_AssignmentSupplementIR_2D_SUBCRIPT & inSource) :
+GGS_AssignmentSupplementIR_5F_subcript_3F_::GGS_AssignmentSupplementIR_5F_subcript_3F_ (const GGS_AssignmentSupplementIR_5F_subcript & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AssignmentSupplementIR_2D_SUBCRIPT_3F_ GGS_AssignmentSupplementIR_2D_SUBCRIPT_3F_::init_nil (void) {
-  GGS_AssignmentSupplementIR_2D_SUBCRIPT_3F_ result ;
+GGS_AssignmentSupplementIR_5F_subcript_3F_ GGS_AssignmentSupplementIR_5F_subcript_3F_::init_nil (void) {
+  GGS_AssignmentSupplementIR_5F_subcript_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_AssignmentSupplementIR_2D_SUBCRIPT_3F_::isValid (void) const {
+bool GGS_AssignmentSupplementIR_5F_subcript_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -1380,20 +1380,20 @@ bool GGS_AssignmentSupplementIR_2D_SUBCRIPT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_AssignmentSupplementIR_2D_SUBCRIPT_3F_::isValuated (void) const {
+bool GGS_AssignmentSupplementIR_5F_subcript_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_AssignmentSupplementIR_2D_SUBCRIPT_3F_::drop (void) {
+void GGS_AssignmentSupplementIR_5F_subcript_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_AssignmentSupplementIR_2D_SUBCRIPT () ;
+  mValue = GGS_AssignmentSupplementIR_5F_subcript () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_AssignmentSupplementIR_2D_SUBCRIPT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_AssignmentSupplementIR_5F_subcript_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -1411,7 +1411,7 @@ GGS_String GGS_AssignmentSupplementIR_2D_SUBCRIPT_3F_::getter_description (UNUSE
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalStyleMap_2D_ELEMENT::GGS_LexicalStyleMap_2D_ELEMENT (void) :
+GGS_LexicalStyleMap_5F_element::GGS_LexicalStyleMap_5F_element (void) :
 mProperty_lkey (),
 mProperty_mComment (),
 mProperty_mStyleIndex () {
@@ -1419,7 +1419,7 @@ mProperty_mStyleIndex () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalStyleMap_2D_ELEMENT::GGS_LexicalStyleMap_2D_ELEMENT (const GGS_LexicalStyleMap_2D_ELEMENT & inSource) :
+GGS_LexicalStyleMap_5F_element::GGS_LexicalStyleMap_5F_element (const GGS_LexicalStyleMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mComment (inSource.mProperty_mComment),
 mProperty_mStyleIndex (inSource.mProperty_mStyleIndex) {
@@ -1427,7 +1427,7 @@ mProperty_mStyleIndex (inSource.mProperty_mStyleIndex) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalStyleMap_2D_ELEMENT & GGS_LexicalStyleMap_2D_ELEMENT::operator = (const GGS_LexicalStyleMap_2D_ELEMENT & inSource) {
+GGS_LexicalStyleMap_5F_element & GGS_LexicalStyleMap_5F_element::operator = (const GGS_LexicalStyleMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mComment = inSource.mProperty_mComment ;
   mProperty_mStyleIndex = inSource.mProperty_mStyleIndex ;
@@ -1436,12 +1436,12 @@ GGS_LexicalStyleMap_2D_ELEMENT & GGS_LexicalStyleMap_2D_ELEMENT::operator = (con
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_LexicalStyleMap_2D_ELEMENT GGS_LexicalStyleMap_2D_ELEMENT::init_21__21__21_ (const GGS_LocatedString & in_lkey,
+GGS_LexicalStyleMap_5F_element GGS_LexicalStyleMap_5F_element::init_21__21__21_ (const GGS_LocatedString & in_lkey,
                                                                                  const GGS_LocatedString & in_mComment,
                                                                                  const GGS_U_33__32_ & in_mStyleIndex,
                                                                                  Compiler * inCompiler
                                                                                  COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_LexicalStyleMap_2D_ELEMENT result ;
+  GGS_LexicalStyleMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mComment = in_mComment ;
@@ -1451,12 +1451,12 @@ GGS_LexicalStyleMap_2D_ELEMENT GGS_LexicalStyleMap_2D_ELEMENT::init_21__21__21_ 
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_LexicalStyleMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_LexicalStyleMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalStyleMap_2D_ELEMENT::GGS_LexicalStyleMap_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_LexicalStyleMap_5F_element::GGS_LexicalStyleMap_5F_element (const GGS_LocatedString & inOperand0,
                                                                 const GGS_LocatedString & inOperand1,
                                                                 const GGS_U_33__32_ & inOperand2) :
 mProperty_lkey (inOperand0),
@@ -1466,13 +1466,13 @@ mProperty_mStyleIndex (inOperand2) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_LexicalStyleMap_2D_ELEMENT::isValid (void) const {
+bool GGS_LexicalStyleMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mComment.isValid () && mProperty_mStyleIndex.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_LexicalStyleMap_2D_ELEMENT::drop (void) {
+void GGS_LexicalStyleMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mComment.drop () ;
   mProperty_mStyleIndex.drop () ;
@@ -1480,43 +1480,43 @@ void GGS_LexicalStyleMap_2D_ELEMENT::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_LexicalStyleMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_LexicalStyleMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@LexicalStyleMap-ELEMENT" ;
+    s = "@LexicalStyleMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @LexicalStyleMap-ELEMENT?
+//Optional @LexicalStyleMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalStyleMap_2D_ELEMENT_3F_::GGS_LexicalStyleMap_2D_ELEMENT_3F_ (void) :
+GGS_LexicalStyleMap_5F_element_3F_::GGS_LexicalStyleMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalStyleMap_2D_ELEMENT_3F_::GGS_LexicalStyleMap_2D_ELEMENT_3F_ (const GGS_LexicalStyleMap_2D_ELEMENT & inSource) :
+GGS_LexicalStyleMap_5F_element_3F_::GGS_LexicalStyleMap_5F_element_3F_ (const GGS_LexicalStyleMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalStyleMap_2D_ELEMENT_3F_ GGS_LexicalStyleMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_LexicalStyleMap_2D_ELEMENT_3F_ result ;
+GGS_LexicalStyleMap_5F_element_3F_ GGS_LexicalStyleMap_5F_element_3F_::init_nil (void) {
+  GGS_LexicalStyleMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_LexicalStyleMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_LexicalStyleMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -1533,20 +1533,20 @@ bool GGS_LexicalStyleMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_LexicalStyleMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_LexicalStyleMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_LexicalStyleMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_LexicalStyleMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_LexicalStyleMap_2D_ELEMENT () ;
+  mValue = GGS_LexicalStyleMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_LexicalStyleMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_LexicalStyleMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -1564,7 +1564,7 @@ GGS_String GGS_LexicalStyleMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATI
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ReadSubscriptMap_2D_ELEMENT::GGS_ReadSubscriptMap_2D_ELEMENT (void) :
+GGS_ReadSubscriptMap_5F_element::GGS_ReadSubscriptMap_5F_element (void) :
 mProperty_lkey (),
 mProperty_argumentTypeList (),
 mProperty_valueType () {
@@ -1572,7 +1572,7 @@ mProperty_valueType () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ReadSubscriptMap_2D_ELEMENT::GGS_ReadSubscriptMap_2D_ELEMENT (const GGS_ReadSubscriptMap_2D_ELEMENT & inSource) :
+GGS_ReadSubscriptMap_5F_element::GGS_ReadSubscriptMap_5F_element (const GGS_ReadSubscriptMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_argumentTypeList (inSource.mProperty_argumentTypeList),
 mProperty_valueType (inSource.mProperty_valueType) {
@@ -1580,7 +1580,7 @@ mProperty_valueType (inSource.mProperty_valueType) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ReadSubscriptMap_2D_ELEMENT & GGS_ReadSubscriptMap_2D_ELEMENT::operator = (const GGS_ReadSubscriptMap_2D_ELEMENT & inSource) {
+GGS_ReadSubscriptMap_5F_element & GGS_ReadSubscriptMap_5F_element::operator = (const GGS_ReadSubscriptMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_argumentTypeList = inSource.mProperty_argumentTypeList ;
   mProperty_valueType = inSource.mProperty_valueType ;
@@ -1589,12 +1589,12 @@ GGS_ReadSubscriptMap_2D_ELEMENT & GGS_ReadSubscriptMap_2D_ELEMENT::operator = (c
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_ReadSubscriptMap_2D_ELEMENT GGS_ReadSubscriptMap_2D_ELEMENT::init_21__21__21_ (const GGS_LocatedString & in_lkey,
+GGS_ReadSubscriptMap_5F_element GGS_ReadSubscriptMap_5F_element::init_21__21__21_ (const GGS_LocatedString & in_lkey,
                                                                                    const GGS__5B_FunctionSignatureElement_5D_ & in_argumentTypeList,
                                                                                    const GGS_UnifiedTypeMapEntry & in_valueType,
                                                                                    Compiler * inCompiler
                                                                                    COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_ReadSubscriptMap_2D_ELEMENT result ;
+  GGS_ReadSubscriptMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_argumentTypeList = in_argumentTypeList ;
@@ -1604,12 +1604,12 @@ GGS_ReadSubscriptMap_2D_ELEMENT GGS_ReadSubscriptMap_2D_ELEMENT::init_21__21__21
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ReadSubscriptMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_ReadSubscriptMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ReadSubscriptMap_2D_ELEMENT::GGS_ReadSubscriptMap_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_ReadSubscriptMap_5F_element::GGS_ReadSubscriptMap_5F_element (const GGS_LocatedString & inOperand0,
                                                                   const GGS__5B_FunctionSignatureElement_5D_ & inOperand1,
                                                                   const GGS_UnifiedTypeMapEntry & inOperand2) :
 mProperty_lkey (inOperand0),
@@ -1619,13 +1619,13 @@ mProperty_valueType (inOperand2) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ReadSubscriptMap_2D_ELEMENT::isValid (void) const {
+bool GGS_ReadSubscriptMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_argumentTypeList.isValid () && mProperty_valueType.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ReadSubscriptMap_2D_ELEMENT::drop (void) {
+void GGS_ReadSubscriptMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_argumentTypeList.drop () ;
   mProperty_valueType.drop () ;
@@ -1633,43 +1633,43 @@ void GGS_ReadSubscriptMap_2D_ELEMENT::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_ReadSubscriptMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_ReadSubscriptMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ReadSubscriptMap-ELEMENT" ;
+    s = "@ReadSubscriptMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @ReadSubscriptMap-ELEMENT?
+//Optional @ReadSubscriptMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_ReadSubscriptMap_2D_ELEMENT_3F_::GGS_ReadSubscriptMap_2D_ELEMENT_3F_ (void) :
+GGS_ReadSubscriptMap_5F_element_3F_::GGS_ReadSubscriptMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ReadSubscriptMap_2D_ELEMENT_3F_::GGS_ReadSubscriptMap_2D_ELEMENT_3F_ (const GGS_ReadSubscriptMap_2D_ELEMENT & inSource) :
+GGS_ReadSubscriptMap_5F_element_3F_::GGS_ReadSubscriptMap_5F_element_3F_ (const GGS_ReadSubscriptMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ReadSubscriptMap_2D_ELEMENT_3F_ GGS_ReadSubscriptMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_ReadSubscriptMap_2D_ELEMENT_3F_ result ;
+GGS_ReadSubscriptMap_5F_element_3F_ GGS_ReadSubscriptMap_5F_element_3F_::init_nil (void) {
+  GGS_ReadSubscriptMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ReadSubscriptMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_ReadSubscriptMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -1686,20 +1686,20 @@ bool GGS_ReadSubscriptMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ReadSubscriptMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_ReadSubscriptMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ReadSubscriptMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_ReadSubscriptMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_ReadSubscriptMap_2D_ELEMENT () ;
+  mValue = GGS_ReadSubscriptMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_ReadSubscriptMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_ReadSubscriptMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -1717,7 +1717,7 @@ GGS_String GGS_ReadSubscriptMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCAT
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_WriteSubscriptMap_2D_ELEMENT::GGS_WriteSubscriptMap_2D_ELEMENT (void) :
+GGS_WriteSubscriptMap_5F_element::GGS_WriteSubscriptMap_5F_element (void) :
 mProperty_lkey (),
 mProperty_argumentTypeList (),
 mProperty_valueType () {
@@ -1725,7 +1725,7 @@ mProperty_valueType () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_WriteSubscriptMap_2D_ELEMENT::GGS_WriteSubscriptMap_2D_ELEMENT (const GGS_WriteSubscriptMap_2D_ELEMENT & inSource) :
+GGS_WriteSubscriptMap_5F_element::GGS_WriteSubscriptMap_5F_element (const GGS_WriteSubscriptMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_argumentTypeList (inSource.mProperty_argumentTypeList),
 mProperty_valueType (inSource.mProperty_valueType) {
@@ -1733,7 +1733,7 @@ mProperty_valueType (inSource.mProperty_valueType) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_WriteSubscriptMap_2D_ELEMENT & GGS_WriteSubscriptMap_2D_ELEMENT::operator = (const GGS_WriteSubscriptMap_2D_ELEMENT & inSource) {
+GGS_WriteSubscriptMap_5F_element & GGS_WriteSubscriptMap_5F_element::operator = (const GGS_WriteSubscriptMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_argumentTypeList = inSource.mProperty_argumentTypeList ;
   mProperty_valueType = inSource.mProperty_valueType ;
@@ -1742,12 +1742,12 @@ GGS_WriteSubscriptMap_2D_ELEMENT & GGS_WriteSubscriptMap_2D_ELEMENT::operator = 
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_WriteSubscriptMap_2D_ELEMENT GGS_WriteSubscriptMap_2D_ELEMENT::init_21__21__21_ (const GGS_LocatedString & in_lkey,
+GGS_WriteSubscriptMap_5F_element GGS_WriteSubscriptMap_5F_element::init_21__21__21_ (const GGS_LocatedString & in_lkey,
                                                                                      const GGS__5B_FunctionSignatureElement_5D_ & in_argumentTypeList,
                                                                                      const GGS_UnifiedTypeMapEntry & in_valueType,
                                                                                      Compiler * inCompiler
                                                                                      COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_WriteSubscriptMap_2D_ELEMENT result ;
+  GGS_WriteSubscriptMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_argumentTypeList = in_argumentTypeList ;
@@ -1757,12 +1757,12 @@ GGS_WriteSubscriptMap_2D_ELEMENT GGS_WriteSubscriptMap_2D_ELEMENT::init_21__21__
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_WriteSubscriptMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_WriteSubscriptMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_WriteSubscriptMap_2D_ELEMENT::GGS_WriteSubscriptMap_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_WriteSubscriptMap_5F_element::GGS_WriteSubscriptMap_5F_element (const GGS_LocatedString & inOperand0,
                                                                     const GGS__5B_FunctionSignatureElement_5D_ & inOperand1,
                                                                     const GGS_UnifiedTypeMapEntry & inOperand2) :
 mProperty_lkey (inOperand0),
@@ -1772,13 +1772,13 @@ mProperty_valueType (inOperand2) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_WriteSubscriptMap_2D_ELEMENT::isValid (void) const {
+bool GGS_WriteSubscriptMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_argumentTypeList.isValid () && mProperty_valueType.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_WriteSubscriptMap_2D_ELEMENT::drop (void) {
+void GGS_WriteSubscriptMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_argumentTypeList.drop () ;
   mProperty_valueType.drop () ;
@@ -1786,43 +1786,43 @@ void GGS_WriteSubscriptMap_2D_ELEMENT::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_WriteSubscriptMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_WriteSubscriptMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@WriteSubscriptMap-ELEMENT" ;
+    s = "@WriteSubscriptMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @WriteSubscriptMap-ELEMENT?
+//Optional @WriteSubscriptMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_WriteSubscriptMap_2D_ELEMENT_3F_::GGS_WriteSubscriptMap_2D_ELEMENT_3F_ (void) :
+GGS_WriteSubscriptMap_5F_element_3F_::GGS_WriteSubscriptMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_WriteSubscriptMap_2D_ELEMENT_3F_::GGS_WriteSubscriptMap_2D_ELEMENT_3F_ (const GGS_WriteSubscriptMap_2D_ELEMENT & inSource) :
+GGS_WriteSubscriptMap_5F_element_3F_::GGS_WriteSubscriptMap_5F_element_3F_ (const GGS_WriteSubscriptMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_WriteSubscriptMap_2D_ELEMENT_3F_ GGS_WriteSubscriptMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_WriteSubscriptMap_2D_ELEMENT_3F_ result ;
+GGS_WriteSubscriptMap_5F_element_3F_ GGS_WriteSubscriptMap_5F_element_3F_::init_nil (void) {
+  GGS_WriteSubscriptMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_WriteSubscriptMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_WriteSubscriptMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -1839,20 +1839,20 @@ bool GGS_WriteSubscriptMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_WriteSubscriptMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_WriteSubscriptMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_WriteSubscriptMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_WriteSubscriptMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_WriteSubscriptMap_2D_ELEMENT () ;
+  mValue = GGS_WriteSubscriptMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_WriteSubscriptMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_WriteSubscriptMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -1870,7 +1870,7 @@ GGS_String GGS_WriteSubscriptMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCA
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_UselessEntityLocationMap_2D_ELEMENT::GGS_UselessEntityLocationMap_2D_ELEMENT (void) :
+GGS_UselessEntityLocationMap_5F_element::GGS_UselessEntityLocationMap_5F_element (void) :
 mProperty_lkey (),
 mProperty_mUnusedEntityName (),
 mProperty_mLocation () {
@@ -1878,7 +1878,7 @@ mProperty_mLocation () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_UselessEntityLocationMap_2D_ELEMENT::GGS_UselessEntityLocationMap_2D_ELEMENT (const GGS_UselessEntityLocationMap_2D_ELEMENT & inSource) :
+GGS_UselessEntityLocationMap_5F_element::GGS_UselessEntityLocationMap_5F_element (const GGS_UselessEntityLocationMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mUnusedEntityName (inSource.mProperty_mUnusedEntityName),
 mProperty_mLocation (inSource.mProperty_mLocation) {
@@ -1886,7 +1886,7 @@ mProperty_mLocation (inSource.mProperty_mLocation) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_UselessEntityLocationMap_2D_ELEMENT & GGS_UselessEntityLocationMap_2D_ELEMENT::operator = (const GGS_UselessEntityLocationMap_2D_ELEMENT & inSource) {
+GGS_UselessEntityLocationMap_5F_element & GGS_UselessEntityLocationMap_5F_element::operator = (const GGS_UselessEntityLocationMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mUnusedEntityName = inSource.mProperty_mUnusedEntityName ;
   mProperty_mLocation = inSource.mProperty_mLocation ;
@@ -1895,12 +1895,12 @@ GGS_UselessEntityLocationMap_2D_ELEMENT & GGS_UselessEntityLocationMap_2D_ELEMEN
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_UselessEntityLocationMap_2D_ELEMENT GGS_UselessEntityLocationMap_2D_ELEMENT::init_21__21__21_ (const GGS_LocatedString & in_lkey,
+GGS_UselessEntityLocationMap_5F_element GGS_UselessEntityLocationMap_5F_element::init_21__21__21_ (const GGS_LocatedString & in_lkey,
                                                                                                    const GGS_String & in_mUnusedEntityName,
                                                                                                    const GGS_Location & in_mLocation,
                                                                                                    Compiler * inCompiler
                                                                                                    COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_UselessEntityLocationMap_2D_ELEMENT result ;
+  GGS_UselessEntityLocationMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mUnusedEntityName = in_mUnusedEntityName ;
@@ -1910,12 +1910,12 @@ GGS_UselessEntityLocationMap_2D_ELEMENT GGS_UselessEntityLocationMap_2D_ELEMENT:
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_UselessEntityLocationMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_UselessEntityLocationMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_UselessEntityLocationMap_2D_ELEMENT::GGS_UselessEntityLocationMap_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_UselessEntityLocationMap_5F_element::GGS_UselessEntityLocationMap_5F_element (const GGS_LocatedString & inOperand0,
                                                                                   const GGS_String & inOperand1,
                                                                                   const GGS_Location & inOperand2) :
 mProperty_lkey (inOperand0),
@@ -1925,13 +1925,13 @@ mProperty_mLocation (inOperand2) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_UselessEntityLocationMap_2D_ELEMENT::isValid (void) const {
+bool GGS_UselessEntityLocationMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mUnusedEntityName.isValid () && mProperty_mLocation.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_UselessEntityLocationMap_2D_ELEMENT::drop (void) {
+void GGS_UselessEntityLocationMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mUnusedEntityName.drop () ;
   mProperty_mLocation.drop () ;
@@ -1939,43 +1939,43 @@ void GGS_UselessEntityLocationMap_2D_ELEMENT::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_UselessEntityLocationMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_UselessEntityLocationMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@UselessEntityLocationMap-ELEMENT" ;
+    s = "@UselessEntityLocationMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @UselessEntityLocationMap-ELEMENT?
+//Optional @UselessEntityLocationMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_UselessEntityLocationMap_2D_ELEMENT_3F_::GGS_UselessEntityLocationMap_2D_ELEMENT_3F_ (void) :
+GGS_UselessEntityLocationMap_5F_element_3F_::GGS_UselessEntityLocationMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_UselessEntityLocationMap_2D_ELEMENT_3F_::GGS_UselessEntityLocationMap_2D_ELEMENT_3F_ (const GGS_UselessEntityLocationMap_2D_ELEMENT & inSource) :
+GGS_UselessEntityLocationMap_5F_element_3F_::GGS_UselessEntityLocationMap_5F_element_3F_ (const GGS_UselessEntityLocationMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_UselessEntityLocationMap_2D_ELEMENT_3F_ GGS_UselessEntityLocationMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_UselessEntityLocationMap_2D_ELEMENT_3F_ result ;
+GGS_UselessEntityLocationMap_5F_element_3F_ GGS_UselessEntityLocationMap_5F_element_3F_::init_nil (void) {
+  GGS_UselessEntityLocationMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_UselessEntityLocationMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_UselessEntityLocationMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -1992,20 +1992,20 @@ bool GGS_UselessEntityLocationMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_UselessEntityLocationMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_UselessEntityLocationMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_UselessEntityLocationMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_UselessEntityLocationMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_UselessEntityLocationMap_2D_ELEMENT () ;
+  mValue = GGS_UselessEntityLocationMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_UselessEntityLocationMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_UselessEntityLocationMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -2023,7 +2023,7 @@ GGS_String GGS_UselessEntityLocationMap_2D_ELEMENT_3F_::getter_description (UNUS
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_HeaderCompositionMap_2D_ELEMENT::GGS_HeaderCompositionMap_2D_ELEMENT (void) :
+GGS_HeaderCompositionMap_5F_element::GGS_HeaderCompositionMap_5F_element (void) :
 mProperty_lkey (),
 mProperty_mInclusion (),
 mProperty_mHeaderString () {
@@ -2031,7 +2031,7 @@ mProperty_mHeaderString () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_HeaderCompositionMap_2D_ELEMENT::GGS_HeaderCompositionMap_2D_ELEMENT (const GGS_HeaderCompositionMap_2D_ELEMENT & inSource) :
+GGS_HeaderCompositionMap_5F_element::GGS_HeaderCompositionMap_5F_element (const GGS_HeaderCompositionMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mInclusion (inSource.mProperty_mInclusion),
 mProperty_mHeaderString (inSource.mProperty_mHeaderString) {
@@ -2039,7 +2039,7 @@ mProperty_mHeaderString (inSource.mProperty_mHeaderString) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_HeaderCompositionMap_2D_ELEMENT & GGS_HeaderCompositionMap_2D_ELEMENT::operator = (const GGS_HeaderCompositionMap_2D_ELEMENT & inSource) {
+GGS_HeaderCompositionMap_5F_element & GGS_HeaderCompositionMap_5F_element::operator = (const GGS_HeaderCompositionMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mInclusion = inSource.mProperty_mInclusion ;
   mProperty_mHeaderString = inSource.mProperty_mHeaderString ;
@@ -2048,12 +2048,12 @@ GGS_HeaderCompositionMap_2D_ELEMENT & GGS_HeaderCompositionMap_2D_ELEMENT::opera
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_HeaderCompositionMap_2D_ELEMENT GGS_HeaderCompositionMap_2D_ELEMENT::init_21__21__21_ (const GGS_LocatedString & in_lkey,
+GGS_HeaderCompositionMap_5F_element GGS_HeaderCompositionMap_5F_element::init_21__21__21_ (const GGS_LocatedString & in_lkey,
                                                                                            const GGS_StringSet & in_mInclusion,
                                                                                            const GGS_String & in_mHeaderString,
                                                                                            Compiler * inCompiler
                                                                                            COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_HeaderCompositionMap_2D_ELEMENT result ;
+  GGS_HeaderCompositionMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mInclusion = in_mInclusion ;
@@ -2063,12 +2063,12 @@ GGS_HeaderCompositionMap_2D_ELEMENT GGS_HeaderCompositionMap_2D_ELEMENT::init_21
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_HeaderCompositionMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_HeaderCompositionMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_HeaderCompositionMap_2D_ELEMENT::GGS_HeaderCompositionMap_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_HeaderCompositionMap_5F_element::GGS_HeaderCompositionMap_5F_element (const GGS_LocatedString & inOperand0,
                                                                           const GGS_StringSet & inOperand1,
                                                                           const GGS_String & inOperand2) :
 mProperty_lkey (inOperand0),
@@ -2078,13 +2078,13 @@ mProperty_mHeaderString (inOperand2) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_HeaderCompositionMap_2D_ELEMENT::isValid (void) const {
+bool GGS_HeaderCompositionMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mInclusion.isValid () && mProperty_mHeaderString.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_HeaderCompositionMap_2D_ELEMENT::drop (void) {
+void GGS_HeaderCompositionMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mInclusion.drop () ;
   mProperty_mHeaderString.drop () ;
@@ -2092,43 +2092,43 @@ void GGS_HeaderCompositionMap_2D_ELEMENT::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_HeaderCompositionMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_HeaderCompositionMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@HeaderCompositionMap-ELEMENT" ;
+    s = "@HeaderCompositionMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @HeaderCompositionMap-ELEMENT?
+//Optional @HeaderCompositionMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_HeaderCompositionMap_2D_ELEMENT_3F_::GGS_HeaderCompositionMap_2D_ELEMENT_3F_ (void) :
+GGS_HeaderCompositionMap_5F_element_3F_::GGS_HeaderCompositionMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_HeaderCompositionMap_2D_ELEMENT_3F_::GGS_HeaderCompositionMap_2D_ELEMENT_3F_ (const GGS_HeaderCompositionMap_2D_ELEMENT & inSource) :
+GGS_HeaderCompositionMap_5F_element_3F_::GGS_HeaderCompositionMap_5F_element_3F_ (const GGS_HeaderCompositionMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_HeaderCompositionMap_2D_ELEMENT_3F_ GGS_HeaderCompositionMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_HeaderCompositionMap_2D_ELEMENT_3F_ result ;
+GGS_HeaderCompositionMap_5F_element_3F_ GGS_HeaderCompositionMap_5F_element_3F_::init_nil (void) {
+  GGS_HeaderCompositionMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_HeaderCompositionMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_HeaderCompositionMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -2145,20 +2145,20 @@ bool GGS_HeaderCompositionMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_HeaderCompositionMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_HeaderCompositionMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_HeaderCompositionMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_HeaderCompositionMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_HeaderCompositionMap_2D_ELEMENT () ;
+  mValue = GGS_HeaderCompositionMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_HeaderCompositionMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_HeaderCompositionMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -2176,21 +2176,21 @@ GGS_String GGS_HeaderCompositionMap_2D_ELEMENT_3F_::getter_description (UNUSED_L
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_HeaderRepartitionMap_2D_ELEMENT::GGS_HeaderRepartitionMap_2D_ELEMENT (void) :
+GGS_HeaderRepartitionMap_5F_element::GGS_HeaderRepartitionMap_5F_element (void) :
 mProperty_lkey (),
 mProperty_mHeaderFileName () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_HeaderRepartitionMap_2D_ELEMENT::GGS_HeaderRepartitionMap_2D_ELEMENT (const GGS_HeaderRepartitionMap_2D_ELEMENT & inSource) :
+GGS_HeaderRepartitionMap_5F_element::GGS_HeaderRepartitionMap_5F_element (const GGS_HeaderRepartitionMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mHeaderFileName (inSource.mProperty_mHeaderFileName) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_HeaderRepartitionMap_2D_ELEMENT & GGS_HeaderRepartitionMap_2D_ELEMENT::operator = (const GGS_HeaderRepartitionMap_2D_ELEMENT & inSource) {
+GGS_HeaderRepartitionMap_5F_element & GGS_HeaderRepartitionMap_5F_element::operator = (const GGS_HeaderRepartitionMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mHeaderFileName = inSource.mProperty_mHeaderFileName ;
   return *this ;
@@ -2198,11 +2198,11 @@ GGS_HeaderRepartitionMap_2D_ELEMENT & GGS_HeaderRepartitionMap_2D_ELEMENT::opera
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_HeaderRepartitionMap_2D_ELEMENT GGS_HeaderRepartitionMap_2D_ELEMENT::init_21__21_ (const GGS_LocatedString & in_lkey,
+GGS_HeaderRepartitionMap_5F_element GGS_HeaderRepartitionMap_5F_element::init_21__21_ (const GGS_LocatedString & in_lkey,
                                                                                        const GGS_String & in_mHeaderFileName,
                                                                                        Compiler * inCompiler
                                                                                        COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_HeaderRepartitionMap_2D_ELEMENT result ;
+  GGS_HeaderRepartitionMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mHeaderFileName = in_mHeaderFileName ;
@@ -2211,12 +2211,12 @@ GGS_HeaderRepartitionMap_2D_ELEMENT GGS_HeaderRepartitionMap_2D_ELEMENT::init_21
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_HeaderRepartitionMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_HeaderRepartitionMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_HeaderRepartitionMap_2D_ELEMENT::GGS_HeaderRepartitionMap_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_HeaderRepartitionMap_5F_element::GGS_HeaderRepartitionMap_5F_element (const GGS_LocatedString & inOperand0,
                                                                           const GGS_String & inOperand1) :
 mProperty_lkey (inOperand0),
 mProperty_mHeaderFileName (inOperand1) {
@@ -2224,56 +2224,56 @@ mProperty_mHeaderFileName (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_HeaderRepartitionMap_2D_ELEMENT::isValid (void) const {
+bool GGS_HeaderRepartitionMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mHeaderFileName.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_HeaderRepartitionMap_2D_ELEMENT::drop (void) {
+void GGS_HeaderRepartitionMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mHeaderFileName.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_HeaderRepartitionMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_HeaderRepartitionMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@HeaderRepartitionMap-ELEMENT" ;
+    s = "@HeaderRepartitionMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @HeaderRepartitionMap-ELEMENT?
+//Optional @HeaderRepartitionMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_HeaderRepartitionMap_2D_ELEMENT_3F_::GGS_HeaderRepartitionMap_2D_ELEMENT_3F_ (void) :
+GGS_HeaderRepartitionMap_5F_element_3F_::GGS_HeaderRepartitionMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_HeaderRepartitionMap_2D_ELEMENT_3F_::GGS_HeaderRepartitionMap_2D_ELEMENT_3F_ (const GGS_HeaderRepartitionMap_2D_ELEMENT & inSource) :
+GGS_HeaderRepartitionMap_5F_element_3F_::GGS_HeaderRepartitionMap_5F_element_3F_ (const GGS_HeaderRepartitionMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_HeaderRepartitionMap_2D_ELEMENT_3F_ GGS_HeaderRepartitionMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_HeaderRepartitionMap_2D_ELEMENT_3F_ result ;
+GGS_HeaderRepartitionMap_5F_element_3F_ GGS_HeaderRepartitionMap_5F_element_3F_::init_nil (void) {
+  GGS_HeaderRepartitionMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_HeaderRepartitionMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_HeaderRepartitionMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -2290,20 +2290,20 @@ bool GGS_HeaderRepartitionMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_HeaderRepartitionMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_HeaderRepartitionMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_HeaderRepartitionMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_HeaderRepartitionMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_HeaderRepartitionMap_2D_ELEMENT () ;
+  mValue = GGS_HeaderRepartitionMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_HeaderRepartitionMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_HeaderRepartitionMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -2321,7 +2321,7 @@ GGS_String GGS_HeaderRepartitionMap_2D_ELEMENT_3F_::getter_description (UNUSED_L
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalExplicitTokenListMap_2D_ELEMENT::GGS_LexicalExplicitTokenListMap_2D_ELEMENT (void) :
+GGS_LexicalExplicitTokenListMap_5F_element::GGS_LexicalExplicitTokenListMap_5F_element (void) :
 mProperty_lkey (),
 mProperty_mTerminal (),
 mProperty_atomicSelection () {
@@ -2329,7 +2329,7 @@ mProperty_atomicSelection () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalExplicitTokenListMap_2D_ELEMENT::GGS_LexicalExplicitTokenListMap_2D_ELEMENT (const GGS_LexicalExplicitTokenListMap_2D_ELEMENT & inSource) :
+GGS_LexicalExplicitTokenListMap_5F_element::GGS_LexicalExplicitTokenListMap_5F_element (const GGS_LexicalExplicitTokenListMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mTerminal (inSource.mProperty_mTerminal),
 mProperty_atomicSelection (inSource.mProperty_atomicSelection) {
@@ -2337,7 +2337,7 @@ mProperty_atomicSelection (inSource.mProperty_atomicSelection) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalExplicitTokenListMap_2D_ELEMENT & GGS_LexicalExplicitTokenListMap_2D_ELEMENT::operator = (const GGS_LexicalExplicitTokenListMap_2D_ELEMENT & inSource) {
+GGS_LexicalExplicitTokenListMap_5F_element & GGS_LexicalExplicitTokenListMap_5F_element::operator = (const GGS_LexicalExplicitTokenListMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mTerminal = inSource.mProperty_mTerminal ;
   mProperty_atomicSelection = inSource.mProperty_atomicSelection ;
@@ -2346,12 +2346,12 @@ GGS_LexicalExplicitTokenListMap_2D_ELEMENT & GGS_LexicalExplicitTokenListMap_2D_
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_LexicalExplicitTokenListMap_2D_ELEMENT GGS_LexicalExplicitTokenListMap_2D_ELEMENT::init_21__21__21_atomicSelection (const GGS_LocatedString & in_lkey,
+GGS_LexicalExplicitTokenListMap_5F_element GGS_LexicalExplicitTokenListMap_5F_element::init_21__21__21_atomicSelection (const GGS_LocatedString & in_lkey,
                                                                                                                         const GGS_LocatedString & in_mTerminal,
                                                                                                                         const GGS_Bool & in_atomicSelection,
                                                                                                                         Compiler * inCompiler
                                                                                                                         COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_LexicalExplicitTokenListMap_2D_ELEMENT result ;
+  GGS_LexicalExplicitTokenListMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mTerminal = in_mTerminal ;
@@ -2361,12 +2361,12 @@ GGS_LexicalExplicitTokenListMap_2D_ELEMENT GGS_LexicalExplicitTokenListMap_2D_EL
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_LexicalExplicitTokenListMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_LexicalExplicitTokenListMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalExplicitTokenListMap_2D_ELEMENT::GGS_LexicalExplicitTokenListMap_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_LexicalExplicitTokenListMap_5F_element::GGS_LexicalExplicitTokenListMap_5F_element (const GGS_LocatedString & inOperand0,
                                                                                         const GGS_LocatedString & inOperand1,
                                                                                         const GGS_Bool & inOperand2) :
 mProperty_lkey (inOperand0),
@@ -2376,13 +2376,13 @@ mProperty_atomicSelection (inOperand2) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_LexicalExplicitTokenListMap_2D_ELEMENT::isValid (void) const {
+bool GGS_LexicalExplicitTokenListMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mTerminal.isValid () && mProperty_atomicSelection.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_LexicalExplicitTokenListMap_2D_ELEMENT::drop (void) {
+void GGS_LexicalExplicitTokenListMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mTerminal.drop () ;
   mProperty_atomicSelection.drop () ;
@@ -2390,43 +2390,43 @@ void GGS_LexicalExplicitTokenListMap_2D_ELEMENT::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_LexicalExplicitTokenListMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_LexicalExplicitTokenListMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@LexicalExplicitTokenListMap-ELEMENT" ;
+    s = "@LexicalExplicitTokenListMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @LexicalExplicitTokenListMap-ELEMENT?
+//Optional @LexicalExplicitTokenListMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalExplicitTokenListMap_2D_ELEMENT_3F_::GGS_LexicalExplicitTokenListMap_2D_ELEMENT_3F_ (void) :
+GGS_LexicalExplicitTokenListMap_5F_element_3F_::GGS_LexicalExplicitTokenListMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalExplicitTokenListMap_2D_ELEMENT_3F_::GGS_LexicalExplicitTokenListMap_2D_ELEMENT_3F_ (const GGS_LexicalExplicitTokenListMap_2D_ELEMENT & inSource) :
+GGS_LexicalExplicitTokenListMap_5F_element_3F_::GGS_LexicalExplicitTokenListMap_5F_element_3F_ (const GGS_LexicalExplicitTokenListMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalExplicitTokenListMap_2D_ELEMENT_3F_ GGS_LexicalExplicitTokenListMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_LexicalExplicitTokenListMap_2D_ELEMENT_3F_ result ;
+GGS_LexicalExplicitTokenListMap_5F_element_3F_ GGS_LexicalExplicitTokenListMap_5F_element_3F_::init_nil (void) {
+  GGS_LexicalExplicitTokenListMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_LexicalExplicitTokenListMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_LexicalExplicitTokenListMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -2443,20 +2443,20 @@ bool GGS_LexicalExplicitTokenListMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_LexicalExplicitTokenListMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_LexicalExplicitTokenListMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_LexicalExplicitTokenListMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_LexicalExplicitTokenListMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_LexicalExplicitTokenListMap_2D_ELEMENT () ;
+  mValue = GGS_LexicalExplicitTokenListMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_LexicalExplicitTokenListMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_LexicalExplicitTokenListMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -2474,7 +2474,7 @@ GGS_String GGS_LexicalExplicitTokenListMap_2D_ELEMENT_3F_::getter_description (U
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT::GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT (void) :
+GGS_LexicalExplicitTokenListMapMap_5F_element::GGS_LexicalExplicitTokenListMapMap_5F_element (void) :
 mProperty_lkey (),
 mProperty_mExplicitTokenListMap (),
 mProperty_mTokenSortedList (),
@@ -2483,7 +2483,7 @@ mProperty_mShouldBeGenerated () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT::GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT (const GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT & inSource) :
+GGS_LexicalExplicitTokenListMapMap_5F_element::GGS_LexicalExplicitTokenListMapMap_5F_element (const GGS_LexicalExplicitTokenListMapMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mExplicitTokenListMap (inSource.mProperty_mExplicitTokenListMap),
 mProperty_mTokenSortedList (inSource.mProperty_mTokenSortedList),
@@ -2492,7 +2492,7 @@ mProperty_mShouldBeGenerated (inSource.mProperty_mShouldBeGenerated) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT & GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT::operator = (const GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT & inSource) {
+GGS_LexicalExplicitTokenListMapMap_5F_element & GGS_LexicalExplicitTokenListMapMap_5F_element::operator = (const GGS_LexicalExplicitTokenListMapMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mExplicitTokenListMap = inSource.mProperty_mExplicitTokenListMap ;
   mProperty_mTokenSortedList = inSource.mProperty_mTokenSortedList ;
@@ -2502,13 +2502,13 @@ GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT & GGS_LexicalExplicitTokenListMapM
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT::init_21__21__21__21_ (const GGS_LocatedString & in_lkey,
+GGS_LexicalExplicitTokenListMapMap_5F_element GGS_LexicalExplicitTokenListMapMap_5F_element::init_21__21__21__21_ (const GGS_LocatedString & in_lkey,
                                                                                                                    const GGS_LexicalExplicitTokenListMap & in_mExplicitTokenListMap,
                                                                                                                    const GGS_SortedTokenArray & in_mTokenSortedList,
                                                                                                                    const GGS_Bool & in_mShouldBeGenerated,
                                                                                                                    Compiler * inCompiler
                                                                                                                    COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT result ;
+  GGS_LexicalExplicitTokenListMapMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mExplicitTokenListMap = in_mExplicitTokenListMap ;
@@ -2519,12 +2519,12 @@ GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT GGS_LexicalExplicitTokenListMapMap
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_LexicalExplicitTokenListMapMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT::GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_LexicalExplicitTokenListMapMap_5F_element::GGS_LexicalExplicitTokenListMapMap_5F_element (const GGS_LocatedString & inOperand0,
                                                                                               const GGS_LexicalExplicitTokenListMap & inOperand1,
                                                                                               const GGS_SortedTokenArray & inOperand2,
                                                                                               const GGS_Bool & inOperand3) :
@@ -2536,13 +2536,13 @@ mProperty_mShouldBeGenerated (inOperand3) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT::isValid (void) const {
+bool GGS_LexicalExplicitTokenListMapMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mExplicitTokenListMap.isValid () && mProperty_mTokenSortedList.isValid () && mProperty_mShouldBeGenerated.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT::drop (void) {
+void GGS_LexicalExplicitTokenListMapMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mExplicitTokenListMap.drop () ;
   mProperty_mTokenSortedList.drop () ;
@@ -2551,43 +2551,43 @@ void GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_LexicalExplicitTokenListMapMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@LexicalExplicitTokenListMapMap-ELEMENT" ;
+    s = "@LexicalExplicitTokenListMapMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @LexicalExplicitTokenListMapMap-ELEMENT?
+//Optional @LexicalExplicitTokenListMapMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT_3F_::GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT_3F_ (void) :
+GGS_LexicalExplicitTokenListMapMap_5F_element_3F_::GGS_LexicalExplicitTokenListMapMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT_3F_::GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT_3F_ (const GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT & inSource) :
+GGS_LexicalExplicitTokenListMapMap_5F_element_3F_::GGS_LexicalExplicitTokenListMapMap_5F_element_3F_ (const GGS_LexicalExplicitTokenListMapMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT_3F_ GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT_3F_ result ;
+GGS_LexicalExplicitTokenListMapMap_5F_element_3F_ GGS_LexicalExplicitTokenListMapMap_5F_element_3F_::init_nil (void) {
+  GGS_LexicalExplicitTokenListMapMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_LexicalExplicitTokenListMapMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -2604,20 +2604,20 @@ bool GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_LexicalExplicitTokenListMapMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_LexicalExplicitTokenListMapMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT () ;
+  mValue = GGS_LexicalExplicitTokenListMapMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_LexicalExplicitTokenListMapMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -2635,7 +2635,7 @@ GGS_String GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT_3F_::getter_description
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalMessageMap_2D_ELEMENT::GGS_LexicalMessageMap_2D_ELEMENT (void) :
+GGS_LexicalMessageMap_5F_element::GGS_LexicalMessageMap_5F_element (void) :
 mProperty_lkey (),
 mProperty_mLexicalMessage (),
 mProperty_mMessageIsUsed () {
@@ -2643,7 +2643,7 @@ mProperty_mMessageIsUsed () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalMessageMap_2D_ELEMENT::GGS_LexicalMessageMap_2D_ELEMENT (const GGS_LexicalMessageMap_2D_ELEMENT & inSource) :
+GGS_LexicalMessageMap_5F_element::GGS_LexicalMessageMap_5F_element (const GGS_LexicalMessageMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mLexicalMessage (inSource.mProperty_mLexicalMessage),
 mProperty_mMessageIsUsed (inSource.mProperty_mMessageIsUsed) {
@@ -2651,7 +2651,7 @@ mProperty_mMessageIsUsed (inSource.mProperty_mMessageIsUsed) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalMessageMap_2D_ELEMENT & GGS_LexicalMessageMap_2D_ELEMENT::operator = (const GGS_LexicalMessageMap_2D_ELEMENT & inSource) {
+GGS_LexicalMessageMap_5F_element & GGS_LexicalMessageMap_5F_element::operator = (const GGS_LexicalMessageMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mLexicalMessage = inSource.mProperty_mLexicalMessage ;
   mProperty_mMessageIsUsed = inSource.mProperty_mMessageIsUsed ;
@@ -2660,12 +2660,12 @@ GGS_LexicalMessageMap_2D_ELEMENT & GGS_LexicalMessageMap_2D_ELEMENT::operator = 
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_LexicalMessageMap_2D_ELEMENT GGS_LexicalMessageMap_2D_ELEMENT::init_21__21__21_ (const GGS_LocatedString & in_lkey,
+GGS_LexicalMessageMap_5F_element GGS_LexicalMessageMap_5F_element::init_21__21__21_ (const GGS_LocatedString & in_lkey,
                                                                                      const GGS_LocatedString & in_mLexicalMessage,
                                                                                      const GGS_Bool & in_mMessageIsUsed,
                                                                                      Compiler * inCompiler
                                                                                      COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_LexicalMessageMap_2D_ELEMENT result ;
+  GGS_LexicalMessageMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mLexicalMessage = in_mLexicalMessage ;
@@ -2675,12 +2675,12 @@ GGS_LexicalMessageMap_2D_ELEMENT GGS_LexicalMessageMap_2D_ELEMENT::init_21__21__
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_LexicalMessageMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_LexicalMessageMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalMessageMap_2D_ELEMENT::GGS_LexicalMessageMap_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_LexicalMessageMap_5F_element::GGS_LexicalMessageMap_5F_element (const GGS_LocatedString & inOperand0,
                                                                     const GGS_LocatedString & inOperand1,
                                                                     const GGS_Bool & inOperand2) :
 mProperty_lkey (inOperand0),
@@ -2690,13 +2690,13 @@ mProperty_mMessageIsUsed (inOperand2) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_LexicalMessageMap_2D_ELEMENT::isValid (void) const {
+bool GGS_LexicalMessageMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mLexicalMessage.isValid () && mProperty_mMessageIsUsed.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_LexicalMessageMap_2D_ELEMENT::drop (void) {
+void GGS_LexicalMessageMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mLexicalMessage.drop () ;
   mProperty_mMessageIsUsed.drop () ;
@@ -2704,43 +2704,43 @@ void GGS_LexicalMessageMap_2D_ELEMENT::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_LexicalMessageMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_LexicalMessageMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@LexicalMessageMap-ELEMENT" ;
+    s = "@LexicalMessageMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @LexicalMessageMap-ELEMENT?
+//Optional @LexicalMessageMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalMessageMap_2D_ELEMENT_3F_::GGS_LexicalMessageMap_2D_ELEMENT_3F_ (void) :
+GGS_LexicalMessageMap_5F_element_3F_::GGS_LexicalMessageMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalMessageMap_2D_ELEMENT_3F_::GGS_LexicalMessageMap_2D_ELEMENT_3F_ (const GGS_LexicalMessageMap_2D_ELEMENT & inSource) :
+GGS_LexicalMessageMap_5F_element_3F_::GGS_LexicalMessageMap_5F_element_3F_ (const GGS_LexicalMessageMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalMessageMap_2D_ELEMENT_3F_ GGS_LexicalMessageMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_LexicalMessageMap_2D_ELEMENT_3F_ result ;
+GGS_LexicalMessageMap_5F_element_3F_ GGS_LexicalMessageMap_5F_element_3F_::init_nil (void) {
+  GGS_LexicalMessageMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_LexicalMessageMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_LexicalMessageMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -2757,20 +2757,20 @@ bool GGS_LexicalMessageMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_LexicalMessageMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_LexicalMessageMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_LexicalMessageMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_LexicalMessageMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_LexicalMessageMap_2D_ELEMENT () ;
+  mValue = GGS_LexicalMessageMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_LexicalMessageMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_LexicalMessageMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -2788,7 +2788,7 @@ GGS_String GGS_LexicalMessageMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCA
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalFunctionMap_2D_ELEMENT::GGS_LexicalFunctionMap_2D_ELEMENT (void) :
+GGS_LexicalFunctionMap_5F_element::GGS_LexicalFunctionMap_5F_element (void) :
 mProperty_lkey (),
 mProperty_mLexicalTypeList (),
 mProperty_mReturnedLexicalType () {
@@ -2796,7 +2796,7 @@ mProperty_mReturnedLexicalType () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalFunctionMap_2D_ELEMENT::GGS_LexicalFunctionMap_2D_ELEMENT (const GGS_LexicalFunctionMap_2D_ELEMENT & inSource) :
+GGS_LexicalFunctionMap_5F_element::GGS_LexicalFunctionMap_5F_element (const GGS_LexicalFunctionMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mLexicalTypeList (inSource.mProperty_mLexicalTypeList),
 mProperty_mReturnedLexicalType (inSource.mProperty_mReturnedLexicalType) {
@@ -2804,7 +2804,7 @@ mProperty_mReturnedLexicalType (inSource.mProperty_mReturnedLexicalType) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalFunctionMap_2D_ELEMENT & GGS_LexicalFunctionMap_2D_ELEMENT::operator = (const GGS_LexicalFunctionMap_2D_ELEMENT & inSource) {
+GGS_LexicalFunctionMap_5F_element & GGS_LexicalFunctionMap_5F_element::operator = (const GGS_LexicalFunctionMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mLexicalTypeList = inSource.mProperty_mLexicalTypeList ;
   mProperty_mReturnedLexicalType = inSource.mProperty_mReturnedLexicalType ;
@@ -2813,12 +2813,12 @@ GGS_LexicalFunctionMap_2D_ELEMENT & GGS_LexicalFunctionMap_2D_ELEMENT::operator 
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_LexicalFunctionMap_2D_ELEMENT GGS_LexicalFunctionMap_2D_ELEMENT::init_21__21__21_ (const GGS_LocatedString & in_lkey,
+GGS_LexicalFunctionMap_5F_element GGS_LexicalFunctionMap_5F_element::init_21__21__21_ (const GGS_LocatedString & in_lkey,
                                                                                        const GGS__5B_LexicalFunctionFormalArgumentAST_5D_ & in_mLexicalTypeList,
                                                                                        const GGS_LexicalTypeEnum & in_mReturnedLexicalType,
                                                                                        Compiler * inCompiler
                                                                                        COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_LexicalFunctionMap_2D_ELEMENT result ;
+  GGS_LexicalFunctionMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mLexicalTypeList = in_mLexicalTypeList ;
@@ -2828,12 +2828,12 @@ GGS_LexicalFunctionMap_2D_ELEMENT GGS_LexicalFunctionMap_2D_ELEMENT::init_21__21
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_LexicalFunctionMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_LexicalFunctionMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalFunctionMap_2D_ELEMENT::GGS_LexicalFunctionMap_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_LexicalFunctionMap_5F_element::GGS_LexicalFunctionMap_5F_element (const GGS_LocatedString & inOperand0,
                                                                       const GGS__5B_LexicalFunctionFormalArgumentAST_5D_ & inOperand1,
                                                                       const GGS_LexicalTypeEnum & inOperand2) :
 mProperty_lkey (inOperand0),
@@ -2843,13 +2843,13 @@ mProperty_mReturnedLexicalType (inOperand2) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_LexicalFunctionMap_2D_ELEMENT::isValid (void) const {
+bool GGS_LexicalFunctionMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mLexicalTypeList.isValid () && mProperty_mReturnedLexicalType.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_LexicalFunctionMap_2D_ELEMENT::drop (void) {
+void GGS_LexicalFunctionMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mLexicalTypeList.drop () ;
   mProperty_mReturnedLexicalType.drop () ;
@@ -2857,43 +2857,43 @@ void GGS_LexicalFunctionMap_2D_ELEMENT::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_LexicalFunctionMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_LexicalFunctionMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@LexicalFunctionMap-ELEMENT" ;
+    s = "@LexicalFunctionMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @LexicalFunctionMap-ELEMENT?
+//Optional @LexicalFunctionMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalFunctionMap_2D_ELEMENT_3F_::GGS_LexicalFunctionMap_2D_ELEMENT_3F_ (void) :
+GGS_LexicalFunctionMap_5F_element_3F_::GGS_LexicalFunctionMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalFunctionMap_2D_ELEMENT_3F_::GGS_LexicalFunctionMap_2D_ELEMENT_3F_ (const GGS_LexicalFunctionMap_2D_ELEMENT & inSource) :
+GGS_LexicalFunctionMap_5F_element_3F_::GGS_LexicalFunctionMap_5F_element_3F_ (const GGS_LexicalFunctionMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalFunctionMap_2D_ELEMENT_3F_ GGS_LexicalFunctionMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_LexicalFunctionMap_2D_ELEMENT_3F_ result ;
+GGS_LexicalFunctionMap_5F_element_3F_ GGS_LexicalFunctionMap_5F_element_3F_::init_nil (void) {
+  GGS_LexicalFunctionMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_LexicalFunctionMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_LexicalFunctionMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -2910,20 +2910,20 @@ bool GGS_LexicalFunctionMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_LexicalFunctionMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_LexicalFunctionMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_LexicalFunctionMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_LexicalFunctionMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_LexicalFunctionMap_2D_ELEMENT () ;
+  mValue = GGS_LexicalFunctionMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_LexicalFunctionMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_LexicalFunctionMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -2941,29 +2941,29 @@ GGS_String GGS_LexicalFunctionMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOC
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalTagMap_2D_ELEMENT::GGS_LexicalTagMap_2D_ELEMENT (void) :
+GGS_LexicalTagMap_5F_element::GGS_LexicalTagMap_5F_element (void) :
 mProperty_lkey () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalTagMap_2D_ELEMENT::GGS_LexicalTagMap_2D_ELEMENT (const GGS_LexicalTagMap_2D_ELEMENT & inSource) :
+GGS_LexicalTagMap_5F_element::GGS_LexicalTagMap_5F_element (const GGS_LexicalTagMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalTagMap_2D_ELEMENT & GGS_LexicalTagMap_2D_ELEMENT::operator = (const GGS_LexicalTagMap_2D_ELEMENT & inSource) {
+GGS_LexicalTagMap_5F_element & GGS_LexicalTagMap_5F_element::operator = (const GGS_LexicalTagMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_LexicalTagMap_2D_ELEMENT GGS_LexicalTagMap_2D_ELEMENT::init_21_ (const GGS_LocatedString & in_lkey,
+GGS_LexicalTagMap_5F_element GGS_LexicalTagMap_5F_element::init_21_ (const GGS_LocatedString & in_lkey,
                                                                      Compiler * inCompiler
                                                                      COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_LexicalTagMap_2D_ELEMENT result ;
+  GGS_LexicalTagMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   return result ;
@@ -2971,66 +2971,66 @@ GGS_LexicalTagMap_2D_ELEMENT GGS_LexicalTagMap_2D_ELEMENT::init_21_ (const GGS_L
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_LexicalTagMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_LexicalTagMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalTagMap_2D_ELEMENT::GGS_LexicalTagMap_2D_ELEMENT (const GGS_LocatedString & inOperand0) :
+GGS_LexicalTagMap_5F_element::GGS_LexicalTagMap_5F_element (const GGS_LocatedString & inOperand0) :
 mProperty_lkey (inOperand0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_LexicalTagMap_2D_ELEMENT::isValid (void) const {
+bool GGS_LexicalTagMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_LexicalTagMap_2D_ELEMENT::drop (void) {
+void GGS_LexicalTagMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_LexicalTagMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_LexicalTagMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@LexicalTagMap-ELEMENT" ;
+    s = "@LexicalTagMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @LexicalTagMap-ELEMENT?
+//Optional @LexicalTagMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalTagMap_2D_ELEMENT_3F_::GGS_LexicalTagMap_2D_ELEMENT_3F_ (void) :
+GGS_LexicalTagMap_5F_element_3F_::GGS_LexicalTagMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalTagMap_2D_ELEMENT_3F_::GGS_LexicalTagMap_2D_ELEMENT_3F_ (const GGS_LexicalTagMap_2D_ELEMENT & inSource) :
+GGS_LexicalTagMap_5F_element_3F_::GGS_LexicalTagMap_5F_element_3F_ (const GGS_LexicalTagMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalTagMap_2D_ELEMENT_3F_ GGS_LexicalTagMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_LexicalTagMap_2D_ELEMENT_3F_ result ;
+GGS_LexicalTagMap_5F_element_3F_ GGS_LexicalTagMap_5F_element_3F_::init_nil (void) {
+  GGS_LexicalTagMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_LexicalTagMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_LexicalTagMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -3047,20 +3047,20 @@ bool GGS_LexicalTagMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_LexicalTagMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_LexicalTagMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_LexicalTagMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_LexicalTagMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_LexicalTagMap_2D_ELEMENT () ;
+  mValue = GGS_LexicalTagMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_LexicalTagMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_LexicalTagMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -3078,7 +3078,7 @@ GGS_String GGS_LexicalTagMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionMap_2D_ELEMENT::GGS_ExtensionMap_2D_ELEMENT (void) :
+GGS_ExtensionMap_5F_element::GGS_ExtensionMap_5F_element (void) :
 mProperty_lkey (),
 mProperty_mLexiqueName (),
 mProperty_mIndex () {
@@ -3086,7 +3086,7 @@ mProperty_mIndex () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionMap_2D_ELEMENT::GGS_ExtensionMap_2D_ELEMENT (const GGS_ExtensionMap_2D_ELEMENT & inSource) :
+GGS_ExtensionMap_5F_element::GGS_ExtensionMap_5F_element (const GGS_ExtensionMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mLexiqueName (inSource.mProperty_mLexiqueName),
 mProperty_mIndex (inSource.mProperty_mIndex) {
@@ -3094,7 +3094,7 @@ mProperty_mIndex (inSource.mProperty_mIndex) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionMap_2D_ELEMENT & GGS_ExtensionMap_2D_ELEMENT::operator = (const GGS_ExtensionMap_2D_ELEMENT & inSource) {
+GGS_ExtensionMap_5F_element & GGS_ExtensionMap_5F_element::operator = (const GGS_ExtensionMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mLexiqueName = inSource.mProperty_mLexiqueName ;
   mProperty_mIndex = inSource.mProperty_mIndex ;
@@ -3103,12 +3103,12 @@ GGS_ExtensionMap_2D_ELEMENT & GGS_ExtensionMap_2D_ELEMENT::operator = (const GGS
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_ExtensionMap_2D_ELEMENT GGS_ExtensionMap_2D_ELEMENT::init_21__21__21_ (const GGS_LocatedString & in_lkey,
+GGS_ExtensionMap_5F_element GGS_ExtensionMap_5F_element::init_21__21__21_ (const GGS_LocatedString & in_lkey,
                                                                            const GGS_String & in_mLexiqueName,
                                                                            const GGS_U_33__32_ & in_mIndex,
                                                                            Compiler * inCompiler
                                                                            COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_ExtensionMap_2D_ELEMENT result ;
+  GGS_ExtensionMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mLexiqueName = in_mLexiqueName ;
@@ -3118,12 +3118,12 @@ GGS_ExtensionMap_2D_ELEMENT GGS_ExtensionMap_2D_ELEMENT::init_21__21__21_ (const
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ExtensionMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_ExtensionMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionMap_2D_ELEMENT::GGS_ExtensionMap_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_ExtensionMap_5F_element::GGS_ExtensionMap_5F_element (const GGS_LocatedString & inOperand0,
                                                           const GGS_String & inOperand1,
                                                           const GGS_U_33__32_ & inOperand2) :
 mProperty_lkey (inOperand0),
@@ -3133,13 +3133,13 @@ mProperty_mIndex (inOperand2) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ExtensionMap_2D_ELEMENT::isValid (void) const {
+bool GGS_ExtensionMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mLexiqueName.isValid () && mProperty_mIndex.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ExtensionMap_2D_ELEMENT::drop (void) {
+void GGS_ExtensionMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mLexiqueName.drop () ;
   mProperty_mIndex.drop () ;
@@ -3147,43 +3147,43 @@ void GGS_ExtensionMap_2D_ELEMENT::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_ExtensionMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_ExtensionMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ExtensionMap-ELEMENT" ;
+    s = "@ExtensionMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @ExtensionMap-ELEMENT?
+//Optional @ExtensionMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionMap_2D_ELEMENT_3F_::GGS_ExtensionMap_2D_ELEMENT_3F_ (void) :
+GGS_ExtensionMap_5F_element_3F_::GGS_ExtensionMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionMap_2D_ELEMENT_3F_::GGS_ExtensionMap_2D_ELEMENT_3F_ (const GGS_ExtensionMap_2D_ELEMENT & inSource) :
+GGS_ExtensionMap_5F_element_3F_::GGS_ExtensionMap_5F_element_3F_ (const GGS_ExtensionMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionMap_2D_ELEMENT_3F_ GGS_ExtensionMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_ExtensionMap_2D_ELEMENT_3F_ result ;
+GGS_ExtensionMap_5F_element_3F_ GGS_ExtensionMap_5F_element_3F_::init_nil (void) {
+  GGS_ExtensionMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ExtensionMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_ExtensionMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -3200,20 +3200,20 @@ bool GGS_ExtensionMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ExtensionMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_ExtensionMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ExtensionMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_ExtensionMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_ExtensionMap_2D_ELEMENT () ;
+  mValue = GGS_ExtensionMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_ExtensionMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_ExtensionMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -3231,21 +3231,21 @@ GGS_String GGS_ExtensionMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_OptionComponentMapForGeneration_2D_ELEMENT::GGS_OptionComponentMapForGeneration_2D_ELEMENT (void) :
+GGS_OptionComponentMapForGeneration_5F_element::GGS_OptionComponentMapForGeneration_5F_element (void) :
 mProperty_lkey (),
 mProperty_mGuiComponentContext () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_OptionComponentMapForGeneration_2D_ELEMENT::GGS_OptionComponentMapForGeneration_2D_ELEMENT (const GGS_OptionComponentMapForGeneration_2D_ELEMENT & inSource) :
+GGS_OptionComponentMapForGeneration_5F_element::GGS_OptionComponentMapForGeneration_5F_element (const GGS_OptionComponentMapForGeneration_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mGuiComponentContext (inSource.mProperty_mGuiComponentContext) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_OptionComponentMapForGeneration_2D_ELEMENT & GGS_OptionComponentMapForGeneration_2D_ELEMENT::operator = (const GGS_OptionComponentMapForGeneration_2D_ELEMENT & inSource) {
+GGS_OptionComponentMapForGeneration_5F_element & GGS_OptionComponentMapForGeneration_5F_element::operator = (const GGS_OptionComponentMapForGeneration_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mGuiComponentContext = inSource.mProperty_mGuiComponentContext ;
   return *this ;
@@ -3253,11 +3253,11 @@ GGS_OptionComponentMapForGeneration_2D_ELEMENT & GGS_OptionComponentMapForGenera
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_OptionComponentMapForGeneration_2D_ELEMENT GGS_OptionComponentMapForGeneration_2D_ELEMENT::init_21__21_ (const GGS_LocatedString & in_lkey,
+GGS_OptionComponentMapForGeneration_5F_element GGS_OptionComponentMapForGeneration_5F_element::init_21__21_ (const GGS_LocatedString & in_lkey,
                                                                                                              const GGS_GuiAnalysisContext & in_mGuiComponentContext,
                                                                                                              Compiler * inCompiler
                                                                                                              COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_OptionComponentMapForGeneration_2D_ELEMENT result ;
+  GGS_OptionComponentMapForGeneration_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mGuiComponentContext = in_mGuiComponentContext ;
@@ -3266,12 +3266,12 @@ GGS_OptionComponentMapForGeneration_2D_ELEMENT GGS_OptionComponentMapForGenerati
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_OptionComponentMapForGeneration_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_OptionComponentMapForGeneration_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_OptionComponentMapForGeneration_2D_ELEMENT::GGS_OptionComponentMapForGeneration_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_OptionComponentMapForGeneration_5F_element::GGS_OptionComponentMapForGeneration_5F_element (const GGS_LocatedString & inOperand0,
                                                                                                 const GGS_GuiAnalysisContext & inOperand1) :
 mProperty_lkey (inOperand0),
 mProperty_mGuiComponentContext (inOperand1) {
@@ -3279,56 +3279,56 @@ mProperty_mGuiComponentContext (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_OptionComponentMapForGeneration_2D_ELEMENT::isValid (void) const {
+bool GGS_OptionComponentMapForGeneration_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mGuiComponentContext.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_OptionComponentMapForGeneration_2D_ELEMENT::drop (void) {
+void GGS_OptionComponentMapForGeneration_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mGuiComponentContext.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_OptionComponentMapForGeneration_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_OptionComponentMapForGeneration_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@OptionComponentMapForGeneration-ELEMENT" ;
+    s = "@OptionComponentMapForGeneration_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @OptionComponentMapForGeneration-ELEMENT?
+//Optional @OptionComponentMapForGeneration_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_OptionComponentMapForGeneration_2D_ELEMENT_3F_::GGS_OptionComponentMapForGeneration_2D_ELEMENT_3F_ (void) :
+GGS_OptionComponentMapForGeneration_5F_element_3F_::GGS_OptionComponentMapForGeneration_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_OptionComponentMapForGeneration_2D_ELEMENT_3F_::GGS_OptionComponentMapForGeneration_2D_ELEMENT_3F_ (const GGS_OptionComponentMapForGeneration_2D_ELEMENT & inSource) :
+GGS_OptionComponentMapForGeneration_5F_element_3F_::GGS_OptionComponentMapForGeneration_5F_element_3F_ (const GGS_OptionComponentMapForGeneration_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_OptionComponentMapForGeneration_2D_ELEMENT_3F_ GGS_OptionComponentMapForGeneration_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_OptionComponentMapForGeneration_2D_ELEMENT_3F_ result ;
+GGS_OptionComponentMapForGeneration_5F_element_3F_ GGS_OptionComponentMapForGeneration_5F_element_3F_::init_nil (void) {
+  GGS_OptionComponentMapForGeneration_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_OptionComponentMapForGeneration_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_OptionComponentMapForGeneration_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -3345,20 +3345,20 @@ bool GGS_OptionComponentMapForGeneration_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_OptionComponentMapForGeneration_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_OptionComponentMapForGeneration_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_OptionComponentMapForGeneration_2D_ELEMENT_3F_::drop (void) {
+void GGS_OptionComponentMapForGeneration_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_OptionComponentMapForGeneration_2D_ELEMENT () ;
+  mValue = GGS_OptionComponentMapForGeneration_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_OptionComponentMapForGeneration_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_OptionComponentMapForGeneration_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -3376,21 +3376,21 @@ GGS_String GGS_OptionComponentMapForGeneration_2D_ELEMENT_3F_::getter_descriptio
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_SelfAvailability_2D_AVAILABLE::GGS_SelfAvailability_2D_AVAILABLE (void) :
+GGS_SelfAvailability_5F_available::GGS_SelfAvailability_5F_available (void) :
 mProperty_type (),
 mProperty_selfMutability () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_SelfAvailability_2D_AVAILABLE::GGS_SelfAvailability_2D_AVAILABLE (const GGS_SelfAvailability_2D_AVAILABLE & inSource) :
+GGS_SelfAvailability_5F_available::GGS_SelfAvailability_5F_available (const GGS_SelfAvailability_5F_available & inSource) :
 mProperty_type (inSource.mProperty_type),
 mProperty_selfMutability (inSource.mProperty_selfMutability) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_SelfAvailability_2D_AVAILABLE & GGS_SelfAvailability_2D_AVAILABLE::operator = (const GGS_SelfAvailability_2D_AVAILABLE & inSource) {
+GGS_SelfAvailability_5F_available & GGS_SelfAvailability_5F_available::operator = (const GGS_SelfAvailability_5F_available & inSource) {
   mProperty_type = inSource.mProperty_type ;
   mProperty_selfMutability = inSource.mProperty_selfMutability ;
   return *this ;
@@ -3398,11 +3398,11 @@ GGS_SelfAvailability_2D_AVAILABLE & GGS_SelfAvailability_2D_AVAILABLE::operator 
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_SelfAvailability_2D_AVAILABLE GGS_SelfAvailability_2D_AVAILABLE::init_21__21_ (const GGS_UnifiedTypeMapEntry & in_type,
+GGS_SelfAvailability_5F_available GGS_SelfAvailability_5F_available::init_21__21_ (const GGS_UnifiedTypeMapEntry & in_type,
                                                                                    const GGS_SelfMutability & in_selfMutability,
                                                                                    Compiler * inCompiler
                                                                                    COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_SelfAvailability_2D_AVAILABLE result ;
+  GGS_SelfAvailability_5F_available result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_type = in_type ;
   result.mProperty_selfMutability = in_selfMutability ;
@@ -3411,12 +3411,12 @@ GGS_SelfAvailability_2D_AVAILABLE GGS_SelfAvailability_2D_AVAILABLE::init_21__21
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_SelfAvailability_2D_AVAILABLE::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_SelfAvailability_5F_available::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_SelfAvailability_2D_AVAILABLE::GGS_SelfAvailability_2D_AVAILABLE (const GGS_UnifiedTypeMapEntry & inOperand0,
+GGS_SelfAvailability_5F_available::GGS_SelfAvailability_5F_available (const GGS_UnifiedTypeMapEntry & inOperand0,
                                                                       const GGS_SelfMutability & inOperand1) :
 mProperty_type (inOperand0),
 mProperty_selfMutability (inOperand1) {
@@ -3424,7 +3424,7 @@ mProperty_selfMutability (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_SelfAvailability_2D_AVAILABLE::objectCompare (const GGS_SelfAvailability_2D_AVAILABLE & inOperand) const {
+ComparisonResult GGS_SelfAvailability_5F_available::objectCompare (const GGS_SelfAvailability_5F_available & inOperand) const {
    ComparisonResult result = ComparisonResult::operandEqual ;
   if (result == ComparisonResult::operandEqual) {
     result = mProperty_type.objectCompare (inOperand.mProperty_type) ;
@@ -3437,56 +3437,56 @@ ComparisonResult GGS_SelfAvailability_2D_AVAILABLE::objectCompare (const GGS_Sel
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_SelfAvailability_2D_AVAILABLE::isValid (void) const {
+bool GGS_SelfAvailability_5F_available::isValid (void) const {
   return mProperty_type.isValid () && mProperty_selfMutability.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_SelfAvailability_2D_AVAILABLE::drop (void) {
+void GGS_SelfAvailability_5F_available::drop (void) {
   mProperty_type.drop () ;
   mProperty_selfMutability.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_SelfAvailability_2D_AVAILABLE::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_SelfAvailability_5F_available::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@SelfAvailability-AVAILABLE" ;
+    s = "@SelfAvailability_available" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @SelfAvailability-AVAILABLE?
+//Optional @SelfAvailability_available?
 //--------------------------------------------------------------------------------------------------
 
-GGS_SelfAvailability_2D_AVAILABLE_3F_::GGS_SelfAvailability_2D_AVAILABLE_3F_ (void) :
+GGS_SelfAvailability_5F_available_3F_::GGS_SelfAvailability_5F_available_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_SelfAvailability_2D_AVAILABLE_3F_::GGS_SelfAvailability_2D_AVAILABLE_3F_ (const GGS_SelfAvailability_2D_AVAILABLE & inSource) :
+GGS_SelfAvailability_5F_available_3F_::GGS_SelfAvailability_5F_available_3F_ (const GGS_SelfAvailability_5F_available & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_SelfAvailability_2D_AVAILABLE_3F_ GGS_SelfAvailability_2D_AVAILABLE_3F_::init_nil (void) {
-  GGS_SelfAvailability_2D_AVAILABLE_3F_ result ;
+GGS_SelfAvailability_5F_available_3F_ GGS_SelfAvailability_5F_available_3F_::init_nil (void) {
+  GGS_SelfAvailability_5F_available_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_SelfAvailability_2D_AVAILABLE_3F_::isValid (void) const {
+bool GGS_SelfAvailability_5F_available_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -3503,20 +3503,20 @@ bool GGS_SelfAvailability_2D_AVAILABLE_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_SelfAvailability_2D_AVAILABLE_3F_::isValuated (void) const {
+bool GGS_SelfAvailability_5F_available_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_SelfAvailability_2D_AVAILABLE_3F_::drop (void) {
+void GGS_SelfAvailability_5F_available_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_SelfAvailability_2D_AVAILABLE () ;
+  mValue = GGS_SelfAvailability_5F_available () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_SelfAvailability_2D_AVAILABLE_3F_::objectCompare (const GGS_SelfAvailability_2D_AVAILABLE_3F_ & inOperand) const {
+ComparisonResult GGS_SelfAvailability_5F_available_3F_::objectCompare (const GGS_SelfAvailability_5F_available_3F_ & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {
     if (mState < inOperand.mState) {
@@ -3533,7 +3533,7 @@ ComparisonResult GGS_SelfAvailability_2D_AVAILABLE_3F_::objectCompare (const GGS
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_SelfAvailability_2D_AVAILABLE_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_SelfAvailability_5F_available_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -3551,7 +3551,7 @@ GGS_String GGS_SelfAvailability_2D_AVAILABLE_3F_::getter_description (UNUSED_LOC
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ClassFunctionMap_2D_ELEMENT::GGS_ClassFunctionMap_2D_ELEMENT (void) :
+GGS_ClassFunctionMap_5F_element::GGS_ClassFunctionMap_5F_element (void) :
 mProperty_lkey (),
 mProperty_argumentTypeList (),
 mProperty_hasCompilerArgument (),
@@ -3560,7 +3560,7 @@ mProperty_returnedType () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ClassFunctionMap_2D_ELEMENT::GGS_ClassFunctionMap_2D_ELEMENT (const GGS_ClassFunctionMap_2D_ELEMENT & inSource) :
+GGS_ClassFunctionMap_5F_element::GGS_ClassFunctionMap_5F_element (const GGS_ClassFunctionMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_argumentTypeList (inSource.mProperty_argumentTypeList),
 mProperty_hasCompilerArgument (inSource.mProperty_hasCompilerArgument),
@@ -3569,7 +3569,7 @@ mProperty_returnedType (inSource.mProperty_returnedType) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ClassFunctionMap_2D_ELEMENT & GGS_ClassFunctionMap_2D_ELEMENT::operator = (const GGS_ClassFunctionMap_2D_ELEMENT & inSource) {
+GGS_ClassFunctionMap_5F_element & GGS_ClassFunctionMap_5F_element::operator = (const GGS_ClassFunctionMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_argumentTypeList = inSource.mProperty_argumentTypeList ;
   mProperty_hasCompilerArgument = inSource.mProperty_hasCompilerArgument ;
@@ -3579,13 +3579,13 @@ GGS_ClassFunctionMap_2D_ELEMENT & GGS_ClassFunctionMap_2D_ELEMENT::operator = (c
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_ClassFunctionMap_2D_ELEMENT GGS_ClassFunctionMap_2D_ELEMENT::init_21__21_argumentTypeList_21_hasCompilerArgument_21_returnedType (const GGS_LocatedString & in_lkey,
+GGS_ClassFunctionMap_5F_element GGS_ClassFunctionMap_5F_element::init_21__21_argumentTypeList_21_hasCompilerArgument_21_returnedType (const GGS_LocatedString & in_lkey,
                                                                                                                                       const GGS__5B_FunctionSignatureElement_5D_ & in_argumentTypeList,
                                                                                                                                       const GGS_Bool & in_hasCompilerArgument,
                                                                                                                                       const GGS_UnifiedTypeMapEntry & in_returnedType,
                                                                                                                                       Compiler * inCompiler
                                                                                                                                       COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_ClassFunctionMap_2D_ELEMENT result ;
+  GGS_ClassFunctionMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_argumentTypeList = in_argumentTypeList ;
@@ -3596,12 +3596,12 @@ GGS_ClassFunctionMap_2D_ELEMENT GGS_ClassFunctionMap_2D_ELEMENT::init_21__21_arg
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ClassFunctionMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_ClassFunctionMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ClassFunctionMap_2D_ELEMENT::GGS_ClassFunctionMap_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_ClassFunctionMap_5F_element::GGS_ClassFunctionMap_5F_element (const GGS_LocatedString & inOperand0,
                                                                   const GGS__5B_FunctionSignatureElement_5D_ & inOperand1,
                                                                   const GGS_Bool & inOperand2,
                                                                   const GGS_UnifiedTypeMapEntry & inOperand3) :
@@ -3613,13 +3613,13 @@ mProperty_returnedType (inOperand3) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ClassFunctionMap_2D_ELEMENT::isValid (void) const {
+bool GGS_ClassFunctionMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_argumentTypeList.isValid () && mProperty_hasCompilerArgument.isValid () && mProperty_returnedType.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ClassFunctionMap_2D_ELEMENT::drop (void) {
+void GGS_ClassFunctionMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_argumentTypeList.drop () ;
   mProperty_hasCompilerArgument.drop () ;
@@ -3628,43 +3628,43 @@ void GGS_ClassFunctionMap_2D_ELEMENT::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_ClassFunctionMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_ClassFunctionMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ClassFunctionMap-ELEMENT" ;
+    s = "@ClassFunctionMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @ClassFunctionMap-ELEMENT?
+//Optional @ClassFunctionMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_ClassFunctionMap_2D_ELEMENT_3F_::GGS_ClassFunctionMap_2D_ELEMENT_3F_ (void) :
+GGS_ClassFunctionMap_5F_element_3F_::GGS_ClassFunctionMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ClassFunctionMap_2D_ELEMENT_3F_::GGS_ClassFunctionMap_2D_ELEMENT_3F_ (const GGS_ClassFunctionMap_2D_ELEMENT & inSource) :
+GGS_ClassFunctionMap_5F_element_3F_::GGS_ClassFunctionMap_5F_element_3F_ (const GGS_ClassFunctionMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ClassFunctionMap_2D_ELEMENT_3F_ GGS_ClassFunctionMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_ClassFunctionMap_2D_ELEMENT_3F_ result ;
+GGS_ClassFunctionMap_5F_element_3F_ GGS_ClassFunctionMap_5F_element_3F_::init_nil (void) {
+  GGS_ClassFunctionMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ClassFunctionMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_ClassFunctionMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -3681,20 +3681,20 @@ bool GGS_ClassFunctionMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ClassFunctionMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_ClassFunctionMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ClassFunctionMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_ClassFunctionMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_ClassFunctionMap_2D_ELEMENT () ;
+  mValue = GGS_ClassFunctionMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_ClassFunctionMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_ClassFunctionMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -3712,7 +3712,7 @@ GGS_String GGS_ClassFunctionMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCAT
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_InitializerMap_2D_ELEMENT::GGS_InitializerMap_2D_ELEMENT (void) :
+GGS_InitializerMap_5F_element::GGS_InitializerMap_5F_element (void) :
 mProperty_lkey (),
 mProperty_mArgumentTypeList (),
 mProperty_hasCompilerArgument () {
@@ -3720,7 +3720,7 @@ mProperty_hasCompilerArgument () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_InitializerMap_2D_ELEMENT::GGS_InitializerMap_2D_ELEMENT (const GGS_InitializerMap_2D_ELEMENT & inSource) :
+GGS_InitializerMap_5F_element::GGS_InitializerMap_5F_element (const GGS_InitializerMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mArgumentTypeList (inSource.mProperty_mArgumentTypeList),
 mProperty_hasCompilerArgument (inSource.mProperty_hasCompilerArgument) {
@@ -3728,7 +3728,7 @@ mProperty_hasCompilerArgument (inSource.mProperty_hasCompilerArgument) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_InitializerMap_2D_ELEMENT & GGS_InitializerMap_2D_ELEMENT::operator = (const GGS_InitializerMap_2D_ELEMENT & inSource) {
+GGS_InitializerMap_5F_element & GGS_InitializerMap_5F_element::operator = (const GGS_InitializerMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mArgumentTypeList = inSource.mProperty_mArgumentTypeList ;
   mProperty_hasCompilerArgument = inSource.mProperty_hasCompilerArgument ;
@@ -3737,12 +3737,12 @@ GGS_InitializerMap_2D_ELEMENT & GGS_InitializerMap_2D_ELEMENT::operator = (const
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_InitializerMap_2D_ELEMENT GGS_InitializerMap_2D_ELEMENT::init_21__21__21_hasCompilerArgument (const GGS_LocatedString & in_lkey,
+GGS_InitializerMap_5F_element GGS_InitializerMap_5F_element::init_21__21__21_hasCompilerArgument (const GGS_LocatedString & in_lkey,
                                                                                                   const GGS__5B_FunctionSignatureElement_5D_ & in_mArgumentTypeList,
                                                                                                   const GGS_Bool & in_hasCompilerArgument,
                                                                                                   Compiler * inCompiler
                                                                                                   COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_InitializerMap_2D_ELEMENT result ;
+  GGS_InitializerMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mArgumentTypeList = in_mArgumentTypeList ;
@@ -3752,12 +3752,12 @@ GGS_InitializerMap_2D_ELEMENT GGS_InitializerMap_2D_ELEMENT::init_21__21__21_has
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_InitializerMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_InitializerMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_InitializerMap_2D_ELEMENT::GGS_InitializerMap_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_InitializerMap_5F_element::GGS_InitializerMap_5F_element (const GGS_LocatedString & inOperand0,
                                                               const GGS__5B_FunctionSignatureElement_5D_ & inOperand1,
                                                               const GGS_Bool & inOperand2) :
 mProperty_lkey (inOperand0),
@@ -3767,13 +3767,13 @@ mProperty_hasCompilerArgument (inOperand2) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_InitializerMap_2D_ELEMENT::isValid (void) const {
+bool GGS_InitializerMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mArgumentTypeList.isValid () && mProperty_hasCompilerArgument.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_InitializerMap_2D_ELEMENT::drop (void) {
+void GGS_InitializerMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mArgumentTypeList.drop () ;
   mProperty_hasCompilerArgument.drop () ;
@@ -3781,43 +3781,43 @@ void GGS_InitializerMap_2D_ELEMENT::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_InitializerMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_InitializerMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@InitializerMap-ELEMENT" ;
+    s = "@InitializerMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @InitializerMap-ELEMENT?
+//Optional @InitializerMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_InitializerMap_2D_ELEMENT_3F_::GGS_InitializerMap_2D_ELEMENT_3F_ (void) :
+GGS_InitializerMap_5F_element_3F_::GGS_InitializerMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_InitializerMap_2D_ELEMENT_3F_::GGS_InitializerMap_2D_ELEMENT_3F_ (const GGS_InitializerMap_2D_ELEMENT & inSource) :
+GGS_InitializerMap_5F_element_3F_::GGS_InitializerMap_5F_element_3F_ (const GGS_InitializerMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_InitializerMap_2D_ELEMENT_3F_ GGS_InitializerMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_InitializerMap_2D_ELEMENT_3F_ result ;
+GGS_InitializerMap_5F_element_3F_ GGS_InitializerMap_5F_element_3F_::init_nil (void) {
+  GGS_InitializerMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_InitializerMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_InitializerMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -3834,20 +3834,20 @@ bool GGS_InitializerMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_InitializerMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_InitializerMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_InitializerMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_InitializerMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_InitializerMap_2D_ELEMENT () ;
+  mValue = GGS_InitializerMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_InitializerMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_InitializerMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -3865,7 +3865,7 @@ GGS_String GGS_InitializerMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATIO
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_GetterMap_2D_ELEMENT::GGS_GetterMap_2D_ELEMENT (void) :
+GGS_GetterMap_5F_element::GGS_GetterMap_5F_element (void) :
 mProperty_lkey (),
 mProperty_mKind (),
 mProperty_mArgumentTypeList (),
@@ -3877,7 +3877,7 @@ mProperty_mQualifier () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_GetterMap_2D_ELEMENT::GGS_GetterMap_2D_ELEMENT (const GGS_GetterMap_2D_ELEMENT & inSource) :
+GGS_GetterMap_5F_element::GGS_GetterMap_5F_element (const GGS_GetterMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mKind (inSource.mProperty_mKind),
 mProperty_mArgumentTypeList (inSource.mProperty_mArgumentTypeList),
@@ -3889,7 +3889,7 @@ mProperty_mQualifier (inSource.mProperty_mQualifier) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_GetterMap_2D_ELEMENT & GGS_GetterMap_2D_ELEMENT::operator = (const GGS_GetterMap_2D_ELEMENT & inSource) {
+GGS_GetterMap_5F_element & GGS_GetterMap_5F_element::operator = (const GGS_GetterMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mKind = inSource.mProperty_mKind ;
   mProperty_mArgumentTypeList = inSource.mProperty_mArgumentTypeList ;
@@ -3902,7 +3902,7 @@ GGS_GetterMap_2D_ELEMENT & GGS_GetterMap_2D_ELEMENT::operator = (const GGS_Gette
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_GetterMap_2D_ELEMENT GGS_GetterMap_2D_ELEMENT::init_21__21__21__21__21__21__21_ (const GGS_LocatedString & in_lkey,
+GGS_GetterMap_5F_element GGS_GetterMap_5F_element::init_21__21__21__21__21__21__21_ (const GGS_LocatedString & in_lkey,
                                                                                      const GGS_MethodKind & in_mKind,
                                                                                      const GGS__5B_FunctionSignatureElement_5D_ & in_mArgumentTypeList,
                                                                                      const GGS_Location & in_mDeclarationLocation,
@@ -3911,7 +3911,7 @@ GGS_GetterMap_2D_ELEMENT GGS_GetterMap_2D_ELEMENT::init_21__21__21__21__21__21__
                                                                                      const GGS_MethodQualifier & in_mQualifier,
                                                                                      Compiler * inCompiler
                                                                                      COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_GetterMap_2D_ELEMENT result ;
+  GGS_GetterMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mKind = in_mKind ;
@@ -3925,12 +3925,12 @@ GGS_GetterMap_2D_ELEMENT GGS_GetterMap_2D_ELEMENT::init_21__21__21__21__21__21__
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_GetterMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_GetterMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_GetterMap_2D_ELEMENT::GGS_GetterMap_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_GetterMap_5F_element::GGS_GetterMap_5F_element (const GGS_LocatedString & inOperand0,
                                                     const GGS_MethodKind & inOperand1,
                                                     const GGS__5B_FunctionSignatureElement_5D_ & inOperand2,
                                                     const GGS_Location & inOperand3,
@@ -3948,13 +3948,13 @@ mProperty_mQualifier (inOperand6) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_GetterMap_2D_ELEMENT::isValid (void) const {
+bool GGS_GetterMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mKind.isValid () && mProperty_mArgumentTypeList.isValid () && mProperty_mDeclarationLocation.isValid () && mProperty_mHasCompilerArgument.isValid () && mProperty_mReturnedType.isValid () && mProperty_mQualifier.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_GetterMap_2D_ELEMENT::drop (void) {
+void GGS_GetterMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mKind.drop () ;
   mProperty_mArgumentTypeList.drop () ;
@@ -3966,43 +3966,43 @@ void GGS_GetterMap_2D_ELEMENT::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_GetterMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_GetterMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@GetterMap-ELEMENT" ;
+    s = "@GetterMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @GetterMap-ELEMENT?
+//Optional @GetterMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_GetterMap_2D_ELEMENT_3F_::GGS_GetterMap_2D_ELEMENT_3F_ (void) :
+GGS_GetterMap_5F_element_3F_::GGS_GetterMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_GetterMap_2D_ELEMENT_3F_::GGS_GetterMap_2D_ELEMENT_3F_ (const GGS_GetterMap_2D_ELEMENT & inSource) :
+GGS_GetterMap_5F_element_3F_::GGS_GetterMap_5F_element_3F_ (const GGS_GetterMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_GetterMap_2D_ELEMENT_3F_ GGS_GetterMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_GetterMap_2D_ELEMENT_3F_ result ;
+GGS_GetterMap_5F_element_3F_ GGS_GetterMap_5F_element_3F_::init_nil (void) {
+  GGS_GetterMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_GetterMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_GetterMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -4019,20 +4019,20 @@ bool GGS_GetterMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_GetterMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_GetterMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_GetterMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_GetterMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_GetterMap_2D_ELEMENT () ;
+  mValue = GGS_GetterMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_GetterMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_GetterMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -4050,7 +4050,7 @@ GGS_String GGS_GetterMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARG
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_SetterMap_2D_ELEMENT::GGS_SetterMap_2D_ELEMENT (void) :
+GGS_SetterMap_5F_element::GGS_SetterMap_5F_element (void) :
 mProperty_lkey (),
 mProperty_mKind (),
 mProperty_mParameterList (),
@@ -4060,7 +4060,7 @@ mProperty_mQualifier () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_SetterMap_2D_ELEMENT::GGS_SetterMap_2D_ELEMENT (const GGS_SetterMap_2D_ELEMENT & inSource) :
+GGS_SetterMap_5F_element::GGS_SetterMap_5F_element (const GGS_SetterMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mKind (inSource.mProperty_mKind),
 mProperty_mParameterList (inSource.mProperty_mParameterList),
@@ -4070,7 +4070,7 @@ mProperty_mQualifier (inSource.mProperty_mQualifier) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_SetterMap_2D_ELEMENT & GGS_SetterMap_2D_ELEMENT::operator = (const GGS_SetterMap_2D_ELEMENT & inSource) {
+GGS_SetterMap_5F_element & GGS_SetterMap_5F_element::operator = (const GGS_SetterMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mKind = inSource.mProperty_mKind ;
   mProperty_mParameterList = inSource.mProperty_mParameterList ;
@@ -4081,14 +4081,14 @@ GGS_SetterMap_2D_ELEMENT & GGS_SetterMap_2D_ELEMENT::operator = (const GGS_Sette
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_SetterMap_2D_ELEMENT GGS_SetterMap_2D_ELEMENT::init_21__21__21__21__21_ (const GGS_LocatedString & in_lkey,
+GGS_SetterMap_5F_element GGS_SetterMap_5F_element::init_21__21__21__21__21_ (const GGS_LocatedString & in_lkey,
                                                                              const GGS_MethodKind & in_mKind,
                                                                              const GGS__5B_FormalParameterSignatureElement_5D_ & in_mParameterList,
                                                                              const GGS_Bool & in_mHasCompilerArgument,
                                                                              const GGS_MethodQualifier & in_mQualifier,
                                                                              Compiler * inCompiler
                                                                              COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_SetterMap_2D_ELEMENT result ;
+  GGS_SetterMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mKind = in_mKind ;
@@ -4100,12 +4100,12 @@ GGS_SetterMap_2D_ELEMENT GGS_SetterMap_2D_ELEMENT::init_21__21__21__21__21_ (con
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_SetterMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_SetterMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_SetterMap_2D_ELEMENT::GGS_SetterMap_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_SetterMap_5F_element::GGS_SetterMap_5F_element (const GGS_LocatedString & inOperand0,
                                                     const GGS_MethodKind & inOperand1,
                                                     const GGS__5B_FormalParameterSignatureElement_5D_ & inOperand2,
                                                     const GGS_Bool & inOperand3,
@@ -4119,13 +4119,13 @@ mProperty_mQualifier (inOperand4) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_SetterMap_2D_ELEMENT::isValid (void) const {
+bool GGS_SetterMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mKind.isValid () && mProperty_mParameterList.isValid () && mProperty_mHasCompilerArgument.isValid () && mProperty_mQualifier.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_SetterMap_2D_ELEMENT::drop (void) {
+void GGS_SetterMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mKind.drop () ;
   mProperty_mParameterList.drop () ;
@@ -4135,43 +4135,43 @@ void GGS_SetterMap_2D_ELEMENT::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_SetterMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_SetterMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@SetterMap-ELEMENT" ;
+    s = "@SetterMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @SetterMap-ELEMENT?
+//Optional @SetterMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_SetterMap_2D_ELEMENT_3F_::GGS_SetterMap_2D_ELEMENT_3F_ (void) :
+GGS_SetterMap_5F_element_3F_::GGS_SetterMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_SetterMap_2D_ELEMENT_3F_::GGS_SetterMap_2D_ELEMENT_3F_ (const GGS_SetterMap_2D_ELEMENT & inSource) :
+GGS_SetterMap_5F_element_3F_::GGS_SetterMap_5F_element_3F_ (const GGS_SetterMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_SetterMap_2D_ELEMENT_3F_ GGS_SetterMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_SetterMap_2D_ELEMENT_3F_ result ;
+GGS_SetterMap_5F_element_3F_ GGS_SetterMap_5F_element_3F_::init_nil (void) {
+  GGS_SetterMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_SetterMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_SetterMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -4188,20 +4188,20 @@ bool GGS_SetterMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_SetterMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_SetterMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_SetterMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_SetterMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_SetterMap_2D_ELEMENT () ;
+  mValue = GGS_SetterMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_SetterMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_SetterMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -4219,7 +4219,7 @@ GGS_String GGS_SetterMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARG
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_InstanceMethodMap_2D_ELEMENT::GGS_InstanceMethodMap_2D_ELEMENT (void) :
+GGS_InstanceMethodMap_5F_element::GGS_InstanceMethodMap_5F_element (void) :
 mProperty_lkey (),
 mProperty_mKind (),
 mProperty_mParameterList (),
@@ -4230,7 +4230,7 @@ mProperty_mQualifier () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_InstanceMethodMap_2D_ELEMENT::GGS_InstanceMethodMap_2D_ELEMENT (const GGS_InstanceMethodMap_2D_ELEMENT & inSource) :
+GGS_InstanceMethodMap_5F_element::GGS_InstanceMethodMap_5F_element (const GGS_InstanceMethodMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mKind (inSource.mProperty_mKind),
 mProperty_mParameterList (inSource.mProperty_mParameterList),
@@ -4241,7 +4241,7 @@ mProperty_mQualifier (inSource.mProperty_mQualifier) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_InstanceMethodMap_2D_ELEMENT & GGS_InstanceMethodMap_2D_ELEMENT::operator = (const GGS_InstanceMethodMap_2D_ELEMENT & inSource) {
+GGS_InstanceMethodMap_5F_element & GGS_InstanceMethodMap_5F_element::operator = (const GGS_InstanceMethodMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mKind = inSource.mProperty_mKind ;
   mProperty_mParameterList = inSource.mProperty_mParameterList ;
@@ -4253,7 +4253,7 @@ GGS_InstanceMethodMap_2D_ELEMENT & GGS_InstanceMethodMap_2D_ELEMENT::operator = 
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_InstanceMethodMap_2D_ELEMENT GGS_InstanceMethodMap_2D_ELEMENT::init_21__21__21__21__21__21_ (const GGS_LocatedString & in_lkey,
+GGS_InstanceMethodMap_5F_element GGS_InstanceMethodMap_5F_element::init_21__21__21__21__21__21_ (const GGS_LocatedString & in_lkey,
                                                                                                  const GGS_MethodKind & in_mKind,
                                                                                                  const GGS__5B_FormalParameterSignatureElement_5D_ & in_mParameterList,
                                                                                                  const GGS_Location & in_mDeclarationLocation,
@@ -4261,7 +4261,7 @@ GGS_InstanceMethodMap_2D_ELEMENT GGS_InstanceMethodMap_2D_ELEMENT::init_21__21__
                                                                                                  const GGS_MethodQualifier & in_mQualifier,
                                                                                                  Compiler * inCompiler
                                                                                                  COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_InstanceMethodMap_2D_ELEMENT result ;
+  GGS_InstanceMethodMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mKind = in_mKind ;
@@ -4274,12 +4274,12 @@ GGS_InstanceMethodMap_2D_ELEMENT GGS_InstanceMethodMap_2D_ELEMENT::init_21__21__
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_InstanceMethodMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_InstanceMethodMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_InstanceMethodMap_2D_ELEMENT::GGS_InstanceMethodMap_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_InstanceMethodMap_5F_element::GGS_InstanceMethodMap_5F_element (const GGS_LocatedString & inOperand0,
                                                                     const GGS_MethodKind & inOperand1,
                                                                     const GGS__5B_FormalParameterSignatureElement_5D_ & inOperand2,
                                                                     const GGS_Location & inOperand3,
@@ -4295,13 +4295,13 @@ mProperty_mQualifier (inOperand5) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_InstanceMethodMap_2D_ELEMENT::isValid (void) const {
+bool GGS_InstanceMethodMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mKind.isValid () && mProperty_mParameterList.isValid () && mProperty_mDeclarationLocation.isValid () && mProperty_mHasCompilerArgument.isValid () && mProperty_mQualifier.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_InstanceMethodMap_2D_ELEMENT::drop (void) {
+void GGS_InstanceMethodMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mKind.drop () ;
   mProperty_mParameterList.drop () ;
@@ -4312,43 +4312,43 @@ void GGS_InstanceMethodMap_2D_ELEMENT::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_InstanceMethodMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_InstanceMethodMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@InstanceMethodMap-ELEMENT" ;
+    s = "@InstanceMethodMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @InstanceMethodMap-ELEMENT?
+//Optional @InstanceMethodMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_InstanceMethodMap_2D_ELEMENT_3F_::GGS_InstanceMethodMap_2D_ELEMENT_3F_ (void) :
+GGS_InstanceMethodMap_5F_element_3F_::GGS_InstanceMethodMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_InstanceMethodMap_2D_ELEMENT_3F_::GGS_InstanceMethodMap_2D_ELEMENT_3F_ (const GGS_InstanceMethodMap_2D_ELEMENT & inSource) :
+GGS_InstanceMethodMap_5F_element_3F_::GGS_InstanceMethodMap_5F_element_3F_ (const GGS_InstanceMethodMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_InstanceMethodMap_2D_ELEMENT_3F_ GGS_InstanceMethodMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_InstanceMethodMap_2D_ELEMENT_3F_ result ;
+GGS_InstanceMethodMap_5F_element_3F_ GGS_InstanceMethodMap_5F_element_3F_::init_nil (void) {
+  GGS_InstanceMethodMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_InstanceMethodMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_InstanceMethodMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -4365,20 +4365,20 @@ bool GGS_InstanceMethodMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_InstanceMethodMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_InstanceMethodMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_InstanceMethodMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_InstanceMethodMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_InstanceMethodMap_2D_ELEMENT () ;
+  mValue = GGS_InstanceMethodMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_InstanceMethodMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_InstanceMethodMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -4396,7 +4396,7 @@ GGS_String GGS_InstanceMethodMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCA
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ClassMethodMap_2D_ELEMENT::GGS_ClassMethodMap_2D_ELEMENT (void) :
+GGS_ClassMethodMap_5F_element::GGS_ClassMethodMap_5F_element (void) :
 mProperty_lkey (),
 mProperty_mParameterList (),
 mProperty_mHasCompilerArgument () {
@@ -4404,7 +4404,7 @@ mProperty_mHasCompilerArgument () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ClassMethodMap_2D_ELEMENT::GGS_ClassMethodMap_2D_ELEMENT (const GGS_ClassMethodMap_2D_ELEMENT & inSource) :
+GGS_ClassMethodMap_5F_element::GGS_ClassMethodMap_5F_element (const GGS_ClassMethodMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mParameterList (inSource.mProperty_mParameterList),
 mProperty_mHasCompilerArgument (inSource.mProperty_mHasCompilerArgument) {
@@ -4412,7 +4412,7 @@ mProperty_mHasCompilerArgument (inSource.mProperty_mHasCompilerArgument) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ClassMethodMap_2D_ELEMENT & GGS_ClassMethodMap_2D_ELEMENT::operator = (const GGS_ClassMethodMap_2D_ELEMENT & inSource) {
+GGS_ClassMethodMap_5F_element & GGS_ClassMethodMap_5F_element::operator = (const GGS_ClassMethodMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mParameterList = inSource.mProperty_mParameterList ;
   mProperty_mHasCompilerArgument = inSource.mProperty_mHasCompilerArgument ;
@@ -4421,12 +4421,12 @@ GGS_ClassMethodMap_2D_ELEMENT & GGS_ClassMethodMap_2D_ELEMENT::operator = (const
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_ClassMethodMap_2D_ELEMENT GGS_ClassMethodMap_2D_ELEMENT::init_21__21__21_ (const GGS_LocatedString & in_lkey,
+GGS_ClassMethodMap_5F_element GGS_ClassMethodMap_5F_element::init_21__21__21_ (const GGS_LocatedString & in_lkey,
                                                                                const GGS__5B_FormalParameterSignatureElement_5D_ & in_mParameterList,
                                                                                const GGS_Bool & in_mHasCompilerArgument,
                                                                                Compiler * inCompiler
                                                                                COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_ClassMethodMap_2D_ELEMENT result ;
+  GGS_ClassMethodMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mParameterList = in_mParameterList ;
@@ -4436,12 +4436,12 @@ GGS_ClassMethodMap_2D_ELEMENT GGS_ClassMethodMap_2D_ELEMENT::init_21__21__21_ (c
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ClassMethodMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_ClassMethodMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ClassMethodMap_2D_ELEMENT::GGS_ClassMethodMap_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_ClassMethodMap_5F_element::GGS_ClassMethodMap_5F_element (const GGS_LocatedString & inOperand0,
                                                               const GGS__5B_FormalParameterSignatureElement_5D_ & inOperand1,
                                                               const GGS_Bool & inOperand2) :
 mProperty_lkey (inOperand0),
@@ -4451,13 +4451,13 @@ mProperty_mHasCompilerArgument (inOperand2) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ClassMethodMap_2D_ELEMENT::isValid (void) const {
+bool GGS_ClassMethodMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mParameterList.isValid () && mProperty_mHasCompilerArgument.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ClassMethodMap_2D_ELEMENT::drop (void) {
+void GGS_ClassMethodMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mParameterList.drop () ;
   mProperty_mHasCompilerArgument.drop () ;
@@ -4465,43 +4465,43 @@ void GGS_ClassMethodMap_2D_ELEMENT::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_ClassMethodMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_ClassMethodMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ClassMethodMap-ELEMENT" ;
+    s = "@ClassMethodMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @ClassMethodMap-ELEMENT?
+//Optional @ClassMethodMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_ClassMethodMap_2D_ELEMENT_3F_::GGS_ClassMethodMap_2D_ELEMENT_3F_ (void) :
+GGS_ClassMethodMap_5F_element_3F_::GGS_ClassMethodMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ClassMethodMap_2D_ELEMENT_3F_::GGS_ClassMethodMap_2D_ELEMENT_3F_ (const GGS_ClassMethodMap_2D_ELEMENT & inSource) :
+GGS_ClassMethodMap_5F_element_3F_::GGS_ClassMethodMap_5F_element_3F_ (const GGS_ClassMethodMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ClassMethodMap_2D_ELEMENT_3F_ GGS_ClassMethodMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_ClassMethodMap_2D_ELEMENT_3F_ result ;
+GGS_ClassMethodMap_5F_element_3F_ GGS_ClassMethodMap_5F_element_3F_::init_nil (void) {
+  GGS_ClassMethodMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ClassMethodMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_ClassMethodMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -4518,20 +4518,20 @@ bool GGS_ClassMethodMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ClassMethodMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_ClassMethodMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ClassMethodMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_ClassMethodMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_ClassMethodMap_2D_ELEMENT () ;
+  mValue = GGS_ClassMethodMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_ClassMethodMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_ClassMethodMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -4549,7 +4549,7 @@ GGS_String GGS_ClassMethodMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATIO
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_PropertyMap_2D_ELEMENT::GGS_PropertyMap_2D_ELEMENT (void) :
+GGS_PropertyMap_5F_element::GGS_PropertyMap_5F_element (void) :
 mProperty_lkey (),
 mProperty_mAccessControl (),
 mProperty_mIsConstant (),
@@ -4558,7 +4558,7 @@ mProperty_mPropertyType () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_PropertyMap_2D_ELEMENT::GGS_PropertyMap_2D_ELEMENT (const GGS_PropertyMap_2D_ELEMENT & inSource) :
+GGS_PropertyMap_5F_element::GGS_PropertyMap_5F_element (const GGS_PropertyMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mAccessControl (inSource.mProperty_mAccessControl),
 mProperty_mIsConstant (inSource.mProperty_mIsConstant),
@@ -4567,7 +4567,7 @@ mProperty_mPropertyType (inSource.mProperty_mPropertyType) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_PropertyMap_2D_ELEMENT & GGS_PropertyMap_2D_ELEMENT::operator = (const GGS_PropertyMap_2D_ELEMENT & inSource) {
+GGS_PropertyMap_5F_element & GGS_PropertyMap_5F_element::operator = (const GGS_PropertyMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mAccessControl = inSource.mProperty_mAccessControl ;
   mProperty_mIsConstant = inSource.mProperty_mIsConstant ;
@@ -4577,13 +4577,13 @@ GGS_PropertyMap_2D_ELEMENT & GGS_PropertyMap_2D_ELEMENT::operator = (const GGS_P
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_PropertyMap_2D_ELEMENT GGS_PropertyMap_2D_ELEMENT::init_21__21__21__21_ (const GGS_LocatedString & in_lkey,
+GGS_PropertyMap_5F_element GGS_PropertyMap_5F_element::init_21__21__21__21_ (const GGS_LocatedString & in_lkey,
                                                                              const GGS_AccessControl & in_mAccessControl,
                                                                              const GGS_Bool & in_mIsConstant,
                                                                              const GGS_UnifiedTypeMapEntry & in_mPropertyType,
                                                                              Compiler * inCompiler
                                                                              COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_PropertyMap_2D_ELEMENT result ;
+  GGS_PropertyMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mAccessControl = in_mAccessControl ;
@@ -4594,12 +4594,12 @@ GGS_PropertyMap_2D_ELEMENT GGS_PropertyMap_2D_ELEMENT::init_21__21__21__21_ (con
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_PropertyMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_PropertyMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_PropertyMap_2D_ELEMENT::GGS_PropertyMap_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_PropertyMap_5F_element::GGS_PropertyMap_5F_element (const GGS_LocatedString & inOperand0,
                                                         const GGS_AccessControl & inOperand1,
                                                         const GGS_Bool & inOperand2,
                                                         const GGS_UnifiedTypeMapEntry & inOperand3) :
@@ -4611,13 +4611,13 @@ mProperty_mPropertyType (inOperand3) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_PropertyMap_2D_ELEMENT::isValid (void) const {
+bool GGS_PropertyMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mAccessControl.isValid () && mProperty_mIsConstant.isValid () && mProperty_mPropertyType.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_PropertyMap_2D_ELEMENT::drop (void) {
+void GGS_PropertyMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mAccessControl.drop () ;
   mProperty_mIsConstant.drop () ;
@@ -4626,43 +4626,43 @@ void GGS_PropertyMap_2D_ELEMENT::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_PropertyMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_PropertyMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@PropertyMap-ELEMENT" ;
+    s = "@PropertyMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @PropertyMap-ELEMENT?
+//Optional @PropertyMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_PropertyMap_2D_ELEMENT_3F_::GGS_PropertyMap_2D_ELEMENT_3F_ (void) :
+GGS_PropertyMap_5F_element_3F_::GGS_PropertyMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_PropertyMap_2D_ELEMENT_3F_::GGS_PropertyMap_2D_ELEMENT_3F_ (const GGS_PropertyMap_2D_ELEMENT & inSource) :
+GGS_PropertyMap_5F_element_3F_::GGS_PropertyMap_5F_element_3F_ (const GGS_PropertyMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_PropertyMap_2D_ELEMENT_3F_ GGS_PropertyMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_PropertyMap_2D_ELEMENT_3F_ result ;
+GGS_PropertyMap_5F_element_3F_ GGS_PropertyMap_5F_element_3F_::init_nil (void) {
+  GGS_PropertyMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_PropertyMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_PropertyMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -4679,20 +4679,20 @@ bool GGS_PropertyMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_PropertyMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_PropertyMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_PropertyMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_PropertyMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_PropertyMap_2D_ELEMENT () ;
+  mValue = GGS_PropertyMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_PropertyMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_PropertyMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -4710,7 +4710,7 @@ GGS_String GGS_PropertyMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_A
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ConstantIndexMap_2D_ELEMENT::GGS_ConstantIndexMap_2D_ELEMENT (void) :
+GGS_ConstantIndexMap_5F_element::GGS_ConstantIndexMap_5F_element (void) :
 mProperty_lkey (),
 mProperty_mIndex (),
 mProperty_mAssociatedTypeList () {
@@ -4718,7 +4718,7 @@ mProperty_mAssociatedTypeList () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ConstantIndexMap_2D_ELEMENT::GGS_ConstantIndexMap_2D_ELEMENT (const GGS_ConstantIndexMap_2D_ELEMENT & inSource) :
+GGS_ConstantIndexMap_5F_element::GGS_ConstantIndexMap_5F_element (const GGS_ConstantIndexMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mIndex (inSource.mProperty_mIndex),
 mProperty_mAssociatedTypeList (inSource.mProperty_mAssociatedTypeList) {
@@ -4726,7 +4726,7 @@ mProperty_mAssociatedTypeList (inSource.mProperty_mAssociatedTypeList) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ConstantIndexMap_2D_ELEMENT & GGS_ConstantIndexMap_2D_ELEMENT::operator = (const GGS_ConstantIndexMap_2D_ELEMENT & inSource) {
+GGS_ConstantIndexMap_5F_element & GGS_ConstantIndexMap_5F_element::operator = (const GGS_ConstantIndexMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mIndex = inSource.mProperty_mIndex ;
   mProperty_mAssociatedTypeList = inSource.mProperty_mAssociatedTypeList ;
@@ -4735,12 +4735,12 @@ GGS_ConstantIndexMap_2D_ELEMENT & GGS_ConstantIndexMap_2D_ELEMENT::operator = (c
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_ConstantIndexMap_2D_ELEMENT GGS_ConstantIndexMap_2D_ELEMENT::init_21__21__21_ (const GGS_LocatedString & in_lkey,
+GGS_ConstantIndexMap_5F_element GGS_ConstantIndexMap_5F_element::init_21__21__21_ (const GGS_LocatedString & in_lkey,
                                                                                    const GGS_U_33__32_ & in_mIndex,
                                                                                    const GGS__5B_AssociatedValueDescriptor_5D_ & in_mAssociatedTypeList,
                                                                                    Compiler * inCompiler
                                                                                    COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_ConstantIndexMap_2D_ELEMENT result ;
+  GGS_ConstantIndexMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mIndex = in_mIndex ;
@@ -4750,12 +4750,12 @@ GGS_ConstantIndexMap_2D_ELEMENT GGS_ConstantIndexMap_2D_ELEMENT::init_21__21__21
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ConstantIndexMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_ConstantIndexMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ConstantIndexMap_2D_ELEMENT::GGS_ConstantIndexMap_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_ConstantIndexMap_5F_element::GGS_ConstantIndexMap_5F_element (const GGS_LocatedString & inOperand0,
                                                                   const GGS_U_33__32_ & inOperand1,
                                                                   const GGS__5B_AssociatedValueDescriptor_5D_ & inOperand2) :
 mProperty_lkey (inOperand0),
@@ -4765,7 +4765,7 @@ mProperty_mAssociatedTypeList (inOperand2) {
 
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_ConstantIndexMap_2D_ELEMENT::objectCompare (const GGS_ConstantIndexMap_2D_ELEMENT & inOperand) const {
+ComparisonResult GGS_ConstantIndexMap_5F_element::objectCompare (const GGS_ConstantIndexMap_5F_element & inOperand) const {
    ComparisonResult result = ComparisonResult::operandEqual ;
   if (result == ComparisonResult::operandEqual) {
     result = mProperty_lkey.objectCompare (inOperand.mProperty_lkey) ;
@@ -4781,13 +4781,13 @@ ComparisonResult GGS_ConstantIndexMap_2D_ELEMENT::objectCompare (const GGS_Const
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ConstantIndexMap_2D_ELEMENT::isValid (void) const {
+bool GGS_ConstantIndexMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mIndex.isValid () && mProperty_mAssociatedTypeList.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ConstantIndexMap_2D_ELEMENT::drop (void) {
+void GGS_ConstantIndexMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mIndex.drop () ;
   mProperty_mAssociatedTypeList.drop () ;
@@ -4795,43 +4795,43 @@ void GGS_ConstantIndexMap_2D_ELEMENT::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_ConstantIndexMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_ConstantIndexMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ConstantIndexMap-ELEMENT" ;
+    s = "@ConstantIndexMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @ConstantIndexMap-ELEMENT?
+//Optional @ConstantIndexMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_ConstantIndexMap_2D_ELEMENT_3F_::GGS_ConstantIndexMap_2D_ELEMENT_3F_ (void) :
+GGS_ConstantIndexMap_5F_element_3F_::GGS_ConstantIndexMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ConstantIndexMap_2D_ELEMENT_3F_::GGS_ConstantIndexMap_2D_ELEMENT_3F_ (const GGS_ConstantIndexMap_2D_ELEMENT & inSource) :
+GGS_ConstantIndexMap_5F_element_3F_::GGS_ConstantIndexMap_5F_element_3F_ (const GGS_ConstantIndexMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ConstantIndexMap_2D_ELEMENT_3F_ GGS_ConstantIndexMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_ConstantIndexMap_2D_ELEMENT_3F_ result ;
+GGS_ConstantIndexMap_5F_element_3F_ GGS_ConstantIndexMap_5F_element_3F_::init_nil (void) {
+  GGS_ConstantIndexMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ConstantIndexMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_ConstantIndexMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -4848,20 +4848,20 @@ bool GGS_ConstantIndexMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ConstantIndexMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_ConstantIndexMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ConstantIndexMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_ConstantIndexMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_ConstantIndexMap_2D_ELEMENT () ;
+  mValue = GGS_ConstantIndexMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_ConstantIndexMap_2D_ELEMENT_3F_::objectCompare (const GGS_ConstantIndexMap_2D_ELEMENT_3F_ & inOperand) const {
+ComparisonResult GGS_ConstantIndexMap_5F_element_3F_::objectCompare (const GGS_ConstantIndexMap_5F_element_3F_ & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {
     if (mState < inOperand.mState) {
@@ -4878,7 +4878,7 @@ ComparisonResult GGS_ConstantIndexMap_2D_ELEMENT_3F_::objectCompare (const GGS_C
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_ConstantIndexMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_ConstantIndexMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -4896,21 +4896,21 @@ GGS_String GGS_ConstantIndexMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCAT
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_TerminalMap_2D_ELEMENT::GGS_TerminalMap_2D_ELEMENT (void) :
+GGS_TerminalMap_5F_element::GGS_TerminalMap_5F_element (void) :
 mProperty_lkey (),
 mProperty_mSentAttributeList () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_TerminalMap_2D_ELEMENT::GGS_TerminalMap_2D_ELEMENT (const GGS_TerminalMap_2D_ELEMENT & inSource) :
+GGS_TerminalMap_5F_element::GGS_TerminalMap_5F_element (const GGS_TerminalMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mSentAttributeList (inSource.mProperty_mSentAttributeList) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_TerminalMap_2D_ELEMENT & GGS_TerminalMap_2D_ELEMENT::operator = (const GGS_TerminalMap_2D_ELEMENT & inSource) {
+GGS_TerminalMap_5F_element & GGS_TerminalMap_5F_element::operator = (const GGS_TerminalMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mSentAttributeList = inSource.mProperty_mSentAttributeList ;
   return *this ;
@@ -4918,11 +4918,11 @@ GGS_TerminalMap_2D_ELEMENT & GGS_TerminalMap_2D_ELEMENT::operator = (const GGS_T
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_TerminalMap_2D_ELEMENT GGS_TerminalMap_2D_ELEMENT::init_21__21_ (const GGS_LocatedString & in_lkey,
+GGS_TerminalMap_5F_element GGS_TerminalMap_5F_element::init_21__21_ (const GGS_LocatedString & in_lkey,
                                                                      const GGS__5B_LexicalSentValue_5D_ & in_mSentAttributeList,
                                                                      Compiler * inCompiler
                                                                      COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_TerminalMap_2D_ELEMENT result ;
+  GGS_TerminalMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mSentAttributeList = in_mSentAttributeList ;
@@ -4931,12 +4931,12 @@ GGS_TerminalMap_2D_ELEMENT GGS_TerminalMap_2D_ELEMENT::init_21__21_ (const GGS_L
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_TerminalMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_TerminalMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_TerminalMap_2D_ELEMENT::GGS_TerminalMap_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_TerminalMap_5F_element::GGS_TerminalMap_5F_element (const GGS_LocatedString & inOperand0,
                                                         const GGS__5B_LexicalSentValue_5D_ & inOperand1) :
 mProperty_lkey (inOperand0),
 mProperty_mSentAttributeList (inOperand1) {
@@ -4944,56 +4944,56 @@ mProperty_mSentAttributeList (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_TerminalMap_2D_ELEMENT::isValid (void) const {
+bool GGS_TerminalMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mSentAttributeList.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_TerminalMap_2D_ELEMENT::drop (void) {
+void GGS_TerminalMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mSentAttributeList.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_TerminalMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_TerminalMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@TerminalMap-ELEMENT" ;
+    s = "@TerminalMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @TerminalMap-ELEMENT?
+//Optional @TerminalMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_TerminalMap_2D_ELEMENT_3F_::GGS_TerminalMap_2D_ELEMENT_3F_ (void) :
+GGS_TerminalMap_5F_element_3F_::GGS_TerminalMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_TerminalMap_2D_ELEMENT_3F_::GGS_TerminalMap_2D_ELEMENT_3F_ (const GGS_TerminalMap_2D_ELEMENT & inSource) :
+GGS_TerminalMap_5F_element_3F_::GGS_TerminalMap_5F_element_3F_ (const GGS_TerminalMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_TerminalMap_2D_ELEMENT_3F_ GGS_TerminalMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_TerminalMap_2D_ELEMENT_3F_ result ;
+GGS_TerminalMap_5F_element_3F_ GGS_TerminalMap_5F_element_3F_::init_nil (void) {
+  GGS_TerminalMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_TerminalMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_TerminalMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -5010,20 +5010,20 @@ bool GGS_TerminalMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_TerminalMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_TerminalMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_TerminalMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_TerminalMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_TerminalMap_2D_ELEMENT () ;
+  mValue = GGS_TerminalMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_TerminalMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_TerminalMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -5041,21 +5041,21 @@ GGS_String GGS_TerminalMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_A
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalTypeMap_2D_ELEMENT::GGS_LexicalTypeMap_2D_ELEMENT (void) :
+GGS_LexicalTypeMap_5F_element::GGS_LexicalTypeMap_5F_element (void) :
 mProperty_lkey (),
 mProperty_mLexicalType () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalTypeMap_2D_ELEMENT::GGS_LexicalTypeMap_2D_ELEMENT (const GGS_LexicalTypeMap_2D_ELEMENT & inSource) :
+GGS_LexicalTypeMap_5F_element::GGS_LexicalTypeMap_5F_element (const GGS_LexicalTypeMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mLexicalType (inSource.mProperty_mLexicalType) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalTypeMap_2D_ELEMENT & GGS_LexicalTypeMap_2D_ELEMENT::operator = (const GGS_LexicalTypeMap_2D_ELEMENT & inSource) {
+GGS_LexicalTypeMap_5F_element & GGS_LexicalTypeMap_5F_element::operator = (const GGS_LexicalTypeMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mLexicalType = inSource.mProperty_mLexicalType ;
   return *this ;
@@ -5063,11 +5063,11 @@ GGS_LexicalTypeMap_2D_ELEMENT & GGS_LexicalTypeMap_2D_ELEMENT::operator = (const
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_LexicalTypeMap_2D_ELEMENT GGS_LexicalTypeMap_2D_ELEMENT::init_21__21_ (const GGS_LocatedString & in_lkey,
+GGS_LexicalTypeMap_5F_element GGS_LexicalTypeMap_5F_element::init_21__21_ (const GGS_LocatedString & in_lkey,
                                                                            const GGS_LexicalTypeEnum & in_mLexicalType,
                                                                            Compiler * inCompiler
                                                                            COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_LexicalTypeMap_2D_ELEMENT result ;
+  GGS_LexicalTypeMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mLexicalType = in_mLexicalType ;
@@ -5076,12 +5076,12 @@ GGS_LexicalTypeMap_2D_ELEMENT GGS_LexicalTypeMap_2D_ELEMENT::init_21__21_ (const
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_LexicalTypeMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_LexicalTypeMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalTypeMap_2D_ELEMENT::GGS_LexicalTypeMap_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_LexicalTypeMap_5F_element::GGS_LexicalTypeMap_5F_element (const GGS_LocatedString & inOperand0,
                                                               const GGS_LexicalTypeEnum & inOperand1) :
 mProperty_lkey (inOperand0),
 mProperty_mLexicalType (inOperand1) {
@@ -5089,56 +5089,56 @@ mProperty_mLexicalType (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_LexicalTypeMap_2D_ELEMENT::isValid (void) const {
+bool GGS_LexicalTypeMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mLexicalType.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_LexicalTypeMap_2D_ELEMENT::drop (void) {
+void GGS_LexicalTypeMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mLexicalType.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_LexicalTypeMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_LexicalTypeMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@LexicalTypeMap-ELEMENT" ;
+    s = "@LexicalTypeMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @LexicalTypeMap-ELEMENT?
+//Optional @LexicalTypeMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalTypeMap_2D_ELEMENT_3F_::GGS_LexicalTypeMap_2D_ELEMENT_3F_ (void) :
+GGS_LexicalTypeMap_5F_element_3F_::GGS_LexicalTypeMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalTypeMap_2D_ELEMENT_3F_::GGS_LexicalTypeMap_2D_ELEMENT_3F_ (const GGS_LexicalTypeMap_2D_ELEMENT & inSource) :
+GGS_LexicalTypeMap_5F_element_3F_::GGS_LexicalTypeMap_5F_element_3F_ (const GGS_LexicalTypeMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalTypeMap_2D_ELEMENT_3F_ GGS_LexicalTypeMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_LexicalTypeMap_2D_ELEMENT_3F_ result ;
+GGS_LexicalTypeMap_5F_element_3F_ GGS_LexicalTypeMap_5F_element_3F_::init_nil (void) {
+  GGS_LexicalTypeMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_LexicalTypeMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_LexicalTypeMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -5155,20 +5155,20 @@ bool GGS_LexicalTypeMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_LexicalTypeMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_LexicalTypeMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_LexicalTypeMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_LexicalTypeMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_LexicalTypeMap_2D_ELEMENT () ;
+  mValue = GGS_LexicalTypeMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_LexicalTypeMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_LexicalTypeMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -5186,21 +5186,21 @@ GGS_String GGS_LexicalTypeMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATIO
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalAttributeMap_2D_ELEMENT::GGS_LexicalAttributeMap_2D_ELEMENT (void) :
+GGS_LexicalAttributeMap_5F_element::GGS_LexicalAttributeMap_5F_element (void) :
 mProperty_lkey (),
 mProperty_mLexicalType () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalAttributeMap_2D_ELEMENT::GGS_LexicalAttributeMap_2D_ELEMENT (const GGS_LexicalAttributeMap_2D_ELEMENT & inSource) :
+GGS_LexicalAttributeMap_5F_element::GGS_LexicalAttributeMap_5F_element (const GGS_LexicalAttributeMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mLexicalType (inSource.mProperty_mLexicalType) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalAttributeMap_2D_ELEMENT & GGS_LexicalAttributeMap_2D_ELEMENT::operator = (const GGS_LexicalAttributeMap_2D_ELEMENT & inSource) {
+GGS_LexicalAttributeMap_5F_element & GGS_LexicalAttributeMap_5F_element::operator = (const GGS_LexicalAttributeMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mLexicalType = inSource.mProperty_mLexicalType ;
   return *this ;
@@ -5208,11 +5208,11 @@ GGS_LexicalAttributeMap_2D_ELEMENT & GGS_LexicalAttributeMap_2D_ELEMENT::operato
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_LexicalAttributeMap_2D_ELEMENT GGS_LexicalAttributeMap_2D_ELEMENT::init_21__21_ (const GGS_LocatedString & in_lkey,
+GGS_LexicalAttributeMap_5F_element GGS_LexicalAttributeMap_5F_element::init_21__21_ (const GGS_LocatedString & in_lkey,
                                                                                      const GGS_LexicalTypeEnum & in_mLexicalType,
                                                                                      Compiler * inCompiler
                                                                                      COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_LexicalAttributeMap_2D_ELEMENT result ;
+  GGS_LexicalAttributeMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mLexicalType = in_mLexicalType ;
@@ -5221,12 +5221,12 @@ GGS_LexicalAttributeMap_2D_ELEMENT GGS_LexicalAttributeMap_2D_ELEMENT::init_21__
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_LexicalAttributeMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_LexicalAttributeMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalAttributeMap_2D_ELEMENT::GGS_LexicalAttributeMap_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_LexicalAttributeMap_5F_element::GGS_LexicalAttributeMap_5F_element (const GGS_LocatedString & inOperand0,
                                                                         const GGS_LexicalTypeEnum & inOperand1) :
 mProperty_lkey (inOperand0),
 mProperty_mLexicalType (inOperand1) {
@@ -5234,56 +5234,56 @@ mProperty_mLexicalType (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_LexicalAttributeMap_2D_ELEMENT::isValid (void) const {
+bool GGS_LexicalAttributeMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mLexicalType.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_LexicalAttributeMap_2D_ELEMENT::drop (void) {
+void GGS_LexicalAttributeMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mLexicalType.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_LexicalAttributeMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_LexicalAttributeMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@LexicalAttributeMap-ELEMENT" ;
+    s = "@LexicalAttributeMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @LexicalAttributeMap-ELEMENT?
+//Optional @LexicalAttributeMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalAttributeMap_2D_ELEMENT_3F_::GGS_LexicalAttributeMap_2D_ELEMENT_3F_ (void) :
+GGS_LexicalAttributeMap_5F_element_3F_::GGS_LexicalAttributeMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalAttributeMap_2D_ELEMENT_3F_::GGS_LexicalAttributeMap_2D_ELEMENT_3F_ (const GGS_LexicalAttributeMap_2D_ELEMENT & inSource) :
+GGS_LexicalAttributeMap_5F_element_3F_::GGS_LexicalAttributeMap_5F_element_3F_ (const GGS_LexicalAttributeMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalAttributeMap_2D_ELEMENT_3F_ GGS_LexicalAttributeMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_LexicalAttributeMap_2D_ELEMENT_3F_ result ;
+GGS_LexicalAttributeMap_5F_element_3F_ GGS_LexicalAttributeMap_5F_element_3F_::init_nil (void) {
+  GGS_LexicalAttributeMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_LexicalAttributeMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_LexicalAttributeMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -5300,20 +5300,20 @@ bool GGS_LexicalAttributeMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_LexicalAttributeMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_LexicalAttributeMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_LexicalAttributeMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_LexicalAttributeMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_LexicalAttributeMap_2D_ELEMENT () ;
+  mValue = GGS_LexicalAttributeMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_LexicalAttributeMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_LexicalAttributeMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -5331,21 +5331,21 @@ GGS_String GGS_LexicalAttributeMap_2D_ELEMENT_3F_::getter_description (UNUSED_LO
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_GrammarLabelMap_2D_ELEMENT::GGS_GrammarLabelMap_2D_ELEMENT (void) :
+GGS_GrammarLabelMap_5F_element::GGS_GrammarLabelMap_5F_element (void) :
 mProperty_lkey (),
 mProperty_mLabelSignature () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_GrammarLabelMap_2D_ELEMENT::GGS_GrammarLabelMap_2D_ELEMENT (const GGS_GrammarLabelMap_2D_ELEMENT & inSource) :
+GGS_GrammarLabelMap_5F_element::GGS_GrammarLabelMap_5F_element (const GGS_GrammarLabelMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mLabelSignature (inSource.mProperty_mLabelSignature) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_GrammarLabelMap_2D_ELEMENT & GGS_GrammarLabelMap_2D_ELEMENT::operator = (const GGS_GrammarLabelMap_2D_ELEMENT & inSource) {
+GGS_GrammarLabelMap_5F_element & GGS_GrammarLabelMap_5F_element::operator = (const GGS_GrammarLabelMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mLabelSignature = inSource.mProperty_mLabelSignature ;
   return *this ;
@@ -5353,11 +5353,11 @@ GGS_GrammarLabelMap_2D_ELEMENT & GGS_GrammarLabelMap_2D_ELEMENT::operator = (con
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_GrammarLabelMap_2D_ELEMENT GGS_GrammarLabelMap_2D_ELEMENT::init_21__21_ (const GGS_LocatedString & in_lkey,
+GGS_GrammarLabelMap_5F_element GGS_GrammarLabelMap_5F_element::init_21__21_ (const GGS_LocatedString & in_lkey,
                                                                              const GGS__5B_FormalParameterSignatureElement_5D_ & in_mLabelSignature,
                                                                              Compiler * inCompiler
                                                                              COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_GrammarLabelMap_2D_ELEMENT result ;
+  GGS_GrammarLabelMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mLabelSignature = in_mLabelSignature ;
@@ -5366,12 +5366,12 @@ GGS_GrammarLabelMap_2D_ELEMENT GGS_GrammarLabelMap_2D_ELEMENT::init_21__21_ (con
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_GrammarLabelMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_GrammarLabelMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_GrammarLabelMap_2D_ELEMENT::GGS_GrammarLabelMap_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_GrammarLabelMap_5F_element::GGS_GrammarLabelMap_5F_element (const GGS_LocatedString & inOperand0,
                                                                 const GGS__5B_FormalParameterSignatureElement_5D_ & inOperand1) :
 mProperty_lkey (inOperand0),
 mProperty_mLabelSignature (inOperand1) {
@@ -5379,56 +5379,56 @@ mProperty_mLabelSignature (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_GrammarLabelMap_2D_ELEMENT::isValid (void) const {
+bool GGS_GrammarLabelMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mLabelSignature.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_GrammarLabelMap_2D_ELEMENT::drop (void) {
+void GGS_GrammarLabelMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mLabelSignature.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_GrammarLabelMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_GrammarLabelMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@GrammarLabelMap-ELEMENT" ;
+    s = "@GrammarLabelMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @GrammarLabelMap-ELEMENT?
+//Optional @GrammarLabelMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_GrammarLabelMap_2D_ELEMENT_3F_::GGS_GrammarLabelMap_2D_ELEMENT_3F_ (void) :
+GGS_GrammarLabelMap_5F_element_3F_::GGS_GrammarLabelMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_GrammarLabelMap_2D_ELEMENT_3F_::GGS_GrammarLabelMap_2D_ELEMENT_3F_ (const GGS_GrammarLabelMap_2D_ELEMENT & inSource) :
+GGS_GrammarLabelMap_5F_element_3F_::GGS_GrammarLabelMap_5F_element_3F_ (const GGS_GrammarLabelMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_GrammarLabelMap_2D_ELEMENT_3F_ GGS_GrammarLabelMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_GrammarLabelMap_2D_ELEMENT_3F_ result ;
+GGS_GrammarLabelMap_5F_element_3F_ GGS_GrammarLabelMap_5F_element_3F_::init_nil (void) {
+  GGS_GrammarLabelMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_GrammarLabelMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_GrammarLabelMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -5445,20 +5445,20 @@ bool GGS_GrammarLabelMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_GrammarLabelMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_GrammarLabelMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_GrammarLabelMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_GrammarLabelMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_GrammarLabelMap_2D_ELEMENT () ;
+  mValue = GGS_GrammarLabelMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_GrammarLabelMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_GrammarLabelMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -5476,7 +5476,7 @@ GGS_String GGS_GrammarLabelMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATI
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_GrammarMap_2D_ELEMENT::GGS_GrammarMap_2D_ELEMENT (void) :
+GGS_GrammarMap_5F_element::GGS_GrammarMap_5F_element (void) :
 mProperty_lkey (),
 mProperty_mLabelMap (),
 mProperty_mHasIndexing (),
@@ -5485,7 +5485,7 @@ mProperty_mHasTranslateFeature () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_GrammarMap_2D_ELEMENT::GGS_GrammarMap_2D_ELEMENT (const GGS_GrammarMap_2D_ELEMENT & inSource) :
+GGS_GrammarMap_5F_element::GGS_GrammarMap_5F_element (const GGS_GrammarMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mLabelMap (inSource.mProperty_mLabelMap),
 mProperty_mHasIndexing (inSource.mProperty_mHasIndexing),
@@ -5494,7 +5494,7 @@ mProperty_mHasTranslateFeature (inSource.mProperty_mHasTranslateFeature) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_GrammarMap_2D_ELEMENT & GGS_GrammarMap_2D_ELEMENT::operator = (const GGS_GrammarMap_2D_ELEMENT & inSource) {
+GGS_GrammarMap_5F_element & GGS_GrammarMap_5F_element::operator = (const GGS_GrammarMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mLabelMap = inSource.mProperty_mLabelMap ;
   mProperty_mHasIndexing = inSource.mProperty_mHasIndexing ;
@@ -5504,13 +5504,13 @@ GGS_GrammarMap_2D_ELEMENT & GGS_GrammarMap_2D_ELEMENT::operator = (const GGS_Gra
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_GrammarMap_2D_ELEMENT GGS_GrammarMap_2D_ELEMENT::init_21__21__21__21_ (const GGS_LocatedString & in_lkey,
+GGS_GrammarMap_5F_element GGS_GrammarMap_5F_element::init_21__21__21__21_ (const GGS_LocatedString & in_lkey,
                                                                            const GGS_GrammarLabelMap & in_mLabelMap,
                                                                            const GGS_Bool & in_mHasIndexing,
                                                                            const GGS_Bool & in_mHasTranslateFeature,
                                                                            Compiler * inCompiler
                                                                            COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_GrammarMap_2D_ELEMENT result ;
+  GGS_GrammarMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mLabelMap = in_mLabelMap ;
@@ -5521,12 +5521,12 @@ GGS_GrammarMap_2D_ELEMENT GGS_GrammarMap_2D_ELEMENT::init_21__21__21__21_ (const
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_GrammarMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_GrammarMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_GrammarMap_2D_ELEMENT::GGS_GrammarMap_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_GrammarMap_5F_element::GGS_GrammarMap_5F_element (const GGS_LocatedString & inOperand0,
                                                       const GGS_GrammarLabelMap & inOperand1,
                                                       const GGS_Bool & inOperand2,
                                                       const GGS_Bool & inOperand3) :
@@ -5538,13 +5538,13 @@ mProperty_mHasTranslateFeature (inOperand3) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_GrammarMap_2D_ELEMENT::isValid (void) const {
+bool GGS_GrammarMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mLabelMap.isValid () && mProperty_mHasIndexing.isValid () && mProperty_mHasTranslateFeature.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_GrammarMap_2D_ELEMENT::drop (void) {
+void GGS_GrammarMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mLabelMap.drop () ;
   mProperty_mHasIndexing.drop () ;
@@ -5553,43 +5553,43 @@ void GGS_GrammarMap_2D_ELEMENT::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_GrammarMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_GrammarMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@GrammarMap-ELEMENT" ;
+    s = "@GrammarMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @GrammarMap-ELEMENT?
+//Optional @GrammarMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_GrammarMap_2D_ELEMENT_3F_::GGS_GrammarMap_2D_ELEMENT_3F_ (void) :
+GGS_GrammarMap_5F_element_3F_::GGS_GrammarMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_GrammarMap_2D_ELEMENT_3F_::GGS_GrammarMap_2D_ELEMENT_3F_ (const GGS_GrammarMap_2D_ELEMENT & inSource) :
+GGS_GrammarMap_5F_element_3F_::GGS_GrammarMap_5F_element_3F_ (const GGS_GrammarMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_GrammarMap_2D_ELEMENT_3F_ GGS_GrammarMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_GrammarMap_2D_ELEMENT_3F_ result ;
+GGS_GrammarMap_5F_element_3F_ GGS_GrammarMap_5F_element_3F_::init_nil (void) {
+  GGS_GrammarMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_GrammarMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_GrammarMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -5606,20 +5606,20 @@ bool GGS_GrammarMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_GrammarMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_GrammarMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_GrammarMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_GrammarMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_GrammarMap_2D_ELEMENT () ;
+  mValue = GGS_GrammarMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_GrammarMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_GrammarMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -5637,7 +5637,7 @@ GGS_String GGS_GrammarMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_AR
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FunctionMap_2D_ELEMENT::GGS_FunctionMap_2D_ELEMENT (void) :
+GGS_FunctionMap_5F_element::GGS_FunctionMap_5F_element (void) :
 mProperty_lkey (),
 mProperty_mFunctionSignature (),
 mProperty_mResultType (),
@@ -5646,7 +5646,7 @@ mProperty_mIsInternal () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FunctionMap_2D_ELEMENT::GGS_FunctionMap_2D_ELEMENT (const GGS_FunctionMap_2D_ELEMENT & inSource) :
+GGS_FunctionMap_5F_element::GGS_FunctionMap_5F_element (const GGS_FunctionMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mFunctionSignature (inSource.mProperty_mFunctionSignature),
 mProperty_mResultType (inSource.mProperty_mResultType),
@@ -5655,7 +5655,7 @@ mProperty_mIsInternal (inSource.mProperty_mIsInternal) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FunctionMap_2D_ELEMENT & GGS_FunctionMap_2D_ELEMENT::operator = (const GGS_FunctionMap_2D_ELEMENT & inSource) {
+GGS_FunctionMap_5F_element & GGS_FunctionMap_5F_element::operator = (const GGS_FunctionMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mFunctionSignature = inSource.mProperty_mFunctionSignature ;
   mProperty_mResultType = inSource.mProperty_mResultType ;
@@ -5665,13 +5665,13 @@ GGS_FunctionMap_2D_ELEMENT & GGS_FunctionMap_2D_ELEMENT::operator = (const GGS_F
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_FunctionMap_2D_ELEMENT GGS_FunctionMap_2D_ELEMENT::init_21__21__21__21_ (const GGS_LocatedString & in_lkey,
+GGS_FunctionMap_5F_element GGS_FunctionMap_5F_element::init_21__21__21__21_ (const GGS_LocatedString & in_lkey,
                                                                              const GGS__5B_FunctionSignatureElement_5D_ & in_mFunctionSignature,
                                                                              const GGS_UnifiedTypeMapEntry & in_mResultType,
                                                                              const GGS_Bool & in_mIsInternal,
                                                                              Compiler * inCompiler
                                                                              COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_FunctionMap_2D_ELEMENT result ;
+  GGS_FunctionMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mFunctionSignature = in_mFunctionSignature ;
@@ -5682,12 +5682,12 @@ GGS_FunctionMap_2D_ELEMENT GGS_FunctionMap_2D_ELEMENT::init_21__21__21__21_ (con
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_FunctionMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_FunctionMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FunctionMap_2D_ELEMENT::GGS_FunctionMap_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_FunctionMap_5F_element::GGS_FunctionMap_5F_element (const GGS_LocatedString & inOperand0,
                                                         const GGS__5B_FunctionSignatureElement_5D_ & inOperand1,
                                                         const GGS_UnifiedTypeMapEntry & inOperand2,
                                                         const GGS_Bool & inOperand3) :
@@ -5699,13 +5699,13 @@ mProperty_mIsInternal (inOperand3) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_FunctionMap_2D_ELEMENT::isValid (void) const {
+bool GGS_FunctionMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mFunctionSignature.isValid () && mProperty_mResultType.isValid () && mProperty_mIsInternal.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_FunctionMap_2D_ELEMENT::drop (void) {
+void GGS_FunctionMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mFunctionSignature.drop () ;
   mProperty_mResultType.drop () ;
@@ -5714,43 +5714,43 @@ void GGS_FunctionMap_2D_ELEMENT::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_FunctionMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_FunctionMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@FunctionMap-ELEMENT" ;
+    s = "@FunctionMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @FunctionMap-ELEMENT?
+//Optional @FunctionMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_FunctionMap_2D_ELEMENT_3F_::GGS_FunctionMap_2D_ELEMENT_3F_ (void) :
+GGS_FunctionMap_5F_element_3F_::GGS_FunctionMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FunctionMap_2D_ELEMENT_3F_::GGS_FunctionMap_2D_ELEMENT_3F_ (const GGS_FunctionMap_2D_ELEMENT & inSource) :
+GGS_FunctionMap_5F_element_3F_::GGS_FunctionMap_5F_element_3F_ (const GGS_FunctionMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FunctionMap_2D_ELEMENT_3F_ GGS_FunctionMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_FunctionMap_2D_ELEMENT_3F_ result ;
+GGS_FunctionMap_5F_element_3F_ GGS_FunctionMap_5F_element_3F_::init_nil (void) {
+  GGS_FunctionMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_FunctionMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_FunctionMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -5767,20 +5767,20 @@ bool GGS_FunctionMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_FunctionMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_FunctionMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_FunctionMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_FunctionMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_FunctionMap_2D_ELEMENT () ;
+  mValue = GGS_FunctionMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_FunctionMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_FunctionMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -5798,7 +5798,7 @@ GGS_String GGS_FunctionMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_A
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexiqueComponentMapForSemanticAnalysis_2D_ELEMENT::GGS_LexiqueComponentMapForSemanticAnalysis_2D_ELEMENT (void) :
+GGS_LexiqueComponentMapForSemanticAnalysis_5F_element::GGS_LexiqueComponentMapForSemanticAnalysis_5F_element (void) :
 mProperty_lkey (),
 mProperty_mTerminalMap (),
 mProperty_mIndexingListAST (),
@@ -5809,7 +5809,7 @@ mProperty_mLexicalListDeclarationListAST () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexiqueComponentMapForSemanticAnalysis_2D_ELEMENT::GGS_LexiqueComponentMapForSemanticAnalysis_2D_ELEMENT (const GGS_LexiqueComponentMapForSemanticAnalysis_2D_ELEMENT & inSource) :
+GGS_LexiqueComponentMapForSemanticAnalysis_5F_element::GGS_LexiqueComponentMapForSemanticAnalysis_5F_element (const GGS_LexiqueComponentMapForSemanticAnalysis_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mTerminalMap (inSource.mProperty_mTerminalMap),
 mProperty_mIndexingListAST (inSource.mProperty_mIndexingListAST),
@@ -5820,7 +5820,7 @@ mProperty_mLexicalListDeclarationListAST (inSource.mProperty_mLexicalListDeclara
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexiqueComponentMapForSemanticAnalysis_2D_ELEMENT & GGS_LexiqueComponentMapForSemanticAnalysis_2D_ELEMENT::operator = (const GGS_LexiqueComponentMapForSemanticAnalysis_2D_ELEMENT & inSource) {
+GGS_LexiqueComponentMapForSemanticAnalysis_5F_element & GGS_LexiqueComponentMapForSemanticAnalysis_5F_element::operator = (const GGS_LexiqueComponentMapForSemanticAnalysis_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mTerminalMap = inSource.mProperty_mTerminalMap ;
   mProperty_mIndexingListAST = inSource.mProperty_mIndexingListAST ;
@@ -5832,7 +5832,7 @@ GGS_LexiqueComponentMapForSemanticAnalysis_2D_ELEMENT & GGS_LexiqueComponentMapF
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_LexiqueComponentMapForSemanticAnalysis_2D_ELEMENT GGS_LexiqueComponentMapForSemanticAnalysis_2D_ELEMENT::init_21__21__21__21__21__21_ (const GGS_LocatedString & in_lkey,
+GGS_LexiqueComponentMapForSemanticAnalysis_5F_element GGS_LexiqueComponentMapForSemanticAnalysis_5F_element::init_21__21__21__21__21__21_ (const GGS_LocatedString & in_lkey,
                                                                                                                                            const GGS_TerminalMap & in_mTerminalMap,
                                                                                                                                            const GGS__5B_IndexingAST_5D_ & in_mIndexingListAST,
                                                                                                                                            const GGS__5B_TerminalDeclarationAST_5D_ & in_mTerminalListAST,
@@ -5840,7 +5840,7 @@ GGS_LexiqueComponentMapForSemanticAnalysis_2D_ELEMENT GGS_LexiqueComponentMapFor
                                                                                                                                            const GGS__5B_LexicalListDeclarationAST_5D_ & in_mLexicalListDeclarationListAST,
                                                                                                                                            Compiler * inCompiler
                                                                                                                                            COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_LexiqueComponentMapForSemanticAnalysis_2D_ELEMENT result ;
+  GGS_LexiqueComponentMapForSemanticAnalysis_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mTerminalMap = in_mTerminalMap ;
@@ -5853,12 +5853,12 @@ GGS_LexiqueComponentMapForSemanticAnalysis_2D_ELEMENT GGS_LexiqueComponentMapFor
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_LexiqueComponentMapForSemanticAnalysis_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_LexiqueComponentMapForSemanticAnalysis_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexiqueComponentMapForSemanticAnalysis_2D_ELEMENT::GGS_LexiqueComponentMapForSemanticAnalysis_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_LexiqueComponentMapForSemanticAnalysis_5F_element::GGS_LexiqueComponentMapForSemanticAnalysis_5F_element (const GGS_LocatedString & inOperand0,
                                                                                                               const GGS_TerminalMap & inOperand1,
                                                                                                               const GGS__5B_IndexingAST_5D_ & inOperand2,
                                                                                                               const GGS__5B_TerminalDeclarationAST_5D_ & inOperand3,
@@ -5874,13 +5874,13 @@ mProperty_mLexicalListDeclarationListAST (inOperand5) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_LexiqueComponentMapForSemanticAnalysis_2D_ELEMENT::isValid (void) const {
+bool GGS_LexiqueComponentMapForSemanticAnalysis_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mTerminalMap.isValid () && mProperty_mIndexingListAST.isValid () && mProperty_mTerminalListAST.isValid () && mProperty_mLexicalAttributeListAST.isValid () && mProperty_mLexicalListDeclarationListAST.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_LexiqueComponentMapForSemanticAnalysis_2D_ELEMENT::drop (void) {
+void GGS_LexiqueComponentMapForSemanticAnalysis_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mTerminalMap.drop () ;
   mProperty_mIndexingListAST.drop () ;
@@ -5891,43 +5891,43 @@ void GGS_LexiqueComponentMapForSemanticAnalysis_2D_ELEMENT::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_LexiqueComponentMapForSemanticAnalysis_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_LexiqueComponentMapForSemanticAnalysis_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@LexiqueComponentMapForSemanticAnalysis-ELEMENT" ;
+    s = "@LexiqueComponentMapForSemanticAnalysis_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @LexiqueComponentMapForSemanticAnalysis-ELEMENT?
+//Optional @LexiqueComponentMapForSemanticAnalysis_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexiqueComponentMapForSemanticAnalysis_2D_ELEMENT_3F_::GGS_LexiqueComponentMapForSemanticAnalysis_2D_ELEMENT_3F_ (void) :
+GGS_LexiqueComponentMapForSemanticAnalysis_5F_element_3F_::GGS_LexiqueComponentMapForSemanticAnalysis_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexiqueComponentMapForSemanticAnalysis_2D_ELEMENT_3F_::GGS_LexiqueComponentMapForSemanticAnalysis_2D_ELEMENT_3F_ (const GGS_LexiqueComponentMapForSemanticAnalysis_2D_ELEMENT & inSource) :
+GGS_LexiqueComponentMapForSemanticAnalysis_5F_element_3F_::GGS_LexiqueComponentMapForSemanticAnalysis_5F_element_3F_ (const GGS_LexiqueComponentMapForSemanticAnalysis_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexiqueComponentMapForSemanticAnalysis_2D_ELEMENT_3F_ GGS_LexiqueComponentMapForSemanticAnalysis_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_LexiqueComponentMapForSemanticAnalysis_2D_ELEMENT_3F_ result ;
+GGS_LexiqueComponentMapForSemanticAnalysis_5F_element_3F_ GGS_LexiqueComponentMapForSemanticAnalysis_5F_element_3F_::init_nil (void) {
+  GGS_LexiqueComponentMapForSemanticAnalysis_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_LexiqueComponentMapForSemanticAnalysis_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_LexiqueComponentMapForSemanticAnalysis_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -5944,20 +5944,20 @@ bool GGS_LexiqueComponentMapForSemanticAnalysis_2D_ELEMENT_3F_::isValid (void) c
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_LexiqueComponentMapForSemanticAnalysis_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_LexiqueComponentMapForSemanticAnalysis_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_LexiqueComponentMapForSemanticAnalysis_2D_ELEMENT_3F_::drop (void) {
+void GGS_LexiqueComponentMapForSemanticAnalysis_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_LexiqueComponentMapForSemanticAnalysis_2D_ELEMENT () ;
+  mValue = GGS_LexiqueComponentMapForSemanticAnalysis_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_LexiqueComponentMapForSemanticAnalysis_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_LexiqueComponentMapForSemanticAnalysis_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -5975,7 +5975,7 @@ GGS_String GGS_LexiqueComponentMapForSemanticAnalysis_2D_ELEMENT_3F_::getter_des
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_SyntaxComponentMap_2D_ELEMENT::GGS_SyntaxComponentMap_2D_ELEMENT (void) :
+GGS_SyntaxComponentMap_5F_element::GGS_SyntaxComponentMap_5F_element (void) :
 mProperty_lkey (),
 mProperty_mLexiqueName (),
 mProperty_mNonterminalDeclarationList (),
@@ -5985,7 +5985,7 @@ mProperty_mHasTranslateFeature () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_SyntaxComponentMap_2D_ELEMENT::GGS_SyntaxComponentMap_2D_ELEMENT (const GGS_SyntaxComponentMap_2D_ELEMENT & inSource) :
+GGS_SyntaxComponentMap_5F_element::GGS_SyntaxComponentMap_5F_element (const GGS_SyntaxComponentMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mLexiqueName (inSource.mProperty_mLexiqueName),
 mProperty_mNonterminalDeclarationList (inSource.mProperty_mNonterminalDeclarationList),
@@ -5995,7 +5995,7 @@ mProperty_mHasTranslateFeature (inSource.mProperty_mHasTranslateFeature) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_SyntaxComponentMap_2D_ELEMENT & GGS_SyntaxComponentMap_2D_ELEMENT::operator = (const GGS_SyntaxComponentMap_2D_ELEMENT & inSource) {
+GGS_SyntaxComponentMap_5F_element & GGS_SyntaxComponentMap_5F_element::operator = (const GGS_SyntaxComponentMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mLexiqueName = inSource.mProperty_mLexiqueName ;
   mProperty_mNonterminalDeclarationList = inSource.mProperty_mNonterminalDeclarationList ;
@@ -6006,14 +6006,14 @@ GGS_SyntaxComponentMap_2D_ELEMENT & GGS_SyntaxComponentMap_2D_ELEMENT::operator 
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_SyntaxComponentMap_2D_ELEMENT GGS_SyntaxComponentMap_2D_ELEMENT::init_21__21__21__21__21_ (const GGS_LocatedString & in_lkey,
+GGS_SyntaxComponentMap_5F_element GGS_SyntaxComponentMap_5F_element::init_21__21__21__21__21_ (const GGS_LocatedString & in_lkey,
                                                                                                const GGS_LocatedString & in_mLexiqueName,
                                                                                                const GGS__5B_NonterminalDeclarationAST_5D_ & in_mNonterminalDeclarationList,
                                                                                                const GGS__5B_SyntaxRuleAST_5D_ & in_mRuleList,
                                                                                                const GGS_Bool & in_mHasTranslateFeature,
                                                                                                Compiler * inCompiler
                                                                                                COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_SyntaxComponentMap_2D_ELEMENT result ;
+  GGS_SyntaxComponentMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mLexiqueName = in_mLexiqueName ;
@@ -6025,12 +6025,12 @@ GGS_SyntaxComponentMap_2D_ELEMENT GGS_SyntaxComponentMap_2D_ELEMENT::init_21__21
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_SyntaxComponentMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_SyntaxComponentMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_SyntaxComponentMap_2D_ELEMENT::GGS_SyntaxComponentMap_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_SyntaxComponentMap_5F_element::GGS_SyntaxComponentMap_5F_element (const GGS_LocatedString & inOperand0,
                                                                       const GGS_LocatedString & inOperand1,
                                                                       const GGS__5B_NonterminalDeclarationAST_5D_ & inOperand2,
                                                                       const GGS__5B_SyntaxRuleAST_5D_ & inOperand3,
@@ -6044,13 +6044,13 @@ mProperty_mHasTranslateFeature (inOperand4) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_SyntaxComponentMap_2D_ELEMENT::isValid (void) const {
+bool GGS_SyntaxComponentMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mLexiqueName.isValid () && mProperty_mNonterminalDeclarationList.isValid () && mProperty_mRuleList.isValid () && mProperty_mHasTranslateFeature.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_SyntaxComponentMap_2D_ELEMENT::drop (void) {
+void GGS_SyntaxComponentMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mLexiqueName.drop () ;
   mProperty_mNonterminalDeclarationList.drop () ;
@@ -6060,43 +6060,43 @@ void GGS_SyntaxComponentMap_2D_ELEMENT::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_SyntaxComponentMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_SyntaxComponentMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@SyntaxComponentMap-ELEMENT" ;
+    s = "@SyntaxComponentMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @SyntaxComponentMap-ELEMENT?
+//Optional @SyntaxComponentMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_SyntaxComponentMap_2D_ELEMENT_3F_::GGS_SyntaxComponentMap_2D_ELEMENT_3F_ (void) :
+GGS_SyntaxComponentMap_5F_element_3F_::GGS_SyntaxComponentMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_SyntaxComponentMap_2D_ELEMENT_3F_::GGS_SyntaxComponentMap_2D_ELEMENT_3F_ (const GGS_SyntaxComponentMap_2D_ELEMENT & inSource) :
+GGS_SyntaxComponentMap_5F_element_3F_::GGS_SyntaxComponentMap_5F_element_3F_ (const GGS_SyntaxComponentMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_SyntaxComponentMap_2D_ELEMENT_3F_ GGS_SyntaxComponentMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_SyntaxComponentMap_2D_ELEMENT_3F_ result ;
+GGS_SyntaxComponentMap_5F_element_3F_ GGS_SyntaxComponentMap_5F_element_3F_::init_nil (void) {
+  GGS_SyntaxComponentMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_SyntaxComponentMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_SyntaxComponentMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -6113,20 +6113,20 @@ bool GGS_SyntaxComponentMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_SyntaxComponentMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_SyntaxComponentMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_SyntaxComponentMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_SyntaxComponentMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_SyntaxComponentMap_2D_ELEMENT () ;
+  mValue = GGS_SyntaxComponentMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_SyntaxComponentMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_SyntaxComponentMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -6144,7 +6144,7 @@ GGS_String GGS_SyntaxComponentMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOC
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_GlobalConstantMap_2D_ELEMENT::GGS_GlobalConstantMap_2D_ELEMENT (void) :
+GGS_GlobalConstantMap_5F_element::GGS_GlobalConstantMap_5F_element (void) :
 mProperty_lkey (),
 mProperty_mType (),
 mProperty_mIsPrivate () {
@@ -6152,7 +6152,7 @@ mProperty_mIsPrivate () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_GlobalConstantMap_2D_ELEMENT::GGS_GlobalConstantMap_2D_ELEMENT (const GGS_GlobalConstantMap_2D_ELEMENT & inSource) :
+GGS_GlobalConstantMap_5F_element::GGS_GlobalConstantMap_5F_element (const GGS_GlobalConstantMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mType (inSource.mProperty_mType),
 mProperty_mIsPrivate (inSource.mProperty_mIsPrivate) {
@@ -6160,7 +6160,7 @@ mProperty_mIsPrivate (inSource.mProperty_mIsPrivate) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_GlobalConstantMap_2D_ELEMENT & GGS_GlobalConstantMap_2D_ELEMENT::operator = (const GGS_GlobalConstantMap_2D_ELEMENT & inSource) {
+GGS_GlobalConstantMap_5F_element & GGS_GlobalConstantMap_5F_element::operator = (const GGS_GlobalConstantMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mType = inSource.mProperty_mType ;
   mProperty_mIsPrivate = inSource.mProperty_mIsPrivate ;
@@ -6169,12 +6169,12 @@ GGS_GlobalConstantMap_2D_ELEMENT & GGS_GlobalConstantMap_2D_ELEMENT::operator = 
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_GlobalConstantMap_2D_ELEMENT GGS_GlobalConstantMap_2D_ELEMENT::init_21__21__21_ (const GGS_LocatedString & in_lkey,
+GGS_GlobalConstantMap_5F_element GGS_GlobalConstantMap_5F_element::init_21__21__21_ (const GGS_LocatedString & in_lkey,
                                                                                      const GGS_UnifiedTypeMapEntry & in_mType,
                                                                                      const GGS_Bool & in_mIsPrivate,
                                                                                      Compiler * inCompiler
                                                                                      COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_GlobalConstantMap_2D_ELEMENT result ;
+  GGS_GlobalConstantMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mType = in_mType ;
@@ -6184,12 +6184,12 @@ GGS_GlobalConstantMap_2D_ELEMENT GGS_GlobalConstantMap_2D_ELEMENT::init_21__21__
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_GlobalConstantMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_GlobalConstantMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_GlobalConstantMap_2D_ELEMENT::GGS_GlobalConstantMap_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_GlobalConstantMap_5F_element::GGS_GlobalConstantMap_5F_element (const GGS_LocatedString & inOperand0,
                                                                     const GGS_UnifiedTypeMapEntry & inOperand1,
                                                                     const GGS_Bool & inOperand2) :
 mProperty_lkey (inOperand0),
@@ -6199,13 +6199,13 @@ mProperty_mIsPrivate (inOperand2) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_GlobalConstantMap_2D_ELEMENT::isValid (void) const {
+bool GGS_GlobalConstantMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mType.isValid () && mProperty_mIsPrivate.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_GlobalConstantMap_2D_ELEMENT::drop (void) {
+void GGS_GlobalConstantMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mType.drop () ;
   mProperty_mIsPrivate.drop () ;
@@ -6213,43 +6213,43 @@ void GGS_GlobalConstantMap_2D_ELEMENT::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_GlobalConstantMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_GlobalConstantMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@GlobalConstantMap-ELEMENT" ;
+    s = "@GlobalConstantMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @GlobalConstantMap-ELEMENT?
+//Optional @GlobalConstantMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_GlobalConstantMap_2D_ELEMENT_3F_::GGS_GlobalConstantMap_2D_ELEMENT_3F_ (void) :
+GGS_GlobalConstantMap_5F_element_3F_::GGS_GlobalConstantMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_GlobalConstantMap_2D_ELEMENT_3F_::GGS_GlobalConstantMap_2D_ELEMENT_3F_ (const GGS_GlobalConstantMap_2D_ELEMENT & inSource) :
+GGS_GlobalConstantMap_5F_element_3F_::GGS_GlobalConstantMap_5F_element_3F_ (const GGS_GlobalConstantMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_GlobalConstantMap_2D_ELEMENT_3F_ GGS_GlobalConstantMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_GlobalConstantMap_2D_ELEMENT_3F_ result ;
+GGS_GlobalConstantMap_5F_element_3F_ GGS_GlobalConstantMap_5F_element_3F_::init_nil (void) {
+  GGS_GlobalConstantMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_GlobalConstantMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_GlobalConstantMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -6266,20 +6266,20 @@ bool GGS_GlobalConstantMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_GlobalConstantMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_GlobalConstantMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_GlobalConstantMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_GlobalConstantMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_GlobalConstantMap_2D_ELEMENT () ;
+  mValue = GGS_GlobalConstantMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_GlobalConstantMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_GlobalConstantMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -6297,21 +6297,21 @@ GGS_String GGS_GlobalConstantMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCA
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionInitializerMapForType_2D_ELEMENT::GGS_ExtensionInitializerMapForType_2D_ELEMENT (void) :
+GGS_ExtensionInitializerMapForType_5F_element::GGS_ExtensionInitializerMapForType_5F_element (void) :
 mProperty_lkey (),
 mProperty_mFormalParameterList () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionInitializerMapForType_2D_ELEMENT::GGS_ExtensionInitializerMapForType_2D_ELEMENT (const GGS_ExtensionInitializerMapForType_2D_ELEMENT & inSource) :
+GGS_ExtensionInitializerMapForType_5F_element::GGS_ExtensionInitializerMapForType_5F_element (const GGS_ExtensionInitializerMapForType_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mFormalParameterList (inSource.mProperty_mFormalParameterList) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionInitializerMapForType_2D_ELEMENT & GGS_ExtensionInitializerMapForType_2D_ELEMENT::operator = (const GGS_ExtensionInitializerMapForType_2D_ELEMENT & inSource) {
+GGS_ExtensionInitializerMapForType_5F_element & GGS_ExtensionInitializerMapForType_5F_element::operator = (const GGS_ExtensionInitializerMapForType_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mFormalParameterList = inSource.mProperty_mFormalParameterList ;
   return *this ;
@@ -6319,11 +6319,11 @@ GGS_ExtensionInitializerMapForType_2D_ELEMENT & GGS_ExtensionInitializerMapForTy
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_ExtensionInitializerMapForType_2D_ELEMENT GGS_ExtensionInitializerMapForType_2D_ELEMENT::init_21__21_ (const GGS_LocatedString & in_lkey,
+GGS_ExtensionInitializerMapForType_5F_element GGS_ExtensionInitializerMapForType_5F_element::init_21__21_ (const GGS_LocatedString & in_lkey,
                                                                                                            const GGS__5B_FormalInputParameterAST_5D_ & in_mFormalParameterList,
                                                                                                            Compiler * inCompiler
                                                                                                            COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_ExtensionInitializerMapForType_2D_ELEMENT result ;
+  GGS_ExtensionInitializerMapForType_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mFormalParameterList = in_mFormalParameterList ;
@@ -6332,12 +6332,12 @@ GGS_ExtensionInitializerMapForType_2D_ELEMENT GGS_ExtensionInitializerMapForType
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ExtensionInitializerMapForType_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_ExtensionInitializerMapForType_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionInitializerMapForType_2D_ELEMENT::GGS_ExtensionInitializerMapForType_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_ExtensionInitializerMapForType_5F_element::GGS_ExtensionInitializerMapForType_5F_element (const GGS_LocatedString & inOperand0,
                                                                                               const GGS__5B_FormalInputParameterAST_5D_ & inOperand1) :
 mProperty_lkey (inOperand0),
 mProperty_mFormalParameterList (inOperand1) {
@@ -6345,56 +6345,56 @@ mProperty_mFormalParameterList (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ExtensionInitializerMapForType_2D_ELEMENT::isValid (void) const {
+bool GGS_ExtensionInitializerMapForType_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mFormalParameterList.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ExtensionInitializerMapForType_2D_ELEMENT::drop (void) {
+void GGS_ExtensionInitializerMapForType_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mFormalParameterList.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_ExtensionInitializerMapForType_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_ExtensionInitializerMapForType_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ExtensionInitializerMapForType-ELEMENT" ;
+    s = "@ExtensionInitializerMapForType_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @ExtensionInitializerMapForType-ELEMENT?
+//Optional @ExtensionInitializerMapForType_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionInitializerMapForType_2D_ELEMENT_3F_::GGS_ExtensionInitializerMapForType_2D_ELEMENT_3F_ (void) :
+GGS_ExtensionInitializerMapForType_5F_element_3F_::GGS_ExtensionInitializerMapForType_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionInitializerMapForType_2D_ELEMENT_3F_::GGS_ExtensionInitializerMapForType_2D_ELEMENT_3F_ (const GGS_ExtensionInitializerMapForType_2D_ELEMENT & inSource) :
+GGS_ExtensionInitializerMapForType_5F_element_3F_::GGS_ExtensionInitializerMapForType_5F_element_3F_ (const GGS_ExtensionInitializerMapForType_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionInitializerMapForType_2D_ELEMENT_3F_ GGS_ExtensionInitializerMapForType_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_ExtensionInitializerMapForType_2D_ELEMENT_3F_ result ;
+GGS_ExtensionInitializerMapForType_5F_element_3F_ GGS_ExtensionInitializerMapForType_5F_element_3F_::init_nil (void) {
+  GGS_ExtensionInitializerMapForType_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ExtensionInitializerMapForType_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_ExtensionInitializerMapForType_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -6411,20 +6411,20 @@ bool GGS_ExtensionInitializerMapForType_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ExtensionInitializerMapForType_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_ExtensionInitializerMapForType_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ExtensionInitializerMapForType_2D_ELEMENT_3F_::drop (void) {
+void GGS_ExtensionInitializerMapForType_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_ExtensionInitializerMapForType_2D_ELEMENT () ;
+  mValue = GGS_ExtensionInitializerMapForType_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_ExtensionInitializerMapForType_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_ExtensionInitializerMapForType_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -6442,21 +6442,21 @@ GGS_String GGS_ExtensionInitializerMapForType_2D_ELEMENT_3F_::getter_description
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionInitializerForBuildingContext_2D_ELEMENT::GGS_ExtensionInitializerForBuildingContext_2D_ELEMENT (void) :
+GGS_ExtensionInitializerForBuildingContext_5F_element::GGS_ExtensionInitializerForBuildingContext_5F_element (void) :
 mProperty_lkey (),
 mProperty_mExtensionInitializerMapForType () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionInitializerForBuildingContext_2D_ELEMENT::GGS_ExtensionInitializerForBuildingContext_2D_ELEMENT (const GGS_ExtensionInitializerForBuildingContext_2D_ELEMENT & inSource) :
+GGS_ExtensionInitializerForBuildingContext_5F_element::GGS_ExtensionInitializerForBuildingContext_5F_element (const GGS_ExtensionInitializerForBuildingContext_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mExtensionInitializerMapForType (inSource.mProperty_mExtensionInitializerMapForType) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionInitializerForBuildingContext_2D_ELEMENT & GGS_ExtensionInitializerForBuildingContext_2D_ELEMENT::operator = (const GGS_ExtensionInitializerForBuildingContext_2D_ELEMENT & inSource) {
+GGS_ExtensionInitializerForBuildingContext_5F_element & GGS_ExtensionInitializerForBuildingContext_5F_element::operator = (const GGS_ExtensionInitializerForBuildingContext_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mExtensionInitializerMapForType = inSource.mProperty_mExtensionInitializerMapForType ;
   return *this ;
@@ -6464,11 +6464,11 @@ GGS_ExtensionInitializerForBuildingContext_2D_ELEMENT & GGS_ExtensionInitializer
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_ExtensionInitializerForBuildingContext_2D_ELEMENT GGS_ExtensionInitializerForBuildingContext_2D_ELEMENT::init_21__21_ (const GGS_LocatedString & in_lkey,
+GGS_ExtensionInitializerForBuildingContext_5F_element GGS_ExtensionInitializerForBuildingContext_5F_element::init_21__21_ (const GGS_LocatedString & in_lkey,
                                                                                                                            const GGS_ExtensionInitializerMapForType & in_mExtensionInitializerMapForType,
                                                                                                                            Compiler * inCompiler
                                                                                                                            COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_ExtensionInitializerForBuildingContext_2D_ELEMENT result ;
+  GGS_ExtensionInitializerForBuildingContext_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mExtensionInitializerMapForType = in_mExtensionInitializerMapForType ;
@@ -6477,12 +6477,12 @@ GGS_ExtensionInitializerForBuildingContext_2D_ELEMENT GGS_ExtensionInitializerFo
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ExtensionInitializerForBuildingContext_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_ExtensionInitializerForBuildingContext_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionInitializerForBuildingContext_2D_ELEMENT::GGS_ExtensionInitializerForBuildingContext_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_ExtensionInitializerForBuildingContext_5F_element::GGS_ExtensionInitializerForBuildingContext_5F_element (const GGS_LocatedString & inOperand0,
                                                                                                               const GGS_ExtensionInitializerMapForType & inOperand1) :
 mProperty_lkey (inOperand0),
 mProperty_mExtensionInitializerMapForType (inOperand1) {
@@ -6490,56 +6490,56 @@ mProperty_mExtensionInitializerMapForType (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ExtensionInitializerForBuildingContext_2D_ELEMENT::isValid (void) const {
+bool GGS_ExtensionInitializerForBuildingContext_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mExtensionInitializerMapForType.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ExtensionInitializerForBuildingContext_2D_ELEMENT::drop (void) {
+void GGS_ExtensionInitializerForBuildingContext_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mExtensionInitializerMapForType.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_ExtensionInitializerForBuildingContext_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_ExtensionInitializerForBuildingContext_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ExtensionInitializerForBuildingContext-ELEMENT" ;
+    s = "@ExtensionInitializerForBuildingContext_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @ExtensionInitializerForBuildingContext-ELEMENT?
+//Optional @ExtensionInitializerForBuildingContext_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionInitializerForBuildingContext_2D_ELEMENT_3F_::GGS_ExtensionInitializerForBuildingContext_2D_ELEMENT_3F_ (void) :
+GGS_ExtensionInitializerForBuildingContext_5F_element_3F_::GGS_ExtensionInitializerForBuildingContext_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionInitializerForBuildingContext_2D_ELEMENT_3F_::GGS_ExtensionInitializerForBuildingContext_2D_ELEMENT_3F_ (const GGS_ExtensionInitializerForBuildingContext_2D_ELEMENT & inSource) :
+GGS_ExtensionInitializerForBuildingContext_5F_element_3F_::GGS_ExtensionInitializerForBuildingContext_5F_element_3F_ (const GGS_ExtensionInitializerForBuildingContext_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionInitializerForBuildingContext_2D_ELEMENT_3F_ GGS_ExtensionInitializerForBuildingContext_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_ExtensionInitializerForBuildingContext_2D_ELEMENT_3F_ result ;
+GGS_ExtensionInitializerForBuildingContext_5F_element_3F_ GGS_ExtensionInitializerForBuildingContext_5F_element_3F_::init_nil (void) {
+  GGS_ExtensionInitializerForBuildingContext_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ExtensionInitializerForBuildingContext_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_ExtensionInitializerForBuildingContext_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -6556,20 +6556,20 @@ bool GGS_ExtensionInitializerForBuildingContext_2D_ELEMENT_3F_::isValid (void) c
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ExtensionInitializerForBuildingContext_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_ExtensionInitializerForBuildingContext_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ExtensionInitializerForBuildingContext_2D_ELEMENT_3F_::drop (void) {
+void GGS_ExtensionInitializerForBuildingContext_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_ExtensionInitializerForBuildingContext_2D_ELEMENT () ;
+  mValue = GGS_ExtensionInitializerForBuildingContext_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_ExtensionInitializerForBuildingContext_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_ExtensionInitializerForBuildingContext_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -6587,7 +6587,7 @@ GGS_String GGS_ExtensionInitializerForBuildingContext_2D_ELEMENT_3F_::getter_des
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionMethodMapForType_2D_ELEMENT::GGS_ExtensionMethodMapForType_2D_ELEMENT (void) :
+GGS_ExtensionMethodMapForType_5F_element::GGS_ExtensionMethodMapForType_5F_element (void) :
 mProperty_lkey (),
 mProperty_mFormalParameterList (),
 mProperty_mQualifier () {
@@ -6595,7 +6595,7 @@ mProperty_mQualifier () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionMethodMapForType_2D_ELEMENT::GGS_ExtensionMethodMapForType_2D_ELEMENT (const GGS_ExtensionMethodMapForType_2D_ELEMENT & inSource) :
+GGS_ExtensionMethodMapForType_5F_element::GGS_ExtensionMethodMapForType_5F_element (const GGS_ExtensionMethodMapForType_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mFormalParameterList (inSource.mProperty_mFormalParameterList),
 mProperty_mQualifier (inSource.mProperty_mQualifier) {
@@ -6603,7 +6603,7 @@ mProperty_mQualifier (inSource.mProperty_mQualifier) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionMethodMapForType_2D_ELEMENT & GGS_ExtensionMethodMapForType_2D_ELEMENT::operator = (const GGS_ExtensionMethodMapForType_2D_ELEMENT & inSource) {
+GGS_ExtensionMethodMapForType_5F_element & GGS_ExtensionMethodMapForType_5F_element::operator = (const GGS_ExtensionMethodMapForType_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mFormalParameterList = inSource.mProperty_mFormalParameterList ;
   mProperty_mQualifier = inSource.mProperty_mQualifier ;
@@ -6612,12 +6612,12 @@ GGS_ExtensionMethodMapForType_2D_ELEMENT & GGS_ExtensionMethodMapForType_2D_ELEM
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_ExtensionMethodMapForType_2D_ELEMENT GGS_ExtensionMethodMapForType_2D_ELEMENT::init_21__21__21_ (const GGS_LocatedString & in_lkey,
+GGS_ExtensionMethodMapForType_5F_element GGS_ExtensionMethodMapForType_5F_element::init_21__21__21_ (const GGS_LocatedString & in_lkey,
                                                                                                      const GGS__5B_FormalParameterAST_5D_ & in_mFormalParameterList,
                                                                                                      const GGS_MethodQualifier & in_mQualifier,
                                                                                                      Compiler * inCompiler
                                                                                                      COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_ExtensionMethodMapForType_2D_ELEMENT result ;
+  GGS_ExtensionMethodMapForType_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mFormalParameterList = in_mFormalParameterList ;
@@ -6627,12 +6627,12 @@ GGS_ExtensionMethodMapForType_2D_ELEMENT GGS_ExtensionMethodMapForType_2D_ELEMEN
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ExtensionMethodMapForType_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_ExtensionMethodMapForType_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionMethodMapForType_2D_ELEMENT::GGS_ExtensionMethodMapForType_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_ExtensionMethodMapForType_5F_element::GGS_ExtensionMethodMapForType_5F_element (const GGS_LocatedString & inOperand0,
                                                                                     const GGS__5B_FormalParameterAST_5D_ & inOperand1,
                                                                                     const GGS_MethodQualifier & inOperand2) :
 mProperty_lkey (inOperand0),
@@ -6642,13 +6642,13 @@ mProperty_mQualifier (inOperand2) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ExtensionMethodMapForType_2D_ELEMENT::isValid (void) const {
+bool GGS_ExtensionMethodMapForType_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mFormalParameterList.isValid () && mProperty_mQualifier.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ExtensionMethodMapForType_2D_ELEMENT::drop (void) {
+void GGS_ExtensionMethodMapForType_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mFormalParameterList.drop () ;
   mProperty_mQualifier.drop () ;
@@ -6656,43 +6656,43 @@ void GGS_ExtensionMethodMapForType_2D_ELEMENT::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_ExtensionMethodMapForType_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_ExtensionMethodMapForType_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ExtensionMethodMapForType-ELEMENT" ;
+    s = "@ExtensionMethodMapForType_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @ExtensionMethodMapForType-ELEMENT?
+//Optional @ExtensionMethodMapForType_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionMethodMapForType_2D_ELEMENT_3F_::GGS_ExtensionMethodMapForType_2D_ELEMENT_3F_ (void) :
+GGS_ExtensionMethodMapForType_5F_element_3F_::GGS_ExtensionMethodMapForType_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionMethodMapForType_2D_ELEMENT_3F_::GGS_ExtensionMethodMapForType_2D_ELEMENT_3F_ (const GGS_ExtensionMethodMapForType_2D_ELEMENT & inSource) :
+GGS_ExtensionMethodMapForType_5F_element_3F_::GGS_ExtensionMethodMapForType_5F_element_3F_ (const GGS_ExtensionMethodMapForType_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionMethodMapForType_2D_ELEMENT_3F_ GGS_ExtensionMethodMapForType_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_ExtensionMethodMapForType_2D_ELEMENT_3F_ result ;
+GGS_ExtensionMethodMapForType_5F_element_3F_ GGS_ExtensionMethodMapForType_5F_element_3F_::init_nil (void) {
+  GGS_ExtensionMethodMapForType_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ExtensionMethodMapForType_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_ExtensionMethodMapForType_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -6709,20 +6709,20 @@ bool GGS_ExtensionMethodMapForType_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ExtensionMethodMapForType_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_ExtensionMethodMapForType_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ExtensionMethodMapForType_2D_ELEMENT_3F_::drop (void) {
+void GGS_ExtensionMethodMapForType_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_ExtensionMethodMapForType_2D_ELEMENT () ;
+  mValue = GGS_ExtensionMethodMapForType_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_ExtensionMethodMapForType_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_ExtensionMethodMapForType_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -6740,21 +6740,21 @@ GGS_String GGS_ExtensionMethodMapForType_2D_ELEMENT_3F_::getter_description (UNU
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionMethodMapForBuildingContext_2D_ELEMENT::GGS_ExtensionMethodMapForBuildingContext_2D_ELEMENT (void) :
+GGS_ExtensionMethodMapForBuildingContext_5F_element::GGS_ExtensionMethodMapForBuildingContext_5F_element (void) :
 mProperty_lkey (),
 mProperty_mExtensionMethodMapForType () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionMethodMapForBuildingContext_2D_ELEMENT::GGS_ExtensionMethodMapForBuildingContext_2D_ELEMENT (const GGS_ExtensionMethodMapForBuildingContext_2D_ELEMENT & inSource) :
+GGS_ExtensionMethodMapForBuildingContext_5F_element::GGS_ExtensionMethodMapForBuildingContext_5F_element (const GGS_ExtensionMethodMapForBuildingContext_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mExtensionMethodMapForType (inSource.mProperty_mExtensionMethodMapForType) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionMethodMapForBuildingContext_2D_ELEMENT & GGS_ExtensionMethodMapForBuildingContext_2D_ELEMENT::operator = (const GGS_ExtensionMethodMapForBuildingContext_2D_ELEMENT & inSource) {
+GGS_ExtensionMethodMapForBuildingContext_5F_element & GGS_ExtensionMethodMapForBuildingContext_5F_element::operator = (const GGS_ExtensionMethodMapForBuildingContext_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mExtensionMethodMapForType = inSource.mProperty_mExtensionMethodMapForType ;
   return *this ;
@@ -6762,11 +6762,11 @@ GGS_ExtensionMethodMapForBuildingContext_2D_ELEMENT & GGS_ExtensionMethodMapForB
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_ExtensionMethodMapForBuildingContext_2D_ELEMENT GGS_ExtensionMethodMapForBuildingContext_2D_ELEMENT::init_21__21_ (const GGS_LocatedString & in_lkey,
+GGS_ExtensionMethodMapForBuildingContext_5F_element GGS_ExtensionMethodMapForBuildingContext_5F_element::init_21__21_ (const GGS_LocatedString & in_lkey,
                                                                                                                        const GGS_ExtensionMethodMapForType & in_mExtensionMethodMapForType,
                                                                                                                        Compiler * inCompiler
                                                                                                                        COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_ExtensionMethodMapForBuildingContext_2D_ELEMENT result ;
+  GGS_ExtensionMethodMapForBuildingContext_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mExtensionMethodMapForType = in_mExtensionMethodMapForType ;
@@ -6775,12 +6775,12 @@ GGS_ExtensionMethodMapForBuildingContext_2D_ELEMENT GGS_ExtensionMethodMapForBui
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ExtensionMethodMapForBuildingContext_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_ExtensionMethodMapForBuildingContext_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionMethodMapForBuildingContext_2D_ELEMENT::GGS_ExtensionMethodMapForBuildingContext_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_ExtensionMethodMapForBuildingContext_5F_element::GGS_ExtensionMethodMapForBuildingContext_5F_element (const GGS_LocatedString & inOperand0,
                                                                                                           const GGS_ExtensionMethodMapForType & inOperand1) :
 mProperty_lkey (inOperand0),
 mProperty_mExtensionMethodMapForType (inOperand1) {
@@ -6788,56 +6788,56 @@ mProperty_mExtensionMethodMapForType (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ExtensionMethodMapForBuildingContext_2D_ELEMENT::isValid (void) const {
+bool GGS_ExtensionMethodMapForBuildingContext_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mExtensionMethodMapForType.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ExtensionMethodMapForBuildingContext_2D_ELEMENT::drop (void) {
+void GGS_ExtensionMethodMapForBuildingContext_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mExtensionMethodMapForType.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_ExtensionMethodMapForBuildingContext_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_ExtensionMethodMapForBuildingContext_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ExtensionMethodMapForBuildingContext-ELEMENT" ;
+    s = "@ExtensionMethodMapForBuildingContext_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @ExtensionMethodMapForBuildingContext-ELEMENT?
+//Optional @ExtensionMethodMapForBuildingContext_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionMethodMapForBuildingContext_2D_ELEMENT_3F_::GGS_ExtensionMethodMapForBuildingContext_2D_ELEMENT_3F_ (void) :
+GGS_ExtensionMethodMapForBuildingContext_5F_element_3F_::GGS_ExtensionMethodMapForBuildingContext_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionMethodMapForBuildingContext_2D_ELEMENT_3F_::GGS_ExtensionMethodMapForBuildingContext_2D_ELEMENT_3F_ (const GGS_ExtensionMethodMapForBuildingContext_2D_ELEMENT & inSource) :
+GGS_ExtensionMethodMapForBuildingContext_5F_element_3F_::GGS_ExtensionMethodMapForBuildingContext_5F_element_3F_ (const GGS_ExtensionMethodMapForBuildingContext_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionMethodMapForBuildingContext_2D_ELEMENT_3F_ GGS_ExtensionMethodMapForBuildingContext_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_ExtensionMethodMapForBuildingContext_2D_ELEMENT_3F_ result ;
+GGS_ExtensionMethodMapForBuildingContext_5F_element_3F_ GGS_ExtensionMethodMapForBuildingContext_5F_element_3F_::init_nil (void) {
+  GGS_ExtensionMethodMapForBuildingContext_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ExtensionMethodMapForBuildingContext_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_ExtensionMethodMapForBuildingContext_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -6854,20 +6854,20 @@ bool GGS_ExtensionMethodMapForBuildingContext_2D_ELEMENT_3F_::isValid (void) con
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ExtensionMethodMapForBuildingContext_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_ExtensionMethodMapForBuildingContext_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ExtensionMethodMapForBuildingContext_2D_ELEMENT_3F_::drop (void) {
+void GGS_ExtensionMethodMapForBuildingContext_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_ExtensionMethodMapForBuildingContext_2D_ELEMENT () ;
+  mValue = GGS_ExtensionMethodMapForBuildingContext_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_ExtensionMethodMapForBuildingContext_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_ExtensionMethodMapForBuildingContext_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -6885,21 +6885,21 @@ GGS_String GGS_ExtensionMethodMapForBuildingContext_2D_ELEMENT_3F_::getter_descr
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionSetterMapForType_2D_ELEMENT::GGS_ExtensionSetterMapForType_2D_ELEMENT (void) :
+GGS_ExtensionSetterMapForType_5F_element::GGS_ExtensionSetterMapForType_5F_element (void) :
 mProperty_lkey (),
 mProperty_mFormalParameterList () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionSetterMapForType_2D_ELEMENT::GGS_ExtensionSetterMapForType_2D_ELEMENT (const GGS_ExtensionSetterMapForType_2D_ELEMENT & inSource) :
+GGS_ExtensionSetterMapForType_5F_element::GGS_ExtensionSetterMapForType_5F_element (const GGS_ExtensionSetterMapForType_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mFormalParameterList (inSource.mProperty_mFormalParameterList) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionSetterMapForType_2D_ELEMENT & GGS_ExtensionSetterMapForType_2D_ELEMENT::operator = (const GGS_ExtensionSetterMapForType_2D_ELEMENT & inSource) {
+GGS_ExtensionSetterMapForType_5F_element & GGS_ExtensionSetterMapForType_5F_element::operator = (const GGS_ExtensionSetterMapForType_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mFormalParameterList = inSource.mProperty_mFormalParameterList ;
   return *this ;
@@ -6907,11 +6907,11 @@ GGS_ExtensionSetterMapForType_2D_ELEMENT & GGS_ExtensionSetterMapForType_2D_ELEM
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_ExtensionSetterMapForType_2D_ELEMENT GGS_ExtensionSetterMapForType_2D_ELEMENT::init_21__21_ (const GGS_LocatedString & in_lkey,
+GGS_ExtensionSetterMapForType_5F_element GGS_ExtensionSetterMapForType_5F_element::init_21__21_ (const GGS_LocatedString & in_lkey,
                                                                                                  const GGS__5B_FormalParameterAST_5D_ & in_mFormalParameterList,
                                                                                                  Compiler * inCompiler
                                                                                                  COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_ExtensionSetterMapForType_2D_ELEMENT result ;
+  GGS_ExtensionSetterMapForType_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mFormalParameterList = in_mFormalParameterList ;
@@ -6920,12 +6920,12 @@ GGS_ExtensionSetterMapForType_2D_ELEMENT GGS_ExtensionSetterMapForType_2D_ELEMEN
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ExtensionSetterMapForType_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_ExtensionSetterMapForType_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionSetterMapForType_2D_ELEMENT::GGS_ExtensionSetterMapForType_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_ExtensionSetterMapForType_5F_element::GGS_ExtensionSetterMapForType_5F_element (const GGS_LocatedString & inOperand0,
                                                                                     const GGS__5B_FormalParameterAST_5D_ & inOperand1) :
 mProperty_lkey (inOperand0),
 mProperty_mFormalParameterList (inOperand1) {
@@ -6933,56 +6933,56 @@ mProperty_mFormalParameterList (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ExtensionSetterMapForType_2D_ELEMENT::isValid (void) const {
+bool GGS_ExtensionSetterMapForType_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mFormalParameterList.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ExtensionSetterMapForType_2D_ELEMENT::drop (void) {
+void GGS_ExtensionSetterMapForType_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mFormalParameterList.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_ExtensionSetterMapForType_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_ExtensionSetterMapForType_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ExtensionSetterMapForType-ELEMENT" ;
+    s = "@ExtensionSetterMapForType_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @ExtensionSetterMapForType-ELEMENT?
+//Optional @ExtensionSetterMapForType_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionSetterMapForType_2D_ELEMENT_3F_::GGS_ExtensionSetterMapForType_2D_ELEMENT_3F_ (void) :
+GGS_ExtensionSetterMapForType_5F_element_3F_::GGS_ExtensionSetterMapForType_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionSetterMapForType_2D_ELEMENT_3F_::GGS_ExtensionSetterMapForType_2D_ELEMENT_3F_ (const GGS_ExtensionSetterMapForType_2D_ELEMENT & inSource) :
+GGS_ExtensionSetterMapForType_5F_element_3F_::GGS_ExtensionSetterMapForType_5F_element_3F_ (const GGS_ExtensionSetterMapForType_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionSetterMapForType_2D_ELEMENT_3F_ GGS_ExtensionSetterMapForType_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_ExtensionSetterMapForType_2D_ELEMENT_3F_ result ;
+GGS_ExtensionSetterMapForType_5F_element_3F_ GGS_ExtensionSetterMapForType_5F_element_3F_::init_nil (void) {
+  GGS_ExtensionSetterMapForType_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ExtensionSetterMapForType_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_ExtensionSetterMapForType_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -6999,20 +6999,20 @@ bool GGS_ExtensionSetterMapForType_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ExtensionSetterMapForType_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_ExtensionSetterMapForType_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ExtensionSetterMapForType_2D_ELEMENT_3F_::drop (void) {
+void GGS_ExtensionSetterMapForType_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_ExtensionSetterMapForType_2D_ELEMENT () ;
+  mValue = GGS_ExtensionSetterMapForType_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_ExtensionSetterMapForType_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_ExtensionSetterMapForType_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -7030,21 +7030,21 @@ GGS_String GGS_ExtensionSetterMapForType_2D_ELEMENT_3F_::getter_description (UNU
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionSetterMapForBuildingContext_2D_ELEMENT::GGS_ExtensionSetterMapForBuildingContext_2D_ELEMENT (void) :
+GGS_ExtensionSetterMapForBuildingContext_5F_element::GGS_ExtensionSetterMapForBuildingContext_5F_element (void) :
 mProperty_lkey (),
 mProperty_mExtensionSetterMapForType () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionSetterMapForBuildingContext_2D_ELEMENT::GGS_ExtensionSetterMapForBuildingContext_2D_ELEMENT (const GGS_ExtensionSetterMapForBuildingContext_2D_ELEMENT & inSource) :
+GGS_ExtensionSetterMapForBuildingContext_5F_element::GGS_ExtensionSetterMapForBuildingContext_5F_element (const GGS_ExtensionSetterMapForBuildingContext_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mExtensionSetterMapForType (inSource.mProperty_mExtensionSetterMapForType) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionSetterMapForBuildingContext_2D_ELEMENT & GGS_ExtensionSetterMapForBuildingContext_2D_ELEMENT::operator = (const GGS_ExtensionSetterMapForBuildingContext_2D_ELEMENT & inSource) {
+GGS_ExtensionSetterMapForBuildingContext_5F_element & GGS_ExtensionSetterMapForBuildingContext_5F_element::operator = (const GGS_ExtensionSetterMapForBuildingContext_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mExtensionSetterMapForType = inSource.mProperty_mExtensionSetterMapForType ;
   return *this ;
@@ -7052,11 +7052,11 @@ GGS_ExtensionSetterMapForBuildingContext_2D_ELEMENT & GGS_ExtensionSetterMapForB
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_ExtensionSetterMapForBuildingContext_2D_ELEMENT GGS_ExtensionSetterMapForBuildingContext_2D_ELEMENT::init_21__21_ (const GGS_LocatedString & in_lkey,
+GGS_ExtensionSetterMapForBuildingContext_5F_element GGS_ExtensionSetterMapForBuildingContext_5F_element::init_21__21_ (const GGS_LocatedString & in_lkey,
                                                                                                                        const GGS_ExtensionSetterMapForType & in_mExtensionSetterMapForType,
                                                                                                                        Compiler * inCompiler
                                                                                                                        COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_ExtensionSetterMapForBuildingContext_2D_ELEMENT result ;
+  GGS_ExtensionSetterMapForBuildingContext_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mExtensionSetterMapForType = in_mExtensionSetterMapForType ;
@@ -7065,12 +7065,12 @@ GGS_ExtensionSetterMapForBuildingContext_2D_ELEMENT GGS_ExtensionSetterMapForBui
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ExtensionSetterMapForBuildingContext_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_ExtensionSetterMapForBuildingContext_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionSetterMapForBuildingContext_2D_ELEMENT::GGS_ExtensionSetterMapForBuildingContext_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_ExtensionSetterMapForBuildingContext_5F_element::GGS_ExtensionSetterMapForBuildingContext_5F_element (const GGS_LocatedString & inOperand0,
                                                                                                           const GGS_ExtensionSetterMapForType & inOperand1) :
 mProperty_lkey (inOperand0),
 mProperty_mExtensionSetterMapForType (inOperand1) {
@@ -7078,56 +7078,56 @@ mProperty_mExtensionSetterMapForType (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ExtensionSetterMapForBuildingContext_2D_ELEMENT::isValid (void) const {
+bool GGS_ExtensionSetterMapForBuildingContext_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mExtensionSetterMapForType.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ExtensionSetterMapForBuildingContext_2D_ELEMENT::drop (void) {
+void GGS_ExtensionSetterMapForBuildingContext_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mExtensionSetterMapForType.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_ExtensionSetterMapForBuildingContext_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_ExtensionSetterMapForBuildingContext_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ExtensionSetterMapForBuildingContext-ELEMENT" ;
+    s = "@ExtensionSetterMapForBuildingContext_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @ExtensionSetterMapForBuildingContext-ELEMENT?
+//Optional @ExtensionSetterMapForBuildingContext_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionSetterMapForBuildingContext_2D_ELEMENT_3F_::GGS_ExtensionSetterMapForBuildingContext_2D_ELEMENT_3F_ (void) :
+GGS_ExtensionSetterMapForBuildingContext_5F_element_3F_::GGS_ExtensionSetterMapForBuildingContext_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionSetterMapForBuildingContext_2D_ELEMENT_3F_::GGS_ExtensionSetterMapForBuildingContext_2D_ELEMENT_3F_ (const GGS_ExtensionSetterMapForBuildingContext_2D_ELEMENT & inSource) :
+GGS_ExtensionSetterMapForBuildingContext_5F_element_3F_::GGS_ExtensionSetterMapForBuildingContext_5F_element_3F_ (const GGS_ExtensionSetterMapForBuildingContext_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionSetterMapForBuildingContext_2D_ELEMENT_3F_ GGS_ExtensionSetterMapForBuildingContext_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_ExtensionSetterMapForBuildingContext_2D_ELEMENT_3F_ result ;
+GGS_ExtensionSetterMapForBuildingContext_5F_element_3F_ GGS_ExtensionSetterMapForBuildingContext_5F_element_3F_::init_nil (void) {
+  GGS_ExtensionSetterMapForBuildingContext_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ExtensionSetterMapForBuildingContext_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_ExtensionSetterMapForBuildingContext_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -7144,20 +7144,20 @@ bool GGS_ExtensionSetterMapForBuildingContext_2D_ELEMENT_3F_::isValid (void) con
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ExtensionSetterMapForBuildingContext_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_ExtensionSetterMapForBuildingContext_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ExtensionSetterMapForBuildingContext_2D_ELEMENT_3F_::drop (void) {
+void GGS_ExtensionSetterMapForBuildingContext_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_ExtensionSetterMapForBuildingContext_2D_ELEMENT () ;
+  mValue = GGS_ExtensionSetterMapForBuildingContext_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_ExtensionSetterMapForBuildingContext_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_ExtensionSetterMapForBuildingContext_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -7175,7 +7175,7 @@ GGS_String GGS_ExtensionSetterMapForBuildingContext_2D_ELEMENT_3F_::getter_descr
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionGetterMapForType_2D_ELEMENT::GGS_ExtensionGetterMapForType_2D_ELEMENT (void) :
+GGS_ExtensionGetterMapForType_5F_element::GGS_ExtensionGetterMapForType_5F_element (void) :
 mProperty_lkey (),
 mProperty_mResultTypeName (),
 mProperty_mInputFormalParameterList (),
@@ -7184,7 +7184,7 @@ mProperty_mQualifier () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionGetterMapForType_2D_ELEMENT::GGS_ExtensionGetterMapForType_2D_ELEMENT (const GGS_ExtensionGetterMapForType_2D_ELEMENT & inSource) :
+GGS_ExtensionGetterMapForType_5F_element::GGS_ExtensionGetterMapForType_5F_element (const GGS_ExtensionGetterMapForType_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mResultTypeName (inSource.mProperty_mResultTypeName),
 mProperty_mInputFormalParameterList (inSource.mProperty_mInputFormalParameterList),
@@ -7193,7 +7193,7 @@ mProperty_mQualifier (inSource.mProperty_mQualifier) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionGetterMapForType_2D_ELEMENT & GGS_ExtensionGetterMapForType_2D_ELEMENT::operator = (const GGS_ExtensionGetterMapForType_2D_ELEMENT & inSource) {
+GGS_ExtensionGetterMapForType_5F_element & GGS_ExtensionGetterMapForType_5F_element::operator = (const GGS_ExtensionGetterMapForType_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mResultTypeName = inSource.mProperty_mResultTypeName ;
   mProperty_mInputFormalParameterList = inSource.mProperty_mInputFormalParameterList ;
@@ -7203,13 +7203,13 @@ GGS_ExtensionGetterMapForType_2D_ELEMENT & GGS_ExtensionGetterMapForType_2D_ELEM
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_ExtensionGetterMapForType_2D_ELEMENT GGS_ExtensionGetterMapForType_2D_ELEMENT::init_21__21__21__21_ (const GGS_LocatedString & in_lkey,
+GGS_ExtensionGetterMapForType_5F_element GGS_ExtensionGetterMapForType_5F_element::init_21__21__21__21_ (const GGS_LocatedString & in_lkey,
                                                                                                          const GGS_LocatedString & in_mResultTypeName,
                                                                                                          const GGS__5B_FormalInputParameterAST_5D_ & in_mInputFormalParameterList,
                                                                                                          const GGS_MethodQualifier & in_mQualifier,
                                                                                                          Compiler * inCompiler
                                                                                                          COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_ExtensionGetterMapForType_2D_ELEMENT result ;
+  GGS_ExtensionGetterMapForType_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mResultTypeName = in_mResultTypeName ;
@@ -7220,12 +7220,12 @@ GGS_ExtensionGetterMapForType_2D_ELEMENT GGS_ExtensionGetterMapForType_2D_ELEMEN
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ExtensionGetterMapForType_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_ExtensionGetterMapForType_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionGetterMapForType_2D_ELEMENT::GGS_ExtensionGetterMapForType_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_ExtensionGetterMapForType_5F_element::GGS_ExtensionGetterMapForType_5F_element (const GGS_LocatedString & inOperand0,
                                                                                     const GGS_LocatedString & inOperand1,
                                                                                     const GGS__5B_FormalInputParameterAST_5D_ & inOperand2,
                                                                                     const GGS_MethodQualifier & inOperand3) :
@@ -7237,13 +7237,13 @@ mProperty_mQualifier (inOperand3) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ExtensionGetterMapForType_2D_ELEMENT::isValid (void) const {
+bool GGS_ExtensionGetterMapForType_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mResultTypeName.isValid () && mProperty_mInputFormalParameterList.isValid () && mProperty_mQualifier.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ExtensionGetterMapForType_2D_ELEMENT::drop (void) {
+void GGS_ExtensionGetterMapForType_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mResultTypeName.drop () ;
   mProperty_mInputFormalParameterList.drop () ;
@@ -7252,43 +7252,43 @@ void GGS_ExtensionGetterMapForType_2D_ELEMENT::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_ExtensionGetterMapForType_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_ExtensionGetterMapForType_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ExtensionGetterMapForType-ELEMENT" ;
+    s = "@ExtensionGetterMapForType_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @ExtensionGetterMapForType-ELEMENT?
+//Optional @ExtensionGetterMapForType_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionGetterMapForType_2D_ELEMENT_3F_::GGS_ExtensionGetterMapForType_2D_ELEMENT_3F_ (void) :
+GGS_ExtensionGetterMapForType_5F_element_3F_::GGS_ExtensionGetterMapForType_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionGetterMapForType_2D_ELEMENT_3F_::GGS_ExtensionGetterMapForType_2D_ELEMENT_3F_ (const GGS_ExtensionGetterMapForType_2D_ELEMENT & inSource) :
+GGS_ExtensionGetterMapForType_5F_element_3F_::GGS_ExtensionGetterMapForType_5F_element_3F_ (const GGS_ExtensionGetterMapForType_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionGetterMapForType_2D_ELEMENT_3F_ GGS_ExtensionGetterMapForType_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_ExtensionGetterMapForType_2D_ELEMENT_3F_ result ;
+GGS_ExtensionGetterMapForType_5F_element_3F_ GGS_ExtensionGetterMapForType_5F_element_3F_::init_nil (void) {
+  GGS_ExtensionGetterMapForType_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ExtensionGetterMapForType_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_ExtensionGetterMapForType_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -7305,20 +7305,20 @@ bool GGS_ExtensionGetterMapForType_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ExtensionGetterMapForType_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_ExtensionGetterMapForType_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ExtensionGetterMapForType_2D_ELEMENT_3F_::drop (void) {
+void GGS_ExtensionGetterMapForType_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_ExtensionGetterMapForType_2D_ELEMENT () ;
+  mValue = GGS_ExtensionGetterMapForType_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_ExtensionGetterMapForType_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_ExtensionGetterMapForType_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -7336,21 +7336,21 @@ GGS_String GGS_ExtensionGetterMapForType_2D_ELEMENT_3F_::getter_description (UNU
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionGetterMapForBuildingContext_2D_ELEMENT::GGS_ExtensionGetterMapForBuildingContext_2D_ELEMENT (void) :
+GGS_ExtensionGetterMapForBuildingContext_5F_element::GGS_ExtensionGetterMapForBuildingContext_5F_element (void) :
 mProperty_lkey (),
 mProperty_mExtensionGetterMapForType () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionGetterMapForBuildingContext_2D_ELEMENT::GGS_ExtensionGetterMapForBuildingContext_2D_ELEMENT (const GGS_ExtensionGetterMapForBuildingContext_2D_ELEMENT & inSource) :
+GGS_ExtensionGetterMapForBuildingContext_5F_element::GGS_ExtensionGetterMapForBuildingContext_5F_element (const GGS_ExtensionGetterMapForBuildingContext_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mExtensionGetterMapForType (inSource.mProperty_mExtensionGetterMapForType) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionGetterMapForBuildingContext_2D_ELEMENT & GGS_ExtensionGetterMapForBuildingContext_2D_ELEMENT::operator = (const GGS_ExtensionGetterMapForBuildingContext_2D_ELEMENT & inSource) {
+GGS_ExtensionGetterMapForBuildingContext_5F_element & GGS_ExtensionGetterMapForBuildingContext_5F_element::operator = (const GGS_ExtensionGetterMapForBuildingContext_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mExtensionGetterMapForType = inSource.mProperty_mExtensionGetterMapForType ;
   return *this ;
@@ -7358,11 +7358,11 @@ GGS_ExtensionGetterMapForBuildingContext_2D_ELEMENT & GGS_ExtensionGetterMapForB
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_ExtensionGetterMapForBuildingContext_2D_ELEMENT GGS_ExtensionGetterMapForBuildingContext_2D_ELEMENT::init_21__21_ (const GGS_LocatedString & in_lkey,
+GGS_ExtensionGetterMapForBuildingContext_5F_element GGS_ExtensionGetterMapForBuildingContext_5F_element::init_21__21_ (const GGS_LocatedString & in_lkey,
                                                                                                                        const GGS_ExtensionGetterMapForType & in_mExtensionGetterMapForType,
                                                                                                                        Compiler * inCompiler
                                                                                                                        COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_ExtensionGetterMapForBuildingContext_2D_ELEMENT result ;
+  GGS_ExtensionGetterMapForBuildingContext_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mExtensionGetterMapForType = in_mExtensionGetterMapForType ;
@@ -7371,12 +7371,12 @@ GGS_ExtensionGetterMapForBuildingContext_2D_ELEMENT GGS_ExtensionGetterMapForBui
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ExtensionGetterMapForBuildingContext_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_ExtensionGetterMapForBuildingContext_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionGetterMapForBuildingContext_2D_ELEMENT::GGS_ExtensionGetterMapForBuildingContext_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_ExtensionGetterMapForBuildingContext_5F_element::GGS_ExtensionGetterMapForBuildingContext_5F_element (const GGS_LocatedString & inOperand0,
                                                                                                           const GGS_ExtensionGetterMapForType & inOperand1) :
 mProperty_lkey (inOperand0),
 mProperty_mExtensionGetterMapForType (inOperand1) {
@@ -7384,56 +7384,56 @@ mProperty_mExtensionGetterMapForType (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ExtensionGetterMapForBuildingContext_2D_ELEMENT::isValid (void) const {
+bool GGS_ExtensionGetterMapForBuildingContext_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mExtensionGetterMapForType.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ExtensionGetterMapForBuildingContext_2D_ELEMENT::drop (void) {
+void GGS_ExtensionGetterMapForBuildingContext_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mExtensionGetterMapForType.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_ExtensionGetterMapForBuildingContext_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_ExtensionGetterMapForBuildingContext_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ExtensionGetterMapForBuildingContext-ELEMENT" ;
+    s = "@ExtensionGetterMapForBuildingContext_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @ExtensionGetterMapForBuildingContext-ELEMENT?
+//Optional @ExtensionGetterMapForBuildingContext_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionGetterMapForBuildingContext_2D_ELEMENT_3F_::GGS_ExtensionGetterMapForBuildingContext_2D_ELEMENT_3F_ (void) :
+GGS_ExtensionGetterMapForBuildingContext_5F_element_3F_::GGS_ExtensionGetterMapForBuildingContext_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionGetterMapForBuildingContext_2D_ELEMENT_3F_::GGS_ExtensionGetterMapForBuildingContext_2D_ELEMENT_3F_ (const GGS_ExtensionGetterMapForBuildingContext_2D_ELEMENT & inSource) :
+GGS_ExtensionGetterMapForBuildingContext_5F_element_3F_::GGS_ExtensionGetterMapForBuildingContext_5F_element_3F_ (const GGS_ExtensionGetterMapForBuildingContext_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionGetterMapForBuildingContext_2D_ELEMENT_3F_ GGS_ExtensionGetterMapForBuildingContext_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_ExtensionGetterMapForBuildingContext_2D_ELEMENT_3F_ result ;
+GGS_ExtensionGetterMapForBuildingContext_5F_element_3F_ GGS_ExtensionGetterMapForBuildingContext_5F_element_3F_::init_nil (void) {
+  GGS_ExtensionGetterMapForBuildingContext_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ExtensionGetterMapForBuildingContext_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_ExtensionGetterMapForBuildingContext_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -7450,20 +7450,20 @@ bool GGS_ExtensionGetterMapForBuildingContext_2D_ELEMENT_3F_::isValid (void) con
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ExtensionGetterMapForBuildingContext_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_ExtensionGetterMapForBuildingContext_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ExtensionGetterMapForBuildingContext_2D_ELEMENT_3F_::drop (void) {
+void GGS_ExtensionGetterMapForBuildingContext_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_ExtensionGetterMapForBuildingContext_2D_ELEMENT () ;
+  mValue = GGS_ExtensionGetterMapForBuildingContext_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_ExtensionGetterMapForBuildingContext_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_ExtensionGetterMapForBuildingContext_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -7481,29 +7481,29 @@ GGS_String GGS_ExtensionGetterMapForBuildingContext_2D_ELEMENT_3F_::getter_descr
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LocalVarValuation_2D_DECLARED::GGS_LocalVarValuation_2D_DECLARED (void) :
+GGS_LocalVarValuation_5F_declared::GGS_LocalVarValuation_5F_declared (void) :
 mProperty_usedInSubscope () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LocalVarValuation_2D_DECLARED::GGS_LocalVarValuation_2D_DECLARED (const GGS_LocalVarValuation_2D_DECLARED & inSource) :
+GGS_LocalVarValuation_5F_declared::GGS_LocalVarValuation_5F_declared (const GGS_LocalVarValuation_5F_declared & inSource) :
 mProperty_usedInSubscope (inSource.mProperty_usedInSubscope) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LocalVarValuation_2D_DECLARED & GGS_LocalVarValuation_2D_DECLARED::operator = (const GGS_LocalVarValuation_2D_DECLARED & inSource) {
+GGS_LocalVarValuation_5F_declared & GGS_LocalVarValuation_5F_declared::operator = (const GGS_LocalVarValuation_5F_declared & inSource) {
   mProperty_usedInSubscope = inSource.mProperty_usedInSubscope ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_LocalVarValuation_2D_DECLARED GGS_LocalVarValuation_2D_DECLARED::init_21_ (const GGS_Bool & in_usedInSubscope,
+GGS_LocalVarValuation_5F_declared GGS_LocalVarValuation_5F_declared::init_21_ (const GGS_Bool & in_usedInSubscope,
                                                                                Compiler * inCompiler
                                                                                COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_LocalVarValuation_2D_DECLARED result ;
+  GGS_LocalVarValuation_5F_declared result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_usedInSubscope = in_usedInSubscope ;
   return result ;
@@ -7511,18 +7511,18 @@ GGS_LocalVarValuation_2D_DECLARED GGS_LocalVarValuation_2D_DECLARED::init_21_ (c
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_LocalVarValuation_2D_DECLARED::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_LocalVarValuation_5F_declared::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LocalVarValuation_2D_DECLARED::GGS_LocalVarValuation_2D_DECLARED (const GGS_Bool & inOperand0) :
+GGS_LocalVarValuation_5F_declared::GGS_LocalVarValuation_5F_declared (const GGS_Bool & inOperand0) :
 mProperty_usedInSubscope (inOperand0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_LocalVarValuation_2D_DECLARED::objectCompare (const GGS_LocalVarValuation_2D_DECLARED & inOperand) const {
+ComparisonResult GGS_LocalVarValuation_5F_declared::objectCompare (const GGS_LocalVarValuation_5F_declared & inOperand) const {
    ComparisonResult result = ComparisonResult::operandEqual ;
   if (result == ComparisonResult::operandEqual) {
     result = mProperty_usedInSubscope.objectCompare (inOperand.mProperty_usedInSubscope) ;
@@ -7532,55 +7532,55 @@ ComparisonResult GGS_LocalVarValuation_2D_DECLARED::objectCompare (const GGS_Loc
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_LocalVarValuation_2D_DECLARED::isValid (void) const {
+bool GGS_LocalVarValuation_5F_declared::isValid (void) const {
   return mProperty_usedInSubscope.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_LocalVarValuation_2D_DECLARED::drop (void) {
+void GGS_LocalVarValuation_5F_declared::drop (void) {
   mProperty_usedInSubscope.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_LocalVarValuation_2D_DECLARED::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_LocalVarValuation_5F_declared::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@LocalVarValuation-DECLARED" ;
+    s = "@LocalVarValuation_declared" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @LocalVarValuation-DECLARED?
+//Optional @LocalVarValuation_declared?
 //--------------------------------------------------------------------------------------------------
 
-GGS_LocalVarValuation_2D_DECLARED_3F_::GGS_LocalVarValuation_2D_DECLARED_3F_ (void) :
+GGS_LocalVarValuation_5F_declared_3F_::GGS_LocalVarValuation_5F_declared_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LocalVarValuation_2D_DECLARED_3F_::GGS_LocalVarValuation_2D_DECLARED_3F_ (const GGS_LocalVarValuation_2D_DECLARED & inSource) :
+GGS_LocalVarValuation_5F_declared_3F_::GGS_LocalVarValuation_5F_declared_3F_ (const GGS_LocalVarValuation_5F_declared & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LocalVarValuation_2D_DECLARED_3F_ GGS_LocalVarValuation_2D_DECLARED_3F_::init_nil (void) {
-  GGS_LocalVarValuation_2D_DECLARED_3F_ result ;
+GGS_LocalVarValuation_5F_declared_3F_ GGS_LocalVarValuation_5F_declared_3F_::init_nil (void) {
+  GGS_LocalVarValuation_5F_declared_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_LocalVarValuation_2D_DECLARED_3F_::isValid (void) const {
+bool GGS_LocalVarValuation_5F_declared_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -7597,20 +7597,20 @@ bool GGS_LocalVarValuation_2D_DECLARED_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_LocalVarValuation_2D_DECLARED_3F_::isValuated (void) const {
+bool GGS_LocalVarValuation_5F_declared_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_LocalVarValuation_2D_DECLARED_3F_::drop (void) {
+void GGS_LocalVarValuation_5F_declared_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_LocalVarValuation_2D_DECLARED () ;
+  mValue = GGS_LocalVarValuation_5F_declared () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_LocalVarValuation_2D_DECLARED_3F_::objectCompare (const GGS_LocalVarValuation_2D_DECLARED_3F_ & inOperand) const {
+ComparisonResult GGS_LocalVarValuation_5F_declared_3F_::objectCompare (const GGS_LocalVarValuation_5F_declared_3F_ & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {
     if (mState < inOperand.mState) {
@@ -7627,7 +7627,7 @@ ComparisonResult GGS_LocalVarValuation_2D_DECLARED_3F_::objectCompare (const GGS
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_LocalVarValuation_2D_DECLARED_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_LocalVarValuation_5F_declared_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -7645,7 +7645,7 @@ GGS_String GGS_LocalVarValuation_2D_DECLARED_3F_::getter_description (UNUSED_LOC
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ScopeLocalVarMap_2D_ELEMENT::GGS_ScopeLocalVarMap_2D_ELEMENT (void) :
+GGS_ScopeLocalVarMap_5F_element::GGS_ScopeLocalVarMap_5F_element (void) :
 mProperty_lkey (),
 mProperty_mType (),
 mProperty_mCppName (),
@@ -7656,7 +7656,7 @@ mProperty_mState () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ScopeLocalVarMap_2D_ELEMENT::GGS_ScopeLocalVarMap_2D_ELEMENT (const GGS_ScopeLocalVarMap_2D_ELEMENT & inSource) :
+GGS_ScopeLocalVarMap_5F_element::GGS_ScopeLocalVarMap_5F_element (const GGS_ScopeLocalVarMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mType (inSource.mProperty_mType),
 mProperty_mCppName (inSource.mProperty_mCppName),
@@ -7667,7 +7667,7 @@ mProperty_mState (inSource.mProperty_mState) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ScopeLocalVarMap_2D_ELEMENT & GGS_ScopeLocalVarMap_2D_ELEMENT::operator = (const GGS_ScopeLocalVarMap_2D_ELEMENT & inSource) {
+GGS_ScopeLocalVarMap_5F_element & GGS_ScopeLocalVarMap_5F_element::operator = (const GGS_ScopeLocalVarMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mType = inSource.mProperty_mType ;
   mProperty_mCppName = inSource.mProperty_mCppName ;
@@ -7679,7 +7679,7 @@ GGS_ScopeLocalVarMap_2D_ELEMENT & GGS_ScopeLocalVarMap_2D_ELEMENT::operator = (c
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_ScopeLocalVarMap_2D_ELEMENT GGS_ScopeLocalVarMap_2D_ELEMENT::init_21__21__21__21__21__21_ (const GGS_LocatedString & in_lkey,
+GGS_ScopeLocalVarMap_5F_element GGS_ScopeLocalVarMap_5F_element::init_21__21__21__21__21__21_ (const GGS_LocatedString & in_lkey,
                                                                                                const GGS_UnifiedTypeMapEntry & in_mType,
                                                                                                const GGS_String & in_mCppName,
                                                                                                const GGS_String & in_mNameForCheckingFormalParameterUsing,
@@ -7687,7 +7687,7 @@ GGS_ScopeLocalVarMap_2D_ELEMENT GGS_ScopeLocalVarMap_2D_ELEMENT::init_21__21__21
                                                                                                const GGS_LocalVarValuation & in_mState,
                                                                                                Compiler * inCompiler
                                                                                                COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_ScopeLocalVarMap_2D_ELEMENT result ;
+  GGS_ScopeLocalVarMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mType = in_mType ;
@@ -7700,12 +7700,12 @@ GGS_ScopeLocalVarMap_2D_ELEMENT GGS_ScopeLocalVarMap_2D_ELEMENT::init_21__21__21
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ScopeLocalVarMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_ScopeLocalVarMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ScopeLocalVarMap_2D_ELEMENT::GGS_ScopeLocalVarMap_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_ScopeLocalVarMap_5F_element::GGS_ScopeLocalVarMap_5F_element (const GGS_LocatedString & inOperand0,
                                                                   const GGS_UnifiedTypeMapEntry & inOperand1,
                                                                   const GGS_String & inOperand2,
                                                                   const GGS_String & inOperand3,
@@ -7721,13 +7721,13 @@ mProperty_mState (inOperand5) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ScopeLocalVarMap_2D_ELEMENT::isValid (void) const {
+bool GGS_ScopeLocalVarMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mType.isValid () && mProperty_mCppName.isValid () && mProperty_mNameForCheckingFormalParameterUsing.isValid () && mProperty_mAttributes.isValid () && mProperty_mState.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ScopeLocalVarMap_2D_ELEMENT::drop (void) {
+void GGS_ScopeLocalVarMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mType.drop () ;
   mProperty_mCppName.drop () ;
@@ -7738,43 +7738,43 @@ void GGS_ScopeLocalVarMap_2D_ELEMENT::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_ScopeLocalVarMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_ScopeLocalVarMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ScopeLocalVarMap-ELEMENT" ;
+    s = "@ScopeLocalVarMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @ScopeLocalVarMap-ELEMENT?
+//Optional @ScopeLocalVarMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_ScopeLocalVarMap_2D_ELEMENT_3F_::GGS_ScopeLocalVarMap_2D_ELEMENT_3F_ (void) :
+GGS_ScopeLocalVarMap_5F_element_3F_::GGS_ScopeLocalVarMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ScopeLocalVarMap_2D_ELEMENT_3F_::GGS_ScopeLocalVarMap_2D_ELEMENT_3F_ (const GGS_ScopeLocalVarMap_2D_ELEMENT & inSource) :
+GGS_ScopeLocalVarMap_5F_element_3F_::GGS_ScopeLocalVarMap_5F_element_3F_ (const GGS_ScopeLocalVarMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ScopeLocalVarMap_2D_ELEMENT_3F_ GGS_ScopeLocalVarMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_ScopeLocalVarMap_2D_ELEMENT_3F_ result ;
+GGS_ScopeLocalVarMap_5F_element_3F_ GGS_ScopeLocalVarMap_5F_element_3F_::init_nil (void) {
+  GGS_ScopeLocalVarMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ScopeLocalVarMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_ScopeLocalVarMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -7791,20 +7791,20 @@ bool GGS_ScopeLocalVarMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ScopeLocalVarMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_ScopeLocalVarMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ScopeLocalVarMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_ScopeLocalVarMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_ScopeLocalVarMap_2D_ELEMENT () ;
+  mValue = GGS_ScopeLocalVarMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_ScopeLocalVarMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_ScopeLocalVarMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -7822,29 +7822,29 @@ GGS_String GGS_ScopeLocalVarMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCAT
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_TypeDefinition_2D_SOLVED::GGS_TypeDefinition_2D_SOLVED (void) :
+GGS_TypeDefinition_5F_solved::GGS_TypeDefinition_5F_solved (void) :
 mProperty_definition () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_TypeDefinition_2D_SOLVED::GGS_TypeDefinition_2D_SOLVED (const GGS_TypeDefinition_2D_SOLVED & inSource) :
+GGS_TypeDefinition_5F_solved::GGS_TypeDefinition_5F_solved (const GGS_TypeDefinition_5F_solved & inSource) :
 mProperty_definition (inSource.mProperty_definition) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_TypeDefinition_2D_SOLVED & GGS_TypeDefinition_2D_SOLVED::operator = (const GGS_TypeDefinition_2D_SOLVED & inSource) {
+GGS_TypeDefinition_5F_solved & GGS_TypeDefinition_5F_solved::operator = (const GGS_TypeDefinition_5F_solved & inSource) {
   mProperty_definition = inSource.mProperty_definition ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_TypeDefinition_2D_SOLVED GGS_TypeDefinition_2D_SOLVED::init_21_ (const GGS_UnifiedTypeDefinition & in_definition,
+GGS_TypeDefinition_5F_solved GGS_TypeDefinition_5F_solved::init_21_ (const GGS_UnifiedTypeDefinition & in_definition,
                                                                      Compiler * inCompiler
                                                                      COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_TypeDefinition_2D_SOLVED result ;
+  GGS_TypeDefinition_5F_solved result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_definition = in_definition ;
   return result ;
@@ -7852,66 +7852,66 @@ GGS_TypeDefinition_2D_SOLVED GGS_TypeDefinition_2D_SOLVED::init_21_ (const GGS_U
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_TypeDefinition_2D_SOLVED::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_TypeDefinition_5F_solved::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_TypeDefinition_2D_SOLVED::GGS_TypeDefinition_2D_SOLVED (const GGS_UnifiedTypeDefinition & inOperand0) :
+GGS_TypeDefinition_5F_solved::GGS_TypeDefinition_5F_solved (const GGS_UnifiedTypeDefinition & inOperand0) :
 mProperty_definition (inOperand0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_TypeDefinition_2D_SOLVED::isValid (void) const {
+bool GGS_TypeDefinition_5F_solved::isValid (void) const {
   return mProperty_definition.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_TypeDefinition_2D_SOLVED::drop (void) {
+void GGS_TypeDefinition_5F_solved::drop (void) {
   mProperty_definition.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_TypeDefinition_2D_SOLVED::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_TypeDefinition_5F_solved::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@TypeDefinition-SOLVED" ;
+    s = "@TypeDefinition_solved" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @TypeDefinition-SOLVED?
+//Optional @TypeDefinition_solved?
 //--------------------------------------------------------------------------------------------------
 
-GGS_TypeDefinition_2D_SOLVED_3F_::GGS_TypeDefinition_2D_SOLVED_3F_ (void) :
+GGS_TypeDefinition_5F_solved_3F_::GGS_TypeDefinition_5F_solved_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_TypeDefinition_2D_SOLVED_3F_::GGS_TypeDefinition_2D_SOLVED_3F_ (const GGS_TypeDefinition_2D_SOLVED & inSource) :
+GGS_TypeDefinition_5F_solved_3F_::GGS_TypeDefinition_5F_solved_3F_ (const GGS_TypeDefinition_5F_solved & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_TypeDefinition_2D_SOLVED_3F_ GGS_TypeDefinition_2D_SOLVED_3F_::init_nil (void) {
-  GGS_TypeDefinition_2D_SOLVED_3F_ result ;
+GGS_TypeDefinition_5F_solved_3F_ GGS_TypeDefinition_5F_solved_3F_::init_nil (void) {
+  GGS_TypeDefinition_5F_solved_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_TypeDefinition_2D_SOLVED_3F_::isValid (void) const {
+bool GGS_TypeDefinition_5F_solved_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -7928,20 +7928,20 @@ bool GGS_TypeDefinition_2D_SOLVED_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_TypeDefinition_2D_SOLVED_3F_::isValuated (void) const {
+bool GGS_TypeDefinition_5F_solved_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_TypeDefinition_2D_SOLVED_3F_::drop (void) {
+void GGS_TypeDefinition_5F_solved_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_TypeDefinition_2D_SOLVED () ;
+  mValue = GGS_TypeDefinition_5F_solved () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_TypeDefinition_2D_SOLVED_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_TypeDefinition_5F_solved_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -7959,21 +7959,21 @@ GGS_String GGS_TypeDefinition_2D_SOLVED_3F_::getter_description (UNUSED_LOCATION
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_InternalRoutineMap_2D_ELEMENT::GGS_InternalRoutineMap_2D_ELEMENT (void) :
+GGS_InternalRoutineMap_5F_element::GGS_InternalRoutineMap_5F_element (void) :
 mProperty_lkey (),
 mProperty_mArgumentMap () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_InternalRoutineMap_2D_ELEMENT::GGS_InternalRoutineMap_2D_ELEMENT (const GGS_InternalRoutineMap_2D_ELEMENT & inSource) :
+GGS_InternalRoutineMap_5F_element::GGS_InternalRoutineMap_5F_element (const GGS_InternalRoutineMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mArgumentMap (inSource.mProperty_mArgumentMap) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_InternalRoutineMap_2D_ELEMENT & GGS_InternalRoutineMap_2D_ELEMENT::operator = (const GGS_InternalRoutineMap_2D_ELEMENT & inSource) {
+GGS_InternalRoutineMap_5F_element & GGS_InternalRoutineMap_5F_element::operator = (const GGS_InternalRoutineMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mArgumentMap = inSource.mProperty_mArgumentMap ;
   return *this ;
@@ -7981,11 +7981,11 @@ GGS_InternalRoutineMap_2D_ELEMENT & GGS_InternalRoutineMap_2D_ELEMENT::operator 
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_InternalRoutineMap_2D_ELEMENT GGS_InternalRoutineMap_2D_ELEMENT::init_21__21_ (const GGS_LocatedString & in_lkey,
+GGS_InternalRoutineMap_5F_element GGS_InternalRoutineMap_5F_element::init_21__21_ (const GGS_LocatedString & in_lkey,
                                                                                    const GGS_RoutineArgumentMap & in_mArgumentMap,
                                                                                    Compiler * inCompiler
                                                                                    COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_InternalRoutineMap_2D_ELEMENT result ;
+  GGS_InternalRoutineMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mArgumentMap = in_mArgumentMap ;
@@ -7994,12 +7994,12 @@ GGS_InternalRoutineMap_2D_ELEMENT GGS_InternalRoutineMap_2D_ELEMENT::init_21__21
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_InternalRoutineMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_InternalRoutineMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_InternalRoutineMap_2D_ELEMENT::GGS_InternalRoutineMap_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_InternalRoutineMap_5F_element::GGS_InternalRoutineMap_5F_element (const GGS_LocatedString & inOperand0,
                                                                       const GGS_RoutineArgumentMap & inOperand1) :
 mProperty_lkey (inOperand0),
 mProperty_mArgumentMap (inOperand1) {
@@ -8007,56 +8007,56 @@ mProperty_mArgumentMap (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_InternalRoutineMap_2D_ELEMENT::isValid (void) const {
+bool GGS_InternalRoutineMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mArgumentMap.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_InternalRoutineMap_2D_ELEMENT::drop (void) {
+void GGS_InternalRoutineMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mArgumentMap.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_InternalRoutineMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_InternalRoutineMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@InternalRoutineMap-ELEMENT" ;
+    s = "@InternalRoutineMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @InternalRoutineMap-ELEMENT?
+//Optional @InternalRoutineMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_InternalRoutineMap_2D_ELEMENT_3F_::GGS_InternalRoutineMap_2D_ELEMENT_3F_ (void) :
+GGS_InternalRoutineMap_5F_element_3F_::GGS_InternalRoutineMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_InternalRoutineMap_2D_ELEMENT_3F_::GGS_InternalRoutineMap_2D_ELEMENT_3F_ (const GGS_InternalRoutineMap_2D_ELEMENT & inSource) :
+GGS_InternalRoutineMap_5F_element_3F_::GGS_InternalRoutineMap_5F_element_3F_ (const GGS_InternalRoutineMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_InternalRoutineMap_2D_ELEMENT_3F_ GGS_InternalRoutineMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_InternalRoutineMap_2D_ELEMENT_3F_ result ;
+GGS_InternalRoutineMap_5F_element_3F_ GGS_InternalRoutineMap_5F_element_3F_::init_nil (void) {
+  GGS_InternalRoutineMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_InternalRoutineMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_InternalRoutineMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -8073,20 +8073,20 @@ bool GGS_InternalRoutineMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_InternalRoutineMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_InternalRoutineMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_InternalRoutineMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_InternalRoutineMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_InternalRoutineMap_2D_ELEMENT () ;
+  mValue = GGS_InternalRoutineMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_InternalRoutineMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_InternalRoutineMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -8104,7 +8104,7 @@ GGS_String GGS_InternalRoutineMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOC
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_RoutineArgumentMap_2D_ELEMENT::GGS_RoutineArgumentMap_2D_ELEMENT (void) :
+GGS_RoutineArgumentMap_5F_element::GGS_RoutineArgumentMap_5F_element (void) :
 mProperty_lkey (),
 mProperty_mRoutineSignature (),
 mProperty_mIsFilePrivate () {
@@ -8112,7 +8112,7 @@ mProperty_mIsFilePrivate () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_RoutineArgumentMap_2D_ELEMENT::GGS_RoutineArgumentMap_2D_ELEMENT (const GGS_RoutineArgumentMap_2D_ELEMENT & inSource) :
+GGS_RoutineArgumentMap_5F_element::GGS_RoutineArgumentMap_5F_element (const GGS_RoutineArgumentMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mRoutineSignature (inSource.mProperty_mRoutineSignature),
 mProperty_mIsFilePrivate (inSource.mProperty_mIsFilePrivate) {
@@ -8120,7 +8120,7 @@ mProperty_mIsFilePrivate (inSource.mProperty_mIsFilePrivate) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_RoutineArgumentMap_2D_ELEMENT & GGS_RoutineArgumentMap_2D_ELEMENT::operator = (const GGS_RoutineArgumentMap_2D_ELEMENT & inSource) {
+GGS_RoutineArgumentMap_5F_element & GGS_RoutineArgumentMap_5F_element::operator = (const GGS_RoutineArgumentMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mRoutineSignature = inSource.mProperty_mRoutineSignature ;
   mProperty_mIsFilePrivate = inSource.mProperty_mIsFilePrivate ;
@@ -8129,12 +8129,12 @@ GGS_RoutineArgumentMap_2D_ELEMENT & GGS_RoutineArgumentMap_2D_ELEMENT::operator 
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_RoutineArgumentMap_2D_ELEMENT GGS_RoutineArgumentMap_2D_ELEMENT::init_21__21__21_ (const GGS_LocatedString & in_lkey,
+GGS_RoutineArgumentMap_5F_element GGS_RoutineArgumentMap_5F_element::init_21__21__21_ (const GGS_LocatedString & in_lkey,
                                                                                        const GGS__5B_FormalParameterSignatureElement_5D_ & in_mRoutineSignature,
                                                                                        const GGS_Bool & in_mIsFilePrivate,
                                                                                        Compiler * inCompiler
                                                                                        COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_RoutineArgumentMap_2D_ELEMENT result ;
+  GGS_RoutineArgumentMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mRoutineSignature = in_mRoutineSignature ;
@@ -8144,12 +8144,12 @@ GGS_RoutineArgumentMap_2D_ELEMENT GGS_RoutineArgumentMap_2D_ELEMENT::init_21__21
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_RoutineArgumentMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_RoutineArgumentMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_RoutineArgumentMap_2D_ELEMENT::GGS_RoutineArgumentMap_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_RoutineArgumentMap_5F_element::GGS_RoutineArgumentMap_5F_element (const GGS_LocatedString & inOperand0,
                                                                       const GGS__5B_FormalParameterSignatureElement_5D_ & inOperand1,
                                                                       const GGS_Bool & inOperand2) :
 mProperty_lkey (inOperand0),
@@ -8159,13 +8159,13 @@ mProperty_mIsFilePrivate (inOperand2) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_RoutineArgumentMap_2D_ELEMENT::isValid (void) const {
+bool GGS_RoutineArgumentMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mRoutineSignature.isValid () && mProperty_mIsFilePrivate.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_RoutineArgumentMap_2D_ELEMENT::drop (void) {
+void GGS_RoutineArgumentMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mRoutineSignature.drop () ;
   mProperty_mIsFilePrivate.drop () ;
@@ -8173,43 +8173,43 @@ void GGS_RoutineArgumentMap_2D_ELEMENT::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_RoutineArgumentMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_RoutineArgumentMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@RoutineArgumentMap-ELEMENT" ;
+    s = "@RoutineArgumentMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @RoutineArgumentMap-ELEMENT?
+//Optional @RoutineArgumentMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_RoutineArgumentMap_2D_ELEMENT_3F_::GGS_RoutineArgumentMap_2D_ELEMENT_3F_ (void) :
+GGS_RoutineArgumentMap_5F_element_3F_::GGS_RoutineArgumentMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_RoutineArgumentMap_2D_ELEMENT_3F_::GGS_RoutineArgumentMap_2D_ELEMENT_3F_ (const GGS_RoutineArgumentMap_2D_ELEMENT & inSource) :
+GGS_RoutineArgumentMap_5F_element_3F_::GGS_RoutineArgumentMap_5F_element_3F_ (const GGS_RoutineArgumentMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_RoutineArgumentMap_2D_ELEMENT_3F_ GGS_RoutineArgumentMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_RoutineArgumentMap_2D_ELEMENT_3F_ result ;
+GGS_RoutineArgumentMap_5F_element_3F_ GGS_RoutineArgumentMap_5F_element_3F_::init_nil (void) {
+  GGS_RoutineArgumentMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_RoutineArgumentMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_RoutineArgumentMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -8226,20 +8226,20 @@ bool GGS_RoutineArgumentMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_RoutineArgumentMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_RoutineArgumentMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_RoutineArgumentMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_RoutineArgumentMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_RoutineArgumentMap_2D_ELEMENT () ;
+  mValue = GGS_RoutineArgumentMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_RoutineArgumentMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_RoutineArgumentMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -8329,7 +8329,7 @@ GGS_String GGS__5B_Galgas_33_SyntaxExtensionAST_5D__3F_::getter_description (UNU
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalRoutineMap_2D_ELEMENT::GGS_LexicalRoutineMap_2D_ELEMENT (void) :
+GGS_LexicalRoutineMap_5F_element::GGS_LexicalRoutineMap_5F_element (void) :
 mProperty_lkey (),
 mProperty_mLexicalRoutineFormalArgumentList (),
 mProperty_mErrorMessageList (),
@@ -8338,7 +8338,7 @@ mProperty_tokenArgument () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalRoutineMap_2D_ELEMENT::GGS_LexicalRoutineMap_2D_ELEMENT (const GGS_LexicalRoutineMap_2D_ELEMENT & inSource) :
+GGS_LexicalRoutineMap_5F_element::GGS_LexicalRoutineMap_5F_element (const GGS_LexicalRoutineMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mLexicalRoutineFormalArgumentList (inSource.mProperty_mLexicalRoutineFormalArgumentList),
 mProperty_mErrorMessageList (inSource.mProperty_mErrorMessageList),
@@ -8347,7 +8347,7 @@ mProperty_tokenArgument (inSource.mProperty_tokenArgument) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalRoutineMap_2D_ELEMENT & GGS_LexicalRoutineMap_2D_ELEMENT::operator = (const GGS_LexicalRoutineMap_2D_ELEMENT & inSource) {
+GGS_LexicalRoutineMap_5F_element & GGS_LexicalRoutineMap_5F_element::operator = (const GGS_LexicalRoutineMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mLexicalRoutineFormalArgumentList = inSource.mProperty_mLexicalRoutineFormalArgumentList ;
   mProperty_mErrorMessageList = inSource.mProperty_mErrorMessageList ;
@@ -8357,13 +8357,13 @@ GGS_LexicalRoutineMap_2D_ELEMENT & GGS_LexicalRoutineMap_2D_ELEMENT::operator = 
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_LexicalRoutineMap_2D_ELEMENT GGS_LexicalRoutineMap_2D_ELEMENT::init_21__21__21__21_tokenArgument (const GGS_LocatedString & in_lkey,
+GGS_LexicalRoutineMap_5F_element GGS_LexicalRoutineMap_5F_element::init_21__21__21__21_tokenArgument (const GGS_LocatedString & in_lkey,
                                                                                                       const GGS__5B_LexicalRoutineFormalArgumentAST_5D_ & in_mLexicalRoutineFormalArgumentList,
                                                                                                       const GGS__5B_String_5D_ & in_mErrorMessageList,
                                                                                                       const GGS_Bool & in_tokenArgument,
                                                                                                       Compiler * inCompiler
                                                                                                       COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_LexicalRoutineMap_2D_ELEMENT result ;
+  GGS_LexicalRoutineMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mLexicalRoutineFormalArgumentList = in_mLexicalRoutineFormalArgumentList ;
@@ -8374,12 +8374,12 @@ GGS_LexicalRoutineMap_2D_ELEMENT GGS_LexicalRoutineMap_2D_ELEMENT::init_21__21__
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_LexicalRoutineMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_LexicalRoutineMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalRoutineMap_2D_ELEMENT::GGS_LexicalRoutineMap_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_LexicalRoutineMap_5F_element::GGS_LexicalRoutineMap_5F_element (const GGS_LocatedString & inOperand0,
                                                                     const GGS__5B_LexicalRoutineFormalArgumentAST_5D_ & inOperand1,
                                                                     const GGS__5B_String_5D_ & inOperand2,
                                                                     const GGS_Bool & inOperand3) :
@@ -8391,13 +8391,13 @@ mProperty_tokenArgument (inOperand3) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_LexicalRoutineMap_2D_ELEMENT::isValid (void) const {
+bool GGS_LexicalRoutineMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mLexicalRoutineFormalArgumentList.isValid () && mProperty_mErrorMessageList.isValid () && mProperty_tokenArgument.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_LexicalRoutineMap_2D_ELEMENT::drop (void) {
+void GGS_LexicalRoutineMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mLexicalRoutineFormalArgumentList.drop () ;
   mProperty_mErrorMessageList.drop () ;
@@ -8406,43 +8406,43 @@ void GGS_LexicalRoutineMap_2D_ELEMENT::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_LexicalRoutineMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_LexicalRoutineMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@LexicalRoutineMap-ELEMENT" ;
+    s = "@LexicalRoutineMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @LexicalRoutineMap-ELEMENT?
+//Optional @LexicalRoutineMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalRoutineMap_2D_ELEMENT_3F_::GGS_LexicalRoutineMap_2D_ELEMENT_3F_ (void) :
+GGS_LexicalRoutineMap_5F_element_3F_::GGS_LexicalRoutineMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalRoutineMap_2D_ELEMENT_3F_::GGS_LexicalRoutineMap_2D_ELEMENT_3F_ (const GGS_LexicalRoutineMap_2D_ELEMENT & inSource) :
+GGS_LexicalRoutineMap_5F_element_3F_::GGS_LexicalRoutineMap_5F_element_3F_ (const GGS_LexicalRoutineMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LexicalRoutineMap_2D_ELEMENT_3F_ GGS_LexicalRoutineMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_LexicalRoutineMap_2D_ELEMENT_3F_ result ;
+GGS_LexicalRoutineMap_5F_element_3F_ GGS_LexicalRoutineMap_5F_element_3F_::init_nil (void) {
+  GGS_LexicalRoutineMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_LexicalRoutineMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_LexicalRoutineMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -8459,20 +8459,20 @@ bool GGS_LexicalRoutineMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_LexicalRoutineMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_LexicalRoutineMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_LexicalRoutineMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_LexicalRoutineMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_LexicalRoutineMap_2D_ELEMENT () ;
+  mValue = GGS_LexicalRoutineMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_LexicalRoutineMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_LexicalRoutineMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -8490,21 +8490,21 @@ GGS_String GGS_LexicalRoutineMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCA
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT::GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT (void) :
+GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_5F_element::GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_5F_element (void) :
 mProperty_lkey (),
 mProperty_mNonTerminalIndex () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT::GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT (const GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT & inSource) :
+GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_5F_element::GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_5F_element (const GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mNonTerminalIndex (inSource.mProperty_mNonTerminalIndex) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT & GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT::operator = (const GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT & inSource) {
+GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_5F_element & GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_5F_element::operator = (const GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mNonTerminalIndex = inSource.mProperty_mNonTerminalIndex ;
   return *this ;
@@ -8512,11 +8512,11 @@ GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT & GGS_UnusedNonTermi
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT::init_21__21_ (const GGS_LocatedString & in_lkey,
+GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_5F_element GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_5F_element::init_21__21_ (const GGS_LocatedString & in_lkey,
                                                                                                                                        const GGS_U_33__32_ & in_mNonTerminalIndex,
                                                                                                                                        Compiler * inCompiler
                                                                                                                                        COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT result ;
+  GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mNonTerminalIndex = in_mNonTerminalIndex ;
@@ -8525,12 +8525,12 @@ GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT GGS_UnusedNonTermina
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT::GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_5F_element::GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_5F_element (const GGS_LocatedString & inOperand0,
                                                                                                                           const GGS_U_33__32_ & inOperand1) :
 mProperty_lkey (inOperand0),
 mProperty_mNonTerminalIndex (inOperand1) {
@@ -8538,56 +8538,56 @@ mProperty_mNonTerminalIndex (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT::isValid (void) const {
+bool GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mNonTerminalIndex.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT::drop (void) {
+void GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mNonTerminalIndex.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@UnusedNonTerminalSymbolMapForGrammarAnalysis-ELEMENT" ;
+    s = "@UnusedNonTerminalSymbolMapForGrammarAnalysis_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @UnusedNonTerminalSymbolMapForGrammarAnalysis-ELEMENT?
+//Optional @UnusedNonTerminalSymbolMapForGrammarAnalysis_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT_3F_::GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT_3F_ (void) :
+GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_5F_element_3F_::GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT_3F_::GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT_3F_ (const GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT & inSource) :
+GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_5F_element_3F_::GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_5F_element_3F_ (const GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT_3F_ GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT_3F_ result ;
+GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_5F_element_3F_ GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_5F_element_3F_::init_nil (void) {
+  GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -8604,20 +8604,20 @@ bool GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT_3F_::isValid (v
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT_3F_::drop (void) {
+void GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT () ;
+  mValue = GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -8635,21 +8635,21 @@ GGS_String GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT_3F_::gett
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_TerminalSymbolsMapForGrammarAnalysis_2D_ELEMENT::GGS_TerminalSymbolsMapForGrammarAnalysis_2D_ELEMENT (void) :
+GGS_TerminalSymbolsMapForGrammarAnalysis_5F_element::GGS_TerminalSymbolsMapForGrammarAnalysis_5F_element (void) :
 mProperty_lkey (),
 mProperty_mTerminalIndex () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_TerminalSymbolsMapForGrammarAnalysis_2D_ELEMENT::GGS_TerminalSymbolsMapForGrammarAnalysis_2D_ELEMENT (const GGS_TerminalSymbolsMapForGrammarAnalysis_2D_ELEMENT & inSource) :
+GGS_TerminalSymbolsMapForGrammarAnalysis_5F_element::GGS_TerminalSymbolsMapForGrammarAnalysis_5F_element (const GGS_TerminalSymbolsMapForGrammarAnalysis_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mTerminalIndex (inSource.mProperty_mTerminalIndex) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_TerminalSymbolsMapForGrammarAnalysis_2D_ELEMENT & GGS_TerminalSymbolsMapForGrammarAnalysis_2D_ELEMENT::operator = (const GGS_TerminalSymbolsMapForGrammarAnalysis_2D_ELEMENT & inSource) {
+GGS_TerminalSymbolsMapForGrammarAnalysis_5F_element & GGS_TerminalSymbolsMapForGrammarAnalysis_5F_element::operator = (const GGS_TerminalSymbolsMapForGrammarAnalysis_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mTerminalIndex = inSource.mProperty_mTerminalIndex ;
   return *this ;
@@ -8657,11 +8657,11 @@ GGS_TerminalSymbolsMapForGrammarAnalysis_2D_ELEMENT & GGS_TerminalSymbolsMapForG
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_TerminalSymbolsMapForGrammarAnalysis_2D_ELEMENT GGS_TerminalSymbolsMapForGrammarAnalysis_2D_ELEMENT::init_21__21_ (const GGS_LocatedString & in_lkey,
+GGS_TerminalSymbolsMapForGrammarAnalysis_5F_element GGS_TerminalSymbolsMapForGrammarAnalysis_5F_element::init_21__21_ (const GGS_LocatedString & in_lkey,
                                                                                                                        const GGS_U_33__32_ & in_mTerminalIndex,
                                                                                                                        Compiler * inCompiler
                                                                                                                        COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_TerminalSymbolsMapForGrammarAnalysis_2D_ELEMENT result ;
+  GGS_TerminalSymbolsMapForGrammarAnalysis_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mTerminalIndex = in_mTerminalIndex ;
@@ -8670,12 +8670,12 @@ GGS_TerminalSymbolsMapForGrammarAnalysis_2D_ELEMENT GGS_TerminalSymbolsMapForGra
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_TerminalSymbolsMapForGrammarAnalysis_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_TerminalSymbolsMapForGrammarAnalysis_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_TerminalSymbolsMapForGrammarAnalysis_2D_ELEMENT::GGS_TerminalSymbolsMapForGrammarAnalysis_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_TerminalSymbolsMapForGrammarAnalysis_5F_element::GGS_TerminalSymbolsMapForGrammarAnalysis_5F_element (const GGS_LocatedString & inOperand0,
                                                                                                           const GGS_U_33__32_ & inOperand1) :
 mProperty_lkey (inOperand0),
 mProperty_mTerminalIndex (inOperand1) {
@@ -8683,56 +8683,56 @@ mProperty_mTerminalIndex (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_TerminalSymbolsMapForGrammarAnalysis_2D_ELEMENT::isValid (void) const {
+bool GGS_TerminalSymbolsMapForGrammarAnalysis_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mTerminalIndex.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_TerminalSymbolsMapForGrammarAnalysis_2D_ELEMENT::drop (void) {
+void GGS_TerminalSymbolsMapForGrammarAnalysis_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mTerminalIndex.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_TerminalSymbolsMapForGrammarAnalysis_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_TerminalSymbolsMapForGrammarAnalysis_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@TerminalSymbolsMapForGrammarAnalysis-ELEMENT" ;
+    s = "@TerminalSymbolsMapForGrammarAnalysis_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @TerminalSymbolsMapForGrammarAnalysis-ELEMENT?
+//Optional @TerminalSymbolsMapForGrammarAnalysis_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_TerminalSymbolsMapForGrammarAnalysis_2D_ELEMENT_3F_::GGS_TerminalSymbolsMapForGrammarAnalysis_2D_ELEMENT_3F_ (void) :
+GGS_TerminalSymbolsMapForGrammarAnalysis_5F_element_3F_::GGS_TerminalSymbolsMapForGrammarAnalysis_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_TerminalSymbolsMapForGrammarAnalysis_2D_ELEMENT_3F_::GGS_TerminalSymbolsMapForGrammarAnalysis_2D_ELEMENT_3F_ (const GGS_TerminalSymbolsMapForGrammarAnalysis_2D_ELEMENT & inSource) :
+GGS_TerminalSymbolsMapForGrammarAnalysis_5F_element_3F_::GGS_TerminalSymbolsMapForGrammarAnalysis_5F_element_3F_ (const GGS_TerminalSymbolsMapForGrammarAnalysis_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_TerminalSymbolsMapForGrammarAnalysis_2D_ELEMENT_3F_ GGS_TerminalSymbolsMapForGrammarAnalysis_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_TerminalSymbolsMapForGrammarAnalysis_2D_ELEMENT_3F_ result ;
+GGS_TerminalSymbolsMapForGrammarAnalysis_5F_element_3F_ GGS_TerminalSymbolsMapForGrammarAnalysis_5F_element_3F_::init_nil (void) {
+  GGS_TerminalSymbolsMapForGrammarAnalysis_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_TerminalSymbolsMapForGrammarAnalysis_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_TerminalSymbolsMapForGrammarAnalysis_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -8749,20 +8749,20 @@ bool GGS_TerminalSymbolsMapForGrammarAnalysis_2D_ELEMENT_3F_::isValid (void) con
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_TerminalSymbolsMapForGrammarAnalysis_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_TerminalSymbolsMapForGrammarAnalysis_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_TerminalSymbolsMapForGrammarAnalysis_2D_ELEMENT_3F_::drop (void) {
+void GGS_TerminalSymbolsMapForGrammarAnalysis_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_TerminalSymbolsMapForGrammarAnalysis_2D_ELEMENT () ;
+  mValue = GGS_TerminalSymbolsMapForGrammarAnalysis_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_TerminalSymbolsMapForGrammarAnalysis_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_TerminalSymbolsMapForGrammarAnalysis_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -8780,21 +8780,21 @@ GGS_String GGS_TerminalSymbolsMapForGrammarAnalysis_2D_ELEMENT_3F_::getter_descr
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2D_REGULAREXPRESSION::GGS_CommaSeparatedExpressionElement_2D_REGULAREXPRESSION (void) :
+GGS_CommaSeparatedExpressionElement_5F_regularExpression::GGS_CommaSeparatedExpressionElement_5F_regularExpression (void) :
 mProperty_exp (),
 mProperty_endOfExp () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2D_REGULAREXPRESSION::GGS_CommaSeparatedExpressionElement_2D_REGULAREXPRESSION (const GGS_CommaSeparatedExpressionElement_2D_REGULAREXPRESSION & inSource) :
+GGS_CommaSeparatedExpressionElement_5F_regularExpression::GGS_CommaSeparatedExpressionElement_5F_regularExpression (const GGS_CommaSeparatedExpressionElement_5F_regularExpression & inSource) :
 mProperty_exp (inSource.mProperty_exp),
 mProperty_endOfExp (inSource.mProperty_endOfExp) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2D_REGULAREXPRESSION & GGS_CommaSeparatedExpressionElement_2D_REGULAREXPRESSION::operator = (const GGS_CommaSeparatedExpressionElement_2D_REGULAREXPRESSION & inSource) {
+GGS_CommaSeparatedExpressionElement_5F_regularExpression & GGS_CommaSeparatedExpressionElement_5F_regularExpression::operator = (const GGS_CommaSeparatedExpressionElement_5F_regularExpression & inSource) {
   mProperty_exp = inSource.mProperty_exp ;
   mProperty_endOfExp = inSource.mProperty_endOfExp ;
   return *this ;
@@ -8802,11 +8802,11 @@ GGS_CommaSeparatedExpressionElement_2D_REGULAREXPRESSION & GGS_CommaSeparatedExp
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2D_REGULAREXPRESSION GGS_CommaSeparatedExpressionElement_2D_REGULAREXPRESSION::init_21__21_ (const GGS_SemanticExpressionAST & in_exp,
+GGS_CommaSeparatedExpressionElement_5F_regularExpression GGS_CommaSeparatedExpressionElement_5F_regularExpression::init_21__21_ (const GGS_SemanticExpressionAST & in_exp,
                                                                                                                                  const GGS_Location & in_endOfExp,
                                                                                                                                  Compiler * inCompiler
                                                                                                                                  COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_CommaSeparatedExpressionElement_2D_REGULAREXPRESSION result ;
+  GGS_CommaSeparatedExpressionElement_5F_regularExpression result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_exp = in_exp ;
   result.mProperty_endOfExp = in_endOfExp ;
@@ -8815,12 +8815,12 @@ GGS_CommaSeparatedExpressionElement_2D_REGULAREXPRESSION GGS_CommaSeparatedExpre
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_CommaSeparatedExpressionElement_2D_REGULAREXPRESSION::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_CommaSeparatedExpressionElement_5F_regularExpression::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2D_REGULAREXPRESSION::GGS_CommaSeparatedExpressionElement_2D_REGULAREXPRESSION (const GGS_SemanticExpressionAST & inOperand0,
+GGS_CommaSeparatedExpressionElement_5F_regularExpression::GGS_CommaSeparatedExpressionElement_5F_regularExpression (const GGS_SemanticExpressionAST & inOperand0,
                                                                                                                     const GGS_Location & inOperand1) :
 mProperty_exp (inOperand0),
 mProperty_endOfExp (inOperand1) {
@@ -8828,56 +8828,56 @@ mProperty_endOfExp (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_CommaSeparatedExpressionElement_2D_REGULAREXPRESSION::isValid (void) const {
+bool GGS_CommaSeparatedExpressionElement_5F_regularExpression::isValid (void) const {
   return mProperty_exp.isValid () && mProperty_endOfExp.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_CommaSeparatedExpressionElement_2D_REGULAREXPRESSION::drop (void) {
+void GGS_CommaSeparatedExpressionElement_5F_regularExpression::drop (void) {
   mProperty_exp.drop () ;
   mProperty_endOfExp.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_CommaSeparatedExpressionElement_2D_REGULAREXPRESSION::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_CommaSeparatedExpressionElement_5F_regularExpression::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@CommaSeparatedExpressionElement-REGULAREXPRESSION" ;
+    s = "@CommaSeparatedExpressionElement_regularExpression" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @CommaSeparatedExpressionElement-REGULAREXPRESSION?
+//Optional @CommaSeparatedExpressionElement_regularExpression?
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2D_REGULAREXPRESSION_3F_::GGS_CommaSeparatedExpressionElement_2D_REGULAREXPRESSION_3F_ (void) :
+GGS_CommaSeparatedExpressionElement_5F_regularExpression_3F_::GGS_CommaSeparatedExpressionElement_5F_regularExpression_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2D_REGULAREXPRESSION_3F_::GGS_CommaSeparatedExpressionElement_2D_REGULAREXPRESSION_3F_ (const GGS_CommaSeparatedExpressionElement_2D_REGULAREXPRESSION & inSource) :
+GGS_CommaSeparatedExpressionElement_5F_regularExpression_3F_::GGS_CommaSeparatedExpressionElement_5F_regularExpression_3F_ (const GGS_CommaSeparatedExpressionElement_5F_regularExpression & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2D_REGULAREXPRESSION_3F_ GGS_CommaSeparatedExpressionElement_2D_REGULAREXPRESSION_3F_::init_nil (void) {
-  GGS_CommaSeparatedExpressionElement_2D_REGULAREXPRESSION_3F_ result ;
+GGS_CommaSeparatedExpressionElement_5F_regularExpression_3F_ GGS_CommaSeparatedExpressionElement_5F_regularExpression_3F_::init_nil (void) {
+  GGS_CommaSeparatedExpressionElement_5F_regularExpression_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_CommaSeparatedExpressionElement_2D_REGULAREXPRESSION_3F_::isValid (void) const {
+bool GGS_CommaSeparatedExpressionElement_5F_regularExpression_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -8894,20 +8894,20 @@ bool GGS_CommaSeparatedExpressionElement_2D_REGULAREXPRESSION_3F_::isValid (void
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_CommaSeparatedExpressionElement_2D_REGULAREXPRESSION_3F_::isValuated (void) const {
+bool GGS_CommaSeparatedExpressionElement_5F_regularExpression_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_CommaSeparatedExpressionElement_2D_REGULAREXPRESSION_3F_::drop (void) {
+void GGS_CommaSeparatedExpressionElement_5F_regularExpression_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_CommaSeparatedExpressionElement_2D_REGULAREXPRESSION () ;
+  mValue = GGS_CommaSeparatedExpressionElement_5F_regularExpression () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_CommaSeparatedExpressionElement_2D_REGULAREXPRESSION_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_CommaSeparatedExpressionElement_5F_regularExpression_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -8925,7 +8925,7 @@ GGS_String GGS_CommaSeparatedExpressionElement_2D_REGULAREXPRESSION_3F_::getter_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2D_LETVAREXPCLASSCAST::GGS_CommaSeparatedExpressionElement_2D_LETVAREXPCLASSCAST (void) :
+GGS_CommaSeparatedExpressionElement_5F_letVarExpClassCast::GGS_CommaSeparatedExpressionElement_5F_letVarExpClassCast (void) :
 mProperty_varName (),
 mProperty_isConstant (),
 mProperty_exp (),
@@ -8935,7 +8935,7 @@ mProperty_typeName () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2D_LETVAREXPCLASSCAST::GGS_CommaSeparatedExpressionElement_2D_LETVAREXPCLASSCAST (const GGS_CommaSeparatedExpressionElement_2D_LETVAREXPCLASSCAST & inSource) :
+GGS_CommaSeparatedExpressionElement_5F_letVarExpClassCast::GGS_CommaSeparatedExpressionElement_5F_letVarExpClassCast (const GGS_CommaSeparatedExpressionElement_5F_letVarExpClassCast & inSource) :
 mProperty_varName (inSource.mProperty_varName),
 mProperty_isConstant (inSource.mProperty_isConstant),
 mProperty_exp (inSource.mProperty_exp),
@@ -8945,7 +8945,7 @@ mProperty_typeName (inSource.mProperty_typeName) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2D_LETVAREXPCLASSCAST & GGS_CommaSeparatedExpressionElement_2D_LETVAREXPCLASSCAST::operator = (const GGS_CommaSeparatedExpressionElement_2D_LETVAREXPCLASSCAST & inSource) {
+GGS_CommaSeparatedExpressionElement_5F_letVarExpClassCast & GGS_CommaSeparatedExpressionElement_5F_letVarExpClassCast::operator = (const GGS_CommaSeparatedExpressionElement_5F_letVarExpClassCast & inSource) {
   mProperty_varName = inSource.mProperty_varName ;
   mProperty_isConstant = inSource.mProperty_isConstant ;
   mProperty_exp = inSource.mProperty_exp ;
@@ -8956,14 +8956,14 @@ GGS_CommaSeparatedExpressionElement_2D_LETVAREXPCLASSCAST & GGS_CommaSeparatedEx
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2D_LETVAREXPCLASSCAST GGS_CommaSeparatedExpressionElement_2D_LETVAREXPCLASSCAST::init_21__21__21__21__21_ (const GGS_LocatedString & in_varName,
+GGS_CommaSeparatedExpressionElement_5F_letVarExpClassCast GGS_CommaSeparatedExpressionElement_5F_letVarExpClassCast::init_21__21__21__21__21_ (const GGS_LocatedString & in_varName,
                                                                                                                                                const GGS_Bool & in_isConstant,
                                                                                                                                                const GGS_SemanticExpressionAST & in_exp,
                                                                                                                                                const GGS_Location & in_endOfExp,
                                                                                                                                                const GGS_LocatedString & in_typeName,
                                                                                                                                                Compiler * inCompiler
                                                                                                                                                COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_CommaSeparatedExpressionElement_2D_LETVAREXPCLASSCAST result ;
+  GGS_CommaSeparatedExpressionElement_5F_letVarExpClassCast result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_varName = in_varName ;
   result.mProperty_isConstant = in_isConstant ;
@@ -8975,12 +8975,12 @@ GGS_CommaSeparatedExpressionElement_2D_LETVAREXPCLASSCAST GGS_CommaSeparatedExpr
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_CommaSeparatedExpressionElement_2D_LETVAREXPCLASSCAST::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_CommaSeparatedExpressionElement_5F_letVarExpClassCast::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2D_LETVAREXPCLASSCAST::GGS_CommaSeparatedExpressionElement_2D_LETVAREXPCLASSCAST (const GGS_LocatedString & inOperand0,
+GGS_CommaSeparatedExpressionElement_5F_letVarExpClassCast::GGS_CommaSeparatedExpressionElement_5F_letVarExpClassCast (const GGS_LocatedString & inOperand0,
                                                                                                                       const GGS_Bool & inOperand1,
                                                                                                                       const GGS_SemanticExpressionAST & inOperand2,
                                                                                                                       const GGS_Location & inOperand3,
@@ -8994,13 +8994,13 @@ mProperty_typeName (inOperand4) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_CommaSeparatedExpressionElement_2D_LETVAREXPCLASSCAST::isValid (void) const {
+bool GGS_CommaSeparatedExpressionElement_5F_letVarExpClassCast::isValid (void) const {
   return mProperty_varName.isValid () && mProperty_isConstant.isValid () && mProperty_exp.isValid () && mProperty_endOfExp.isValid () && mProperty_typeName.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_CommaSeparatedExpressionElement_2D_LETVAREXPCLASSCAST::drop (void) {
+void GGS_CommaSeparatedExpressionElement_5F_letVarExpClassCast::drop (void) {
   mProperty_varName.drop () ;
   mProperty_isConstant.drop () ;
   mProperty_exp.drop () ;
@@ -9010,43 +9010,43 @@ void GGS_CommaSeparatedExpressionElement_2D_LETVAREXPCLASSCAST::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_CommaSeparatedExpressionElement_2D_LETVAREXPCLASSCAST::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_CommaSeparatedExpressionElement_5F_letVarExpClassCast::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@CommaSeparatedExpressionElement-LETVAREXPCLASSCAST" ;
+    s = "@CommaSeparatedExpressionElement_letVarExpClassCast" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @CommaSeparatedExpressionElement-LETVAREXPCLASSCAST?
+//Optional @CommaSeparatedExpressionElement_letVarExpClassCast?
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2D_LETVAREXPCLASSCAST_3F_::GGS_CommaSeparatedExpressionElement_2D_LETVAREXPCLASSCAST_3F_ (void) :
+GGS_CommaSeparatedExpressionElement_5F_letVarExpClassCast_3F_::GGS_CommaSeparatedExpressionElement_5F_letVarExpClassCast_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2D_LETVAREXPCLASSCAST_3F_::GGS_CommaSeparatedExpressionElement_2D_LETVAREXPCLASSCAST_3F_ (const GGS_CommaSeparatedExpressionElement_2D_LETVAREXPCLASSCAST & inSource) :
+GGS_CommaSeparatedExpressionElement_5F_letVarExpClassCast_3F_::GGS_CommaSeparatedExpressionElement_5F_letVarExpClassCast_3F_ (const GGS_CommaSeparatedExpressionElement_5F_letVarExpClassCast & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2D_LETVAREXPCLASSCAST_3F_ GGS_CommaSeparatedExpressionElement_2D_LETVAREXPCLASSCAST_3F_::init_nil (void) {
-  GGS_CommaSeparatedExpressionElement_2D_LETVAREXPCLASSCAST_3F_ result ;
+GGS_CommaSeparatedExpressionElement_5F_letVarExpClassCast_3F_ GGS_CommaSeparatedExpressionElement_5F_letVarExpClassCast_3F_::init_nil (void) {
+  GGS_CommaSeparatedExpressionElement_5F_letVarExpClassCast_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_CommaSeparatedExpressionElement_2D_LETVAREXPCLASSCAST_3F_::isValid (void) const {
+bool GGS_CommaSeparatedExpressionElement_5F_letVarExpClassCast_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -9063,20 +9063,20 @@ bool GGS_CommaSeparatedExpressionElement_2D_LETVAREXPCLASSCAST_3F_::isValid (voi
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_CommaSeparatedExpressionElement_2D_LETVAREXPCLASSCAST_3F_::isValuated (void) const {
+bool GGS_CommaSeparatedExpressionElement_5F_letVarExpClassCast_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_CommaSeparatedExpressionElement_2D_LETVAREXPCLASSCAST_3F_::drop (void) {
+void GGS_CommaSeparatedExpressionElement_5F_letVarExpClassCast_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_CommaSeparatedExpressionElement_2D_LETVAREXPCLASSCAST () ;
+  mValue = GGS_CommaSeparatedExpressionElement_5F_letVarExpClassCast () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_CommaSeparatedExpressionElement_2D_LETVAREXPCLASSCAST_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_CommaSeparatedExpressionElement_5F_letVarExpClassCast_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -9094,7 +9094,7 @@ GGS_String GGS_CommaSeparatedExpressionElement_2D_LETVAREXPCLASSCAST_3F_::getter
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2D_LETVAREXPENUMCAST::GGS_CommaSeparatedExpressionElement_2D_LETVAREXPENUMCAST (void) :
+GGS_CommaSeparatedExpressionElement_5F_letVarExpEnumCast::GGS_CommaSeparatedExpressionElement_5F_letVarExpEnumCast (void) :
 mProperty_varName (),
 mProperty_isConstant (),
 mProperty_expression (),
@@ -9104,7 +9104,7 @@ mProperty_enumConstantName () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2D_LETVAREXPENUMCAST::GGS_CommaSeparatedExpressionElement_2D_LETVAREXPENUMCAST (const GGS_CommaSeparatedExpressionElement_2D_LETVAREXPENUMCAST & inSource) :
+GGS_CommaSeparatedExpressionElement_5F_letVarExpEnumCast::GGS_CommaSeparatedExpressionElement_5F_letVarExpEnumCast (const GGS_CommaSeparatedExpressionElement_5F_letVarExpEnumCast & inSource) :
 mProperty_varName (inSource.mProperty_varName),
 mProperty_isConstant (inSource.mProperty_isConstant),
 mProperty_expression (inSource.mProperty_expression),
@@ -9114,7 +9114,7 @@ mProperty_enumConstantName (inSource.mProperty_enumConstantName) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2D_LETVAREXPENUMCAST & GGS_CommaSeparatedExpressionElement_2D_LETVAREXPENUMCAST::operator = (const GGS_CommaSeparatedExpressionElement_2D_LETVAREXPENUMCAST & inSource) {
+GGS_CommaSeparatedExpressionElement_5F_letVarExpEnumCast & GGS_CommaSeparatedExpressionElement_5F_letVarExpEnumCast::operator = (const GGS_CommaSeparatedExpressionElement_5F_letVarExpEnumCast & inSource) {
   mProperty_varName = inSource.mProperty_varName ;
   mProperty_isConstant = inSource.mProperty_isConstant ;
   mProperty_expression = inSource.mProperty_expression ;
@@ -9125,14 +9125,14 @@ GGS_CommaSeparatedExpressionElement_2D_LETVAREXPENUMCAST & GGS_CommaSeparatedExp
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2D_LETVAREXPENUMCAST GGS_CommaSeparatedExpressionElement_2D_LETVAREXPENUMCAST::init_21__21__21__21__21_ (const GGS_LocatedString & in_varName,
+GGS_CommaSeparatedExpressionElement_5F_letVarExpEnumCast GGS_CommaSeparatedExpressionElement_5F_letVarExpEnumCast::init_21__21__21__21__21_ (const GGS_LocatedString & in_varName,
                                                                                                                                              const GGS_Bool & in_isConstant,
                                                                                                                                              const GGS_SemanticExpressionAST & in_expression,
                                                                                                                                              const GGS_Location & in_endOfExpression,
                                                                                                                                              const GGS_LocatedString & in_enumConstantName,
                                                                                                                                              Compiler * inCompiler
                                                                                                                                              COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_CommaSeparatedExpressionElement_2D_LETVAREXPENUMCAST result ;
+  GGS_CommaSeparatedExpressionElement_5F_letVarExpEnumCast result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_varName = in_varName ;
   result.mProperty_isConstant = in_isConstant ;
@@ -9144,12 +9144,12 @@ GGS_CommaSeparatedExpressionElement_2D_LETVAREXPENUMCAST GGS_CommaSeparatedExpre
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_CommaSeparatedExpressionElement_2D_LETVAREXPENUMCAST::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_CommaSeparatedExpressionElement_5F_letVarExpEnumCast::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2D_LETVAREXPENUMCAST::GGS_CommaSeparatedExpressionElement_2D_LETVAREXPENUMCAST (const GGS_LocatedString & inOperand0,
+GGS_CommaSeparatedExpressionElement_5F_letVarExpEnumCast::GGS_CommaSeparatedExpressionElement_5F_letVarExpEnumCast (const GGS_LocatedString & inOperand0,
                                                                                                                     const GGS_Bool & inOperand1,
                                                                                                                     const GGS_SemanticExpressionAST & inOperand2,
                                                                                                                     const GGS_Location & inOperand3,
@@ -9163,13 +9163,13 @@ mProperty_enumConstantName (inOperand4) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_CommaSeparatedExpressionElement_2D_LETVAREXPENUMCAST::isValid (void) const {
+bool GGS_CommaSeparatedExpressionElement_5F_letVarExpEnumCast::isValid (void) const {
   return mProperty_varName.isValid () && mProperty_isConstant.isValid () && mProperty_expression.isValid () && mProperty_endOfExpression.isValid () && mProperty_enumConstantName.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_CommaSeparatedExpressionElement_2D_LETVAREXPENUMCAST::drop (void) {
+void GGS_CommaSeparatedExpressionElement_5F_letVarExpEnumCast::drop (void) {
   mProperty_varName.drop () ;
   mProperty_isConstant.drop () ;
   mProperty_expression.drop () ;
@@ -9179,43 +9179,43 @@ void GGS_CommaSeparatedExpressionElement_2D_LETVAREXPENUMCAST::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_CommaSeparatedExpressionElement_2D_LETVAREXPENUMCAST::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_CommaSeparatedExpressionElement_5F_letVarExpEnumCast::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@CommaSeparatedExpressionElement-LETVAREXPENUMCAST" ;
+    s = "@CommaSeparatedExpressionElement_letVarExpEnumCast" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @CommaSeparatedExpressionElement-LETVAREXPENUMCAST?
+//Optional @CommaSeparatedExpressionElement_letVarExpEnumCast?
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2D_LETVAREXPENUMCAST_3F_::GGS_CommaSeparatedExpressionElement_2D_LETVAREXPENUMCAST_3F_ (void) :
+GGS_CommaSeparatedExpressionElement_5F_letVarExpEnumCast_3F_::GGS_CommaSeparatedExpressionElement_5F_letVarExpEnumCast_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2D_LETVAREXPENUMCAST_3F_::GGS_CommaSeparatedExpressionElement_2D_LETVAREXPENUMCAST_3F_ (const GGS_CommaSeparatedExpressionElement_2D_LETVAREXPENUMCAST & inSource) :
+GGS_CommaSeparatedExpressionElement_5F_letVarExpEnumCast_3F_::GGS_CommaSeparatedExpressionElement_5F_letVarExpEnumCast_3F_ (const GGS_CommaSeparatedExpressionElement_5F_letVarExpEnumCast & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2D_LETVAREXPENUMCAST_3F_ GGS_CommaSeparatedExpressionElement_2D_LETVAREXPENUMCAST_3F_::init_nil (void) {
-  GGS_CommaSeparatedExpressionElement_2D_LETVAREXPENUMCAST_3F_ result ;
+GGS_CommaSeparatedExpressionElement_5F_letVarExpEnumCast_3F_ GGS_CommaSeparatedExpressionElement_5F_letVarExpEnumCast_3F_::init_nil (void) {
+  GGS_CommaSeparatedExpressionElement_5F_letVarExpEnumCast_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_CommaSeparatedExpressionElement_2D_LETVAREXPENUMCAST_3F_::isValid (void) const {
+bool GGS_CommaSeparatedExpressionElement_5F_letVarExpEnumCast_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -9232,20 +9232,20 @@ bool GGS_CommaSeparatedExpressionElement_2D_LETVAREXPENUMCAST_3F_::isValid (void
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_CommaSeparatedExpressionElement_2D_LETVAREXPENUMCAST_3F_::isValuated (void) const {
+bool GGS_CommaSeparatedExpressionElement_5F_letVarExpEnumCast_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_CommaSeparatedExpressionElement_2D_LETVAREXPENUMCAST_3F_::drop (void) {
+void GGS_CommaSeparatedExpressionElement_5F_letVarExpEnumCast_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_CommaSeparatedExpressionElement_2D_LETVAREXPENUMCAST () ;
+  mValue = GGS_CommaSeparatedExpressionElement_5F_letVarExpEnumCast () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_CommaSeparatedExpressionElement_2D_LETVAREXPENUMCAST_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_CommaSeparatedExpressionElement_5F_letVarExpEnumCast_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -9263,29 +9263,29 @@ GGS_String GGS_CommaSeparatedExpressionElement_2D_LETVAREXPENUMCAST_3F_::getter_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2D_REGULAR::GGS_CommaSeparatedExpressionElementForGeneration_2D_REGULAR (void) :
+GGS_CommaSeparatedExpressionElementForGeneration_5F_regular::GGS_CommaSeparatedExpressionElementForGeneration_5F_regular (void) :
 mProperty_exp () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2D_REGULAR::GGS_CommaSeparatedExpressionElementForGeneration_2D_REGULAR (const GGS_CommaSeparatedExpressionElementForGeneration_2D_REGULAR & inSource) :
+GGS_CommaSeparatedExpressionElementForGeneration_5F_regular::GGS_CommaSeparatedExpressionElementForGeneration_5F_regular (const GGS_CommaSeparatedExpressionElementForGeneration_5F_regular & inSource) :
 mProperty_exp (inSource.mProperty_exp) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2D_REGULAR & GGS_CommaSeparatedExpressionElementForGeneration_2D_REGULAR::operator = (const GGS_CommaSeparatedExpressionElementForGeneration_2D_REGULAR & inSource) {
+GGS_CommaSeparatedExpressionElementForGeneration_5F_regular & GGS_CommaSeparatedExpressionElementForGeneration_5F_regular::operator = (const GGS_CommaSeparatedExpressionElementForGeneration_5F_regular & inSource) {
   mProperty_exp = inSource.mProperty_exp ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2D_REGULAR GGS_CommaSeparatedExpressionElementForGeneration_2D_REGULAR::init_21_ (const GGS_SemanticExpressionForGeneration & in_exp,
+GGS_CommaSeparatedExpressionElementForGeneration_5F_regular GGS_CommaSeparatedExpressionElementForGeneration_5F_regular::init_21_ (const GGS_SemanticExpressionForGeneration & in_exp,
                                                                                                                                    Compiler * inCompiler
                                                                                                                                    COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_CommaSeparatedExpressionElementForGeneration_2D_REGULAR result ;
+  GGS_CommaSeparatedExpressionElementForGeneration_5F_regular result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_exp = in_exp ;
   return result ;
@@ -9293,66 +9293,66 @@ GGS_CommaSeparatedExpressionElementForGeneration_2D_REGULAR GGS_CommaSeparatedEx
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_CommaSeparatedExpressionElementForGeneration_2D_REGULAR::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_CommaSeparatedExpressionElementForGeneration_5F_regular::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2D_REGULAR::GGS_CommaSeparatedExpressionElementForGeneration_2D_REGULAR (const GGS_SemanticExpressionForGeneration & inOperand0) :
+GGS_CommaSeparatedExpressionElementForGeneration_5F_regular::GGS_CommaSeparatedExpressionElementForGeneration_5F_regular (const GGS_SemanticExpressionForGeneration & inOperand0) :
 mProperty_exp (inOperand0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_CommaSeparatedExpressionElementForGeneration_2D_REGULAR::isValid (void) const {
+bool GGS_CommaSeparatedExpressionElementForGeneration_5F_regular::isValid (void) const {
   return mProperty_exp.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_CommaSeparatedExpressionElementForGeneration_2D_REGULAR::drop (void) {
+void GGS_CommaSeparatedExpressionElementForGeneration_5F_regular::drop (void) {
   mProperty_exp.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_CommaSeparatedExpressionElementForGeneration_2D_REGULAR::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_CommaSeparatedExpressionElementForGeneration_5F_regular::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@CommaSeparatedExpressionElementForGeneration-REGULAR" ;
+    s = "@CommaSeparatedExpressionElementForGeneration_regular" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @CommaSeparatedExpressionElementForGeneration-REGULAR?
+//Optional @CommaSeparatedExpressionElementForGeneration_regular?
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2D_REGULAR_3F_::GGS_CommaSeparatedExpressionElementForGeneration_2D_REGULAR_3F_ (void) :
+GGS_CommaSeparatedExpressionElementForGeneration_5F_regular_3F_::GGS_CommaSeparatedExpressionElementForGeneration_5F_regular_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2D_REGULAR_3F_::GGS_CommaSeparatedExpressionElementForGeneration_2D_REGULAR_3F_ (const GGS_CommaSeparatedExpressionElementForGeneration_2D_REGULAR & inSource) :
+GGS_CommaSeparatedExpressionElementForGeneration_5F_regular_3F_::GGS_CommaSeparatedExpressionElementForGeneration_5F_regular_3F_ (const GGS_CommaSeparatedExpressionElementForGeneration_5F_regular & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2D_REGULAR_3F_ GGS_CommaSeparatedExpressionElementForGeneration_2D_REGULAR_3F_::init_nil (void) {
-  GGS_CommaSeparatedExpressionElementForGeneration_2D_REGULAR_3F_ result ;
+GGS_CommaSeparatedExpressionElementForGeneration_5F_regular_3F_ GGS_CommaSeparatedExpressionElementForGeneration_5F_regular_3F_::init_nil (void) {
+  GGS_CommaSeparatedExpressionElementForGeneration_5F_regular_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_CommaSeparatedExpressionElementForGeneration_2D_REGULAR_3F_::isValid (void) const {
+bool GGS_CommaSeparatedExpressionElementForGeneration_5F_regular_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -9369,20 +9369,20 @@ bool GGS_CommaSeparatedExpressionElementForGeneration_2D_REGULAR_3F_::isValid (v
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_CommaSeparatedExpressionElementForGeneration_2D_REGULAR_3F_::isValuated (void) const {
+bool GGS_CommaSeparatedExpressionElementForGeneration_5F_regular_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_CommaSeparatedExpressionElementForGeneration_2D_REGULAR_3F_::drop (void) {
+void GGS_CommaSeparatedExpressionElementForGeneration_5F_regular_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_CommaSeparatedExpressionElementForGeneration_2D_REGULAR () ;
+  mValue = GGS_CommaSeparatedExpressionElementForGeneration_5F_regular () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_CommaSeparatedExpressionElementForGeneration_2D_REGULAR_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_CommaSeparatedExpressionElementForGeneration_5F_regular_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -9400,7 +9400,7 @@ GGS_String GGS_CommaSeparatedExpressionElementForGeneration_2D_REGULAR_3F_::gett
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPCLASSCAST::GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPCLASSCAST (void) :
+GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpClassCast::GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpClassCast (void) :
 mProperty_targetVarCppName (),
 mProperty_exp (),
 mProperty_targetType (),
@@ -9409,7 +9409,7 @@ mProperty_testType () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPCLASSCAST::GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPCLASSCAST (const GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPCLASSCAST & inSource) :
+GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpClassCast::GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpClassCast (const GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpClassCast & inSource) :
 mProperty_targetVarCppName (inSource.mProperty_targetVarCppName),
 mProperty_exp (inSource.mProperty_exp),
 mProperty_targetType (inSource.mProperty_targetType),
@@ -9418,7 +9418,7 @@ mProperty_testType (inSource.mProperty_testType) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPCLASSCAST & GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPCLASSCAST::operator = (const GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPCLASSCAST & inSource) {
+GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpClassCast & GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpClassCast::operator = (const GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpClassCast & inSource) {
   mProperty_targetVarCppName = inSource.mProperty_targetVarCppName ;
   mProperty_exp = inSource.mProperty_exp ;
   mProperty_targetType = inSource.mProperty_targetType ;
@@ -9428,13 +9428,13 @@ GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPCLASSCAST & GGS_Com
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPCLASSCAST GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPCLASSCAST::init_21__21__21__21_ (const GGS_String & in_targetVarCppName,
+GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpClassCast GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpClassCast::init_21__21__21__21_ (const GGS_String & in_targetVarCppName,
                                                                                                                                                                      const GGS_SemanticExpressionForGeneration & in_exp,
                                                                                                                                                                      const GGS_UnifiedTypeMapEntry & in_targetType,
                                                                                                                                                                      const GGS_UnifiedTypeMapEntry & in_testType,
                                                                                                                                                                      Compiler * inCompiler
                                                                                                                                                                      COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPCLASSCAST result ;
+  GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpClassCast result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_targetVarCppName = in_targetVarCppName ;
   result.mProperty_exp = in_exp ;
@@ -9445,12 +9445,12 @@ GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPCLASSCAST GGS_Comma
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPCLASSCAST::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpClassCast::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPCLASSCAST::GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPCLASSCAST (const GGS_String & inOperand0,
+GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpClassCast::GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpClassCast (const GGS_String & inOperand0,
                                                                                                                                                 const GGS_SemanticExpressionForGeneration & inOperand1,
                                                                                                                                                 const GGS_UnifiedTypeMapEntry & inOperand2,
                                                                                                                                                 const GGS_UnifiedTypeMapEntry & inOperand3) :
@@ -9462,13 +9462,13 @@ mProperty_testType (inOperand3) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPCLASSCAST::isValid (void) const {
+bool GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpClassCast::isValid (void) const {
   return mProperty_targetVarCppName.isValid () && mProperty_exp.isValid () && mProperty_targetType.isValid () && mProperty_testType.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPCLASSCAST::drop (void) {
+void GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpClassCast::drop (void) {
   mProperty_targetVarCppName.drop () ;
   mProperty_exp.drop () ;
   mProperty_targetType.drop () ;
@@ -9477,43 +9477,43 @@ void GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPCLASSCAST::dro
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPCLASSCAST::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpClassCast::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@CommaSeparatedExpressionElementForGeneration-LETVAREXPCLASSCAST" ;
+    s = "@CommaSeparatedExpressionElementForGeneration_letVarExpClassCast" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @CommaSeparatedExpressionElementForGeneration-LETVAREXPCLASSCAST?
+//Optional @CommaSeparatedExpressionElementForGeneration_letVarExpClassCast?
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPCLASSCAST_3F_::GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPCLASSCAST_3F_ (void) :
+GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpClassCast_3F_::GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpClassCast_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPCLASSCAST_3F_::GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPCLASSCAST_3F_ (const GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPCLASSCAST & inSource) :
+GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpClassCast_3F_::GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpClassCast_3F_ (const GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpClassCast & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPCLASSCAST_3F_ GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPCLASSCAST_3F_::init_nil (void) {
-  GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPCLASSCAST_3F_ result ;
+GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpClassCast_3F_ GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpClassCast_3F_::init_nil (void) {
+  GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpClassCast_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPCLASSCAST_3F_::isValid (void) const {
+bool GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpClassCast_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -9530,20 +9530,20 @@ bool GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPCLASSCAST_3F_:
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPCLASSCAST_3F_::isValuated (void) const {
+bool GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpClassCast_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPCLASSCAST_3F_::drop (void) {
+void GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpClassCast_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPCLASSCAST () ;
+  mValue = GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpClassCast () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPCLASSCAST_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpClassCast_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -9561,7 +9561,7 @@ GGS_String GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPCLASSCAS
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2D_OPTIONALEXP::GGS_CommaSeparatedExpressionElementForGeneration_2D_OPTIONALEXP (void) :
+GGS_CommaSeparatedExpressionElementForGeneration_5F_optionalExp::GGS_CommaSeparatedExpressionElementForGeneration_5F_optionalExp (void) :
 mProperty_targetVarCppName (),
 mProperty_isConstant (),
 mProperty_exp (),
@@ -9570,7 +9570,7 @@ mProperty_targetType () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2D_OPTIONALEXP::GGS_CommaSeparatedExpressionElementForGeneration_2D_OPTIONALEXP (const GGS_CommaSeparatedExpressionElementForGeneration_2D_OPTIONALEXP & inSource) :
+GGS_CommaSeparatedExpressionElementForGeneration_5F_optionalExp::GGS_CommaSeparatedExpressionElementForGeneration_5F_optionalExp (const GGS_CommaSeparatedExpressionElementForGeneration_5F_optionalExp & inSource) :
 mProperty_targetVarCppName (inSource.mProperty_targetVarCppName),
 mProperty_isConstant (inSource.mProperty_isConstant),
 mProperty_exp (inSource.mProperty_exp),
@@ -9579,7 +9579,7 @@ mProperty_targetType (inSource.mProperty_targetType) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2D_OPTIONALEXP & GGS_CommaSeparatedExpressionElementForGeneration_2D_OPTIONALEXP::operator = (const GGS_CommaSeparatedExpressionElementForGeneration_2D_OPTIONALEXP & inSource) {
+GGS_CommaSeparatedExpressionElementForGeneration_5F_optionalExp & GGS_CommaSeparatedExpressionElementForGeneration_5F_optionalExp::operator = (const GGS_CommaSeparatedExpressionElementForGeneration_5F_optionalExp & inSource) {
   mProperty_targetVarCppName = inSource.mProperty_targetVarCppName ;
   mProperty_isConstant = inSource.mProperty_isConstant ;
   mProperty_exp = inSource.mProperty_exp ;
@@ -9589,13 +9589,13 @@ GGS_CommaSeparatedExpressionElementForGeneration_2D_OPTIONALEXP & GGS_CommaSepar
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2D_OPTIONALEXP GGS_CommaSeparatedExpressionElementForGeneration_2D_OPTIONALEXP::init_21__21__21__21_ (const GGS_String & in_targetVarCppName,
+GGS_CommaSeparatedExpressionElementForGeneration_5F_optionalExp GGS_CommaSeparatedExpressionElementForGeneration_5F_optionalExp::init_21__21__21__21_ (const GGS_String & in_targetVarCppName,
                                                                                                                                                        const GGS_Bool & in_isConstant,
                                                                                                                                                        const GGS_SemanticExpressionForGeneration & in_exp,
                                                                                                                                                        const GGS_UnifiedTypeMapEntry & in_targetType,
                                                                                                                                                        Compiler * inCompiler
                                                                                                                                                        COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_CommaSeparatedExpressionElementForGeneration_2D_OPTIONALEXP result ;
+  GGS_CommaSeparatedExpressionElementForGeneration_5F_optionalExp result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_targetVarCppName = in_targetVarCppName ;
   result.mProperty_isConstant = in_isConstant ;
@@ -9606,12 +9606,12 @@ GGS_CommaSeparatedExpressionElementForGeneration_2D_OPTIONALEXP GGS_CommaSeparat
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_CommaSeparatedExpressionElementForGeneration_2D_OPTIONALEXP::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_CommaSeparatedExpressionElementForGeneration_5F_optionalExp::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2D_OPTIONALEXP::GGS_CommaSeparatedExpressionElementForGeneration_2D_OPTIONALEXP (const GGS_String & inOperand0,
+GGS_CommaSeparatedExpressionElementForGeneration_5F_optionalExp::GGS_CommaSeparatedExpressionElementForGeneration_5F_optionalExp (const GGS_String & inOperand0,
                                                                                                                                   const GGS_Bool & inOperand1,
                                                                                                                                   const GGS_SemanticExpressionForGeneration & inOperand2,
                                                                                                                                   const GGS_UnifiedTypeMapEntry & inOperand3) :
@@ -9623,13 +9623,13 @@ mProperty_targetType (inOperand3) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_CommaSeparatedExpressionElementForGeneration_2D_OPTIONALEXP::isValid (void) const {
+bool GGS_CommaSeparatedExpressionElementForGeneration_5F_optionalExp::isValid (void) const {
   return mProperty_targetVarCppName.isValid () && mProperty_isConstant.isValid () && mProperty_exp.isValid () && mProperty_targetType.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_CommaSeparatedExpressionElementForGeneration_2D_OPTIONALEXP::drop (void) {
+void GGS_CommaSeparatedExpressionElementForGeneration_5F_optionalExp::drop (void) {
   mProperty_targetVarCppName.drop () ;
   mProperty_isConstant.drop () ;
   mProperty_exp.drop () ;
@@ -9638,43 +9638,43 @@ void GGS_CommaSeparatedExpressionElementForGeneration_2D_OPTIONALEXP::drop (void
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_CommaSeparatedExpressionElementForGeneration_2D_OPTIONALEXP::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_CommaSeparatedExpressionElementForGeneration_5F_optionalExp::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@CommaSeparatedExpressionElementForGeneration-OPTIONALEXP" ;
+    s = "@CommaSeparatedExpressionElementForGeneration_optionalExp" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @CommaSeparatedExpressionElementForGeneration-OPTIONALEXP?
+//Optional @CommaSeparatedExpressionElementForGeneration_optionalExp?
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2D_OPTIONALEXP_3F_::GGS_CommaSeparatedExpressionElementForGeneration_2D_OPTIONALEXP_3F_ (void) :
+GGS_CommaSeparatedExpressionElementForGeneration_5F_optionalExp_3F_::GGS_CommaSeparatedExpressionElementForGeneration_5F_optionalExp_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2D_OPTIONALEXP_3F_::GGS_CommaSeparatedExpressionElementForGeneration_2D_OPTIONALEXP_3F_ (const GGS_CommaSeparatedExpressionElementForGeneration_2D_OPTIONALEXP & inSource) :
+GGS_CommaSeparatedExpressionElementForGeneration_5F_optionalExp_3F_::GGS_CommaSeparatedExpressionElementForGeneration_5F_optionalExp_3F_ (const GGS_CommaSeparatedExpressionElementForGeneration_5F_optionalExp & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2D_OPTIONALEXP_3F_ GGS_CommaSeparatedExpressionElementForGeneration_2D_OPTIONALEXP_3F_::init_nil (void) {
-  GGS_CommaSeparatedExpressionElementForGeneration_2D_OPTIONALEXP_3F_ result ;
+GGS_CommaSeparatedExpressionElementForGeneration_5F_optionalExp_3F_ GGS_CommaSeparatedExpressionElementForGeneration_5F_optionalExp_3F_::init_nil (void) {
+  GGS_CommaSeparatedExpressionElementForGeneration_5F_optionalExp_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_CommaSeparatedExpressionElementForGeneration_2D_OPTIONALEXP_3F_::isValid (void) const {
+bool GGS_CommaSeparatedExpressionElementForGeneration_5F_optionalExp_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -9691,20 +9691,20 @@ bool GGS_CommaSeparatedExpressionElementForGeneration_2D_OPTIONALEXP_3F_::isVali
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_CommaSeparatedExpressionElementForGeneration_2D_OPTIONALEXP_3F_::isValuated (void) const {
+bool GGS_CommaSeparatedExpressionElementForGeneration_5F_optionalExp_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_CommaSeparatedExpressionElementForGeneration_2D_OPTIONALEXP_3F_::drop (void) {
+void GGS_CommaSeparatedExpressionElementForGeneration_5F_optionalExp_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_CommaSeparatedExpressionElementForGeneration_2D_OPTIONALEXP () ;
+  mValue = GGS_CommaSeparatedExpressionElementForGeneration_5F_optionalExp () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_CommaSeparatedExpressionElementForGeneration_2D_OPTIONALEXP_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_CommaSeparatedExpressionElementForGeneration_5F_optionalExp_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -9722,7 +9722,7 @@ GGS_String GGS_CommaSeparatedExpressionElementForGeneration_2D_OPTIONALEXP_3F_::
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPENUMCAST::GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPENUMCAST (void) :
+GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpEnumCast::GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpEnumCast (void) :
 mProperty_unwrappedTargetVariableCppName (),
 mProperty_isConstant (),
 mProperty_wrappedTargetVariableCppName (),
@@ -9734,7 +9734,7 @@ mProperty_enumConstantName () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPENUMCAST::GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPENUMCAST (const GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPENUMCAST & inSource) :
+GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpEnumCast::GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpEnumCast (const GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpEnumCast & inSource) :
 mProperty_unwrappedTargetVariableCppName (inSource.mProperty_unwrappedTargetVariableCppName),
 mProperty_isConstant (inSource.mProperty_isConstant),
 mProperty_wrappedTargetVariableCppName (inSource.mProperty_wrappedTargetVariableCppName),
@@ -9746,7 +9746,7 @@ mProperty_enumConstantName (inSource.mProperty_enumConstantName) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPENUMCAST & GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPENUMCAST::operator = (const GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPENUMCAST & inSource) {
+GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpEnumCast & GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpEnumCast::operator = (const GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpEnumCast & inSource) {
   mProperty_unwrappedTargetVariableCppName = inSource.mProperty_unwrappedTargetVariableCppName ;
   mProperty_isConstant = inSource.mProperty_isConstant ;
   mProperty_wrappedTargetVariableCppName = inSource.mProperty_wrappedTargetVariableCppName ;
@@ -9759,7 +9759,7 @@ GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPENUMCAST & GGS_Comm
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPENUMCAST GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPENUMCAST::init_21__21__21__21__21__21__21_ (const GGS_String & in_unwrappedTargetVariableCppName,
+GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpEnumCast GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpEnumCast::init_21__21__21__21__21__21__21_ (const GGS_String & in_unwrappedTargetVariableCppName,
                                                                                                                                                                                const GGS_Bool & in_isConstant,
                                                                                                                                                                                const GGS_String & in_wrappedTargetVariableCppName,
                                                                                                                                                                                const GGS_UnifiedTypeMapEntry & in_wrappedType,
@@ -9768,7 +9768,7 @@ GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPENUMCAST GGS_CommaS
                                                                                                                                                                                const GGS_String & in_enumConstantName,
                                                                                                                                                                                Compiler * inCompiler
                                                                                                                                                                                COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPENUMCAST result ;
+  GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpEnumCast result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_unwrappedTargetVariableCppName = in_unwrappedTargetVariableCppName ;
   result.mProperty_isConstant = in_isConstant ;
@@ -9782,12 +9782,12 @@ GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPENUMCAST GGS_CommaS
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPENUMCAST::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpEnumCast::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPENUMCAST::GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPENUMCAST (const GGS_String & inOperand0,
+GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpEnumCast::GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpEnumCast (const GGS_String & inOperand0,
                                                                                                                                               const GGS_Bool & inOperand1,
                                                                                                                                               const GGS_String & inOperand2,
                                                                                                                                               const GGS_UnifiedTypeMapEntry & inOperand3,
@@ -9805,13 +9805,13 @@ mProperty_enumConstantName (inOperand6) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPENUMCAST::isValid (void) const {
+bool GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpEnumCast::isValid (void) const {
   return mProperty_unwrappedTargetVariableCppName.isValid () && mProperty_isConstant.isValid () && mProperty_wrappedTargetVariableCppName.isValid () && mProperty_wrappedType.isValid () && mProperty_unwrappedType.isValid () && mProperty_expression.isValid () && mProperty_enumConstantName.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPENUMCAST::drop (void) {
+void GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpEnumCast::drop (void) {
   mProperty_unwrappedTargetVariableCppName.drop () ;
   mProperty_isConstant.drop () ;
   mProperty_wrappedTargetVariableCppName.drop () ;
@@ -9823,43 +9823,43 @@ void GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPENUMCAST::drop
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPENUMCAST::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpEnumCast::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@CommaSeparatedExpressionElementForGeneration-LETVAREXPENUMCAST" ;
+    s = "@CommaSeparatedExpressionElementForGeneration_letVarExpEnumCast" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @CommaSeparatedExpressionElementForGeneration-LETVAREXPENUMCAST?
+//Optional @CommaSeparatedExpressionElementForGeneration_letVarExpEnumCast?
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPENUMCAST_3F_::GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPENUMCAST_3F_ (void) :
+GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpEnumCast_3F_::GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpEnumCast_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPENUMCAST_3F_::GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPENUMCAST_3F_ (const GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPENUMCAST & inSource) :
+GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpEnumCast_3F_::GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpEnumCast_3F_ (const GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpEnumCast & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPENUMCAST_3F_ GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPENUMCAST_3F_::init_nil (void) {
-  GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPENUMCAST_3F_ result ;
+GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpEnumCast_3F_ GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpEnumCast_3F_::init_nil (void) {
+  GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpEnumCast_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPENUMCAST_3F_::isValid (void) const {
+bool GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpEnumCast_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -9876,20 +9876,20 @@ bool GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPENUMCAST_3F_::
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPENUMCAST_3F_::isValuated (void) const {
+bool GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpEnumCast_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPENUMCAST_3F_::drop (void) {
+void GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpEnumCast_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPENUMCAST () ;
+  mValue = GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpEnumCast () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPENUMCAST_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpEnumCast_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -9907,21 +9907,21 @@ GGS_String GGS_CommaSeparatedExpressionElementForGeneration_2D_LETVAREXPENUMCAST
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_EquatableExtensionMap_2D_ELEMENT::GGS_EquatableExtensionMap_2D_ELEMENT (void) :
+GGS_EquatableExtensionMap_5F_element::GGS_EquatableExtensionMap_5F_element (void) :
 mProperty_lkey (),
 mProperty_mExtension () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_EquatableExtensionMap_2D_ELEMENT::GGS_EquatableExtensionMap_2D_ELEMENT (const GGS_EquatableExtensionMap_2D_ELEMENT & inSource) :
+GGS_EquatableExtensionMap_5F_element::GGS_EquatableExtensionMap_5F_element (const GGS_EquatableExtensionMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mExtension (inSource.mProperty_mExtension) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_EquatableExtensionMap_2D_ELEMENT & GGS_EquatableExtensionMap_2D_ELEMENT::operator = (const GGS_EquatableExtensionMap_2D_ELEMENT & inSource) {
+GGS_EquatableExtensionMap_5F_element & GGS_EquatableExtensionMap_5F_element::operator = (const GGS_EquatableExtensionMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mExtension = inSource.mProperty_mExtension ;
   return *this ;
@@ -9929,11 +9929,11 @@ GGS_EquatableExtensionMap_2D_ELEMENT & GGS_EquatableExtensionMap_2D_ELEMENT::ope
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_EquatableExtensionMap_2D_ELEMENT GGS_EquatableExtensionMap_2D_ELEMENT::init_21__21_ (const GGS_LocatedString & in_lkey,
+GGS_EquatableExtensionMap_5F_element GGS_EquatableExtensionMap_5F_element::init_21__21_ (const GGS_LocatedString & in_lkey,
                                                                                          const GGS_EquatableComparableExtension & in_mExtension,
                                                                                          Compiler * inCompiler
                                                                                          COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_EquatableExtensionMap_2D_ELEMENT result ;
+  GGS_EquatableExtensionMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mExtension = in_mExtension ;
@@ -9942,12 +9942,12 @@ GGS_EquatableExtensionMap_2D_ELEMENT GGS_EquatableExtensionMap_2D_ELEMENT::init_
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_EquatableExtensionMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_EquatableExtensionMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_EquatableExtensionMap_2D_ELEMENT::GGS_EquatableExtensionMap_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_EquatableExtensionMap_5F_element::GGS_EquatableExtensionMap_5F_element (const GGS_LocatedString & inOperand0,
                                                                             const GGS_EquatableComparableExtension & inOperand1) :
 mProperty_lkey (inOperand0),
 mProperty_mExtension (inOperand1) {
@@ -9955,56 +9955,56 @@ mProperty_mExtension (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_EquatableExtensionMap_2D_ELEMENT::isValid (void) const {
+bool GGS_EquatableExtensionMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mExtension.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_EquatableExtensionMap_2D_ELEMENT::drop (void) {
+void GGS_EquatableExtensionMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mExtension.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_EquatableExtensionMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_EquatableExtensionMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@EquatableExtensionMap-ELEMENT" ;
+    s = "@EquatableExtensionMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @EquatableExtensionMap-ELEMENT?
+//Optional @EquatableExtensionMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_EquatableExtensionMap_2D_ELEMENT_3F_::GGS_EquatableExtensionMap_2D_ELEMENT_3F_ (void) :
+GGS_EquatableExtensionMap_5F_element_3F_::GGS_EquatableExtensionMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_EquatableExtensionMap_2D_ELEMENT_3F_::GGS_EquatableExtensionMap_2D_ELEMENT_3F_ (const GGS_EquatableExtensionMap_2D_ELEMENT & inSource) :
+GGS_EquatableExtensionMap_5F_element_3F_::GGS_EquatableExtensionMap_5F_element_3F_ (const GGS_EquatableExtensionMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_EquatableExtensionMap_2D_ELEMENT_3F_ GGS_EquatableExtensionMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_EquatableExtensionMap_2D_ELEMENT_3F_ result ;
+GGS_EquatableExtensionMap_5F_element_3F_ GGS_EquatableExtensionMap_5F_element_3F_::init_nil (void) {
+  GGS_EquatableExtensionMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_EquatableExtensionMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_EquatableExtensionMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -10021,20 +10021,20 @@ bool GGS_EquatableExtensionMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_EquatableExtensionMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_EquatableExtensionMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_EquatableExtensionMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_EquatableExtensionMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_EquatableExtensionMap_2D_ELEMENT () ;
+  mValue = GGS_EquatableExtensionMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_EquatableExtensionMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_EquatableExtensionMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -10052,29 +10052,29 @@ GGS_String GGS_EquatableExtensionMap_2D_ELEMENT_3F_::getter_description (UNUSED_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControlAST_2D_FILEPRIVATEACCESS::GGS_AccessControlAST_2D_FILEPRIVATEACCESS (void) :
+GGS_AccessControlAST_5F_fileprivateAccess::GGS_AccessControlAST_5F_fileprivateAccess (void) :
 mProperty_declarationLocation () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControlAST_2D_FILEPRIVATEACCESS::GGS_AccessControlAST_2D_FILEPRIVATEACCESS (const GGS_AccessControlAST_2D_FILEPRIVATEACCESS & inSource) :
+GGS_AccessControlAST_5F_fileprivateAccess::GGS_AccessControlAST_5F_fileprivateAccess (const GGS_AccessControlAST_5F_fileprivateAccess & inSource) :
 mProperty_declarationLocation (inSource.mProperty_declarationLocation) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControlAST_2D_FILEPRIVATEACCESS & GGS_AccessControlAST_2D_FILEPRIVATEACCESS::operator = (const GGS_AccessControlAST_2D_FILEPRIVATEACCESS & inSource) {
+GGS_AccessControlAST_5F_fileprivateAccess & GGS_AccessControlAST_5F_fileprivateAccess::operator = (const GGS_AccessControlAST_5F_fileprivateAccess & inSource) {
   mProperty_declarationLocation = inSource.mProperty_declarationLocation ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_AccessControlAST_2D_FILEPRIVATEACCESS GGS_AccessControlAST_2D_FILEPRIVATEACCESS::init_21_ (const GGS_Location & in_declarationLocation,
+GGS_AccessControlAST_5F_fileprivateAccess GGS_AccessControlAST_5F_fileprivateAccess::init_21_ (const GGS_Location & in_declarationLocation,
                                                                                                Compiler * inCompiler
                                                                                                COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_AccessControlAST_2D_FILEPRIVATEACCESS result ;
+  GGS_AccessControlAST_5F_fileprivateAccess result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_declarationLocation = in_declarationLocation ;
   return result ;
@@ -10082,66 +10082,66 @@ GGS_AccessControlAST_2D_FILEPRIVATEACCESS GGS_AccessControlAST_2D_FILEPRIVATEACC
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_AccessControlAST_2D_FILEPRIVATEACCESS::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_AccessControlAST_5F_fileprivateAccess::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControlAST_2D_FILEPRIVATEACCESS::GGS_AccessControlAST_2D_FILEPRIVATEACCESS (const GGS_Location & inOperand0) :
+GGS_AccessControlAST_5F_fileprivateAccess::GGS_AccessControlAST_5F_fileprivateAccess (const GGS_Location & inOperand0) :
 mProperty_declarationLocation (inOperand0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_AccessControlAST_2D_FILEPRIVATEACCESS::isValid (void) const {
+bool GGS_AccessControlAST_5F_fileprivateAccess::isValid (void) const {
   return mProperty_declarationLocation.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_AccessControlAST_2D_FILEPRIVATEACCESS::drop (void) {
+void GGS_AccessControlAST_5F_fileprivateAccess::drop (void) {
   mProperty_declarationLocation.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_AccessControlAST_2D_FILEPRIVATEACCESS::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_AccessControlAST_5F_fileprivateAccess::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@AccessControlAST-FILEPRIVATEACCESS" ;
+    s = "@AccessControlAST_fileprivateAccess" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @AccessControlAST-FILEPRIVATEACCESS?
+//Optional @AccessControlAST_fileprivateAccess?
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControlAST_2D_FILEPRIVATEACCESS_3F_::GGS_AccessControlAST_2D_FILEPRIVATEACCESS_3F_ (void) :
+GGS_AccessControlAST_5F_fileprivateAccess_3F_::GGS_AccessControlAST_5F_fileprivateAccess_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControlAST_2D_FILEPRIVATEACCESS_3F_::GGS_AccessControlAST_2D_FILEPRIVATEACCESS_3F_ (const GGS_AccessControlAST_2D_FILEPRIVATEACCESS & inSource) :
+GGS_AccessControlAST_5F_fileprivateAccess_3F_::GGS_AccessControlAST_5F_fileprivateAccess_3F_ (const GGS_AccessControlAST_5F_fileprivateAccess & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControlAST_2D_FILEPRIVATEACCESS_3F_ GGS_AccessControlAST_2D_FILEPRIVATEACCESS_3F_::init_nil (void) {
-  GGS_AccessControlAST_2D_FILEPRIVATEACCESS_3F_ result ;
+GGS_AccessControlAST_5F_fileprivateAccess_3F_ GGS_AccessControlAST_5F_fileprivateAccess_3F_::init_nil (void) {
+  GGS_AccessControlAST_5F_fileprivateAccess_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_AccessControlAST_2D_FILEPRIVATEACCESS_3F_::isValid (void) const {
+bool GGS_AccessControlAST_5F_fileprivateAccess_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -10158,20 +10158,20 @@ bool GGS_AccessControlAST_2D_FILEPRIVATEACCESS_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_AccessControlAST_2D_FILEPRIVATEACCESS_3F_::isValuated (void) const {
+bool GGS_AccessControlAST_5F_fileprivateAccess_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_AccessControlAST_2D_FILEPRIVATEACCESS_3F_::drop (void) {
+void GGS_AccessControlAST_5F_fileprivateAccess_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_AccessControlAST_2D_FILEPRIVATEACCESS () ;
+  mValue = GGS_AccessControlAST_5F_fileprivateAccess () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_AccessControlAST_2D_FILEPRIVATEACCESS_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_AccessControlAST_5F_fileprivateAccess_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -10189,29 +10189,29 @@ GGS_String GGS_AccessControlAST_2D_FILEPRIVATEACCESS_3F_::getter_description (UN
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControlAST_2D_FILEPRIVATESETACCESS::GGS_AccessControlAST_2D_FILEPRIVATESETACCESS (void) :
+GGS_AccessControlAST_5F_fileprivateSetAccess::GGS_AccessControlAST_5F_fileprivateSetAccess (void) :
 mProperty_declarationLocation () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControlAST_2D_FILEPRIVATESETACCESS::GGS_AccessControlAST_2D_FILEPRIVATESETACCESS (const GGS_AccessControlAST_2D_FILEPRIVATESETACCESS & inSource) :
+GGS_AccessControlAST_5F_fileprivateSetAccess::GGS_AccessControlAST_5F_fileprivateSetAccess (const GGS_AccessControlAST_5F_fileprivateSetAccess & inSource) :
 mProperty_declarationLocation (inSource.mProperty_declarationLocation) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControlAST_2D_FILEPRIVATESETACCESS & GGS_AccessControlAST_2D_FILEPRIVATESETACCESS::operator = (const GGS_AccessControlAST_2D_FILEPRIVATESETACCESS & inSource) {
+GGS_AccessControlAST_5F_fileprivateSetAccess & GGS_AccessControlAST_5F_fileprivateSetAccess::operator = (const GGS_AccessControlAST_5F_fileprivateSetAccess & inSource) {
   mProperty_declarationLocation = inSource.mProperty_declarationLocation ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_AccessControlAST_2D_FILEPRIVATESETACCESS GGS_AccessControlAST_2D_FILEPRIVATESETACCESS::init_21_ (const GGS_Location & in_declarationLocation,
+GGS_AccessControlAST_5F_fileprivateSetAccess GGS_AccessControlAST_5F_fileprivateSetAccess::init_21_ (const GGS_Location & in_declarationLocation,
                                                                                                      Compiler * inCompiler
                                                                                                      COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_AccessControlAST_2D_FILEPRIVATESETACCESS result ;
+  GGS_AccessControlAST_5F_fileprivateSetAccess result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_declarationLocation = in_declarationLocation ;
   return result ;
@@ -10219,66 +10219,66 @@ GGS_AccessControlAST_2D_FILEPRIVATESETACCESS GGS_AccessControlAST_2D_FILEPRIVATE
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_AccessControlAST_2D_FILEPRIVATESETACCESS::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_AccessControlAST_5F_fileprivateSetAccess::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControlAST_2D_FILEPRIVATESETACCESS::GGS_AccessControlAST_2D_FILEPRIVATESETACCESS (const GGS_Location & inOperand0) :
+GGS_AccessControlAST_5F_fileprivateSetAccess::GGS_AccessControlAST_5F_fileprivateSetAccess (const GGS_Location & inOperand0) :
 mProperty_declarationLocation (inOperand0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_AccessControlAST_2D_FILEPRIVATESETACCESS::isValid (void) const {
+bool GGS_AccessControlAST_5F_fileprivateSetAccess::isValid (void) const {
   return mProperty_declarationLocation.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_AccessControlAST_2D_FILEPRIVATESETACCESS::drop (void) {
+void GGS_AccessControlAST_5F_fileprivateSetAccess::drop (void) {
   mProperty_declarationLocation.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_AccessControlAST_2D_FILEPRIVATESETACCESS::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_AccessControlAST_5F_fileprivateSetAccess::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@AccessControlAST-FILEPRIVATESETACCESS" ;
+    s = "@AccessControlAST_fileprivateSetAccess" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @AccessControlAST-FILEPRIVATESETACCESS?
+//Optional @AccessControlAST_fileprivateSetAccess?
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControlAST_2D_FILEPRIVATESETACCESS_3F_::GGS_AccessControlAST_2D_FILEPRIVATESETACCESS_3F_ (void) :
+GGS_AccessControlAST_5F_fileprivateSetAccess_3F_::GGS_AccessControlAST_5F_fileprivateSetAccess_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControlAST_2D_FILEPRIVATESETACCESS_3F_::GGS_AccessControlAST_2D_FILEPRIVATESETACCESS_3F_ (const GGS_AccessControlAST_2D_FILEPRIVATESETACCESS & inSource) :
+GGS_AccessControlAST_5F_fileprivateSetAccess_3F_::GGS_AccessControlAST_5F_fileprivateSetAccess_3F_ (const GGS_AccessControlAST_5F_fileprivateSetAccess & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControlAST_2D_FILEPRIVATESETACCESS_3F_ GGS_AccessControlAST_2D_FILEPRIVATESETACCESS_3F_::init_nil (void) {
-  GGS_AccessControlAST_2D_FILEPRIVATESETACCESS_3F_ result ;
+GGS_AccessControlAST_5F_fileprivateSetAccess_3F_ GGS_AccessControlAST_5F_fileprivateSetAccess_3F_::init_nil (void) {
+  GGS_AccessControlAST_5F_fileprivateSetAccess_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_AccessControlAST_2D_FILEPRIVATESETACCESS_3F_::isValid (void) const {
+bool GGS_AccessControlAST_5F_fileprivateSetAccess_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -10295,20 +10295,20 @@ bool GGS_AccessControlAST_2D_FILEPRIVATESETACCESS_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_AccessControlAST_2D_FILEPRIVATESETACCESS_3F_::isValuated (void) const {
+bool GGS_AccessControlAST_5F_fileprivateSetAccess_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_AccessControlAST_2D_FILEPRIVATESETACCESS_3F_::drop (void) {
+void GGS_AccessControlAST_5F_fileprivateSetAccess_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_AccessControlAST_2D_FILEPRIVATESETACCESS () ;
+  mValue = GGS_AccessControlAST_5F_fileprivateSetAccess () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_AccessControlAST_2D_FILEPRIVATESETACCESS_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_AccessControlAST_5F_fileprivateSetAccess_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -10326,29 +10326,29 @@ GGS_String GGS_AccessControlAST_2D_FILEPRIVATESETACCESS_3F_::getter_description 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_PROTECTEDACCESS::GGS_AccessControl_2D_PROTECTEDACCESS (void) :
+GGS_AccessControl_5F_protectedAccess::GGS_AccessControl_5F_protectedAccess (void) :
 mProperty_declaringType () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_PROTECTEDACCESS::GGS_AccessControl_2D_PROTECTEDACCESS (const GGS_AccessControl_2D_PROTECTEDACCESS & inSource) :
+GGS_AccessControl_5F_protectedAccess::GGS_AccessControl_5F_protectedAccess (const GGS_AccessControl_5F_protectedAccess & inSource) :
 mProperty_declaringType (inSource.mProperty_declaringType) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_PROTECTEDACCESS & GGS_AccessControl_2D_PROTECTEDACCESS::operator = (const GGS_AccessControl_2D_PROTECTEDACCESS & inSource) {
+GGS_AccessControl_5F_protectedAccess & GGS_AccessControl_5F_protectedAccess::operator = (const GGS_AccessControl_5F_protectedAccess & inSource) {
   mProperty_declaringType = inSource.mProperty_declaringType ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_AccessControl_2D_PROTECTEDACCESS GGS_AccessControl_2D_PROTECTEDACCESS::init_21_ (const GGS_UnifiedTypeMapEntry & in_declaringType,
+GGS_AccessControl_5F_protectedAccess GGS_AccessControl_5F_protectedAccess::init_21_ (const GGS_UnifiedTypeMapEntry & in_declaringType,
                                                                                      Compiler * inCompiler
                                                                                      COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_AccessControl_2D_PROTECTEDACCESS result ;
+  GGS_AccessControl_5F_protectedAccess result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_declaringType = in_declaringType ;
   return result ;
@@ -10356,66 +10356,66 @@ GGS_AccessControl_2D_PROTECTEDACCESS GGS_AccessControl_2D_PROTECTEDACCESS::init_
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_AccessControl_2D_PROTECTEDACCESS::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_AccessControl_5F_protectedAccess::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_PROTECTEDACCESS::GGS_AccessControl_2D_PROTECTEDACCESS (const GGS_UnifiedTypeMapEntry & inOperand0) :
+GGS_AccessControl_5F_protectedAccess::GGS_AccessControl_5F_protectedAccess (const GGS_UnifiedTypeMapEntry & inOperand0) :
 mProperty_declaringType (inOperand0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_AccessControl_2D_PROTECTEDACCESS::isValid (void) const {
+bool GGS_AccessControl_5F_protectedAccess::isValid (void) const {
   return mProperty_declaringType.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_AccessControl_2D_PROTECTEDACCESS::drop (void) {
+void GGS_AccessControl_5F_protectedAccess::drop (void) {
   mProperty_declaringType.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_AccessControl_2D_PROTECTEDACCESS::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_AccessControl_5F_protectedAccess::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@AccessControl-PROTECTEDACCESS" ;
+    s = "@AccessControl_protectedAccess" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @AccessControl-PROTECTEDACCESS?
+//Optional @AccessControl_protectedAccess?
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_PROTECTEDACCESS_3F_::GGS_AccessControl_2D_PROTECTEDACCESS_3F_ (void) :
+GGS_AccessControl_5F_protectedAccess_3F_::GGS_AccessControl_5F_protectedAccess_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_PROTECTEDACCESS_3F_::GGS_AccessControl_2D_PROTECTEDACCESS_3F_ (const GGS_AccessControl_2D_PROTECTEDACCESS & inSource) :
+GGS_AccessControl_5F_protectedAccess_3F_::GGS_AccessControl_5F_protectedAccess_3F_ (const GGS_AccessControl_5F_protectedAccess & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_PROTECTEDACCESS_3F_ GGS_AccessControl_2D_PROTECTEDACCESS_3F_::init_nil (void) {
-  GGS_AccessControl_2D_PROTECTEDACCESS_3F_ result ;
+GGS_AccessControl_5F_protectedAccess_3F_ GGS_AccessControl_5F_protectedAccess_3F_::init_nil (void) {
+  GGS_AccessControl_5F_protectedAccess_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_AccessControl_2D_PROTECTEDACCESS_3F_::isValid (void) const {
+bool GGS_AccessControl_5F_protectedAccess_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -10432,20 +10432,20 @@ bool GGS_AccessControl_2D_PROTECTEDACCESS_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_AccessControl_2D_PROTECTEDACCESS_3F_::isValuated (void) const {
+bool GGS_AccessControl_5F_protectedAccess_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_AccessControl_2D_PROTECTEDACCESS_3F_::drop (void) {
+void GGS_AccessControl_5F_protectedAccess_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_AccessControl_2D_PROTECTEDACCESS () ;
+  mValue = GGS_AccessControl_5F_protectedAccess () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_AccessControl_2D_PROTECTEDACCESS_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_AccessControl_5F_protectedAccess_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -10463,29 +10463,29 @@ GGS_String GGS_AccessControl_2D_PROTECTEDACCESS_3F_::getter_description (UNUSED_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_PROTECTEDSETACCESS::GGS_AccessControl_2D_PROTECTEDSETACCESS (void) :
+GGS_AccessControl_5F_protectedSetAccess::GGS_AccessControl_5F_protectedSetAccess (void) :
 mProperty_declaringType () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_PROTECTEDSETACCESS::GGS_AccessControl_2D_PROTECTEDSETACCESS (const GGS_AccessControl_2D_PROTECTEDSETACCESS & inSource) :
+GGS_AccessControl_5F_protectedSetAccess::GGS_AccessControl_5F_protectedSetAccess (const GGS_AccessControl_5F_protectedSetAccess & inSource) :
 mProperty_declaringType (inSource.mProperty_declaringType) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_PROTECTEDSETACCESS & GGS_AccessControl_2D_PROTECTEDSETACCESS::operator = (const GGS_AccessControl_2D_PROTECTEDSETACCESS & inSource) {
+GGS_AccessControl_5F_protectedSetAccess & GGS_AccessControl_5F_protectedSetAccess::operator = (const GGS_AccessControl_5F_protectedSetAccess & inSource) {
   mProperty_declaringType = inSource.mProperty_declaringType ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_AccessControl_2D_PROTECTEDSETACCESS GGS_AccessControl_2D_PROTECTEDSETACCESS::init_21_ (const GGS_UnifiedTypeMapEntry & in_declaringType,
+GGS_AccessControl_5F_protectedSetAccess GGS_AccessControl_5F_protectedSetAccess::init_21_ (const GGS_UnifiedTypeMapEntry & in_declaringType,
                                                                                            Compiler * inCompiler
                                                                                            COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_AccessControl_2D_PROTECTEDSETACCESS result ;
+  GGS_AccessControl_5F_protectedSetAccess result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_declaringType = in_declaringType ;
   return result ;
@@ -10493,66 +10493,66 @@ GGS_AccessControl_2D_PROTECTEDSETACCESS GGS_AccessControl_2D_PROTECTEDSETACCESS:
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_AccessControl_2D_PROTECTEDSETACCESS::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_AccessControl_5F_protectedSetAccess::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_PROTECTEDSETACCESS::GGS_AccessControl_2D_PROTECTEDSETACCESS (const GGS_UnifiedTypeMapEntry & inOperand0) :
+GGS_AccessControl_5F_protectedSetAccess::GGS_AccessControl_5F_protectedSetAccess (const GGS_UnifiedTypeMapEntry & inOperand0) :
 mProperty_declaringType (inOperand0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_AccessControl_2D_PROTECTEDSETACCESS::isValid (void) const {
+bool GGS_AccessControl_5F_protectedSetAccess::isValid (void) const {
   return mProperty_declaringType.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_AccessControl_2D_PROTECTEDSETACCESS::drop (void) {
+void GGS_AccessControl_5F_protectedSetAccess::drop (void) {
   mProperty_declaringType.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_AccessControl_2D_PROTECTEDSETACCESS::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_AccessControl_5F_protectedSetAccess::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@AccessControl-PROTECTEDSETACCESS" ;
+    s = "@AccessControl_protectedSetAccess" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @AccessControl-PROTECTEDSETACCESS?
+//Optional @AccessControl_protectedSetAccess?
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_PROTECTEDSETACCESS_3F_::GGS_AccessControl_2D_PROTECTEDSETACCESS_3F_ (void) :
+GGS_AccessControl_5F_protectedSetAccess_3F_::GGS_AccessControl_5F_protectedSetAccess_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_PROTECTEDSETACCESS_3F_::GGS_AccessControl_2D_PROTECTEDSETACCESS_3F_ (const GGS_AccessControl_2D_PROTECTEDSETACCESS & inSource) :
+GGS_AccessControl_5F_protectedSetAccess_3F_::GGS_AccessControl_5F_protectedSetAccess_3F_ (const GGS_AccessControl_5F_protectedSetAccess & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_PROTECTEDSETACCESS_3F_ GGS_AccessControl_2D_PROTECTEDSETACCESS_3F_::init_nil (void) {
-  GGS_AccessControl_2D_PROTECTEDSETACCESS_3F_ result ;
+GGS_AccessControl_5F_protectedSetAccess_3F_ GGS_AccessControl_5F_protectedSetAccess_3F_::init_nil (void) {
+  GGS_AccessControl_5F_protectedSetAccess_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_AccessControl_2D_PROTECTEDSETACCESS_3F_::isValid (void) const {
+bool GGS_AccessControl_5F_protectedSetAccess_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -10569,20 +10569,20 @@ bool GGS_AccessControl_2D_PROTECTEDSETACCESS_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_AccessControl_2D_PROTECTEDSETACCESS_3F_::isValuated (void) const {
+bool GGS_AccessControl_5F_protectedSetAccess_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_AccessControl_2D_PROTECTEDSETACCESS_3F_::drop (void) {
+void GGS_AccessControl_5F_protectedSetAccess_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_AccessControl_2D_PROTECTEDSETACCESS () ;
+  mValue = GGS_AccessControl_5F_protectedSetAccess () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_AccessControl_2D_PROTECTEDSETACCESS_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_AccessControl_5F_protectedSetAccess_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -10600,29 +10600,29 @@ GGS_String GGS_AccessControl_2D_PROTECTEDSETACCESS_3F_::getter_description (UNUS
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_PRIVATEACCESS::GGS_AccessControl_2D_PRIVATEACCESS (void) :
+GGS_AccessControl_5F_privateAccess::GGS_AccessControl_5F_privateAccess (void) :
 mProperty_declaringType () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_PRIVATEACCESS::GGS_AccessControl_2D_PRIVATEACCESS (const GGS_AccessControl_2D_PRIVATEACCESS & inSource) :
+GGS_AccessControl_5F_privateAccess::GGS_AccessControl_5F_privateAccess (const GGS_AccessControl_5F_privateAccess & inSource) :
 mProperty_declaringType (inSource.mProperty_declaringType) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_PRIVATEACCESS & GGS_AccessControl_2D_PRIVATEACCESS::operator = (const GGS_AccessControl_2D_PRIVATEACCESS & inSource) {
+GGS_AccessControl_5F_privateAccess & GGS_AccessControl_5F_privateAccess::operator = (const GGS_AccessControl_5F_privateAccess & inSource) {
   mProperty_declaringType = inSource.mProperty_declaringType ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_AccessControl_2D_PRIVATEACCESS GGS_AccessControl_2D_PRIVATEACCESS::init_21_ (const GGS_UnifiedTypeMapEntry & in_declaringType,
+GGS_AccessControl_5F_privateAccess GGS_AccessControl_5F_privateAccess::init_21_ (const GGS_UnifiedTypeMapEntry & in_declaringType,
                                                                                  Compiler * inCompiler
                                                                                  COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_AccessControl_2D_PRIVATEACCESS result ;
+  GGS_AccessControl_5F_privateAccess result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_declaringType = in_declaringType ;
   return result ;
@@ -10630,66 +10630,66 @@ GGS_AccessControl_2D_PRIVATEACCESS GGS_AccessControl_2D_PRIVATEACCESS::init_21_ 
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_AccessControl_2D_PRIVATEACCESS::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_AccessControl_5F_privateAccess::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_PRIVATEACCESS::GGS_AccessControl_2D_PRIVATEACCESS (const GGS_UnifiedTypeMapEntry & inOperand0) :
+GGS_AccessControl_5F_privateAccess::GGS_AccessControl_5F_privateAccess (const GGS_UnifiedTypeMapEntry & inOperand0) :
 mProperty_declaringType (inOperand0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_AccessControl_2D_PRIVATEACCESS::isValid (void) const {
+bool GGS_AccessControl_5F_privateAccess::isValid (void) const {
   return mProperty_declaringType.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_AccessControl_2D_PRIVATEACCESS::drop (void) {
+void GGS_AccessControl_5F_privateAccess::drop (void) {
   mProperty_declaringType.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_AccessControl_2D_PRIVATEACCESS::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_AccessControl_5F_privateAccess::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@AccessControl-PRIVATEACCESS" ;
+    s = "@AccessControl_privateAccess" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @AccessControl-PRIVATEACCESS?
+//Optional @AccessControl_privateAccess?
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_PRIVATEACCESS_3F_::GGS_AccessControl_2D_PRIVATEACCESS_3F_ (void) :
+GGS_AccessControl_5F_privateAccess_3F_::GGS_AccessControl_5F_privateAccess_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_PRIVATEACCESS_3F_::GGS_AccessControl_2D_PRIVATEACCESS_3F_ (const GGS_AccessControl_2D_PRIVATEACCESS & inSource) :
+GGS_AccessControl_5F_privateAccess_3F_::GGS_AccessControl_5F_privateAccess_3F_ (const GGS_AccessControl_5F_privateAccess & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_PRIVATEACCESS_3F_ GGS_AccessControl_2D_PRIVATEACCESS_3F_::init_nil (void) {
-  GGS_AccessControl_2D_PRIVATEACCESS_3F_ result ;
+GGS_AccessControl_5F_privateAccess_3F_ GGS_AccessControl_5F_privateAccess_3F_::init_nil (void) {
+  GGS_AccessControl_5F_privateAccess_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_AccessControl_2D_PRIVATEACCESS_3F_::isValid (void) const {
+bool GGS_AccessControl_5F_privateAccess_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -10706,20 +10706,20 @@ bool GGS_AccessControl_2D_PRIVATEACCESS_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_AccessControl_2D_PRIVATEACCESS_3F_::isValuated (void) const {
+bool GGS_AccessControl_5F_privateAccess_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_AccessControl_2D_PRIVATEACCESS_3F_::drop (void) {
+void GGS_AccessControl_5F_privateAccess_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_AccessControl_2D_PRIVATEACCESS () ;
+  mValue = GGS_AccessControl_5F_privateAccess () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_AccessControl_2D_PRIVATEACCESS_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_AccessControl_5F_privateAccess_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -10737,29 +10737,29 @@ GGS_String GGS_AccessControl_2D_PRIVATEACCESS_3F_::getter_description (UNUSED_LO
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_PRIVATESETACCESS::GGS_AccessControl_2D_PRIVATESETACCESS (void) :
+GGS_AccessControl_5F_privateSetAccess::GGS_AccessControl_5F_privateSetAccess (void) :
 mProperty_declaringType () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_PRIVATESETACCESS::GGS_AccessControl_2D_PRIVATESETACCESS (const GGS_AccessControl_2D_PRIVATESETACCESS & inSource) :
+GGS_AccessControl_5F_privateSetAccess::GGS_AccessControl_5F_privateSetAccess (const GGS_AccessControl_5F_privateSetAccess & inSource) :
 mProperty_declaringType (inSource.mProperty_declaringType) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_PRIVATESETACCESS & GGS_AccessControl_2D_PRIVATESETACCESS::operator = (const GGS_AccessControl_2D_PRIVATESETACCESS & inSource) {
+GGS_AccessControl_5F_privateSetAccess & GGS_AccessControl_5F_privateSetAccess::operator = (const GGS_AccessControl_5F_privateSetAccess & inSource) {
   mProperty_declaringType = inSource.mProperty_declaringType ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_AccessControl_2D_PRIVATESETACCESS GGS_AccessControl_2D_PRIVATESETACCESS::init_21_ (const GGS_UnifiedTypeMapEntry & in_declaringType,
+GGS_AccessControl_5F_privateSetAccess GGS_AccessControl_5F_privateSetAccess::init_21_ (const GGS_UnifiedTypeMapEntry & in_declaringType,
                                                                                        Compiler * inCompiler
                                                                                        COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_AccessControl_2D_PRIVATESETACCESS result ;
+  GGS_AccessControl_5F_privateSetAccess result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_declaringType = in_declaringType ;
   return result ;
@@ -10767,66 +10767,66 @@ GGS_AccessControl_2D_PRIVATESETACCESS GGS_AccessControl_2D_PRIVATESETACCESS::ini
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_AccessControl_2D_PRIVATESETACCESS::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_AccessControl_5F_privateSetAccess::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_PRIVATESETACCESS::GGS_AccessControl_2D_PRIVATESETACCESS (const GGS_UnifiedTypeMapEntry & inOperand0) :
+GGS_AccessControl_5F_privateSetAccess::GGS_AccessControl_5F_privateSetAccess (const GGS_UnifiedTypeMapEntry & inOperand0) :
 mProperty_declaringType (inOperand0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_AccessControl_2D_PRIVATESETACCESS::isValid (void) const {
+bool GGS_AccessControl_5F_privateSetAccess::isValid (void) const {
   return mProperty_declaringType.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_AccessControl_2D_PRIVATESETACCESS::drop (void) {
+void GGS_AccessControl_5F_privateSetAccess::drop (void) {
   mProperty_declaringType.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_AccessControl_2D_PRIVATESETACCESS::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_AccessControl_5F_privateSetAccess::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@AccessControl-PRIVATESETACCESS" ;
+    s = "@AccessControl_privateSetAccess" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @AccessControl-PRIVATESETACCESS?
+//Optional @AccessControl_privateSetAccess?
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_PRIVATESETACCESS_3F_::GGS_AccessControl_2D_PRIVATESETACCESS_3F_ (void) :
+GGS_AccessControl_5F_privateSetAccess_3F_::GGS_AccessControl_5F_privateSetAccess_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_PRIVATESETACCESS_3F_::GGS_AccessControl_2D_PRIVATESETACCESS_3F_ (const GGS_AccessControl_2D_PRIVATESETACCESS & inSource) :
+GGS_AccessControl_5F_privateSetAccess_3F_::GGS_AccessControl_5F_privateSetAccess_3F_ (const GGS_AccessControl_5F_privateSetAccess & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_PRIVATESETACCESS_3F_ GGS_AccessControl_2D_PRIVATESETACCESS_3F_::init_nil (void) {
-  GGS_AccessControl_2D_PRIVATESETACCESS_3F_ result ;
+GGS_AccessControl_5F_privateSetAccess_3F_ GGS_AccessControl_5F_privateSetAccess_3F_::init_nil (void) {
+  GGS_AccessControl_5F_privateSetAccess_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_AccessControl_2D_PRIVATESETACCESS_3F_::isValid (void) const {
+bool GGS_AccessControl_5F_privateSetAccess_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -10843,20 +10843,20 @@ bool GGS_AccessControl_2D_PRIVATESETACCESS_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_AccessControl_2D_PRIVATESETACCESS_3F_::isValuated (void) const {
+bool GGS_AccessControl_5F_privateSetAccess_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_AccessControl_2D_PRIVATESETACCESS_3F_::drop (void) {
+void GGS_AccessControl_5F_privateSetAccess_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_AccessControl_2D_PRIVATESETACCESS () ;
+  mValue = GGS_AccessControl_5F_privateSetAccess () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_AccessControl_2D_PRIVATESETACCESS_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_AccessControl_5F_privateSetAccess_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -10874,29 +10874,29 @@ GGS_String GGS_AccessControl_2D_PRIVATESETACCESS_3F_::getter_description (UNUSED
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_FILEPRIVATEACCESS::GGS_AccessControl_2D_FILEPRIVATEACCESS (void) :
+GGS_AccessControl_5F_fileprivateAccess::GGS_AccessControl_5F_fileprivateAccess (void) :
 mProperty_declarationLocation () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_FILEPRIVATEACCESS::GGS_AccessControl_2D_FILEPRIVATEACCESS (const GGS_AccessControl_2D_FILEPRIVATEACCESS & inSource) :
+GGS_AccessControl_5F_fileprivateAccess::GGS_AccessControl_5F_fileprivateAccess (const GGS_AccessControl_5F_fileprivateAccess & inSource) :
 mProperty_declarationLocation (inSource.mProperty_declarationLocation) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_FILEPRIVATEACCESS & GGS_AccessControl_2D_FILEPRIVATEACCESS::operator = (const GGS_AccessControl_2D_FILEPRIVATEACCESS & inSource) {
+GGS_AccessControl_5F_fileprivateAccess & GGS_AccessControl_5F_fileprivateAccess::operator = (const GGS_AccessControl_5F_fileprivateAccess & inSource) {
   mProperty_declarationLocation = inSource.mProperty_declarationLocation ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_AccessControl_2D_FILEPRIVATEACCESS GGS_AccessControl_2D_FILEPRIVATEACCESS::init_21_ (const GGS_Location & in_declarationLocation,
+GGS_AccessControl_5F_fileprivateAccess GGS_AccessControl_5F_fileprivateAccess::init_21_ (const GGS_Location & in_declarationLocation,
                                                                                          Compiler * inCompiler
                                                                                          COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_AccessControl_2D_FILEPRIVATEACCESS result ;
+  GGS_AccessControl_5F_fileprivateAccess result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_declarationLocation = in_declarationLocation ;
   return result ;
@@ -10904,66 +10904,66 @@ GGS_AccessControl_2D_FILEPRIVATEACCESS GGS_AccessControl_2D_FILEPRIVATEACCESS::i
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_AccessControl_2D_FILEPRIVATEACCESS::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_AccessControl_5F_fileprivateAccess::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_FILEPRIVATEACCESS::GGS_AccessControl_2D_FILEPRIVATEACCESS (const GGS_Location & inOperand0) :
+GGS_AccessControl_5F_fileprivateAccess::GGS_AccessControl_5F_fileprivateAccess (const GGS_Location & inOperand0) :
 mProperty_declarationLocation (inOperand0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_AccessControl_2D_FILEPRIVATEACCESS::isValid (void) const {
+bool GGS_AccessControl_5F_fileprivateAccess::isValid (void) const {
   return mProperty_declarationLocation.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_AccessControl_2D_FILEPRIVATEACCESS::drop (void) {
+void GGS_AccessControl_5F_fileprivateAccess::drop (void) {
   mProperty_declarationLocation.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_AccessControl_2D_FILEPRIVATEACCESS::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_AccessControl_5F_fileprivateAccess::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@AccessControl-FILEPRIVATEACCESS" ;
+    s = "@AccessControl_fileprivateAccess" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @AccessControl-FILEPRIVATEACCESS?
+//Optional @AccessControl_fileprivateAccess?
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_FILEPRIVATEACCESS_3F_::GGS_AccessControl_2D_FILEPRIVATEACCESS_3F_ (void) :
+GGS_AccessControl_5F_fileprivateAccess_3F_::GGS_AccessControl_5F_fileprivateAccess_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_FILEPRIVATEACCESS_3F_::GGS_AccessControl_2D_FILEPRIVATEACCESS_3F_ (const GGS_AccessControl_2D_FILEPRIVATEACCESS & inSource) :
+GGS_AccessControl_5F_fileprivateAccess_3F_::GGS_AccessControl_5F_fileprivateAccess_3F_ (const GGS_AccessControl_5F_fileprivateAccess & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_FILEPRIVATEACCESS_3F_ GGS_AccessControl_2D_FILEPRIVATEACCESS_3F_::init_nil (void) {
-  GGS_AccessControl_2D_FILEPRIVATEACCESS_3F_ result ;
+GGS_AccessControl_5F_fileprivateAccess_3F_ GGS_AccessControl_5F_fileprivateAccess_3F_::init_nil (void) {
+  GGS_AccessControl_5F_fileprivateAccess_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_AccessControl_2D_FILEPRIVATEACCESS_3F_::isValid (void) const {
+bool GGS_AccessControl_5F_fileprivateAccess_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -10980,20 +10980,20 @@ bool GGS_AccessControl_2D_FILEPRIVATEACCESS_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_AccessControl_2D_FILEPRIVATEACCESS_3F_::isValuated (void) const {
+bool GGS_AccessControl_5F_fileprivateAccess_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_AccessControl_2D_FILEPRIVATEACCESS_3F_::drop (void) {
+void GGS_AccessControl_5F_fileprivateAccess_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_AccessControl_2D_FILEPRIVATEACCESS () ;
+  mValue = GGS_AccessControl_5F_fileprivateAccess () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_AccessControl_2D_FILEPRIVATEACCESS_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_AccessControl_5F_fileprivateAccess_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -11011,29 +11011,29 @@ GGS_String GGS_AccessControl_2D_FILEPRIVATEACCESS_3F_::getter_description (UNUSE
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_FILEPRIVATESETACCESS::GGS_AccessControl_2D_FILEPRIVATESETACCESS (void) :
+GGS_AccessControl_5F_fileprivateSetAccess::GGS_AccessControl_5F_fileprivateSetAccess (void) :
 mProperty_declarationLocation () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_FILEPRIVATESETACCESS::GGS_AccessControl_2D_FILEPRIVATESETACCESS (const GGS_AccessControl_2D_FILEPRIVATESETACCESS & inSource) :
+GGS_AccessControl_5F_fileprivateSetAccess::GGS_AccessControl_5F_fileprivateSetAccess (const GGS_AccessControl_5F_fileprivateSetAccess & inSource) :
 mProperty_declarationLocation (inSource.mProperty_declarationLocation) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_FILEPRIVATESETACCESS & GGS_AccessControl_2D_FILEPRIVATESETACCESS::operator = (const GGS_AccessControl_2D_FILEPRIVATESETACCESS & inSource) {
+GGS_AccessControl_5F_fileprivateSetAccess & GGS_AccessControl_5F_fileprivateSetAccess::operator = (const GGS_AccessControl_5F_fileprivateSetAccess & inSource) {
   mProperty_declarationLocation = inSource.mProperty_declarationLocation ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_AccessControl_2D_FILEPRIVATESETACCESS GGS_AccessControl_2D_FILEPRIVATESETACCESS::init_21_ (const GGS_Location & in_declarationLocation,
+GGS_AccessControl_5F_fileprivateSetAccess GGS_AccessControl_5F_fileprivateSetAccess::init_21_ (const GGS_Location & in_declarationLocation,
                                                                                                Compiler * inCompiler
                                                                                                COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_AccessControl_2D_FILEPRIVATESETACCESS result ;
+  GGS_AccessControl_5F_fileprivateSetAccess result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_declarationLocation = in_declarationLocation ;
   return result ;
@@ -11041,66 +11041,66 @@ GGS_AccessControl_2D_FILEPRIVATESETACCESS GGS_AccessControl_2D_FILEPRIVATESETACC
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_AccessControl_2D_FILEPRIVATESETACCESS::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_AccessControl_5F_fileprivateSetAccess::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_FILEPRIVATESETACCESS::GGS_AccessControl_2D_FILEPRIVATESETACCESS (const GGS_Location & inOperand0) :
+GGS_AccessControl_5F_fileprivateSetAccess::GGS_AccessControl_5F_fileprivateSetAccess (const GGS_Location & inOperand0) :
 mProperty_declarationLocation (inOperand0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_AccessControl_2D_FILEPRIVATESETACCESS::isValid (void) const {
+bool GGS_AccessControl_5F_fileprivateSetAccess::isValid (void) const {
   return mProperty_declarationLocation.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_AccessControl_2D_FILEPRIVATESETACCESS::drop (void) {
+void GGS_AccessControl_5F_fileprivateSetAccess::drop (void) {
   mProperty_declarationLocation.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_AccessControl_2D_FILEPRIVATESETACCESS::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_AccessControl_5F_fileprivateSetAccess::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@AccessControl-FILEPRIVATESETACCESS" ;
+    s = "@AccessControl_fileprivateSetAccess" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @AccessControl-FILEPRIVATESETACCESS?
+//Optional @AccessControl_fileprivateSetAccess?
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_FILEPRIVATESETACCESS_3F_::GGS_AccessControl_2D_FILEPRIVATESETACCESS_3F_ (void) :
+GGS_AccessControl_5F_fileprivateSetAccess_3F_::GGS_AccessControl_5F_fileprivateSetAccess_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_FILEPRIVATESETACCESS_3F_::GGS_AccessControl_2D_FILEPRIVATESETACCESS_3F_ (const GGS_AccessControl_2D_FILEPRIVATESETACCESS & inSource) :
+GGS_AccessControl_5F_fileprivateSetAccess_3F_::GGS_AccessControl_5F_fileprivateSetAccess_3F_ (const GGS_AccessControl_5F_fileprivateSetAccess & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControl_2D_FILEPRIVATESETACCESS_3F_ GGS_AccessControl_2D_FILEPRIVATESETACCESS_3F_::init_nil (void) {
-  GGS_AccessControl_2D_FILEPRIVATESETACCESS_3F_ result ;
+GGS_AccessControl_5F_fileprivateSetAccess_3F_ GGS_AccessControl_5F_fileprivateSetAccess_3F_::init_nil (void) {
+  GGS_AccessControl_5F_fileprivateSetAccess_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_AccessControl_2D_FILEPRIVATESETACCESS_3F_::isValid (void) const {
+bool GGS_AccessControl_5F_fileprivateSetAccess_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -11117,20 +11117,20 @@ bool GGS_AccessControl_2D_FILEPRIVATESETACCESS_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_AccessControl_2D_FILEPRIVATESETACCESS_3F_::isValuated (void) const {
+bool GGS_AccessControl_5F_fileprivateSetAccess_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_AccessControl_2D_FILEPRIVATESETACCESS_3F_::drop (void) {
+void GGS_AccessControl_5F_fileprivateSetAccess_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_AccessControl_2D_FILEPRIVATESETACCESS () ;
+  mValue = GGS_AccessControl_5F_fileprivateSetAccess () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_AccessControl_2D_FILEPRIVATESETACCESS_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_AccessControl_5F_fileprivateSetAccess_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -11148,21 +11148,21 @@ GGS_String GGS_AccessControl_2D_FILEPRIVATESETACCESS_3F_::getter_description (UN
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_PropertyIndexMap_2D_ELEMENT::GGS_PropertyIndexMap_2D_ELEMENT (void) :
+GGS_PropertyIndexMap_5F_element::GGS_PropertyIndexMap_5F_element (void) :
 mProperty_lkey (),
 mProperty_mPropertyTypeIndex () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_PropertyIndexMap_2D_ELEMENT::GGS_PropertyIndexMap_2D_ELEMENT (const GGS_PropertyIndexMap_2D_ELEMENT & inSource) :
+GGS_PropertyIndexMap_5F_element::GGS_PropertyIndexMap_5F_element (const GGS_PropertyIndexMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mPropertyTypeIndex (inSource.mProperty_mPropertyTypeIndex) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_PropertyIndexMap_2D_ELEMENT & GGS_PropertyIndexMap_2D_ELEMENT::operator = (const GGS_PropertyIndexMap_2D_ELEMENT & inSource) {
+GGS_PropertyIndexMap_5F_element & GGS_PropertyIndexMap_5F_element::operator = (const GGS_PropertyIndexMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mPropertyTypeIndex = inSource.mProperty_mPropertyTypeIndex ;
   return *this ;
@@ -11170,11 +11170,11 @@ GGS_PropertyIndexMap_2D_ELEMENT & GGS_PropertyIndexMap_2D_ELEMENT::operator = (c
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_PropertyIndexMap_2D_ELEMENT GGS_PropertyIndexMap_2D_ELEMENT::init_21__21_ (const GGS_LocatedString & in_lkey,
+GGS_PropertyIndexMap_5F_element GGS_PropertyIndexMap_5F_element::init_21__21_ (const GGS_LocatedString & in_lkey,
                                                                                const GGS_UnifiedTypeMapEntry & in_mPropertyTypeIndex,
                                                                                Compiler * inCompiler
                                                                                COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_PropertyIndexMap_2D_ELEMENT result ;
+  GGS_PropertyIndexMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mPropertyTypeIndex = in_mPropertyTypeIndex ;
@@ -11183,12 +11183,12 @@ GGS_PropertyIndexMap_2D_ELEMENT GGS_PropertyIndexMap_2D_ELEMENT::init_21__21_ (c
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_PropertyIndexMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_PropertyIndexMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_PropertyIndexMap_2D_ELEMENT::GGS_PropertyIndexMap_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_PropertyIndexMap_5F_element::GGS_PropertyIndexMap_5F_element (const GGS_LocatedString & inOperand0,
                                                                   const GGS_UnifiedTypeMapEntry & inOperand1) :
 mProperty_lkey (inOperand0),
 mProperty_mPropertyTypeIndex (inOperand1) {
@@ -11196,56 +11196,56 @@ mProperty_mPropertyTypeIndex (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_PropertyIndexMap_2D_ELEMENT::isValid (void) const {
+bool GGS_PropertyIndexMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mPropertyTypeIndex.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_PropertyIndexMap_2D_ELEMENT::drop (void) {
+void GGS_PropertyIndexMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mPropertyTypeIndex.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_PropertyIndexMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_PropertyIndexMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@PropertyIndexMap-ELEMENT" ;
+    s = "@PropertyIndexMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @PropertyIndexMap-ELEMENT?
+//Optional @PropertyIndexMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_PropertyIndexMap_2D_ELEMENT_3F_::GGS_PropertyIndexMap_2D_ELEMENT_3F_ (void) :
+GGS_PropertyIndexMap_5F_element_3F_::GGS_PropertyIndexMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_PropertyIndexMap_2D_ELEMENT_3F_::GGS_PropertyIndexMap_2D_ELEMENT_3F_ (const GGS_PropertyIndexMap_2D_ELEMENT & inSource) :
+GGS_PropertyIndexMap_5F_element_3F_::GGS_PropertyIndexMap_5F_element_3F_ (const GGS_PropertyIndexMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_PropertyIndexMap_2D_ELEMENT_3F_ GGS_PropertyIndexMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_PropertyIndexMap_2D_ELEMENT_3F_ result ;
+GGS_PropertyIndexMap_5F_element_3F_ GGS_PropertyIndexMap_5F_element_3F_::init_nil (void) {
+  GGS_PropertyIndexMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_PropertyIndexMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_PropertyIndexMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -11262,20 +11262,20 @@ bool GGS_PropertyIndexMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_PropertyIndexMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_PropertyIndexMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_PropertyIndexMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_PropertyIndexMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_PropertyIndexMap_2D_ELEMENT () ;
+  mValue = GGS_PropertyIndexMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_PropertyIndexMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_PropertyIndexMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -11293,7 +11293,7 @@ GGS_String GGS_PropertyIndexMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCAT
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_NonterminalLabelMap_2D_ELEMENT::GGS_NonterminalLabelMap_2D_ELEMENT (void) :
+GGS_NonterminalLabelMap_5F_element::GGS_NonterminalLabelMap_5F_element (void) :
 mProperty_lkey (),
 mProperty_mSignatureForGeneration (),
 mProperty_mSignature (),
@@ -11302,7 +11302,7 @@ mProperty_mEndOfArgumentLocation () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_NonterminalLabelMap_2D_ELEMENT::GGS_NonterminalLabelMap_2D_ELEMENT (const GGS_NonterminalLabelMap_2D_ELEMENT & inSource) :
+GGS_NonterminalLabelMap_5F_element::GGS_NonterminalLabelMap_5F_element (const GGS_NonterminalLabelMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mSignatureForGeneration (inSource.mProperty_mSignatureForGeneration),
 mProperty_mSignature (inSource.mProperty_mSignature),
@@ -11311,7 +11311,7 @@ mProperty_mEndOfArgumentLocation (inSource.mProperty_mEndOfArgumentLocation) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_NonterminalLabelMap_2D_ELEMENT & GGS_NonterminalLabelMap_2D_ELEMENT::operator = (const GGS_NonterminalLabelMap_2D_ELEMENT & inSource) {
+GGS_NonterminalLabelMap_5F_element & GGS_NonterminalLabelMap_5F_element::operator = (const GGS_NonterminalLabelMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mSignatureForGeneration = inSource.mProperty_mSignatureForGeneration ;
   mProperty_mSignature = inSource.mProperty_mSignature ;
@@ -11321,13 +11321,13 @@ GGS_NonterminalLabelMap_2D_ELEMENT & GGS_NonterminalLabelMap_2D_ELEMENT::operato
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_NonterminalLabelMap_2D_ELEMENT GGS_NonterminalLabelMap_2D_ELEMENT::init_21__21__21__21_ (const GGS_LocatedString & in_lkey,
+GGS_NonterminalLabelMap_5F_element GGS_NonterminalLabelMap_5F_element::init_21__21__21__21_ (const GGS_LocatedString & in_lkey,
                                                                                              const GGS__5B_FormalParameterForGeneration_5D_ & in_mSignatureForGeneration,
                                                                                              const GGS__5B_FormalParameterSignatureElement_5D_ & in_mSignature,
                                                                                              const GGS_Location & in_mEndOfArgumentLocation,
                                                                                              Compiler * inCompiler
                                                                                              COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_NonterminalLabelMap_2D_ELEMENT result ;
+  GGS_NonterminalLabelMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mSignatureForGeneration = in_mSignatureForGeneration ;
@@ -11338,12 +11338,12 @@ GGS_NonterminalLabelMap_2D_ELEMENT GGS_NonterminalLabelMap_2D_ELEMENT::init_21__
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_NonterminalLabelMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_NonterminalLabelMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_NonterminalLabelMap_2D_ELEMENT::GGS_NonterminalLabelMap_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_NonterminalLabelMap_5F_element::GGS_NonterminalLabelMap_5F_element (const GGS_LocatedString & inOperand0,
                                                                         const GGS__5B_FormalParameterForGeneration_5D_ & inOperand1,
                                                                         const GGS__5B_FormalParameterSignatureElement_5D_ & inOperand2,
                                                                         const GGS_Location & inOperand3) :
@@ -11355,13 +11355,13 @@ mProperty_mEndOfArgumentLocation (inOperand3) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_NonterminalLabelMap_2D_ELEMENT::isValid (void) const {
+bool GGS_NonterminalLabelMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mSignatureForGeneration.isValid () && mProperty_mSignature.isValid () && mProperty_mEndOfArgumentLocation.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_NonterminalLabelMap_2D_ELEMENT::drop (void) {
+void GGS_NonterminalLabelMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mSignatureForGeneration.drop () ;
   mProperty_mSignature.drop () ;
@@ -11370,43 +11370,43 @@ void GGS_NonterminalLabelMap_2D_ELEMENT::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_NonterminalLabelMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_NonterminalLabelMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@NonterminalLabelMap-ELEMENT" ;
+    s = "@NonterminalLabelMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @NonterminalLabelMap-ELEMENT?
+//Optional @NonterminalLabelMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_NonterminalLabelMap_2D_ELEMENT_3F_::GGS_NonterminalLabelMap_2D_ELEMENT_3F_ (void) :
+GGS_NonterminalLabelMap_5F_element_3F_::GGS_NonterminalLabelMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_NonterminalLabelMap_2D_ELEMENT_3F_::GGS_NonterminalLabelMap_2D_ELEMENT_3F_ (const GGS_NonterminalLabelMap_2D_ELEMENT & inSource) :
+GGS_NonterminalLabelMap_5F_element_3F_::GGS_NonterminalLabelMap_5F_element_3F_ (const GGS_NonterminalLabelMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_NonterminalLabelMap_2D_ELEMENT_3F_ GGS_NonterminalLabelMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_NonterminalLabelMap_2D_ELEMENT_3F_ result ;
+GGS_NonterminalLabelMap_5F_element_3F_ GGS_NonterminalLabelMap_5F_element_3F_::init_nil (void) {
+  GGS_NonterminalLabelMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_NonterminalLabelMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_NonterminalLabelMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -11423,20 +11423,20 @@ bool GGS_NonterminalLabelMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_NonterminalLabelMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_NonterminalLabelMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_NonterminalLabelMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_NonterminalLabelMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_NonterminalLabelMap_2D_ELEMENT () ;
+  mValue = GGS_NonterminalLabelMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_NonterminalLabelMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_NonterminalLabelMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -11454,21 +11454,21 @@ GGS_String GGS_NonterminalLabelMap_2D_ELEMENT_3F_::getter_description (UNUSED_LO
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_NonterminalMap_2D_ELEMENT::GGS_NonterminalMap_2D_ELEMENT (void) :
+GGS_NonterminalMap_5F_element::GGS_NonterminalMap_5F_element (void) :
 mProperty_lkey (),
 mProperty_mLabelMap () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_NonterminalMap_2D_ELEMENT::GGS_NonterminalMap_2D_ELEMENT (const GGS_NonterminalMap_2D_ELEMENT & inSource) :
+GGS_NonterminalMap_5F_element::GGS_NonterminalMap_5F_element (const GGS_NonterminalMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mLabelMap (inSource.mProperty_mLabelMap) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_NonterminalMap_2D_ELEMENT & GGS_NonterminalMap_2D_ELEMENT::operator = (const GGS_NonterminalMap_2D_ELEMENT & inSource) {
+GGS_NonterminalMap_5F_element & GGS_NonterminalMap_5F_element::operator = (const GGS_NonterminalMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mLabelMap = inSource.mProperty_mLabelMap ;
   return *this ;
@@ -11476,11 +11476,11 @@ GGS_NonterminalMap_2D_ELEMENT & GGS_NonterminalMap_2D_ELEMENT::operator = (const
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_NonterminalMap_2D_ELEMENT GGS_NonterminalMap_2D_ELEMENT::init_21__21_ (const GGS_LocatedString & in_lkey,
+GGS_NonterminalMap_5F_element GGS_NonterminalMap_5F_element::init_21__21_ (const GGS_LocatedString & in_lkey,
                                                                            const GGS_NonterminalLabelMap & in_mLabelMap,
                                                                            Compiler * inCompiler
                                                                            COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_NonterminalMap_2D_ELEMENT result ;
+  GGS_NonterminalMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mLabelMap = in_mLabelMap ;
@@ -11489,12 +11489,12 @@ GGS_NonterminalMap_2D_ELEMENT GGS_NonterminalMap_2D_ELEMENT::init_21__21_ (const
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_NonterminalMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_NonterminalMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_NonterminalMap_2D_ELEMENT::GGS_NonterminalMap_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_NonterminalMap_5F_element::GGS_NonterminalMap_5F_element (const GGS_LocatedString & inOperand0,
                                                               const GGS_NonterminalLabelMap & inOperand1) :
 mProperty_lkey (inOperand0),
 mProperty_mLabelMap (inOperand1) {
@@ -11502,56 +11502,56 @@ mProperty_mLabelMap (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_NonterminalMap_2D_ELEMENT::isValid (void) const {
+bool GGS_NonterminalMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mLabelMap.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_NonterminalMap_2D_ELEMENT::drop (void) {
+void GGS_NonterminalMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mLabelMap.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_NonterminalMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_NonterminalMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@NonterminalMap-ELEMENT" ;
+    s = "@NonterminalMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @NonterminalMap-ELEMENT?
+//Optional @NonterminalMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_NonterminalMap_2D_ELEMENT_3F_::GGS_NonterminalMap_2D_ELEMENT_3F_ (void) :
+GGS_NonterminalMap_5F_element_3F_::GGS_NonterminalMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_NonterminalMap_2D_ELEMENT_3F_::GGS_NonterminalMap_2D_ELEMENT_3F_ (const GGS_NonterminalMap_2D_ELEMENT & inSource) :
+GGS_NonterminalMap_5F_element_3F_::GGS_NonterminalMap_5F_element_3F_ (const GGS_NonterminalMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_NonterminalMap_2D_ELEMENT_3F_ GGS_NonterminalMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_NonterminalMap_2D_ELEMENT_3F_ result ;
+GGS_NonterminalMap_5F_element_3F_ GGS_NonterminalMap_5F_element_3F_::init_nil (void) {
+  GGS_NonterminalMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_NonterminalMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_NonterminalMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -11568,20 +11568,20 @@ bool GGS_NonterminalMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_NonterminalMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_NonterminalMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_NonterminalMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_NonterminalMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_NonterminalMap_2D_ELEMENT () ;
+  mValue = GGS_NonterminalMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_NonterminalMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_NonterminalMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -11599,29 +11599,29 @@ GGS_String GGS_NonterminalMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATIO
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_PropertyInCollectionInitializationAST_2D_SOME::GGS_PropertyInCollectionInitializationAST_2D_SOME (void) :
+GGS_PropertyInCollectionInitializationAST_5F_some::GGS_PropertyInCollectionInitializationAST_5F_some (void) :
 mProperty_expression () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_PropertyInCollectionInitializationAST_2D_SOME::GGS_PropertyInCollectionInitializationAST_2D_SOME (const GGS_PropertyInCollectionInitializationAST_2D_SOME & inSource) :
+GGS_PropertyInCollectionInitializationAST_5F_some::GGS_PropertyInCollectionInitializationAST_5F_some (const GGS_PropertyInCollectionInitializationAST_5F_some & inSource) :
 mProperty_expression (inSource.mProperty_expression) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_PropertyInCollectionInitializationAST_2D_SOME & GGS_PropertyInCollectionInitializationAST_2D_SOME::operator = (const GGS_PropertyInCollectionInitializationAST_2D_SOME & inSource) {
+GGS_PropertyInCollectionInitializationAST_5F_some & GGS_PropertyInCollectionInitializationAST_5F_some::operator = (const GGS_PropertyInCollectionInitializationAST_5F_some & inSource) {
   mProperty_expression = inSource.mProperty_expression ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_PropertyInCollectionInitializationAST_2D_SOME GGS_PropertyInCollectionInitializationAST_2D_SOME::init_21_ (const GGS_SemanticExpressionAST & in_expression,
+GGS_PropertyInCollectionInitializationAST_5F_some GGS_PropertyInCollectionInitializationAST_5F_some::init_21_ (const GGS_SemanticExpressionAST & in_expression,
                                                                                                                Compiler * inCompiler
                                                                                                                COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_PropertyInCollectionInitializationAST_2D_SOME result ;
+  GGS_PropertyInCollectionInitializationAST_5F_some result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_expression = in_expression ;
   return result ;
@@ -11629,18 +11629,18 @@ GGS_PropertyInCollectionInitializationAST_2D_SOME GGS_PropertyInCollectionInitia
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_PropertyInCollectionInitializationAST_2D_SOME::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_PropertyInCollectionInitializationAST_5F_some::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_PropertyInCollectionInitializationAST_2D_SOME::GGS_PropertyInCollectionInitializationAST_2D_SOME (const GGS_SemanticExpressionAST & inOperand0) :
+GGS_PropertyInCollectionInitializationAST_5F_some::GGS_PropertyInCollectionInitializationAST_5F_some (const GGS_SemanticExpressionAST & inOperand0) :
 mProperty_expression (inOperand0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_PropertyInCollectionInitializationAST_2D_SOME::objectCompare (const GGS_PropertyInCollectionInitializationAST_2D_SOME & inOperand) const {
+ComparisonResult GGS_PropertyInCollectionInitializationAST_5F_some::objectCompare (const GGS_PropertyInCollectionInitializationAST_5F_some & inOperand) const {
    ComparisonResult result = ComparisonResult::operandEqual ;
   if (result == ComparisonResult::operandEqual) {
     result = mProperty_expression.objectCompare (inOperand.mProperty_expression) ;
@@ -11650,55 +11650,55 @@ ComparisonResult GGS_PropertyInCollectionInitializationAST_2D_SOME::objectCompar
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_PropertyInCollectionInitializationAST_2D_SOME::isValid (void) const {
+bool GGS_PropertyInCollectionInitializationAST_5F_some::isValid (void) const {
   return mProperty_expression.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_PropertyInCollectionInitializationAST_2D_SOME::drop (void) {
+void GGS_PropertyInCollectionInitializationAST_5F_some::drop (void) {
   mProperty_expression.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_PropertyInCollectionInitializationAST_2D_SOME::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_PropertyInCollectionInitializationAST_5F_some::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@PropertyInCollectionInitializationAST-SOME" ;
+    s = "@PropertyInCollectionInitializationAST_some" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @PropertyInCollectionInitializationAST-SOME?
+//Optional @PropertyInCollectionInitializationAST_some?
 //--------------------------------------------------------------------------------------------------
 
-GGS_PropertyInCollectionInitializationAST_2D_SOME_3F_::GGS_PropertyInCollectionInitializationAST_2D_SOME_3F_ (void) :
+GGS_PropertyInCollectionInitializationAST_5F_some_3F_::GGS_PropertyInCollectionInitializationAST_5F_some_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_PropertyInCollectionInitializationAST_2D_SOME_3F_::GGS_PropertyInCollectionInitializationAST_2D_SOME_3F_ (const GGS_PropertyInCollectionInitializationAST_2D_SOME & inSource) :
+GGS_PropertyInCollectionInitializationAST_5F_some_3F_::GGS_PropertyInCollectionInitializationAST_5F_some_3F_ (const GGS_PropertyInCollectionInitializationAST_5F_some & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_PropertyInCollectionInitializationAST_2D_SOME_3F_ GGS_PropertyInCollectionInitializationAST_2D_SOME_3F_::init_nil (void) {
-  GGS_PropertyInCollectionInitializationAST_2D_SOME_3F_ result ;
+GGS_PropertyInCollectionInitializationAST_5F_some_3F_ GGS_PropertyInCollectionInitializationAST_5F_some_3F_::init_nil (void) {
+  GGS_PropertyInCollectionInitializationAST_5F_some_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_PropertyInCollectionInitializationAST_2D_SOME_3F_::isValid (void) const {
+bool GGS_PropertyInCollectionInitializationAST_5F_some_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -11715,20 +11715,20 @@ bool GGS_PropertyInCollectionInitializationAST_2D_SOME_3F_::isValid (void) const
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_PropertyInCollectionInitializationAST_2D_SOME_3F_::isValuated (void) const {
+bool GGS_PropertyInCollectionInitializationAST_5F_some_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_PropertyInCollectionInitializationAST_2D_SOME_3F_::drop (void) {
+void GGS_PropertyInCollectionInitializationAST_5F_some_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_PropertyInCollectionInitializationAST_2D_SOME () ;
+  mValue = GGS_PropertyInCollectionInitializationAST_5F_some () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_PropertyInCollectionInitializationAST_2D_SOME_3F_::objectCompare (const GGS_PropertyInCollectionInitializationAST_2D_SOME_3F_ & inOperand) const {
+ComparisonResult GGS_PropertyInCollectionInitializationAST_5F_some_3F_::objectCompare (const GGS_PropertyInCollectionInitializationAST_5F_some_3F_ & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {
     if (mState < inOperand.mState) {
@@ -11745,7 +11745,7 @@ ComparisonResult GGS_PropertyInCollectionInitializationAST_2D_SOME_3F_::objectCo
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_PropertyInCollectionInitializationAST_2D_SOME_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_PropertyInCollectionInitializationAST_5F_some_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -11763,29 +11763,29 @@ GGS_String GGS_PropertyInCollectionInitializationAST_2D_SOME_3F_::getter_descrip
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_InsertMethodMap_2D_ELEMENT::GGS_InsertMethodMap_2D_ELEMENT (void) :
+GGS_InsertMethodMap_5F_element::GGS_InsertMethodMap_5F_element (void) :
 mProperty_lkey () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_InsertMethodMap_2D_ELEMENT::GGS_InsertMethodMap_2D_ELEMENT (const GGS_InsertMethodMap_2D_ELEMENT & inSource) :
+GGS_InsertMethodMap_5F_element::GGS_InsertMethodMap_5F_element (const GGS_InsertMethodMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_InsertMethodMap_2D_ELEMENT & GGS_InsertMethodMap_2D_ELEMENT::operator = (const GGS_InsertMethodMap_2D_ELEMENT & inSource) {
+GGS_InsertMethodMap_5F_element & GGS_InsertMethodMap_5F_element::operator = (const GGS_InsertMethodMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_InsertMethodMap_2D_ELEMENT GGS_InsertMethodMap_2D_ELEMENT::init_21_ (const GGS_LocatedString & in_lkey,
+GGS_InsertMethodMap_5F_element GGS_InsertMethodMap_5F_element::init_21_ (const GGS_LocatedString & in_lkey,
                                                                          Compiler * inCompiler
                                                                          COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_InsertMethodMap_2D_ELEMENT result ;
+  GGS_InsertMethodMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   return result ;
@@ -11793,66 +11793,66 @@ GGS_InsertMethodMap_2D_ELEMENT GGS_InsertMethodMap_2D_ELEMENT::init_21_ (const G
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_InsertMethodMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_InsertMethodMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_InsertMethodMap_2D_ELEMENT::GGS_InsertMethodMap_2D_ELEMENT (const GGS_LocatedString & inOperand0) :
+GGS_InsertMethodMap_5F_element::GGS_InsertMethodMap_5F_element (const GGS_LocatedString & inOperand0) :
 mProperty_lkey (inOperand0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_InsertMethodMap_2D_ELEMENT::isValid (void) const {
+bool GGS_InsertMethodMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_InsertMethodMap_2D_ELEMENT::drop (void) {
+void GGS_InsertMethodMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_InsertMethodMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_InsertMethodMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@InsertMethodMap-ELEMENT" ;
+    s = "@InsertMethodMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @InsertMethodMap-ELEMENT?
+//Optional @InsertMethodMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_InsertMethodMap_2D_ELEMENT_3F_::GGS_InsertMethodMap_2D_ELEMENT_3F_ (void) :
+GGS_InsertMethodMap_5F_element_3F_::GGS_InsertMethodMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_InsertMethodMap_2D_ELEMENT_3F_::GGS_InsertMethodMap_2D_ELEMENT_3F_ (const GGS_InsertMethodMap_2D_ELEMENT & inSource) :
+GGS_InsertMethodMap_5F_element_3F_::GGS_InsertMethodMap_5F_element_3F_ (const GGS_InsertMethodMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_InsertMethodMap_2D_ELEMENT_3F_ GGS_InsertMethodMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_InsertMethodMap_2D_ELEMENT_3F_ result ;
+GGS_InsertMethodMap_5F_element_3F_ GGS_InsertMethodMap_5F_element_3F_::init_nil (void) {
+  GGS_InsertMethodMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_InsertMethodMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_InsertMethodMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -11869,20 +11869,20 @@ bool GGS_InsertMethodMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_InsertMethodMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_InsertMethodMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_InsertMethodMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_InsertMethodMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_InsertMethodMap_2D_ELEMENT () ;
+  mValue = GGS_InsertMethodMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_InsertMethodMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_InsertMethodMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -11900,29 +11900,29 @@ GGS_String GGS_InsertMethodMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATI
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_SearchMethodMap_2D_ELEMENT::GGS_SearchMethodMap_2D_ELEMENT (void) :
+GGS_SearchMethodMap_5F_element::GGS_SearchMethodMap_5F_element (void) :
 mProperty_lkey () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_SearchMethodMap_2D_ELEMENT::GGS_SearchMethodMap_2D_ELEMENT (const GGS_SearchMethodMap_2D_ELEMENT & inSource) :
+GGS_SearchMethodMap_5F_element::GGS_SearchMethodMap_5F_element (const GGS_SearchMethodMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_SearchMethodMap_2D_ELEMENT & GGS_SearchMethodMap_2D_ELEMENT::operator = (const GGS_SearchMethodMap_2D_ELEMENT & inSource) {
+GGS_SearchMethodMap_5F_element & GGS_SearchMethodMap_5F_element::operator = (const GGS_SearchMethodMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_SearchMethodMap_2D_ELEMENT GGS_SearchMethodMap_2D_ELEMENT::init_21_ (const GGS_LocatedString & in_lkey,
+GGS_SearchMethodMap_5F_element GGS_SearchMethodMap_5F_element::init_21_ (const GGS_LocatedString & in_lkey,
                                                                          Compiler * inCompiler
                                                                          COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_SearchMethodMap_2D_ELEMENT result ;
+  GGS_SearchMethodMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   return result ;
@@ -11930,66 +11930,66 @@ GGS_SearchMethodMap_2D_ELEMENT GGS_SearchMethodMap_2D_ELEMENT::init_21_ (const G
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_SearchMethodMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_SearchMethodMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_SearchMethodMap_2D_ELEMENT::GGS_SearchMethodMap_2D_ELEMENT (const GGS_LocatedString & inOperand0) :
+GGS_SearchMethodMap_5F_element::GGS_SearchMethodMap_5F_element (const GGS_LocatedString & inOperand0) :
 mProperty_lkey (inOperand0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_SearchMethodMap_2D_ELEMENT::isValid (void) const {
+bool GGS_SearchMethodMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_SearchMethodMap_2D_ELEMENT::drop (void) {
+void GGS_SearchMethodMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_SearchMethodMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_SearchMethodMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@SearchMethodMap-ELEMENT" ;
+    s = "@SearchMethodMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @SearchMethodMap-ELEMENT?
+//Optional @SearchMethodMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_SearchMethodMap_2D_ELEMENT_3F_::GGS_SearchMethodMap_2D_ELEMENT_3F_ (void) :
+GGS_SearchMethodMap_5F_element_3F_::GGS_SearchMethodMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_SearchMethodMap_2D_ELEMENT_3F_::GGS_SearchMethodMap_2D_ELEMENT_3F_ (const GGS_SearchMethodMap_2D_ELEMENT & inSource) :
+GGS_SearchMethodMap_5F_element_3F_::GGS_SearchMethodMap_5F_element_3F_ (const GGS_SearchMethodMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_SearchMethodMap_2D_ELEMENT_3F_ GGS_SearchMethodMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_SearchMethodMap_2D_ELEMENT_3F_ result ;
+GGS_SearchMethodMap_5F_element_3F_ GGS_SearchMethodMap_5F_element_3F_::init_nil (void) {
+  GGS_SearchMethodMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_SearchMethodMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_SearchMethodMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -12006,20 +12006,20 @@ bool GGS_SearchMethodMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_SearchMethodMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_SearchMethodMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_SearchMethodMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_SearchMethodMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_SearchMethodMap_2D_ELEMENT () ;
+  mValue = GGS_SearchMethodMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_SearchMethodMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_SearchMethodMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -12037,7 +12037,7 @@ GGS_String GGS_SearchMethodMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATI
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FilewrapperMap_2D_ELEMENT::GGS_FilewrapperMap_2D_ELEMENT (void) :
+GGS_FilewrapperMap_5F_element::GGS_FilewrapperMap_5F_element (void) :
 mProperty_lkey (),
 mProperty_mFilewrapperPath (),
 mProperty_mFilewrapperExtensionList (),
@@ -12048,7 +12048,7 @@ mProperty_mIsInternal () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FilewrapperMap_2D_ELEMENT::GGS_FilewrapperMap_2D_ELEMENT (const GGS_FilewrapperMap_2D_ELEMENT & inSource) :
+GGS_FilewrapperMap_5F_element::GGS_FilewrapperMap_5F_element (const GGS_FilewrapperMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mFilewrapperPath (inSource.mProperty_mFilewrapperPath),
 mProperty_mFilewrapperExtensionList (inSource.mProperty_mFilewrapperExtensionList),
@@ -12059,7 +12059,7 @@ mProperty_mIsInternal (inSource.mProperty_mIsInternal) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FilewrapperMap_2D_ELEMENT & GGS_FilewrapperMap_2D_ELEMENT::operator = (const GGS_FilewrapperMap_2D_ELEMENT & inSource) {
+GGS_FilewrapperMap_5F_element & GGS_FilewrapperMap_5F_element::operator = (const GGS_FilewrapperMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mFilewrapperPath = inSource.mProperty_mFilewrapperPath ;
   mProperty_mFilewrapperExtensionList = inSource.mProperty_mFilewrapperExtensionList ;
@@ -12071,7 +12071,7 @@ GGS_FilewrapperMap_2D_ELEMENT & GGS_FilewrapperMap_2D_ELEMENT::operator = (const
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_FilewrapperMap_2D_ELEMENT GGS_FilewrapperMap_2D_ELEMENT::init_21__21__21__21__21__21_ (const GGS_LocatedString & in_lkey,
+GGS_FilewrapperMap_5F_element GGS_FilewrapperMap_5F_element::init_21__21__21__21__21__21_ (const GGS_LocatedString & in_lkey,
                                                                                            const GGS_LocatedString & in_mFilewrapperPath,
                                                                                            const GGS__5B_LocatedString_5D_ & in_mFilewrapperExtensionList,
                                                                                            const GGS_WrapperFileMap & in_mFilewrapperFileMap,
@@ -12079,7 +12079,7 @@ GGS_FilewrapperMap_2D_ELEMENT GGS_FilewrapperMap_2D_ELEMENT::init_21__21__21__21
                                                                                            const GGS_Bool & in_mIsInternal,
                                                                                            Compiler * inCompiler
                                                                                            COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_FilewrapperMap_2D_ELEMENT result ;
+  GGS_FilewrapperMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mFilewrapperPath = in_mFilewrapperPath ;
@@ -12092,12 +12092,12 @@ GGS_FilewrapperMap_2D_ELEMENT GGS_FilewrapperMap_2D_ELEMENT::init_21__21__21__21
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_FilewrapperMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_FilewrapperMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FilewrapperMap_2D_ELEMENT::GGS_FilewrapperMap_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_FilewrapperMap_5F_element::GGS_FilewrapperMap_5F_element (const GGS_LocatedString & inOperand0,
                                                               const GGS_LocatedString & inOperand1,
                                                               const GGS__5B_LocatedString_5D_ & inOperand2,
                                                               const GGS_WrapperFileMap & inOperand3,
@@ -12113,13 +12113,13 @@ mProperty_mIsInternal (inOperand5) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_FilewrapperMap_2D_ELEMENT::isValid (void) const {
+bool GGS_FilewrapperMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mFilewrapperPath.isValid () && mProperty_mFilewrapperExtensionList.isValid () && mProperty_mFilewrapperFileMap.isValid () && mProperty_mFilewrapperDirectoryMap.isValid () && mProperty_mIsInternal.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_FilewrapperMap_2D_ELEMENT::drop (void) {
+void GGS_FilewrapperMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mFilewrapperPath.drop () ;
   mProperty_mFilewrapperExtensionList.drop () ;
@@ -12130,43 +12130,43 @@ void GGS_FilewrapperMap_2D_ELEMENT::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_FilewrapperMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_FilewrapperMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@FilewrapperMap-ELEMENT" ;
+    s = "@FilewrapperMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @FilewrapperMap-ELEMENT?
+//Optional @FilewrapperMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_FilewrapperMap_2D_ELEMENT_3F_::GGS_FilewrapperMap_2D_ELEMENT_3F_ (void) :
+GGS_FilewrapperMap_5F_element_3F_::GGS_FilewrapperMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FilewrapperMap_2D_ELEMENT_3F_::GGS_FilewrapperMap_2D_ELEMENT_3F_ (const GGS_FilewrapperMap_2D_ELEMENT & inSource) :
+GGS_FilewrapperMap_5F_element_3F_::GGS_FilewrapperMap_5F_element_3F_ (const GGS_FilewrapperMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_FilewrapperMap_2D_ELEMENT_3F_ GGS_FilewrapperMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_FilewrapperMap_2D_ELEMENT_3F_ result ;
+GGS_FilewrapperMap_5F_element_3F_ GGS_FilewrapperMap_5F_element_3F_::init_nil (void) {
+  GGS_FilewrapperMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_FilewrapperMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_FilewrapperMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -12183,20 +12183,20 @@ bool GGS_FilewrapperMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_FilewrapperMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_FilewrapperMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_FilewrapperMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_FilewrapperMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_FilewrapperMap_2D_ELEMENT () ;
+  mValue = GGS_FilewrapperMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_FilewrapperMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_FilewrapperMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -12214,29 +12214,29 @@ GGS_String GGS_FilewrapperMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATIO
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_WrapperExtensionMap_2D_ELEMENT::GGS_WrapperExtensionMap_2D_ELEMENT (void) :
+GGS_WrapperExtensionMap_5F_element::GGS_WrapperExtensionMap_5F_element (void) :
 mProperty_lkey () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_WrapperExtensionMap_2D_ELEMENT::GGS_WrapperExtensionMap_2D_ELEMENT (const GGS_WrapperExtensionMap_2D_ELEMENT & inSource) :
+GGS_WrapperExtensionMap_5F_element::GGS_WrapperExtensionMap_5F_element (const GGS_WrapperExtensionMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_WrapperExtensionMap_2D_ELEMENT & GGS_WrapperExtensionMap_2D_ELEMENT::operator = (const GGS_WrapperExtensionMap_2D_ELEMENT & inSource) {
+GGS_WrapperExtensionMap_5F_element & GGS_WrapperExtensionMap_5F_element::operator = (const GGS_WrapperExtensionMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_WrapperExtensionMap_2D_ELEMENT GGS_WrapperExtensionMap_2D_ELEMENT::init_21_ (const GGS_LocatedString & in_lkey,
+GGS_WrapperExtensionMap_5F_element GGS_WrapperExtensionMap_5F_element::init_21_ (const GGS_LocatedString & in_lkey,
                                                                                  Compiler * inCompiler
                                                                                  COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_WrapperExtensionMap_2D_ELEMENT result ;
+  GGS_WrapperExtensionMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   return result ;
@@ -12244,66 +12244,66 @@ GGS_WrapperExtensionMap_2D_ELEMENT GGS_WrapperExtensionMap_2D_ELEMENT::init_21_ 
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_WrapperExtensionMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_WrapperExtensionMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_WrapperExtensionMap_2D_ELEMENT::GGS_WrapperExtensionMap_2D_ELEMENT (const GGS_LocatedString & inOperand0) :
+GGS_WrapperExtensionMap_5F_element::GGS_WrapperExtensionMap_5F_element (const GGS_LocatedString & inOperand0) :
 mProperty_lkey (inOperand0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_WrapperExtensionMap_2D_ELEMENT::isValid (void) const {
+bool GGS_WrapperExtensionMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_WrapperExtensionMap_2D_ELEMENT::drop (void) {
+void GGS_WrapperExtensionMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_WrapperExtensionMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_WrapperExtensionMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@WrapperExtensionMap-ELEMENT" ;
+    s = "@WrapperExtensionMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @WrapperExtensionMap-ELEMENT?
+//Optional @WrapperExtensionMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_WrapperExtensionMap_2D_ELEMENT_3F_::GGS_WrapperExtensionMap_2D_ELEMENT_3F_ (void) :
+GGS_WrapperExtensionMap_5F_element_3F_::GGS_WrapperExtensionMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_WrapperExtensionMap_2D_ELEMENT_3F_::GGS_WrapperExtensionMap_2D_ELEMENT_3F_ (const GGS_WrapperExtensionMap_2D_ELEMENT & inSource) :
+GGS_WrapperExtensionMap_5F_element_3F_::GGS_WrapperExtensionMap_5F_element_3F_ (const GGS_WrapperExtensionMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_WrapperExtensionMap_2D_ELEMENT_3F_ GGS_WrapperExtensionMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_WrapperExtensionMap_2D_ELEMENT_3F_ result ;
+GGS_WrapperExtensionMap_5F_element_3F_ GGS_WrapperExtensionMap_5F_element_3F_::init_nil (void) {
+  GGS_WrapperExtensionMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_WrapperExtensionMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_WrapperExtensionMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -12320,20 +12320,20 @@ bool GGS_WrapperExtensionMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_WrapperExtensionMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_WrapperExtensionMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_WrapperExtensionMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_WrapperExtensionMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_WrapperExtensionMap_2D_ELEMENT () ;
+  mValue = GGS_WrapperExtensionMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_WrapperExtensionMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_WrapperExtensionMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -12351,7 +12351,7 @@ GGS_String GGS_WrapperExtensionMap_2D_ELEMENT_3F_::getter_description (UNUSED_LO
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_WrapperFileMap_2D_ELEMENT::GGS_WrapperFileMap_2D_ELEMENT (void) :
+GGS_WrapperFileMap_5F_element::GGS_WrapperFileMap_5F_element (void) :
 mProperty_lkey (),
 mProperty_mAbsoluteFilePath (),
 mProperty_mIsTextFile (),
@@ -12361,7 +12361,7 @@ mProperty_mWrapperFileIndex () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_WrapperFileMap_2D_ELEMENT::GGS_WrapperFileMap_2D_ELEMENT (const GGS_WrapperFileMap_2D_ELEMENT & inSource) :
+GGS_WrapperFileMap_5F_element::GGS_WrapperFileMap_5F_element (const GGS_WrapperFileMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mAbsoluteFilePath (inSource.mProperty_mAbsoluteFilePath),
 mProperty_mIsTextFile (inSource.mProperty_mIsTextFile),
@@ -12371,7 +12371,7 @@ mProperty_mWrapperFileIndex (inSource.mProperty_mWrapperFileIndex) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_WrapperFileMap_2D_ELEMENT & GGS_WrapperFileMap_2D_ELEMENT::operator = (const GGS_WrapperFileMap_2D_ELEMENT & inSource) {
+GGS_WrapperFileMap_5F_element & GGS_WrapperFileMap_5F_element::operator = (const GGS_WrapperFileMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mAbsoluteFilePath = inSource.mProperty_mAbsoluteFilePath ;
   mProperty_mIsTextFile = inSource.mProperty_mIsTextFile ;
@@ -12382,14 +12382,14 @@ GGS_WrapperFileMap_2D_ELEMENT & GGS_WrapperFileMap_2D_ELEMENT::operator = (const
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_WrapperFileMap_2D_ELEMENT GGS_WrapperFileMap_2D_ELEMENT::init_21__21__21__21__21_ (const GGS_LocatedString & in_lkey,
+GGS_WrapperFileMap_5F_element GGS_WrapperFileMap_5F_element::init_21__21__21__21__21_ (const GGS_LocatedString & in_lkey,
                                                                                        const GGS_String & in_mAbsoluteFilePath,
                                                                                        const GGS_Bool & in_mIsTextFile,
                                                                                        const GGS_U_33__32_ & in_mWrapperDirectoryIndex,
                                                                                        const GGS_U_33__32_ & in_mWrapperFileIndex,
                                                                                        Compiler * inCompiler
                                                                                        COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_WrapperFileMap_2D_ELEMENT result ;
+  GGS_WrapperFileMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mAbsoluteFilePath = in_mAbsoluteFilePath ;
@@ -12401,12 +12401,12 @@ GGS_WrapperFileMap_2D_ELEMENT GGS_WrapperFileMap_2D_ELEMENT::init_21__21__21__21
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_WrapperFileMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_WrapperFileMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_WrapperFileMap_2D_ELEMENT::GGS_WrapperFileMap_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_WrapperFileMap_5F_element::GGS_WrapperFileMap_5F_element (const GGS_LocatedString & inOperand0,
                                                               const GGS_String & inOperand1,
                                                               const GGS_Bool & inOperand2,
                                                               const GGS_U_33__32_ & inOperand3,
@@ -12420,13 +12420,13 @@ mProperty_mWrapperFileIndex (inOperand4) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_WrapperFileMap_2D_ELEMENT::isValid (void) const {
+bool GGS_WrapperFileMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mAbsoluteFilePath.isValid () && mProperty_mIsTextFile.isValid () && mProperty_mWrapperDirectoryIndex.isValid () && mProperty_mWrapperFileIndex.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_WrapperFileMap_2D_ELEMENT::drop (void) {
+void GGS_WrapperFileMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mAbsoluteFilePath.drop () ;
   mProperty_mIsTextFile.drop () ;
@@ -12436,43 +12436,43 @@ void GGS_WrapperFileMap_2D_ELEMENT::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_WrapperFileMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_WrapperFileMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@WrapperFileMap-ELEMENT" ;
+    s = "@WrapperFileMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @WrapperFileMap-ELEMENT?
+//Optional @WrapperFileMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_WrapperFileMap_2D_ELEMENT_3F_::GGS_WrapperFileMap_2D_ELEMENT_3F_ (void) :
+GGS_WrapperFileMap_5F_element_3F_::GGS_WrapperFileMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_WrapperFileMap_2D_ELEMENT_3F_::GGS_WrapperFileMap_2D_ELEMENT_3F_ (const GGS_WrapperFileMap_2D_ELEMENT & inSource) :
+GGS_WrapperFileMap_5F_element_3F_::GGS_WrapperFileMap_5F_element_3F_ (const GGS_WrapperFileMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_WrapperFileMap_2D_ELEMENT_3F_ GGS_WrapperFileMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_WrapperFileMap_2D_ELEMENT_3F_ result ;
+GGS_WrapperFileMap_5F_element_3F_ GGS_WrapperFileMap_5F_element_3F_::init_nil (void) {
+  GGS_WrapperFileMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_WrapperFileMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_WrapperFileMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -12489,20 +12489,20 @@ bool GGS_WrapperFileMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_WrapperFileMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_WrapperFileMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_WrapperFileMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_WrapperFileMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_WrapperFileMap_2D_ELEMENT () ;
+  mValue = GGS_WrapperFileMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_WrapperFileMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_WrapperFileMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -12520,7 +12520,7 @@ GGS_String GGS_WrapperFileMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATIO
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_WrapperDirectoryMap_2D_ELEMENT::GGS_WrapperDirectoryMap_2D_ELEMENT (void) :
+GGS_WrapperDirectoryMap_5F_element::GGS_WrapperDirectoryMap_5F_element (void) :
 mProperty_lkey (),
 mProperty_mRegularFileMap (),
 mProperty_mDirectoryMap (),
@@ -12529,7 +12529,7 @@ mProperty_mWrapperDirectoryIndex () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_WrapperDirectoryMap_2D_ELEMENT::GGS_WrapperDirectoryMap_2D_ELEMENT (const GGS_WrapperDirectoryMap_2D_ELEMENT & inSource) :
+GGS_WrapperDirectoryMap_5F_element::GGS_WrapperDirectoryMap_5F_element (const GGS_WrapperDirectoryMap_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mRegularFileMap (inSource.mProperty_mRegularFileMap),
 mProperty_mDirectoryMap (inSource.mProperty_mDirectoryMap),
@@ -12538,7 +12538,7 @@ mProperty_mWrapperDirectoryIndex (inSource.mProperty_mWrapperDirectoryIndex) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_WrapperDirectoryMap_2D_ELEMENT & GGS_WrapperDirectoryMap_2D_ELEMENT::operator = (const GGS_WrapperDirectoryMap_2D_ELEMENT & inSource) {
+GGS_WrapperDirectoryMap_5F_element & GGS_WrapperDirectoryMap_5F_element::operator = (const GGS_WrapperDirectoryMap_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mRegularFileMap = inSource.mProperty_mRegularFileMap ;
   mProperty_mDirectoryMap = inSource.mProperty_mDirectoryMap ;
@@ -12548,13 +12548,13 @@ GGS_WrapperDirectoryMap_2D_ELEMENT & GGS_WrapperDirectoryMap_2D_ELEMENT::operato
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_WrapperDirectoryMap_2D_ELEMENT GGS_WrapperDirectoryMap_2D_ELEMENT::init_21__21__21__21_ (const GGS_LocatedString & in_lkey,
+GGS_WrapperDirectoryMap_5F_element GGS_WrapperDirectoryMap_5F_element::init_21__21__21__21_ (const GGS_LocatedString & in_lkey,
                                                                                              const GGS_WrapperFileMap & in_mRegularFileMap,
                                                                                              const GGS_WrapperDirectoryMap & in_mDirectoryMap,
                                                                                              const GGS_U_33__32_ & in_mWrapperDirectoryIndex,
                                                                                              Compiler * inCompiler
                                                                                              COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_WrapperDirectoryMap_2D_ELEMENT result ;
+  GGS_WrapperDirectoryMap_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mRegularFileMap = in_mRegularFileMap ;
@@ -12565,12 +12565,12 @@ GGS_WrapperDirectoryMap_2D_ELEMENT GGS_WrapperDirectoryMap_2D_ELEMENT::init_21__
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_WrapperDirectoryMap_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_WrapperDirectoryMap_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_WrapperDirectoryMap_2D_ELEMENT::GGS_WrapperDirectoryMap_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_WrapperDirectoryMap_5F_element::GGS_WrapperDirectoryMap_5F_element (const GGS_LocatedString & inOperand0,
                                                                         const GGS_WrapperFileMap & inOperand1,
                                                                         const GGS_WrapperDirectoryMap & inOperand2,
                                                                         const GGS_U_33__32_ & inOperand3) :
@@ -12582,13 +12582,13 @@ mProperty_mWrapperDirectoryIndex (inOperand3) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_WrapperDirectoryMap_2D_ELEMENT::isValid (void) const {
+bool GGS_WrapperDirectoryMap_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mRegularFileMap.isValid () && mProperty_mDirectoryMap.isValid () && mProperty_mWrapperDirectoryIndex.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_WrapperDirectoryMap_2D_ELEMENT::drop (void) {
+void GGS_WrapperDirectoryMap_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mRegularFileMap.drop () ;
   mProperty_mDirectoryMap.drop () ;
@@ -12597,43 +12597,43 @@ void GGS_WrapperDirectoryMap_2D_ELEMENT::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_WrapperDirectoryMap_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_WrapperDirectoryMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@WrapperDirectoryMap-ELEMENT" ;
+    s = "@WrapperDirectoryMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @WrapperDirectoryMap-ELEMENT?
+//Optional @WrapperDirectoryMap_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_WrapperDirectoryMap_2D_ELEMENT_3F_::GGS_WrapperDirectoryMap_2D_ELEMENT_3F_ (void) :
+GGS_WrapperDirectoryMap_5F_element_3F_::GGS_WrapperDirectoryMap_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_WrapperDirectoryMap_2D_ELEMENT_3F_::GGS_WrapperDirectoryMap_2D_ELEMENT_3F_ (const GGS_WrapperDirectoryMap_2D_ELEMENT & inSource) :
+GGS_WrapperDirectoryMap_5F_element_3F_::GGS_WrapperDirectoryMap_5F_element_3F_ (const GGS_WrapperDirectoryMap_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_WrapperDirectoryMap_2D_ELEMENT_3F_ GGS_WrapperDirectoryMap_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_WrapperDirectoryMap_2D_ELEMENT_3F_ result ;
+GGS_WrapperDirectoryMap_5F_element_3F_ GGS_WrapperDirectoryMap_5F_element_3F_::init_nil (void) {
+  GGS_WrapperDirectoryMap_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_WrapperDirectoryMap_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_WrapperDirectoryMap_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -12650,20 +12650,20 @@ bool GGS_WrapperDirectoryMap_2D_ELEMENT_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_WrapperDirectoryMap_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_WrapperDirectoryMap_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_WrapperDirectoryMap_2D_ELEMENT_3F_::drop (void) {
+void GGS_WrapperDirectoryMap_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_WrapperDirectoryMap_2D_ELEMENT () ;
+  mValue = GGS_WrapperDirectoryMap_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_WrapperDirectoryMap_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_WrapperDirectoryMap_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -12825,29 +12825,29 @@ GGS_String GGS__5B_UnifiedTypeMapEntry_5D__3F_::getter_description (UNUSED_LOCAT
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT::GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT (void) :
+GGS_ExtensionMethodMapForGlobalCheckings_5F_element::GGS_ExtensionMethodMapForGlobalCheckings_5F_element (void) :
 mProperty_lkey () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT::GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT (const GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT & inSource) :
+GGS_ExtensionMethodMapForGlobalCheckings_5F_element::GGS_ExtensionMethodMapForGlobalCheckings_5F_element (const GGS_ExtensionMethodMapForGlobalCheckings_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT & GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT::operator = (const GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT & inSource) {
+GGS_ExtensionMethodMapForGlobalCheckings_5F_element & GGS_ExtensionMethodMapForGlobalCheckings_5F_element::operator = (const GGS_ExtensionMethodMapForGlobalCheckings_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT::init_21_ (const GGS_LocatedString & in_lkey,
+GGS_ExtensionMethodMapForGlobalCheckings_5F_element GGS_ExtensionMethodMapForGlobalCheckings_5F_element::init_21_ (const GGS_LocatedString & in_lkey,
                                                                                                                    Compiler * inCompiler
                                                                                                                    COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT result ;
+  GGS_ExtensionMethodMapForGlobalCheckings_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   return result ;
@@ -12855,66 +12855,66 @@ GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT GGS_ExtensionMethodMapForGlo
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_ExtensionMethodMapForGlobalCheckings_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT::GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT (const GGS_LocatedString & inOperand0) :
+GGS_ExtensionMethodMapForGlobalCheckings_5F_element::GGS_ExtensionMethodMapForGlobalCheckings_5F_element (const GGS_LocatedString & inOperand0) :
 mProperty_lkey (inOperand0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT::isValid (void) const {
+bool GGS_ExtensionMethodMapForGlobalCheckings_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT::drop (void) {
+void GGS_ExtensionMethodMapForGlobalCheckings_5F_element::drop (void) {
   mProperty_lkey.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_ExtensionMethodMapForGlobalCheckings_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ExtensionMethodMapForGlobalCheckings-ELEMENT" ;
+    s = "@ExtensionMethodMapForGlobalCheckings_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @ExtensionMethodMapForGlobalCheckings-ELEMENT?
+//Optional @ExtensionMethodMapForGlobalCheckings_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT_3F_::GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT_3F_ (void) :
+GGS_ExtensionMethodMapForGlobalCheckings_5F_element_3F_::GGS_ExtensionMethodMapForGlobalCheckings_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT_3F_::GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT_3F_ (const GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT & inSource) :
+GGS_ExtensionMethodMapForGlobalCheckings_5F_element_3F_::GGS_ExtensionMethodMapForGlobalCheckings_5F_element_3F_ (const GGS_ExtensionMethodMapForGlobalCheckings_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT_3F_ GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT_3F_ result ;
+GGS_ExtensionMethodMapForGlobalCheckings_5F_element_3F_ GGS_ExtensionMethodMapForGlobalCheckings_5F_element_3F_::init_nil (void) {
+  GGS_ExtensionMethodMapForGlobalCheckings_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_ExtensionMethodMapForGlobalCheckings_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -12931,20 +12931,20 @@ bool GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT_3F_::isValid (void) con
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_ExtensionMethodMapForGlobalCheckings_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT_3F_::drop (void) {
+void GGS_ExtensionMethodMapForGlobalCheckings_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT () ;
+  mValue = GGS_ExtensionMethodMapForGlobalCheckings_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_ExtensionMethodMapForGlobalCheckings_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -12962,29 +12962,29 @@ GGS_String GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT_3F_::getter_descr
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT::GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT (void) :
+GGS_ExtensionSetterMapForGlobalCheckings_5F_element::GGS_ExtensionSetterMapForGlobalCheckings_5F_element (void) :
 mProperty_lkey () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT::GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT (const GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT & inSource) :
+GGS_ExtensionSetterMapForGlobalCheckings_5F_element::GGS_ExtensionSetterMapForGlobalCheckings_5F_element (const GGS_ExtensionSetterMapForGlobalCheckings_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT & GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT::operator = (const GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT & inSource) {
+GGS_ExtensionSetterMapForGlobalCheckings_5F_element & GGS_ExtensionSetterMapForGlobalCheckings_5F_element::operator = (const GGS_ExtensionSetterMapForGlobalCheckings_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT::init_21_ (const GGS_LocatedString & in_lkey,
+GGS_ExtensionSetterMapForGlobalCheckings_5F_element GGS_ExtensionSetterMapForGlobalCheckings_5F_element::init_21_ (const GGS_LocatedString & in_lkey,
                                                                                                                    Compiler * inCompiler
                                                                                                                    COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT result ;
+  GGS_ExtensionSetterMapForGlobalCheckings_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   return result ;
@@ -12992,66 +12992,66 @@ GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT GGS_ExtensionSetterMapForGlo
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_ExtensionSetterMapForGlobalCheckings_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT::GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT (const GGS_LocatedString & inOperand0) :
+GGS_ExtensionSetterMapForGlobalCheckings_5F_element::GGS_ExtensionSetterMapForGlobalCheckings_5F_element (const GGS_LocatedString & inOperand0) :
 mProperty_lkey (inOperand0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT::isValid (void) const {
+bool GGS_ExtensionSetterMapForGlobalCheckings_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT::drop (void) {
+void GGS_ExtensionSetterMapForGlobalCheckings_5F_element::drop (void) {
   mProperty_lkey.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_ExtensionSetterMapForGlobalCheckings_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ExtensionSetterMapForGlobalCheckings-ELEMENT" ;
+    s = "@ExtensionSetterMapForGlobalCheckings_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @ExtensionSetterMapForGlobalCheckings-ELEMENT?
+//Optional @ExtensionSetterMapForGlobalCheckings_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT_3F_::GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT_3F_ (void) :
+GGS_ExtensionSetterMapForGlobalCheckings_5F_element_3F_::GGS_ExtensionSetterMapForGlobalCheckings_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT_3F_::GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT_3F_ (const GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT & inSource) :
+GGS_ExtensionSetterMapForGlobalCheckings_5F_element_3F_::GGS_ExtensionSetterMapForGlobalCheckings_5F_element_3F_ (const GGS_ExtensionSetterMapForGlobalCheckings_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT_3F_ GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT_3F_ result ;
+GGS_ExtensionSetterMapForGlobalCheckings_5F_element_3F_ GGS_ExtensionSetterMapForGlobalCheckings_5F_element_3F_::init_nil (void) {
+  GGS_ExtensionSetterMapForGlobalCheckings_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_ExtensionSetterMapForGlobalCheckings_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -13068,20 +13068,20 @@ bool GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT_3F_::isValid (void) con
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_ExtensionSetterMapForGlobalCheckings_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT_3F_::drop (void) {
+void GGS_ExtensionSetterMapForGlobalCheckings_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT () ;
+  mValue = GGS_ExtensionSetterMapForGlobalCheckings_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_ExtensionSetterMapForGlobalCheckings_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -13099,29 +13099,29 @@ GGS_String GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT_3F_::getter_descr
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT::GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT (void) :
+GGS_ExtensionGetterMapForGlobalCheckings_5F_element::GGS_ExtensionGetterMapForGlobalCheckings_5F_element (void) :
 mProperty_lkey () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT::GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT (const GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT & inSource) :
+GGS_ExtensionGetterMapForGlobalCheckings_5F_element::GGS_ExtensionGetterMapForGlobalCheckings_5F_element (const GGS_ExtensionGetterMapForGlobalCheckings_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT & GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT::operator = (const GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT & inSource) {
+GGS_ExtensionGetterMapForGlobalCheckings_5F_element & GGS_ExtensionGetterMapForGlobalCheckings_5F_element::operator = (const GGS_ExtensionGetterMapForGlobalCheckings_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT::init_21_ (const GGS_LocatedString & in_lkey,
+GGS_ExtensionGetterMapForGlobalCheckings_5F_element GGS_ExtensionGetterMapForGlobalCheckings_5F_element::init_21_ (const GGS_LocatedString & in_lkey,
                                                                                                                    Compiler * inCompiler
                                                                                                                    COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT result ;
+  GGS_ExtensionGetterMapForGlobalCheckings_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   return result ;
@@ -13129,66 +13129,66 @@ GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT GGS_ExtensionGetterMapForGlo
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_ExtensionGetterMapForGlobalCheckings_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT::GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT (const GGS_LocatedString & inOperand0) :
+GGS_ExtensionGetterMapForGlobalCheckings_5F_element::GGS_ExtensionGetterMapForGlobalCheckings_5F_element (const GGS_LocatedString & inOperand0) :
 mProperty_lkey (inOperand0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT::isValid (void) const {
+bool GGS_ExtensionGetterMapForGlobalCheckings_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT::drop (void) {
+void GGS_ExtensionGetterMapForGlobalCheckings_5F_element::drop (void) {
   mProperty_lkey.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_ExtensionGetterMapForGlobalCheckings_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ExtensionGetterMapForGlobalCheckings-ELEMENT" ;
+    s = "@ExtensionGetterMapForGlobalCheckings_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @ExtensionGetterMapForGlobalCheckings-ELEMENT?
+//Optional @ExtensionGetterMapForGlobalCheckings_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT_3F_::GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT_3F_ (void) :
+GGS_ExtensionGetterMapForGlobalCheckings_5F_element_3F_::GGS_ExtensionGetterMapForGlobalCheckings_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT_3F_::GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT_3F_ (const GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT & inSource) :
+GGS_ExtensionGetterMapForGlobalCheckings_5F_element_3F_::GGS_ExtensionGetterMapForGlobalCheckings_5F_element_3F_ (const GGS_ExtensionGetterMapForGlobalCheckings_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT_3F_ GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT_3F_ result ;
+GGS_ExtensionGetterMapForGlobalCheckings_5F_element_3F_ GGS_ExtensionGetterMapForGlobalCheckings_5F_element_3F_::init_nil (void) {
+  GGS_ExtensionGetterMapForGlobalCheckings_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_ExtensionGetterMapForGlobalCheckings_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -13205,20 +13205,20 @@ bool GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT_3F_::isValid (void) con
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_ExtensionGetterMapForGlobalCheckings_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT_3F_::drop (void) {
+void GGS_ExtensionGetterMapForGlobalCheckings_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT () ;
+  mValue = GGS_ExtensionGetterMapForGlobalCheckings_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_ExtensionGetterMapForGlobalCheckings_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -13236,21 +13236,21 @@ GGS_String GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT_3F_::getter_descr
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_NonterminalSymbolLabelMapForGrammarAnalysis_2D_ELEMENT::GGS_NonterminalSymbolLabelMapForGrammarAnalysis_2D_ELEMENT (void) :
+GGS_NonterminalSymbolLabelMapForGrammarAnalysis_5F_element::GGS_NonterminalSymbolLabelMapForGrammarAnalysis_5F_element (void) :
 mProperty_lkey (),
 mProperty_mFormalParametersList () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_NonterminalSymbolLabelMapForGrammarAnalysis_2D_ELEMENT::GGS_NonterminalSymbolLabelMapForGrammarAnalysis_2D_ELEMENT (const GGS_NonterminalSymbolLabelMapForGrammarAnalysis_2D_ELEMENT & inSource) :
+GGS_NonterminalSymbolLabelMapForGrammarAnalysis_5F_element::GGS_NonterminalSymbolLabelMapForGrammarAnalysis_5F_element (const GGS_NonterminalSymbolLabelMapForGrammarAnalysis_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mFormalParametersList (inSource.mProperty_mFormalParametersList) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_NonterminalSymbolLabelMapForGrammarAnalysis_2D_ELEMENT & GGS_NonterminalSymbolLabelMapForGrammarAnalysis_2D_ELEMENT::operator = (const GGS_NonterminalSymbolLabelMapForGrammarAnalysis_2D_ELEMENT & inSource) {
+GGS_NonterminalSymbolLabelMapForGrammarAnalysis_5F_element & GGS_NonterminalSymbolLabelMapForGrammarAnalysis_5F_element::operator = (const GGS_NonterminalSymbolLabelMapForGrammarAnalysis_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mFormalParametersList = inSource.mProperty_mFormalParametersList ;
   return *this ;
@@ -13258,11 +13258,11 @@ GGS_NonterminalSymbolLabelMapForGrammarAnalysis_2D_ELEMENT & GGS_NonterminalSymb
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_NonterminalSymbolLabelMapForGrammarAnalysis_2D_ELEMENT GGS_NonterminalSymbolLabelMapForGrammarAnalysis_2D_ELEMENT::init_21__21_ (const GGS_LocatedString & in_lkey,
+GGS_NonterminalSymbolLabelMapForGrammarAnalysis_5F_element GGS_NonterminalSymbolLabelMapForGrammarAnalysis_5F_element::init_21__21_ (const GGS_LocatedString & in_lkey,
                                                                                                                                      const GGS__5B_SignatureElementForGrammarAnalysis_5D_ & in_mFormalParametersList,
                                                                                                                                      Compiler * inCompiler
                                                                                                                                      COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_NonterminalSymbolLabelMapForGrammarAnalysis_2D_ELEMENT result ;
+  GGS_NonterminalSymbolLabelMapForGrammarAnalysis_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mFormalParametersList = in_mFormalParametersList ;
@@ -13271,12 +13271,12 @@ GGS_NonterminalSymbolLabelMapForGrammarAnalysis_2D_ELEMENT GGS_NonterminalSymbol
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_NonterminalSymbolLabelMapForGrammarAnalysis_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_NonterminalSymbolLabelMapForGrammarAnalysis_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_NonterminalSymbolLabelMapForGrammarAnalysis_2D_ELEMENT::GGS_NonterminalSymbolLabelMapForGrammarAnalysis_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_NonterminalSymbolLabelMapForGrammarAnalysis_5F_element::GGS_NonterminalSymbolLabelMapForGrammarAnalysis_5F_element (const GGS_LocatedString & inOperand0,
                                                                                                                         const GGS__5B_SignatureElementForGrammarAnalysis_5D_ & inOperand1) :
 mProperty_lkey (inOperand0),
 mProperty_mFormalParametersList (inOperand1) {
@@ -13284,56 +13284,56 @@ mProperty_mFormalParametersList (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_NonterminalSymbolLabelMapForGrammarAnalysis_2D_ELEMENT::isValid (void) const {
+bool GGS_NonterminalSymbolLabelMapForGrammarAnalysis_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mFormalParametersList.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_NonterminalSymbolLabelMapForGrammarAnalysis_2D_ELEMENT::drop (void) {
+void GGS_NonterminalSymbolLabelMapForGrammarAnalysis_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mFormalParametersList.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_NonterminalSymbolLabelMapForGrammarAnalysis_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_NonterminalSymbolLabelMapForGrammarAnalysis_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@NonterminalSymbolLabelMapForGrammarAnalysis-ELEMENT" ;
+    s = "@NonterminalSymbolLabelMapForGrammarAnalysis_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @NonterminalSymbolLabelMapForGrammarAnalysis-ELEMENT?
+//Optional @NonterminalSymbolLabelMapForGrammarAnalysis_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_NonterminalSymbolLabelMapForGrammarAnalysis_2D_ELEMENT_3F_::GGS_NonterminalSymbolLabelMapForGrammarAnalysis_2D_ELEMENT_3F_ (void) :
+GGS_NonterminalSymbolLabelMapForGrammarAnalysis_5F_element_3F_::GGS_NonterminalSymbolLabelMapForGrammarAnalysis_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_NonterminalSymbolLabelMapForGrammarAnalysis_2D_ELEMENT_3F_::GGS_NonterminalSymbolLabelMapForGrammarAnalysis_2D_ELEMENT_3F_ (const GGS_NonterminalSymbolLabelMapForGrammarAnalysis_2D_ELEMENT & inSource) :
+GGS_NonterminalSymbolLabelMapForGrammarAnalysis_5F_element_3F_::GGS_NonterminalSymbolLabelMapForGrammarAnalysis_5F_element_3F_ (const GGS_NonterminalSymbolLabelMapForGrammarAnalysis_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_NonterminalSymbolLabelMapForGrammarAnalysis_2D_ELEMENT_3F_ GGS_NonterminalSymbolLabelMapForGrammarAnalysis_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_NonterminalSymbolLabelMapForGrammarAnalysis_2D_ELEMENT_3F_ result ;
+GGS_NonterminalSymbolLabelMapForGrammarAnalysis_5F_element_3F_ GGS_NonterminalSymbolLabelMapForGrammarAnalysis_5F_element_3F_::init_nil (void) {
+  GGS_NonterminalSymbolLabelMapForGrammarAnalysis_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_NonterminalSymbolLabelMapForGrammarAnalysis_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_NonterminalSymbolLabelMapForGrammarAnalysis_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -13350,20 +13350,20 @@ bool GGS_NonterminalSymbolLabelMapForGrammarAnalysis_2D_ELEMENT_3F_::isValid (vo
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_NonterminalSymbolLabelMapForGrammarAnalysis_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_NonterminalSymbolLabelMapForGrammarAnalysis_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_NonterminalSymbolLabelMapForGrammarAnalysis_2D_ELEMENT_3F_::drop (void) {
+void GGS_NonterminalSymbolLabelMapForGrammarAnalysis_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_NonterminalSymbolLabelMapForGrammarAnalysis_2D_ELEMENT () ;
+  mValue = GGS_NonterminalSymbolLabelMapForGrammarAnalysis_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_NonterminalSymbolLabelMapForGrammarAnalysis_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_NonterminalSymbolLabelMapForGrammarAnalysis_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -13381,7 +13381,7 @@ GGS_String GGS_NonterminalSymbolLabelMapForGrammarAnalysis_2D_ELEMENT_3F_::gette
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_NonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT::GGS_NonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT (void) :
+GGS_NonTerminalSymbolMapForGrammarAnalysis_5F_element::GGS_NonTerminalSymbolMapForGrammarAnalysis_5F_element (void) :
 mProperty_lkey (),
 mProperty_mNonTerminalIndex (),
 mProperty_mNonterminalSymbolParametersMap () {
@@ -13389,7 +13389,7 @@ mProperty_mNonterminalSymbolParametersMap () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_NonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT::GGS_NonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT (const GGS_NonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT & inSource) :
+GGS_NonTerminalSymbolMapForGrammarAnalysis_5F_element::GGS_NonTerminalSymbolMapForGrammarAnalysis_5F_element (const GGS_NonTerminalSymbolMapForGrammarAnalysis_5F_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mNonTerminalIndex (inSource.mProperty_mNonTerminalIndex),
 mProperty_mNonterminalSymbolParametersMap (inSource.mProperty_mNonterminalSymbolParametersMap) {
@@ -13397,7 +13397,7 @@ mProperty_mNonterminalSymbolParametersMap (inSource.mProperty_mNonterminalSymbol
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_NonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT & GGS_NonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT::operator = (const GGS_NonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT & inSource) {
+GGS_NonTerminalSymbolMapForGrammarAnalysis_5F_element & GGS_NonTerminalSymbolMapForGrammarAnalysis_5F_element::operator = (const GGS_NonTerminalSymbolMapForGrammarAnalysis_5F_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mNonTerminalIndex = inSource.mProperty_mNonTerminalIndex ;
   mProperty_mNonterminalSymbolParametersMap = inSource.mProperty_mNonterminalSymbolParametersMap ;
@@ -13406,12 +13406,12 @@ GGS_NonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT & GGS_NonTerminalSymbolMap
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_NonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT GGS_NonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT::init_21__21__21_ (const GGS_LocatedString & in_lkey,
+GGS_NonTerminalSymbolMapForGrammarAnalysis_5F_element GGS_NonTerminalSymbolMapForGrammarAnalysis_5F_element::init_21__21__21_ (const GGS_LocatedString & in_lkey,
                                                                                                                                const GGS_U_33__32_ & in_mNonTerminalIndex,
                                                                                                                                const GGS_NonterminalSymbolLabelMapForGrammarAnalysis & in_mNonterminalSymbolParametersMap,
                                                                                                                                Compiler * inCompiler
                                                                                                                                COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_NonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT result ;
+  GGS_NonTerminalSymbolMapForGrammarAnalysis_5F_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mNonTerminalIndex = in_mNonTerminalIndex ;
@@ -13421,12 +13421,12 @@ GGS_NonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT GGS_NonTerminalSymbolMapFo
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_NonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_NonTerminalSymbolMapForGrammarAnalysis_5F_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_NonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT::GGS_NonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT (const GGS_LocatedString & inOperand0,
+GGS_NonTerminalSymbolMapForGrammarAnalysis_5F_element::GGS_NonTerminalSymbolMapForGrammarAnalysis_5F_element (const GGS_LocatedString & inOperand0,
                                                                                                               const GGS_U_33__32_ & inOperand1,
                                                                                                               const GGS_NonterminalSymbolLabelMapForGrammarAnalysis & inOperand2) :
 mProperty_lkey (inOperand0),
@@ -13436,13 +13436,13 @@ mProperty_mNonterminalSymbolParametersMap (inOperand2) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_NonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT::isValid (void) const {
+bool GGS_NonTerminalSymbolMapForGrammarAnalysis_5F_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mNonTerminalIndex.isValid () && mProperty_mNonterminalSymbolParametersMap.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_NonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT::drop (void) {
+void GGS_NonTerminalSymbolMapForGrammarAnalysis_5F_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mNonTerminalIndex.drop () ;
   mProperty_mNonterminalSymbolParametersMap.drop () ;
@@ -13450,43 +13450,43 @@ void GGS_NonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_NonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_NonTerminalSymbolMapForGrammarAnalysis_5F_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@NonTerminalSymbolMapForGrammarAnalysis-ELEMENT" ;
+    s = "@NonTerminalSymbolMapForGrammarAnalysis_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @NonTerminalSymbolMapForGrammarAnalysis-ELEMENT?
+//Optional @NonTerminalSymbolMapForGrammarAnalysis_element?
 //--------------------------------------------------------------------------------------------------
 
-GGS_NonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT_3F_::GGS_NonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT_3F_ (void) :
+GGS_NonTerminalSymbolMapForGrammarAnalysis_5F_element_3F_::GGS_NonTerminalSymbolMapForGrammarAnalysis_5F_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_NonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT_3F_::GGS_NonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT_3F_ (const GGS_NonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT & inSource) :
+GGS_NonTerminalSymbolMapForGrammarAnalysis_5F_element_3F_::GGS_NonTerminalSymbolMapForGrammarAnalysis_5F_element_3F_ (const GGS_NonTerminalSymbolMapForGrammarAnalysis_5F_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_NonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT_3F_ GGS_NonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT_3F_::init_nil (void) {
-  GGS_NonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT_3F_ result ;
+GGS_NonTerminalSymbolMapForGrammarAnalysis_5F_element_3F_ GGS_NonTerminalSymbolMapForGrammarAnalysis_5F_element_3F_::init_nil (void) {
+  GGS_NonTerminalSymbolMapForGrammarAnalysis_5F_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_NonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT_3F_::isValid (void) const {
+bool GGS_NonTerminalSymbolMapForGrammarAnalysis_5F_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -13503,20 +13503,20 @@ bool GGS_NonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT_3F_::isValid (void) c
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_NonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT_3F_::isValuated (void) const {
+bool GGS_NonTerminalSymbolMapForGrammarAnalysis_5F_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_NonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT_3F_::drop (void) {
+void GGS_NonTerminalSymbolMapForGrammarAnalysis_5F_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_NonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT () ;
+  mValue = GGS_NonTerminalSymbolMapForGrammarAnalysis_5F_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_NonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_NonTerminalSymbolMapForGrammarAnalysis_5F_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :

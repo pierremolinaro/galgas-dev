@@ -117,9 +117,9 @@ final class EnumDeclarationAST : SemanticDeclarationAST {
     result = """
 #(for constant in self.mConstantList do
       if constant.associatedValueTypeList.count > 0 then
-        )#struct @#(!makeEmbeddedTypeName (!outer: self.enumTypeName, !inner: constant.name))# {\n#(
+        )#struct #(!makeEmbeddedTypeName (!outer: self.enumTypeName, !inner: constant.name))# {\n#(
           for associatedValue in constant.associatedValueTypeList do
-            )#  let @#(!associatedValue.typeName.string)# #(!associatedValue.valueName.string)#\n#(
+            )#  let #(!associatedValue.typeName.string)# #(!associatedValue.valueName.string)#\n#(
           end
         )#}\n\n#(
       end

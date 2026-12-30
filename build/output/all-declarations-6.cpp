@@ -12047,7 +12047,7 @@ GGS_Location GGS_EquatableExtensionMap::getter_locationForKey (const GGS_String 
                                                                COMMA_LOCATION_ARGS) const {
   GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_EquatableExtensionMap_2D_ELEMENT> info = infoForKey (inKey.stringValue ()) ;
+    const SharedGenericPtrWithValueSemantics <GGS_EquatableExtensionMap_5F_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
       String message = "'locationForKey' map reader run-time error: the '" ;
       message.appendString (inKey.stringValue ()) ;
@@ -12086,18 +12086,18 @@ void GGS_EquatableExtensionMap::drop (void)  {
 //--------------------------------------------------------------------------------------------------
 
 void GGS_EquatableExtensionMap::build (LOCATION_ARGS) {
-  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_EquatableExtensionMap_2D_ELEMENT>>::make (THERE) ;
+  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_EquatableExtensionMap_5F_element>>::make (THERE) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_EquatableExtensionMap::performInsert (const GGS_EquatableExtensionMap_2D_ELEMENT & inElement,
+void GGS_EquatableExtensionMap::performInsert (const GGS_EquatableExtensionMap_5F_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) {
   if (isValid () && inElement.mProperty_lkey.isValid ()) {
-    OptionalSharedRef <GenericMapNode <GGS_EquatableExtensionMap_2D_ELEMENT>> existingNode ;
+    OptionalSharedRef <GenericMapNode <GGS_EquatableExtensionMap_5F_element>> existingNode ;
     const bool allowReplacing = false ;
     mSharedRoot.insulate (THERE) ;
     mSharedRoot->insertOrReplaceInfo (
@@ -12122,12 +12122,12 @@ void GGS_EquatableExtensionMap::performInsert (const GGS_EquatableExtensionMap_2
 
 //--------------------------------------------------------------------------------------------------
 
-const SharedGenericPtrWithValueSemantics <GGS_EquatableExtensionMap_2D_ELEMENT>
+const SharedGenericPtrWithValueSemantics <GGS_EquatableExtensionMap_5F_element>
 GGS_EquatableExtensionMap::infoForKey (const String & inKey) const {
   if (mSharedRoot.isNotNil ()) {
     return mSharedRoot->infoForKey (inKey) ;
   }else{
-    return SharedGenericPtrWithValueSemantics <GGS_EquatableExtensionMap_2D_ELEMENT> () ;
+    return SharedGenericPtrWithValueSemantics <GGS_EquatableExtensionMap_5F_element> () ;
   }
 }
 
@@ -12143,12 +12143,12 @@ int32_t GGS_EquatableExtensionMap::count (void) const  {
 
 //--------------------------------------------------------------------------------------------------
 
-GenericArray <SharedGenericPtrWithValueSemantics <GGS_EquatableExtensionMap_2D_ELEMENT>>
+GenericArray <SharedGenericPtrWithValueSemantics <GGS_EquatableExtensionMap_5F_element>>
 GGS_EquatableExtensionMap::sortedInfoArray (void) const {
   if (mSharedRoot.isNotNil ()) {
     return mSharedRoot->sortedInfoArray () ;
   }else{
-    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_EquatableExtensionMap_2D_ELEMENT>> () ;
+    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_EquatableExtensionMap_5F_element>> () ;
   }
 }
 
@@ -12173,16 +12173,16 @@ void GGS_EquatableExtensionMap::findNearestKey (const String & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_EquatableExtensionMap_2D_ELEMENT_3F_ GGS_EquatableExtensionMap::readSubscript__3F_ (const class GGS_String & inKey,
+GGS_EquatableExtensionMap_5F_element_3F_ GGS_EquatableExtensionMap::readSubscript__3F_ (const class GGS_String & inKey,
                       Compiler * /* inCompiler */
                       COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_EquatableExtensionMap_2D_ELEMENT_3F_ result ;
+  GGS_EquatableExtensionMap_5F_element_3F_ result ;
   if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_EquatableExtensionMap_2D_ELEMENT> info = infoForKey (inKey.stringValue ()) ;
+    const SharedGenericPtrWithValueSemantics <GGS_EquatableExtensionMap_5F_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
-      result = GGS_EquatableExtensionMap_2D_ELEMENT_3F_::init_nil () ;
+      result = GGS_EquatableExtensionMap_5F_element_3F_::init_nil () ;
     }else{
-      GGS_EquatableExtensionMap_2D_ELEMENT element ;
+      GGS_EquatableExtensionMap_5F_element element ;
       element.mProperty_lkey = info->mProperty_lkey ;
       element.mProperty_mExtension = info->mProperty_mExtension ;
       result = element ;
@@ -12197,7 +12197,7 @@ void GGS_EquatableExtensionMap::setter_insertKey (GGS_LocatedString inLKey,
                                                   GGS_EquatableComparableExtension inArgument0,
                                                   Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) {
-  const GGS_EquatableExtensionMap_2D_ELEMENT element (inLKey, inArgument0) ;
+  const GGS_EquatableExtensionMap_5F_element element (inLKey, inArgument0) ;
   const char * kInsertErrorMessage = "the '%K' type is already declared equatable or commarable in %L" ;
   const char * kShadowErrorMessage = nullptr ;
   performInsert (element, kInsertErrorMessage, kShadowErrorMessage, inCompiler COMMA_THERE) ;
@@ -12209,7 +12209,7 @@ void GGS_EquatableExtensionMap::setter_removeKey (GGS_LocatedString inLKey,
                                                   GGS_EquatableComparableExtension & outArgument0,
                                                   Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) {
-  SharedGenericPtrWithValueSemantics <GGS_EquatableExtensionMap_2D_ELEMENT> info ;
+  SharedGenericPtrWithValueSemantics <GGS_EquatableExtensionMap_5F_element> info ;
   if (isValid () && inLKey.isValid ()) {
     const char * kRemoveErrorMessage = "internal error ('%K' type)" ;
     const String key = inLKey.mProperty_string.stringValue () ;
@@ -12236,7 +12236,7 @@ void GGS_EquatableExtensionMap::setter_setMExtensionForKey (GGS_EquatableCompara
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_EquatableExtensionMap_2D_ELEMENT>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_EquatableExtensionMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -12259,7 +12259,7 @@ mIndex (0) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_EquatableExtensionMap_2D_ELEMENT DownEnumerator_EquatableExtensionMap::current (LOCATION_ARGS) const {
+GGS_EquatableExtensionMap_5F_element DownEnumerator_EquatableExtensionMap::current (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE).value () ;
 }
 
@@ -12286,7 +12286,7 @@ mIndex (0) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_EquatableExtensionMap_2D_ELEMENT UpEnumerator_EquatableExtensionMap::current (LOCATION_ARGS) const {
+GGS_EquatableExtensionMap_5F_element UpEnumerator_EquatableExtensionMap::current (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE).value () ;
 }
 

@@ -74,6 +74,29 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  rule <semantic_instruction> (?!GalgasDeclarationAST ioDeclarations,
+                               !SemanticInstructionAST outInstruction) {
+    $var$
+    $identifier$ (?let variableName)
+    $:$
+    <type_definition> (!?ioDeclarations, ?let typeName)
+    select
+      outInstruction = LocalVariableDeclarationNoAssignmentAST (typeName.location, typeName, variableName)
+    or
+      $=$
+      <expression> (!?ioDeclarations, ?let SemanticExpressionAST sourceExpression)
+      outInstruction = LocalVariableOrConstantDeclarationWithAssignmentAST (
+        typeName.location,
+        false,
+        typeName,
+        variableName,
+        sourceExpression
+      )
+    end
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
 }
 
 //--------------------------------------------------------------------------------------------------

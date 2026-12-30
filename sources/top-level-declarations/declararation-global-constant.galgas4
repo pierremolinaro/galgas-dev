@@ -26,6 +26,41 @@ syntax extension galgas4Syntax {
 
   rule <declaration> (?!GalgasDeclarationAST ioDeclarations) {
     $let$
+    $identifier$ (?let functionName) indexing (functionDefinition)
+    $:$
+    <type_definition> (!?ioDeclarations, ?let resultTypeName)
+    $=$
+    let [SemanticInstructionAST] functionInstructionList
+    select
+      <expression> (!?ioDeclarations, ?let SemanticExpressionAST expression)
+      let assignment = AssignmentInstructionAST (
+        .here,
+        "result".here,
+        .none,
+        expression
+      )
+      functionInstructionList = [assignment]
+    or
+      ${$
+      <semantic_instruction_list> (!?ioDeclarations, ?functionInstructionList)
+      $}$
+    end
+    let endOfFunctionInstructionList = Location.here
+    ioDeclarations.mDeclarationList ++= GlobalConstantDeclarationAST (
+      !isPredefined: false,
+      functionName,
+      resultTypeName,
+      functionInstructionList,
+      endOfFunctionInstructionList,
+      !isPrivate: false,
+      false
+    )
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  rule <declaration> (?!GalgasDeclarationAST ioDeclarations) {
+    $let$
     <type_definition> (!?ioDeclarations, ?let resultTypeName)
     $identifier$ (?let functionName) indexing (functionDefinition)
     $=$

@@ -52,8 +52,16 @@ syntax extension galgas4Syntax {
       accessControl.checkCompatibilityWithLet (.here)
       mutability = .constantProperty
     end
-    <type_definition> (!?ioDeclarations, ?let propertyTypeName)
-    $identifier$ (?let propertyName)
+    let LocatedString propertyName
+    let LocatedString propertyTypeName
+    select
+      $identifier$ (?propertyName)
+      $:$
+      <type_definition> (!?ioDeclarations, ?propertyTypeName)
+    or
+      <type_definition> (!?ioDeclarations, ?propertyTypeName)
+      $identifier$ (?propertyName)
+    end
     var selectorAttribute = false
     repeat
     while

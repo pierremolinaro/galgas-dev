@@ -6148,7 +6148,7 @@ void routine_handleNonTerminalDeclarations_26__3F_ (GGS_NonTerminalSymbolMapForG
   while (enumerator_1609.hasCurrentObject ()) {
     GalgasBool test_0 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_0) {
-      const GGS_NonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT var_entry_1652 = ioArgument_ioNonTerminalMapForGrammarAnalysis.readSubscript__3F_ (enumerator_1609.current (HERE).readProperty_mNonterminalName ().readProperty_string (), inCompiler COMMA_HERE).unwrappedValue () ;
+      const GGS_NonTerminalSymbolMapForGrammarAnalysis_5F_element var_entry_1652 = ioArgument_ioNonTerminalMapForGrammarAnalysis.readSubscript__3F_ (enumerator_1609.current (HERE).readProperty_mNonterminalName ().readProperty_string (), inCompiler COMMA_HERE).unwrappedValue () ;
       if (!ioArgument_ioNonTerminalMapForGrammarAnalysis.readSubscript__3F_ (enumerator_1609.current (HERE).readProperty_mNonterminalName ().readProperty_string (), inCompiler COMMA_HERE).isValuated ()) {
         test_0 = GalgasBool::boolFalse ;
       }
@@ -6186,7 +6186,7 @@ void routine_handleNonTerminalDeclarationsFromRuleList_26__3F_ (GGS_NonTerminalS
     }
     GalgasBool test_0 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_0) {
-      const GGS_NonTerminalSymbolMapForGrammarAnalysis_2D_ELEMENT var_entry_2809 = ioArgument_ioNonTerminalMapForGrammarAnalysis.readSubscript__3F_ (enumerator_2536.current (HERE).readProperty_mNonterminalName ().readProperty_string (), inCompiler COMMA_HERE).unwrappedValue () ;
+      const GGS_NonTerminalSymbolMapForGrammarAnalysis_5F_element var_entry_2809 = ioArgument_ioNonTerminalMapForGrammarAnalysis.readSubscript__3F_ (enumerator_2536.current (HERE).readProperty_mNonterminalName ().readProperty_string (), inCompiler COMMA_HERE).unwrappedValue () ;
       if (!ioArgument_ioNonTerminalMapForGrammarAnalysis.readSubscript__3F_ (enumerator_2536.current (HERE).readProperty_mNonterminalName ().readProperty_string (), inCompiler COMMA_HERE).isValuated ()) {
         test_0 = GalgasBool::boolFalse ;
       }
@@ -6816,7 +6816,7 @@ void routine_checkAssignmentTypeWithImplicitGetterCall_3F_targetType_3F_sourceTy
       if (GalgasBool::boolTrue == test_7) {
         test_7 = var_ok_4807.operator_not (SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 114)).boolEnum () ;
         if (GalgasBool::boolTrue == test_7) {
-          const GGS_PropertyMap_2D_ELEMENT var_prop_5115 = extensionGetter_definition (constinArgument_inSourceType, inCompiler COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 114)).readProperty_propertyMap ().readSubscript__3F_ (var_targetTypeDef_3485.readProperty_typeName ().readProperty_string ().getter_lowercased (SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 114)), inCompiler COMMA_HERE).unwrappedValue () ;
+          const GGS_PropertyMap_5F_element var_prop_5115 = extensionGetter_definition (constinArgument_inSourceType, inCompiler COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 114)).readProperty_propertyMap ().readSubscript__3F_ (var_targetTypeDef_3485.readProperty_typeName ().readProperty_string ().getter_lowercased (SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 114)), inCompiler COMMA_HERE).unwrappedValue () ;
           if (!extensionGetter_definition (constinArgument_inSourceType, inCompiler COMMA_SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 114)).readProperty_propertyMap ().readSubscript__3F_ (var_targetTypeDef_3485.readProperty_typeName ().readProperty_string ().getter_lowercased (SOURCE_FILE ("semanticExpressionAnalysis.galgas4", 114)), inCompiler COMMA_HERE).isValuated ()) {
             test_7 = GalgasBool::boolFalse ;
           }

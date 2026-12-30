@@ -95,16 +95,30 @@ syntax extension galgas4Syntax {
           selector = "".here
           formalParameterPassingMode = .argumentConstantIn
         end
-        <type_definition> (!?ioDeclarations, ?let formalParameterTypeName)
-        $identifier$ (?let LocatedString formalParameterName)
-        let isUnused = formalParameterName.string.hasPrefix ("_")
-        outFormalParameterList ++= @(
-          selector,
-          formalParameterPassingMode,
-          formalParameterTypeName,
-          formalParameterName,
-          isUnused
-        )
+        select
+          $identifier$ (?let LocatedString formalParameterName)
+          $:$
+          <type_definition> (!?ioDeclarations, ?let formalParameterTypeName)
+          let isUnused = formalParameterName.string.hasPrefix ("_")
+          outFormalParameterList ++= @(
+            selector,
+            formalParameterPassingMode,
+            formalParameterTypeName,
+            formalParameterName,
+            isUnused
+          )
+        or
+          <type_definition> (!?ioDeclarations, ?let formalParameterTypeName)
+          $identifier$ (?let LocatedString formalParameterName)
+          let isUnused = formalParameterName.string.hasPrefix ("_")
+          outFormalParameterList ++= @(
+            selector,
+            formalParameterPassingMode,
+            formalParameterTypeName,
+            formalParameterName,
+            isUnused
+          )
+        end
       while
         $,$
       end
@@ -328,16 +342,30 @@ syntax extension galgas4Syntax {
         or
           isConstant = true
         end
-        <type_definition> (!?ioDeclarations, ?let formalParameterTypeName)
-        $identifier$ (?let LocatedString formalParameterName)
-        let isUnused = formalParameterName.string.hasPrefix ("_")
-        outFormalInputParameterList ++= @(
-          selector,
-          formalParameterTypeName,
-          formalParameterName,
-          isUnused,
-          isConstant
-        )
+        select
+          $identifier$ (?let LocatedString formalParameterName)
+          $:$
+          <type_definition> (!?ioDeclarations, ?let formalParameterTypeName)
+          let isUnused = formalParameterName.string.hasPrefix ("_")
+          outFormalInputParameterList ++= @(
+            selector,
+            formalParameterTypeName,
+            formalParameterName,
+            isUnused,
+            isConstant
+          )
+        or
+          <type_definition> (!?ioDeclarations, ?let formalParameterTypeName)
+          $identifier$ (?let LocatedString formalParameterName)
+          let isUnused = formalParameterName.string.hasPrefix ("_")
+          outFormalInputParameterList ++= @(
+            selector,
+            formalParameterTypeName,
+            formalParameterName,
+            isUnused,
+            isConstant
+          )
+        end
       while
         $,$
       end

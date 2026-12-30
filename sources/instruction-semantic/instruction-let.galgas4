@@ -49,8 +49,23 @@ syntax extension galgas4Syntax {
   rule <semantic_instruction> (?!GalgasDeclarationAST ioDeclarations,
                                !SemanticInstructionAST outInstruction) {
     $let$
-    <type_definition> (!?ioDeclarations, ?let typeName)
+    $identifier$ (?let variableName)
+    $=$
+    <expression> (!?ioDeclarations, ?let SemanticExpressionAST sourceExpression)
+    outInstruction = LocalConstantDeclarationWithAssignmentAST (
+      variableName.location,
+      variableName,
+      sourceExpression)
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  rule <semantic_instruction> (?!GalgasDeclarationAST ioDeclarations,
+                               !SemanticInstructionAST outInstruction) {
+    $let$
     $identifier$ (?let constantName)
+    $:$
+    <type_definition> (!?ioDeclarations, ?let typeName)
     select
       outInstruction = UndefinedLocalConstantDeclarationAST (
         typeName.location,
@@ -75,13 +90,25 @@ syntax extension galgas4Syntax {
   rule <semantic_instruction> (?!GalgasDeclarationAST ioDeclarations,
                                !SemanticInstructionAST outInstruction) {
     $let$
-    $identifier$ (?let variableName)
-    $=$
-    <expression> (!?ioDeclarations, ?let SemanticExpressionAST sourceExpression)
-    outInstruction = LocalConstantDeclarationWithAssignmentAST (
-      variableName.location,
-      variableName,
-      sourceExpression)
+    <type_definition> (!?ioDeclarations, ?let typeName)
+    $identifier$ (?let constantName)
+    select
+      outInstruction = UndefinedLocalConstantDeclarationAST (
+        typeName.location,
+        typeName,
+        constantName
+     )
+    or
+      $=$
+      <expression> (!?ioDeclarations, ?let SemanticExpressionAST sourceExpression)
+      outInstruction = LocalVariableOrConstantDeclarationWithAssignmentAST (
+        typeName.location,
+        true, // Is Constant
+        typeName,
+        constantName,
+        sourceExpression
+      )
+    end
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

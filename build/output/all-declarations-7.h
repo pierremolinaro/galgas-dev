@@ -10,10 +10,10 @@
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @AccessControlAST-FILEPRIVATEACCESS struct
+// Phase 1: @AccessControlAST_fileprivateAccess struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_AccessControlAST_2D_FILEPRIVATEACCESS final {
+class GGS_AccessControlAST_5F_fileprivateAccess final {
 //--------------------------------- Properties
   public: GGS_Location mProperty_declarationLocation ;
   public: inline GGS_Location readProperty_declarationLocation (void) const {
@@ -25,7 +25,7 @@ class GGS_AccessControlAST_2D_FILEPRIVATEACCESS final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_AccessControlAST_2D_FILEPRIVATEACCESS (void) ;
+  public: GGS_AccessControlAST_5F_fileprivateAccess (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setDeclarationLocation (const GGS_Location & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -36,18 +36,18 @@ class GGS_AccessControlAST_2D_FILEPRIVATEACCESS final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_AccessControlAST_2D_FILEPRIVATEACCESS (const GGS_Location & in_declarationLocation) ;
+  public: GGS_AccessControlAST_5F_fileprivateAccess (const GGS_Location & in_declarationLocation) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_AccessControlAST_2D_FILEPRIVATEACCESS (const GGS_AccessControlAST_2D_FILEPRIVATEACCESS & inSource) ;
+  public: GGS_AccessControlAST_5F_fileprivateAccess (const GGS_AccessControlAST_5F_fileprivateAccess & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_AccessControlAST_2D_FILEPRIVATEACCESS & operator = (const GGS_AccessControlAST_2D_FILEPRIVATEACCESS & inSource) ;
+  public: GGS_AccessControlAST_5F_fileprivateAccess & operator = (const GGS_AccessControlAST_5F_fileprivateAccess & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_AccessControlAST_2D_FILEPRIVATEACCESS init_21_ (const class GGS_Location & inOperand0,
+  public: static GGS_AccessControlAST_5F_fileprivateAccess init_21_ (const class GGS_Location & inOperand0,
                                                                      Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) ;
 
@@ -70,27 +70,27 @@ class GGS_AccessControlAST_2D_FILEPRIVATEACCESS final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: AccessControlAST-FILEPRIVATEACCESS? optional
+// Phase 1: AccessControlAST_fileprivateAccess? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_AccessControlAST_2D_FILEPRIVATEACCESS_3F_ {
+class GGS_AccessControlAST_5F_fileprivateAccess_3F_ {
 //--------------------------------- Private property
-  private: GGS_AccessControlAST_2D_FILEPRIVATEACCESS mValue ;
+  private: GGS_AccessControlAST_5F_fileprivateAccess mValue ;
   private: OptionalState mState ;
 
 //--------------------------------- Default constructor
-  public: GGS_AccessControlAST_2D_FILEPRIVATEACCESS_3F_ (void) ;
+  public: GGS_AccessControlAST_5F_fileprivateAccess_3F_ (void) ;
 
 //--------------------------------- Constructor from unwrapped type
-  public: GGS_AccessControlAST_2D_FILEPRIVATEACCESS_3F_ (const GGS_AccessControlAST_2D_FILEPRIVATEACCESS & inSource) ;
+  public: GGS_AccessControlAST_5F_fileprivateAccess_3F_ (const GGS_AccessControlAST_5F_fileprivateAccess & inSource) ;
 
 //--------------------------------- nil initializer
-  public: static GGS_AccessControlAST_2D_FILEPRIVATEACCESS_3F_ init_nil (void) ;
+  public: static GGS_AccessControlAST_5F_fileprivateAccess_3F_ init_nil (void) ;
 
   public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
 
   public: bool isValuated (void) const ;
-  public: inline GGS_AccessControlAST_2D_FILEPRIVATEACCESS unwrappedValue (void) const {
+  public: inline GGS_AccessControlAST_5F_fileprivateAccess unwrappedValue (void) const {
     return mValue ;
   }
 
@@ -131,10 +131,10 @@ class GGS_AccessControlAST_2D_FILEPRIVATEACCESS_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @AccessControlAST-FILEPRIVATESETACCESS struct
+// Phase 1: @AccessControlAST_fileprivateSetAccess struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_AccessControlAST_2D_FILEPRIVATESETACCESS final {
+class GGS_AccessControlAST_5F_fileprivateSetAccess final {
 //--------------------------------- Properties
   public: GGS_Location mProperty_declarationLocation ;
   public: inline GGS_Location readProperty_declarationLocation (void) const {
@@ -146,7 +146,7 @@ class GGS_AccessControlAST_2D_FILEPRIVATESETACCESS final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_AccessControlAST_2D_FILEPRIVATESETACCESS (void) ;
+  public: GGS_AccessControlAST_5F_fileprivateSetAccess (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setDeclarationLocation (const GGS_Location & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -157,18 +157,18 @@ class GGS_AccessControlAST_2D_FILEPRIVATESETACCESS final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_AccessControlAST_2D_FILEPRIVATESETACCESS (const GGS_Location & in_declarationLocation) ;
+  public: GGS_AccessControlAST_5F_fileprivateSetAccess (const GGS_Location & in_declarationLocation) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_AccessControlAST_2D_FILEPRIVATESETACCESS (const GGS_AccessControlAST_2D_FILEPRIVATESETACCESS & inSource) ;
+  public: GGS_AccessControlAST_5F_fileprivateSetAccess (const GGS_AccessControlAST_5F_fileprivateSetAccess & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_AccessControlAST_2D_FILEPRIVATESETACCESS & operator = (const GGS_AccessControlAST_2D_FILEPRIVATESETACCESS & inSource) ;
+  public: GGS_AccessControlAST_5F_fileprivateSetAccess & operator = (const GGS_AccessControlAST_5F_fileprivateSetAccess & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_AccessControlAST_2D_FILEPRIVATESETACCESS init_21_ (const class GGS_Location & inOperand0,
+  public: static GGS_AccessControlAST_5F_fileprivateSetAccess init_21_ (const class GGS_Location & inOperand0,
                                                                         Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) ;
 
@@ -191,27 +191,27 @@ class GGS_AccessControlAST_2D_FILEPRIVATESETACCESS final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: AccessControlAST-FILEPRIVATESETACCESS? optional
+// Phase 1: AccessControlAST_fileprivateSetAccess? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_AccessControlAST_2D_FILEPRIVATESETACCESS_3F_ {
+class GGS_AccessControlAST_5F_fileprivateSetAccess_3F_ {
 //--------------------------------- Private property
-  private: GGS_AccessControlAST_2D_FILEPRIVATESETACCESS mValue ;
+  private: GGS_AccessControlAST_5F_fileprivateSetAccess mValue ;
   private: OptionalState mState ;
 
 //--------------------------------- Default constructor
-  public: GGS_AccessControlAST_2D_FILEPRIVATESETACCESS_3F_ (void) ;
+  public: GGS_AccessControlAST_5F_fileprivateSetAccess_3F_ (void) ;
 
 //--------------------------------- Constructor from unwrapped type
-  public: GGS_AccessControlAST_2D_FILEPRIVATESETACCESS_3F_ (const GGS_AccessControlAST_2D_FILEPRIVATESETACCESS & inSource) ;
+  public: GGS_AccessControlAST_5F_fileprivateSetAccess_3F_ (const GGS_AccessControlAST_5F_fileprivateSetAccess & inSource) ;
 
 //--------------------------------- nil initializer
-  public: static GGS_AccessControlAST_2D_FILEPRIVATESETACCESS_3F_ init_nil (void) ;
+  public: static GGS_AccessControlAST_5F_fileprivateSetAccess_3F_ init_nil (void) ;
 
   public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
 
   public: bool isValuated (void) const ;
-  public: inline GGS_AccessControlAST_2D_FILEPRIVATESETACCESS unwrappedValue (void) const {
+  public: inline GGS_AccessControlAST_5F_fileprivateSetAccess unwrappedValue (void) const {
     return mValue ;
   }
 
@@ -302,9 +302,9 @@ class DownEnumerator_PropertyIndexMap final {
 
   public: class GGS_UnifiedTypeMapEntry current_mPropertyTypeIndex (LOCATION_ARGS) const ;
 
-  public: class GGS_PropertyIndexMap_2D_ELEMENT current (LOCATION_ARGS) const ;
+  public: class GGS_PropertyIndexMap_5F_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_PropertyIndexMap_2D_ELEMENT>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_PropertyIndexMap_5F_element>> mInfoArray ;
   private: int32_t mIndex ;
 
   private: DownEnumerator_PropertyIndexMap (const DownEnumerator_PropertyIndexMap &) = delete ;
@@ -326,9 +326,9 @@ class UpEnumerator_PropertyIndexMap final {
 
   public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
   public: class GGS_UnifiedTypeMapEntry current_mPropertyTypeIndex (LOCATION_ARGS) const ;
-  public: class GGS_PropertyIndexMap_2D_ELEMENT current (LOCATION_ARGS) const ;
+  public: class GGS_PropertyIndexMap_5F_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_PropertyIndexMap_2D_ELEMENT>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_PropertyIndexMap_5F_element>> mInfoArray ;
   private: int32_t mIndex ;
 
   private: UpEnumerator_PropertyIndexMap (const UpEnumerator_PropertyIndexMap &) = delete ;
@@ -340,7 +340,7 @@ class UpEnumerator_PropertyIndexMap final {
 class GGS_PropertyIndexMap final {
 
 //--- Private property
-  private: OptionalSharedRef <GenericMapRoot <GGS_PropertyIndexMap_2D_ELEMENT>> mSharedRoot ;
+  private: OptionalSharedRef <GenericMapRoot <GGS_PropertyIndexMap_5F_element>> mSharedRoot ;
 
 //--- Default constructor
   public: GGS_PropertyIndexMap (void) ;
@@ -364,20 +364,20 @@ class GGS_PropertyIndexMap final {
 
 
 //--- performInsert
-  protected: void performInsert (const class GGS_PropertyIndexMap_2D_ELEMENT & inElement,
+  protected: void performInsert (const class GGS_PropertyIndexMap_5F_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
 //--- infoForKey
-  protected: const SharedGenericPtrWithValueSemantics <GGS_PropertyIndexMap_2D_ELEMENT> infoForKey (const String & inKey) const ;
+  protected: const SharedGenericPtrWithValueSemantics <GGS_PropertyIndexMap_5F_element> infoForKey (const String & inKey) const ;
 
 //--- Count
   public: int32_t count (void) const ;
 
 //--- sortedInfoArray
-  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_PropertyIndexMap_2D_ELEMENT>> sortedInfoArray (void) const ;
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_PropertyIndexMap_5F_element>> sortedInfoArray (void) const ;
 
 //--- findNearestKey
   protected: void findNearestKey (const String & inKey,
@@ -429,7 +429,7 @@ class GGS_PropertyIndexMap final {
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_PropertyIndexMap_2D_ELEMENT_3F_ readSubscript__3F_ (const class GGS_String & in0,
+  public: class GGS_PropertyIndexMap_5F_element_3F_ readSubscript__3F_ (const class GGS_String & in0,
                                                                         Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) const ;
 
@@ -443,10 +443,10 @@ class GGS_PropertyIndexMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @PropertyIndexMap-ELEMENT struct
+// Phase 1: @PropertyIndexMap_element struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_PropertyIndexMap_2D_ELEMENT final {
+class GGS_PropertyIndexMap_5F_element final {
 //--------------------------------- Properties
   public: GGS_LocatedString mProperty_lkey ;
   public: inline GGS_LocatedString readProperty_lkey (void) const {
@@ -463,7 +463,7 @@ class GGS_PropertyIndexMap_2D_ELEMENT final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_PropertyIndexMap_2D_ELEMENT (void) ;
+  public: GGS_PropertyIndexMap_5F_element (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setLkey (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -478,19 +478,19 @@ class GGS_PropertyIndexMap_2D_ELEMENT final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_PropertyIndexMap_2D_ELEMENT (const GGS_LocatedString & in_lkey,
+  public: GGS_PropertyIndexMap_5F_element (const GGS_LocatedString & in_lkey,
                                            const GGS_UnifiedTypeMapEntry & in_mPropertyTypeIndex) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_PropertyIndexMap_2D_ELEMENT (const GGS_PropertyIndexMap_2D_ELEMENT & inSource) ;
+  public: GGS_PropertyIndexMap_5F_element (const GGS_PropertyIndexMap_5F_element & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_PropertyIndexMap_2D_ELEMENT & operator = (const GGS_PropertyIndexMap_2D_ELEMENT & inSource) ;
+  public: GGS_PropertyIndexMap_5F_element & operator = (const GGS_PropertyIndexMap_5F_element & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_PropertyIndexMap_2D_ELEMENT init_21__21_ (const class GGS_LocatedString & inOperand0,
+  public: static GGS_PropertyIndexMap_5F_element init_21__21_ (const class GGS_LocatedString & inOperand0,
                                                                const class GGS_UnifiedTypeMapEntry & inOperand1,
                                                                Compiler * inCompiler
                                                                COMMA_LOCATION_ARGS) ;
@@ -514,27 +514,27 @@ class GGS_PropertyIndexMap_2D_ELEMENT final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: PropertyIndexMap-ELEMENT? optional
+// Phase 1: PropertyIndexMap_element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_PropertyIndexMap_2D_ELEMENT_3F_ {
+class GGS_PropertyIndexMap_5F_element_3F_ {
 //--------------------------------- Private property
-  private: GGS_PropertyIndexMap_2D_ELEMENT mValue ;
+  private: GGS_PropertyIndexMap_5F_element mValue ;
   private: OptionalState mState ;
 
 //--------------------------------- Default constructor
-  public: GGS_PropertyIndexMap_2D_ELEMENT_3F_ (void) ;
+  public: GGS_PropertyIndexMap_5F_element_3F_ (void) ;
 
 //--------------------------------- Constructor from unwrapped type
-  public: GGS_PropertyIndexMap_2D_ELEMENT_3F_ (const GGS_PropertyIndexMap_2D_ELEMENT & inSource) ;
+  public: GGS_PropertyIndexMap_5F_element_3F_ (const GGS_PropertyIndexMap_5F_element & inSource) ;
 
 //--------------------------------- nil initializer
-  public: static GGS_PropertyIndexMap_2D_ELEMENT_3F_ init_nil (void) ;
+  public: static GGS_PropertyIndexMap_5F_element_3F_ init_nil (void) ;
 
   public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
 
   public: bool isValuated (void) const ;
-  public: inline GGS_PropertyIndexMap_2D_ELEMENT unwrappedValue (void) const {
+  public: inline GGS_PropertyIndexMap_5F_element unwrappedValue (void) const {
     return mValue ;
   }
 
@@ -575,10 +575,10 @@ class GGS_PropertyIndexMap_2D_ELEMENT_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @NonterminalLabelMap-ELEMENT struct
+// Phase 1: @NonterminalLabelMap_element struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_NonterminalLabelMap_2D_ELEMENT final {
+class GGS_NonterminalLabelMap_5F_element final {
 //--------------------------------- Properties
   public: GGS_LocatedString mProperty_lkey ;
   public: inline GGS_LocatedString readProperty_lkey (void) const {
@@ -605,7 +605,7 @@ class GGS_NonterminalLabelMap_2D_ELEMENT final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_NonterminalLabelMap_2D_ELEMENT (void) ;
+  public: GGS_NonterminalLabelMap_5F_element (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setLkey (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -628,21 +628,21 @@ class GGS_NonterminalLabelMap_2D_ELEMENT final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_NonterminalLabelMap_2D_ELEMENT (const GGS_LocatedString & in_lkey,
+  public: GGS_NonterminalLabelMap_5F_element (const GGS_LocatedString & in_lkey,
                                               const GGS__5B_FormalParameterForGeneration_5D_ & in_mSignatureForGeneration,
                                               const GGS__5B_FormalParameterSignatureElement_5D_ & in_mSignature,
                                               const GGS_Location & in_mEndOfArgumentLocation) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_NonterminalLabelMap_2D_ELEMENT (const GGS_NonterminalLabelMap_2D_ELEMENT & inSource) ;
+  public: GGS_NonterminalLabelMap_5F_element (const GGS_NonterminalLabelMap_5F_element & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_NonterminalLabelMap_2D_ELEMENT & operator = (const GGS_NonterminalLabelMap_2D_ELEMENT & inSource) ;
+  public: GGS_NonterminalLabelMap_5F_element & operator = (const GGS_NonterminalLabelMap_5F_element & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_NonterminalLabelMap_2D_ELEMENT init_21__21__21__21_ (const class GGS_LocatedString & inOperand0,
+  public: static GGS_NonterminalLabelMap_5F_element init_21__21__21__21_ (const class GGS_LocatedString & inOperand0,
                                                                           const class GGS__5B_FormalParameterForGeneration_5D_ & inOperand1,
                                                                           const class GGS__5B_FormalParameterSignatureElement_5D_ & inOperand2,
                                                                           const class GGS_Location & inOperand3,
@@ -668,27 +668,27 @@ class GGS_NonterminalLabelMap_2D_ELEMENT final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: NonterminalLabelMap-ELEMENT? optional
+// Phase 1: NonterminalLabelMap_element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_NonterminalLabelMap_2D_ELEMENT_3F_ {
+class GGS_NonterminalLabelMap_5F_element_3F_ {
 //--------------------------------- Private property
-  private: GGS_NonterminalLabelMap_2D_ELEMENT mValue ;
+  private: GGS_NonterminalLabelMap_5F_element mValue ;
   private: OptionalState mState ;
 
 //--------------------------------- Default constructor
-  public: GGS_NonterminalLabelMap_2D_ELEMENT_3F_ (void) ;
+  public: GGS_NonterminalLabelMap_5F_element_3F_ (void) ;
 
 //--------------------------------- Constructor from unwrapped type
-  public: GGS_NonterminalLabelMap_2D_ELEMENT_3F_ (const GGS_NonterminalLabelMap_2D_ELEMENT & inSource) ;
+  public: GGS_NonterminalLabelMap_5F_element_3F_ (const GGS_NonterminalLabelMap_5F_element & inSource) ;
 
 //--------------------------------- nil initializer
-  public: static GGS_NonterminalLabelMap_2D_ELEMENT_3F_ init_nil (void) ;
+  public: static GGS_NonterminalLabelMap_5F_element_3F_ init_nil (void) ;
 
   public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
 
   public: bool isValuated (void) const ;
-  public: inline GGS_NonterminalLabelMap_2D_ELEMENT unwrappedValue (void) const {
+  public: inline GGS_NonterminalLabelMap_5F_element unwrappedValue (void) const {
     return mValue ;
   }
 
@@ -4250,9 +4250,9 @@ class DownEnumerator_InsertMethodMap final {
 
   public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
 
-  public: class GGS_InsertMethodMap_2D_ELEMENT current (LOCATION_ARGS) const ;
+  public: class GGS_InsertMethodMap_5F_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_InsertMethodMap_2D_ELEMENT>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_InsertMethodMap_5F_element>> mInfoArray ;
   private: int32_t mIndex ;
 
   private: DownEnumerator_InsertMethodMap (const DownEnumerator_InsertMethodMap &) = delete ;
@@ -4273,9 +4273,9 @@ class UpEnumerator_InsertMethodMap final {
   public: inline void rewind (void) { mIndex = 0 ; }
 
   public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
-  public: class GGS_InsertMethodMap_2D_ELEMENT current (LOCATION_ARGS) const ;
+  public: class GGS_InsertMethodMap_5F_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_InsertMethodMap_2D_ELEMENT>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_InsertMethodMap_5F_element>> mInfoArray ;
   private: int32_t mIndex ;
 
   private: UpEnumerator_InsertMethodMap (const UpEnumerator_InsertMethodMap &) = delete ;
@@ -4287,7 +4287,7 @@ class UpEnumerator_InsertMethodMap final {
 class GGS_InsertMethodMap final {
 
 //--- Private property
-  private: OptionalSharedRef <GenericMapRoot <GGS_InsertMethodMap_2D_ELEMENT>> mSharedRoot ;
+  private: OptionalSharedRef <GenericMapRoot <GGS_InsertMethodMap_5F_element>> mSharedRoot ;
 
 //--- Default constructor
   public: GGS_InsertMethodMap (void) ;
@@ -4311,20 +4311,20 @@ class GGS_InsertMethodMap final {
 
 
 //--- performInsert
-  protected: void performInsert (const class GGS_InsertMethodMap_2D_ELEMENT & inElement,
+  protected: void performInsert (const class GGS_InsertMethodMap_5F_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
 //--- infoForKey
-  protected: const SharedGenericPtrWithValueSemantics <GGS_InsertMethodMap_2D_ELEMENT> infoForKey (const String & inKey) const ;
+  protected: const SharedGenericPtrWithValueSemantics <GGS_InsertMethodMap_5F_element> infoForKey (const String & inKey) const ;
 
 //--- Count
   public: int32_t count (void) const ;
 
 //--- sortedInfoArray
-  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_InsertMethodMap_2D_ELEMENT>> sortedInfoArray (void) const ;
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_InsertMethodMap_5F_element>> sortedInfoArray (void) const ;
 
 //--- findNearestKey
   protected: void findNearestKey (const String & inKey,
@@ -4365,7 +4365,7 @@ class GGS_InsertMethodMap final {
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_InsertMethodMap_2D_ELEMENT_3F_ readSubscript__3F_ (const class GGS_String & in0,
+  public: class GGS_InsertMethodMap_5F_element_3F_ readSubscript__3F_ (const class GGS_String & in0,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) const ;
 
@@ -4379,10 +4379,10 @@ class GGS_InsertMethodMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @InsertMethodMap-ELEMENT struct
+// Phase 1: @InsertMethodMap_element struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_InsertMethodMap_2D_ELEMENT final {
+class GGS_InsertMethodMap_5F_element final {
 //--------------------------------- Properties
   public: GGS_LocatedString mProperty_lkey ;
   public: inline GGS_LocatedString readProperty_lkey (void) const {
@@ -4394,7 +4394,7 @@ class GGS_InsertMethodMap_2D_ELEMENT final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_InsertMethodMap_2D_ELEMENT (void) ;
+  public: GGS_InsertMethodMap_5F_element (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setLkey (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -4405,18 +4405,18 @@ class GGS_InsertMethodMap_2D_ELEMENT final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_InsertMethodMap_2D_ELEMENT (const GGS_LocatedString & in_lkey) ;
+  public: GGS_InsertMethodMap_5F_element (const GGS_LocatedString & in_lkey) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_InsertMethodMap_2D_ELEMENT (const GGS_InsertMethodMap_2D_ELEMENT & inSource) ;
+  public: GGS_InsertMethodMap_5F_element (const GGS_InsertMethodMap_5F_element & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_InsertMethodMap_2D_ELEMENT & operator = (const GGS_InsertMethodMap_2D_ELEMENT & inSource) ;
+  public: GGS_InsertMethodMap_5F_element & operator = (const GGS_InsertMethodMap_5F_element & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_InsertMethodMap_2D_ELEMENT init_21_ (const class GGS_LocatedString & inOperand0,
+  public: static GGS_InsertMethodMap_5F_element init_21_ (const class GGS_LocatedString & inOperand0,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) ;
 
@@ -4439,27 +4439,27 @@ class GGS_InsertMethodMap_2D_ELEMENT final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: InsertMethodMap-ELEMENT? optional
+// Phase 1: InsertMethodMap_element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_InsertMethodMap_2D_ELEMENT_3F_ {
+class GGS_InsertMethodMap_5F_element_3F_ {
 //--------------------------------- Private property
-  private: GGS_InsertMethodMap_2D_ELEMENT mValue ;
+  private: GGS_InsertMethodMap_5F_element mValue ;
   private: OptionalState mState ;
 
 //--------------------------------- Default constructor
-  public: GGS_InsertMethodMap_2D_ELEMENT_3F_ (void) ;
+  public: GGS_InsertMethodMap_5F_element_3F_ (void) ;
 
 //--------------------------------- Constructor from unwrapped type
-  public: GGS_InsertMethodMap_2D_ELEMENT_3F_ (const GGS_InsertMethodMap_2D_ELEMENT & inSource) ;
+  public: GGS_InsertMethodMap_5F_element_3F_ (const GGS_InsertMethodMap_5F_element & inSource) ;
 
 //--------------------------------- nil initializer
-  public: static GGS_InsertMethodMap_2D_ELEMENT_3F_ init_nil (void) ;
+  public: static GGS_InsertMethodMap_5F_element_3F_ init_nil (void) ;
 
   public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
 
   public: bool isValuated (void) const ;
-  public: inline GGS_InsertMethodMap_2D_ELEMENT unwrappedValue (void) const {
+  public: inline GGS_InsertMethodMap_5F_element unwrappedValue (void) const {
     return mValue ;
   }
 
@@ -4519,9 +4519,9 @@ class DownEnumerator_SearchMethodMap final {
 
   public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
 
-  public: class GGS_SearchMethodMap_2D_ELEMENT current (LOCATION_ARGS) const ;
+  public: class GGS_SearchMethodMap_5F_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_SearchMethodMap_2D_ELEMENT>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_SearchMethodMap_5F_element>> mInfoArray ;
   private: int32_t mIndex ;
 
   private: DownEnumerator_SearchMethodMap (const DownEnumerator_SearchMethodMap &) = delete ;
@@ -4542,9 +4542,9 @@ class UpEnumerator_SearchMethodMap final {
   public: inline void rewind (void) { mIndex = 0 ; }
 
   public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
-  public: class GGS_SearchMethodMap_2D_ELEMENT current (LOCATION_ARGS) const ;
+  public: class GGS_SearchMethodMap_5F_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_SearchMethodMap_2D_ELEMENT>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_SearchMethodMap_5F_element>> mInfoArray ;
   private: int32_t mIndex ;
 
   private: UpEnumerator_SearchMethodMap (const UpEnumerator_SearchMethodMap &) = delete ;
@@ -4556,7 +4556,7 @@ class UpEnumerator_SearchMethodMap final {
 class GGS_SearchMethodMap final {
 
 //--- Private property
-  private: OptionalSharedRef <GenericMapRoot <GGS_SearchMethodMap_2D_ELEMENT>> mSharedRoot ;
+  private: OptionalSharedRef <GenericMapRoot <GGS_SearchMethodMap_5F_element>> mSharedRoot ;
 
 //--- Default constructor
   public: GGS_SearchMethodMap (void) ;
@@ -4580,20 +4580,20 @@ class GGS_SearchMethodMap final {
 
 
 //--- performInsert
-  protected: void performInsert (const class GGS_SearchMethodMap_2D_ELEMENT & inElement,
+  protected: void performInsert (const class GGS_SearchMethodMap_5F_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
 //--- infoForKey
-  protected: const SharedGenericPtrWithValueSemantics <GGS_SearchMethodMap_2D_ELEMENT> infoForKey (const String & inKey) const ;
+  protected: const SharedGenericPtrWithValueSemantics <GGS_SearchMethodMap_5F_element> infoForKey (const String & inKey) const ;
 
 //--- Count
   public: int32_t count (void) const ;
 
 //--- sortedInfoArray
-  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_SearchMethodMap_2D_ELEMENT>> sortedInfoArray (void) const ;
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_SearchMethodMap_5F_element>> sortedInfoArray (void) const ;
 
 //--- findNearestKey
   protected: void findNearestKey (const String & inKey,
@@ -4634,7 +4634,7 @@ class GGS_SearchMethodMap final {
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_SearchMethodMap_2D_ELEMENT_3F_ readSubscript__3F_ (const class GGS_String & in0,
+  public: class GGS_SearchMethodMap_5F_element_3F_ readSubscript__3F_ (const class GGS_String & in0,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) const ;
 
@@ -4648,10 +4648,10 @@ class GGS_SearchMethodMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SearchMethodMap-ELEMENT struct
+// Phase 1: @SearchMethodMap_element struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_SearchMethodMap_2D_ELEMENT final {
+class GGS_SearchMethodMap_5F_element final {
 //--------------------------------- Properties
   public: GGS_LocatedString mProperty_lkey ;
   public: inline GGS_LocatedString readProperty_lkey (void) const {
@@ -4663,7 +4663,7 @@ class GGS_SearchMethodMap_2D_ELEMENT final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_SearchMethodMap_2D_ELEMENT (void) ;
+  public: GGS_SearchMethodMap_5F_element (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setLkey (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -4674,18 +4674,18 @@ class GGS_SearchMethodMap_2D_ELEMENT final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_SearchMethodMap_2D_ELEMENT (const GGS_LocatedString & in_lkey) ;
+  public: GGS_SearchMethodMap_5F_element (const GGS_LocatedString & in_lkey) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_SearchMethodMap_2D_ELEMENT (const GGS_SearchMethodMap_2D_ELEMENT & inSource) ;
+  public: GGS_SearchMethodMap_5F_element (const GGS_SearchMethodMap_5F_element & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_SearchMethodMap_2D_ELEMENT & operator = (const GGS_SearchMethodMap_2D_ELEMENT & inSource) ;
+  public: GGS_SearchMethodMap_5F_element & operator = (const GGS_SearchMethodMap_5F_element & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_SearchMethodMap_2D_ELEMENT init_21_ (const class GGS_LocatedString & inOperand0,
+  public: static GGS_SearchMethodMap_5F_element init_21_ (const class GGS_LocatedString & inOperand0,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) ;
 
@@ -4708,27 +4708,27 @@ class GGS_SearchMethodMap_2D_ELEMENT final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: SearchMethodMap-ELEMENT? optional
+// Phase 1: SearchMethodMap_element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_SearchMethodMap_2D_ELEMENT_3F_ {
+class GGS_SearchMethodMap_5F_element_3F_ {
 //--------------------------------- Private property
-  private: GGS_SearchMethodMap_2D_ELEMENT mValue ;
+  private: GGS_SearchMethodMap_5F_element mValue ;
   private: OptionalState mState ;
 
 //--------------------------------- Default constructor
-  public: GGS_SearchMethodMap_2D_ELEMENT_3F_ (void) ;
+  public: GGS_SearchMethodMap_5F_element_3F_ (void) ;
 
 //--------------------------------- Constructor from unwrapped type
-  public: GGS_SearchMethodMap_2D_ELEMENT_3F_ (const GGS_SearchMethodMap_2D_ELEMENT & inSource) ;
+  public: GGS_SearchMethodMap_5F_element_3F_ (const GGS_SearchMethodMap_5F_element & inSource) ;
 
 //--------------------------------- nil initializer
-  public: static GGS_SearchMethodMap_2D_ELEMENT_3F_ init_nil (void) ;
+  public: static GGS_SearchMethodMap_5F_element_3F_ init_nil (void) ;
 
   public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
 
   public: bool isValuated (void) const ;
-  public: inline GGS_SearchMethodMap_2D_ELEMENT unwrappedValue (void) const {
+  public: inline GGS_SearchMethodMap_5F_element unwrappedValue (void) const {
     return mValue ;
   }
 
@@ -5267,10 +5267,10 @@ class cPtr_MapTypeForGeneration : public cPtr_SemanticTypeForGeneration {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @WrapperFileMap-ELEMENT struct
+// Phase 1: @WrapperFileMap_element struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_WrapperFileMap_2D_ELEMENT final {
+class GGS_WrapperFileMap_5F_element final {
 //--------------------------------- Properties
   public: GGS_LocatedString mProperty_lkey ;
   public: inline GGS_LocatedString readProperty_lkey (void) const {
@@ -5302,7 +5302,7 @@ class GGS_WrapperFileMap_2D_ELEMENT final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_WrapperFileMap_2D_ELEMENT (void) ;
+  public: GGS_WrapperFileMap_5F_element (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setLkey (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -5329,22 +5329,22 @@ class GGS_WrapperFileMap_2D_ELEMENT final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_WrapperFileMap_2D_ELEMENT (const GGS_LocatedString & in_lkey,
+  public: GGS_WrapperFileMap_5F_element (const GGS_LocatedString & in_lkey,
                                          const GGS_String & in_mAbsoluteFilePath,
                                          const GGS_Bool & in_mIsTextFile,
                                          const GGS_U_33__32_ & in_mWrapperDirectoryIndex,
                                          const GGS_U_33__32_ & in_mWrapperFileIndex) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_WrapperFileMap_2D_ELEMENT (const GGS_WrapperFileMap_2D_ELEMENT & inSource) ;
+  public: GGS_WrapperFileMap_5F_element (const GGS_WrapperFileMap_5F_element & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_WrapperFileMap_2D_ELEMENT & operator = (const GGS_WrapperFileMap_2D_ELEMENT & inSource) ;
+  public: GGS_WrapperFileMap_5F_element & operator = (const GGS_WrapperFileMap_5F_element & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_WrapperFileMap_2D_ELEMENT init_21__21__21__21__21_ (const class GGS_LocatedString & inOperand0,
+  public: static GGS_WrapperFileMap_5F_element init_21__21__21__21__21_ (const class GGS_LocatedString & inOperand0,
                                                                          const class GGS_String & inOperand1,
                                                                          const class GGS_Bool & inOperand2,
                                                                          const class GGS_U_33__32_ & inOperand3,
@@ -5371,27 +5371,27 @@ class GGS_WrapperFileMap_2D_ELEMENT final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: WrapperFileMap-ELEMENT? optional
+// Phase 1: WrapperFileMap_element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_WrapperFileMap_2D_ELEMENT_3F_ {
+class GGS_WrapperFileMap_5F_element_3F_ {
 //--------------------------------- Private property
-  private: GGS_WrapperFileMap_2D_ELEMENT mValue ;
+  private: GGS_WrapperFileMap_5F_element mValue ;
   private: OptionalState mState ;
 
 //--------------------------------- Default constructor
-  public: GGS_WrapperFileMap_2D_ELEMENT_3F_ (void) ;
+  public: GGS_WrapperFileMap_5F_element_3F_ (void) ;
 
 //--------------------------------- Constructor from unwrapped type
-  public: GGS_WrapperFileMap_2D_ELEMENT_3F_ (const GGS_WrapperFileMap_2D_ELEMENT & inSource) ;
+  public: GGS_WrapperFileMap_5F_element_3F_ (const GGS_WrapperFileMap_5F_element & inSource) ;
 
 //--------------------------------- nil initializer
-  public: static GGS_WrapperFileMap_2D_ELEMENT_3F_ init_nil (void) ;
+  public: static GGS_WrapperFileMap_5F_element_3F_ init_nil (void) ;
 
   public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
 
   public: bool isValuated (void) const ;
-  public: inline GGS_WrapperFileMap_2D_ELEMENT unwrappedValue (void) const {
+  public: inline GGS_WrapperFileMap_5F_element unwrappedValue (void) const {
     return mValue ;
   }
 
@@ -5432,10 +5432,10 @@ class GGS_WrapperFileMap_2D_ELEMENT_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @WrapperDirectoryMap-ELEMENT struct
+// Phase 1: @WrapperDirectoryMap_element struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_WrapperDirectoryMap_2D_ELEMENT final {
+class GGS_WrapperDirectoryMap_5F_element final {
 //--------------------------------- Properties
   public: GGS_LocatedString mProperty_lkey ;
   public: inline GGS_LocatedString readProperty_lkey (void) const {
@@ -5462,7 +5462,7 @@ class GGS_WrapperDirectoryMap_2D_ELEMENT final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_WrapperDirectoryMap_2D_ELEMENT (void) ;
+  public: GGS_WrapperDirectoryMap_5F_element (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setLkey (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -5485,21 +5485,21 @@ class GGS_WrapperDirectoryMap_2D_ELEMENT final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_WrapperDirectoryMap_2D_ELEMENT (const GGS_LocatedString & in_lkey,
+  public: GGS_WrapperDirectoryMap_5F_element (const GGS_LocatedString & in_lkey,
                                               const GGS_WrapperFileMap & in_mRegularFileMap,
                                               const GGS_WrapperDirectoryMap & in_mDirectoryMap,
                                               const GGS_U_33__32_ & in_mWrapperDirectoryIndex) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_WrapperDirectoryMap_2D_ELEMENT (const GGS_WrapperDirectoryMap_2D_ELEMENT & inSource) ;
+  public: GGS_WrapperDirectoryMap_5F_element (const GGS_WrapperDirectoryMap_5F_element & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_WrapperDirectoryMap_2D_ELEMENT & operator = (const GGS_WrapperDirectoryMap_2D_ELEMENT & inSource) ;
+  public: GGS_WrapperDirectoryMap_5F_element & operator = (const GGS_WrapperDirectoryMap_5F_element & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_WrapperDirectoryMap_2D_ELEMENT init_21__21__21__21_ (const class GGS_LocatedString & inOperand0,
+  public: static GGS_WrapperDirectoryMap_5F_element init_21__21__21__21_ (const class GGS_LocatedString & inOperand0,
                                                                           const class GGS_WrapperFileMap & inOperand1,
                                                                           const class GGS_WrapperDirectoryMap & inOperand2,
                                                                           const class GGS_U_33__32_ & inOperand3,
@@ -5525,27 +5525,27 @@ class GGS_WrapperDirectoryMap_2D_ELEMENT final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: WrapperDirectoryMap-ELEMENT? optional
+// Phase 1: WrapperDirectoryMap_element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_WrapperDirectoryMap_2D_ELEMENT_3F_ {
+class GGS_WrapperDirectoryMap_5F_element_3F_ {
 //--------------------------------- Private property
-  private: GGS_WrapperDirectoryMap_2D_ELEMENT mValue ;
+  private: GGS_WrapperDirectoryMap_5F_element mValue ;
   private: OptionalState mState ;
 
 //--------------------------------- Default constructor
-  public: GGS_WrapperDirectoryMap_2D_ELEMENT_3F_ (void) ;
+  public: GGS_WrapperDirectoryMap_5F_element_3F_ (void) ;
 
 //--------------------------------- Constructor from unwrapped type
-  public: GGS_WrapperDirectoryMap_2D_ELEMENT_3F_ (const GGS_WrapperDirectoryMap_2D_ELEMENT & inSource) ;
+  public: GGS_WrapperDirectoryMap_5F_element_3F_ (const GGS_WrapperDirectoryMap_5F_element & inSource) ;
 
 //--------------------------------- nil initializer
-  public: static GGS_WrapperDirectoryMap_2D_ELEMENT_3F_ init_nil (void) ;
+  public: static GGS_WrapperDirectoryMap_5F_element_3F_ init_nil (void) ;
 
   public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
 
   public: bool isValuated (void) const ;
-  public: inline GGS_WrapperDirectoryMap_2D_ELEMENT unwrappedValue (void) const {
+  public: inline GGS_WrapperDirectoryMap_5F_element unwrappedValue (void) const {
     return mValue ;
   }
 
@@ -5605,9 +5605,9 @@ class DownEnumerator_WrapperExtensionMap final {
 
   public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
 
-  public: class GGS_WrapperExtensionMap_2D_ELEMENT current (LOCATION_ARGS) const ;
+  public: class GGS_WrapperExtensionMap_5F_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_WrapperExtensionMap_2D_ELEMENT>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_WrapperExtensionMap_5F_element>> mInfoArray ;
   private: int32_t mIndex ;
 
   private: DownEnumerator_WrapperExtensionMap (const DownEnumerator_WrapperExtensionMap &) = delete ;
@@ -5628,9 +5628,9 @@ class UpEnumerator_WrapperExtensionMap final {
   public: inline void rewind (void) { mIndex = 0 ; }
 
   public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
-  public: class GGS_WrapperExtensionMap_2D_ELEMENT current (LOCATION_ARGS) const ;
+  public: class GGS_WrapperExtensionMap_5F_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_WrapperExtensionMap_2D_ELEMENT>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_WrapperExtensionMap_5F_element>> mInfoArray ;
   private: int32_t mIndex ;
 
   private: UpEnumerator_WrapperExtensionMap (const UpEnumerator_WrapperExtensionMap &) = delete ;
@@ -5642,7 +5642,7 @@ class UpEnumerator_WrapperExtensionMap final {
 class GGS_WrapperExtensionMap final {
 
 //--- Private property
-  private: OptionalSharedRef <GenericMapRoot <GGS_WrapperExtensionMap_2D_ELEMENT>> mSharedRoot ;
+  private: OptionalSharedRef <GenericMapRoot <GGS_WrapperExtensionMap_5F_element>> mSharedRoot ;
 
 //--- Default constructor
   public: GGS_WrapperExtensionMap (void) ;
@@ -5666,20 +5666,20 @@ class GGS_WrapperExtensionMap final {
 
 
 //--- performInsert
-  protected: void performInsert (const class GGS_WrapperExtensionMap_2D_ELEMENT & inElement,
+  protected: void performInsert (const class GGS_WrapperExtensionMap_5F_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
 //--- infoForKey
-  protected: const SharedGenericPtrWithValueSemantics <GGS_WrapperExtensionMap_2D_ELEMENT> infoForKey (const String & inKey) const ;
+  protected: const SharedGenericPtrWithValueSemantics <GGS_WrapperExtensionMap_5F_element> infoForKey (const String & inKey) const ;
 
 //--- Count
   public: int32_t count (void) const ;
 
 //--- sortedInfoArray
-  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_WrapperExtensionMap_2D_ELEMENT>> sortedInfoArray (void) const ;
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_WrapperExtensionMap_5F_element>> sortedInfoArray (void) const ;
 
 //--- findNearestKey
   protected: void findNearestKey (const String & inKey,
@@ -5720,7 +5720,7 @@ class GGS_WrapperExtensionMap final {
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_WrapperExtensionMap_2D_ELEMENT_3F_ readSubscript__3F_ (const class GGS_String & in0,
+  public: class GGS_WrapperExtensionMap_5F_element_3F_ readSubscript__3F_ (const class GGS_String & in0,
                                                                            Compiler * inCompiler
                                                                            COMMA_LOCATION_ARGS) const ;
 
@@ -5734,10 +5734,10 @@ class GGS_WrapperExtensionMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @WrapperExtensionMap-ELEMENT struct
+// Phase 1: @WrapperExtensionMap_element struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_WrapperExtensionMap_2D_ELEMENT final {
+class GGS_WrapperExtensionMap_5F_element final {
 //--------------------------------- Properties
   public: GGS_LocatedString mProperty_lkey ;
   public: inline GGS_LocatedString readProperty_lkey (void) const {
@@ -5749,7 +5749,7 @@ class GGS_WrapperExtensionMap_2D_ELEMENT final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_WrapperExtensionMap_2D_ELEMENT (void) ;
+  public: GGS_WrapperExtensionMap_5F_element (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setLkey (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -5760,18 +5760,18 @@ class GGS_WrapperExtensionMap_2D_ELEMENT final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_WrapperExtensionMap_2D_ELEMENT (const GGS_LocatedString & in_lkey) ;
+  public: GGS_WrapperExtensionMap_5F_element (const GGS_LocatedString & in_lkey) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_WrapperExtensionMap_2D_ELEMENT (const GGS_WrapperExtensionMap_2D_ELEMENT & inSource) ;
+  public: GGS_WrapperExtensionMap_5F_element (const GGS_WrapperExtensionMap_5F_element & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_WrapperExtensionMap_2D_ELEMENT & operator = (const GGS_WrapperExtensionMap_2D_ELEMENT & inSource) ;
+  public: GGS_WrapperExtensionMap_5F_element & operator = (const GGS_WrapperExtensionMap_5F_element & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_WrapperExtensionMap_2D_ELEMENT init_21_ (const class GGS_LocatedString & inOperand0,
+  public: static GGS_WrapperExtensionMap_5F_element init_21_ (const class GGS_LocatedString & inOperand0,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) ;
 
@@ -5794,27 +5794,27 @@ class GGS_WrapperExtensionMap_2D_ELEMENT final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: WrapperExtensionMap-ELEMENT? optional
+// Phase 1: WrapperExtensionMap_element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_WrapperExtensionMap_2D_ELEMENT_3F_ {
+class GGS_WrapperExtensionMap_5F_element_3F_ {
 //--------------------------------- Private property
-  private: GGS_WrapperExtensionMap_2D_ELEMENT mValue ;
+  private: GGS_WrapperExtensionMap_5F_element mValue ;
   private: OptionalState mState ;
 
 //--------------------------------- Default constructor
-  public: GGS_WrapperExtensionMap_2D_ELEMENT_3F_ (void) ;
+  public: GGS_WrapperExtensionMap_5F_element_3F_ (void) ;
 
 //--------------------------------- Constructor from unwrapped type
-  public: GGS_WrapperExtensionMap_2D_ELEMENT_3F_ (const GGS_WrapperExtensionMap_2D_ELEMENT & inSource) ;
+  public: GGS_WrapperExtensionMap_5F_element_3F_ (const GGS_WrapperExtensionMap_5F_element & inSource) ;
 
 //--------------------------------- nil initializer
-  public: static GGS_WrapperExtensionMap_2D_ELEMENT_3F_ init_nil (void) ;
+  public: static GGS_WrapperExtensionMap_5F_element_3F_ init_nil (void) ;
 
   public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
 
   public: bool isValuated (void) const ;
-  public: inline GGS_WrapperExtensionMap_2D_ELEMENT unwrappedValue (void) const {
+  public: inline GGS_WrapperExtensionMap_5F_element unwrappedValue (void) const {
     return mValue ;
   }
 
@@ -9159,9 +9159,9 @@ class DownEnumerator_ExtensionMethodMapForGlobalCheckings final {
 
   public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
 
-  public: class GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT current (LOCATION_ARGS) const ;
+  public: class GGS_ExtensionMethodMapForGlobalCheckings_5F_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_ExtensionMethodMapForGlobalCheckings_5F_element>> mInfoArray ;
   private: int32_t mIndex ;
 
   private: DownEnumerator_ExtensionMethodMapForGlobalCheckings (const DownEnumerator_ExtensionMethodMapForGlobalCheckings &) = delete ;
@@ -9182,9 +9182,9 @@ class UpEnumerator_ExtensionMethodMapForGlobalCheckings final {
   public: inline void rewind (void) { mIndex = 0 ; }
 
   public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
-  public: class GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT current (LOCATION_ARGS) const ;
+  public: class GGS_ExtensionMethodMapForGlobalCheckings_5F_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_ExtensionMethodMapForGlobalCheckings_5F_element>> mInfoArray ;
   private: int32_t mIndex ;
 
   private: UpEnumerator_ExtensionMethodMapForGlobalCheckings (const UpEnumerator_ExtensionMethodMapForGlobalCheckings &) = delete ;
@@ -9196,7 +9196,7 @@ class UpEnumerator_ExtensionMethodMapForGlobalCheckings final {
 class GGS_ExtensionMethodMapForGlobalCheckings final {
 
 //--- Private property
-  private: OptionalSharedRef <GenericMapRoot <GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT>> mSharedRoot ;
+  private: OptionalSharedRef <GenericMapRoot <GGS_ExtensionMethodMapForGlobalCheckings_5F_element>> mSharedRoot ;
 
 //--- Default constructor
   public: GGS_ExtensionMethodMapForGlobalCheckings (void) ;
@@ -9220,20 +9220,20 @@ class GGS_ExtensionMethodMapForGlobalCheckings final {
 
 
 //--- performInsert
-  protected: void performInsert (const class GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT & inElement,
+  protected: void performInsert (const class GGS_ExtensionMethodMapForGlobalCheckings_5F_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
 //--- infoForKey
-  protected: const SharedGenericPtrWithValueSemantics <GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT> infoForKey (const String & inKey) const ;
+  protected: const SharedGenericPtrWithValueSemantics <GGS_ExtensionMethodMapForGlobalCheckings_5F_element> infoForKey (const String & inKey) const ;
 
 //--- Count
   public: int32_t count (void) const ;
 
 //--- sortedInfoArray
-  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT>> sortedInfoArray (void) const ;
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_ExtensionMethodMapForGlobalCheckings_5F_element>> sortedInfoArray (void) const ;
 
 //--- findNearestKey
   protected: void findNearestKey (const String & inKey,
@@ -9274,7 +9274,7 @@ class GGS_ExtensionMethodMapForGlobalCheckings final {
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT_3F_ readSubscript__3F_ (const class GGS_String & in0,
+  public: class GGS_ExtensionMethodMapForGlobalCheckings_5F_element_3F_ readSubscript__3F_ (const class GGS_String & in0,
                                                                                             Compiler * inCompiler
                                                                                             COMMA_LOCATION_ARGS) const ;
 
@@ -9288,10 +9288,10 @@ class GGS_ExtensionMethodMapForGlobalCheckings final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ExtensionMethodMapForGlobalCheckings-ELEMENT struct
+// Phase 1: @ExtensionMethodMapForGlobalCheckings_element struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT final {
+class GGS_ExtensionMethodMapForGlobalCheckings_5F_element final {
 //--------------------------------- Properties
   public: GGS_LocatedString mProperty_lkey ;
   public: inline GGS_LocatedString readProperty_lkey (void) const {
@@ -9303,7 +9303,7 @@ class GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT (void) ;
+  public: GGS_ExtensionMethodMapForGlobalCheckings_5F_element (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setLkey (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -9314,18 +9314,18 @@ class GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT (const GGS_LocatedString & in_lkey) ;
+  public: GGS_ExtensionMethodMapForGlobalCheckings_5F_element (const GGS_LocatedString & in_lkey) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT (const GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT & inSource) ;
+  public: GGS_ExtensionMethodMapForGlobalCheckings_5F_element (const GGS_ExtensionMethodMapForGlobalCheckings_5F_element & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT & operator = (const GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT & inSource) ;
+  public: GGS_ExtensionMethodMapForGlobalCheckings_5F_element & operator = (const GGS_ExtensionMethodMapForGlobalCheckings_5F_element & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT init_21_ (const class GGS_LocatedString & inOperand0,
+  public: static GGS_ExtensionMethodMapForGlobalCheckings_5F_element init_21_ (const class GGS_LocatedString & inOperand0,
                                                                                Compiler * inCompiler
                                                                                COMMA_LOCATION_ARGS) ;
 
@@ -9348,27 +9348,27 @@ class GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: ExtensionMethodMapForGlobalCheckings-ELEMENT? optional
+// Phase 1: ExtensionMethodMapForGlobalCheckings_element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT_3F_ {
+class GGS_ExtensionMethodMapForGlobalCheckings_5F_element_3F_ {
 //--------------------------------- Private property
-  private: GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT mValue ;
+  private: GGS_ExtensionMethodMapForGlobalCheckings_5F_element mValue ;
   private: OptionalState mState ;
 
 //--------------------------------- Default constructor
-  public: GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT_3F_ (void) ;
+  public: GGS_ExtensionMethodMapForGlobalCheckings_5F_element_3F_ (void) ;
 
 //--------------------------------- Constructor from unwrapped type
-  public: GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT_3F_ (const GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT & inSource) ;
+  public: GGS_ExtensionMethodMapForGlobalCheckings_5F_element_3F_ (const GGS_ExtensionMethodMapForGlobalCheckings_5F_element & inSource) ;
 
 //--------------------------------- nil initializer
-  public: static GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT_3F_ init_nil (void) ;
+  public: static GGS_ExtensionMethodMapForGlobalCheckings_5F_element_3F_ init_nil (void) ;
 
   public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
 
   public: bool isValuated (void) const ;
-  public: inline GGS_ExtensionMethodMapForGlobalCheckings_2D_ELEMENT unwrappedValue (void) const {
+  public: inline GGS_ExtensionMethodMapForGlobalCheckings_5F_element unwrappedValue (void) const {
     return mValue ;
   }
 
@@ -9428,9 +9428,9 @@ class DownEnumerator_ExtensionSetterMapForGlobalCheckings final {
 
   public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
 
-  public: class GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT current (LOCATION_ARGS) const ;
+  public: class GGS_ExtensionSetterMapForGlobalCheckings_5F_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_ExtensionSetterMapForGlobalCheckings_5F_element>> mInfoArray ;
   private: int32_t mIndex ;
 
   private: DownEnumerator_ExtensionSetterMapForGlobalCheckings (const DownEnumerator_ExtensionSetterMapForGlobalCheckings &) = delete ;
@@ -9451,9 +9451,9 @@ class UpEnumerator_ExtensionSetterMapForGlobalCheckings final {
   public: inline void rewind (void) { mIndex = 0 ; }
 
   public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
-  public: class GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT current (LOCATION_ARGS) const ;
+  public: class GGS_ExtensionSetterMapForGlobalCheckings_5F_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_ExtensionSetterMapForGlobalCheckings_5F_element>> mInfoArray ;
   private: int32_t mIndex ;
 
   private: UpEnumerator_ExtensionSetterMapForGlobalCheckings (const UpEnumerator_ExtensionSetterMapForGlobalCheckings &) = delete ;
@@ -9465,7 +9465,7 @@ class UpEnumerator_ExtensionSetterMapForGlobalCheckings final {
 class GGS_ExtensionSetterMapForGlobalCheckings final {
 
 //--- Private property
-  private: OptionalSharedRef <GenericMapRoot <GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT>> mSharedRoot ;
+  private: OptionalSharedRef <GenericMapRoot <GGS_ExtensionSetterMapForGlobalCheckings_5F_element>> mSharedRoot ;
 
 //--- Default constructor
   public: GGS_ExtensionSetterMapForGlobalCheckings (void) ;
@@ -9489,20 +9489,20 @@ class GGS_ExtensionSetterMapForGlobalCheckings final {
 
 
 //--- performInsert
-  protected: void performInsert (const class GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT & inElement,
+  protected: void performInsert (const class GGS_ExtensionSetterMapForGlobalCheckings_5F_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
 //--- infoForKey
-  protected: const SharedGenericPtrWithValueSemantics <GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT> infoForKey (const String & inKey) const ;
+  protected: const SharedGenericPtrWithValueSemantics <GGS_ExtensionSetterMapForGlobalCheckings_5F_element> infoForKey (const String & inKey) const ;
 
 //--- Count
   public: int32_t count (void) const ;
 
 //--- sortedInfoArray
-  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT>> sortedInfoArray (void) const ;
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_ExtensionSetterMapForGlobalCheckings_5F_element>> sortedInfoArray (void) const ;
 
 //--- findNearestKey
   protected: void findNearestKey (const String & inKey,
@@ -9543,7 +9543,7 @@ class GGS_ExtensionSetterMapForGlobalCheckings final {
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT_3F_ readSubscript__3F_ (const class GGS_String & in0,
+  public: class GGS_ExtensionSetterMapForGlobalCheckings_5F_element_3F_ readSubscript__3F_ (const class GGS_String & in0,
                                                                                             Compiler * inCompiler
                                                                                             COMMA_LOCATION_ARGS) const ;
 
@@ -9557,10 +9557,10 @@ class GGS_ExtensionSetterMapForGlobalCheckings final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ExtensionSetterMapForGlobalCheckings-ELEMENT struct
+// Phase 1: @ExtensionSetterMapForGlobalCheckings_element struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT final {
+class GGS_ExtensionSetterMapForGlobalCheckings_5F_element final {
 //--------------------------------- Properties
   public: GGS_LocatedString mProperty_lkey ;
   public: inline GGS_LocatedString readProperty_lkey (void) const {
@@ -9572,7 +9572,7 @@ class GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT (void) ;
+  public: GGS_ExtensionSetterMapForGlobalCheckings_5F_element (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setLkey (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -9583,18 +9583,18 @@ class GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT (const GGS_LocatedString & in_lkey) ;
+  public: GGS_ExtensionSetterMapForGlobalCheckings_5F_element (const GGS_LocatedString & in_lkey) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT (const GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT & inSource) ;
+  public: GGS_ExtensionSetterMapForGlobalCheckings_5F_element (const GGS_ExtensionSetterMapForGlobalCheckings_5F_element & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT & operator = (const GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT & inSource) ;
+  public: GGS_ExtensionSetterMapForGlobalCheckings_5F_element & operator = (const GGS_ExtensionSetterMapForGlobalCheckings_5F_element & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT init_21_ (const class GGS_LocatedString & inOperand0,
+  public: static GGS_ExtensionSetterMapForGlobalCheckings_5F_element init_21_ (const class GGS_LocatedString & inOperand0,
                                                                                Compiler * inCompiler
                                                                                COMMA_LOCATION_ARGS) ;
 
@@ -9617,27 +9617,27 @@ class GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: ExtensionSetterMapForGlobalCheckings-ELEMENT? optional
+// Phase 1: ExtensionSetterMapForGlobalCheckings_element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT_3F_ {
+class GGS_ExtensionSetterMapForGlobalCheckings_5F_element_3F_ {
 //--------------------------------- Private property
-  private: GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT mValue ;
+  private: GGS_ExtensionSetterMapForGlobalCheckings_5F_element mValue ;
   private: OptionalState mState ;
 
 //--------------------------------- Default constructor
-  public: GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT_3F_ (void) ;
+  public: GGS_ExtensionSetterMapForGlobalCheckings_5F_element_3F_ (void) ;
 
 //--------------------------------- Constructor from unwrapped type
-  public: GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT_3F_ (const GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT & inSource) ;
+  public: GGS_ExtensionSetterMapForGlobalCheckings_5F_element_3F_ (const GGS_ExtensionSetterMapForGlobalCheckings_5F_element & inSource) ;
 
 //--------------------------------- nil initializer
-  public: static GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT_3F_ init_nil (void) ;
+  public: static GGS_ExtensionSetterMapForGlobalCheckings_5F_element_3F_ init_nil (void) ;
 
   public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
 
   public: bool isValuated (void) const ;
-  public: inline GGS_ExtensionSetterMapForGlobalCheckings_2D_ELEMENT unwrappedValue (void) const {
+  public: inline GGS_ExtensionSetterMapForGlobalCheckings_5F_element unwrappedValue (void) const {
     return mValue ;
   }
 
@@ -9697,9 +9697,9 @@ class DownEnumerator_ExtensionGetterMapForGlobalCheckings final {
 
   public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
 
-  public: class GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT current (LOCATION_ARGS) const ;
+  public: class GGS_ExtensionGetterMapForGlobalCheckings_5F_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_ExtensionGetterMapForGlobalCheckings_5F_element>> mInfoArray ;
   private: int32_t mIndex ;
 
   private: DownEnumerator_ExtensionGetterMapForGlobalCheckings (const DownEnumerator_ExtensionGetterMapForGlobalCheckings &) = delete ;
@@ -9720,9 +9720,9 @@ class UpEnumerator_ExtensionGetterMapForGlobalCheckings final {
   public: inline void rewind (void) { mIndex = 0 ; }
 
   public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
-  public: class GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT current (LOCATION_ARGS) const ;
+  public: class GGS_ExtensionGetterMapForGlobalCheckings_5F_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_ExtensionGetterMapForGlobalCheckings_5F_element>> mInfoArray ;
   private: int32_t mIndex ;
 
   private: UpEnumerator_ExtensionGetterMapForGlobalCheckings (const UpEnumerator_ExtensionGetterMapForGlobalCheckings &) = delete ;
@@ -9734,7 +9734,7 @@ class UpEnumerator_ExtensionGetterMapForGlobalCheckings final {
 class GGS_ExtensionGetterMapForGlobalCheckings final {
 
 //--- Private property
-  private: OptionalSharedRef <GenericMapRoot <GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT>> mSharedRoot ;
+  private: OptionalSharedRef <GenericMapRoot <GGS_ExtensionGetterMapForGlobalCheckings_5F_element>> mSharedRoot ;
 
 //--- Default constructor
   public: GGS_ExtensionGetterMapForGlobalCheckings (void) ;
@@ -9758,20 +9758,20 @@ class GGS_ExtensionGetterMapForGlobalCheckings final {
 
 
 //--- performInsert
-  protected: void performInsert (const class GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT & inElement,
+  protected: void performInsert (const class GGS_ExtensionGetterMapForGlobalCheckings_5F_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
 //--- infoForKey
-  protected: const SharedGenericPtrWithValueSemantics <GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT> infoForKey (const String & inKey) const ;
+  protected: const SharedGenericPtrWithValueSemantics <GGS_ExtensionGetterMapForGlobalCheckings_5F_element> infoForKey (const String & inKey) const ;
 
 //--- Count
   public: int32_t count (void) const ;
 
 //--- sortedInfoArray
-  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT>> sortedInfoArray (void) const ;
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_ExtensionGetterMapForGlobalCheckings_5F_element>> sortedInfoArray (void) const ;
 
 //--- findNearestKey
   protected: void findNearestKey (const String & inKey,
@@ -9812,7 +9812,7 @@ class GGS_ExtensionGetterMapForGlobalCheckings final {
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT_3F_ readSubscript__3F_ (const class GGS_String & in0,
+  public: class GGS_ExtensionGetterMapForGlobalCheckings_5F_element_3F_ readSubscript__3F_ (const class GGS_String & in0,
                                                                                             Compiler * inCompiler
                                                                                             COMMA_LOCATION_ARGS) const ;
 
@@ -9826,10 +9826,10 @@ class GGS_ExtensionGetterMapForGlobalCheckings final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ExtensionGetterMapForGlobalCheckings-ELEMENT struct
+// Phase 1: @ExtensionGetterMapForGlobalCheckings_element struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT final {
+class GGS_ExtensionGetterMapForGlobalCheckings_5F_element final {
 //--------------------------------- Properties
   public: GGS_LocatedString mProperty_lkey ;
   public: inline GGS_LocatedString readProperty_lkey (void) const {
@@ -9841,7 +9841,7 @@ class GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT (void) ;
+  public: GGS_ExtensionGetterMapForGlobalCheckings_5F_element (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setLkey (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -9852,18 +9852,18 @@ class GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT (const GGS_LocatedString & in_lkey) ;
+  public: GGS_ExtensionGetterMapForGlobalCheckings_5F_element (const GGS_LocatedString & in_lkey) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT (const GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT & inSource) ;
+  public: GGS_ExtensionGetterMapForGlobalCheckings_5F_element (const GGS_ExtensionGetterMapForGlobalCheckings_5F_element & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT & operator = (const GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT & inSource) ;
+  public: GGS_ExtensionGetterMapForGlobalCheckings_5F_element & operator = (const GGS_ExtensionGetterMapForGlobalCheckings_5F_element & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT init_21_ (const class GGS_LocatedString & inOperand0,
+  public: static GGS_ExtensionGetterMapForGlobalCheckings_5F_element init_21_ (const class GGS_LocatedString & inOperand0,
                                                                                Compiler * inCompiler
                                                                                COMMA_LOCATION_ARGS) ;
 
@@ -9886,27 +9886,27 @@ class GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: ExtensionGetterMapForGlobalCheckings-ELEMENT? optional
+// Phase 1: ExtensionGetterMapForGlobalCheckings_element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT_3F_ {
+class GGS_ExtensionGetterMapForGlobalCheckings_5F_element_3F_ {
 //--------------------------------- Private property
-  private: GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT mValue ;
+  private: GGS_ExtensionGetterMapForGlobalCheckings_5F_element mValue ;
   private: OptionalState mState ;
 
 //--------------------------------- Default constructor
-  public: GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT_3F_ (void) ;
+  public: GGS_ExtensionGetterMapForGlobalCheckings_5F_element_3F_ (void) ;
 
 //--------------------------------- Constructor from unwrapped type
-  public: GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT_3F_ (const GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT & inSource) ;
+  public: GGS_ExtensionGetterMapForGlobalCheckings_5F_element_3F_ (const GGS_ExtensionGetterMapForGlobalCheckings_5F_element & inSource) ;
 
 //--------------------------------- nil initializer
-  public: static GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT_3F_ init_nil (void) ;
+  public: static GGS_ExtensionGetterMapForGlobalCheckings_5F_element_3F_ init_nil (void) ;
 
   public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
 
   public: bool isValuated (void) const ;
-  public: inline GGS_ExtensionGetterMapForGlobalCheckings_2D_ELEMENT unwrappedValue (void) const {
+  public: inline GGS_ExtensionGetterMapForGlobalCheckings_5F_element unwrappedValue (void) const {
     return mValue ;
   }
 

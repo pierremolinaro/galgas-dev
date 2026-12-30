@@ -62,15 +62,18 @@ private proc buildGalgasSemanticContext (let GalgasDeclarationAST inDeclarations
                                          !UnifiedTypeMap outTypeMap,
                                          ![SemanticDeclarationAST] outSortedSemanticDeclarationListAST) {
   outTypeMap = @()
+  var declarations = inDeclarations
 //-----1- Add associated declarations
-//  for declaration in inDeclarations.mDeclarationList do
-//    if let source = declaration.associatedDeclaration then
+  var idx : U32 = 0
+  loop while idx < declarations.mDeclarationList.count do
+    if let source = declarations.mDeclarationList [idx].associatedDeclaration then
 //      println (source)
-//  //     grammar galgas4Grammar (!? #from @()) on source : "associated declaration"
-//    end
-//  end
+      grammar galgas4Grammar (!?declarations) on source : "associated declaration"
+    end
+    idx += 1
+  end
 //-----2- Create types
-  for declaration in inDeclarations.mDeclarationList do
+  for declaration in declarations.mDeclarationList do
     declaration.declareType (!?outTypeMap)
   end
 

@@ -2135,7 +2135,7 @@ GGS_Location GGS_ExtensionMap::getter_locationForKey (const GGS_String & inKey,
                                                       COMMA_LOCATION_ARGS) const {
   GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_ExtensionMap_2D_ELEMENT> info = infoForKey (inKey.stringValue ()) ;
+    const SharedGenericPtrWithValueSemantics <GGS_ExtensionMap_5F_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
       String message = "'locationForKey' map reader run-time error: the '" ;
       message.appendString (inKey.stringValue ()) ;
@@ -2174,18 +2174,18 @@ void GGS_ExtensionMap::drop (void)  {
 //--------------------------------------------------------------------------------------------------
 
 void GGS_ExtensionMap::build (LOCATION_ARGS) {
-  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_ExtensionMap_2D_ELEMENT>>::make (THERE) ;
+  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_ExtensionMap_5F_element>>::make (THERE) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ExtensionMap::performInsert (const GGS_ExtensionMap_2D_ELEMENT & inElement,
+void GGS_ExtensionMap::performInsert (const GGS_ExtensionMap_5F_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) {
   if (isValid () && inElement.mProperty_lkey.isValid ()) {
-    OptionalSharedRef <GenericMapNode <GGS_ExtensionMap_2D_ELEMENT>> existingNode ;
+    OptionalSharedRef <GenericMapNode <GGS_ExtensionMap_5F_element>> existingNode ;
     const bool allowReplacing = false ;
     mSharedRoot.insulate (THERE) ;
     mSharedRoot->insertOrReplaceInfo (
@@ -2210,12 +2210,12 @@ void GGS_ExtensionMap::performInsert (const GGS_ExtensionMap_2D_ELEMENT & inElem
 
 //--------------------------------------------------------------------------------------------------
 
-const SharedGenericPtrWithValueSemantics <GGS_ExtensionMap_2D_ELEMENT>
+const SharedGenericPtrWithValueSemantics <GGS_ExtensionMap_5F_element>
 GGS_ExtensionMap::infoForKey (const String & inKey) const {
   if (mSharedRoot.isNotNil ()) {
     return mSharedRoot->infoForKey (inKey) ;
   }else{
-    return SharedGenericPtrWithValueSemantics <GGS_ExtensionMap_2D_ELEMENT> () ;
+    return SharedGenericPtrWithValueSemantics <GGS_ExtensionMap_5F_element> () ;
   }
 }
 
@@ -2231,12 +2231,12 @@ int32_t GGS_ExtensionMap::count (void) const  {
 
 //--------------------------------------------------------------------------------------------------
 
-GenericArray <SharedGenericPtrWithValueSemantics <GGS_ExtensionMap_2D_ELEMENT>>
+GenericArray <SharedGenericPtrWithValueSemantics <GGS_ExtensionMap_5F_element>>
 GGS_ExtensionMap::sortedInfoArray (void) const {
   if (mSharedRoot.isNotNil ()) {
     return mSharedRoot->sortedInfoArray () ;
   }else{
-    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_ExtensionMap_2D_ELEMENT>> () ;
+    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_ExtensionMap_5F_element>> () ;
   }
 }
 
@@ -2261,16 +2261,16 @@ void GGS_ExtensionMap::findNearestKey (const String & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionMap_2D_ELEMENT_3F_ GGS_ExtensionMap::readSubscript__3F_ (const class GGS_String & inKey,
+GGS_ExtensionMap_5F_element_3F_ GGS_ExtensionMap::readSubscript__3F_ (const class GGS_String & inKey,
                       Compiler * /* inCompiler */
                       COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_ExtensionMap_2D_ELEMENT_3F_ result ;
+  GGS_ExtensionMap_5F_element_3F_ result ;
   if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_ExtensionMap_2D_ELEMENT> info = infoForKey (inKey.stringValue ()) ;
+    const SharedGenericPtrWithValueSemantics <GGS_ExtensionMap_5F_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
-      result = GGS_ExtensionMap_2D_ELEMENT_3F_::init_nil () ;
+      result = GGS_ExtensionMap_5F_element_3F_::init_nil () ;
     }else{
-      GGS_ExtensionMap_2D_ELEMENT element ;
+      GGS_ExtensionMap_5F_element element ;
       element.mProperty_lkey = info->mProperty_lkey ;
       element.mProperty_mLexiqueName = info->mProperty_mLexiqueName ;
       element.mProperty_mIndex = info->mProperty_mIndex ;
@@ -2287,7 +2287,7 @@ void GGS_ExtensionMap::setter_insertKey (GGS_LocatedString inLKey,
                                          GGS_U_33__32_ inArgument1,
                                          Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) {
-  const GGS_ExtensionMap_2D_ELEMENT element (inLKey, inArgument0, inArgument1) ;
+  const GGS_ExtensionMap_5F_element element (inLKey, inArgument0, inArgument1) ;
   const char * kInsertErrorMessage = "the '%K' extension is already declared in %L" ;
   const char * kShadowErrorMessage = nullptr ;
   performInsert (element, kInsertErrorMessage, kShadowErrorMessage, inCompiler COMMA_THERE) ;
@@ -2302,7 +2302,7 @@ void GGS_ExtensionMap::setter_setMLexiqueNameForKey (GGS_String inValue,
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_ExtensionMap_2D_ELEMENT>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_ExtensionMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -2322,7 +2322,7 @@ void GGS_ExtensionMap::setter_setMIndexForKey (GGS_U_33__32_ inValue,
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_ExtensionMap_2D_ELEMENT>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_ExtensionMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -2345,7 +2345,7 @@ mIndex (0) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionMap_2D_ELEMENT DownEnumerator_ExtensionMap::current (LOCATION_ARGS) const {
+GGS_ExtensionMap_5F_element DownEnumerator_ExtensionMap::current (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE).value () ;
 }
 
@@ -2378,7 +2378,7 @@ mIndex (0) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ExtensionMap_2D_ELEMENT UpEnumerator_ExtensionMap::current (LOCATION_ARGS) const {
+GGS_ExtensionMap_5F_element UpEnumerator_ExtensionMap::current (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE).value () ;
 }
 
@@ -4553,7 +4553,7 @@ GGS_Location GGS_OptionComponentMapForGeneration::getter_locationForKey (const G
                                                                          COMMA_LOCATION_ARGS) const {
   GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_OptionComponentMapForGeneration_2D_ELEMENT> info = infoForKey (inKey.stringValue ()) ;
+    const SharedGenericPtrWithValueSemantics <GGS_OptionComponentMapForGeneration_5F_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
       String message = "'locationForKey' map reader run-time error: the '" ;
       message.appendString (inKey.stringValue ()) ;
@@ -4592,18 +4592,18 @@ void GGS_OptionComponentMapForGeneration::drop (void)  {
 //--------------------------------------------------------------------------------------------------
 
 void GGS_OptionComponentMapForGeneration::build (LOCATION_ARGS) {
-  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_OptionComponentMapForGeneration_2D_ELEMENT>>::make (THERE) ;
+  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_OptionComponentMapForGeneration_5F_element>>::make (THERE) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_OptionComponentMapForGeneration::performInsert (const GGS_OptionComponentMapForGeneration_2D_ELEMENT & inElement,
+void GGS_OptionComponentMapForGeneration::performInsert (const GGS_OptionComponentMapForGeneration_5F_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) {
   if (isValid () && inElement.mProperty_lkey.isValid ()) {
-    OptionalSharedRef <GenericMapNode <GGS_OptionComponentMapForGeneration_2D_ELEMENT>> existingNode ;
+    OptionalSharedRef <GenericMapNode <GGS_OptionComponentMapForGeneration_5F_element>> existingNode ;
     const bool allowReplacing = false ;
     mSharedRoot.insulate (THERE) ;
     mSharedRoot->insertOrReplaceInfo (
@@ -4628,12 +4628,12 @@ void GGS_OptionComponentMapForGeneration::performInsert (const GGS_OptionCompone
 
 //--------------------------------------------------------------------------------------------------
 
-const SharedGenericPtrWithValueSemantics <GGS_OptionComponentMapForGeneration_2D_ELEMENT>
+const SharedGenericPtrWithValueSemantics <GGS_OptionComponentMapForGeneration_5F_element>
 GGS_OptionComponentMapForGeneration::infoForKey (const String & inKey) const {
   if (mSharedRoot.isNotNil ()) {
     return mSharedRoot->infoForKey (inKey) ;
   }else{
-    return SharedGenericPtrWithValueSemantics <GGS_OptionComponentMapForGeneration_2D_ELEMENT> () ;
+    return SharedGenericPtrWithValueSemantics <GGS_OptionComponentMapForGeneration_5F_element> () ;
   }
 }
 
@@ -4649,12 +4649,12 @@ int32_t GGS_OptionComponentMapForGeneration::count (void) const  {
 
 //--------------------------------------------------------------------------------------------------
 
-GenericArray <SharedGenericPtrWithValueSemantics <GGS_OptionComponentMapForGeneration_2D_ELEMENT>>
+GenericArray <SharedGenericPtrWithValueSemantics <GGS_OptionComponentMapForGeneration_5F_element>>
 GGS_OptionComponentMapForGeneration::sortedInfoArray (void) const {
   if (mSharedRoot.isNotNil ()) {
     return mSharedRoot->sortedInfoArray () ;
   }else{
-    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_OptionComponentMapForGeneration_2D_ELEMENT>> () ;
+    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_OptionComponentMapForGeneration_5F_element>> () ;
   }
 }
 
@@ -4679,16 +4679,16 @@ void GGS_OptionComponentMapForGeneration::findNearestKey (const String & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_OptionComponentMapForGeneration_2D_ELEMENT_3F_ GGS_OptionComponentMapForGeneration::readSubscript__3F_ (const class GGS_String & inKey,
+GGS_OptionComponentMapForGeneration_5F_element_3F_ GGS_OptionComponentMapForGeneration::readSubscript__3F_ (const class GGS_String & inKey,
                       Compiler * /* inCompiler */
                       COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_OptionComponentMapForGeneration_2D_ELEMENT_3F_ result ;
+  GGS_OptionComponentMapForGeneration_5F_element_3F_ result ;
   if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_OptionComponentMapForGeneration_2D_ELEMENT> info = infoForKey (inKey.stringValue ()) ;
+    const SharedGenericPtrWithValueSemantics <GGS_OptionComponentMapForGeneration_5F_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
-      result = GGS_OptionComponentMapForGeneration_2D_ELEMENT_3F_::init_nil () ;
+      result = GGS_OptionComponentMapForGeneration_5F_element_3F_::init_nil () ;
     }else{
-      GGS_OptionComponentMapForGeneration_2D_ELEMENT element ;
+      GGS_OptionComponentMapForGeneration_5F_element element ;
       element.mProperty_lkey = info->mProperty_lkey ;
       element.mProperty_mGuiComponentContext = info->mProperty_mGuiComponentContext ;
       result = element ;
@@ -4703,7 +4703,7 @@ void GGS_OptionComponentMapForGeneration::setter_insertKey (GGS_LocatedString in
                                                             GGS_GuiAnalysisContext inArgument0,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) {
-  const GGS_OptionComponentMapForGeneration_2D_ELEMENT element (inLKey, inArgument0) ;
+  const GGS_OptionComponentMapForGeneration_5F_element element (inLKey, inArgument0) ;
   const char * kInsertErrorMessage = "redefinition of the '%K' option component: it has been already declared in %L" ;
   const char * kShadowErrorMessage = nullptr ;
   performInsert (element, kInsertErrorMessage, kShadowErrorMessage, inCompiler COMMA_THERE) ;
@@ -4718,7 +4718,7 @@ void GGS_OptionComponentMapForGeneration::setter_setMGuiComponentContextForKey (
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_OptionComponentMapForGeneration_2D_ELEMENT>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_OptionComponentMapForGeneration_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -4741,7 +4741,7 @@ mIndex (0) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_OptionComponentMapForGeneration_2D_ELEMENT DownEnumerator_OptionComponentMapForGeneration::current (LOCATION_ARGS) const {
+GGS_OptionComponentMapForGeneration_5F_element DownEnumerator_OptionComponentMapForGeneration::current (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE).value () ;
 }
 
@@ -4768,7 +4768,7 @@ mIndex (0) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_OptionComponentMapForGeneration_2D_ELEMENT UpEnumerator_OptionComponentMapForGeneration::current (LOCATION_ARGS) const {
+GGS_OptionComponentMapForGeneration_5F_element UpEnumerator_OptionComponentMapForGeneration::current (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE).value () ;
 }
 
@@ -13885,13 +13885,13 @@ GGS_Bool extensionGetter_selfIsMutable (const GGS_SelfMutability & inObject,
 
 class AssociatedValues_SelfAvailability_available final : public SharedObject {
 
-  public: const GGS_SelfAvailability_2D_AVAILABLE mValue ;
+  public: const GGS_SelfAvailability_5F_available mValue ;
 
   public: AssociatedValues_SelfAvailability_available (const GGS_UnifiedTypeMapEntry & inAssociatedValue0 ,
                                                        const GGS_SelfMutability & inAssociatedValue1
                                                        COMMA_LOCATION_ARGS) :
   SharedObject (THERE),
-  mValue (GGS_SelfAvailability_2D_AVAILABLE (inAssociatedValue0, inAssociatedValue1)) {
+  mValue (GGS_SelfAvailability_5F_available (inAssociatedValue0, inAssociatedValue1)) {
   }
 
 } ;
@@ -13953,14 +13953,14 @@ GGS_SelfAvailability GGS_SelfAvailability::class_func_available (const GGS_Unifi
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_SelfAvailability_2D_AVAILABLE_3F_ GGS_SelfAvailability::getOptional_available (void) const {
-  GGS_SelfAvailability_2D_AVAILABLE_3F_ result ;
+GGS_SelfAvailability_5F_available_3F_ GGS_SelfAvailability::getOptional_available (void) const {
+  GGS_SelfAvailability_5F_available_3F_ result ;
   if (mEnumerationValue == Enumeration::enum_available) {
     macroValidPointer (mAssociatedValuesPtr) ;
     const auto ptr = (const AssociatedValues_SelfAvailability_available *) mAssociatedValuesPtr ;
     result = ptr->mValue ;
   }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_SelfAvailability_2D_AVAILABLE_3F_::init_nil () ;
+    result = GGS_SelfAvailability_5F_available_3F_::init_nil () ;
   }
   return result ;
 }
