@@ -132,7 +132,7 @@
     "AC_GALGAS_reference_class.cpp",
     "AbstractStrongPtrClass.cpp",
     "GGS_application.cpp",
-    "GGS_bigint.cpp",
+    "GGS_BigInt.cpp",
     "GGS_binaryset.cpp",
     "GGS_Bool.cpp",
     "GGS_Char.cpp",

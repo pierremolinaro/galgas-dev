@@ -85,7 +85,7 @@ final class @templateStringBlockInstructionAST : @templateStringAbstractInstruct
       !?ioVariableMap,
       ?var @semanticExpressionForGeneration expression
     )
-    if expression.mResultType.definition.typeName.string == "bigint" then
+    if expression.mResultType.definition.typeName.string == "BigInt" then
       let conversionExpression = @getterCallExpressionForGeneration (
         expression.mResultType,
         expression.mLocation,

@@ -97,10 +97,10 @@ GGS_S_33__32_ GGS_S_36__34_::getter_s_33__32_ (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bigint GGS_S_36__34_::getter_bigint (UNUSED_LOCATION_ARGS) const {
-  GGS_bigint result ;
+GGS_BigInt GGS_S_36__34_::getter_bigint (UNUSED_LOCATION_ARGS) const {
+  GGS_BigInt result ;
   if (isValid ()) {
-    result = GGS_bigint (BigSigned (mS64)) ;
+    result = GGS_BigInt (BigSigned (mS64)) ;
   }
   return result ;
 }
@@ -501,7 +501,7 @@ GGS_S_36__34_ GGS_S_36__34_::left_shift_operation (const GGS_u_33__32_ inShiftOp
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_S_36__34_ GGS_S_36__34_::left_shift_operation (const GGS_bigint inShiftOperand,
+GGS_S_36__34_ GGS_S_36__34_::left_shift_operation (const GGS_BigInt inShiftOperand,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) const {
   GGS_S_36__34_ result ;
@@ -529,7 +529,7 @@ GGS_S_36__34_ GGS_S_36__34_::right_shift_operation (const GGS_u_33__32_ inShiftO
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_S_36__34_ GGS_S_36__34_::right_shift_operation (const GGS_bigint inShiftOperand,
+GGS_S_36__34_ GGS_S_36__34_::right_shift_operation (const GGS_BigInt inShiftOperand,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const {
   GGS_S_36__34_ result ;

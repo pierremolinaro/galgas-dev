@@ -351,7 +351,7 @@ class GGS_#(!type_identifier)# final {
 private func optionSetTypeSpecificImplementation (@string type_name,
                                                   ?@string type_identifier,
                                                   ?[@lstring] slot_list,
-                                                  ?@bigint full_set,
+                                                  ?@BigInt full_set,
                                                   ?@Bool equatable) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------

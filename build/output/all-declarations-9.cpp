@@ -5296,7 +5296,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_switch_5F_extracted_5F_valu
     while (repeatFlag_0) {
       switch (select_galgas_34_Syntax_27 (inCompiler)) {
       case 1: {
-        GGS_lbigint var_n_3376 = inCompiler->synthetizedAttribute_bigintValue () ;
+        GGS_lBigInt var_n_3376 = inCompiler->synthetizedAttribute_bigintValue () ;
         inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_literalInt COMMA_SOURCE_FILE ("instruction-switch.galgas4", 80)) ;
         inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2A_ COMMA_SOURCE_FILE ("instruction-switch.galgas4", 81)) ;
         UpEnumerator_range enumerator_3420 (GGS_range (GGS_u_33__32_ (uint32_t (0U)), var_n_3376.readProperty_bigint ().getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 82)).subtract_operation (GGS_u_33__32_ (uint32_t (0U)), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 82)))) ;
@@ -6160,7 +6160,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_output_5F_effect
 void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_lexical_5F_output_5F_effective_5F_argument_i46_ (GGS_lexicalRoutineOrFunctionFormalInputArgumentAST & outArgument_outEffectiveArgument,
                                                                                                       Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outEffectiveArgument.drop () ; // Release 'out' argument
-  GGS_lbigint var_unsignedValue_5987 = inCompiler->synthetizedAttribute_bigintValue () ;
+  GGS_lBigInt var_unsignedValue_5987 = inCompiler->synthetizedAttribute_bigintValue () ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_literalInt COMMA_SOURCE_FILE ("lexique-component.galgas4", 150)) ;
   outArgument_outEffectiveArgument = GGS_lexicalUnsignedInputArgumentAST::init_21_ (var_unsignedValue_5987, inCompiler COMMA_HERE) ;
 }
@@ -7388,7 +7388,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_actual_5F_parameter_i65_ (G
     ioArgument_ioActualParameterList.plusPlusAssignOperation (GGS_inputSingleJokerActualParameterAST::init_21__21_ (var_selector_5337, var_poisonedVarNameList_5491, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 150)) ;
   } break ;
   case 2: {
-    GGS_lbigint var_count_5644 = inCompiler->synthetizedAttribute_bigintValue () ;
+    GGS_lBigInt var_count_5644 = inCompiler->synthetizedAttribute_bigintValue () ;
     inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_literalInt COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 152)) ;
     inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2A_ COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 153)) ;
     GGS_u_33__32_ var_n_5671 = var_count_5644.readProperty_bigint ().getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 154)) ;
@@ -7980,28 +7980,28 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_gui_5F_with_5F_lexique_5F_d
         } break ;
         case 3: {
           inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__28_ COMMA_SOURCE_FILE ("guiCompilation.galgas4", 167)) ;
-          GGS_lbigint var_leadingStrip_5722 = inCompiler->synthetizedAttribute_bigintValue () ;
+          GGS_lBigInt var_leadingStrip_5722 = inCompiler->synthetizedAttribute_bigintValue () ;
           inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_literalInt COMMA_SOURCE_FILE ("guiCompilation.galgas4", 168)) ;
           GalgasBool test_2 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_2) {
-            test_2 = GGS_Bool (ComparisonKind::greaterOrEqual, var_leadingStrip_5722.readProperty_bigint ().objectCompare (GGS_bigint::bigintFromU64 (15UL))).boolEnum () ;
+            test_2 = GGS_Bool (ComparisonKind::greaterOrEqual, var_leadingStrip_5722.readProperty_bigint ().objectCompare (GGS_BigInt::bigintFromU64 (15UL))).boolEnum () ;
             if (GalgasBool::boolTrue == test_2) {
               GenericArray <FixItDescription> fixItArray3 ;
               inCompiler->emitSemanticError (var_leadingStrip_5722.readProperty_location (), GGS_string ("leading strip should be < 15"), fixItArray3  COMMA_SOURCE_FILE ("guiCompilation.galgas4", 170)) ;
             }
           }
           inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2C_ COMMA_SOURCE_FILE ("guiCompilation.galgas4", 172)) ;
-          GGS_lbigint var_endingStrip_5899 = inCompiler->synthetizedAttribute_bigintValue () ;
+          GGS_lBigInt var_endingStrip_5899 = inCompiler->synthetizedAttribute_bigintValue () ;
           inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_literalInt COMMA_SOURCE_FILE ("guiCompilation.galgas4", 173)) ;
           GalgasBool test_4 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_4) {
-            test_4 = GGS_Bool (ComparisonKind::greaterOrEqual, var_endingStrip_5899.readProperty_bigint ().objectCompare (GGS_bigint::bigintFromU64 (15UL))).boolEnum () ;
+            test_4 = GGS_Bool (ComparisonKind::greaterOrEqual, var_endingStrip_5899.readProperty_bigint ().objectCompare (GGS_BigInt::bigintFromU64 (15UL))).boolEnum () ;
             if (GalgasBool::boolTrue == test_4) {
               GenericArray <FixItDescription> fixItArray5 ;
               inCompiler->emitSemanticError (var_endingStrip_5899.readProperty_location (), GGS_string ("tail strip should be < 15"), fixItArray5  COMMA_SOURCE_FILE ("guiCompilation.galgas4", 175)) ;
             }
           }
-          var_displayFlags_5528 = var_leadingStrip_5722.readProperty_bigint ().left_shift_operation (GGS_bigint::bigintFromU64 (4UL), inCompiler COMMA_SOURCE_FILE ("guiCompilation.galgas4", 177)).operator_or (var_endingStrip_5899.readProperty_bigint () COMMA_SOURCE_FILE ("guiCompilation.galgas4", 177)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("guiCompilation.galgas4", 177)) ;
+          var_displayFlags_5528 = var_leadingStrip_5722.readProperty_bigint ().left_shift_operation (GGS_BigInt::bigintFromU64 (4UL), inCompiler COMMA_SOURCE_FILE ("guiCompilation.galgas4", 177)).operator_or (var_endingStrip_5899.readProperty_bigint () COMMA_SOURCE_FILE ("guiCompilation.galgas4", 177)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("guiCompilation.galgas4", 177)) ;
           inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__29_ COMMA_SOURCE_FILE ("guiCompilation.galgas4", 178)) ;
         } break ;
         default:
@@ -8017,31 +8017,31 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_gui_5F_with_5F_lexique_5F_d
       var_labels_5106.plusPlusAssignOperation (GGS_guiLabelAST::init_21__21__21_ (var_displayStyle_5293, var_terminalList_5430, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("guiCompilation.galgas4", 184)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("guiCompilation.galgas4", 184)) ;
     } break ;
     case 3: {
-      GGS_lstring var_key_6310 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_lstring var_key_6323 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("guiCompilation.galgas4", 186)) ;
-      GGS_lstring var_name_6347 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_lstring var_name_6360 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__22_string_22_ COMMA_SOURCE_FILE ("guiCompilation.galgas4", 187)) ;
       inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3A_ COMMA_SOURCE_FILE ("guiCompilation.galgas4", 188)) ;
-      GGS_lstring var_value_6373 = GGS_lstring::init_21__21_ (GGS_string::makeEmptyString (), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("guiCompilation.galgas4", 189)), inCompiler COMMA_HERE) ;
+      GGS_lstring var_value_6386 = GGS_lstring::init_21__21_ (GGS_string::makeEmptyString (), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("guiCompilation.galgas4", 189)), inCompiler COMMA_HERE) ;
       bool repeatFlag_6 = true ;
       while (repeatFlag_6) {
-        GGS_lstring var_v_6458 = inCompiler->synthetizedAttribute_tokenString () ;
+        GGS_lstring var_v_6471 = inCompiler->synthetizedAttribute_tokenString () ;
         inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__22_string_22_ COMMA_SOURCE_FILE ("guiCompilation.galgas4", 191)) ;
-        var_value_6373 = GGS_lstring::init_21__21_ (var_value_6373.readProperty_string ().add_operation (var_v_6458.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("guiCompilation.galgas4", 192)), var_v_6458.readProperty_location (), inCompiler COMMA_HERE) ;
+        var_value_6386 = GGS_lstring::init_21__21_ (var_value_6386.readProperty_string ().add_operation (var_v_6471.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("guiCompilation.galgas4", 192)), var_v_6471.readProperty_location (), inCompiler COMMA_HERE) ;
         if (select_galgas_34_Syntax_91 (inCompiler) == 2) {
         }else{
           repeatFlag_6 = false ;
         }
       }
-      var_compoundAttributes_5210.plusPlusAssignOperation (GGS_guiCompoundAttributeAST::init_21__21__21_ (var_key_6310, var_name_6347, var_value_6373, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("guiCompilation.galgas4", 195)) ;
+      var_compoundAttributes_5210.plusPlusAssignOperation (GGS_guiCompoundAttributeAST::init_21__21__21_ (var_key_6323, var_name_6360, var_value_6386, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("guiCompilation.galgas4", 195)) ;
     } break ;
     case 4: {
-      GGS_lstring var_name_6639 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_lstring var_name_6652 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("guiCompilation.galgas4", 197)) ;
       inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3A_ COMMA_SOURCE_FILE ("guiCompilation.galgas4", 198)) ;
-      GGS_lstring var_value_6687 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_lstring var_value_6700 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__22_string_22_ COMMA_SOURCE_FILE ("guiCompilation.galgas4", 199)) ;
-      var_simpleAttributes_5152.plusPlusAssignOperation (GGS_guiSimpleAttributeAST::init_21__21_ (var_name_6639, var_value_6687, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("guiCompilation.galgas4", 200)) ;
+      var_simpleAttributes_5152.plusPlusAssignOperation (GGS_guiSimpleAttributeAST::init_21__21_ (var_name_6652, var_value_6700, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("guiCompilation.galgas4", 200)) ;
     } break ;
     default:
       repeatFlag_0 = false ;
@@ -8129,21 +8129,21 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_gui_5F_with_5F_lexique_5F_d
 
 void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_gui_5F_attributes_i73_ (GGS__5B_guiSimpleAttributeAST_5D_ & ioArgument_ioSimpleGlobalAttributes,
                                                                              Lexique_galgasScanner_34_ * inCompiler) {
-  GGS_lstring var_mKey_7063 = inCompiler->synthetizedAttribute_tokenString () ;
+  GGS_lstring var_mKey_7076 = inCompiler->synthetizedAttribute_tokenString () ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("guiCompilation.galgas4", 209)) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3A_ COMMA_SOURCE_FILE ("guiCompilation.galgas4", 210)) ;
-  GGS_lstring var_mValue_7085 = GGS_lstring::init_21__21_ (GGS_string::makeEmptyString (), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("guiCompilation.galgas4", 211)), inCompiler COMMA_HERE) ;
+  GGS_lstring var_mValue_7098 = GGS_lstring::init_21__21_ (GGS_string::makeEmptyString (), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("guiCompilation.galgas4", 211)), inCompiler COMMA_HERE) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
-    GGS_lstring var_value_7158 = inCompiler->synthetizedAttribute_tokenString () ;
+    GGS_lstring var_value_7171 = inCompiler->synthetizedAttribute_tokenString () ;
     inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__22_string_22_ COMMA_SOURCE_FILE ("guiCompilation.galgas4", 213)) ;
-    var_mValue_7085 = GGS_lstring::init_21__21_ (var_mValue_7085.readProperty_string ().add_operation (var_value_7158.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("guiCompilation.galgas4", 214)), var_value_7158.readProperty_location (), inCompiler COMMA_HERE) ;
+    var_mValue_7098 = GGS_lstring::init_21__21_ (var_mValue_7098.readProperty_string ().add_operation (var_value_7171.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("guiCompilation.galgas4", 214)), var_value_7171.readProperty_location (), inCompiler COMMA_HERE) ;
     if (select_galgas_34_Syntax_92 (inCompiler) == 2) {
     }else{
       repeatFlag_0 = false ;
     }
   }
-  ioArgument_ioSimpleGlobalAttributes.plusPlusAssignOperation (GGS_guiSimpleAttributeAST::init_21__21_ (var_mKey_7063, var_mValue_7085, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("guiCompilation.galgas4", 217)) ;
+  ioArgument_ioSimpleGlobalAttributes.plusPlusAssignOperation (GGS_guiSimpleAttributeAST::init_21__21_ (var_mKey_7076, var_mValue_7098, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("guiCompilation.galgas4", 217)) ;
 }
 
 //------------------------------------------------------------------------------------------------
@@ -9277,7 +9277,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_switch_5F_case_
     while (repeatFlag_1) {
       switch (select_galgas_34_Syntax_122 (inCompiler)) {
       case 1: {
-        GGS_lbigint var_n_3015 = inCompiler->synthetizedAttribute_bigintValue () ;
+        GGS_lBigInt var_n_3015 = inCompiler->synthetizedAttribute_bigintValue () ;
         inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_literalInt COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 71)) ;
         inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2A_ COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 72)) ;
         UpEnumerator_range enumerator_3059 (GGS_range (GGS_u_33__32_ (uint32_t (0U)), var_n_3015.readProperty_bigint ().getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 73)).subtract_operation (GGS_u_33__32_ (uint32_t (0U)), inCompiler COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 73)))) ;
@@ -10572,7 +10572,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_primary_i125_ (GGS_galgasDe
                                                                     GGS_semanticExpressionAST & outArgument_outExpression,
                                                                     Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
-  GGS_lbigint var_literalInt_1473 = inCompiler->synthetizedAttribute_bigintValue () ;
+  GGS_lBigInt var_literalInt_1473 = inCompiler->synthetizedAttribute_bigintValue () ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_literalInt COMMA_SOURCE_FILE ("expression-primary-literal-integer.galgas4", 26)) ;
   outArgument_outExpression = GGS_literalBigIntExpressionAST::init_21_ (var_literalInt_1473, inCompiler COMMA_HERE) ;
 }

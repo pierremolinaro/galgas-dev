@@ -20,11 +20,11 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-private let @lstring big_int_type_name = "bigint".nowhere
+private let @lstring big_int_type_name = "BigInt".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
-final class @bigintTypeDeclarationAST : @semanticDeclarationAST {
+final class @BigIntTypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -85,7 +85,7 @@ final class @bigintTypeDeclarationAST : @semanticDeclarationAST {
       !?classFunctionMap,
       !?ioTypeMap,
       !name: "zero",
-      !resultTypeName: "bigint",
+      !resultTypeName: "BigInt",
       !hasLexiqueArg: false
     )
   //--- Getter map
@@ -218,7 +218,7 @@ final class @bigintTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"abs",
-      !returnedTypeName:"bigint",
+      !returnedTypeName:"BigInt",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
@@ -309,7 +309,7 @@ final class @bigintTypeDeclarationAST : @semanticDeclarationAST {
     )
   //--- Instance method map
     var @instanceMethodMap instanceMethodMap = @()
-    !?ioTypeMap.makeEntryFromString ("bigint", ?let bigIntType)
+    !?ioTypeMap.makeEntryFromString ("BigInt", ?let bigIntType)
     var [@formalParameterSignatureElement] argList = @()
     argList ++= @("".nowhere, bigIntType, .argumentConstantIn, "inDivisor")
     argList ++= @("quotient".nowhere, bigIntType, .argumentOut, "outQuotient")
@@ -425,10 +425,10 @@ final class @bigintTypeDeclarationAST : @semanticDeclarationAST {
 private func bigintCppDeclarationString () -> @string {
     result = """
 //--------------------------------------------------------------------------------------------------
-//   @bigint type
+//   BigInt type
 //--------------------------------------------------------------------------------------------------
  
-class GGS_bigint final {
+class GGS_BigInt final {
 //--------------------------------- Private properties
   private: bool mIsValid ;
   private: BigSigned mValue ;
@@ -439,17 +439,17 @@ class GGS_bigint final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_bigint (void) ;
+  public: GGS_BigInt (void) ;
 
 //--------------------------------- Constructors
-  public: GGS_bigint (const BigSigned & inValue) ;
-  public: static GGS_bigint bigintFromU64 (const uint64_t inValue) ;
-  public: static GGS_bigint bigintFromS64 (const int64_t inValue) ;
-  public: static GGS_bigint bigintS64Min (void) ;
-  public: GGS_bigint (const char * inDecimalString, Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: GGS_BigInt (const BigSigned & inValue) ;
+  public: static GGS_BigInt bigintFromU64 (const uint64_t inValue) ;
+  public: static GGS_BigInt bigintFromS64 (const int64_t inValue) ;
+  public: static GGS_BigInt bigintS64Min (void) ;
+  public: GGS_BigInt (const char * inDecimalString, Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Destructor
-  public: ~ GGS_bigint (void) ;
+  public: ~ GGS_BigInt (void) ;
 
 """
   }

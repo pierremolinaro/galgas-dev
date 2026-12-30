@@ -216,7 +216,7 @@ class GGS_string function_optionSetTypeHeader_31_ (const class GGS_string & cons
 class GGS_string function_optionSetTypeSpecificImplementation (const class GGS_string & constinArgument0,
                                                                const class GGS_string & constinArgument1,
                                                                const class GGS__5B_lstring_5D_ & constinArgument2,
-                                                               const class GGS_bigint & constinArgument3,
+                                                               const class GGS_BigInt & constinArgument3,
                                                                const class GGS_Bool & constinArgument4,
                                                                Compiler * inCompiler
                                                                COMMA_LOCATION_ARGS) ;

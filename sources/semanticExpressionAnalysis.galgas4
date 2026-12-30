@@ -83,7 +83,7 @@ proc checkAssignmentTypeWithImplicitGetterCall (?targetType: @unifiedTypeMapEntr
     then targetTypeDef.unwrappedType
     else inTargetType
   end
-//--- Assignment from a @bigint ?
+//--- Assignment from a @BigInt ?
   var handled = false
   convertBigInt (!?handled, !?ioExpression, !fromType: targetTypeForBigIntAssignment) 
 //--- Assignment to optional ?
@@ -239,21 +239,21 @@ private proc convertBigInt (?!@Bool ioHandled,
   if not ioHandled, let bigIntSource = ioExpression as? @literalBigIntExpressionForGeneration then
     if "U8" == inType.definition.typeName then
       let bigIntValue = bigIntSource.mValue
-      if (bigIntValue < 0) | (bigIntValue > @U8.max) then
+      if (bigIntValue < 0) | (bigIntValue > @U8.max.bigint) then
         error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an @U8"
       end
       ioExpression = @literalU8ExpressionForGeneration (inType, ioExpression.mLocation, bigIntValue.u8)
       ioHandled = true
     elsif "U16" == inType.definition.typeName then
       let bigIntValue = bigIntSource.mValue
-      if (bigIntValue < 0) | (bigIntValue > @U16.max) then
+      if (bigIntValue < 0) | (bigIntValue > @U16.max.bigint) then
         error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an @U16"
       end
       ioExpression = @literalU16ExpressionForGeneration (inType, ioExpression.mLocation, bigIntValue.u16)
       ioHandled = true
     elsif "u32" == inType.definition.typeName then
       let bigIntValue = bigIntSource.mValue
-      if (bigIntValue < 0) | (bigIntValue > @u32.max) then
+      if (bigIntValue < 0) | (bigIntValue > @u32.max.bigint) then
         error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an @u32"
       end
       ioExpression = @literalU32ExpressionForGeneration (inType, ioExpression.mLocation, bigIntValue.u32)
@@ -267,14 +267,14 @@ private proc convertBigInt (?!@Bool ioHandled,
       ioHandled = true
     elsif "U64" == inType.definition.typeName then
       let bigIntValue = bigIntSource.mValue
-      if (bigIntValue < 0) | (bigIntValue > @U64.max) then
+      if (bigIntValue < 0) | (bigIntValue > @U64.max.bigint) then
         error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an U64"
       end
       ioExpression = @literalU64ExpressionForGeneration (inType, ioExpression.mLocation, bigIntValue.u64)
       ioHandled = true
     elsif "S64" == inType.definition.typeName then
       let bigIntValue = bigIntSource.mValue
-      if (bigIntValue < @S64.min) | (bigIntValue > @S64.max) then
+      if (bigIntValue < @S64.min.bigint) | (bigIntValue > @S64.max.bigint) then
         error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an S64"
       end
       ioExpression = @literalS64ExpressionForGeneration (inType, ioExpression.mLocation, bigIntValue.s64)

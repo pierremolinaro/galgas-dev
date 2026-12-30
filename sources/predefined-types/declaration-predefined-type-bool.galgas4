@@ -117,7 +117,7 @@ final class @BoolTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"bigint",
-      !returnedTypeName:"bigint",
+      !returnedTypeName:"BigInt",
       !hasCompilerArgument:false
     )
   //--- Class Method map

@@ -92,7 +92,7 @@ lexique galgasScanner4 {
   var @Char charValue
   var @string tokenString
   var @F64 floatValue
-  var @bigint bigintValue
+  var @BigInt bigintValue
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   //   IDENTIFIER AND KEYWORDS

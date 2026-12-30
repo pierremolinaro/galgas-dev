@@ -1,9 +1,9 @@
 
 
 proc testsuite_bigint_type() {
-  println ("*************************************** begin of @bigint test")
+  println ("*************************************** begin of @BigInt test")
   println ("--- construction")
-  println (@bigint.zero.string)
+  println (@BigInt.zero.string)
   println ((1234).string)
   println ((-1234).string)
   println ((1234).s32.string)
@@ -203,8 +203,8 @@ proc testsuite_bigint_type() {
   println (((-2000) % (-183)).string) // -170
   println ((2000 % (-183)).string) // 170
   println ("--- divideBy")
-  var @bigint quotient
-  var @bigint remainder
+  var @BigInt quotient
+  var @BigInt remainder
   let cst1 = 9876543210_9876543210 ; cst1.divideBy (
     1234567890,
     ?quotient:quotient,

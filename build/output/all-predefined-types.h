@@ -102,7 +102,7 @@ class GGS_U_36__34_ final {
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) const ;
 
-  public: GGS_U_36__34_ left_shift_operation (const class GGS_bigint inShiftOperand,
+  public: GGS_U_36__34_ left_shift_operation (const class GGS_BigInt inShiftOperand,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) const ;
 
@@ -110,7 +110,7 @@ class GGS_U_36__34_ final {
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const ;
 
-  public: GGS_U_36__34_ right_shift_operation (const class GGS_bigint inShiftOperand,
+  public: GGS_U_36__34_ right_shift_operation (const class GGS_BigInt inShiftOperand,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const ;
 
@@ -198,7 +198,7 @@ class GGS_U_36__34_ final {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_bigint getter_bigint (LOCATION_ARGS) const ;
+  public: class GGS_BigInt getter_bigint (LOCATION_ARGS) const ;
 
   public: class GGS_Bool getter_canAdd (const class GGS_U_36__34_ & constinOperand0
                                         COMMA_LOCATION_ARGS) const ;
@@ -460,7 +460,7 @@ class GGS_string final {
 
   public: class GGS_string getter_assemblerRepresentation (LOCATION_ARGS) const ;
 
-  public: class GGS_bigint_3F_ getter_bigint (LOCATION_ARGS) const ;
+  public: class GGS_BigInt_3F_ getter_bigint (LOCATION_ARGS) const ;
 
   public: class GGS_string getter_cStringRepresentation (LOCATION_ARGS) const ;
 
@@ -493,7 +493,7 @@ class GGS_string final {
   public: class GGS_S_36__34_ getter_decimalSigned_36__34_Number (Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bigint getter_decimalSignedBigInt (Compiler * inCompiler
+  public: class GGS_BigInt getter_decimalSignedBigInt (Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_S_33__32_ getter_decimalSignedNumber (Compiler * inCompiler
@@ -701,7 +701,7 @@ class GGS_U_38_ final {
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) const ;
 
-  public: GGS_U_38_ left_shift_operation (const class GGS_bigint inShiftOperand,
+  public: GGS_U_38_ left_shift_operation (const class GGS_BigInt inShiftOperand,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) const ;
 
@@ -709,7 +709,7 @@ class GGS_U_38_ final {
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) const ;
 
-  public: GGS_U_38_ right_shift_operation (const class GGS_bigint inShiftOperand,
+  public: GGS_U_38_ right_shift_operation (const class GGS_BigInt inShiftOperand,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) const ;
 
@@ -797,7 +797,7 @@ class GGS_U_38_ final {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_bigint getter_bigint (LOCATION_ARGS) const ;
+  public: class GGS_BigInt getter_bigint (LOCATION_ARGS) const ;
 
   public: class GGS_Bool getter_canAdd (const class GGS_U_38_ & constinOperand0
                                         COMMA_LOCATION_ARGS) const ;
@@ -872,7 +872,7 @@ class GGS_U_31__36_ final {
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) const ;
 
-  public: GGS_U_31__36_ left_shift_operation (const class GGS_bigint inShiftOperand,
+  public: GGS_U_31__36_ left_shift_operation (const class GGS_BigInt inShiftOperand,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) const ;
 
@@ -880,7 +880,7 @@ class GGS_U_31__36_ final {
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const ;
 
-  public: GGS_U_31__36_ right_shift_operation (const class GGS_bigint inShiftOperand,
+  public: GGS_U_31__36_ right_shift_operation (const class GGS_BigInt inShiftOperand,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const ;
 
@@ -971,7 +971,7 @@ class GGS_U_31__36_ final {
 
 
 //--------------------------------- Getters
-  public: class GGS_bigint getter_bigint (LOCATION_ARGS) const ;
+  public: class GGS_BigInt getter_bigint (LOCATION_ARGS) const ;
 
   public: class GGS_Bool getter_canAdd (const class GGS_U_31__36_ & constinOperand0
                                         COMMA_LOCATION_ARGS) const ;
@@ -1016,10 +1016,10 @@ class GGS_U_31__36_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   @bigint type
+//   BigInt type
 //--------------------------------------------------------------------------------------------------
  
-class GGS_bigint final {
+class GGS_BigInt final {
 //--------------------------------- Private properties
   private: bool mIsValid ;
   private: BigSigned mValue ;
@@ -1030,118 +1030,118 @@ class GGS_bigint final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_bigint (void) ;
+  public: GGS_BigInt (void) ;
 
 //--------------------------------- Constructors
-  public: GGS_bigint (const BigSigned & inValue) ;
-  public: static GGS_bigint bigintFromU64 (const uint64_t inValue) ;
-  public: static GGS_bigint bigintFromS64 (const int64_t inValue) ;
-  public: static GGS_bigint bigintS64Min (void) ;
-  public: GGS_bigint (const char * inDecimalString, Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: GGS_BigInt (const BigSigned & inValue) ;
+  public: static GGS_BigInt bigintFromU64 (const uint64_t inValue) ;
+  public: static GGS_BigInt bigintFromS64 (const int64_t inValue) ;
+  public: static GGS_BigInt bigintS64Min (void) ;
+  public: GGS_BigInt (const char * inDecimalString, Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Destructor
-  public: ~ GGS_bigint (void) ;
+  public: ~ GGS_BigInt (void) ;
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_bigint init (LOCATION_ARGS) ;
+  public: static GGS_BigInt init (LOCATION_ARGS) ;
 
-  public: static GGS_bigint init_21_bit (const class GGS_u_33__32_ & inOperand0
+  public: static GGS_BigInt init_21_bit (const class GGS_u_33__32_ & inOperand0
                                          COMMA_LOCATION_ARGS) ;
 
-  public: static GGS_bigint init_21_predicateString (const class GGS_string & inOperand0,
+  public: static GGS_BigInt init_21_predicateString (const class GGS_string & inOperand0,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- GALGAS class functions
-  public: static class GGS_bigint class_func_zero (LOCATION_ARGS) ;
+  public: static class GGS_BigInt class_func_zero (LOCATION_ARGS) ;
 
 //--------------------------------- << and >> shift operators
-  public: GGS_bigint left_shift_operation (const class GGS_u_33__32_ inShiftOperand,
+  public: GGS_BigInt left_shift_operation (const class GGS_u_33__32_ inShiftOperand,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) const ;
 
-  public: GGS_bigint left_shift_operation (const class GGS_bigint inShiftOperand,
+  public: GGS_BigInt left_shift_operation (const class GGS_BigInt inShiftOperand,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) const ;
 
-  public: GGS_bigint right_shift_operation (const class GGS_u_33__32_ inShiftOperand,
+  public: GGS_BigInt right_shift_operation (const class GGS_u_33__32_ inShiftOperand,
                                             Compiler * inCompiler
                                             COMMA_LOCATION_ARGS) const ;
 
-  public: GGS_bigint right_shift_operation (const class GGS_bigint inShiftOperand,
+  public: GGS_BigInt right_shift_operation (const class GGS_BigInt inShiftOperand,
                                             Compiler * inCompiler
                                             COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- += operator
-  public: void plusAssignOperation (const GGS_bigint inOperand,
+  public: void plusAssignOperation (const GGS_BigInt inOperand,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- -= operator
-  public: void minusAssignOperation (const GGS_bigint inOperand,
+  public: void minusAssignOperation (const GGS_BigInt inOperand,
                                      Compiler * inCompiler
                                      COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- *= operator
-  public: void mulAssignOperation (const GGS_bigint inOperand,
+  public: void mulAssignOperation (const GGS_BigInt inOperand,
                                    Compiler * inCompiler
                                    COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- /= operator
-  public: void divAssignOperation (const GGS_bigint inOperand,
+  public: void divAssignOperation (const GGS_BigInt inOperand,
                                    Compiler * inCompiler
                                    COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- & operator
-  public: GGS_bigint operator_and (const GGS_bigint & inOperand
+  public: GGS_BigInt operator_and (const GGS_BigInt & inOperand
                                    COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- | operator
-  public: GGS_bigint operator_or (const GGS_bigint & inOperand
+  public: GGS_BigInt operator_or (const GGS_BigInt & inOperand
                                   COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- ^ operator
-  public: GGS_bigint operator_xor (const GGS_bigint & inOperand
+  public: GGS_BigInt operator_xor (const GGS_BigInt & inOperand
                                    COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- ~ operator
-  public: GGS_bigint operator_tilde (LOCATION_ARGS) const ;
+  public: GGS_BigInt operator_tilde (LOCATION_ARGS) const ;
 
 //--------------------------------- + operator
-  public: GGS_bigint add_operation (const GGS_bigint & inOperand,
+  public: GGS_BigInt add_operation (const GGS_BigInt & inOperand,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- - operator
-  public: GGS_bigint subtract_operation (const GGS_bigint & inOperand,
+  public: GGS_BigInt subtract_operation (const GGS_BigInt & inOperand,
                                          Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- * operator
-  public: GGS_bigint multiply_operation (const GGS_bigint & inOperand,
+  public: GGS_BigInt multiply_operation (const GGS_BigInt & inOperand,
                                          Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- / operator
-  public: GGS_bigint divide_operation (const GGS_bigint & inOperand,
+  public: GGS_BigInt divide_operation (const GGS_BigInt & inOperand,
                                        Compiler * inCompiler
                                        COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- mod operator
-  public: GGS_bigint modulo_operation (const GGS_bigint & inOperand,
+  public: GGS_BigInt modulo_operation (const GGS_BigInt & inOperand,
                                        Compiler * inCompiler
                                        COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- prefix - operator
-  public: GGS_bigint operator_unary_minus (Compiler * inCompiler
+  public: GGS_BigInt operator_unary_minus (Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- 'description' getter
   public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_bigint & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_BigInt & inOperand) const ;
 
 //--------------------------------- Setters
   public: void setter_complementBitAtIndex (class GGS_u_33__32_ constinArgument0
@@ -1153,16 +1153,16 @@ class GGS_bigint final {
 
 
 //--------------------------------- Instance Methods
-  public: void method_divideBy (class GGS_bigint constinArgument0,
-                                class GGS_bigint & outArgument1,
-                                class GGS_bigint & outArgument2,
+  public: void method_divideBy (class GGS_BigInt constinArgument0,
+                                class GGS_BigInt & outArgument1,
+                                class GGS_BigInt & outArgument2,
                                 Compiler * inCompiler
                                 COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_bigint getter_abs (LOCATION_ARGS) const ;
+  public: class GGS_BigInt getter_abs (LOCATION_ARGS) const ;
 
   public: class GGS_Bool getter_bitAtIndex (const class GGS_u_33__32_ & constinOperand0
                                             COMMA_LOCATION_ARGS) const ;
@@ -1352,7 +1352,7 @@ class GGS_BinarySet final {
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) const ;
 
-  public: GGS_BinarySet left_shift_operation (const class GGS_bigint inShiftOperand,
+  public: GGS_BinarySet left_shift_operation (const class GGS_BigInt inShiftOperand,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) const ;
 
@@ -1360,7 +1360,7 @@ class GGS_BinarySet final {
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const ;
 
-  public: GGS_BinarySet right_shift_operation (const class GGS_bigint inShiftOperand,
+  public: GGS_BinarySet right_shift_operation (const class GGS_BigInt inShiftOperand,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const ;
 
@@ -1405,7 +1405,7 @@ class GGS_BinarySet final {
                                                        const class GGS_u_33__32_ & constinOperand1
                                                        COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bigint getter_bigValueCount (const class GGS_u_33__32_ & constinOperand0,
+  public: class GGS_BigInt getter_bigValueCount (const class GGS_u_33__32_ & constinOperand0,
                                                  Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) const ;
 
@@ -1604,7 +1604,7 @@ class GGS_Bool final {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_bigint getter_bigint (LOCATION_ARGS) const ;
+  public: class GGS_BigInt getter_bigint (LOCATION_ARGS) const ;
 
   public: class GGS_S_33__32_ getter_s_33__32_ (LOCATION_ARGS) const ;
 
@@ -2229,7 +2229,7 @@ class GGS_S_33__32_ final {
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) const ;
 
-  public: GGS_S_33__32_ left_shift_operation (const class GGS_bigint inShiftOperand,
+  public: GGS_S_33__32_ left_shift_operation (const class GGS_BigInt inShiftOperand,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) const ;
 
@@ -2237,7 +2237,7 @@ class GGS_S_33__32_ final {
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const ;
 
-  public: GGS_S_33__32_ right_shift_operation (const class GGS_bigint inShiftOperand,
+  public: GGS_S_33__32_ right_shift_operation (const class GGS_BigInt inShiftOperand,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const ;
 
@@ -2332,7 +2332,7 @@ class GGS_S_33__32_ final {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_bigint getter_bigint (LOCATION_ARGS) const ;
+  public: class GGS_BigInt getter_bigint (LOCATION_ARGS) const ;
 
   public: class GGS_Bool getter_canAdd (const class GGS_S_33__32_ & constinOperand0
                                         COMMA_LOCATION_ARGS) const ;
@@ -2407,7 +2407,7 @@ class GGS_S_36__34_ final {
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) const ;
 
-  public: GGS_S_36__34_ left_shift_operation (const class GGS_bigint inShiftOperand,
+  public: GGS_S_36__34_ left_shift_operation (const class GGS_BigInt inShiftOperand,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) const ;
 
@@ -2415,7 +2415,7 @@ class GGS_S_36__34_ final {
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const ;
 
-  public: GGS_S_36__34_ right_shift_operation (const class GGS_bigint inShiftOperand,
+  public: GGS_S_36__34_ right_shift_operation (const class GGS_BigInt inShiftOperand,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const ;
 
@@ -2510,7 +2510,7 @@ class GGS_S_36__34_ final {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_bigint getter_bigint (LOCATION_ARGS) const ;
+  public: class GGS_BigInt getter_bigint (LOCATION_ARGS) const ;
 
   public: class GGS_Bool getter_canAdd (const class GGS_S_36__34_ & constinOperand0
                                         COMMA_LOCATION_ARGS) const ;
@@ -2593,7 +2593,7 @@ class GGS_u_33__32_ final {
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) const ;
 
-  public: GGS_u_33__32_ left_shift_operation (const class GGS_bigint inShiftOperand,
+  public: GGS_u_33__32_ left_shift_operation (const class GGS_BigInt inShiftOperand,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) const ;
 
@@ -2601,7 +2601,7 @@ class GGS_u_33__32_ final {
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const ;
 
-  public: GGS_u_33__32_ right_shift_operation (const class GGS_bigint inShiftOperand,
+  public: GGS_u_33__32_ right_shift_operation (const class GGS_BigInt inShiftOperand,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const ;
 
@@ -2692,7 +2692,7 @@ class GGS_u_33__32_ final {
 
 
 //--------------------------------- Getters
-  public: class GGS_bigint getter_bigint (LOCATION_ARGS) const ;
+  public: class GGS_BigInt getter_bigint (LOCATION_ARGS) const ;
 
   public: class GGS_Bool getter_canAdd (const class GGS_u_33__32_ & constinOperand0
                                         COMMA_LOCATION_ARGS) const ;
@@ -4081,13 +4081,13 @@ class GGS_lBool final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @lbigint struct
+// Phase 1: @lBigInt struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lbigint final {
+class GGS_lBigInt final {
 //--------------------------------- Properties
-  public: GGS_bigint mProperty_bigint ;
-  public: inline GGS_bigint readProperty_bigint (void) const {
+  public: GGS_BigInt mProperty_bigint ;
+  public: inline GGS_BigInt readProperty_bigint (void) const {
     return mProperty_bigint ;
   }
 
@@ -4101,10 +4101,10 @@ class GGS_lbigint final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_lbigint (void) ;
+  public: GGS_lBigInt (void) ;
 
 //--------------------------------- Property setters
-  public: inline void setter_setBigint (const GGS_bigint & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setBigint (const GGS_BigInt & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_bigint = inValue ;
   }
 
@@ -4116,19 +4116,19 @@ class GGS_lbigint final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_lbigint (const GGS_bigint & in_bigint,
+  public: GGS_lBigInt (const GGS_BigInt & in_bigint,
                        const GGS_location & in_location) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_lbigint (const GGS_lbigint & inSource) ;
+  public: GGS_lBigInt (const GGS_lBigInt & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_lbigint & operator = (const GGS_lbigint & inSource) ;
+  public: GGS_lBigInt & operator = (const GGS_lBigInt & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_lbigint init_21__21_ (const class GGS_bigint & inOperand0,
+  public: static GGS_lBigInt init_21__21_ (const class GGS_BigInt & inOperand0,
                                            const class GGS_location & inOperand1,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) ;
@@ -4137,7 +4137,7 @@ class GGS_lbigint final {
   public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_lbigint & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_lBigInt & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -4859,27 +4859,27 @@ class GGS_buildOptionInvocationString  {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: bigint? optional
+// Phase 1: BigInt? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_bigint_3F_ {
+class GGS_BigInt_3F_ {
 //--------------------------------- Private property
-  private: GGS_bigint mValue ;
+  private: GGS_BigInt mValue ;
   private: OptionalState mState ;
 
 //--------------------------------- Default constructor
-  public: GGS_bigint_3F_ (void) ;
+  public: GGS_BigInt_3F_ (void) ;
 
 //--------------------------------- Constructor from unwrapped type
-  public: GGS_bigint_3F_ (const GGS_bigint & inSource) ;
+  public: GGS_BigInt_3F_ (const GGS_BigInt & inSource) ;
 
 //--------------------------------- nil initializer
-  public: static GGS_bigint_3F_ init_nil (void) ;
+  public: static GGS_BigInt_3F_ init_nil (void) ;
 
   public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
 
   public: bool isValuated (void) const ;
-  public: inline GGS_bigint unwrappedValue (void) const {
+  public: inline GGS_BigInt unwrappedValue (void) const {
     return mValue ;
   }
 
@@ -4905,7 +4905,7 @@ class GGS_bigint_3F_ {
   public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_bigint_3F_ & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_BigInt_3F_ & inOperand) const ;
 
 //--------------------------------- Setters
 

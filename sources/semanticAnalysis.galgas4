@@ -397,8 +397,8 @@ func buildPredefinedTypes (?let @unifiedTypeMap inTypeMap) -> @predefinedTypes {
     inTypeMap.typeMapEntryForLKey ("lU64".here),
     inTypeMap.typeMapEntryForLKey ("lS64".here),
     inTypeMap.typeMapEntryForLKey ("lF64".here),
-    inTypeMap.typeMapEntryForLKey ("lbigint".here),
-    inTypeMap.typeMapEntryForLKey ("bigint".here),
+    inTypeMap.typeMapEntryForLKey ("lBigInt".here),
+    inTypeMap.typeMapEntryForLKey ("BigInt".here),
     inTypeMap.typeMapEntryForLKey ("StringSet".here),
     inTypeMap.typeMapEntryForLKey ("[string]".here),
     inTypeMap.typeMapEntryForLKey ("[lstring]".here)

@@ -398,7 +398,7 @@ final class @BinarySetTypeDeclarationAST : @semanticDeclarationAST {
       !getterName:"bigValueCount",
       "u32",
       "inBitCount",
-      !returnedTypeName:"bigint",
+      !returnedTypeName:"BigInt",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWithoutArgument (

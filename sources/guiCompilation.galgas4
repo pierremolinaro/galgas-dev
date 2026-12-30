@@ -174,7 +174,7 @@ syntax extension galgas4Syntax {
           if endingStrip.bigint >= 15 then
             error endingStrip:"tail strip should be < 15"
           end
-          displayFlags = (leadingStrip.bigint << 4) | endingStrip
+          displayFlags = ((leadingStrip.bigint << 4) | endingStrip.bigint).u32
          $)$
         end
         terminalList ++= @(terminal, displayFlags)

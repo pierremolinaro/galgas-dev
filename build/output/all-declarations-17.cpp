@@ -1486,12 +1486,12 @@ void cPtr_classDeclarationAST::method_enterDeclarationInSemanticContext (GGS_equ
   GalgasBool test_28 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_28) {
     const GGS_classDeclarationAST temp_29 = this ;
-    GGS_bigint temp_30 ;
+    GGS_BigInt temp_30 ;
     const GalgasBool test_31 = temp_29.readProperty_clonable ().boolEnum () ;
     if (GalgasBool::boolTrue == test_31) {
-      temp_30 = GGS_bigint::bigintFromU64 (1UL) ;
+      temp_30 = GGS_BigInt::bigintFromU64 (1UL) ;
     }else if (GalgasBool::boolFalse == test_31) {
-      temp_30 = GGS_bigint::bigintFromU64 (0UL) ;
+      temp_30 = GGS_BigInt::bigintFromU64 (0UL) ;
     }
     test_28 = GGS_Bool (ComparisonKind::equal, var_initializerMap_11390.getter_count (SOURCE_FILE ("declaration-type-class.galgas4", 316)).objectCompare (temp_30.getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("declaration-type-class.galgas4", 316)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_28) {

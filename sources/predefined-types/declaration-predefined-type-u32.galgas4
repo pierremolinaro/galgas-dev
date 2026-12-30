@@ -137,7 +137,7 @@ final class @u32TypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"bigint",
-      !returnedTypeName:"bigint",
+      !returnedTypeName:"BigInt",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (

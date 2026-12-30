@@ -562,17 +562,17 @@ GGS_U_36__34_ GGS_BinarySet::getter_valueCount (const GGS_u_33__32_ & inVariable
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bigint GGS_BinarySet::getter_bigValueCount (const GGS_u_33__32_ & inVariableCount,
+GGS_BigInt GGS_BinarySet::getter_bigValueCount (const GGS_u_33__32_ & inVariableCount,
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) const {
-  GGS_bigint result ;
+  GGS_BigInt result ;
   if (isValid () && inVariableCount.isValid ()) {
     if (mBDD.significantVariableCount () > inVariableCount.u32 ()) {
       inCompiler->onTheFlyRunTimeError ("needed variable count is greater than variable count argument" COMMA_THERE) ;
     }else{
       const UInt128 r = mBDD.valueCount128 (inVariableCount.u32 ()) ;
       const uint64_t u64Array [2] = {r.high (), r.low ()} ;
-      result = GGS_bigint (BigSigned (true, 2, u64Array)) ;
+      result = GGS_BigInt (BigSigned (true, 2, u64Array)) ;
     }
   }
   return result ;
@@ -1010,7 +1010,7 @@ GGS_BinarySet GGS_BinarySet::left_shift_operation (const GGS_u_33__32_ inLeftShi
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_BinarySet GGS_BinarySet::left_shift_operation (const GGS_bigint inLeftShiftCount,
+GGS_BinarySet GGS_BinarySet::left_shift_operation (const GGS_BigInt inLeftShiftCount,
                                                    class Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) const {
   GGS_BinarySet result ;
@@ -1038,7 +1038,7 @@ GGS_BinarySet GGS_BinarySet::right_shift_operation (const GGS_u_33__32_ inRightS
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_BinarySet GGS_BinarySet::right_shift_operation (const GGS_bigint inRightShiftCount,
+GGS_BinarySet GGS_BinarySet::right_shift_operation (const GGS_BigInt inRightShiftCount,
                                                     class Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const {
   GGS_BinarySet result ;

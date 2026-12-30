@@ -729,7 +729,7 @@
                 "galgas4-debug/compile-sources",
               ],
             }, {
-              "path": "GGS_bigint.cpp",
+              "path": "GGS_BigInt.cpp",
               "target-membership": [
                 "galgas4/compile-sources",
                 "galgas4-debug/compile-sources",

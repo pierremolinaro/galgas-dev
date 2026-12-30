@@ -2240,21 +2240,21 @@ GGS_string GGS_lBool::getter_description (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lbigint::GGS_lbigint (void) :
+GGS_lBigInt::GGS_lBigInt (void) :
 mProperty_bigint (),
 mProperty_location () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lbigint::GGS_lbigint (const GGS_lbigint & inSource) :
+GGS_lBigInt::GGS_lBigInt (const GGS_lBigInt & inSource) :
 mProperty_bigint (inSource.mProperty_bigint),
 mProperty_location (inSource.mProperty_location) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lbigint & GGS_lbigint::operator = (const GGS_lbigint & inSource) {
+GGS_lBigInt & GGS_lBigInt::operator = (const GGS_lBigInt & inSource) {
   mProperty_bigint = inSource.mProperty_bigint ;
   mProperty_location = inSource.mProperty_location ;
   return *this ;
@@ -2262,11 +2262,11 @@ GGS_lbigint & GGS_lbigint::operator = (const GGS_lbigint & inSource) {
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_lbigint GGS_lbigint::init_21__21_ (const GGS_bigint & in_bigint,
+GGS_lBigInt GGS_lBigInt::init_21__21_ (const GGS_BigInt & in_bigint,
                                        const GGS_location & in_location,
                                        Compiler * inCompiler
                                        COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_lbigint result ;
+  GGS_lBigInt result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_bigint = in_bigint ;
   result.mProperty_location = in_location ;
@@ -2275,12 +2275,12 @@ GGS_lbigint GGS_lbigint::init_21__21_ (const GGS_bigint & in_bigint,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_lbigint::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_lBigInt::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lbigint::GGS_lbigint (const GGS_bigint & inOperand0,
+GGS_lBigInt::GGS_lBigInt (const GGS_BigInt & inOperand0,
                           const GGS_location & inOperand1) :
 mProperty_bigint (inOperand0),
 mProperty_location (inOperand1) {
@@ -2288,7 +2288,7 @@ mProperty_location (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_lbigint::objectCompare (const GGS_lbigint & inOperand) const {
+ComparisonResult GGS_lBigInt::objectCompare (const GGS_lBigInt & inOperand) const {
    ComparisonResult result = ComparisonResult::operandEqual ;
   if (result == ComparisonResult::operandEqual) {
     result = mProperty_bigint.objectCompare (inOperand.mProperty_bigint) ;
@@ -2301,25 +2301,25 @@ ComparisonResult GGS_lbigint::objectCompare (const GGS_lbigint & inOperand) cons
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_lbigint::isValid (void) const {
+bool GGS_lBigInt::isValid (void) const {
   return mProperty_bigint.isValid () && mProperty_location.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_lbigint::drop (void) {
+void GGS_lBigInt::drop (void) {
   mProperty_bigint.drop () ;
   mProperty_location.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_lbigint::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_string GGS_lBigInt::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@lbigint" ;
+    s = "@lBigInt" ;
   }
   return GGS_string (s) ;
 }
@@ -3513,32 +3513,32 @@ GGS_string GGS_buildOptionInvocationString::class_func_create_5F_project (UNUSED
 
 
 //--------------------------------------------------------------------------------------------------
-//Optional @bigint?
+//Optional @BigInt?
 //--------------------------------------------------------------------------------------------------
 
-GGS_bigint_3F_::GGS_bigint_3F_ (void) :
+GGS_BigInt_3F_::GGS_BigInt_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bigint_3F_::GGS_bigint_3F_ (const GGS_bigint & inSource) :
+GGS_BigInt_3F_::GGS_BigInt_3F_ (const GGS_BigInt & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bigint_3F_ GGS_bigint_3F_::init_nil (void) {
-  GGS_bigint_3F_ result ;
+GGS_BigInt_3F_ GGS_BigInt_3F_::init_nil (void) {
+  GGS_BigInt_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_bigint_3F_::isValid (void) const {
+bool GGS_BigInt_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -3555,20 +3555,20 @@ bool GGS_bigint_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_bigint_3F_::isValuated (void) const {
+bool GGS_BigInt_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_bigint_3F_::drop (void) {
+void GGS_BigInt_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_bigint () ;
+  mValue = GGS_BigInt () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_bigint_3F_::objectCompare (const GGS_bigint_3F_ & inOperand) const {
+ComparisonResult GGS_BigInt_3F_::objectCompare (const GGS_BigInt_3F_ & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {
     if (mState < inOperand.mState) {
@@ -3585,7 +3585,7 @@ ComparisonResult GGS_bigint_3F_::objectCompare (const GGS_bigint_3F_ & inOperand
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_bigint_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_string GGS_BigInt_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :

@@ -597,13 +597,13 @@ if supported_operators.contains (.infixShiftOperator) then
   )#  public: GGS_#(!type_identifier)# left_shift_operation (#(?^)#const class GGS_u_33__32_ inShiftOperand,\n#(
   !^)#Compiler * inCompiler\n#(
   !^)#COMMA_LOCATION_ARGS) const ;\n\n#(
-  )#  public: GGS_#(!type_identifier)# left_shift_operation (#(?^)#const class GGS_bigint inShiftOperand,\n#(
+  )#  public: GGS_#(!type_identifier)# left_shift_operation (#(?^)#const class GGS_BigInt inShiftOperand,\n#(
   !^)#Compiler * inCompiler\n#(
   !^)#COMMA_LOCATION_ARGS) const ;\n\n#(
   )#  public: GGS_#(!type_identifier)# right_shift_operation (#(?^)#const class GGS_u_33__32_ inShiftOperand,\n#(
   !^)#Compiler * inCompiler\n#(
   !^)#COMMA_LOCATION_ARGS) const ;\n\n#(
-  )#  public: GGS_#(!type_identifier)# right_shift_operation (#(?^)#const class GGS_bigint inShiftOperand,\n#(
+  )#  public: GGS_#(!type_identifier)# right_shift_operation (#(?^)#const class GGS_BigInt inShiftOperand,\n#(
   !^)#Compiler * inCompiler\n#(
   !^)#COMMA_LOCATION_ARGS) const ;\n\n#(
 end

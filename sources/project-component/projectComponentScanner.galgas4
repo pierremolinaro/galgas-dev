@@ -30,7 +30,7 @@ lexique projectComponentScanner {
 
   var @Char charValue
   var @string tokenString
-  var @bigint bigintValue
+  var @BigInt bigintValue
   var @u32 uint32value
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

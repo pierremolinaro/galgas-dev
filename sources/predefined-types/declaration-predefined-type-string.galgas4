@@ -44,7 +44,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc addAssociatedElement (?!@galgasDeclarationAST ioDeclarations) {
-    !?ioDeclarations.getOptionalTypeName (?*, !forTypeNamed: @("bigint", .nowhere), !isPredefined: true)
+    !?ioDeclarations.getOptionalTypeName (?*, !forTypeNamed: "BigInt".nowhere, !isPredefined: true)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -523,14 +523,14 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "decimalSignedBigInt",
-      !returnedTypeName: "bigint",
+      !returnedTypeName: "BigInt",
       !hasCompilerArgument: true
     )
     enterBaseGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName: "bigint",
-      !returnedTypeName: "bigint?",
+      !returnedTypeName: "BigInt?",
       !hasCompilerArgument: false
     )
     enterBaseGetterWithoutArgument (

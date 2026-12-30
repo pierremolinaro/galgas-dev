@@ -134,7 +134,7 @@ final class @lexicalCharacterInputArgumentAST : @lexicalRoutineOrFunctionFormalI
 //--------------------------------------------------------------------------------------------------
 
 final class @lexicalUnsignedInputArgumentAST : @lexicalRoutineOrFunctionFormalInputArgumentAST {
-  private let @lbigint mUnsigned
+  private let @lBigInt mUnsigned
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

@@ -78,15 +78,15 @@ GGS_Bool GGS_string::getter_hasSuffix (const GGS_string & inPrefix
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bigint_3F_ GGS_string::getter_bigint (UNUSED_LOCATION_ARGS) const {
-  GGS_bigint_3F_ result ;
+GGS_BigInt_3F_ GGS_string::getter_bigint (UNUSED_LOCATION_ARGS) const {
+  GGS_BigInt_3F_ result ;
   if (isValid ()) {
     bool extracted = true ;
     const BigSigned bigint (mString.cString (), BigUnsignedBase::ten, extracted) ;
     if (extracted) {
-      result = GGS_bigint (bigint) ;
+      result = GGS_BigInt (bigint) ;
     }else{
-      result = GGS_bigint_3F_::init_nil () ;
+      result = GGS_BigInt_3F_::init_nil () ;
     }
   }
   return result ;
@@ -1218,14 +1218,14 @@ GGS_Bool GGS_string::getter_isDecimalSignedBigInt (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bigint GGS_string::getter_decimalSignedBigInt (Compiler * inCompiler
+GGS_BigInt GGS_string::getter_decimalSignedBigInt (Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) const {
-  GGS_bigint result ;
+  GGS_BigInt result ;
   if (isValid ()) {
     bool ok = false ;
     BigSigned bigint (mString.cString (), BigUnsignedBase::ten, ok) ;
     if (ok) {
-      result = GGS_bigint (bigint) ;
+      result = GGS_BigInt (bigint) ;
     }else{
       inCompiler->onTheFlyRunTimeError ("cannot convert a string to a decimal @bigint number" COMMA_THERE) ;
     }

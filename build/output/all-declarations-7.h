@@ -10468,7 +10468,7 @@ class Lexique_galgasScanner_34_ : public Lexique {
 
 
 //--- Assign from attribute
-  public: GGS_lbigint synthetizedAttribute_bigintValue (void) const ;
+  public: GGS_lBigInt synthetizedAttribute_bigintValue (void) const ;
   public: GGS_lChar synthetizedAttribute_charValue (void) const ;
   public: GGS_lF_36__34_ synthetizedAttribute_floatValue (void) const ;
   public: GGS_lstring synthetizedAttribute_tokenString (void) const ;

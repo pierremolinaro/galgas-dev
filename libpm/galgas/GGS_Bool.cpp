@@ -161,10 +161,10 @@ GGS_u_33__32_ GGS_Bool::getter_u_33__32_ (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bigint GGS_Bool::getter_bigint (UNUSED_LOCATION_ARGS) const {
-  GGS_bigint result ;
+GGS_BigInt GGS_Bool::getter_bigint (UNUSED_LOCATION_ARGS) const {
+  GGS_BigInt result ;
   if (isValid ()) {
-    result = GGS_bigint (BigSigned (true, uint64_t (mBoolValue ? 1 : 0))) ;
+    result = GGS_BigInt (BigSigned (true, uint64_t (mBoolValue ? 1 : 0))) ;
   }
   return result ;
 }

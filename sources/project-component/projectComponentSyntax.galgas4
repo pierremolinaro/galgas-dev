@@ -35,9 +35,9 @@ syntax projectComponentSyntax : projectComponentScanner {
     var libpmCustomPathDefined = false
     var macAppCodeSign = "".nowhere
     var macAppCodeSignDefined = false
-    var majorVersion = 0
-    var minorVersion = 0
-    var revision = 0
+    var @u32 majorVersion = 0
+    var @u32 minorVersion = 0
+    var @u32 revision = 0
     var versionDefined = false
     var productName = "".nowhere
     var productNameDefined = false

@@ -132,7 +132,7 @@ final class @S64TypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"bigint",
-      !returnedTypeName:"bigint",
+      !returnedTypeName:"BigInt",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (

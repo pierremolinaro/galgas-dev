@@ -169,7 +169,7 @@ let @lexicalTypeMap gLexicalTypeMap = {
   !?result.insertKey ("S32".nowhere, .lexicalType_s32)
   !?result.insertKey ("S64".nowhere, .lexicalType_s64)
   !?result.insertKey ("F64".nowhere, .lexicalType_f64)
-  !?result.insertKey ("bigint".here, .lexicalType_bigint)
+  !?result.insertKey ("BigInt".here, .lexicalType_bigint)
 }
 
 //--------------------------------------------------------------------------------------------------

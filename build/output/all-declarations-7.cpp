@@ -20214,12 +20214,12 @@ uint32_t Lexique_galgasScanner_34_::attributeValue_uint_33__32_value (void) cons
 //         A S S I G N    F R O M    A T T R I B U T E
 //--------------------------------------------------------------------------------------------------
 
-GGS_lbigint Lexique_galgasScanner_34_::synthetizedAttribute_bigintValue (void) const {
+GGS_lBigInt Lexique_galgasScanner_34_::synthetizedAttribute_bigintValue (void) const {
   cTokenFor_galgasScanner_34_ * ptr = (cTokenFor_galgasScanner_34_ *) currentTokenPtr (HERE) ;
   macroValidSharedObject (ptr, cTokenFor_galgasScanner_34_) ;
   GGS_location currentLocation (ptr->mStartLocation, ptr->mEndLocation, sourceText ()) ;
-  GGS_bigint value (ptr->mLexicalAttribute_bigintValue) ;
-  GGS_lbigint result (value, currentLocation) ;
+  GGS_BigInt value (ptr->mLexicalAttribute_bigintValue) ;
+  GGS_lBigInt result (value, currentLocation) ;
   return result ;
 }
 

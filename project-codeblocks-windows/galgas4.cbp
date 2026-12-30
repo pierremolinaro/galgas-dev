@@ -208,7 +208,7 @@
    <Unit filename="../libpm/galgas/AbstractStrongPtrClass.cpp" />
    <Unit filename="../libpm/galgas/PtrObject.cpp" />
    <Unit filename="../libpm/galgas/GGS_application.cpp" />
-   <Unit filename="../libpm/galgas/GGS_bigint.cpp" />
+   <Unit filename="../libpm/galgas/GGS_BigInt.cpp" />
    <Unit filename="../libpm/galgas/GGS_binaryset.cpp" />
    <Unit filename="../libpm/galgas/GGS_Bool.cpp" />
    <Unit filename="../libpm/galgas/GGS_Char.cpp" />
