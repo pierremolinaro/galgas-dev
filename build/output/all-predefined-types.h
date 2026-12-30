@@ -4005,10 +4005,10 @@ class GGS__5B_U_33__32__5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @lBool struct
+// Phase 1: @LocatedBool struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lBool final {
+class GGS_LocatedBool final {
 //--------------------------------- Properties
   public: GGS_Bool mProperty_bool ;
   public: inline GGS_Bool readProperty_bool (void) const {
@@ -4025,7 +4025,7 @@ class GGS_lBool final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_lBool (void) ;
+  public: GGS_LocatedBool (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setBool (const GGS_Bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -4040,28 +4040,28 @@ class GGS_lBool final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_lBool (const GGS_Bool & in_bool,
-                     const GGS_Location & in_location) ;
+  public: GGS_LocatedBool (const GGS_Bool & in_bool,
+                           const GGS_Location & in_location) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_lBool (const GGS_lBool & inSource) ;
+  public: GGS_LocatedBool (const GGS_LocatedBool & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_lBool & operator = (const GGS_lBool & inSource) ;
+  public: GGS_LocatedBool & operator = (const GGS_LocatedBool & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_lBool init_21__21_ (const class GGS_Bool & inOperand0,
-                                         const class GGS_Location & inOperand1,
-                                         Compiler * inCompiler
-                                         COMMA_LOCATION_ARGS) ;
+  public: static GGS_LocatedBool init_21__21_ (const class GGS_Bool & inOperand0,
+                                               const class GGS_Location & inOperand1,
+                                               Compiler * inCompiler
+                                               COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
   public: GGS_String getter_description (LOCATION_ARGS) const ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_lBool & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_LocatedBool & inOperand) const ;
 
 //--------------------------------- Setters
 

@@ -2154,21 +2154,21 @@ GGS_U_33__32_ UpEnumerator__5B_U_33__32__5D_::current (LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lBool::GGS_lBool (void) :
+GGS_LocatedBool::GGS_LocatedBool (void) :
 mProperty_bool (),
 mProperty_location () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lBool::GGS_lBool (const GGS_lBool & inSource) :
+GGS_LocatedBool::GGS_LocatedBool (const GGS_LocatedBool & inSource) :
 mProperty_bool (inSource.mProperty_bool),
 mProperty_location (inSource.mProperty_location) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lBool & GGS_lBool::operator = (const GGS_lBool & inSource) {
+GGS_LocatedBool & GGS_LocatedBool::operator = (const GGS_LocatedBool & inSource) {
   mProperty_bool = inSource.mProperty_bool ;
   mProperty_location = inSource.mProperty_location ;
   return *this ;
@@ -2176,11 +2176,11 @@ GGS_lBool & GGS_lBool::operator = (const GGS_lBool & inSource) {
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_lBool GGS_lBool::init_21__21_ (const GGS_Bool & in_bool,
-                                   const GGS_Location & in_location,
-                                   Compiler * inCompiler
-                                   COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_lBool result ;
+GGS_LocatedBool GGS_LocatedBool::init_21__21_ (const GGS_Bool & in_bool,
+                                               const GGS_Location & in_location,
+                                               Compiler * inCompiler
+                                               COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_LocatedBool result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_bool = in_bool ;
   result.mProperty_location = in_location ;
@@ -2189,20 +2189,20 @@ GGS_lBool GGS_lBool::init_21__21_ (const GGS_Bool & in_bool,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_lBool::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_LocatedBool::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lBool::GGS_lBool (const GGS_Bool & inOperand0,
-                      const GGS_Location & inOperand1) :
+GGS_LocatedBool::GGS_LocatedBool (const GGS_Bool & inOperand0,
+                                  const GGS_Location & inOperand1) :
 mProperty_bool (inOperand0),
 mProperty_location (inOperand1) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_lBool::objectCompare (const GGS_lBool & inOperand) const {
+ComparisonResult GGS_LocatedBool::objectCompare (const GGS_LocatedBool & inOperand) const {
    ComparisonResult result = ComparisonResult::operandEqual ;
   if (result == ComparisonResult::operandEqual) {
     result = mProperty_bool.objectCompare (inOperand.mProperty_bool) ;
@@ -2215,25 +2215,25 @@ ComparisonResult GGS_lBool::objectCompare (const GGS_lBool & inOperand) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_lBool::isValid (void) const {
+bool GGS_LocatedBool::isValid (void) const {
   return mProperty_bool.isValid () && mProperty_location.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_lBool::drop (void) {
+void GGS_LocatedBool::drop (void) {
   mProperty_bool.drop () ;
   mProperty_location.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_lBool::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_LocatedBool::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@lBool" ;
+    s = "@LocatedBool" ;
   }
   return GGS_String (s) ;
 }

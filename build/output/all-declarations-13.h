@@ -574,6 +574,15 @@ void routine_appendStructASTForTypeWithLocationEx_26__3F_ (class GGS__5B_semanti
                                                            COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
+//   Routine appendStructASTForTypeWithLocation&?
+//--------------------------------------------------------------------------------------------------
+
+void routine_appendStructASTForTypeWithLocation_26__3F_ (class GGS__5B_semanticDeclarationAST_5D_ & ioArgument0,
+                                                         const class GGS_String constinArgument1,
+                                                         Compiler * inCompiler
+                                                         COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
 //   Routine append_StringString_StructAST&
 //--------------------------------------------------------------------------------------------------
 

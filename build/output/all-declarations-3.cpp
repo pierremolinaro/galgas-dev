@@ -14103,7 +14103,7 @@ GGS_semanticDeclarationAST () {
 
 GGS_galgas_33_GrammarComponentAST GGS_galgas_33_GrammarComponentAST::
 init_21_isPredefined_21__21__21__21__21__21__21__21_ (const GGS_Bool & in_isPredefined,
-                                                      const GGS_lBool & in_mHasIndexing,
+                                                      const GGS_LocatedBool & in_mHasIndexing,
                                                       const GGS_lString & in_mGrammarComponentName,
                                                       const GGS_lString & in_mGrammarClass,
                                                       const GGS__5B_lString_5D_ & in_mSyntaxComponents,
@@ -14125,7 +14125,7 @@ init_21_isPredefined_21__21__21__21__21__21__21__21_ (const GGS_Bool & in_isPred
 
 void cPtr_galgas_33_GrammarComponentAST::
 galgas_33_GrammarComponentAST_init_21_isPredefined_21__21__21__21__21__21__21__21_ (const GGS_Bool & in_isPredefined,
-                                                                                    const GGS_lBool & in_mHasIndexing,
+                                                                                    const GGS_LocatedBool & in_mHasIndexing,
                                                                                     const GGS_lString & in_mGrammarComponentName,
                                                                                     const GGS_lString & in_mGrammarClass,
                                                                                     const GGS__5B_lString_5D_ & in_mSyntaxComponents,
@@ -14153,9 +14153,9 @@ GGS_semanticDeclarationAST (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lBool GGS_galgas_33_GrammarComponentAST::readProperty_mHasIndexing (void) const {
+GGS_LocatedBool GGS_galgas_33_GrammarComponentAST::readProperty_mHasIndexing (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lBool () ;
+    return GGS_LocatedBool () ;
   }else{
     cPtr_galgas_33_GrammarComponentAST * p = (cPtr_galgas_33_GrammarComponentAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_galgas_33_GrammarComponentAST) ;
@@ -14266,7 +14266,7 @@ mProperty_mHasTranslateFeature () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_galgas_33_GrammarComponentAST::cPtr_galgas_33_GrammarComponentAST (const GGS_Bool & in_isPredefined,
-                                                                        const GGS_lBool & in_mHasIndexing,
+                                                                        const GGS_LocatedBool & in_mHasIndexing,
                                                                         const GGS_lString & in_mGrammarComponentName,
                                                                         const GGS_lString & in_mGrammarClass,
                                                                         const GGS__5B_lString_5D_ & in_mSyntaxComponents,

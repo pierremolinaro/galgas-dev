@@ -27,11 +27,11 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <declaration> (?!@galgasDeclarationAST ioDeclarations) {
-    let @lBool hasIndexing
+    let @LocatedBool hasIndexing
     select
-      hasIndexing = @lBool (false, .here)
+      hasIndexing = @LocatedBool (false, .here)
     or
-      hasIndexing = @lBool (true, .here)
+      hasIndexing = @LocatedBool (true, .here)
       $indexing$
     end
     $grammar$
@@ -252,7 +252,7 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class @galgas3GrammarComponentAST : @semanticDeclarationAST {
-  private let @lBool mHasIndexing
+  private let @LocatedBool mHasIndexing
   private let @lString mGrammarComponentName
   private let @lString mGrammarClass
   private let [@lString] mSyntaxComponents

@@ -10502,7 +10502,7 @@ class GGS_galgas_33_GrammarComponentAST : public GGS_semanticDeclarationAST {
   public: GGS_galgas_33_GrammarComponentAST (const class cPtr_galgas_33_GrammarComponentAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-  public: class GGS_lBool readProperty_mHasIndexing (void) const ;
+  public: class GGS_LocatedBool readProperty_mHasIndexing (void) const ;
 
   public: class GGS_lString readProperty_mGrammarComponentName (void) const ;
 
@@ -10524,7 +10524,7 @@ class GGS_galgas_33_GrammarComponentAST : public GGS_semanticDeclarationAST {
 
 //--------------------------------- Initializers
   public: static GGS_galgas_33_GrammarComponentAST init_21_isPredefined_21__21__21__21__21__21__21__21_ (const class GGS_Bool & inOperand0,
-                                                                                                         const class GGS_lBool & inOperand1,
+                                                                                                         const class GGS_LocatedBool & inOperand1,
                                                                                                          const class GGS_lString & inOperand2,
                                                                                                          const class GGS_lString & inOperand3,
                                                                                                          const class GGS__5B_lString_5D_ & inOperand4,
@@ -10560,7 +10560,7 @@ class cPtr_galgas_33_GrammarComponentAST : public cPtr_semanticDeclarationAST {
 
 //--------------------------------- Initializers
   public: void galgas_33_GrammarComponentAST_init_21_isPredefined_21__21__21__21__21__21__21__21_ (const class GGS_Bool & inOperand0,
-                                                                                                   const class GGS_lBool & inOperand1,
+                                                                                                   const class GGS_LocatedBool & inOperand1,
                                                                                                    const class GGS_lString & inOperand2,
                                                                                                    const class GGS_lString & inOperand3,
                                                                                                    const class GGS__5B_lString_5D_ & inOperand4,
@@ -10606,7 +10606,7 @@ class cPtr_galgas_33_GrammarComponentAST : public cPtr_semanticDeclarationAST {
 
 
 //--- Properties
-  public: GGS_lBool mProperty_mHasIndexing ;
+  public: GGS_LocatedBool mProperty_mHasIndexing ;
   public: GGS_lString mProperty_mGrammarComponentName ;
   public: GGS_lString mProperty_mGrammarClass ;
   public: GGS__5B_lString_5D_ mProperty_mSyntaxComponents ;
@@ -10621,7 +10621,7 @@ class cPtr_galgas_33_GrammarComponentAST : public cPtr_semanticDeclarationAST {
 
 //--- Constructor
   public: cPtr_galgas_33_GrammarComponentAST (const GGS_Bool & in_isPredefined,
-                                              const GGS_lBool & in_mHasIndexing,
+                                              const GGS_LocatedBool & in_mHasIndexing,
                                               const GGS_lString & in_mGrammarComponentName,
                                               const GGS_lString & in_mGrammarClass,
                                               const GGS__5B_lString_5D_ & in_mSyntaxComponents,

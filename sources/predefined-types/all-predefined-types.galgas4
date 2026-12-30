@@ -53,7 +53,7 @@ proc appendPredefinedTypesASTs (?!@galgasDeclarationAST ioDeclarations) {
 
   ioDeclarations.mDeclarationList ++= @ApplicationTypeDeclarationAST (!isPredefined: true)
 
-  appendStructASTForTypeWithLocationEx (!?ioDeclarations.mDeclarationList, "Bool")
+  appendStructASTForTypeWithLocation (!?ioDeclarations.mDeclarationList, "Bool")
   appendStructASTForTypeWithLocationEx (!?ioDeclarations.mDeclarationList, "BigInt")
   appendStructASTForTypeWithLocationEx (!?ioDeclarations.mDeclarationList, "Char")
   appendStructASTForTypeWithLocationEx (!?ioDeclarations.mDeclarationList, "F64")
@@ -81,35 +81,35 @@ private proc appendPredefinedArrayTypeAST (?!@galgasDeclarationAST ioDeclaration
 
 //--------------------------------------------------------------------------------------------------
 
-//private proc appendStructASTForTypeWithLocation (?![@semanticDeclarationAST] ioDeclarationListASTs,
-//                                                   let @String inElementTypeName) {
-//  var propertyList = [@propertyInCollectionAST] ()
-//  propertyList ++= @(
-//    !mutability: .mutableProperty,
-//    !typeName: inElementTypeName.here,
-//    !name: inElementTypeName.lowercased.here,
-//    .publicAccess,
-//    !hasSelector: false,
-//    !initialization: .none
-//  )
-//  propertyList ++= @(
-//    !mutability: .mutableProperty,
-//    !typeName: "Location".here,
-//    !name: "location".here,
-//    .publicAccess,
-//    !hasSelector: false,
-//    !initialization: .none
-//  )
-//  let type = @structDeclarationAST (
-//    !isPredefined: true,
-//    @lString ("Located" + inElementTypeName, .here),
-//    propertyList,
-//    !enumeratedElementTypeName: "",
-//    !comparison: .equatable,
-//    !isUsefullStruct: true
-//  )
-//  ioDeclarationListASTs ++= type
-//}
+private proc appendStructASTForTypeWithLocation (?![@semanticDeclarationAST] ioDeclarationListASTs,
+                                                 let @String inElementTypeName) {
+  var propertyList = [@propertyInCollectionAST] ()
+  propertyList ++= @(
+    !mutability: .mutableProperty,
+    !typeName: inElementTypeName.here,
+    !name: inElementTypeName.lowercased.here,
+    .publicAccess,
+    !hasSelector: false,
+    !initialization: .none
+  )
+  propertyList ++= @(
+    !mutability: .mutableProperty,
+    !typeName: "Location".here,
+    !name: "location".here,
+    .publicAccess,
+    !hasSelector: false,
+    !initialization: .none
+  )
+  let type = @structDeclarationAST (
+    !isPredefined: true,
+    @lString ("Located" + inElementTypeName, .here),
+    propertyList,
+    !enumeratedElementTypeName: "",
+    !comparison: .equatable,
+    !isUsefullStruct: true
+  )
+  ioDeclarationListASTs ++= type
+}
 
 //--------------------------------------------------------------------------------------------------
 
