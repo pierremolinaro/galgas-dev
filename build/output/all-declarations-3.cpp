@@ -9462,6 +9462,85 @@ AbstractStrongPtrClass * cPtr_u_33__32_TypeDeclarationAST::duplicate (Compiler *
 }
 
 //--------------------------------------------------------------------------------------------------
+// @filewrapperTypeDeclarationAST reference class
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_filewrapperTypeDeclarationAST::objectCompare (const GGS_filewrapperTypeDeclarationAST & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const size_t myObjectPtr = size_t (mObjectPtr) ;
+    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
+    if (myObjectPtr < operandObjectPtr) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (myObjectPtr > operandObjectPtr) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_filewrapperTypeDeclarationAST::GGS_filewrapperTypeDeclarationAST (void) :
+GGS_semanticDeclarationAST () {
+}
+
+//--- Synthetized initializer ----------------------------------------------------------------------
+
+GGS_filewrapperTypeDeclarationAST GGS_filewrapperTypeDeclarationAST::
+init_21_isPredefined (const GGS_Bool & in_isPredefined,
+                      Compiler * inCompiler
+                      COMMA_LOCATION_ARGS) {
+  cPtr_filewrapperTypeDeclarationAST * object = nullptr ;
+  macroMyNew (object, cPtr_filewrapperTypeDeclarationAST (inCompiler COMMA_THERE)) ;
+  object->filewrapperTypeDeclarationAST_init_21_isPredefined (in_isPredefined, inCompiler) ;
+  const GGS_filewrapperTypeDeclarationAST result (object) ;
+  macroDetachSharedObject (object) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_filewrapperTypeDeclarationAST::
+filewrapperTypeDeclarationAST_init_21_isPredefined (const GGS_Bool & in_isPredefined,
+                                                    Compiler * /* inCompiler */) {
+  mProperty_isPredefined = in_isPredefined ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_filewrapperTypeDeclarationAST::GGS_filewrapperTypeDeclarationAST (const cPtr_filewrapperTypeDeclarationAST * inSourcePtr) :
+GGS_semanticDeclarationAST (inSourcePtr) {
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_filewrapperTypeDeclarationAST) ;
+}
+//--------------------------------------------------------------------------------------------------
+//Pointer class for @filewrapperTypeDeclarationAST class
+//--------------------------------------------------------------------------------------------------
+
+cPtr_filewrapperTypeDeclarationAST::cPtr_filewrapperTypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_semanticDeclarationAST (inCompiler COMMA_THERE) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+cPtr_filewrapperTypeDeclarationAST::cPtr_filewrapperTypeDeclarationAST (const GGS_Bool & in_isPredefined,
+                                                                        Compiler * inCompiler
+                                                                        COMMA_LOCATION_ARGS) :
+cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE) {
+  mProperty_isPredefined = in_isPredefined ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+AbstractStrongPtrClass * cPtr_filewrapperTypeDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
+  macroMyNew (ptr, cPtr_filewrapperTypeDeclarationAST (mProperty_isPredefined, inCompiler COMMA_THERE)) ;
+  return ptr ;
+}
+
+//--------------------------------------------------------------------------------------------------
 // @BigIntTypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
@@ -10915,85 +10994,6 @@ cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE) {
 AbstractStrongPtrClass * cPtr_CharTypeDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
   AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_CharTypeDeclarationAST (mProperty_isPredefined, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @filewrapperTypeDeclarationAST reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_filewrapperTypeDeclarationAST::objectCompare (const GGS_filewrapperTypeDeclarationAST & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_filewrapperTypeDeclarationAST::GGS_filewrapperTypeDeclarationAST (void) :
-GGS_semanticDeclarationAST () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_filewrapperTypeDeclarationAST GGS_filewrapperTypeDeclarationAST::
-init_21_isPredefined (const GGS_Bool & in_isPredefined,
-                      Compiler * inCompiler
-                      COMMA_LOCATION_ARGS) {
-  cPtr_filewrapperTypeDeclarationAST * object = nullptr ;
-  macroMyNew (object, cPtr_filewrapperTypeDeclarationAST (inCompiler COMMA_THERE)) ;
-  object->filewrapperTypeDeclarationAST_init_21_isPredefined (in_isPredefined, inCompiler) ;
-  const GGS_filewrapperTypeDeclarationAST result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_filewrapperTypeDeclarationAST::
-filewrapperTypeDeclarationAST_init_21_isPredefined (const GGS_Bool & in_isPredefined,
-                                                    Compiler * /* inCompiler */) {
-  mProperty_isPredefined = in_isPredefined ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_filewrapperTypeDeclarationAST::GGS_filewrapperTypeDeclarationAST (const cPtr_filewrapperTypeDeclarationAST * inSourcePtr) :
-GGS_semanticDeclarationAST (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_filewrapperTypeDeclarationAST) ;
-}
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @filewrapperTypeDeclarationAST class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_filewrapperTypeDeclarationAST::cPtr_filewrapperTypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticDeclarationAST (inCompiler COMMA_THERE) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_filewrapperTypeDeclarationAST::cPtr_filewrapperTypeDeclarationAST (const GGS_Bool & in_isPredefined,
-                                                                        Compiler * inCompiler
-                                                                        COMMA_LOCATION_ARGS) :
-cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE) {
-  mProperty_isPredefined = in_isPredefined ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractStrongPtrClass * cPtr_filewrapperTypeDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractStrongPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_filewrapperTypeDeclarationAST (mProperty_isPredefined, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
 

@@ -9557,34 +9557,34 @@ extern const char * gWrapperFileContent_164_libpmFileWrapper ;
 extern const char * gWrapperFileContent_165_libpmFileWrapper ;
 extern const char * gWrapperFileContent_158_libpmFileWrapper ;
 extern const char * gWrapperFileContent_163_libpmFileWrapper ;
-extern const char * gWrapperFileContent_112_libpmFileWrapper ;
+extern const char * gWrapperFileContent_111_libpmFileWrapper ;
 extern const char * gWrapperFileContent_98_libpmFileWrapper ;
 extern const char * gWrapperFileContent_132_libpmFileWrapper ;
 extern const char * gWrapperFileContent_128_libpmFileWrapper ;
 extern const char * gWrapperFileContent_122_libpmFileWrapper ;
-extern const char * gWrapperFileContent_110_libpmFileWrapper ;
-extern const char * gWrapperFileContent_111_libpmFileWrapper ;
 extern const char * gWrapperFileContent_109_libpmFileWrapper ;
+extern const char * gWrapperFileContent_110_libpmFileWrapper ;
+extern const char * gWrapperFileContent_108_libpmFileWrapper ;
 extern const char * gWrapperFileContent_116_libpmFileWrapper ;
 extern const char * gWrapperFileContent_145_libpmFileWrapper ;
 extern const char * gWrapperFileContent_149_libpmFileWrapper ;
 extern const char * gWrapperFileContent_125_libpmFileWrapper ;
-extern const char * gWrapperFileContent_99_libpmFileWrapper ;
-extern const char * gWrapperFileContent_105_libpmFileWrapper ;
-extern const char * gWrapperFileContent_138_libpmFileWrapper ;
 extern const char * gWrapperFileContent_113_libpmFileWrapper ;
-extern const char * gWrapperFileContent_108_libpmFileWrapper ;
+extern const char * gWrapperFileContent_99_libpmFileWrapper ;
+extern const char * gWrapperFileContent_104_libpmFileWrapper ;
+extern const char * gWrapperFileContent_138_libpmFileWrapper ;
+extern const char * gWrapperFileContent_112_libpmFileWrapper ;
+extern const char * gWrapperFileContent_107_libpmFileWrapper ;
 extern const char * gWrapperFileContent_137_libpmFileWrapper ;
 extern const char * gWrapperFileContent_121_libpmFileWrapper ;
 extern const char * gWrapperFileContent_130_libpmFileWrapper ;
 extern const char * gWrapperFileContent_126_libpmFileWrapper ;
-extern const char * gWrapperFileContent_103_libpmFileWrapper ;
 extern const char * gWrapperFileContent_155_libpmFileWrapper ;
 extern const char * gWrapperFileContent_120_libpmFileWrapper ;
 extern const char * gWrapperFileContent_148_libpmFileWrapper ;
 extern const char * gWrapperFileContent_119_libpmFileWrapper ;
 extern const char * gWrapperFileContent_123_libpmFileWrapper ;
-extern const char * gWrapperFileContent_107_libpmFileWrapper ;
+extern const char * gWrapperFileContent_106_libpmFileWrapper ;
 extern const char * gWrapperFileContent_142_libpmFileWrapper ;
 extern const char * gWrapperFileContent_115_libpmFileWrapper ;
 extern const char * gWrapperFileContent_140_libpmFileWrapper ;
@@ -9596,14 +9596,14 @@ extern const char * gWrapperFileContent_152_libpmFileWrapper ;
 extern const char * gWrapperFileContent_151_libpmFileWrapper ;
 extern const char * gWrapperFileContent_127_libpmFileWrapper ;
 extern const char * gWrapperFileContent_100_libpmFileWrapper ;
-extern const char * gWrapperFileContent_104_libpmFileWrapper ;
+extern const char * gWrapperFileContent_103_libpmFileWrapper ;
 extern const char * gWrapperFileContent_141_libpmFileWrapper ;
 extern const char * gWrapperFileContent_114_libpmFileWrapper ;
 extern const char * gWrapperFileContent_153_libpmFileWrapper ;
 extern const char * gWrapperFileContent_139_libpmFileWrapper ;
 extern const char * gWrapperFileContent_101_libpmFileWrapper ;
 extern const char * gWrapperFileContent_133_libpmFileWrapper ;
-extern const char * gWrapperFileContent_106_libpmFileWrapper ;
+extern const char * gWrapperFileContent_105_libpmFileWrapper ;
 extern const char * gWrapperFileContent_144_libpmFileWrapper ;
 extern const char * gWrapperFileContent_131_libpmFileWrapper ;
 extern const char * gWrapperFileContent_124_libpmFileWrapper ;
@@ -9970,7 +9970,7 @@ class GGS_libpmFileWrapper final {
 //-- Start of package generic part
 
 //--------------------------------- GALGAS class getters
-  public: static class GGS_filewrapper class_func_contents (LOCATION_ARGS) ;
+  public: static class GGS_AnyFilewrapper class_func_contents (LOCATION_ARGS) ;
 
 //--------------------------------- Class Methods
 

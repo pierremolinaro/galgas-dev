@@ -425,6 +425,20 @@ class GGS_string function_u_33__32_CppDeclarationString (Compiler * inCompiler
                                                          COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
+//  Function filewrapper_type_name
+//--------------------------------------------------------------------------------------------------
+
+class GGS_lstring function_filewrapper_5F_type_5F_name (Compiler * inCompiler
+                                                        COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function filewrapperCppDeclarationString
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_filewrapperCppDeclarationString (Compiler * inCompiler
+                                                           COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
 //  Function big_int_type_name
 //--------------------------------------------------------------------------------------------------
 
@@ -608,20 +622,6 @@ class GGS_lstring function_char_5F_type_5F_name (Compiler * inCompiler
 
 class GGS_string function_charCppDeclarationString (Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function filewrapper_type_name
-//--------------------------------------------------------------------------------------------------
-
-class GGS_lstring function_filewrapper_5F_type_5F_name (Compiler * inCompiler
-                                                        COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function filewrapperCppDeclarationString
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string function_filewrapperCppDeclarationString (Compiler * inCompiler
-                                                           COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function application_type_name

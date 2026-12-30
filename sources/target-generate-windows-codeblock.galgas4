@@ -276,7 +276,7 @@ end
    <Unit filename="#(!libpm_path)#/galgas/GGS_Char.cpp" />
    <Unit filename="#(!libpm_path)#/galgas/GGS_data.cpp" />
    <Unit filename="#(!libpm_path)#/galgas/GGS_f64.cpp" />
-   <Unit filename="#(!libpm_path)#/galgas/GGS_filewrapper.cpp" />
+   <Unit filename="#(!libpm_path)#/galgas/GGS_AnyFilewrapper.cpp" />
    <Unit filename="#(!libpm_path)#/galgas/GGS_Location.cpp" />
    <Unit filename="#(!libpm_path)#/galgas/GGS_s32.cpp" />
    <Unit filename="#(!libpm_path)#/galgas/GGS_s64.cpp" />

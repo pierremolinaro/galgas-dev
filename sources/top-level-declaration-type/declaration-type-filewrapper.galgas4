@@ -194,9 +194,9 @@ final class @filewrapperDeclarationAST : @semanticDeclarationAST {
     )
   //--- Getters
     commonGetterMapForAllTypes (!?ioTypeMap, ?var @getterMap getterMap)
-  //--- Class function 'contents': returns a @filewrapper instance
+  //--- Class function 'contents': returns an AnyFilewrapper instance
     var @classFunctionMap classFunctionMap = @()
-    !?ioTypeMap.makeEntryFromString ("filewrapper", ?let filewrapperType)
+    !?ioTypeMap.makeEntryFromString ("AnyFilewrapper", ?let filewrapperType)
     !?classFunctionMap.insertKey (
        @("contents", self.mFilewrapperName.location),
        !argumentTypeList: [],
@@ -412,8 +412,8 @@ class GGS_#(!filewrapper_name.identifierRepresentation)# final {
 #(!filewrapperImplementation
 )#//--------------------------------------------------------------------------------------------------
 
-GGS_filewrapper GGS_#(!type_identifier)#::class_func_contents (UNUSED_LOCATION_ARGS) {
-  return GGS_filewrapper (gWrapperDirectory_0_#(!type_identifier)#) ;
+GGS_AnyFilewrapper GGS_#(!type_identifier)#::class_func_contents (UNUSED_LOCATION_ARGS) {
+  return GGS_AnyFilewrapper (gWrapperDirectory_0_#(!type_identifier)#) ;
 }
 """
   }

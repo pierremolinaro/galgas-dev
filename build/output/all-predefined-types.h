@@ -2002,10 +2002,10 @@ class GGS_F_36__34_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   filewrapper GGS_filewrapper
+//   AnyFilewrapper
 //--------------------------------------------------------------------------------------------------
 
-class GGS_filewrapper final {
+class GGS_AnyFilewrapper final {
 //--------------------------------- Private data members
   private: const DirectoryWrapper * mRootDirectoryPtr ;
   private: String mCurrentDirectory ;
@@ -2015,14 +2015,14 @@ class GGS_filewrapper final {
   public: inline void drop (void) { mRootDirectoryPtr = nullptr ; }
 
 //--------------------------------- Default constructor
-  public: GGS_filewrapper (void) ;
+  public: GGS_AnyFilewrapper (void) ;
 
 //--------------------------------- Native constructor
-  public: GGS_filewrapper (const DirectoryWrapper & inRootDirectory) ;
+  public: GGS_AnyFilewrapper (const DirectoryWrapper & inRootDirectory) ;
 
 //--------------------------------- Handle copy
-  public: GGS_filewrapper (const GGS_filewrapper & inSource) ;
-  public: GGS_filewrapper & operator = (const GGS_filewrapper & inSource) ;
+  public: GGS_AnyFilewrapper (const GGS_AnyFilewrapper & inSource) ;
+  public: GGS_AnyFilewrapper & operator = (const GGS_AnyFilewrapper & inSource) ;
 //-- Start of type generic part
 
 //--------------------------------- Initializers

@@ -2605,6 +2605,216 @@ GGS_string function_u_33__32_CppDeclarationString (Compiler * /* inCompiler */
 
 //--------------------------------------------------------------------------------------------------
 //
+// Once function filewrapper_type_name
+//
+//--------------------------------------------------------------------------------------------------
+
+static GGS_lstring onceFunction_filewrapper_5F_type_5F_name (Compiler * /* inCompiler */
+                                                             COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_lstring result ; // Returned variable
+  result = GGS_string ("AnyFilewrapper").getter_nowhere (SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 23)) ;
+//---
+  return result ;
+}
+
+
+
+//--------------------------------------------------------------------------------------------------
+//  Function implementation                                                                      
+//--------------------------------------------------------------------------------------------------
+
+static bool gOnceFunctionResultAvailable_filewrapper_5F_type_5F_name = false ;
+static GGS_lstring gOnceFunctionResult_filewrapper_5F_type_5F_name ;
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lstring function_filewrapper_5F_type_5F_name (Compiler * inCompiler
+              COMMA_LOCATION_ARGS) {
+  if (! gOnceFunctionResultAvailable_filewrapper_5F_type_5F_name) {
+    gOnceFunctionResult_filewrapper_5F_type_5F_name = onceFunction_filewrapper_5F_type_5F_name (inCompiler COMMA_THERE) ;
+    gOnceFunctionResultAvailable_filewrapper_5F_type_5F_name = true ;
+  }
+  return gOnceFunctionResult_filewrapper_5F_type_5F_name ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+static void releaseOnceFunctionResult_filewrapper_5F_type_5F_name (void) {
+  gOnceFunctionResult_filewrapper_5F_type_5F_name.drop () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+PrologueEpilogue gEpilogueForOnceFunction_filewrapper_5F_type_5F_name (nullptr,
+                                                                       releaseOnceFunctionResult_filewrapper_5F_type_5F_name) ;
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @filewrapperTypeDeclarationAST.declareType
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_filewrapperTypeDeclarationAST::method_declareType (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
+                                                             Compiler * inCompiler
+                                                             COMMA_UNUSED_LOCATION_ARGS) {
+  {
+  const GGS_filewrapperTypeDeclarationAST temp_0 = this ;
+  extensionSetter_declareNewType (ioArgument_ioTypeMap, function_filewrapper_5F_type_5F_name (inCompiler COMMA_HERE), temp_0.readProperty_isPredefined (), GGS_Bool (true), GGS_Bool (true), GGS_typeKindEnum::class_func_valueType (SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 37)), GGS_Bool (false), GGS_string ("predefined-types"), GGS_headerKind::class_func_twoHeaders (SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 40)), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 32)) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @filewrapperTypeDeclarationAST.enterDeclarationInGraph
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_filewrapperTypeDeclarationAST::method_enterDeclarationInGraph (GGS_semanticTypePrecedenceGraph & ioArgument_ioSemanticTypePrecedenceGraph,
+                                                                         GGS_equatableExtensionMap & /* ioArgument__5F_ioEquatableExtensionMap */,
+                                                                         GGS_extensionInitializerForBuildingContext & /* ioArgument__5F_ioExtensionInitializerForBuildingContext */,
+                                                                         GGS_extensionMethodMapForBuildingContext & /* ioArgument__5F_ioExtensionMethodMapForBuildingContext */,
+                                                                         GGS_extensionGetterMapForBuildingContext & /* ioArgument__5F_ioExtensionGetterMapForBuildingContext */,
+                                                                         GGS_extensionSetterMapForBuildingContext & /* ioArgument__5F_ioExtensionSetterMapForBuildingContext */,
+                                                                         GGS__5B_semanticDeclarationAST_5D_ & /* ioArgument__5F_ioExtensionOverrideDefinitionList */,
+                                                                         Compiler * inCompiler
+                                                                         COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_lstring var_key_2833 = GGS_lstring::init_21__21_ (GGS_string ("@").add_operation (function_filewrapper_5F_type_5F_name (inCompiler COMMA_HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 54)), GGS_Location::class_func_nowhere (SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 54)), inCompiler COMMA_HERE) ;
+  {
+  const GGS_filewrapperTypeDeclarationAST temp_0 = this ;
+  ioArgument_ioSemanticTypePrecedenceGraph.setter_addNode (var_key_2833, temp_0, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 55)) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension func @filewrapperTypeDeclarationAST.keyRepresentation
+//--------------------------------------------------------------------------------------------------
+
+GGS_string cPtr_filewrapperTypeDeclarationAST::getter_keyRepresentation (Compiler * inCompiler
+                                                                         COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_string result ; // Returned variable
+  result = GGS_string ("@").add_operation (function_filewrapper_5F_type_5F_name (inCompiler COMMA_HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 61)) ;
+//---
+  return result ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @filewrapperTypeDeclarationAST.enterDeclarationInSemanticContext
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_filewrapperTypeDeclarationAST::method_enterDeclarationInSemanticContext (GGS_equatableExtensionMap & /* ioArgument__5F_ioEquatableExtensionMap */,
+                                                                                   const GGS_extensionInitializerForBuildingContext constinArgument_inExtensionInitializerMapForBuildingContext,
+                                                                                   const GGS_extensionMethodMapForBuildingContext constinArgument_inExtensionMethodMapForBuildingContext,
+                                                                                   const GGS_extensionGetterMapForBuildingContext constinArgument_inExtensionGetterMapForBuildingContext,
+                                                                                   const GGS_extensionSetterMapForBuildingContext constinArgument_inExtensionSetterMapForBuildingContext,
+                                                                                   GGS_unifiedTypeMap & ioArgument_ioTypeMap,
+                                                                                   GGS_semanticContext & ioArgument_ioSemanticContext,
+                                                                                   Compiler * inCompiler
+                                                                                   COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_typeFeatures var_features_3980 = GGS_typeFeatures::init (HERE) ;
+  GGS_classFunctionMap var_classFunctionMap_4057 = GGS_classFunctionMap::init (HERE) ;
+  GGS_getterMap var_getterMap_4160 ;
+  {
+  routine_commonGetterMapForAllTypes_26__21_ (ioArgument_ioTypeMap, var_getterMap_4160, inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 78)) ;
+  }
+  {
+  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4160, ioArgument_ioTypeMap, GGS_string ("allTextFilePaths"), GGS_string ("[string]"), GGS_Bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 79)) ;
+  }
+  {
+  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4160, ioArgument_ioTypeMap, GGS_string ("allBinaryFilePaths"), GGS_string ("[string]"), GGS_Bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 86)) ;
+  }
+  {
+  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4160, ioArgument_ioTypeMap, GGS_string ("allDirectoryPaths"), GGS_string ("[string]"), GGS_Bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 93)) ;
+  }
+  {
+  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4160, ioArgument_ioTypeMap, GGS_string ("currentDirectory"), GGS_string ("string"), GGS_Bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 100)) ;
+  }
+  {
+  routine_enterBaseFinalGetterWithArgument_26__26__3F_getterName_3F__3F__3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4160, ioArgument_ioTypeMap, GGS_string ("allFilePathsWithExtension"), GGS_string ("string"), GGS_string ("inExtension"), GGS_string ("[string]"), GGS_Bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 107)) ;
+  }
+  {
+  routine_enterBaseFinalGetterWithArgument_26__26__3F_getterName_3F__3F__3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4160, ioArgument_ioTypeMap, GGS_string ("directoryExistsAtPath"), GGS_string ("string"), GGS_string ("inPath"), GGS_string ("Bool"), GGS_Bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 114)) ;
+  }
+  {
+  routine_enterBaseFinalGetterWithArgument_26__26__3F_getterName_3F__3F__3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4160, ioArgument_ioTypeMap, GGS_string ("fileExistsAtPath"), GGS_string ("string"), GGS_string ("inPath"), GGS_string ("Bool"), GGS_Bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 121)) ;
+  }
+  {
+  routine_enterBaseFinalGetterWithArgument_26__26__3F_getterName_3F__3F__3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4160, ioArgument_ioTypeMap, GGS_string ("textFileContentsAtPath"), GGS_string ("string"), GGS_string ("inPath"), GGS_string ("string"), GGS_Bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 128)) ;
+  }
+  {
+  routine_enterBaseFinalGetterWithArgument_26__26__3F_getterName_3F__3F__3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4160, ioArgument_ioTypeMap, GGS_string ("binaryFileContentsAtPath"), GGS_string ("string"), GGS_string ("inPath"), GGS_string ("Data"), GGS_Bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 135)) ;
+  }
+  {
+  routine_enterBaseFinalGetterWithArgument_26__26__3F_getterName_3F__3F__3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4160, ioArgument_ioTypeMap, GGS_string ("absolutePathForPath"), GGS_string ("string"), GGS_string ("inPath"), GGS_string ("string"), GGS_Bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 142)) ;
+  }
+  {
+  routine_enterBaseFinalGetterWithArgument_26__26__3F_getterName_3F__3F__3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4160, ioArgument_ioTypeMap, GGS_string ("directoriesAtPath"), GGS_string ("string"), GGS_string ("inPath"), GGS_string ("[string]"), GGS_Bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 149)) ;
+  }
+  {
+  routine_enterBaseFinalGetterWithArgument_26__26__3F_getterName_3F__3F__3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4160, ioArgument_ioTypeMap, GGS_string ("binaryFilesAtPath"), GGS_string ("string"), GGS_string ("inPath"), GGS_string ("[string]"), GGS_Bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 156)) ;
+  }
+  {
+  routine_enterBaseFinalGetterWithArgument_26__26__3F_getterName_3F__3F__3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4160, ioArgument_ioTypeMap, GGS_string ("textFilesAtPath"), GGS_string ("string"), GGS_string ("inPath"), GGS_string ("[string]"), GGS_Bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 163)) ;
+  }
+  GGS_classMethodMap var_classMethodMap_6905 = GGS_classMethodMap::init (HERE) ;
+  GGS_setterMap var_setterMap_6964 = GGS_setterMap::init (HERE) ;
+  {
+  routine_enterModifierWithInputArgument_26__26__3F_argTypeName_3F_argName_3F_setterName_3F_compilerArg (var_setterMap_6964, ioArgument_ioTypeMap, GGS_string ("string"), GGS_string ("inDirectoryPath"), GGS_string ("setCurrentDirectory"), GGS_Bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 174)) ;
+  }
+  GGS_instanceMethodMap var_instanceMethodMap_7244 = GGS_instanceMethodMap::init (HERE) ;
+  GGS_initializerMap var_initializerMap_7316 = GGS_initializerMap::init (HERE) ;
+  {
+  routine_addExtensions_3F__3F__3F__3F__26__26__3F__3F_isClass_26__26__26__26__3F_acceptSetters (constinArgument_inExtensionInitializerMapForBuildingContext, constinArgument_inExtensionMethodMapForBuildingContext, constinArgument_inExtensionGetterMapForBuildingContext, constinArgument_inExtensionSetterMapForBuildingContext, ioArgument_ioSemanticContext, ioArgument_ioTypeMap, function_filewrapper_5F_type_5F_name (inCompiler COMMA_HERE), GGS_Bool (false), var_initializerMap_7316, var_getterMap_4160, var_setterMap_6964, var_instanceMethodMap_7244, GGS_Bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 187)) ;
+  }
+  const GGS_filewrapperTypeDeclarationAST temp_0 = this ;
+  GGS_unifiedTypeDefinition var_typeDefinition_7828 = GGS_unifiedTypeDefinition::init_21_typeName_21_isPredefined_21_isConcrete_21_isFinal_21_superType_21_typeKind_21_enumConstantMap_21_supportArrayLiteral_21_allTypedPropertyList_21_propertyMap_21_currentTypedPropertyList_21_initializerMap_21_classFunctionMap_21_getterMap_21_setterMap_21_instanceMethodMap_21_classMethodMap_21_unwrappedType_21_readSubscriptMap_21_writeSubscriptMap_21_enumerationDescriptorList_21_features_21_generateHeaderInSeparateFile_21_typeForEnumeratedElement_21_headerFileName_21_headerKind (function_filewrapper_5F_type_5F_name (inCompiler COMMA_HERE), temp_0.readProperty_isPredefined (), GGS_Bool (true), GGS_Bool (true), GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 208)), GGS_typeKindEnum::class_func_valueType (SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 209)), GGS_constantIndexMap::init (HERE), GGS_Bool (false), GGS__5B_typedProperty_5D_::init (HERE), GGS_propertyMap::init (HERE), GGS__5B_typedProperty_5D_::init (HERE), var_initializerMap_7316, var_classFunctionMap_4057, var_getterMap_4160, var_setterMap_6964, var_instanceMethodMap_7244, var_classMethodMap_6905, GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 221)), GGS_readSubscriptMap::init (HERE), GGS_writeSubscriptMap::init (HERE), GGS__5B_enumerationDescriptor_5D_::init (HERE), var_features_3980, GGS_Bool (false), GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 227)), GGS_string ("predefined-types"), GGS_headerKind::class_func_twoHeaders (SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 229)), inCompiler COMMA_HERE) ;
+  {
+  extensionSetter_insertType (ioArgument_ioTypeMap, var_typeDefinition_7828.readProperty_typeName (), var_typeDefinition_7828, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 231)) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @filewrapperTypeDeclarationAST.semanticAnalysis
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_filewrapperTypeDeclarationAST::method_semanticAnalysis (GGS__5B_lstring_5D_ & ioArgument_ioUsefulnessRootEntities,
+                                                                  GGS_usefulEntitiesGraph & ioArgument_ioUsefulEntitiesGraph,
+                                                                  const GGS_string /* constinArgument__5F_inProductDirectory */,
+                                                                  const GGS_semanticContext /* constinArgument__5F_inSemanticContext */,
+                                                                  GGS_unifiedTypeMap & ioArgument_ioTypeMap,
+                                                                  const GGS_predefinedTypes /* constinArgument__5F_inPredefinedTypes */,
+                                                                  GGS__5B_semanticDeclarationForGeneration_5D_ & ioArgument_ioSemanticDeclarationListForGeneration,
+                                                                  Compiler * inCompiler
+                                                                  COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_unifiedTypeMapEntry var_selfType_9486 = extensionGetter_typeMapEntryForLKey (ioArgument_ioTypeMap, function_filewrapper_5F_type_5F_name (inCompiler COMMA_HERE), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 243)) ;
+  GGS_lstring var_nameForUsefulness_9589 = function_typeNameForUsefulEntitiesGraph (function_filewrapper_5F_type_5F_name (inCompiler COMMA_HERE), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 245)) ;
+  {
+  ioArgument_ioUsefulEntitiesGraph.setter_addNode (var_nameForUsefulness_9589, var_nameForUsefulness_9589, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 246)) ;
+  }
+  ioArgument_ioUsefulnessRootEntities.plusPlusAssignOperation (var_nameForUsefulness_9589  COMMA_SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 247)) ;
+  UpEnumerator_initializerMap enumerator_9880 (extensionGetter_definition (var_selfType_9486, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 249)).readProperty_initializerMap ()) ;
+  while (enumerator_9880.hasCurrentObject ()) {
+    GGS_lstring var_initializerNameForUsefulness_9908 = function_initializerNameForUsefulEntitiesGraph (function_filewrapper_5F_type_5F_name (inCompiler COMMA_HERE), extensionGetter_initializerSignature (enumerator_9880.current (HERE).readProperty_mArgumentTypeList (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 252)), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 250)) ;
+    {
+    ioArgument_ioUsefulEntitiesGraph.setter_addNode (var_initializerNameForUsefulness_9908, var_initializerNameForUsefulness_9908, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 254)) ;
+    }
+    ioArgument_ioUsefulnessRootEntities.plusPlusAssignOperation (var_initializerNameForUsefulness_9908  COMMA_SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 255)) ;
+    enumerator_9880.gotoNextObject () ;
+  }
+  ioArgument_ioSemanticDeclarationListForGeneration.plusPlusAssignOperation (GGS_primitiveTypeForGeneration::init_21_infoMessage_21__21__21__21_isPackage (GGS_string ("Predefined type ").add_operation (function_filewrapper_5F_type_5F_name (inCompiler COMMA_HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 259)), var_selfType_9486, function_filewrapper_5F_type_5F_name (inCompiler COMMA_HERE).readProperty_string (), function_filewrapperCppDeclarationString (inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 262)), GGS_Bool (false), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("declaration-predefined-type-AnyFilewrapper.galgas4", 258)) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Function filewrapperCppDeclarationString
+//--------------------------------------------------------------------------------------------------
+
+GGS_string function_filewrapperCppDeclarationString (Compiler * /* inCompiler */
+                                                     COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_string result ; // Returned variable
+  result = GGS_string ("//--------------------------------------------------------------------------------------------------\n//   AnyFilewrapper\n//--------------------------------------------------------------------------------------------------\n\nclass GGS_AnyFilewrapper final {\n//--------------------------------- Private data members\n  private: const DirectoryWrapper * mRootDirectoryPtr ;\n  private: String mCurrentDirectory ;\n\n//--------------------------------- Accessors\n  public: inline bool isValid (void) const { return nullptr != mRootDirectoryPtr ; }\n  public: inline void drop (void) { mRootDirectoryPtr = nullptr ; }\n\n//--------------------------------- Default constructor\n  public: GGS_AnyFilewrapper (void) ;\n\n//--------------------------------- Native constructor\n  public: GGS_AnyFilewrapper (const DirectoryWrapper & inRootDirectory) ;\n\n//--------------------------------- Handle copy\n  public: GGS_AnyFilewrapper (const GGS_AnyFilewrapper & inSource) ;\n  public: GGS_AnyFilewrapper & operator = (const GGS_AnyFilewrapper & inSource) ;\n") ;
+//---
+  return result ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+//
 // Once function big_int_type_name
 //
 //--------------------------------------------------------------------------------------------------
@@ -5107,216 +5317,6 @@ GGS_string function_charCppDeclarationString (Compiler * /* inCompiler */
                                               COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   result = GGS_string ("//--------------------------------------------------------------------------------------------------\n//   Char type\n//--------------------------------------------------------------------------------------------------\n\nclass GGS_Char final {\n//--------------------------------- Private data members\n  private: bool mIsValid ;\n  private: utf32 mCharValue ;\n\n//--------------------------------- Accessors\n  public: inline bool isValid (void) const { return mIsValid ; }\n  public: inline void drop (void) { mIsValid = false ; }\n  public: inline utf32 charValue (void) const { return mCharValue ; }\n\n//--------------------------------- Default constructor\n  public: GGS_Char (void) ;\n\n//--------------------------------- Native constructor\n  public: GGS_Char (const utf32 inValue) ;\n") ;
-//---
-  return result ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-//
-// Once function filewrapper_type_name
-//
-//--------------------------------------------------------------------------------------------------
-
-static GGS_lstring onceFunction_filewrapper_5F_type_5F_name (Compiler * /* inCompiler */
-                                                             COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_lstring result ; // Returned variable
-  result = GGS_string ("filewrapper").getter_nowhere (SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 25)) ;
-//---
-  return result ;
-}
-
-
-
-//--------------------------------------------------------------------------------------------------
-//  Function implementation                                                                      
-//--------------------------------------------------------------------------------------------------
-
-static bool gOnceFunctionResultAvailable_filewrapper_5F_type_5F_name = false ;
-static GGS_lstring gOnceFunctionResult_filewrapper_5F_type_5F_name ;
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_lstring function_filewrapper_5F_type_5F_name (Compiler * inCompiler
-              COMMA_LOCATION_ARGS) {
-  if (! gOnceFunctionResultAvailable_filewrapper_5F_type_5F_name) {
-    gOnceFunctionResult_filewrapper_5F_type_5F_name = onceFunction_filewrapper_5F_type_5F_name (inCompiler COMMA_THERE) ;
-    gOnceFunctionResultAvailable_filewrapper_5F_type_5F_name = true ;
-  }
-  return gOnceFunctionResult_filewrapper_5F_type_5F_name ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-static void releaseOnceFunctionResult_filewrapper_5F_type_5F_name (void) {
-  gOnceFunctionResult_filewrapper_5F_type_5F_name.drop () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-PrologueEpilogue gEpilogueForOnceFunction_filewrapper_5F_type_5F_name (nullptr,
-                                                                       releaseOnceFunctionResult_filewrapper_5F_type_5F_name) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @filewrapperTypeDeclarationAST.declareType
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_filewrapperTypeDeclarationAST::method_declareType (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
-                                                             Compiler * inCompiler
-                                                             COMMA_UNUSED_LOCATION_ARGS) {
-  {
-  const GGS_filewrapperTypeDeclarationAST temp_0 = this ;
-  extensionSetter_declareNewType (ioArgument_ioTypeMap, function_filewrapper_5F_type_5F_name (inCompiler COMMA_HERE), temp_0.readProperty_isPredefined (), GGS_Bool (true), GGS_Bool (true), GGS_typeKindEnum::class_func_valueType (SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 39)), GGS_Bool (false), GGS_string ("predefined-types"), GGS_headerKind::class_func_twoHeaders (SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 42)), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 34)) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @filewrapperTypeDeclarationAST.enterDeclarationInGraph
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_filewrapperTypeDeclarationAST::method_enterDeclarationInGraph (GGS_semanticTypePrecedenceGraph & ioArgument_ioSemanticTypePrecedenceGraph,
-                                                                         GGS_equatableExtensionMap & /* ioArgument__5F_ioEquatableExtensionMap */,
-                                                                         GGS_extensionInitializerForBuildingContext & /* ioArgument__5F_ioExtensionInitializerForBuildingContext */,
-                                                                         GGS_extensionMethodMapForBuildingContext & /* ioArgument__5F_ioExtensionMethodMapForBuildingContext */,
-                                                                         GGS_extensionGetterMapForBuildingContext & /* ioArgument__5F_ioExtensionGetterMapForBuildingContext */,
-                                                                         GGS_extensionSetterMapForBuildingContext & /* ioArgument__5F_ioExtensionSetterMapForBuildingContext */,
-                                                                         GGS__5B_semanticDeclarationAST_5D_ & /* ioArgument__5F_ioExtensionOverrideDefinitionList */,
-                                                                         Compiler * inCompiler
-                                                                         COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_lstring var_key_2863 = GGS_lstring::init_21__21_ (GGS_string ("@").add_operation (function_filewrapper_5F_type_5F_name (inCompiler COMMA_HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 56)), GGS_Location::class_func_nowhere (SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 56)), inCompiler COMMA_HERE) ;
-  {
-  const GGS_filewrapperTypeDeclarationAST temp_0 = this ;
-  ioArgument_ioSemanticTypePrecedenceGraph.setter_addNode (var_key_2863, temp_0, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 57)) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension func @filewrapperTypeDeclarationAST.keyRepresentation
-//--------------------------------------------------------------------------------------------------
-
-GGS_string cPtr_filewrapperTypeDeclarationAST::getter_keyRepresentation (Compiler * inCompiler
-                                                                         COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_string result ; // Returned variable
-  result = GGS_string ("@").add_operation (function_filewrapper_5F_type_5F_name (inCompiler COMMA_HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 63)) ;
-//---
-  return result ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @filewrapperTypeDeclarationAST.enterDeclarationInSemanticContext
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_filewrapperTypeDeclarationAST::method_enterDeclarationInSemanticContext (GGS_equatableExtensionMap & /* ioArgument__5F_ioEquatableExtensionMap */,
-                                                                                   const GGS_extensionInitializerForBuildingContext constinArgument_inExtensionInitializerMapForBuildingContext,
-                                                                                   const GGS_extensionMethodMapForBuildingContext constinArgument_inExtensionMethodMapForBuildingContext,
-                                                                                   const GGS_extensionGetterMapForBuildingContext constinArgument_inExtensionGetterMapForBuildingContext,
-                                                                                   const GGS_extensionSetterMapForBuildingContext constinArgument_inExtensionSetterMapForBuildingContext,
-                                                                                   GGS_unifiedTypeMap & ioArgument_ioTypeMap,
-                                                                                   GGS_semanticContext & ioArgument_ioSemanticContext,
-                                                                                   Compiler * inCompiler
-                                                                                   COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_typeFeatures var_features_4010 = GGS_typeFeatures::init (HERE) ;
-  GGS_classFunctionMap var_classFunctionMap_4087 = GGS_classFunctionMap::init (HERE) ;
-  GGS_getterMap var_getterMap_4190 ;
-  {
-  routine_commonGetterMapForAllTypes_26__21_ (ioArgument_ioTypeMap, var_getterMap_4190, inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 80)) ;
-  }
-  {
-  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4190, ioArgument_ioTypeMap, GGS_string ("allTextFilePaths"), GGS_string ("[string]"), GGS_Bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 81)) ;
-  }
-  {
-  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4190, ioArgument_ioTypeMap, GGS_string ("allBinaryFilePaths"), GGS_string ("[string]"), GGS_Bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 88)) ;
-  }
-  {
-  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4190, ioArgument_ioTypeMap, GGS_string ("allDirectoryPaths"), GGS_string ("[string]"), GGS_Bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 95)) ;
-  }
-  {
-  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4190, ioArgument_ioTypeMap, GGS_string ("currentDirectory"), GGS_string ("string"), GGS_Bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 102)) ;
-  }
-  {
-  routine_enterBaseFinalGetterWithArgument_26__26__3F_getterName_3F__3F__3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4190, ioArgument_ioTypeMap, GGS_string ("allFilePathsWithExtension"), GGS_string ("string"), GGS_string ("inExtension"), GGS_string ("[string]"), GGS_Bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 109)) ;
-  }
-  {
-  routine_enterBaseFinalGetterWithArgument_26__26__3F_getterName_3F__3F__3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4190, ioArgument_ioTypeMap, GGS_string ("directoryExistsAtPath"), GGS_string ("string"), GGS_string ("inPath"), GGS_string ("Bool"), GGS_Bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 116)) ;
-  }
-  {
-  routine_enterBaseFinalGetterWithArgument_26__26__3F_getterName_3F__3F__3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4190, ioArgument_ioTypeMap, GGS_string ("fileExistsAtPath"), GGS_string ("string"), GGS_string ("inPath"), GGS_string ("Bool"), GGS_Bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 123)) ;
-  }
-  {
-  routine_enterBaseFinalGetterWithArgument_26__26__3F_getterName_3F__3F__3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4190, ioArgument_ioTypeMap, GGS_string ("textFileContentsAtPath"), GGS_string ("string"), GGS_string ("inPath"), GGS_string ("string"), GGS_Bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 130)) ;
-  }
-  {
-  routine_enterBaseFinalGetterWithArgument_26__26__3F_getterName_3F__3F__3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4190, ioArgument_ioTypeMap, GGS_string ("binaryFileContentsAtPath"), GGS_string ("string"), GGS_string ("inPath"), GGS_string ("Data"), GGS_Bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 137)) ;
-  }
-  {
-  routine_enterBaseFinalGetterWithArgument_26__26__3F_getterName_3F__3F__3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4190, ioArgument_ioTypeMap, GGS_string ("absolutePathForPath"), GGS_string ("string"), GGS_string ("inPath"), GGS_string ("string"), GGS_Bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 144)) ;
-  }
-  {
-  routine_enterBaseFinalGetterWithArgument_26__26__3F_getterName_3F__3F__3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4190, ioArgument_ioTypeMap, GGS_string ("directoriesAtPath"), GGS_string ("string"), GGS_string ("inPath"), GGS_string ("[string]"), GGS_Bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 151)) ;
-  }
-  {
-  routine_enterBaseFinalGetterWithArgument_26__26__3F_getterName_3F__3F__3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4190, ioArgument_ioTypeMap, GGS_string ("binaryFilesAtPath"), GGS_string ("string"), GGS_string ("inPath"), GGS_string ("[string]"), GGS_Bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 158)) ;
-  }
-  {
-  routine_enterBaseFinalGetterWithArgument_26__26__3F_getterName_3F__3F__3F_returnedTypeName_3F_hasCompilerArgument (var_getterMap_4190, ioArgument_ioTypeMap, GGS_string ("textFilesAtPath"), GGS_string ("string"), GGS_string ("inPath"), GGS_string ("[string]"), GGS_Bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 165)) ;
-  }
-  GGS_classMethodMap var_classMethodMap_6935 = GGS_classMethodMap::init (HERE) ;
-  GGS_setterMap var_setterMap_6994 = GGS_setterMap::init (HERE) ;
-  {
-  routine_enterModifierWithInputArgument_26__26__3F_argTypeName_3F_argName_3F_setterName_3F_compilerArg (var_setterMap_6994, ioArgument_ioTypeMap, GGS_string ("string"), GGS_string ("inDirectoryPath"), GGS_string ("setCurrentDirectory"), GGS_Bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 176)) ;
-  }
-  GGS_instanceMethodMap var_instanceMethodMap_7274 = GGS_instanceMethodMap::init (HERE) ;
-  GGS_initializerMap var_initializerMap_7346 = GGS_initializerMap::init (HERE) ;
-  {
-  routine_addExtensions_3F__3F__3F__3F__26__26__3F__3F_isClass_26__26__26__26__3F_acceptSetters (constinArgument_inExtensionInitializerMapForBuildingContext, constinArgument_inExtensionMethodMapForBuildingContext, constinArgument_inExtensionGetterMapForBuildingContext, constinArgument_inExtensionSetterMapForBuildingContext, ioArgument_ioSemanticContext, ioArgument_ioTypeMap, function_filewrapper_5F_type_5F_name (inCompiler COMMA_HERE), GGS_Bool (false), var_initializerMap_7346, var_getterMap_4190, var_setterMap_6994, var_instanceMethodMap_7274, GGS_Bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 189)) ;
-  }
-  const GGS_filewrapperTypeDeclarationAST temp_0 = this ;
-  GGS_unifiedTypeDefinition var_typeDefinition_7858 = GGS_unifiedTypeDefinition::init_21_typeName_21_isPredefined_21_isConcrete_21_isFinal_21_superType_21_typeKind_21_enumConstantMap_21_supportArrayLiteral_21_allTypedPropertyList_21_propertyMap_21_currentTypedPropertyList_21_initializerMap_21_classFunctionMap_21_getterMap_21_setterMap_21_instanceMethodMap_21_classMethodMap_21_unwrappedType_21_readSubscriptMap_21_writeSubscriptMap_21_enumerationDescriptorList_21_features_21_generateHeaderInSeparateFile_21_typeForEnumeratedElement_21_headerFileName_21_headerKind (function_filewrapper_5F_type_5F_name (inCompiler COMMA_HERE), temp_0.readProperty_isPredefined (), GGS_Bool (true), GGS_Bool (true), GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 210)), GGS_typeKindEnum::class_func_valueType (SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 211)), GGS_constantIndexMap::init (HERE), GGS_Bool (false), GGS__5B_typedProperty_5D_::init (HERE), GGS_propertyMap::init (HERE), GGS__5B_typedProperty_5D_::init (HERE), var_initializerMap_7346, var_classFunctionMap_4087, var_getterMap_4190, var_setterMap_6994, var_instanceMethodMap_7274, var_classMethodMap_6935, GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 223)), GGS_readSubscriptMap::init (HERE), GGS_writeSubscriptMap::init (HERE), GGS__5B_enumerationDescriptor_5D_::init (HERE), var_features_4010, GGS_Bool (false), GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 229)), GGS_string ("predefined-types"), GGS_headerKind::class_func_twoHeaders (SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 231)), inCompiler COMMA_HERE) ;
-  {
-  extensionSetter_insertType (ioArgument_ioTypeMap, var_typeDefinition_7858.readProperty_typeName (), var_typeDefinition_7858, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 233)) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @filewrapperTypeDeclarationAST.semanticAnalysis
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_filewrapperTypeDeclarationAST::method_semanticAnalysis (GGS__5B_lstring_5D_ & ioArgument_ioUsefulnessRootEntities,
-                                                                  GGS_usefulEntitiesGraph & ioArgument_ioUsefulEntitiesGraph,
-                                                                  const GGS_string /* constinArgument__5F_inProductDirectory */,
-                                                                  const GGS_semanticContext /* constinArgument__5F_inSemanticContext */,
-                                                                  GGS_unifiedTypeMap & ioArgument_ioTypeMap,
-                                                                  const GGS_predefinedTypes /* constinArgument__5F_inPredefinedTypes */,
-                                                                  GGS__5B_semanticDeclarationForGeneration_5D_ & ioArgument_ioSemanticDeclarationListForGeneration,
-                                                                  Compiler * inCompiler
-                                                                  COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_unifiedTypeMapEntry var_selfType_9516 = extensionGetter_typeMapEntryForLKey (ioArgument_ioTypeMap, function_filewrapper_5F_type_5F_name (inCompiler COMMA_HERE), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 245)) ;
-  GGS_lstring var_nameForUsefulness_9619 = function_typeNameForUsefulEntitiesGraph (function_filewrapper_5F_type_5F_name (inCompiler COMMA_HERE), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 247)) ;
-  {
-  ioArgument_ioUsefulEntitiesGraph.setter_addNode (var_nameForUsefulness_9619, var_nameForUsefulness_9619, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 248)) ;
-  }
-  ioArgument_ioUsefulnessRootEntities.plusPlusAssignOperation (var_nameForUsefulness_9619  COMMA_SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 249)) ;
-  UpEnumerator_initializerMap enumerator_9910 (extensionGetter_definition (var_selfType_9516, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 251)).readProperty_initializerMap ()) ;
-  while (enumerator_9910.hasCurrentObject ()) {
-    GGS_lstring var_initializerNameForUsefulness_9938 = function_initializerNameForUsefulEntitiesGraph (function_filewrapper_5F_type_5F_name (inCompiler COMMA_HERE), extensionGetter_initializerSignature (enumerator_9910.current (HERE).readProperty_mArgumentTypeList (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 254)), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 252)) ;
-    {
-    ioArgument_ioUsefulEntitiesGraph.setter_addNode (var_initializerNameForUsefulness_9938, var_initializerNameForUsefulness_9938, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 256)) ;
-    }
-    ioArgument_ioUsefulnessRootEntities.plusPlusAssignOperation (var_initializerNameForUsefulness_9938  COMMA_SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 257)) ;
-    enumerator_9910.gotoNextObject () ;
-  }
-  ioArgument_ioSemanticDeclarationListForGeneration.plusPlusAssignOperation (GGS_primitiveTypeForGeneration::init_21_infoMessage_21__21__21__21_isPackage (GGS_string ("Predefined type ").add_operation (function_filewrapper_5F_type_5F_name (inCompiler COMMA_HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 261)), var_selfType_9516, function_filewrapper_5F_type_5F_name (inCompiler COMMA_HERE).readProperty_string (), function_filewrapperCppDeclarationString (inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 264)), GGS_Bool (false), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("declaration-predefined-type-filewrapper.galgas4", 260)) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Function filewrapperCppDeclarationString
-//--------------------------------------------------------------------------------------------------
-
-GGS_string function_filewrapperCppDeclarationString (Compiler * /* inCompiler */
-                                                     COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_string result ; // Returned variable
-  result = GGS_string ("//--------------------------------------------------------------------------------------------------\n//   filewrapper GGS_filewrapper\n//--------------------------------------------------------------------------------------------------\n\nclass GGS_filewrapper final {\n//--------------------------------- Private data members\n  private: const DirectoryWrapper * mRootDirectoryPtr ;\n  private: String mCurrentDirectory ;\n\n//--------------------------------- Accessors\n  public: inline bool isValid (void) const { return nullptr != mRootDirectoryPtr ; }\n  public: inline void drop (void) { mRootDirectoryPtr = nullptr ; }\n\n//--------------------------------- Default constructor\n  public: GGS_filewrapper (void) ;\n\n//--------------------------------- Native constructor\n  public: GGS_filewrapper (const DirectoryWrapper & inRootDirectory) ;\n\n//--------------------------------- Handle copy\n  public: GGS_filewrapper (const GGS_filewrapper & inSource) ;\n  public: GGS_filewrapper & operator = (const GGS_filewrapper & inSource) ;\n") ;
 //---
   return result ;
 }

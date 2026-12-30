@@ -27185,7 +27185,7 @@ const DirectoryWrapper gWrapperDirectory_13_libpmFileWrapper (
 
 //--- File 'galgas/AC_GALGAS_reference_class.cpp'
 
-const char * gWrapperFileContent_112_libpmFileWrapper = 
+const char * gWrapperFileContent_111_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//  Copyright (C) 2021, ..., 2026 Pierre Molinaro.\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -27244,12 +27244,12 @@ const char * gWrapperFileContent_112_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_112_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_111_libpmFileWrapper (
   "AC_GALGAS_reference_class.cpp",
   "cpp",
   true, // Text file
  2138, // Text length
-  gWrapperFileContent_112_libpmFileWrapper
+  gWrapperFileContent_111_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/AC_GALGAS_reference_class.h'
@@ -27504,7 +27504,7 @@ const RegularFileWrapper gWrapperFile_122_libpmFileWrapper (
 
 //--- File 'galgas/ComparisonResult.h'
 
-const char * gWrapperFileContent_110_libpmFileWrapper = 
+const char * gWrapperFileContent_109_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2010, ..., 2025 Pierre Molinaro.\n"
@@ -27531,17 +27531,17 @@ const char * gWrapperFileContent_110_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_110_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_109_libpmFileWrapper (
   "ComparisonResult.h",
   "h",
   true, // Text file
  876, // Text length
-  gWrapperFileContent_110_libpmFileWrapper
+  gWrapperFileContent_109_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/Compiler.cpp'
 
-const char * gWrapperFileContent_111_libpmFileWrapper = 
+const char * gWrapperFileContent_110_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2009, ..., 2015 Pierre Molinaro.\n"
@@ -28274,17 +28274,17 @@ const char * gWrapperFileContent_111_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_111_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_110_libpmFileWrapper (
   "Compiler.cpp",
   "cpp",
   true, // Text file
  28921, // Text length
-  gWrapperFileContent_111_libpmFileWrapper
+  gWrapperFileContent_110_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/Compiler.h'
 
-const char * gWrapperFileContent_109_libpmFileWrapper = 
+const char * gWrapperFileContent_108_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2009, ..., 2016 Pierre Molinaro.\n"
@@ -28494,12 +28494,12 @@ const char * gWrapperFileContent_109_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_109_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_108_libpmFileWrapper (
   "Compiler.h",
   "h",
   true, // Text file
  8969, // Text length
-  gWrapperFileContent_109_libpmFileWrapper
+  gWrapperFileContent_108_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/Enumerator_range.cpp'
@@ -28750,6 +28750,498 @@ const RegularFileWrapper gWrapperFile_125_libpmFileWrapper (
   true, // Text file
  953, // Text length
   gWrapperFileContent_125_libpmFileWrapper
+) ;
+
+//--- File 'galgas/GGS_AnyFilewrapper.cpp'
+
+const char * gWrapperFileContent_113_libpmFileWrapper = 
+  "//--------------------------------------------------------------------------------------------------\n"
+  "//\n"
+  "//  Started february 23th, 2008.\n"
+  "//\n"
+  "//  Copyright (C) 2008, ..., 2026 Pierre Molinaro.\n"
+  "//\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "#include \"all-predefined-types.h\"\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_AnyFilewrapper::GGS_AnyFilewrapper (const DirectoryWrapper & inRootDirectory) :\n"
+  "mRootDirectoryPtr (& inRootDirectory),\n"
+  "mCurrentDirectory (\"/\") {\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_AnyFilewrapper::GGS_AnyFilewrapper (void) :\n"
+  "mRootDirectoryPtr (nullptr),\n"
+  "mCurrentDirectory () {\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_AnyFilewrapper::GGS_AnyFilewrapper (const GGS_AnyFilewrapper & inSource) :\n"
+  "mRootDirectoryPtr (inSource.mRootDirectoryPtr),\n"
+  "mCurrentDirectory (inSource.mCurrentDirectory) {\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_AnyFilewrapper & GGS_AnyFilewrapper::operator = (const GGS_AnyFilewrapper & inSource) {\n"
+  "  mRootDirectoryPtr = inSource.mRootDirectoryPtr ;\n"
+  "  mCurrentDirectory = inSource.mCurrentDirectory ;\n"
+  "  return *this ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "static void internalEnumerateFiles (const DirectoryWrapper & inDirectory,\n"
+  "                                    const String & inWrapperPath,\n"
+  "                                    const bool inEnumerateTextFile,\n"
+  "                                    GGS__5B_string_5D_ & ioList) {\n"
+  "//--- Enumerate regular files\n"
+  "  const RegularFileWrapper * * mFiles = inDirectory.mFiles ;\n"
+  "  while ((* mFiles) != nullptr) {\n"
+  "    String path = inWrapperPath ;\n"
+  "    path.appendString ((* mFiles)->mName) ;\n"
+  "    if ((* mFiles)->mIsTextFile == inEnumerateTextFile) {\n"
+  "      ioList.plusPlusAssignOperation (GGS_string (path) COMMA_HERE) ;\n"
+  "    }\n"
+  "    mFiles += 1 ;\n"
+  "  }\n"
+  "//--- Walk throught directories\n"
+  "  const DirectoryWrapper * * mDirs = inDirectory.mDirectories ;\n"
+  "  while ((* mDirs) != nullptr) {\n"
+  "    String path = inWrapperPath ;\n"
+  "    path.appendString ((* mDirs)->mDirectoryName) ;\n"
+  "    path.appendCString (\"/\") ;\n"
+  "    internalEnumerateFiles (* * mDirs, path, inEnumerateTextFile, ioList) ;\n"
+  "    mDirs += 1 ;\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS__5B_string_5D_ GGS_AnyFilewrapper::getter_allTextFilePaths (LOCATION_ARGS) const {\n"
+  "  GGS__5B_string_5D_ result ;\n"
+  "  if (mRootDirectoryPtr != nullptr) {\n"
+  "    result = GGS__5B_string_5D_::init (THERE) ;\n"
+  "    internalEnumerateFiles (* mRootDirectoryPtr, \"/\", true, result) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS__5B_string_5D_ GGS_AnyFilewrapper::getter_allBinaryFilePaths (LOCATION_ARGS) const {\n"
+  "  GGS__5B_string_5D_ result ;\n"
+  "  if (mRootDirectoryPtr != nullptr) {\n"
+  "    result = GGS__5B_string_5D_::init (THERE) ;\n"
+  "    internalEnumerateFiles (* mRootDirectoryPtr, \"/\", false, result) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "static void internalEnumerateDirectories (const DirectoryWrapper & inDirectory,\n"
+  "                                          const String & inWrapperPath,\n"
+  "                                          GGS__5B_string_5D_ & ioList) {\n"
+  "//--- Enumerate regular files\n"
+  "  ioList.plusPlusAssignOperation (GGS_string (inWrapperPath) COMMA_HERE) ;\n"
+  "//--- Walk throught directories\n"
+  "  const DirectoryWrapper * * mDirs = inDirectory.mDirectories ;\n"
+  "  while ((* mDirs) != nullptr) {\n"
+  "    String path = inWrapperPath ;\n"
+  "    path.appendString ((* mDirs)->mDirectoryName) ;\n"
+  "    path.appendCString (\"/\") ;\n"
+  "    internalEnumerateDirectories (* * mDirs, path, ioList) ;\n"
+  "    mDirs += 1 ;\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS__5B_string_5D_ GGS_AnyFilewrapper::getter_allDirectoryPaths (LOCATION_ARGS) const {\n"
+  "  GGS__5B_string_5D_ result ;\n"
+  "  if (mRootDirectoryPtr != nullptr) {\n"
+  "    result = GGS__5B_string_5D_::init (THERE) ;\n"
+  "    internalEnumerateDirectories (* mRootDirectoryPtr, \"/\", result) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "static void internalEnumerateFilesWithExtension (const DirectoryWrapper & inDirectory,\n"
+  "                                                 const String & inWrapperPath,\n"
+  "                                                 GGS__5B_string_5D_ & ioList,\n"
+  "                                                 const String & inExtension) {\n"
+  "//--- Enumerate regular files\n"
+  "  const RegularFileWrapper * * mFiles = inDirectory.mFiles ;\n"
+  "  while ((* mFiles) != nullptr) {\n"
+  "    String path = inWrapperPath ;\n"
+  "    if (inExtension.compare ((* mFiles)->mExtension) == 0) {\n"
+  "      path.appendString ((* mFiles)->mName) ;\n"
+  "      ioList.plusPlusAssignOperation (GGS_string (path) COMMA_HERE) ;\n"
+  "    }\n"
+  "    mFiles += 1 ;\n"
+  "  }\n"
+  "//--- Walk throught directories\n"
+  "  const DirectoryWrapper * * mDirs = inDirectory.mDirectories ;\n"
+  "  while ((* mDirs) != nullptr) {\n"
+  "    String path = inWrapperPath ;\n"
+  "    path.appendString ((* mDirs)->mDirectoryName) ;\n"
+  "    path.appendCString (\"/\") ;\n"
+  "    internalEnumerateFilesWithExtension (* * mDirs, path, ioList, inExtension) ;\n"
+  "    mDirs += 1 ;\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS__5B_string_5D_ GGS_AnyFilewrapper::getter_allFilePathsWithExtension (const GGS_string & inExtension\n"
+  "                                                                         COMMA_LOCATION_ARGS) const {\n"
+  "  GGS__5B_string_5D_ result ;\n"
+  "  if ((mRootDirectoryPtr != nullptr) && inExtension.isValid ()) {\n"
+  "    result = GGS__5B_string_5D_::init (THERE) ;\n"
+  "    internalEnumerateFilesWithExtension (* mRootDirectoryPtr, \"/\", result, inExtension.stringValue ()) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_string GGS_AnyFilewrapper::getter_currentDirectory (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_string result ;\n"
+  "  if (mRootDirectoryPtr != nullptr) {\n"
+  "    result = GGS_string (mCurrentDirectory) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "static const DirectoryWrapper * findDirectoryInDirectory (const DirectoryWrapper * inDir,\n"
+  "                                                          const String & inSearchedDir) {\n"
+  "  const DirectoryWrapper * result = nullptr ;\n"
+  "  if (inDir != nullptr) {\n"
+  "    int32_t first = 0 ;\n"
+  "    int32_t last = (int32_t) inDir->mDirectoryCount - 1 ;\n"
+  "    bool found = false ;\n"
+  "    while ((first <= last) && ! found) {\n"
+  "      const int32_t mid = (first + last) / 2 ;\n"
+  "      const int32_t c = inSearchedDir.compare (inDir->mDirectories [mid]->mDirectoryName) ;\n"
+  "      if (c > 0) {\n"
+  "        first = mid + 1 ;\n"
+  "      }else if (c < 0) {\n"
+  "        last = mid - 1 ;\n"
+  "      }else{\n"
+  "        found = true ;\n"
+  "        result = inDir->mDirectories [mid] ;\n"
+  "      }\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "static const RegularFileWrapper * findFileInDirectory (const DirectoryWrapper * inDir,\n"
+  "                                                       const String & inSearchedFile) {\n"
+  "  const RegularFileWrapper * result = nullptr ;\n"
+  "  if (inDir != nullptr) {\n"
+  "    int32_t first = 0 ;\n"
+  "    int32_t last = (int32_t) inDir->mFileCount - 1 ;\n"
+  "    bool found = false ;\n"
+  "    while ((first <= last) && ! found) {\n"
+  "      const int32_t mid = (first + last) / 2 ;\n"
+  "      const int32_t c = inSearchedFile.compare (inDir->mFiles [mid]->mName) ;\n"
+  "      if (c > 0) {\n"
+  "        first = mid + 1 ;\n"
+  "      }else if (c < 0) {\n"
+  "        last = mid - 1 ;\n"
+  "      }else{\n"
+  "        found = true ;\n"
+  "        result = inDir->mFiles [mid] ;\n"
+  "      }\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "static const DirectoryWrapper * getDirectory (const String & inDirectory,\n"
+  "                                              const DirectoryWrapper * inRootDirectoryPtr) {\n"
+  "  GenericUniqueArray <String> componentArray ;\n"
+  "  inDirectory.componentsSeparatedByString (\"/\", componentArray) ;\n"
+  "  const DirectoryWrapper * dir = inRootDirectoryPtr ;\n"
+  "  for (int32_t i=1 ; i<componentArray.count () ; i++) {\n"
+  "    dir = findDirectoryInDirectory (dir, componentArray (i COMMA_HERE)) ;\n"
+  "  }\n"
+  "  return dir ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Bool GGS_AnyFilewrapper::getter_directoryExistsAtPath (const GGS_string & inPath,\n"
+  "                                                           Compiler * inCompiler\n"
+  "                                                           COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
+  "  if (isValid () && inPath.isValid ()) {\n"
+  "    const GGS_string dir = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;\n"
+  "    if (dir.isValid ()) {\n"
+  "      result = GGS_Bool (getDirectory (dir.stringValue (), mRootDirectoryPtr)) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Bool GGS_AnyFilewrapper::getter_fileExistsAtPath (const GGS_string & inPath,\n"
+  "                                                      Compiler * inCompiler\n"
+  "                                                      COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
+  "  if (isValid () && inPath.isValid ()) {\n"
+  "    const GGS_string path = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;\n"
+  "    if (path.isValid ()) {\n"
+  "      const String directoryPath = path.stringValue ().deletingLastPathComponent () ;\n"
+  "      const DirectoryWrapper * dir = getDirectory (directoryPath, mRootDirectoryPtr) ;\n"
+  "      const RegularFileWrapper * file = findFileInDirectory (dir, path.stringValue ().lastPathComponent ()) ;\n"
+  "      result = GGS_Bool (file != nullptr) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_string GGS_AnyFilewrapper::getter_textFileContentsAtPath (const GGS_string & inPath,\n"
+  "                                                              Compiler * inCompiler\n"
+  "                                                              COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_string result ;\n"
+  "  if (isValid () && inPath.isValid ()) {\n"
+  "    const GGS_string path = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;\n"
+  "    if (path.isValid ()) {\n"
+  "      const String directoryPath = path.stringValue ().deletingLastPathComponent () ;\n"
+  "      const DirectoryWrapper * dir = getDirectory (directoryPath, mRootDirectoryPtr) ;\n"
+  "      const RegularFileWrapper * file = findFileInDirectory (dir, path.stringValue ().lastPathComponent ()) ;\n"
+  "      if (file == nullptr) {\n"
+  "        String errorMessage ;\n"
+  "        errorMessage.appendCString (\"textFileContentsAtPath: the '\") ;\n"
+  "        errorMessage.appendString (inPath.stringValue ()) ;\n"
+  "        errorMessage.appendCString (\"' path does not exist\") ;\n"
+  "        inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;\n"
+  "      }else if (! file->mIsTextFile) {\n"
+  "        String errorMessage ;\n"
+  "        errorMessage.appendCString (\"textFileContentsAtPath: the '\") ;\n"
+  "        errorMessage.appendString (inPath.stringValue ()) ;\n"
+  "        errorMessage.appendCString (\"' path points on a binary file\") ;\n"
+  "        inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;\n"
+  "      }else{\n"
+  "        result = GGS_string (file->mContents) ;\n"
+  "      }\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Data GGS_AnyFilewrapper::getter_binaryFileContentsAtPath (const GGS_string & inPath,\n"
+  "                                                              Compiler * inCompiler\n"
+  "                                                              COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_Data result ;\n"
+  "  if (isValid () && inPath.isValid ()) {\n"
+  "    const GGS_string path = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;\n"
+  "    if (path.isValid ()) {\n"
+  "      const String directoryPath = path.stringValue ().deletingLastPathComponent () ;\n"
+  "      const DirectoryWrapper * dir = getDirectory (directoryPath, mRootDirectoryPtr) ;\n"
+  "      const RegularFileWrapper * file = findFileInDirectory (dir, path.stringValue ().lastPathComponent ()) ;\n"
+  "      if (file == nullptr) {\n"
+  "        String errorMessage = \"binaryFileContentsAtPath: the '\" ;\n"
+  "        errorMessage.appendString (inPath.stringValue ()) ;\n"
+  "        errorMessage.appendCString (\"' path does not exist\") ;\n"
+  "        inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;\n"
+  "      }else{\n"
+  "        const uint8_t * sourcePtr = (const uint8_t *) file->mContents ;\n"
+  "        const uint32_t sourceLength = file->mFileLength ;\n"
+  "        U8Data data ;\n"
+  "        data.appendDataFromPointer (sourcePtr, (int32_t) sourceLength) ;\n"
+  "        result = GGS_Data (data) ;\n"
+  "      }\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_AnyFilewrapper::setter_setCurrentDirectory (const GGS_string inNewDirectory,\n"
+  "                                                     Compiler * inCompiler\n"
+  "                                                     COMMA_LOCATION_ARGS) {\n"
+  "  if ((mRootDirectoryPtr != nullptr) && inNewDirectory.isValid ()) {\n"
+  "    GGS_string absolutePath = getter_absolutePathForPath (inNewDirectory, inCompiler COMMA_THERE) ;\n"
+  "    if (absolutePath.isValid ()) {\n"
+  "      const String absolutePathString = absolutePath.stringValue () ;\n"
+  "      if (getDirectory (absolutePath.stringValue (), mRootDirectoryPtr) != nullptr) {\n"
+  "        mCurrentDirectory = absolutePath.stringValue () ;\n"
+  "      }else{\n"
+  "        String errorMessage = \"setCurrentDirectory: the '\" ;\n"
+  "        errorMessage.appendString (inNewDirectory.stringValue ()) ;\n"
+  "        errorMessage.appendCString (\"' path does not exist\") ;\n"
+  "        inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;\n"
+  "      }\n"
+  "    }\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_string GGS_AnyFilewrapper::getter_absolutePathForPath (const GGS_string & inPath,\n"
+  "                                                           Compiler * inCompiler\n"
+  "                                                           COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_string result ;\n"
+  "  if (isValid () && inPath.isValid ()) {\n"
+  "    const String path = inPath.stringValue () ;\n"
+  "  //--- Build absolute path\n"
+  "    String absolutePath = path ;\n"
+  "    if ((path.length () == 0) || (path.charAtIndex (0 COMMA_HERE).u32 () != '/')) {\n"
+  "      absolutePath = mCurrentDirectory ;\n"
+  "      absolutePath.appendString (path) ;\n"
+  "    }\n"
+  "  //--- Normalize path\n"
+  "    GenericUniqueArray <String> componentArray ;\n"
+  "    absolutePath.componentsSeparatedByString (\"/\", componentArray) ;\n"
+  "  //--- Remove empty components (but the first one)\n"
+  "    int32_t componentIndex = 1 ;\n"
+  "    while (componentIndex < componentArray.count ()) {\n"
+  "      if (componentArray (componentIndex COMMA_HERE).length () == 0) {\n"
+  "        componentArray.removeObjectAtIndex (componentIndex COMMA_HERE) ;\n"
+  "      }else{\n"
+  "        componentIndex += 1 ;\n"
+  "      }\n"
+  "    }\n"
+  "  //--- Remove '.' components\n"
+  "    componentIndex = 0 ;\n"
+  "    while (componentIndex < componentArray.count ()) {\n"
+  "      if (componentArray (componentIndex COMMA_HERE) == \".\") {\n"
+  "        componentArray.removeObjectAtIndex (componentIndex COMMA_HERE) ;\n"
+  "      }else{\n"
+  "        componentIndex += 1 ;\n"
+  "      }\n"
+  "    }\n"
+  "  //--- Remove '..' components\n"
+  "    componentIndex = 1 ;\n"
+  "    bool validPath = true ;\n"
+  "    while ((componentIndex < componentArray.count ()) && validPath) {\n"
+  "      validPath = (componentIndex > 1) || (componentArray (1 COMMA_HERE) != \"..\") ;\n"
+  "      if (validPath && (componentArray (componentIndex COMMA_HERE) == \"..\")) {\n"
+  "        componentArray.removeObjectAtIndex (componentIndex COMMA_HERE) ;\n"
+  "        componentIndex -= 1 ;\n"
+  "        componentArray.removeObjectAtIndex (componentIndex COMMA_HERE) ;\n"
+  "      }else{\n"
+  "        componentIndex += 1 ;\n"
+  "      }\n"
+  "    }\n"
+  "  //--- Error \?\n"
+  "    if (! validPath) {\n"
+  "      String errorMessage = \"absolutePathForPath: the '\" ;\n"
+  "      errorMessage.appendString (path) ;\n"
+  "      errorMessage.appendCString (\"' path is mal-formed\") ;\n"
+  "      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;\n"
+  "    }else{ //--- Recompose path\n"
+  "      result = GGS_string (String::componentsJoinedByString (componentArray, \"/\")) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS__5B_string_5D_ GGS_AnyFilewrapper::getter_directoriesAtPath (const GGS_string & inPath,\n"
+  "                                                                 Compiler * inCompiler\n"
+  "                                                                 COMMA_LOCATION_ARGS) const {\n"
+  "  GGS__5B_string_5D_ result ;\n"
+  "  if ((mRootDirectoryPtr != nullptr) && inPath.isValid ()) {\n"
+  "    const GGS_string path = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;\n"
+  "    if (path.isValid ()) {\n"
+  "      const DirectoryWrapper * dir = getDirectory (path.stringValue (), mRootDirectoryPtr) ;\n"
+  "      if (nullptr != dir) {\n"
+  "        result = GGS__5B_string_5D_::init (THERE) ;\n"
+  "        const DirectoryWrapper * * dirs = dir->mDirectories ;\n"
+  "        while ((*dirs) != nullptr) {\n"
+  "          result.plusPlusAssignOperation (GGS_string ((*dirs)->mDirectoryName) COMMA_HERE) ;\n"
+  "          dirs += 1 ;\n"
+  "        }\n"
+  "      }\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS__5B_string_5D_ GGS_AnyFilewrapper::getter_textFilesAtPath (const GGS_string & inPath,\n"
+  "                                                               Compiler * inCompiler\n"
+  "                                                               COMMA_LOCATION_ARGS) const {\n"
+  "  GGS__5B_string_5D_ result ;\n"
+  "  if ((mRootDirectoryPtr != nullptr) && inPath.isValid ()) {\n"
+  "    const GGS_string path = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;\n"
+  "    if (path.isValid ()) {\n"
+  "      const DirectoryWrapper * dir = getDirectory (path.stringValue (), mRootDirectoryPtr) ;\n"
+  "      if (nullptr != dir) {\n"
+  "        result = GGS__5B_string_5D_::init (THERE) ;\n"
+  "        const RegularFileWrapper * * files = dir->mFiles ;\n"
+  "        while ((*files) != nullptr) {\n"
+  "          if ((*files)->mIsTextFile) {\n"
+  "            result.plusPlusAssignOperation (GGS_string ((*files)->mName) COMMA_HERE) ;\n"
+  "          }\n"
+  "          files += 1 ;\n"
+  "        }\n"
+  "      }\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS__5B_string_5D_ GGS_AnyFilewrapper::getter_binaryFilesAtPath (const GGS_string & inPath,\n"
+  "                                                                 Compiler * inCompiler\n"
+  "                                                                 COMMA_LOCATION_ARGS) const {\n"
+  "  GGS__5B_string_5D_ result ;\n"
+  "  if ((mRootDirectoryPtr != nullptr) && inPath.isValid ()) {\n"
+  "    const GGS_string path = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;\n"
+  "    if (path.isValid ()) {\n"
+  "      const DirectoryWrapper * dir = getDirectory (path.stringValue (), mRootDirectoryPtr) ;\n"
+  "      if (nullptr != dir) {\n"
+  "        result = GGS__5B_string_5D_::init (THERE) ;\n"
+  "        const RegularFileWrapper * * files = dir->mFiles ;\n"
+  "        while ((*files) != nullptr) {\n"
+  "          if (! (*files)->mIsTextFile) {\n"
+  "            result.plusPlusAssignOperation (GGS_string ((*files)->mName) COMMA_HERE) ;\n"
+  "          }\n"
+  "          files += 1 ;\n"
+  "        }\n"
+  "      }\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+   ;
+
+const RegularFileWrapper gWrapperFile_113_libpmFileWrapper (
+  "GGS_AnyFilewrapper.cpp",
+  "cpp",
+  true, // Text file
+ 20039, // Text length
+  gWrapperFileContent_113_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/GGS_BigInt.cpp'
@@ -29585,7 +30077,7 @@ const RegularFileWrapper gWrapperFile_99_libpmFileWrapper (
 
 //--- File 'galgas/GGS_Bool.cpp'
 
-const char * gWrapperFileContent_105_libpmFileWrapper = 
+const char * gWrapperFileContent_104_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2009, ..., 2024 Pierre Molinaro.\n"
@@ -29790,12 +30282,12 @@ const char * gWrapperFileContent_105_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_105_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_104_libpmFileWrapper (
   "GGS_Bool.cpp",
   "cpp",
   true, // Text file
  7188, // Text length
-  gWrapperFileContent_105_libpmFileWrapper
+  gWrapperFileContent_104_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/GGS_Char.cpp'
@@ -30122,7 +30614,7 @@ const RegularFileWrapper gWrapperFile_138_libpmFileWrapper (
 
 //--- File 'galgas/GGS_Location.cpp'
 
-const char * gWrapperFileContent_113_libpmFileWrapper = 
+const char * gWrapperFileContent_112_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 1996, ..., 2023 Pierre Molinaro.\n"
@@ -30519,17 +31011,17 @@ const char * gWrapperFileContent_113_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_113_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_112_libpmFileWrapper (
   "GGS_Location.cpp",
   "cpp",
   true, // Text file
  15948, // Text length
-  gWrapperFileContent_113_libpmFileWrapper
+  gWrapperFileContent_112_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/GGS_StringSet.cpp'
 
-const char * gWrapperFileContent_108_libpmFileWrapper = 
+const char * gWrapperFileContent_107_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2005, ..., 2025 Pierre Molinaro.\n"
@@ -31315,12 +31807,12 @@ const char * gWrapperFileContent_108_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_108_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_107_libpmFileWrapper (
   "GGS_StringSet.cpp",
   "cpp",
   true, // Text file
  29554, // Text length
-  gWrapperFileContent_108_libpmFileWrapper
+  gWrapperFileContent_107_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/GGS_application.cpp'
@@ -33658,498 +34150,6 @@ const RegularFileWrapper gWrapperFile_126_libpmFileWrapper (
   true, // Text file
  15567, // Text length
   gWrapperFileContent_126_libpmFileWrapper
-) ;
-
-//--- File 'galgas/GGS_filewrapper.cpp'
-
-const char * gWrapperFileContent_103_libpmFileWrapper = 
-  "//--------------------------------------------------------------------------------------------------\n"
-  "//\n"
-  "//  Started february 23th, 2008.\n"
-  "//\n"
-  "//  Copyright (C) 2008, ..., 2026 Pierre Molinaro.\n"
-  "//\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "#include \"all-predefined-types.h\"\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_filewrapper::GGS_filewrapper (const DirectoryWrapper & inRootDirectory) :\n"
-  "mRootDirectoryPtr (& inRootDirectory),\n"
-  "mCurrentDirectory (\"/\") {\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_filewrapper::GGS_filewrapper (void) :\n"
-  "mRootDirectoryPtr (nullptr),\n"
-  "mCurrentDirectory () {\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_filewrapper::GGS_filewrapper (const GGS_filewrapper & inSource) :\n"
-  "mRootDirectoryPtr (inSource.mRootDirectoryPtr),\n"
-  "mCurrentDirectory (inSource.mCurrentDirectory) {\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_filewrapper & GGS_filewrapper::operator = (const GGS_filewrapper & inSource) {\n"
-  "  mRootDirectoryPtr = inSource.mRootDirectoryPtr ;\n"
-  "  mCurrentDirectory = inSource.mCurrentDirectory ;\n"
-  "  return *this ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "static void internalEnumerateFiles (const DirectoryWrapper & inDirectory,\n"
-  "                                    const String & inWrapperPath,\n"
-  "                                    const bool inEnumerateTextFile,\n"
-  "                                    GGS__5B_string_5D_ & ioList) {\n"
-  "//--- Enumerate regular files\n"
-  "  const RegularFileWrapper * * mFiles = inDirectory.mFiles ;\n"
-  "  while ((* mFiles) != nullptr) {\n"
-  "    String path = inWrapperPath ;\n"
-  "    path.appendString ((* mFiles)->mName) ;\n"
-  "    if ((* mFiles)->mIsTextFile == inEnumerateTextFile) {\n"
-  "      ioList.plusPlusAssignOperation (GGS_string (path) COMMA_HERE) ;\n"
-  "    }\n"
-  "    mFiles += 1 ;\n"
-  "  }\n"
-  "//--- Walk throught directories\n"
-  "  const DirectoryWrapper * * mDirs = inDirectory.mDirectories ;\n"
-  "  while ((* mDirs) != nullptr) {\n"
-  "    String path = inWrapperPath ;\n"
-  "    path.appendString ((* mDirs)->mDirectoryName) ;\n"
-  "    path.appendCString (\"/\") ;\n"
-  "    internalEnumerateFiles (* * mDirs, path, inEnumerateTextFile, ioList) ;\n"
-  "    mDirs += 1 ;\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS__5B_string_5D_ GGS_filewrapper::getter_allTextFilePaths (LOCATION_ARGS) const {\n"
-  "  GGS__5B_string_5D_ result ;\n"
-  "  if (mRootDirectoryPtr != nullptr) {\n"
-  "    result = GGS__5B_string_5D_::init (THERE) ;\n"
-  "    internalEnumerateFiles (* mRootDirectoryPtr, \"/\", true, result) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS__5B_string_5D_ GGS_filewrapper::getter_allBinaryFilePaths (LOCATION_ARGS) const {\n"
-  "  GGS__5B_string_5D_ result ;\n"
-  "  if (mRootDirectoryPtr != nullptr) {\n"
-  "    result = GGS__5B_string_5D_::init (THERE) ;\n"
-  "    internalEnumerateFiles (* mRootDirectoryPtr, \"/\", false, result) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "static void internalEnumerateDirectories (const DirectoryWrapper & inDirectory,\n"
-  "                                          const String & inWrapperPath,\n"
-  "                                          GGS__5B_string_5D_ & ioList) {\n"
-  "//--- Enumerate regular files\n"
-  "  ioList.plusPlusAssignOperation (GGS_string (inWrapperPath) COMMA_HERE) ;\n"
-  "//--- Walk throught directories\n"
-  "  const DirectoryWrapper * * mDirs = inDirectory.mDirectories ;\n"
-  "  while ((* mDirs) != nullptr) {\n"
-  "    String path = inWrapperPath ;\n"
-  "    path.appendString ((* mDirs)->mDirectoryName) ;\n"
-  "    path.appendCString (\"/\") ;\n"
-  "    internalEnumerateDirectories (* * mDirs, path, ioList) ;\n"
-  "    mDirs += 1 ;\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS__5B_string_5D_ GGS_filewrapper::getter_allDirectoryPaths (LOCATION_ARGS) const {\n"
-  "  GGS__5B_string_5D_ result ;\n"
-  "  if (mRootDirectoryPtr != nullptr) {\n"
-  "    result = GGS__5B_string_5D_::init (THERE) ;\n"
-  "    internalEnumerateDirectories (* mRootDirectoryPtr, \"/\", result) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "static void internalEnumerateFilesWithExtension (const DirectoryWrapper & inDirectory,\n"
-  "                                                 const String & inWrapperPath,\n"
-  "                                                 GGS__5B_string_5D_ & ioList,\n"
-  "                                                 const String & inExtension) {\n"
-  "//--- Enumerate regular files\n"
-  "  const RegularFileWrapper * * mFiles = inDirectory.mFiles ;\n"
-  "  while ((* mFiles) != nullptr) {\n"
-  "    String path = inWrapperPath ;\n"
-  "    if (inExtension.compare ((* mFiles)->mExtension) == 0) {\n"
-  "      path.appendString ((* mFiles)->mName) ;\n"
-  "      ioList.plusPlusAssignOperation (GGS_string (path) COMMA_HERE) ;\n"
-  "    }\n"
-  "    mFiles += 1 ;\n"
-  "  }\n"
-  "//--- Walk throught directories\n"
-  "  const DirectoryWrapper * * mDirs = inDirectory.mDirectories ;\n"
-  "  while ((* mDirs) != nullptr) {\n"
-  "    String path = inWrapperPath ;\n"
-  "    path.appendString ((* mDirs)->mDirectoryName) ;\n"
-  "    path.appendCString (\"/\") ;\n"
-  "    internalEnumerateFilesWithExtension (* * mDirs, path, ioList, inExtension) ;\n"
-  "    mDirs += 1 ;\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS__5B_string_5D_ GGS_filewrapper::getter_allFilePathsWithExtension (const GGS_string & inExtension\n"
-  "                                                                      COMMA_LOCATION_ARGS) const {\n"
-  "  GGS__5B_string_5D_ result ;\n"
-  "  if ((mRootDirectoryPtr != nullptr) && inExtension.isValid ()) {\n"
-  "    result = GGS__5B_string_5D_::init (THERE) ;\n"
-  "    internalEnumerateFilesWithExtension (* mRootDirectoryPtr, \"/\", result, inExtension.stringValue ()) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_filewrapper::getter_currentDirectory (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (mRootDirectoryPtr != nullptr) {\n"
-  "    result = GGS_string (mCurrentDirectory) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "static const DirectoryWrapper * findDirectoryInDirectory (const DirectoryWrapper * inDir,\n"
-  "                                                           const String & inSearchedDir) {\n"
-  "  const DirectoryWrapper * result = nullptr ;\n"
-  "  if (inDir != nullptr) {\n"
-  "    int32_t first = 0 ;\n"
-  "    int32_t last = (int32_t) inDir->mDirectoryCount - 1 ;\n"
-  "    bool found = false ;\n"
-  "    while ((first <= last) && ! found) {\n"
-  "      const int32_t mid = (first + last) / 2 ;\n"
-  "      const int32_t c = inSearchedDir.compare (inDir->mDirectories [mid]->mDirectoryName) ;\n"
-  "      if (c > 0) {\n"
-  "        first = mid + 1 ;\n"
-  "      }else if (c < 0) {\n"
-  "        last = mid - 1 ;\n"
-  "      }else{\n"
-  "        found = true ;\n"
-  "        result = inDir->mDirectories [mid] ;\n"
-  "      }\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "static const RegularFileWrapper * findFileInDirectory (const DirectoryWrapper * inDir,\n"
-  "                                                       const String & inSearchedFile) {\n"
-  "  const RegularFileWrapper * result = nullptr ;\n"
-  "  if (inDir != nullptr) {\n"
-  "    int32_t first = 0 ;\n"
-  "    int32_t last = (int32_t) inDir->mFileCount - 1 ;\n"
-  "    bool found = false ;\n"
-  "    while ((first <= last) && ! found) {\n"
-  "      const int32_t mid = (first + last) / 2 ;\n"
-  "      const int32_t c = inSearchedFile.compare (inDir->mFiles [mid]->mName) ;\n"
-  "      if (c > 0) {\n"
-  "        first = mid + 1 ;\n"
-  "      }else if (c < 0) {\n"
-  "        last = mid - 1 ;\n"
-  "      }else{\n"
-  "        found = true ;\n"
-  "        result = inDir->mFiles [mid] ;\n"
-  "      }\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "static const DirectoryWrapper * getDirectory (const String & inDirectory,\n"
-  "                                               const DirectoryWrapper * inRootDirectoryPtr) {\n"
-  "  GenericUniqueArray <String> componentArray ;\n"
-  "  inDirectory.componentsSeparatedByString (\"/\", componentArray) ;\n"
-  "  const DirectoryWrapper * dir = inRootDirectoryPtr ;\n"
-  "  for (int32_t i=1 ; i<componentArray.count () ; i++) {\n"
-  "    dir = findDirectoryInDirectory (dir, componentArray (i COMMA_HERE)) ;\n"
-  "  }\n"
-  "  return dir ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_Bool GGS_filewrapper::getter_directoryExistsAtPath (const GGS_string & inPath,\n"
-  "                                                        Compiler * inCompiler\n"
-  "                                                        COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_Bool result ;\n"
-  "  if (isValid () && inPath.isValid ()) {\n"
-  "    const GGS_string dir = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;\n"
-  "    if (dir.isValid ()) {\n"
-  "      result = GGS_Bool (getDirectory (dir.stringValue (), mRootDirectoryPtr)) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_Bool GGS_filewrapper::getter_fileExistsAtPath (const GGS_string & inPath,\n"
-  "                                                   Compiler * inCompiler\n"
-  "                                                   COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_Bool result ;\n"
-  "  if (isValid () && inPath.isValid ()) {\n"
-  "    const GGS_string path = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;\n"
-  "    if (path.isValid ()) {\n"
-  "      const String directoryPath = path.stringValue ().deletingLastPathComponent () ;\n"
-  "      const DirectoryWrapper * dir = getDirectory (directoryPath, mRootDirectoryPtr) ;\n"
-  "      const RegularFileWrapper * file = findFileInDirectory (dir, path.stringValue ().lastPathComponent ()) ;\n"
-  "      result = GGS_Bool (file != nullptr) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_filewrapper::getter_textFileContentsAtPath (const GGS_string & inPath,\n"
-  "                                                           Compiler * inCompiler\n"
-  "                                                           COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (isValid () && inPath.isValid ()) {\n"
-  "    const GGS_string path = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;\n"
-  "    if (path.isValid ()) {\n"
-  "      const String directoryPath = path.stringValue ().deletingLastPathComponent () ;\n"
-  "      const DirectoryWrapper * dir = getDirectory (directoryPath, mRootDirectoryPtr) ;\n"
-  "      const RegularFileWrapper * file = findFileInDirectory (dir, path.stringValue ().lastPathComponent ()) ;\n"
-  "      if (file == nullptr) {\n"
-  "        String errorMessage ;\n"
-  "        errorMessage.appendCString (\"textFileContentsAtPath: the '\") ;\n"
-  "        errorMessage.appendString (inPath.stringValue ()) ;\n"
-  "        errorMessage.appendCString (\"' path does not exist\") ;\n"
-  "        inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;\n"
-  "      }else if (! file->mIsTextFile) {\n"
-  "        String errorMessage ;\n"
-  "        errorMessage.appendCString (\"textFileContentsAtPath: the '\") ;\n"
-  "        errorMessage.appendString (inPath.stringValue ()) ;\n"
-  "        errorMessage.appendCString (\"' path points on a binary file\") ;\n"
-  "        inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;\n"
-  "      }else{\n"
-  "        result = GGS_string (file->mContents) ;\n"
-  "      }\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_Data GGS_filewrapper::getter_binaryFileContentsAtPath (const GGS_string & inPath,\n"
-  "                                                           Compiler * inCompiler\n"
-  "                                                           COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_Data result ;\n"
-  "  if (isValid () && inPath.isValid ()) {\n"
-  "    const GGS_string path = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;\n"
-  "    if (path.isValid ()) {\n"
-  "      const String directoryPath = path.stringValue ().deletingLastPathComponent () ;\n"
-  "      const DirectoryWrapper * dir = getDirectory (directoryPath, mRootDirectoryPtr) ;\n"
-  "      const RegularFileWrapper * file = findFileInDirectory (dir, path.stringValue ().lastPathComponent ()) ;\n"
-  "      if (file == nullptr) {\n"
-  "        String errorMessage = \"binaryFileContentsAtPath: the '\" ;\n"
-  "        errorMessage.appendString (inPath.stringValue ()) ;\n"
-  "        errorMessage.appendCString (\"' path does not exist\") ;\n"
-  "        inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;\n"
-  "      }else{\n"
-  "        const uint8_t * sourcePtr = (const uint8_t *) file->mContents ;\n"
-  "        const uint32_t sourceLength = file->mFileLength ;\n"
-  "        U8Data data ;\n"
-  "        data.appendDataFromPointer (sourcePtr, (int32_t) sourceLength) ;\n"
-  "        result = GGS_Data (data) ;\n"
-  "      }\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_filewrapper::setter_setCurrentDirectory (const GGS_string inNewDirectory,\n"
-  "                                                  Compiler * inCompiler\n"
-  "                                                  COMMA_LOCATION_ARGS) {\n"
-  "  if ((mRootDirectoryPtr != nullptr) && inNewDirectory.isValid ()) {\n"
-  "    GGS_string absolutePath = getter_absolutePathForPath (inNewDirectory, inCompiler COMMA_THERE) ;\n"
-  "    if (absolutePath.isValid ()) {\n"
-  "      const String absolutePathString = absolutePath.stringValue () ;\n"
-  "      if (getDirectory (absolutePath.stringValue (), mRootDirectoryPtr) != nullptr) {\n"
-  "        mCurrentDirectory = absolutePath.stringValue () ;\n"
-  "      }else{\n"
-  "        String errorMessage = \"setCurrentDirectory: the '\" ;\n"
-  "        errorMessage.appendString (inNewDirectory.stringValue ()) ;\n"
-  "        errorMessage.appendCString (\"' path does not exist\") ;\n"
-  "        inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;\n"
-  "      }\n"
-  "    }\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_filewrapper::getter_absolutePathForPath (const GGS_string & inPath,\n"
-  "                                                        Compiler * inCompiler\n"
-  "                                                        COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (isValid () && inPath.isValid ()) {\n"
-  "    const String path = inPath.stringValue () ;\n"
-  "  //--- Build absolute path\n"
-  "    String absolutePath = path ;\n"
-  "    if ((path.length () == 0) || (path.charAtIndex (0 COMMA_HERE).u32 () != '/')) {\n"
-  "      absolutePath = mCurrentDirectory ;\n"
-  "      absolutePath.appendString (path) ;\n"
-  "    }\n"
-  "  //--- Normalize path\n"
-  "    GenericUniqueArray <String> componentArray ;\n"
-  "    absolutePath.componentsSeparatedByString (\"/\", componentArray) ;\n"
-  "  //--- Remove empty components (but the first one)\n"
-  "    int32_t componentIndex = 1 ;\n"
-  "    while (componentIndex < componentArray.count ()) {\n"
-  "      if (componentArray (componentIndex COMMA_HERE).length () == 0) {\n"
-  "        componentArray.removeObjectAtIndex (componentIndex COMMA_HERE) ;\n"
-  "      }else{\n"
-  "        componentIndex += 1 ;\n"
-  "      }\n"
-  "    }\n"
-  "  //--- Remove '.' components\n"
-  "    componentIndex = 0 ;\n"
-  "    while (componentIndex < componentArray.count ()) {\n"
-  "      if (componentArray (componentIndex COMMA_HERE) == \".\") {\n"
-  "        componentArray.removeObjectAtIndex (componentIndex COMMA_HERE) ;\n"
-  "      }else{\n"
-  "        componentIndex += 1 ;\n"
-  "      }\n"
-  "    }\n"
-  "  //--- Remove '..' components\n"
-  "    componentIndex = 1 ;\n"
-  "    bool validPath = true ;\n"
-  "    while ((componentIndex < componentArray.count ()) && validPath) {\n"
-  "      validPath = (componentIndex > 1) || (componentArray (1 COMMA_HERE) != \"..\") ;\n"
-  "      if (validPath && (componentArray (componentIndex COMMA_HERE) == \"..\")) {\n"
-  "        componentArray.removeObjectAtIndex (componentIndex COMMA_HERE) ;\n"
-  "        componentIndex -= 1 ;\n"
-  "        componentArray.removeObjectAtIndex (componentIndex COMMA_HERE) ;\n"
-  "      }else{\n"
-  "        componentIndex += 1 ;\n"
-  "      }\n"
-  "    }\n"
-  "  //--- Error \?\n"
-  "    if (! validPath) {\n"
-  "      String errorMessage = \"absolutePathForPath: the '\" ;\n"
-  "      errorMessage.appendString (path) ;\n"
-  "      errorMessage.appendCString (\"' path is mal-formed\") ;\n"
-  "      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;\n"
-  "    }else{ //--- Recompose path\n"
-  "      result = GGS_string (String::componentsJoinedByString (componentArray, \"/\")) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS__5B_string_5D_ GGS_filewrapper::getter_directoriesAtPath (const GGS_string & inPath,\n"
-  "                                                              Compiler * inCompiler\n"
-  "                                                              COMMA_LOCATION_ARGS) const {\n"
-  "  GGS__5B_string_5D_ result ;\n"
-  "  if ((mRootDirectoryPtr != nullptr) && inPath.isValid ()) {\n"
-  "    const GGS_string path = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;\n"
-  "    if (path.isValid ()) {\n"
-  "      const DirectoryWrapper * dir = getDirectory (path.stringValue (), mRootDirectoryPtr) ;\n"
-  "      if (nullptr != dir) {\n"
-  "        result = GGS__5B_string_5D_::init (THERE) ;\n"
-  "        const DirectoryWrapper * * dirs = dir->mDirectories ;\n"
-  "        while ((*dirs) != nullptr) {\n"
-  "          result.plusPlusAssignOperation (GGS_string ((*dirs)->mDirectoryName) COMMA_HERE) ;\n"
-  "          dirs += 1 ;\n"
-  "        }\n"
-  "      }\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS__5B_string_5D_ GGS_filewrapper::getter_textFilesAtPath (const GGS_string & inPath,\n"
-  "                                                            Compiler * inCompiler\n"
-  "                                                            COMMA_LOCATION_ARGS) const {\n"
-  "  GGS__5B_string_5D_ result ;\n"
-  "  if ((mRootDirectoryPtr != nullptr) && inPath.isValid ()) {\n"
-  "    const GGS_string path = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;\n"
-  "    if (path.isValid ()) {\n"
-  "      const DirectoryWrapper * dir = getDirectory (path.stringValue (), mRootDirectoryPtr) ;\n"
-  "      if (nullptr != dir) {\n"
-  "        result = GGS__5B_string_5D_::init (THERE) ;\n"
-  "        const RegularFileWrapper * * files = dir->mFiles ;\n"
-  "        while ((*files) != nullptr) {\n"
-  "          if ((*files)->mIsTextFile) {\n"
-  "            result.plusPlusAssignOperation (GGS_string ((*files)->mName) COMMA_HERE) ;\n"
-  "          }\n"
-  "          files += 1 ;\n"
-  "        }\n"
-  "      }\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS__5B_string_5D_ GGS_filewrapper::getter_binaryFilesAtPath (const GGS_string & inPath,\n"
-  "                                                              Compiler * inCompiler\n"
-  "                                                              COMMA_LOCATION_ARGS) const {\n"
-  "  GGS__5B_string_5D_ result ;\n"
-  "  if ((mRootDirectoryPtr != nullptr) && inPath.isValid ()) {\n"
-  "    const GGS_string path = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;\n"
-  "    if (path.isValid ()) {\n"
-  "      const DirectoryWrapper * dir = getDirectory (path.stringValue (), mRootDirectoryPtr) ;\n"
-  "      if (nullptr != dir) {\n"
-  "        result = GGS__5B_string_5D_::init (THERE) ;\n"
-  "        const RegularFileWrapper * * files = dir->mFiles ;\n"
-  "        while ((*files) != nullptr) {\n"
-  "          if (! (*files)->mIsTextFile) {\n"
-  "            result.plusPlusAssignOperation (GGS_string ((*files)->mName) COMMA_HERE) ;\n"
-  "          }\n"
-  "          files += 1 ;\n"
-  "        }\n"
-  "      }\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-   ;
-
-const RegularFileWrapper gWrapperFile_103_libpmFileWrapper (
-  "GGS_filewrapper.cpp",
-  "cpp",
-  true, // Text file
- 19912, // Text length
-  gWrapperFileContent_103_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/GGS_s32.cpp'
@@ -37908,7 +37908,7 @@ const RegularFileWrapper gWrapperFile_123_libpmFileWrapper (
 
 //--- File 'galgas/GGS_u16.cpp'
 
-const char * gWrapperFileContent_107_libpmFileWrapper = 
+const char * gWrapperFileContent_106_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2026, ..., 2026 Pierre Molinaro.\n"
@@ -38491,12 +38491,12 @@ const char * gWrapperFileContent_107_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_107_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_106_libpmFileWrapper (
   "GGS_u16.cpp",
   "cpp",
   true, // Text file
  19927, // Text length
-  gWrapperFileContent_107_libpmFileWrapper
+  gWrapperFileContent_106_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/GGS_u32.cpp'
@@ -42398,7 +42398,7 @@ const RegularFileWrapper gWrapperFile_100_libpmFileWrapper (
 
 //--- File 'galgas/Lexique-parsing.cpp'
 
-const char * gWrapperFileContent_104_libpmFileWrapper = 
+const char * gWrapperFileContent_103_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 1996, ..., 2024 Pierre Molinaro.\n"
@@ -43335,12 +43335,12 @@ const char * gWrapperFileContent_104_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_104_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_103_libpmFileWrapper (
   "Lexique-parsing.cpp",
   "cpp",
   true, // Text file
  45930, // Text length
-  gWrapperFileContent_104_libpmFileWrapper
+  gWrapperFileContent_103_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/Lexique.cpp'
@@ -45738,7 +45738,7 @@ const RegularFileWrapper gWrapperFile_133_libpmFileWrapper (
 
 //--- File 'galgas/ProductionNameDescriptor.h'
 
-const char * gWrapperFileContent_106_libpmFileWrapper = 
+const char * gWrapperFileContent_105_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 1996, ..., 2023 Pierre Molinaro.\n"
@@ -45766,12 +45766,12 @@ const char * gWrapperFileContent_106_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_106_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_105_libpmFileWrapper (
   "ProductionNameDescriptor.h",
   "h",
   true, // Text file
  957, // Text length
-  gWrapperFileContent_106_libpmFileWrapper
+  gWrapperFileContent_105_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/SharedGenericPtrWithValueSemantics.h'
@@ -48554,34 +48554,34 @@ const DirectoryWrapper gWrapperDirectory_10_libpmFileWrapper (
 //--- All files of 'galgas' directory
 
 static const RegularFileWrapper * gWrapperAllFiles_libpmFileWrapper_9 [59] = {
-  & gWrapperFile_112_libpmFileWrapper,
+  & gWrapperFile_111_libpmFileWrapper,
   & gWrapperFile_98_libpmFileWrapper,
   & gWrapperFile_132_libpmFileWrapper,
   & gWrapperFile_128_libpmFileWrapper,
   & gWrapperFile_122_libpmFileWrapper,
-  & gWrapperFile_110_libpmFileWrapper,
-  & gWrapperFile_111_libpmFileWrapper,
   & gWrapperFile_109_libpmFileWrapper,
+  & gWrapperFile_110_libpmFileWrapper,
+  & gWrapperFile_108_libpmFileWrapper,
   & gWrapperFile_116_libpmFileWrapper,
   & gWrapperFile_145_libpmFileWrapper,
   & gWrapperFile_149_libpmFileWrapper,
   & gWrapperFile_125_libpmFileWrapper,
-  & gWrapperFile_99_libpmFileWrapper,
-  & gWrapperFile_105_libpmFileWrapper,
-  & gWrapperFile_138_libpmFileWrapper,
   & gWrapperFile_113_libpmFileWrapper,
-  & gWrapperFile_108_libpmFileWrapper,
+  & gWrapperFile_99_libpmFileWrapper,
+  & gWrapperFile_104_libpmFileWrapper,
+  & gWrapperFile_138_libpmFileWrapper,
+  & gWrapperFile_112_libpmFileWrapper,
+  & gWrapperFile_107_libpmFileWrapper,
   & gWrapperFile_137_libpmFileWrapper,
   & gWrapperFile_121_libpmFileWrapper,
   & gWrapperFile_130_libpmFileWrapper,
   & gWrapperFile_126_libpmFileWrapper,
-  & gWrapperFile_103_libpmFileWrapper,
   & gWrapperFile_155_libpmFileWrapper,
   & gWrapperFile_120_libpmFileWrapper,
   & gWrapperFile_148_libpmFileWrapper,
   & gWrapperFile_119_libpmFileWrapper,
   & gWrapperFile_123_libpmFileWrapper,
-  & gWrapperFile_107_libpmFileWrapper,
+  & gWrapperFile_106_libpmFileWrapper,
   & gWrapperFile_142_libpmFileWrapper,
   & gWrapperFile_115_libpmFileWrapper,
   & gWrapperFile_140_libpmFileWrapper,
@@ -48593,14 +48593,14 @@ static const RegularFileWrapper * gWrapperAllFiles_libpmFileWrapper_9 [59] = {
   & gWrapperFile_151_libpmFileWrapper,
   & gWrapperFile_127_libpmFileWrapper,
   & gWrapperFile_100_libpmFileWrapper,
-  & gWrapperFile_104_libpmFileWrapper,
+  & gWrapperFile_103_libpmFileWrapper,
   & gWrapperFile_141_libpmFileWrapper,
   & gWrapperFile_114_libpmFileWrapper,
   & gWrapperFile_153_libpmFileWrapper,
   & gWrapperFile_139_libpmFileWrapper,
   & gWrapperFile_101_libpmFileWrapper,
   & gWrapperFile_133_libpmFileWrapper,
-  & gWrapperFile_106_libpmFileWrapper,
+  & gWrapperFile_105_libpmFileWrapper,
   & gWrapperFile_144_libpmFileWrapper,
   & gWrapperFile_131_libpmFileWrapper,
   & gWrapperFile_124_libpmFileWrapper,
@@ -213762,6 +213762,6 @@ const DirectoryWrapper gWrapperDirectory_0_libpmFileWrapper (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_filewrapper GGS_libpmFileWrapper::class_func_contents (UNUSED_LOCATION_ARGS) {
-  return GGS_filewrapper (gWrapperDirectory_0_libpmFileWrapper) ;
+GGS_AnyFilewrapper GGS_libpmFileWrapper::class_func_contents (UNUSED_LOCATION_ARGS) {
+  return GGS_AnyFilewrapper (gWrapperDirectory_0_libpmFileWrapper) ;
 }

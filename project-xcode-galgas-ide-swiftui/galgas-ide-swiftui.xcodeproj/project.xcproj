@@ -765,7 +765,7 @@
                 "galgas4-debug/compile-sources",
               ],
             }, {
-              "path": "GGS_filewrapper.cpp",
+              "path": "GGS_AnyFilewrapper.cpp",
               "target-membership": [
                 "galgas4/compile-sources",
                 "galgas4-debug/compile-sources",
