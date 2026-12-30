@@ -3,23 +3,23 @@
 
 //--- END OF USER ZONE 1
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @nonTerminalInstructionForGrammarAnalysis class
+// Phase 2: pointer class for @SelectInstructionForGrammarAnalysis class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_nonTerminalInstructionForGrammarAnalysis : public cPtr_abstractSyntaxInstructionForGrammarAnalysis {
+class cPtr_SelectInstructionForGrammarAnalysis : public cPtr_AbstractSyntaxInstructionForGrammarAnalysis {
 
 //--------------------------------- Initializers
-  public: void nonTerminalInstructionForGrammarAnalysis_init_21__21__21_ (const class GGS_Location & inOperand0,
-                                                                          const class GGS_LocatedString & inOperand1,
-                                                                          const class GGS_U_33__32_ & inOperand2,
-                                                                          Compiler * inCompiler) ;
+  public: void SelectInstructionForGrammarAnalysis_init_21__21__21_ (const class GGS_Location & inOperand0,
+                                                                     const class GGS__5B__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D__5D_ & inOperand1,
+                                                                     const class GGS_U_33__32_ & inOperand2,
+                                                                     Compiler * inCompiler) ;
 
 
 //--- Extension func isLinear
   public: virtual class GGS_Bool getter_isLinear (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc tikzNodeForSyntaxInstruction
-  public: virtual void method_tikzNodeForSyntaxInstruction (class GGS__5B_row_5D_ & arg_ioRowList,
+  public: virtual void method_tikzNodeForSyntaxInstruction (class GGS__5B_Row_5D_ & arg_ioRowList,
            const class GGS_U_33__32_ arg_inRow,
            class GGS_U_33__32_ & arg_ioColumn,
            class GGS_String & arg_ioCurrentNode,
@@ -50,25 +50,25 @@ class cPtr_nonTerminalInstructionForGrammarAnalysis : public cPtr_abstractSyntax
 
 //--- END OF USER ZONE 2
 //--- Properties
-  public: GGS_LocatedString mProperty_mNonterminalSymbolName ;
-  public: GGS_U_33__32_ mProperty_mNonterminalSymbolIndex ;
+  public: GGS__5B__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D__5D_ mProperty_mSelectBranchList ;
+  public: GGS_U_33__32_ mProperty_mAddedNonTerminalSymbolIndex ;
 
 
 //--- Default constructor
-  public: cPtr_nonTerminalInstructionForGrammarAnalysis (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_SelectInstructionForGrammarAnalysis (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_nonTerminalInstructionForGrammarAnalysis (const GGS_Location & in_mStartLocation,
-                                                         const GGS_LocatedString & in_mNonterminalSymbolName,
-                                                         const GGS_U_33__32_ & in_mNonterminalSymbolIndex,
-                                                         Compiler * inCompiler
-                                                         COMMA_LOCATION_ARGS) ;
+  public: cPtr_SelectInstructionForGrammarAnalysis (const GGS_Location & in_mStartLocation,
+                                                    const GGS__5B__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D__5D_ & in_mSelectBranchList,
+                                                    const GGS_U_33__32_ & in_mAddedNonTerminalSymbolIndex,
+                                                    Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@nonTerminalInstructionForGrammarAnalysis" ; }
+  public: virtual const char * internalDescription (void) const override { return "@SelectInstructionForGrammarAnalysis" ; }
 
 
 

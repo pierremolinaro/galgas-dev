@@ -71,7 +71,7 @@ computeUsefulSymbols (const PureBNFproductionsList & inPureBNFproductions,
 
 static bool displayUnusefulSymbols (Compiler * inCompiler,
                                     const GGS_Location & inErrorLocation,
-                                    const GGS_unusedNonTerminalSymbolMapForGrammarAnalysis & inUnusedNonTerminalSymbolsForGrammar,
+                                    const GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis & inUnusedNonTerminalSymbolsForGrammar,
                                     const BinaryDecisionDiagramRelation & inUsefulSymbolsRelation,
                                     HTMLString & ioHTMLFileContents,
                                     const GrammarVocabulary & inVocabulary,
@@ -94,7 +94,7 @@ static bool displayUnusefulSymbols (Compiler * inCompiler,
   BinaryDecisionDiagramRelation uselessSymbolsForWarning = uselessSymbols ;
 
 //--------------------- Compute array of used symbols declared as unused by user
-  UpEnumerator_unusedNonTerminalSymbolMapForGrammarAnalysis currentNT (inUnusedNonTerminalSymbolsForGrammar) ;
+  UpEnumerator_UnusedNonTerminalSymbolMapForGrammarAnalysis currentNT (inUnusedNonTerminalSymbolsForGrammar) ;
   GenericUniqueArray <String> usedSymbolDeclaredAsUnusedArray ;
   while (currentNT.hasCurrentObject ()) {
     const uint32_t nt = currentNT.current_mNonTerminalIndex (HERE).u32 () + (uint32_t) inVocabulary.getTerminalSymbolsCount () ;
@@ -186,7 +186,7 @@ static bool displayUnusefulSymbols (Compiler * inCompiler,
 
 void useful_symbols_computations (Compiler * inCompiler,
                                   const GGS_Location & inErrorLocation,
-                                  const GGS_unusedNonTerminalSymbolMapForGrammarAnalysis & inUnusedNonTerminalSymbolsForGrammar,
+                                  const GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis & inUnusedNonTerminalSymbolsForGrammar,
                                   const PureBNFproductionsList & inPureBNFproductions,
                                   const BinaryDecisionDiagramRelationSingleType & inVocabularyBDDType,
                                   const GrammarVocabulary & inVocabulary,

@@ -6,13 +6,13 @@ class GrammarVocabulary ;
 
 //--- END OF USER ZONE 1
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @abstractSyntaxInstructionForGrammarAnalysis class
+// Phase 2: pointer class for @AbstractSyntaxInstructionForGrammarAnalysis class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_abstractSyntaxInstructionForGrammarAnalysis : public AbstractStrongPtrClass {
+class cPtr_AbstractSyntaxInstructionForGrammarAnalysis : public AbstractStrongPtrClass {
 
 //--------------------------------- Initializers
-  public: void abstractSyntaxInstructionForGrammarAnalysis_init_21_ (const class GGS_Location & inOperand0,
+  public: void AbstractSyntaxInstructionForGrammarAnalysis_init_21_ (const class GGS_Location & inOperand0,
                                                                      Compiler * inCompiler) ;
 
 
@@ -20,7 +20,7 @@ class cPtr_abstractSyntaxInstructionForGrammarAnalysis : public AbstractStrongPt
   public: virtual class GGS_Bool getter_isLinear (Compiler * COMMA_LOCATION_ARGS) const = 0 ;
 
 //--- Extension proc tikzNodeForSyntaxInstruction
-  public: virtual void method_tikzNodeForSyntaxInstruction (class GGS__5B_row_5D_ & arg_ioRowList,
+  public: virtual void method_tikzNodeForSyntaxInstruction (class GGS__5B_Row_5D_ & arg_ioRowList,
            const class GGS_U_33__32_ arg_inRow,
            class GGS_U_33__32_ & arg_ioColumn,
            class GGS_String & arg_ioCurrentNode,
@@ -54,10 +54,10 @@ class cPtr_abstractSyntaxInstructionForGrammarAnalysis : public AbstractStrongPt
 
 
 //--- Default constructor
-  public: cPtr_abstractSyntaxInstructionForGrammarAnalysis (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_AbstractSyntaxInstructionForGrammarAnalysis (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_abstractSyntaxInstructionForGrammarAnalysis (const GGS_Location & in_mStartLocation,
+  public: cPtr_AbstractSyntaxInstructionForGrammarAnalysis (const GGS_Location & in_mStartLocation,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) ;
 

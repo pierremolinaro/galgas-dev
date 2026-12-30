@@ -31,7 +31,7 @@ class PureBNFproductionsList ;
 class GrammarVocabulary ;
 class HTMLString ;
 class Compiler ;
-class GGS_unusedNonTerminalSymbolMapForGrammarAnalysis ;
+class GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis ;
 class BinaryDecisionDiagramRelationSingleType ;
 class BinaryDecisionDiagramRelation ;
 
@@ -39,7 +39,7 @@ class BinaryDecisionDiagramRelation ;
 
 void useful_symbols_computations (Compiler * inCompiler,
                                   const GGS_Location & inErrorLocation,
-                                  const GGS_unusedNonTerminalSymbolMapForGrammarAnalysis & inUnusedNonTerminalSymbolsForGrammar,
+                                  const GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis & inUnusedNonTerminalSymbolsForGrammar,
                                   const PureBNFproductionsList & inPureBNFproductions,
                                   const BinaryDecisionDiagramRelationSingleType & inVocabularyBDDType,
                                   const GrammarVocabulary & inVocabulary,

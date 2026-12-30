@@ -28,11 +28,11 @@
 //--------------------------------------------------------------------------------------------------
 
 class HTMLString ;
-class GGS__5B_syntaxComponentForGrammarAnalysis_5D_ ;
+class GGS__5B_SyntaxComponentForGrammarAnalysis_5D_ ;
 
 //--------------------------------------------------------------------------------------------------
 
 void printOriginalGrammar (HTMLString & inHTMLfile,
-                           const GGS__5B_syntaxComponentForGrammarAnalysis_5D_ & inSyntaxComponentsList) ;
+                           const GGS__5B_SyntaxComponentForGrammarAnalysis_5D_ & inSyntaxComponentsList) ;
 
 //--------------------------------------------------------------------------------------------------

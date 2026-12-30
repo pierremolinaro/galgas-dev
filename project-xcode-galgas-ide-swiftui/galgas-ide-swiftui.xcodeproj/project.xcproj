@@ -18,11 +18,11 @@
       "children": [
         { "path": "galgas_cli_options.h" },
         { "path": "grammarCompilation.h" },
-        { "path": "separateHeaderFor_abstractSyntaxInstructionForGrammarAnalysis.h" },
-        { "path": "separateHeaderFor_nonTerminalInstructionForGrammarAnalysis.h" },
-        { "path": "separateHeaderFor_repeatInstructionForGrammarAnalysis.h" },
-        { "path": "separateHeaderFor_selectInstructionForGrammarAnalysis.h" },
-        { "path": "separateHeaderFor_terminalInstructionForGrammarAnalysis.h" },
+        { "path": "separateHeaderFor_AbstractSyntaxInstructionForGrammarAnalysis.h" },
+        { "path": "separateHeaderFor_NonTerminalInstructionForGrammarAnalysis.h" },
+        { "path": "separateHeaderFor_RepeatInstructionForGrammarAnalysis.h" },
+        { "path": "separateHeaderFor_SelectInstructionForGrammarAnalysis.h" },
+        { "path": "separateHeaderFor_TerminalInstructionForGrammarAnalysis.h" },
       ],
     }, {
       "kind": "group",

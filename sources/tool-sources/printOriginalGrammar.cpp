@@ -35,11 +35,11 @@
 //--------------------------------------------------------------------------------------------------
 
 static void
-printInstructionsListForGrammar (const GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ & inInstructionsList,
+printInstructionsListForGrammar (const GGS__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_ & inInstructionsList,
                                  HTMLString & inHTMLfile) {
-  UpEnumerator__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ currentInstruction (inInstructionsList) ;
+  UpEnumerator__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_ currentInstruction (inInstructionsList) ;
   while (currentInstruction.hasCurrentObject ()) {
-    cPtr_abstractSyntaxInstructionForGrammarAnalysis * instruction = (cPtr_abstractSyntaxInstructionForGrammarAnalysis *) currentInstruction.current (HERE).ptr () ;
+    cPtr_AbstractSyntaxInstructionForGrammarAnalysis * instruction = (cPtr_AbstractSyntaxInstructionForGrammarAnalysis *) currentInstruction.current (HERE).ptr () ;
     if (instruction == nullptr) {
       printf ("nullptr in '%s', line %d\n", __FILE__, __LINE__) ;
       exit (1) ;
@@ -52,12 +52,12 @@ printInstructionsListForGrammar (const GGS__5B_abstractSyntaxInstructionForGramm
 
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_repeatInstructionForGrammarAnalysis::printInstructionForGrammar (HTMLString & inHTMLfile) const {
+void cPtr_RepeatInstructionForGrammarAnalysis::printInstructionForGrammar (HTMLString & inHTMLfile) const {
   inHTMLfile.addRawData ("<span class=\"galgas_structure\">") ;
   inHTMLfile.addRawData ("<span class=\"galgas_keyword\">") ;
   inHTMLfile.appendCString ("repeat ") ;
   inHTMLfile.addRawData ("</span>") ;
-  UpEnumerator__5B__5B_abstractSyntaxInstructionForGrammarAnalysis_5D__5D_ currentBranch (mProperty_mRepeatBranchList) ;
+  UpEnumerator__5B__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D__5D_ currentBranch (mProperty_mRepeatBranchList) ;
   bool first = true ;
   while (currentBranch.hasCurrentObject ()) {
     if (first) {
@@ -79,13 +79,13 @@ void cPtr_repeatInstructionForGrammarAnalysis::printInstructionForGrammar (HTMLS
 
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_selectInstructionForGrammarAnalysis::
+void cPtr_SelectInstructionForGrammarAnalysis::
 printInstructionForGrammar (HTMLString & inHTMLfile) const {
   inHTMLfile.addRawData ("<span class=\"galgas_structure\">") ;
   inHTMLfile.addRawData ("<span class=\"galgas_keyword\">") ;
   inHTMLfile.appendCString ("select ") ;
   inHTMLfile.addRawData ("</span>") ;
-  UpEnumerator__5B__5B_abstractSyntaxInstructionForGrammarAnalysis_5D__5D_ currentBranch (mProperty_mSelectBranchList) ;
+  UpEnumerator__5B__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D__5D_ currentBranch (mProperty_mSelectBranchList) ;
   bool first = true ;
   while (currentBranch.hasCurrentObject ()) {
     if (first) {
@@ -107,7 +107,7 @@ printInstructionForGrammar (HTMLString & inHTMLfile) const {
 
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_nonTerminalInstructionForGrammarAnalysis::
+void cPtr_NonTerminalInstructionForGrammarAnalysis::
 printInstructionForGrammar (HTMLString & inHTMLfile) const {
   inHTMLfile.addRawData ("<span class=\"galgas_nonterminal\">") ;
   inHTMLfile.appendCString ("<") ;
@@ -118,7 +118,7 @@ printInstructionForGrammar (HTMLString & inHTMLfile) const {
 
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_terminalInstructionForGrammarAnalysis::
+void cPtr_TerminalInstructionForGrammarAnalysis::
 printInstructionForGrammar (HTMLString & inHTMLfile) const {
   inHTMLfile.addRawData ("<span class=\"galgas_terminal\">") ;
   inHTMLfile.appendCString ("$") ;
@@ -130,10 +130,10 @@ printInstructionForGrammar (HTMLString & inHTMLfile) const {
 //--------------------------------------------------------------------------------------------------
 
 void printOriginalGrammar (HTMLString & inHTMLfile,
-                           const GGS__5B_syntaxComponentForGrammarAnalysis_5D_ & inSyntaxComponentsList) {
+                           const GGS__5B_SyntaxComponentForGrammarAnalysis_5D_ & inSyntaxComponentsList) {
 //--- Print message
   int32_t productionsCount = 0 ;
-  UpEnumerator__5B_syntaxComponentForGrammarAnalysis_5D_ currentSyntaxComponent (inSyntaxComponentsList) ;
+  UpEnumerator__5B_SyntaxComponentForGrammarAnalysis_5D_ currentSyntaxComponent (inSyntaxComponentsList) ;
   while (currentSyntaxComponent.hasCurrentObject ()) {
     productionsCount += currentSyntaxComponent.current (HERE).mProperty_mProductionRulesList.count () ;
     currentSyntaxComponent.gotoNextObject () ;
@@ -154,7 +154,7 @@ void printOriginalGrammar (HTMLString & inHTMLfile,
     inHTMLfile.appendString (currentSyntaxComponent.current (HERE).mProperty_mSyntaxComponentName.mProperty_string.stringValue ()) ;
     inHTMLfile.appendCString ("' component") ;
     inHTMLfile.addRawData ("</td></tr>") ;
-    UpEnumerator__5B_productionRuleForGrammarAnalysis_5D_ currentRule (currentSyntaxComponent.current (HERE).mProperty_mProductionRulesList) ;
+    UpEnumerator__5B_ProductionRuleForGrammarAnalysis_5D_ currentRule (currentSyntaxComponent.current (HERE).mProperty_mProductionRulesList) ;
     while (currentRule.hasCurrentObject ()) {
       inHTMLfile.addRawData ("<tr class=\"result_line\"><td class=\"result_line\">") ;
     //--- Print rule

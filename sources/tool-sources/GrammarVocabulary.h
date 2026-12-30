@@ -32,8 +32,8 @@
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_terminalSymbolsMapForGrammarAnalysis ;
-class GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis ;
+class GGS_TerminalSymbolsMapForGrammarAnalysis ;
+class GGS_NonTerminalSymbolSortedArrayForGrammarAnalysis ;
 
 //--------------------------------------------------------------------------------------------------
 //
@@ -55,8 +55,8 @@ class GrammarVocabulary final {
   public: ~ GrammarVocabulary (void) ;
 
 //--- Build vocabulary from original grammar
-  public: void buildVocabulary (const GGS_terminalSymbolsMapForGrammarAnalysis & inTerminalSymbolMap,
-                                const GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis & inNonTerminalSymbolSortedListForGrammarAnalysis,
+  public: void buildVocabulary (const GGS_TerminalSymbolsMapForGrammarAnalysis & inTerminalSymbolMap,
+                                const GGS_NonTerminalSymbolSortedArrayForGrammarAnalysis & inNonTerminalSymbolSortedListForGrammarAnalysis,
                                 const uint32_t inOriginalGrammarStartSymbol) ;
 
 //--- Add a new non terminal symbol

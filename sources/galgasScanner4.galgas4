@@ -525,7 +525,7 @@ lexique galgasScanner4 {
   rule list galgasDelimitorsList
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-  //   TYPE NAME
+  //!   TYPE NAME
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   case $@type$ !tokenString style typeNameStyle #errorMessage "a type name (@...)"
@@ -540,8 +540,8 @@ lexique galgasScanner4 {
       while 'a'->'z' | 'A'->'Z' | '-' | '_' | '0'->'9' :
       end
     case 'a'->'z' :
-    //  enterCharacterIntoString (!?tokenString !toUpper (!*))
-      enterCharacterIntoString (!?tokenString !*)
+      enterCharacterIntoString (!?tokenString !toUpper (!*))
+  //    enterCharacterIntoString (!?tokenString !*)
       repeat
       while 'a'->'z' | 'A'->'Z' | '-' | '_' | '0'->'9' :
         enterCharacterIntoString (!?tokenString !*)

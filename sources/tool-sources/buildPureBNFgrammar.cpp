@@ -45,8 +45,8 @@
 //                                             int32_t & ioCount) {
 //  UpEnumerator_productionRuleForGrammarAnalysis currentInstruction (inList) ;
 //  while (currentInstruction.hasCurrentObject ()) {
-//    cPtr_abstractSyntaxInstructionForGrammarAnalysis * p = (cPtr_abstractSyntaxInstructionForGrammarAnalysis *) currentInstruction.current (HERE).ptr () ;
-//    macroValidSharedObject (p, cPtr_abstractSyntaxInstructionForGrammarAnalysis) ;
+//    cPtr_AbstractSyntaxInstructionForGrammarAnalysis * p = (cPtr_AbstractSyntaxInstructionForGrammarAnalysis *) currentInstruction.current (HERE).ptr () ;
+//    macroValidSharedObject (p, cPtr_AbstractSyntaxInstructionForGrammarAnalysis) ;
 //    if (p == nullptr) {
 //      printf ("NULL pointer in '%s', line %d\n", __FILE__, __LINE__) ;
 //      exit (1) ;
@@ -59,14 +59,14 @@
 
 //--------------------------------------------------------------------------------------------------
 
-static void fixNewNonterminalSymbolsForList (const GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ & inList,
+static void fixNewNonterminalSymbolsForList (const GGS__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_ & inList,
                                              GrammarVocabulary & ioVocabulary,
                                              const String & inSyntaxComponentName,
                                              int32_t & ioCount) {
-  UpEnumerator__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ currentInstruction (inList) ;
+  UpEnumerator__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_ currentInstruction (inList) ;
   while (currentInstruction.hasCurrentObject ()) {
-    cPtr_abstractSyntaxInstructionForGrammarAnalysis * p = (cPtr_abstractSyntaxInstructionForGrammarAnalysis *) currentInstruction.current (HERE).ptr () ;
-    macroValidSharedObject (p, cPtr_abstractSyntaxInstructionForGrammarAnalysis) ;
+    cPtr_AbstractSyntaxInstructionForGrammarAnalysis * p = (cPtr_AbstractSyntaxInstructionForGrammarAnalysis *) currentInstruction.current (HERE).ptr () ;
+    macroValidSharedObject (p, cPtr_AbstractSyntaxInstructionForGrammarAnalysis) ;
     if (p == nullptr) {
       printf ("NULL pointer in '%s', line %d\n", __FILE__, __LINE__) ;
       exit (1) ;
@@ -79,7 +79,7 @@ static void fixNewNonterminalSymbolsForList (const GGS__5B_abstractSyntaxInstruc
 
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_repeatInstructionForGrammarAnalysis::fixNewNonterminalSymbols (GrammarVocabulary & ioVocabulary,
+void cPtr_RepeatInstructionForGrammarAnalysis::fixNewNonterminalSymbols (GrammarVocabulary & ioVocabulary,
                                                                          const String & inSyntaxComponentName,
                                                                          int32_t & ioCount) const {
   ioVocabulary.addNonTerminalSymbol ("select_",
@@ -88,7 +88,7 @@ void cPtr_repeatInstructionForGrammarAnalysis::fixNewNonterminalSymbols (Grammar
                                      true) ;
   ioCount += 1 ;
 
-  UpEnumerator__5B__5B_abstractSyntaxInstructionForGrammarAnalysis_5D__5D_ currentBranch (mProperty_mRepeatBranchList) ;
+  UpEnumerator__5B__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D__5D_ currentBranch (mProperty_mRepeatBranchList) ;
   while (currentBranch.hasCurrentObject ()) {
     fixNewNonterminalSymbolsForList (currentBranch.current (HERE),
                                      ioVocabulary,
@@ -100,7 +100,7 @@ void cPtr_repeatInstructionForGrammarAnalysis::fixNewNonterminalSymbols (Grammar
 
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_selectInstructionForGrammarAnalysis::fixNewNonterminalSymbols (GrammarVocabulary & ioVocabulary,
+void cPtr_SelectInstructionForGrammarAnalysis::fixNewNonterminalSymbols (GrammarVocabulary & ioVocabulary,
                                                                          const String & inSyntaxComponentName,
                                                                          int32_t & ioCount) const {
   ioVocabulary.addNonTerminalSymbol ("select_",
@@ -109,7 +109,7 @@ void cPtr_selectInstructionForGrammarAnalysis::fixNewNonterminalSymbols (Grammar
                                      true) ;
   ioCount += 1 ;
 
-  UpEnumerator__5B__5B_abstractSyntaxInstructionForGrammarAnalysis_5D__5D_ currentBranch (mProperty_mSelectBranchList) ;
+  UpEnumerator__5B__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D__5D_ currentBranch (mProperty_mSelectBranchList) ;
   while (currentBranch.hasCurrentObject ()) {
     fixNewNonterminalSymbolsForList (currentBranch.current (HERE),
                                      ioVocabulary,
@@ -121,7 +121,7 @@ void cPtr_selectInstructionForGrammarAnalysis::fixNewNonterminalSymbols (Grammar
 
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_nonTerminalInstructionForGrammarAnalysis::
+void cPtr_NonTerminalInstructionForGrammarAnalysis::
 fixNewNonterminalSymbols (GrammarVocabulary & /* ioVocabulary */,
                           const String & /* inSyntaxComponentName */,
                           int32_t & /* ioCount */) const {
@@ -129,7 +129,7 @@ fixNewNonterminalSymbols (GrammarVocabulary & /* ioVocabulary */,
 
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_terminalInstructionForGrammarAnalysis::
+void cPtr_TerminalInstructionForGrammarAnalysis::
 fixNewNonterminalSymbols (GrammarVocabulary & /* ioVocabulary */,
                           const String & /* inSyntaxComponentName */,
                           int32_t & /* ioCount */) const {
@@ -143,7 +143,7 @@ fixNewNonterminalSymbols (GrammarVocabulary & /* ioVocabulary */,
 
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_terminalInstructionForGrammarAnalysis::
+void cPtr_TerminalInstructionForGrammarAnalysis::
 buildRightDerivation (const int32_t /* inTerminalSymbolsCount */,
                       const int32_t /* inOriginalGrammarSymbolCount */,
                       GenericUniqueArray <int32_t> & ioInstructionsList) const {
@@ -152,7 +152,7 @@ buildRightDerivation (const int32_t /* inTerminalSymbolsCount */,
 
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_nonTerminalInstructionForGrammarAnalysis::
+void cPtr_NonTerminalInstructionForGrammarAnalysis::
 buildRightDerivation (const int32_t inTerminalSymbolsCount,
                       const int32_t /* inOriginalGrammarSymbolCount */,
                       GenericUniqueArray <int32_t> & ioInstructionsList) const {
@@ -162,7 +162,7 @@ buildRightDerivation (const int32_t inTerminalSymbolsCount,
 
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_selectInstructionForGrammarAnalysis::
+void cPtr_SelectInstructionForGrammarAnalysis::
 buildRightDerivation (const int32_t /* inTerminalSymbolsCount */,
                       const int32_t inOriginalGrammarSymbolCount,
                       GenericUniqueArray <int32_t> & ioInstructionsList) const {
@@ -172,15 +172,15 @@ buildRightDerivation (const int32_t /* inTerminalSymbolsCount */,
 
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_repeatInstructionForGrammarAnalysis::
+void cPtr_RepeatInstructionForGrammarAnalysis::
 buildRightDerivation (const int32_t inTerminalSymbolsCount,
                       const int32_t inOriginalGrammarSymbolCount,
                       GenericUniqueArray <int32_t> & ioInstructionsList) const {
-  UpEnumerator__5B__5B_abstractSyntaxInstructionForGrammarAnalysis_5D__5D_ firstBranch (mProperty_mRepeatBranchList) ;
-  UpEnumerator__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ instruction (firstBranch.current (HERE)) ;
+  UpEnumerator__5B__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D__5D_ firstBranch (mProperty_mRepeatBranchList) ;
+  UpEnumerator__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_ instruction (firstBranch.current (HERE)) ;
   while (instruction.hasCurrentObject ()) {
-    cPtr_abstractSyntaxInstructionForGrammarAnalysis * p = (cPtr_abstractSyntaxInstructionForGrammarAnalysis *) instruction.current (HERE).ptr () ;
-    macroValidSharedObject (p, cPtr_abstractSyntaxInstructionForGrammarAnalysis) ;
+    cPtr_AbstractSyntaxInstructionForGrammarAnalysis * p = (cPtr_AbstractSyntaxInstructionForGrammarAnalysis *) instruction.current (HERE).ptr () ;
+    macroValidSharedObject (p, cPtr_AbstractSyntaxInstructionForGrammarAnalysis) ;
     if (p == nullptr) {
       printf ("NULL pointer in '%s', line %d\n", __FILE__, __LINE__) ;
       exit (1) ;
@@ -201,7 +201,7 @@ buildRightDerivation (const int32_t inTerminalSymbolsCount,
 
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_selectInstructionForGrammarAnalysis::
+void cPtr_SelectInstructionForGrammarAnalysis::
 buildSelectAndRepeatProductions (const int32_t inTerminalSymbolsCount,
                                  const int32_t inOriginalGrammarSymbolCount,
                                  const String & inSyntaxComponentName,
@@ -214,13 +214,13 @@ buildSelectAndRepeatProductions (const int32_t inTerminalSymbolsCount,
 //          <W> = Z, ...
 //     la production analysee devient : A ; <W> ; B
 
- UpEnumerator__5B__5B_abstractSyntaxInstructionForGrammarAnalysis_5D__5D_ currentBranch (mProperty_mSelectBranchList) ;
+ UpEnumerator__5B__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D__5D_ currentBranch (mProperty_mSelectBranchList) ;
   while (currentBranch.hasCurrentObject ()) {
     GenericUniqueArray <int32_t> derivation ;
-    UpEnumerator__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ instruction (currentBranch.current (HERE)) ;
+    UpEnumerator__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_ instruction (currentBranch.current (HERE)) ;
     while (instruction.hasCurrentObject ()) {
-      cPtr_abstractSyntaxInstructionForGrammarAnalysis * p = (cPtr_abstractSyntaxInstructionForGrammarAnalysis *) instruction.current (HERE).ptr () ;
-      macroValidSharedObject (p, cPtr_abstractSyntaxInstructionForGrammarAnalysis) ;
+      cPtr_AbstractSyntaxInstructionForGrammarAnalysis * p = (cPtr_AbstractSyntaxInstructionForGrammarAnalysis *) instruction.current (HERE).ptr () ;
+      macroValidSharedObject (p, cPtr_AbstractSyntaxInstructionForGrammarAnalysis) ;
       if (p == nullptr) {
         printf ("NULL pointer in '%s', line %d\n", __FILE__, __LINE__) ;
         exit (1) ;
@@ -242,10 +242,10 @@ buildSelectAndRepeatProductions (const int32_t inTerminalSymbolsCount,
 //--- Construire les productions issues des instructions choix et repeter
   currentBranch.rewind () ;
   while (currentBranch.hasCurrentObject ()) {
-    UpEnumerator__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ instruction (currentBranch.current (HERE)) ;
+    UpEnumerator__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_ instruction (currentBranch.current (HERE)) ;
     while (instruction.hasCurrentObject ()) {
-      cPtr_abstractSyntaxInstructionForGrammarAnalysis * p = (cPtr_abstractSyntaxInstructionForGrammarAnalysis *) instruction.current (HERE).ptr () ;
-      macroValidSharedObject (p, cPtr_abstractSyntaxInstructionForGrammarAnalysis) ;
+      cPtr_AbstractSyntaxInstructionForGrammarAnalysis * p = (cPtr_AbstractSyntaxInstructionForGrammarAnalysis *) instruction.current (HERE).ptr () ;
+      macroValidSharedObject (p, cPtr_AbstractSyntaxInstructionForGrammarAnalysis) ;
       if (p == nullptr) {
         printf ("NULL pointer in '%s', line %d\n", __FILE__, __LINE__) ;
         exit (1) ;
@@ -263,7 +263,7 @@ buildSelectAndRepeatProductions (const int32_t inTerminalSymbolsCount,
 
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_repeatInstructionForGrammarAnalysis::
+void cPtr_RepeatInstructionForGrammarAnalysis::
 buildSelectAndRepeatProductions (const int32_t inTerminalSymbolsCount,
                                  const int32_t inOriginalGrammarSymbolCount,
                                  const String & inSyntaxComponentName,
@@ -291,15 +291,15 @@ buildSelectAndRepeatProductions (const int32_t inTerminalSymbolsCount,
   }
 
 //--- Insert a new production for every 'while' branch
-  UpEnumerator__5B__5B_abstractSyntaxInstructionForGrammarAnalysis_5D__5D_ currentBranch (mProperty_mRepeatBranchList) ;
+  UpEnumerator__5B__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D__5D_ currentBranch (mProperty_mRepeatBranchList) ;
   currentBranch.gotoNextObject () ;
   while (currentBranch.hasCurrentObject ()) {
     GenericUniqueArray <int32_t> derivation ;
   //--- insert branch instructions
-    UpEnumerator__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ instruction (currentBranch.current (HERE)) ;
+    UpEnumerator__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_ instruction (currentBranch.current (HERE)) ;
     while (instruction.hasCurrentObject ()) {
-      const cPtr_abstractSyntaxInstructionForGrammarAnalysis * p = (const cPtr_abstractSyntaxInstructionForGrammarAnalysis *) (instruction.current (HERE).ptr ()) ;
-      macroValidSharedObject (p, cPtr_abstractSyntaxInstructionForGrammarAnalysis) ;
+      const cPtr_AbstractSyntaxInstructionForGrammarAnalysis * p = (const cPtr_AbstractSyntaxInstructionForGrammarAnalysis *) (instruction.current (HERE).ptr ()) ;
+      macroValidSharedObject (p, cPtr_AbstractSyntaxInstructionForGrammarAnalysis) ;
       if (p == nullptr) {
         printf ("NULL pointer in '%s', line %d\n", __FILE__, __LINE__) ;
         exit (1) ;
@@ -309,11 +309,11 @@ buildSelectAndRepeatProductions (const int32_t inTerminalSymbolsCount,
       instruction.gotoNextObject () ;
     }
   //--- insert sequence from X
-    UpEnumerator__5B__5B_abstractSyntaxInstructionForGrammarAnalysis_5D__5D_ firstBranch (mProperty_mRepeatBranchList) ;
-    UpEnumerator__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ firstBranchInstruction (firstBranch.current (HERE)) ;
+    UpEnumerator__5B__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D__5D_ firstBranch (mProperty_mRepeatBranchList) ;
+    UpEnumerator__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_ firstBranchInstruction (firstBranch.current (HERE)) ;
     while (firstBranchInstruction.hasCurrentObject ()) {
-      cPtr_abstractSyntaxInstructionForGrammarAnalysis * p = (cPtr_abstractSyntaxInstructionForGrammarAnalysis *) firstBranchInstruction.current (HERE).ptr () ;
-      macroValidSharedObject (p, cPtr_abstractSyntaxInstructionForGrammarAnalysis) ;
+      cPtr_AbstractSyntaxInstructionForGrammarAnalysis * p = (cPtr_AbstractSyntaxInstructionForGrammarAnalysis *) firstBranchInstruction.current (HERE).ptr () ;
+      macroValidSharedObject (p, cPtr_AbstractSyntaxInstructionForGrammarAnalysis) ;
       if (p == nullptr) {
         printf ("NULL pointer in '%s', line %d\n", __FILE__, __LINE__) ;
         exit (1) ;
@@ -338,10 +338,10 @@ buildSelectAndRepeatProductions (const int32_t inTerminalSymbolsCount,
 //--- Construire les productions issues des instructions choix et repeter
   currentBranch.rewind () ;
   while (currentBranch.hasCurrentObject ()) {
-    UpEnumerator__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ instruction (currentBranch.current (HERE)) ;
+    UpEnumerator__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_ instruction (currentBranch.current (HERE)) ;
     while (instruction.hasCurrentObject ()) {
-      cPtr_abstractSyntaxInstructionForGrammarAnalysis * p = (cPtr_abstractSyntaxInstructionForGrammarAnalysis *) instruction.current (HERE).ptr () ;
-      macroValidSharedObject (p, cPtr_abstractSyntaxInstructionForGrammarAnalysis) ;
+      cPtr_AbstractSyntaxInstructionForGrammarAnalysis * p = (cPtr_AbstractSyntaxInstructionForGrammarAnalysis *) instruction.current (HERE).ptr () ;
+      macroValidSharedObject (p, cPtr_AbstractSyntaxInstructionForGrammarAnalysis) ;
       if (p == nullptr) {
         printf ("NULL pointer in '%s', line %d\n", __FILE__, __LINE__) ;
         exit (1) ;
@@ -359,7 +359,7 @@ buildSelectAndRepeatProductions (const int32_t inTerminalSymbolsCount,
 
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_terminalInstructionForGrammarAnalysis::
+void cPtr_TerminalInstructionForGrammarAnalysis::
 buildSelectAndRepeatProductions (const int32_t /* inTerminalSymbolsCount */,
                                  const int32_t /* inOriginalGrammarSymbolCount */,
                                  const String & /* inSyntaxComponentName */,
@@ -368,7 +368,7 @@ buildSelectAndRepeatProductions (const int32_t /* inTerminalSymbolsCount */,
 
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_nonTerminalInstructionForGrammarAnalysis::
+void cPtr_NonTerminalInstructionForGrammarAnalysis::
 buildSelectAndRepeatProductions (const int32_t /* inTerminalSymbolsCount */,
                                  const int32_t /* inOriginalGrammarSymbolCount */,
                                  const String & /* inSyntaxComponentName */,
@@ -384,13 +384,13 @@ buildSelectAndRepeatProductions (const int32_t /* inTerminalSymbolsCount */,
 //--------------------------------------------------------------------------------------------------
 
 void
-buildPureBNFgrammar (const GGS__5B_syntaxComponentForGrammarAnalysis_5D_ & inSyntaxComponentsList,
+buildPureBNFgrammar (const GGS__5B_SyntaxComponentForGrammarAnalysis_5D_ & inSyntaxComponentsList,
                      GrammarVocabulary & ioVocabulary,
                      PureBNFproductionsList & ioProductions) {
 //--- Fix new non terminal symbols index and names
-  UpEnumerator__5B_syntaxComponentForGrammarAnalysis_5D_ currentComponent (inSyntaxComponentsList) ;
+  UpEnumerator__5B_SyntaxComponentForGrammarAnalysis_5D_ currentComponent (inSyntaxComponentsList) ;
   while (currentComponent.hasCurrentObject ()) {
-    UpEnumerator__5B_productionRuleForGrammarAnalysis_5D_ currentRule (currentComponent.current (HERE).mProperty_mProductionRulesList) ;
+    UpEnumerator__5B_ProductionRuleForGrammarAnalysis_5D_ currentRule (currentComponent.current (HERE).mProperty_mProductionRulesList) ;
     int32_t count = 0 ;
     while (currentRule.hasCurrentObject ()) {
       fixNewNonterminalSymbolsForList (
@@ -409,13 +409,13 @@ buildPureBNFgrammar (const GGS__5B_syntaxComponentForGrammarAnalysis_5D_ & inSyn
   const int32_t orginalGrammarSymbolCount = ioVocabulary.originalGrammarSymbolsCount () ;
   currentComponent.rewind () ;
   while (currentComponent.hasCurrentObject ()) {
-    UpEnumerator__5B_productionRuleForGrammarAnalysis_5D_ currentRule (currentComponent.current (HERE).mProperty_mProductionRulesList) ;
+    UpEnumerator__5B_ProductionRuleForGrammarAnalysis_5D_ currentRule (currentComponent.current (HERE).mProperty_mProductionRulesList) ;
     while (currentRule.hasCurrentObject ()) {
       GenericUniqueArray <int32_t> derivation ;
-      UpEnumerator__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ instruction (currentRule.current (HERE).mProperty_mInstructionList) ;
+      UpEnumerator__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_ instruction (currentRule.current (HERE).mProperty_mInstructionList) ;
       while (instruction.hasCurrentObject ()) {
-        cPtr_abstractSyntaxInstructionForGrammarAnalysis * p = (cPtr_abstractSyntaxInstructionForGrammarAnalysis *) instruction.current (HERE).ptr () ;
-        macroValidSharedObject (p, cPtr_abstractSyntaxInstructionForGrammarAnalysis) ;
+        cPtr_AbstractSyntaxInstructionForGrammarAnalysis * p = (cPtr_AbstractSyntaxInstructionForGrammarAnalysis *) instruction.current (HERE).ptr () ;
+        macroValidSharedObject (p, cPtr_AbstractSyntaxInstructionForGrammarAnalysis) ;
         if (p == nullptr) {
           printf ("NULL pointer in '%s', line %d\n", __FILE__, __LINE__) ;
           exit (1) ;
@@ -439,12 +439,12 @@ buildPureBNFgrammar (const GGS__5B_syntaxComponentForGrammarAnalysis_5D_ & inSyn
 //--- Build pure BNF productions from 'repeat' and 'select' instructions
   currentComponent.rewind () ;
   while (currentComponent.hasCurrentObject ()) {
-    UpEnumerator__5B_productionRuleForGrammarAnalysis_5D_ currentRule (currentComponent.current (HERE).mProperty_mProductionRulesList) ;
+    UpEnumerator__5B_ProductionRuleForGrammarAnalysis_5D_ currentRule (currentComponent.current (HERE).mProperty_mProductionRulesList) ;
     while (currentRule.hasCurrentObject ()) {
-      UpEnumerator__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ instruction (currentRule.current (HERE).mProperty_mInstructionList) ;
+      UpEnumerator__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_ instruction (currentRule.current (HERE).mProperty_mInstructionList) ;
       while (instruction.hasCurrentObject ()) {
-        cPtr_abstractSyntaxInstructionForGrammarAnalysis * p = (cPtr_abstractSyntaxInstructionForGrammarAnalysis *) instruction.current (HERE).ptr () ;
-        macroValidSharedObject (p, cPtr_abstractSyntaxInstructionForGrammarAnalysis) ;
+        cPtr_AbstractSyntaxInstructionForGrammarAnalysis * p = (cPtr_AbstractSyntaxInstructionForGrammarAnalysis *) instruction.current (HERE).ptr () ;
+        macroValidSharedObject (p, cPtr_AbstractSyntaxInstructionForGrammarAnalysis) ;
         if (p == nullptr) {
           printf ("NULL pointer in '%s', line %d\n", __FILE__, __LINE__) ;
           exit (1) ;

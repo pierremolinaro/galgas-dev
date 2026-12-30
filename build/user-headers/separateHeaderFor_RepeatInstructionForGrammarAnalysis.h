@@ -3,14 +3,14 @@
 
 //--- END OF USER ZONE 1
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @selectInstructionForGrammarAnalysis class
+// Phase 2: pointer class for @RepeatInstructionForGrammarAnalysis class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_selectInstructionForGrammarAnalysis : public cPtr_abstractSyntaxInstructionForGrammarAnalysis {
+class cPtr_RepeatInstructionForGrammarAnalysis : public cPtr_AbstractSyntaxInstructionForGrammarAnalysis {
 
 //--------------------------------- Initializers
-  public: void selectInstructionForGrammarAnalysis_init_21__21__21_ (const class GGS_Location & inOperand0,
-                                                                     const class GGS__5B__5B_abstractSyntaxInstructionForGrammarAnalysis_5D__5D_ & inOperand1,
+  public: void RepeatInstructionForGrammarAnalysis_init_21__21__21_ (const class GGS_Location & inOperand0,
+                                                                     const class GGS__5B__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D__5D_ & inOperand1,
                                                                      const class GGS_U_33__32_ & inOperand2,
                                                                      Compiler * inCompiler) ;
 
@@ -19,7 +19,7 @@ class cPtr_selectInstructionForGrammarAnalysis : public cPtr_abstractSyntaxInstr
   public: virtual class GGS_Bool getter_isLinear (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc tikzNodeForSyntaxInstruction
-  public: virtual void method_tikzNodeForSyntaxInstruction (class GGS__5B_row_5D_ & arg_ioRowList,
+  public: virtual void method_tikzNodeForSyntaxInstruction (class GGS__5B_Row_5D_ & arg_ioRowList,
            const class GGS_U_33__32_ arg_inRow,
            class GGS_U_33__32_ & arg_ioColumn,
            class GGS_String & arg_ioCurrentNode,
@@ -50,16 +50,16 @@ class cPtr_selectInstructionForGrammarAnalysis : public cPtr_abstractSyntaxInstr
 
 //--- END OF USER ZONE 2
 //--- Properties
-  public: GGS__5B__5B_abstractSyntaxInstructionForGrammarAnalysis_5D__5D_ mProperty_mSelectBranchList ;
+  public: GGS__5B__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D__5D_ mProperty_mRepeatBranchList ;
   public: GGS_U_33__32_ mProperty_mAddedNonTerminalSymbolIndex ;
 
 
 //--- Default constructor
-  public: cPtr_selectInstructionForGrammarAnalysis (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_RepeatInstructionForGrammarAnalysis (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_selectInstructionForGrammarAnalysis (const GGS_Location & in_mStartLocation,
-                                                    const GGS__5B__5B_abstractSyntaxInstructionForGrammarAnalysis_5D__5D_ & in_mSelectBranchList,
+  public: cPtr_RepeatInstructionForGrammarAnalysis (const GGS_Location & in_mStartLocation,
+                                                    const GGS__5B__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D__5D_ & in_mRepeatBranchList,
                                                     const GGS_U_33__32_ & in_mAddedNonTerminalSymbolIndex,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) ;
@@ -68,7 +68,7 @@ class cPtr_selectInstructionForGrammarAnalysis : public cPtr_abstractSyntaxInstr
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@selectInstructionForGrammarAnalysis" ; }
+  public: virtual const char * internalDescription (void) const override { return "@RepeatInstructionForGrammarAnalysis" ; }
 
 
 

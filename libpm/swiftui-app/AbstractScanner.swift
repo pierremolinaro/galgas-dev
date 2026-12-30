@@ -323,6 +323,14 @@ class AbstractScanner {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  final func function_toUpper (_ inUnicodeCharacter : UInt32) -> UInt32 {
+    let c = Unicode.Scalar (inUnicodeCharacter)!
+    let chars = String (c).uppercased ().unicodeScalars
+    return chars.first!.value
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
   final func routine_enterCharacterIntoString (_ ioScanningOk : inout Bool,
                                                _ ioStr : inout String,
                                                _ inUnicodeCharacter : UInt32) {

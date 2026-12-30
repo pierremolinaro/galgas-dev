@@ -506,235 +506,243 @@ class GGS_String function_xcodeproj (const class GGS_String & constinArgument0,
                                      COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @lexicalRoutineAST.checkLexicalRule
+//   Extension proc @LexicalRoutineAST.checkLexicalRule
 //--------------------------------------------------------------------------------------------------
 
-void extensionMethod_checkLexicalRule (const class GGS_lexicalRoutineAST inObject,
-                                       class GGS_lexiqueAnalysisContext & io_ioLexiqueAnalysisContext,
+void extensionMethod_checkLexicalRule (const class GGS_LexicalRoutineAST inObject,
+                                       class GGS_LexiqueAnalysisContext & io_ioLexiqueAnalysisContext,
                                        Compiler * inCompiler
                                        COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Extension func @lexicalRoutineAST.generateSwiftCocoaCode (as function)
+//  Extension func @LexicalRoutineAST.generateSwiftCocoaCode (as function)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_String extensionGetter_generateSwiftCocoaCode (const class GGS_lexicalRoutineAST & inObject,
+class GGS_String extensionGetter_generateSwiftCocoaCode (const class GGS_LexicalRoutineAST & inObject,
                                                          const class GGS_String & constinArgument0,
-                                                         const class GGS_lexiqueAnalysisContext & constinArgument1,
+                                                         const class GGS_LexiqueAnalysisContext & constinArgument1,
                                                          Compiler * inCompiler
                                                          COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Extension func @lexicalRoutineAST.lexicalRuleUsesLoopLocalVar (as function)
+//  Extension func @LexicalRoutineAST.lexicalRuleUsesLoopLocalVar (as function)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_Bool extensionGetter_lexicalRuleUsesLoopLocalVar (const class GGS_lexicalRoutineAST & inObject,
+class GGS_Bool extensionGetter_lexicalRuleUsesLoopLocalVar (const class GGS_LexicalRoutineAST & inObject,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Extension func @lexicalRoutineAST.generateLexicalRuleCode (as function)
+//  Extension func @LexicalRoutineAST.generateLexicalRuleCode (as function)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_String extensionGetter_generateLexicalRuleCode (const class GGS_lexicalRoutineAST & inObject,
+class GGS_String extensionGetter_generateLexicalRuleCode (const class GGS_LexicalRoutineAST & inObject,
                                                           const class GGS_String & constinArgument0,
-                                                          const class GGS_lexiqueAnalysisContext & constinArgument1,
+                                                          const class GGS_LexiqueAnalysisContext & constinArgument1,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension func @lexicalSendDefaultActionAST.generateDefaultSendCode
+//   Abstract extension func @LexicalSendDefaultActionAST.generateDefaultSendCode
 //--------------------------------------------------------------------------------------------------
 
-class GGS_String callExtensionGetter_generateDefaultSendCode (const class cPtr_lexicalSendDefaultActionAST * inObject,
+class GGS_String callExtensionGetter_generateDefaultSendCode (const class cPtr_LexicalSendDefaultActionAST * inObject,
                                                               const class GGS_String constin_inScannerClassName,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Extension func @selfMutability.propertiesAreMutable (as function)
+//  Extension func @SelfMutability.propertiesAreMutable (as function)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_Bool extensionGetter_propertiesAreMutable (const class GGS_selfMutability & inObject,
+class GGS_Bool extensionGetter_propertiesAreMutable (const class GGS_SelfMutability & inObject,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension proc @lexicalExpressionAST.checkLexicalExpression
+//   Abstract extension proc @LexicalExpressionAST.checkLexicalExpression
 //--------------------------------------------------------------------------------------------------
 
-void callExtensionMethod_checkLexicalExpression (class cPtr_lexicalExpressionAST * inObject,
-                                                 class GGS_lexiqueAnalysisContext & io__5F_ioLexiqueAnalysisContext,
+void callExtensionMethod_checkLexicalExpression (class cPtr_LexicalExpressionAST * inObject,
+                                                 class GGS_LexiqueAnalysisContext & io__5F_ioLexiqueAnalysisContext,
                                                  Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension proc @abstractTemplateStringEnumeratedCollectionAST.enterInSemanticContext
+//   Abstract extension proc @AbstractTemplateStringEnumeratedCollectionAST.enterInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
-void callExtensionMethod_enterInSemanticContext (class cPtr_abstractTemplateStringEnumeratedCollectionAST * inObject,
-                                                 class GGS_unifiedTypeMap & io_ioTypeMap,
+void callExtensionMethod_enterInSemanticContext (class cPtr_AbstractTemplateStringEnumeratedCollectionAST * inObject,
+                                                 class GGS_UnifiedTypeMap & io_ioTypeMap,
                                                  Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @currentVarManager.checkSelfObjectIsFullyInitialized
+//   Extension proc @CurrentVarManager.checkSelfObjectIsFullyInitialized
 //--------------------------------------------------------------------------------------------------
 
-void extensionMethod_checkSelfObjectIsFullyInitialized (const class GGS_currentVarManager inObject,
+void extensionMethod_checkSelfObjectIsFullyInitialized (const class GGS_CurrentVarManager inObject,
                                                         const class GGS_Location constin_inErrorLocation,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension mutating proc @currentVarManager.neutralAccess
+//   Extension mutating proc @CurrentVarManager.neutralAccess
 //--------------------------------------------------------------------------------------------------
 
-void extensionSetter_neutralAccess (class GGS_currentVarManager & ioObject,
+void extensionSetter_neutralAccess (class GGS_CurrentVarManager & ioObject,
                                     const class GGS_LocatedString constin_inVarName,
-                                    class GGS_unifiedTypeMapEntry & out_outType,
+                                    class GGS_UnifiedTypeMapEntry & out_outType,
                                     class GGS_String & out_outCppName,
                                     class GGS_String & out_outNameForCheckingFormalParameterUsing,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension mutating proc @currentVarManager.searchForDropAccess
+//   Extension mutating proc @CurrentVarManager.searchForDropAccess
 //--------------------------------------------------------------------------------------------------
 
-void extensionSetter_searchForDropAccess (class GGS_currentVarManager & ioObject,
+void extensionSetter_searchForDropAccess (class GGS_CurrentVarManager & ioObject,
                                           const class GGS_LocatedString constin_inVarName,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension mutating proc @currentVarManager.searchForWriteAccess
+//   Extension mutating proc @CurrentVarManager.searchForWriteAccess
 //--------------------------------------------------------------------------------------------------
 
-void extensionSetter_searchForWriteAccess (class GGS_currentVarManager & ioObject,
+void extensionSetter_searchForWriteAccess (class GGS_CurrentVarManager & ioObject,
                                            const class GGS_LocatedString constin_inVarName,
-                                           class GGS_unifiedTypeMapEntry & out_outType,
+                                           class GGS_UnifiedTypeMapEntry & out_outType,
                                            class GGS_String & out_outCppName,
                                            class GGS_String & out_outNameForCheckingFormalParameterUsing,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension mutating proc @currentVarManager.searchForReadAccess
+//   Extension mutating proc @CurrentVarManager.searchForReadAccess
 //--------------------------------------------------------------------------------------------------
 
-void extensionSetter_searchForReadAccess (class GGS_currentVarManager & ioObject,
+void extensionSetter_searchForReadAccess (class GGS_CurrentVarManager & ioObject,
                                           const class GGS_LocatedString constin_inVarName,
-                                          class GGS_unifiedTypeMapEntry & out_outType,
+                                          class GGS_UnifiedTypeMapEntry & out_outType,
                                           class GGS_String & out_outCppName,
                                           class GGS_String & out_outNameForCheckingFormalParameterUsing,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension mutating proc @currentVarManager.searchForReadWriteAccess
+//   Extension mutating proc @CurrentVarManager.searchForReadWriteAccess
 //--------------------------------------------------------------------------------------------------
 
-void extensionSetter_searchForReadWriteAccess (class GGS_currentVarManager & ioObject,
+void extensionSetter_searchForReadWriteAccess (class GGS_CurrentVarManager & ioObject,
                                                const class GGS_LocatedString constin_inVarName,
-                                               class GGS_unifiedTypeMapEntry & out_outType,
+                                               class GGS_UnifiedTypeMapEntry & out_outType,
                                                class GGS_String & out_outCppName,
                                                class GGS_String & out_outNameForCheckingFormalParameterUsing,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension mutating proc @currentVarManager.openScope
+//   Extension mutating proc @CurrentVarManager.openScope
 //--------------------------------------------------------------------------------------------------
 
-void extensionSetter_openScope (class GGS_currentVarManager & ioObject,
+void extensionSetter_openScope (class GGS_CurrentVarManager & ioObject,
                                 Compiler * inCompiler
                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension mutating proc @currentVarManager.closeScope
+//   Extension mutating proc @CurrentVarManager.closeScope
 //--------------------------------------------------------------------------------------------------
 
-void extensionSetter_closeScope (class GGS_currentVarManager & ioObject,
+void extensionSetter_closeScope (class GGS_CurrentVarManager & ioObject,
                                  const class GGS_Location constin_inErrorLocation,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension mutating proc @currentVarManager.insertKey
+//   Extension mutating proc @CurrentVarManager.insertKey
 //--------------------------------------------------------------------------------------------------
 
-void extensionSetter_insertKey (class GGS_currentVarManager & ioObject,
+void extensionSetter_insertKey (class GGS_CurrentVarManager & ioObject,
                                 const class GGS_LocatedString constin_inVarName,
-                                const class GGS_unifiedTypeMapEntry constin_inType,
+                                const class GGS_UnifiedTypeMapEntry constin_inType,
                                 const class GGS_String constin_inCppName,
                                 const class GGS_String constin_inNameForCheckingFormalParameterUsing,
-                                const class GGS_localVariableAttributes constin_inAttributes,
-                                const class GGS_localVarValuation constin_inState,
+                                const class GGS_LocalVariableAttributes constin_inAttributes,
+                                const class GGS_LocalVarValuation constin_inState,
                                 Compiler * inCompiler
                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @currentVarManager.checkAutomatonStates
+//   Extension proc @CurrentVarManager.checkAutomatonStates
 //--------------------------------------------------------------------------------------------------
 
-void extensionMethod_checkAutomatonStates (const class GGS_currentVarManager inObject,
+void extensionMethod_checkAutomatonStates (const class GGS_CurrentVarManager inObject,
                                            const class GGS_Location constin_inErrorLocation,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension mutating proc @currentVarManager.combineManagerWith
+//   Extension mutating proc @CurrentVarManager.combineManagerWith
 //--------------------------------------------------------------------------------------------------
 
-void extensionSetter_combineManagerWith (class GGS_currentVarManager & ioObject,
-                                         const class GGS_currentVarManager constin_inOtherManager,
+void extensionSetter_combineManagerWith (class GGS_CurrentVarManager & ioObject,
+                                         const class GGS_CurrentVarManager constin_inOtherManager,
                                          const class GGS_Location constin_inErrorLocation,
                                          Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Extension func @unifiedTypeMap.unsolvedEntryList (as function)
+//  Extension func @UnifiedTypeMap.unsolvedEntryList (as function)
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_LocatedString_5D_ extensionGetter_unsolvedEntryList (const class GGS_unifiedTypeMap & inObject,
+class GGS__5B_LocatedString_5D_ extensionGetter_unsolvedEntryList (const class GGS_UnifiedTypeMap & inObject,
                                                                    Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension mutating proc @unifiedTypeMap.makeEntryFromString
+//   Extension mutating proc @UnifiedTypeMap.makeEntryFromString
 //--------------------------------------------------------------------------------------------------
 
-void extensionSetter_makeEntryFromString (class GGS_unifiedTypeMap & ioObject,
+void extensionSetter_makeEntryFromString (class GGS_UnifiedTypeMap & ioObject,
                                           const class GGS_String constin_inKey,
-                                          class GGS_unifiedTypeMapEntry & out_outEntry,
+                                          class GGS_UnifiedTypeMapEntry & out_outEntry,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension mutating proc @unifiedTypeMap.insertType
+//   Extension mutating proc @UnifiedTypeMap.insertType
 //--------------------------------------------------------------------------------------------------
 
-void extensionSetter_insertType (class GGS_unifiedTypeMap & ioObject,
+void extensionSetter_insertType (class GGS_UnifiedTypeMap & ioObject,
                                  const class GGS_LocatedString constin_inTypeName,
-                                 const class GGS_unifiedTypeDefinition constin_inTypeDefinition,
+                                 const class GGS_UnifiedTypeDefinition constin_inTypeDefinition,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Extension func @unifiedTypeMap.typeDefinition (as function)
+//  Extension func @UnifiedTypeMap.typeDefinition (as function)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_unifiedTypeDefinition extensionGetter_typeDefinition (const class GGS_unifiedTypeMap & inObject,
+class GGS_UnifiedTypeDefinition extensionGetter_typeDefinition (const class GGS_UnifiedTypeMap & inObject,
                                                                 const class GGS_LocatedString & constinArgument0,
                                                                 Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension mutating proc @unifiedTypeMap.removeAll
+//   Extension mutating proc @UnifiedTypeMap.removeAll
 //--------------------------------------------------------------------------------------------------
 
-void extensionSetter_removeAll (class GGS_unifiedTypeMap & ioObject,
+void extensionSetter_removeAll (class GGS_UnifiedTypeMap & ioObject,
+                                Compiler * inCompiler
+                                COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//   Extension proc @UnifiedTypeMapElementClass.clear
+//--------------------------------------------------------------------------------------------------
+
+void callExtensionMethod_clear (class cPtr_UnifiedTypeMapElementClass * inObject,
                                 Compiler * inCompiler
                                 COMMA_LOCATION_ARGS) ;
 
@@ -747,28 +755,20 @@ void routine_println_3F_ (const class GGS_String constinArgument0,
                           COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @unifiedTypeMapElementClass.clear
+//   Extension func @UnifiedTypeMapElementClass.definition
 //--------------------------------------------------------------------------------------------------
 
-void callExtensionMethod_clear (class cPtr_unifiedTypeMapElementClass * inObject,
-                                Compiler * inCompiler
-                                COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Extension func @unifiedTypeMapElementClass.definition
-//--------------------------------------------------------------------------------------------------
-
-class GGS_unifiedTypeDefinition callExtensionGetter_definition (const cPtr_unifiedTypeMapElementClass * inObject,
+class GGS_UnifiedTypeDefinition callExtensionGetter_definition (const cPtr_UnifiedTypeMapElementClass * inObject,
                                                                 Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension mutating proc @routineMap.insertKey
+//   Extension mutating proc @RoutineMap.insertKey
 //--------------------------------------------------------------------------------------------------
 
-void extensionSetter_insertKey (class GGS_routineMap & ioObject,
+void extensionSetter_insertKey (class GGS_RoutineMap & ioObject,
                                 const class GGS_LocatedString constin_inRoutineName,
-                                const class GGS__5B_formalParameterSignatureElement_5D_ constin_inRoutineSignature,
+                                const class GGS__5B_FormalParameterSignatureElement_5D_ constin_inRoutineSignature,
                                 const class GGS_Bool constin_inIsFilePrivate,
                                 Compiler * inCompiler
                                 COMMA_LOCATION_ARGS) ;
@@ -777,18 +777,18 @@ void extensionSetter_insertKey (class GGS_routineMap & ioObject,
 //  Function routineArgumentFromFormalParameters
 //--------------------------------------------------------------------------------------------------
 
-class GGS_String function_routineArgumentFromFormalParameters (const class GGS__5B_formalParameterSignatureElement_5D_ & constinArgument0,
+class GGS_String function_routineArgumentFromFormalParameters (const class GGS__5B_FormalParameterSignatureElement_5D_ & constinArgument0,
                                                                Compiler * inCompiler
                                                                COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @routineMap.searchKey
+//   Extension proc @RoutineMap.searchKey
 //--------------------------------------------------------------------------------------------------
 
-void extensionMethod_searchKey (const class GGS_routineMap inObject,
+void extensionMethod_searchKey (const class GGS_RoutineMap inObject,
                                 const class GGS_LocatedString constin_inRoutineName,
-                                const class GGS__5B_actualParameterAST_5D_ constin_inActualParameterList,
-                                class GGS__5B_formalParameterSignatureElement_5D_ & out_outRoutineSignature,
+                                const class GGS__5B_ActualParameterAST_5D_ constin_inActualParameterList,
+                                class GGS__5B_FormalParameterSignatureElement_5D_ & out_outRoutineSignature,
                                 class GGS_Bool & out_outIsFilePrivate,
                                 class GGS_LocatedString & out_outRoutineMangledName,
                                 Compiler * inCompiler
@@ -799,57 +799,57 @@ void extensionMethod_searchKey (const class GGS_routineMap inObject,
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LocatedString function_routineMangledName (const class GGS_LocatedString & constinArgument0,
-                                                     const class GGS__5B_formalParameterSignatureElement_5D_ & constinArgument1,
+                                                     const class GGS__5B_FormalParameterSignatureElement_5D_ & constinArgument1,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @routineMap.searchForFormalParameters
+//   Extension proc @RoutineMap.searchForFormalParameters
 //--------------------------------------------------------------------------------------------------
 
-void extensionMethod_searchForFormalParameters (const class GGS_routineMap inObject,
+void extensionMethod_searchForFormalParameters (const class GGS_RoutineMap inObject,
                                                 const class GGS_LocatedString constin_inRoutineName,
-                                                const class GGS__5B_formalParameterSignatureElement_5D_ constin_inFormalParameterList,
-                                                class GGS__5B_formalParameterSignatureElement_5D_ & out_outRoutineSignature,
+                                                const class GGS__5B_FormalParameterSignatureElement_5D_ constin_inFormalParameterList,
+                                                class GGS__5B_FormalParameterSignatureElement_5D_ & out_outRoutineSignature,
                                                 class GGS_Bool & out_outIsFilePrivate,
                                                 class GGS_LocatedString & out_outRoutineMangledName,
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Extension func @routineMap.locationForKey (as function)
+//  Extension func @RoutineMap.locationForKey (as function)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_Location extensionGetter_locationForKey (const class GGS_routineMap & inObject,
+class GGS_Location extensionGetter_locationForKey (const class GGS_RoutineMap & inObject,
                                                    const class GGS_String & constinArgument0,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension proc @abstractInputParameter.analyzeInputParameter
+//   Abstract extension proc @AbstractInputParameter.analyzeInputParameter
 //--------------------------------------------------------------------------------------------------
 
-void callExtensionMethod_analyzeInputParameter (class cPtr_abstractInputParameter * inObject,
-                                                const class GGS_analysisContext constin_inAnalysisContext,
-                                                class GGS_unifiedTypeMap & io_ioTypeMap,
-                                                const class GGS_lexicalTypeEnum constin_inRequiredLexicalType,
+void callExtensionMethod_analyzeInputParameter (class cPtr_AbstractInputParameter * inObject,
+                                                const class GGS_AnalysisContext constin_inAnalysisContext,
+                                                class GGS_UnifiedTypeMap & io_ioTypeMap,
+                                                const class GGS_LexicalTypeEnum constin_inRequiredLexicalType,
                                                 const class GGS_String constin_inLexicalAttributeName,
-                                                class GGS__5B_terminalCheckAssignement_5D_ & io_ioTerminalCheckAssignementList,
-                                                class GGS_localVarManager & io_ioVariableMap,
+                                                class GGS__5B_TerminalCheckAssignement_5D_ & io_ioTerminalCheckAssignementList,
+                                                class GGS_LocalVarManager & io_ioVariableMap,
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension proc @semanticInstructionAST.analyzeSemanticInstruction
+//   Abstract extension proc @SemanticInstructionAST.analyzeSemanticInstruction
 //--------------------------------------------------------------------------------------------------
 
-void callExtensionMethod_analyzeSemanticInstruction (class cPtr_semanticInstructionAST * inObject,
+void callExtensionMethod_analyzeSemanticInstruction (class cPtr_SemanticInstructionAST * inObject,
                                                      const class GGS_LocatedString constin_inUsefulnessCallerEntityName,
-                                                     class GGS_usefulEntitiesGraph & io_ioUsefulEntitiesGraph,
-                                                     const class GGS_analysisContext constin_inAnalysisContext,
-                                                     class GGS_unifiedTypeMap & io_ioTypeMap,
-                                                     class GGS__5B_semanticInstructionForGeneration_5D_ & io_ioInstructionListForGeneration,
-                                                     class GGS_localVarManager & io_ioVariableMap,
+                                                     class GGS_UsefulEntitiesGraph & io_ioUsefulEntitiesGraph,
+                                                     const class GGS_AnalysisContext constin_inAnalysisContext,
+                                                     class GGS_UnifiedTypeMap & io_ioTypeMap,
+                                                     class GGS__5B_SemanticInstructionForGeneration_5D_ & io_ioInstructionListForGeneration,
+                                                     class GGS_LocalVarManager & io_ioVariableMap,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
 
@@ -862,24 +862,24 @@ class GGS_LocatedString function_makeOptionalTypeLName (const class GGS_LocatedS
                                                         COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @grammarForGeneration reference class
+// Phase 1: @GrammarForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_grammarForGeneration : public GGS_semanticDeclarationWithHeaderForGeneration {
+class GGS_GrammarForGeneration : public GGS_SemanticDeclarationWithHeaderForGeneration {
 //--------------------------------- Default constructor
-  public: GGS_grammarForGeneration (void) ;
+  public: GGS_GrammarForGeneration (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_grammarForGeneration (const class cPtr_grammarForGeneration * inSourcePtr) ;
+  public: GGS_GrammarForGeneration (const class cPtr_GrammarForGeneration * inSourcePtr) ;
 
 //--------------------------------- Property access
   public: class GGS_String readProperty_mGrammarName (void) const ;
 
   public: class GGS_String readProperty_mLexiqueName (void) const ;
 
-  public: class GGS_nonTerminalSymbolMapForGrammarAnalysis readProperty_mNonTerminalMapForGrammarAnalysis (void) const ;
+  public: class GGS_NonTerminalSymbolMapForGrammarAnalysis readProperty_mNonTerminalMapForGrammarAnalysis (void) const ;
 
-  public: class GGS__5B_nonTerminalToAdd_5D_ readProperty_mNonTerminalToAddList (void) const ;
+  public: class GGS__5B_NonTerminalToAdd_5D_ readProperty_mNonTerminalToAddList (void) const ;
 
   public: class GGS__5B_LocatedString_5D_ readProperty_mSyntaxComponents (void) const ;
 
@@ -894,13 +894,13 @@ class GGS_grammarForGeneration : public GGS_semanticDeclarationWithHeaderForGene
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_grammarForGeneration init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21__21__21_ (const class GGS_String & inOperand0,
+  public: static GGS_GrammarForGeneration init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21__21__21_ (const class GGS_String & inOperand0,
                                                                                                                                               const class GGS_Bool & inOperand1,
                                                                                                                                               const class GGS_String & inOperand2,
                                                                                                                                               const class GGS_String & inOperand3,
                                                                                                                                               const class GGS_String & inOperand4,
-                                                                                                                                              const class GGS_nonTerminalSymbolMapForGrammarAnalysis & inOperand5,
-                                                                                                                                              const class GGS__5B_nonTerminalToAdd_5D_ & inOperand6,
+                                                                                                                                              const class GGS_NonTerminalSymbolMapForGrammarAnalysis & inOperand5,
+                                                                                                                                              const class GGS__5B_NonTerminalToAdd_5D_ & inOperand6,
                                                                                                                                               const class GGS__5B_LocatedString_5D_ & inOperand7,
                                                                                                                                               const class GGS_String & inOperand8,
                                                                                                                                               const class GGS_Bool & inOperand9,
@@ -909,7 +909,7 @@ class GGS_grammarForGeneration : public GGS_semanticDeclarationWithHeaderForGene
                                                                                                                                               COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_grammarForGeneration & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_GrammarForGeneration & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -926,19 +926,19 @@ class GGS_grammarForGeneration : public GGS_semanticDeclarationWithHeaderForGene
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @grammarForGeneration class
+// Phase 2: pointer class for @GrammarForGeneration class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_grammarForGeneration : public cPtr_semanticDeclarationWithHeaderForGeneration {
+class cPtr_GrammarForGeneration : public cPtr_SemanticDeclarationWithHeaderForGeneration {
 
 //--------------------------------- Initializers
-  public: void grammarForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21__21__21_ (const class GGS_String & inOperand0,
+  public: void GrammarForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21__21__21_ (const class GGS_String & inOperand0,
                                                                                                                                         const class GGS_Bool & inOperand1,
                                                                                                                                         const class GGS_String & inOperand2,
                                                                                                                                         const class GGS_String & inOperand3,
                                                                                                                                         const class GGS_String & inOperand4,
-                                                                                                                                        const class GGS_nonTerminalSymbolMapForGrammarAnalysis & inOperand5,
-                                                                                                                                        const class GGS__5B_nonTerminalToAdd_5D_ & inOperand6,
+                                                                                                                                        const class GGS_NonTerminalSymbolMapForGrammarAnalysis & inOperand5,
+                                                                                                                                        const class GGS__5B_NonTerminalToAdd_5D_ & inOperand6,
                                                                                                                                         const class GGS__5B_LocatedString_5D_ & inOperand7,
                                                                                                                                         const class GGS_String & inOperand8,
                                                                                                                                         const class GGS_Bool & inOperand9,
@@ -953,7 +953,7 @@ class cPtr_grammarForGeneration : public cPtr_semanticDeclarationWithHeaderForGe
   public: virtual class GGS_Bool getter_hasCppHeaderFile (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension func headerKind
-  public: virtual class GGS_headerKind getter_headerKind (Compiler * COMMA_LOCATION_ARGS) const override ;
+  public: virtual class GGS_HeaderKind getter_headerKind (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension func isPredefined
   public: virtual class GGS_Bool getter_isPredefined (Compiler * COMMA_LOCATION_ARGS) const override ;
@@ -964,7 +964,7 @@ class cPtr_grammarForGeneration : public cPtr_semanticDeclarationWithHeaderForGe
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc appendSpecificImplementation
-  public: virtual void method_appendSpecificImplementation (const class GGS_unifiedTypeMap arg__inUnifiedTypeMap,
+  public: virtual void method_appendSpecificImplementation (const class GGS_UnifiedTypeMap arg__inUnifiedTypeMap,
            class GGS_StringSet & arg__ioInclusionSet,
            class GGS_String & arg_outImplementation,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -973,8 +973,8 @@ class cPtr_grammarForGeneration : public cPtr_semanticDeclarationWithHeaderForGe
 //--- Properties
   public: GGS_String mProperty_mGrammarName ;
   public: GGS_String mProperty_mLexiqueName ;
-  public: GGS_nonTerminalSymbolMapForGrammarAnalysis mProperty_mNonTerminalMapForGrammarAnalysis ;
-  public: GGS__5B_nonTerminalToAdd_5D_ mProperty_mNonTerminalToAddList ;
+  public: GGS_NonTerminalSymbolMapForGrammarAnalysis mProperty_mNonTerminalMapForGrammarAnalysis ;
+  public: GGS__5B_NonTerminalToAdd_5D_ mProperty_mNonTerminalToAddList ;
   public: GGS__5B_LocatedString_5D_ mProperty_mSyntaxComponents ;
   public: GGS_String mProperty_mStartSymbolName ;
   public: GGS_Bool mProperty_mHasTranslateFeature ;
@@ -982,16 +982,16 @@ class cPtr_grammarForGeneration : public cPtr_semanticDeclarationWithHeaderForGe
 
 
 //--- Default constructor
-  public: cPtr_grammarForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_GrammarForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_grammarForGeneration (const GGS_String & in_infoMessage,
+  public: cPtr_GrammarForGeneration (const GGS_String & in_infoMessage,
                                      const GGS_Bool & in_generateHeader,
                                      const GGS_String & in_implementationCppFileName,
                                      const GGS_String & in_mGrammarName,
                                      const GGS_String & in_mLexiqueName,
-                                     const GGS_nonTerminalSymbolMapForGrammarAnalysis & in_mNonTerminalMapForGrammarAnalysis,
-                                     const GGS__5B_nonTerminalToAdd_5D_ & in_mNonTerminalToAddList,
+                                     const GGS_NonTerminalSymbolMapForGrammarAnalysis & in_mNonTerminalMapForGrammarAnalysis,
+                                     const GGS__5B_NonTerminalToAdd_5D_ & in_mNonTerminalToAddList,
                                      const GGS__5B_LocatedString_5D_ & in_mSyntaxComponents,
                                      const GGS_String & in_mStartSymbolName,
                                      const GGS_Bool & in_mHasTranslateFeature,
@@ -1003,7 +1003,7 @@ class cPtr_grammarForGeneration : public cPtr_semanticDeclarationWithHeaderForGe
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@grammarForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@GrammarForGeneration" ; }
 
 
 
@@ -1011,10 +1011,10 @@ class cPtr_grammarForGeneration : public cPtr_semanticDeclarationWithHeaderForGe
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @sortedNonTerminalSymbolForGrammarAnalysis struct
+// Phase 1: @SortedNonTerminalSymbolForGrammarAnalysis struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_sortedNonTerminalSymbolForGrammarAnalysis final {
+class GGS_SortedNonTerminalSymbolForGrammarAnalysis final {
 //--------------------------------- Properties
   public: GGS_LocatedString mProperty_mNonTerminalSymbol ;
   public: inline GGS_LocatedString readProperty_mNonTerminalSymbol (void) const {
@@ -1026,8 +1026,8 @@ class GGS_sortedNonTerminalSymbolForGrammarAnalysis final {
     return mProperty_mNonTerminalIndex ;
   }
 
-  public: GGS_nonterminalSymbolLabelMapForGrammarAnalysis mProperty_mNonterminalSymbolParametersMap ;
-  public: inline GGS_nonterminalSymbolLabelMapForGrammarAnalysis readProperty_mNonterminalSymbolParametersMap (void) const {
+  public: GGS_NonterminalSymbolLabelMapForGrammarAnalysis mProperty_mNonterminalSymbolParametersMap ;
+  public: inline GGS_NonterminalSymbolLabelMapForGrammarAnalysis readProperty_mNonterminalSymbolParametersMap (void) const {
     return mProperty_mNonterminalSymbolParametersMap ;
   }
 
@@ -1036,7 +1036,7 @@ class GGS_sortedNonTerminalSymbolForGrammarAnalysis final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_sortedNonTerminalSymbolForGrammarAnalysis (void) ;
+  public: GGS_SortedNonTerminalSymbolForGrammarAnalysis (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setMNonTerminalSymbol (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -1047,7 +1047,7 @@ class GGS_sortedNonTerminalSymbolForGrammarAnalysis final {
     mProperty_mNonTerminalIndex = inValue ;
   }
 
-  public: inline void setter_setMNonterminalSymbolParametersMap (const GGS_nonterminalSymbolLabelMapForGrammarAnalysis & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMNonterminalSymbolParametersMap (const GGS_NonterminalSymbolLabelMapForGrammarAnalysis & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mNonterminalSymbolParametersMap = inValue ;
   }
 
@@ -1055,22 +1055,22 @@ class GGS_sortedNonTerminalSymbolForGrammarAnalysis final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_sortedNonTerminalSymbolForGrammarAnalysis (const GGS_LocatedString & in_mNonTerminalSymbol,
+  public: GGS_SortedNonTerminalSymbolForGrammarAnalysis (const GGS_LocatedString & in_mNonTerminalSymbol,
                                                          const GGS_U_33__32_ & in_mNonTerminalIndex,
-                                                         const GGS_nonterminalSymbolLabelMapForGrammarAnalysis & in_mNonterminalSymbolParametersMap) ;
+                                                         const GGS_NonterminalSymbolLabelMapForGrammarAnalysis & in_mNonterminalSymbolParametersMap) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_sortedNonTerminalSymbolForGrammarAnalysis (const GGS_sortedNonTerminalSymbolForGrammarAnalysis & inSource) ;
+  public: GGS_SortedNonTerminalSymbolForGrammarAnalysis (const GGS_SortedNonTerminalSymbolForGrammarAnalysis & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_sortedNonTerminalSymbolForGrammarAnalysis & operator = (const GGS_sortedNonTerminalSymbolForGrammarAnalysis & inSource) ;
+  public: GGS_SortedNonTerminalSymbolForGrammarAnalysis & operator = (const GGS_SortedNonTerminalSymbolForGrammarAnalysis & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_sortedNonTerminalSymbolForGrammarAnalysis init_21__21__21_ (const class GGS_LocatedString & inOperand0,
+  public: static GGS_SortedNonTerminalSymbolForGrammarAnalysis init_21__21__21_ (const class GGS_LocatedString & inOperand0,
                                                                                  const class GGS_U_33__32_ & inOperand1,
-                                                                                 const class GGS_nonterminalSymbolLabelMapForGrammarAnalysis & inOperand2,
+                                                                                 const class GGS_NonterminalSymbolLabelMapForGrammarAnalysis & inOperand2,
                                                                                  Compiler * inCompiler
                                                                                  COMMA_LOCATION_ARGS) ;
 
@@ -1093,16 +1093,16 @@ class GGS_sortedNonTerminalSymbolForGrammarAnalysis final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: nonTerminalSymbolSortedArrayForGrammarAnalysis array
+// Phase 1: NonTerminalSymbolSortedArrayForGrammarAnalysis array
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator_nonTerminalSymbolSortedArrayForGrammarAnalysis final {
+class DownEnumerator_NonTerminalSymbolSortedArrayForGrammarAnalysis final {
 //--- Constructor
-  public: DownEnumerator_nonTerminalSymbolSortedArrayForGrammarAnalysis (const class GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis & inOperand) ;
+  public: DownEnumerator_NonTerminalSymbolSortedArrayForGrammarAnalysis (const class GGS_NonTerminalSymbolSortedArrayForGrammarAnalysis & inOperand) ;
 
 //--- No copy
-  private: DownEnumerator_nonTerminalSymbolSortedArrayForGrammarAnalysis (const DownEnumerator_nonTerminalSymbolSortedArrayForGrammarAnalysis &) = delete ;
-  private: DownEnumerator_nonTerminalSymbolSortedArrayForGrammarAnalysis & operator = (const DownEnumerator_nonTerminalSymbolSortedArrayForGrammarAnalysis &) = delete ;
+  private: DownEnumerator_NonTerminalSymbolSortedArrayForGrammarAnalysis (const DownEnumerator_NonTerminalSymbolSortedArrayForGrammarAnalysis &) = delete ;
+  private: DownEnumerator_NonTerminalSymbolSortedArrayForGrammarAnalysis & operator = (const DownEnumerator_NonTerminalSymbolSortedArrayForGrammarAnalysis &) = delete ;
 
 //---
   public: inline bool hasCurrentObject (void) const { return mCurrent >= 0 ; }
@@ -1112,22 +1112,22 @@ class DownEnumerator_nonTerminalSymbolSortedArrayForGrammarAnalysis final {
   public: inline int32_t index (void) { return mCurrent ; }
 
 //--- Current element access
-  public: class GGS_sortedNonTerminalSymbolForGrammarAnalysis current (LOCATION_ARGS) const ;
+  public: class GGS_SortedNonTerminalSymbolForGrammarAnalysis current (LOCATION_ARGS) const ;
 
 //---- Properties
-  private: const GenericArray <GGS_sortedNonTerminalSymbolForGrammarAnalysis> mSharedArray ;
+  private: const GenericArray <GGS_SortedNonTerminalSymbolForGrammarAnalysis> mSharedArray ;
   private: int32_t mCurrent ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class UpEnumerator_nonTerminalSymbolSortedArrayForGrammarAnalysis final {
+class UpEnumerator_NonTerminalSymbolSortedArrayForGrammarAnalysis final {
 //--- Constructor
-  public: UpEnumerator_nonTerminalSymbolSortedArrayForGrammarAnalysis (const class GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis & inOperand) ;
+  public: UpEnumerator_NonTerminalSymbolSortedArrayForGrammarAnalysis (const class GGS_NonTerminalSymbolSortedArrayForGrammarAnalysis & inOperand) ;
 
 //--- No copy
-  private: UpEnumerator_nonTerminalSymbolSortedArrayForGrammarAnalysis (const UpEnumerator_nonTerminalSymbolSortedArrayForGrammarAnalysis &) = delete ;
-  private: UpEnumerator_nonTerminalSymbolSortedArrayForGrammarAnalysis & operator = (const UpEnumerator_nonTerminalSymbolSortedArrayForGrammarAnalysis &) = delete ;
+  private: UpEnumerator_NonTerminalSymbolSortedArrayForGrammarAnalysis (const UpEnumerator_NonTerminalSymbolSortedArrayForGrammarAnalysis &) = delete ;
+  private: UpEnumerator_NonTerminalSymbolSortedArrayForGrammarAnalysis & operator = (const UpEnumerator_NonTerminalSymbolSortedArrayForGrammarAnalysis &) = delete ;
 
 //---
   public: inline bool hasCurrentObject (void) const { return mCurrent < mSharedArray.count () ; }
@@ -1140,30 +1140,30 @@ class UpEnumerator_nonTerminalSymbolSortedArrayForGrammarAnalysis final {
   public: inline int32_t index (void) { return mCurrent ; }
 
 //--- Current element access
-  public: class GGS_sortedNonTerminalSymbolForGrammarAnalysis current (LOCATION_ARGS) const ;
+  public: class GGS_SortedNonTerminalSymbolForGrammarAnalysis current (LOCATION_ARGS) const ;
 
 //---- Properties
-  private: const GenericArray <GGS_sortedNonTerminalSymbolForGrammarAnalysis> mSharedArray ;
+  private: const GenericArray <GGS_SortedNonTerminalSymbolForGrammarAnalysis> mSharedArray ;
   private: int32_t mCurrent ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis final {
+class GGS_NonTerminalSymbolSortedArrayForGrammarAnalysis final {
 //--------------------------------- Private property
-  private: GenericArray <GGS_sortedNonTerminalSymbolForGrammarAnalysis> mSharedArray ;
+  private: GenericArray <GGS_SortedNonTerminalSymbolForGrammarAnalysis> mSharedArray ;
   private: bool mIsValid ;
 
 //--------------------------------- Default constructor
-  public: GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis (void) ;
+  public: GGS_NonTerminalSymbolSortedArrayForGrammarAnalysis (void) ;
 
 //--------------------------------- Handle copy
-  public: GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis (const GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis & inSource) ;
-  public: GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis & operator = (const GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis & inSource) ;
+  public: GGS_NonTerminalSymbolSortedArrayForGrammarAnalysis (const GGS_NonTerminalSymbolSortedArrayForGrammarAnalysis & inSource) ;
+  public: GGS_NonTerminalSymbolSortedArrayForGrammarAnalysis & operator = (const GGS_NonTerminalSymbolSortedArrayForGrammarAnalysis & inSource) ;
 
 //--------------------------------- Friends
- friend class UpEnumerator_nonTerminalSymbolSortedArrayForGrammarAnalysis ;
- friend class DownEnumerator_nonTerminalSymbolSortedArrayForGrammarAnalysis ;
+ friend class UpEnumerator_NonTerminalSymbolSortedArrayForGrammarAnalysis ;
+ friend class DownEnumerator_NonTerminalSymbolSortedArrayForGrammarAnalysis ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -1177,18 +1177,18 @@ class GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis final {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis init (LOCATION_ARGS) ;
+  public: static GGS_NonTerminalSymbolSortedArrayForGrammarAnalysis init (LOCATION_ARGS) ;
 
 //--------------------------------- += operator
-  public: void plusAssignOperation (const GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis inOperand,
+  public: void plusAssignOperation (const GGS_NonTerminalSymbolSortedArrayForGrammarAnalysis inOperand,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- ++= operator
-  public: void plusPlusAssignOperation (const GGS_sortedNonTerminalSymbolForGrammarAnalysis & inOperand
+  public: void plusPlusAssignOperation (const GGS_SortedNonTerminalSymbolForGrammarAnalysis & inOperand
                                         COMMA_LOCATION_ARGS) ;
 //--------------------------------- + operator
-  public: GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis add_operation (const GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis & inOperand,
+  public: GGS_NonTerminalSymbolSortedArrayForGrammarAnalysis add_operation (const GGS_NonTerminalSymbolSortedArrayForGrammarAnalysis & inOperand,
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) const ;
 
@@ -1197,11 +1197,11 @@ class GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis final {
 
 
 //--------------------------------- Setters
-  public: void setter_append (class GGS_sortedNonTerminalSymbolForGrammarAnalysis constinArgument0,
+  public: void setter_append (class GGS_SortedNonTerminalSymbolForGrammarAnalysis constinArgument0,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
-  public: void setter_remove (class GGS_sortedNonTerminalSymbolForGrammarAnalysis & outArgument0,
+  public: void setter_remove (class GGS_SortedNonTerminalSymbolForGrammarAnalysis & outArgument0,
                               class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
@@ -1209,11 +1209,11 @@ class GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis final {
   public: void setter_removeAll (Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
-  public: void setter_removeFirst (class GGS_sortedNonTerminalSymbolForGrammarAnalysis & outArgument0,
+  public: void setter_removeFirst (class GGS_SortedNonTerminalSymbolForGrammarAnalysis & outArgument0,
                                    Compiler * inCompiler
                                    COMMA_LOCATION_ARGS) ;
 
-  public: void setter_removeLast (class GGS_sortedNonTerminalSymbolForGrammarAnalysis & outArgument0,
+  public: void setter_removeLast (class GGS_SortedNonTerminalSymbolForGrammarAnalysis & outArgument0,
                                   Compiler * inCompiler
                                   COMMA_LOCATION_ARGS) ;
 
@@ -1224,24 +1224,24 @@ class GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis final {
 //--------------------------------- Getters
   public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
-  public: class GGS_sortedNonTerminalSymbolForGrammarAnalysis getter_first (Compiler * inCompiler
+  public: class GGS_SortedNonTerminalSymbolForGrammarAnalysis getter_first (Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_sortedNonTerminalSymbolForGrammarAnalysis getter_last (Compiler * inCompiler
+  public: class GGS_SortedNonTerminalSymbolForGrammarAnalysis getter_last (Compiler * inCompiler
                                                                            COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS_NonTerminalSymbolSortedArrayForGrammarAnalysis getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
                                                                                          Compiler * inCompiler
                                                                                          COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis getter_sublist (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS_NonTerminalSymbolSortedArrayForGrammarAnalysis getter_sublist (const class GGS_U_33__32_ & constinOperand0,
                                                                                    const class GGS_U_33__32_ & constinOperand1,
                                                                                    Compiler * inCompiler
                                                                                    COMMA_LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_sortedNonTerminalSymbolForGrammarAnalysis readSubscript__3F_ (const class GGS_U_33__32_ & in0,
+  public: class GGS_SortedNonTerminalSymbolForGrammarAnalysis readSubscript__3F_ (const class GGS_U_33__32_ & in0,
                                                                                   Compiler * inCompiler
                                                                                   COMMA_LOCATION_ARGS) const ;
 
@@ -1252,30 +1252,30 @@ class GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension mutating proc @genericExtensionMethodListMap.insertKey
+//   Extension mutating proc @GenericExtensionMethodListMap.insertKey
 //--------------------------------------------------------------------------------------------------
 
-void extensionSetter_insertKey (class GGS_genericExtensionMethodListMap & ioObject,
+void extensionSetter_insertKey (class GGS_GenericExtensionMethodListMap & ioObject,
                                 const class GGS_String constin_inKey,
                                 const class GGS_LocatedString constin_inValue,
                                 Compiler * inCompiler
                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension mutating proc @descendantClassListMap.insertKey
+//   Extension mutating proc @DescendantClassListMap.insertKey
 //--------------------------------------------------------------------------------------------------
 
-void extensionSetter_insertKey (class GGS_descendantClassListMap & ioObject,
+void extensionSetter_insertKey (class GGS_DescendantClassListMap & ioObject,
                                 const class GGS_String constin_inKey,
-                                const class GGS_unifiedTypeMapEntry constin_inType,
+                                const class GGS_UnifiedTypeMapEntry constin_inType,
                                 Compiler * inCompiler
                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension proc @actualParameterForGeneration.generateActualParameter
+//   Abstract extension proc @ActualParameterForGeneration.generateActualParameter
 //--------------------------------------------------------------------------------------------------
 
-void callExtensionMethod_generateActualParameter (class cPtr_actualParameterForGeneration * inObject,
+void callExtensionMethod_generateActualParameter (class cPtr_ActualParameterForGeneration * inObject,
                                                   class GGS_StringSet & io_ioInclusionSet,
                                                   class GGS_U_33__32_ & io_ioTemporaryVariableIndex,
                                                   class GGS_String & io_ioImplementation,
@@ -1287,41 +1287,41 @@ void callExtensionMethod_generateActualParameter (class cPtr_actualParameterForG
                                                   COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension proc @actualParameterForGeneration.generatePoisonedVariables
+//   Abstract extension proc @ActualParameterForGeneration.generatePoisonedVariables
 //--------------------------------------------------------------------------------------------------
 
-void callExtensionMethod_generatePoisonedVariables (class cPtr_actualParameterForGeneration * inObject,
+void callExtensionMethod_generatePoisonedVariables (class cPtr_ActualParameterForGeneration * inObject,
                                                     class GGS_String & io_ioImplementation,
                                                     class GGS_StringSet & io_ioUnusedVariableCppNameSet,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @outputActualParameterForGeneration reference class
+// Phase 1: @OutputActualParameterForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_outputActualParameterForGeneration : public GGS_actualParameterForGeneration {
+class GGS_OutputActualParameterForGeneration : public GGS_ActualParameterForGeneration {
 //--------------------------------- Default constructor
-  public: GGS_outputActualParameterForGeneration (void) ;
+  public: GGS_OutputActualParameterForGeneration (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_outputActualParameterForGeneration (const class cPtr_outputActualParameterForGeneration * inSourcePtr) ;
+  public: GGS_OutputActualParameterForGeneration (const class cPtr_OutputActualParameterForGeneration * inSourcePtr) ;
 
 //--------------------------------- Property access
-  public: class GGS_semanticExpressionForGeneration readProperty_mOutputActualParameterExpression (void) const ;
+  public: class GGS_SemanticExpressionForGeneration readProperty_mOutputActualParameterExpression (void) const ;
 
 
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_outputActualParameterForGeneration init_21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                      const class GGS_semanticExpressionForGeneration & inOperand1,
+  public: static GGS_OutputActualParameterForGeneration init_21__21_ (const class GGS_UnifiedTypeMapEntry & inOperand0,
+                                                                      const class GGS_SemanticExpressionForGeneration & inOperand1,
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_outputActualParameterForGeneration & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_OutputActualParameterForGeneration & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -1338,14 +1338,14 @@ class GGS_outputActualParameterForGeneration : public GGS_actualParameterForGene
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @outputActualParameterForGeneration class
+// Phase 2: pointer class for @OutputActualParameterForGeneration class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_outputActualParameterForGeneration : public cPtr_actualParameterForGeneration {
+class cPtr_OutputActualParameterForGeneration : public cPtr_ActualParameterForGeneration {
 
 //--------------------------------- Initializers
-  public: void outputActualParameterForGeneration_init_21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                const class GGS_semanticExpressionForGeneration & inOperand1,
+  public: void OutputActualParameterForGeneration_init_21__21_ (const class GGS_UnifiedTypeMapEntry & inOperand0,
+                                                                const class GGS_SemanticExpressionForGeneration & inOperand1,
                                                                 Compiler * inCompiler) ;
 
 
@@ -1366,15 +1366,15 @@ class cPtr_outputActualParameterForGeneration : public cPtr_actualParameterForGe
 
 
 //--- Properties
-  public: GGS_semanticExpressionForGeneration mProperty_mOutputActualParameterExpression ;
+  public: GGS_SemanticExpressionForGeneration mProperty_mOutputActualParameterExpression ;
 
 
 //--- Default constructor
-  public: cPtr_outputActualParameterForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_OutputActualParameterForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_outputActualParameterForGeneration (const GGS_unifiedTypeMapEntry & in_mFormalArgumentType,
-                                                   const GGS_semanticExpressionForGeneration & in_mOutputActualParameterExpression,
+  public: cPtr_OutputActualParameterForGeneration (const GGS_UnifiedTypeMapEntry & in_mFormalArgumentType,
+                                                   const GGS_SemanticExpressionForGeneration & in_mOutputActualParameterExpression,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) ;
 
@@ -1382,7 +1382,7 @@ class cPtr_outputActualParameterForGeneration : public cPtr_actualParameterForGe
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@outputActualParameterForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@OutputActualParameterForGeneration" ; }
 
 
 
@@ -1390,37 +1390,37 @@ class cPtr_outputActualParameterForGeneration : public cPtr_actualParameterForGe
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @outputInputActualParameterForGeneration reference class
+// Phase 1: @OutputInputActualParameterForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_outputInputActualParameterForGeneration : public GGS_actualParameterForGeneration {
+class GGS_OutputInputActualParameterForGeneration : public GGS_ActualParameterForGeneration {
 //--------------------------------- Default constructor
-  public: GGS_outputInputActualParameterForGeneration (void) ;
+  public: GGS_OutputInputActualParameterForGeneration (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_outputInputActualParameterForGeneration (const class cPtr_outputInputActualParameterForGeneration * inSourcePtr) ;
+  public: GGS_OutputInputActualParameterForGeneration (const class cPtr_OutputInputActualParameterForGeneration * inSourcePtr) ;
 
 //--------------------------------- Property access
   public: class GGS_String readProperty_mOutputInputVariableCppName (void) const ;
 
   public: class GGS__5B_LocatedString_5D_ readProperty_mStructAttributeList (void) const ;
 
-  public: class GGS__5B_unifiedTypeMapEntry_5D_ readProperty_mTypeList (void) const ;
+  public: class GGS__5B_UnifiedTypeMapEntry_5D_ readProperty_mTypeList (void) const ;
 
 
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_outputInputActualParameterForGeneration init_21__21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
+  public: static GGS_OutputInputActualParameterForGeneration init_21__21__21__21_ (const class GGS_UnifiedTypeMapEntry & inOperand0,
                                                                                    const class GGS_String & inOperand1,
                                                                                    const class GGS__5B_LocatedString_5D_ & inOperand2,
-                                                                                   const class GGS__5B_unifiedTypeMapEntry_5D_ & inOperand3,
+                                                                                   const class GGS__5B_UnifiedTypeMapEntry_5D_ & inOperand3,
                                                                                    Compiler * inCompiler
                                                                                    COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_outputInputActualParameterForGeneration & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_OutputInputActualParameterForGeneration & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -1437,16 +1437,16 @@ class GGS_outputInputActualParameterForGeneration : public GGS_actualParameterFo
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @outputInputActualParameterForGeneration class
+// Phase 2: pointer class for @OutputInputActualParameterForGeneration class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_outputInputActualParameterForGeneration : public cPtr_actualParameterForGeneration {
+class cPtr_OutputInputActualParameterForGeneration : public cPtr_ActualParameterForGeneration {
 
 //--------------------------------- Initializers
-  public: void outputInputActualParameterForGeneration_init_21__21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
+  public: void OutputInputActualParameterForGeneration_init_21__21__21__21_ (const class GGS_UnifiedTypeMapEntry & inOperand0,
                                                                              const class GGS_String & inOperand1,
                                                                              const class GGS__5B_LocatedString_5D_ & inOperand2,
-                                                                             const class GGS__5B_unifiedTypeMapEntry_5D_ & inOperand3,
+                                                                             const class GGS__5B_UnifiedTypeMapEntry_5D_ & inOperand3,
                                                                              Compiler * inCompiler) ;
 
 
@@ -1469,17 +1469,17 @@ class cPtr_outputInputActualParameterForGeneration : public cPtr_actualParameter
 //--- Properties
   public: GGS_String mProperty_mOutputInputVariableCppName ;
   public: GGS__5B_LocatedString_5D_ mProperty_mStructAttributeList ;
-  public: GGS__5B_unifiedTypeMapEntry_5D_ mProperty_mTypeList ;
+  public: GGS__5B_UnifiedTypeMapEntry_5D_ mProperty_mTypeList ;
 
 
 //--- Default constructor
-  public: cPtr_outputInputActualParameterForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_OutputInputActualParameterForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_outputInputActualParameterForGeneration (const GGS_unifiedTypeMapEntry & in_mFormalArgumentType,
+  public: cPtr_OutputInputActualParameterForGeneration (const GGS_UnifiedTypeMapEntry & in_mFormalArgumentType,
                                                         const GGS_String & in_mOutputInputVariableCppName,
                                                         const GGS__5B_LocatedString_5D_ & in_mStructAttributeList,
-                                                        const GGS__5B_unifiedTypeMapEntry_5D_ & in_mTypeList,
+                                                        const GGS__5B_UnifiedTypeMapEntry_5D_ & in_mTypeList,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) ;
 
@@ -1487,7 +1487,7 @@ class cPtr_outputInputActualParameterForGeneration : public cPtr_actualParameter
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@outputInputActualParameterForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@OutputInputActualParameterForGeneration" ; }
 
 
 
@@ -1495,15 +1495,15 @@ class cPtr_outputInputActualParameterForGeneration : public cPtr_actualParameter
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @inputActualParameterForGeneration reference class
+// Phase 1: @InputActualParameterForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_inputActualParameterForGeneration : public GGS_actualParameterForGeneration {
+class GGS_InputActualParameterForGeneration : public GGS_ActualParameterForGeneration {
 //--------------------------------- Default constructor
-  public: GGS_inputActualParameterForGeneration (void) ;
+  public: GGS_InputActualParameterForGeneration (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_inputActualParameterForGeneration (const class cPtr_inputActualParameterForGeneration * inSourcePtr) ;
+  public: GGS_InputActualParameterForGeneration (const class cPtr_InputActualParameterForGeneration * inSourcePtr) ;
 
 //--------------------------------- Property access
   public: class GGS_String readProperty_mInputActualCppName (void) const ;
@@ -1515,14 +1515,14 @@ class GGS_inputActualParameterForGeneration : public GGS_actualParameterForGener
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_inputActualParameterForGeneration init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
+  public: static GGS_InputActualParameterForGeneration init_21__21__21_ (const class GGS_UnifiedTypeMapEntry & inOperand0,
                                                                          const class GGS_String & inOperand1,
                                                                          const class GGS__5B_StringString_5D_ & inOperand2,
                                                                          Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_inputActualParameterForGeneration & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_InputActualParameterForGeneration & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -1539,13 +1539,13 @@ class GGS_inputActualParameterForGeneration : public GGS_actualParameterForGener
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @inputActualParameterForGeneration class
+// Phase 2: pointer class for @InputActualParameterForGeneration class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_inputActualParameterForGeneration : public cPtr_actualParameterForGeneration {
+class cPtr_InputActualParameterForGeneration : public cPtr_ActualParameterForGeneration {
 
 //--------------------------------- Initializers
-  public: void inputActualParameterForGeneration_init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
+  public: void InputActualParameterForGeneration_init_21__21__21_ (const class GGS_UnifiedTypeMapEntry & inOperand0,
                                                                    const class GGS_String & inOperand1,
                                                                    const class GGS__5B_StringString_5D_ & inOperand2,
                                                                    Compiler * inCompiler) ;
@@ -1573,10 +1573,10 @@ class cPtr_inputActualParameterForGeneration : public cPtr_actualParameterForGen
 
 
 //--- Default constructor
-  public: cPtr_inputActualParameterForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_InputActualParameterForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_inputActualParameterForGeneration (const GGS_unifiedTypeMapEntry & in_mFormalArgumentType,
+  public: cPtr_InputActualParameterForGeneration (const GGS_UnifiedTypeMapEntry & in_mFormalArgumentType,
                                                   const GGS_String & in_mInputActualCppName,
                                                   const GGS__5B_StringString_5D_ & in_mPoisonedVarNameList,
                                                   Compiler * inCompiler
@@ -1586,7 +1586,7 @@ class cPtr_inputActualParameterForGeneration : public cPtr_actualParameterForGen
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@inputActualParameterForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@InputActualParameterForGeneration" ; }
 
 
 
@@ -1594,15 +1594,15 @@ class cPtr_inputActualParameterForGeneration : public cPtr_actualParameterForGen
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @inputJokerParameterForGeneration reference class
+// Phase 1: @InputJokerParameterForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_inputJokerParameterForGeneration : public GGS_actualParameterForGeneration {
+class GGS_InputJokerParameterForGeneration : public GGS_ActualParameterForGeneration {
 //--------------------------------- Default constructor
-  public: GGS_inputJokerParameterForGeneration (void) ;
+  public: GGS_InputJokerParameterForGeneration (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_inputJokerParameterForGeneration (const class cPtr_inputJokerParameterForGeneration * inSourcePtr) ;
+  public: GGS_InputJokerParameterForGeneration (const class cPtr_InputJokerParameterForGeneration * inSourcePtr) ;
 
 //--------------------------------- Property access
   public: class GGS_String readProperty_mInputActualCppName (void) const ;
@@ -1614,14 +1614,14 @@ class GGS_inputJokerParameterForGeneration : public GGS_actualParameterForGenera
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_inputJokerParameterForGeneration init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
+  public: static GGS_InputJokerParameterForGeneration init_21__21__21_ (const class GGS_UnifiedTypeMapEntry & inOperand0,
                                                                         const class GGS_String & inOperand1,
                                                                         const class GGS__5B_StringString_5D_ & inOperand2,
                                                                         Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_inputJokerParameterForGeneration & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_InputJokerParameterForGeneration & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -1638,13 +1638,13 @@ class GGS_inputJokerParameterForGeneration : public GGS_actualParameterForGenera
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @inputJokerParameterForGeneration class
+// Phase 2: pointer class for @InputJokerParameterForGeneration class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_inputJokerParameterForGeneration : public cPtr_actualParameterForGeneration {
+class cPtr_InputJokerParameterForGeneration : public cPtr_ActualParameterForGeneration {
 
 //--------------------------------- Initializers
-  public: void inputJokerParameterForGeneration_init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
+  public: void InputJokerParameterForGeneration_init_21__21__21_ (const class GGS_UnifiedTypeMapEntry & inOperand0,
                                                                   const class GGS_String & inOperand1,
                                                                   const class GGS__5B_StringString_5D_ & inOperand2,
                                                                   Compiler * inCompiler) ;
@@ -1672,10 +1672,10 @@ class cPtr_inputJokerParameterForGeneration : public cPtr_actualParameterForGene
 
 
 //--- Default constructor
-  public: cPtr_inputJokerParameterForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_InputJokerParameterForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_inputJokerParameterForGeneration (const GGS_unifiedTypeMapEntry & in_mFormalArgumentType,
+  public: cPtr_InputJokerParameterForGeneration (const GGS_UnifiedTypeMapEntry & in_mFormalArgumentType,
                                                  const GGS_String & in_mInputActualCppName,
                                                  const GGS__5B_StringString_5D_ & in_mPoisonedVarNameList,
                                                  Compiler * inCompiler
@@ -1685,7 +1685,7 @@ class cPtr_inputJokerParameterForGeneration : public cPtr_actualParameterForGene
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@inputJokerParameterForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@InputJokerParameterForGeneration" ; }
 
 
 
@@ -1710,8 +1710,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_actual_5F_input_5F_parameter_5F_list_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_actual_5F_input_5F_parameter_5F_list_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                                 GGS__5B_actualInputParameterAST_5D_ & outArgument1,
+  public: virtual void nt_actual_5F_input_5F_parameter_5F_list_ (GGS_GalgasDeclarationAST & ioArgument0,
+                                                                 GGS__5B_ActualInputParameterAST_5D_ & outArgument1,
                                                                  Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'actual_parameter' non terminal
@@ -1719,8 +1719,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_actual_5F_parameter_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_actual_5F_parameter_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                GGS__5B_actualParameterAST_5D_ & ioArgument1,
+  public: virtual void nt_actual_5F_parameter_ (GGS_GalgasDeclarationAST & ioArgument0,
+                                                GGS__5B_ActualParameterAST_5D_ & ioArgument1,
                                                 Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'actual_parameter_list_with_parenthesis' non terminal
@@ -1728,8 +1728,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_actual_5F_parameter_5F_list_5F_with_5F_parenthesis_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_actual_5F_parameter_5F_list_5F_with_5F_parenthesis_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                                               GGS__5B_actualParameterAST_5D_ & outArgument1,
+  public: virtual void nt_actual_5F_parameter_5F_list_5F_with_5F_parenthesis_ (GGS_GalgasDeclarationAST & ioArgument0,
+                                                                               GGS__5B_ActualParameterAST_5D_ & outArgument1,
                                                                                Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'comma_separated_expression' non terminal
@@ -1737,7 +1737,7 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_comma_5F_separated_5F_expression_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_comma_5F_separated_5F_expression_ (GGS_galgasDeclarationAST & ioArgument0,
+  public: virtual void nt_comma_5F_separated_5F_expression_ (GGS_GalgasDeclarationAST & ioArgument0,
                                                              GGS__5B_CommaSeparatedExpressionElement_5D_ & outArgument1,
                                                              Lexique_galgasScanner_34_ * inCompiler) ;
 
@@ -1746,7 +1746,7 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_declaration_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_declaration_ (GGS_galgasDeclarationAST & ioArgument0,
+  public: virtual void nt_declaration_ (GGS_GalgasDeclarationAST & ioArgument0,
                                         Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'expression' non terminal
@@ -1754,8 +1754,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_expression_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_expression_ (GGS_galgasDeclarationAST & ioArgument0,
-                                       GGS_semanticExpressionAST & outArgument1,
+  public: virtual void nt_expression_ (GGS_GalgasDeclarationAST & ioArgument0,
+                                       GGS_SemanticExpressionAST & outArgument1,
                                        Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'expression_and' non terminal
@@ -1763,8 +1763,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_expression_5F_and_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_expression_5F_and_ (GGS_galgasDeclarationAST & ioArgument0,
-                                              GGS_semanticExpressionAST & outArgument1,
+  public: virtual void nt_expression_5F_and_ (GGS_GalgasDeclarationAST & ioArgument0,
+                                              GGS_SemanticExpressionAST & outArgument1,
                                               Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'expression_or' non terminal
@@ -1772,8 +1772,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_expression_5F_or_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_expression_5F_or_ (GGS_galgasDeclarationAST & ioArgument0,
-                                             GGS_semanticExpressionAST & outArgument1,
+  public: virtual void nt_expression_5F_or_ (GGS_GalgasDeclarationAST & ioArgument0,
+                                             GGS_SemanticExpressionAST & outArgument1,
                                              Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'externtype_constructor' non terminal
@@ -1781,8 +1781,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_externtype_5F_constructor_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_externtype_5F_constructor_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                      GGS__5B__5B_typeNameFormalParameterName_5D__5D_ & ioArgument1,
+  public: virtual void nt_externtype_5F_constructor_ (GGS_GalgasDeclarationAST & ioArgument0,
+                                                      GGS__5B__5B_TypeNameFormalParameterName_5D__5D_ & ioArgument1,
                                                       Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'externtype_cpp_classdeclaration' non terminal
@@ -1806,8 +1806,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_externtype_5F_getter_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_externtype_5F_getter_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                 GGS__5B_externTypeGetter_5D_ & ioArgument1,
+  public: virtual void nt_externtype_5F_getter_ (GGS_GalgasDeclarationAST & ioArgument0,
+                                                 GGS__5B_ExternTypeGetter_5D_ & ioArgument1,
                                                  Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'externtype_method' non terminal
@@ -1815,8 +1815,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_externtype_5F_method_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_externtype_5F_method_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                 GGS__5B_externTypeMethod_5D_ & ioArgument1,
+  public: virtual void nt_externtype_5F_method_ (GGS_GalgasDeclarationAST & ioArgument0,
+                                                 GGS__5B_ExternTypeMethod_5D_ & ioArgument1,
                                                  Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'externtype_setter' non terminal
@@ -1824,8 +1824,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_externtype_5F_setter_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_externtype_5F_setter_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                 GGS__5B_externTypeSetter_5D_ & ioArgument1,
+  public: virtual void nt_externtype_5F_setter_ (GGS_GalgasDeclarationAST & ioArgument0,
+                                                 GGS__5B_ExternTypeSetter_5D_ & ioArgument1,
                                                  Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'factor' non terminal
@@ -1833,8 +1833,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_factor_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_factor_ (GGS_galgasDeclarationAST & ioArgument0,
-                                   GGS_semanticExpressionAST & outArgument1,
+  public: virtual void nt_factor_ (GGS_GalgasDeclarationAST & ioArgument0,
+                                   GGS_SemanticExpressionAST & outArgument1,
                                    Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'filewrapper_declaration' non terminal
@@ -1843,7 +1843,7 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
 
 //----------- '' label
   public: virtual void nt_filewrapper_5F_declaration_ (const GGS_Bool inArgument0,
-                                                       GGS_galgasDeclarationAST & ioArgument1,
+                                                       GGS_GalgasDeclarationAST & ioArgument1,
                                                        Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'for_instruction_element' non terminal
@@ -1851,8 +1851,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_for_5F_instruction_5F_element_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_for_5F_instruction_5F_element_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                          GGS__5B_forInstructionEnumeratedObjectElementAST_5D_ & ioArgument1,
+  public: virtual void nt_for_5F_instruction_5F_element_ (GGS_GalgasDeclarationAST & ioArgument0,
+                                                          GGS__5B_ForInstructionEnumeratedObjectElementAST_5D_ & ioArgument1,
                                                           Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'for_instruction_enumerated_object' non terminal
@@ -1860,8 +1860,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_for_5F_instruction_5F_enumerated_5F_object_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_for_5F_instruction_5F_enumerated_5F_object_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                                       GGS_abstractEnumeratedCollectionAST & outArgument1,
+  public: virtual void nt_for_5F_instruction_5F_enumerated_5F_object_ (GGS_GalgasDeclarationAST & ioArgument0,
+                                                                       GGS_AbstractEnumeratedCollectionAST & outArgument1,
                                                                        Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'formal_input_parameter_list' non terminal
@@ -1869,8 +1869,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_formal_5F_input_5F_parameter_5F_list_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_formal_5F_input_5F_parameter_5F_list_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                                 GGS__5B_formalInputParameterAST_5D_ & outArgument1,
+  public: virtual void nt_formal_5F_input_5F_parameter_5F_list_ (GGS_GalgasDeclarationAST & ioArgument0,
+                                                                 GGS__5B_FormalInputParameterAST_5D_ & outArgument1,
                                                                  Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'formal_parameter_list' non terminal
@@ -1878,8 +1878,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_formal_5F_parameter_5F_list_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_formal_5F_parameter_5F_list_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                        GGS__5B_formalParameterAST_5D_ & outArgument1,
+  public: virtual void nt_formal_5F_parameter_5F_list_ (GGS_GalgasDeclarationAST & ioArgument0,
+                                                        GGS__5B_FormalParameterAST_5D_ & outArgument1,
                                                         Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'grammar_instruction_core' non terminal
@@ -1887,12 +1887,12 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_grammar_5F_instruction_5F_core_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_grammar_5F_instruction_5F_core_ (GGS_galgasDeclarationAST & ioArgument0,
+  public: virtual void nt_grammar_5F_instruction_5F_core_ (GGS_GalgasDeclarationAST & ioArgument0,
                                                            const GGS_Location inArgument1,
-                                                           const GGS__5B_actualParameterAST_5D_ inArgument2,
+                                                           const GGS__5B_ActualParameterAST_5D_ inArgument2,
                                                            const GGS_LocatedString inArgument3,
                                                            const GGS_LocatedString inArgument4,
-                                                           GGS_semanticInstructionAST & outArgument5,
+                                                           GGS_SemanticInstructionAST & outArgument5,
                                                            Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'grammar_start_symbol_label' non terminal
@@ -1900,9 +1900,9 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_grammar_5F_start_5F_symbol_5F_label_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_grammar_5F_start_5F_symbol_5F_label_ (GGS_galgasDeclarationAST & ioArgument0,
+  public: virtual void nt_grammar_5F_start_5F_symbol_5F_label_ (GGS_GalgasDeclarationAST & ioArgument0,
                                                                 const GGS_LocatedString inArgument1,
-                                                                GGS__5B_nonTerminalLabelAST_5D_ & ioArgument2,
+                                                                GGS__5B_NonTerminalLabelAST_5D_ & ioArgument2,
                                                                 Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'gui_attributes' non terminal
@@ -1910,7 +1910,7 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_gui_5F_attributes_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_gui_5F_attributes_ (GGS__5B_guiSimpleAttributeAST_5D_ & ioArgument0,
+  public: virtual void nt_gui_5F_attributes_ (GGS__5B_GuiSimpleAttributeAST_5D_ & ioArgument0,
                                               Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'gui_with_lexique_declaration' non terminal
@@ -1918,7 +1918,7 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_gui_5F_with_5F_lexique_5F_declaration_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_gui_5F_with_5F_lexique_5F_declaration_ (GGS__5B_withLexiqueAST_5D_ & ioArgument0,
+  public: virtual void nt_gui_5F_with_5F_lexique_5F_declaration_ (GGS__5B_WithLexiqueAST_5D_ & ioArgument0,
                                                                   Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'if_instruction_core' non terminal
@@ -1926,8 +1926,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_if_5F_instruction_5F_core_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_if_5F_instruction_5F_core_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                      GGS_semanticInstructionAST & outArgument1,
+  public: virtual void nt_if_5F_instruction_5F_core_ (GGS_GalgasDeclarationAST & ioArgument0,
+                                                      GGS_SemanticInstructionAST & outArgument1,
                                                       Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'insert_or_replace_declaration' non terminal
@@ -1943,8 +1943,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_issue_5F_fixit_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_issue_5F_fixit_ (GGS_galgasDeclarationAST & ioArgument0,
-                                           GGS__5B_fixitElementAST_5D_ & outArgument1,
+  public: virtual void nt_issue_5F_fixit_ (GGS_GalgasDeclarationAST & ioArgument0,
+                                           GGS__5B_FixitElementAST_5D_ & outArgument1,
                                            Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'label_formal_parameter' non terminal
@@ -1952,9 +1952,9 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_label_5F_formal_5F_parameter_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_label_5F_formal_5F_parameter_ (GGS_galgasDeclarationAST & ioArgument0,
+  public: virtual void nt_label_5F_formal_5F_parameter_ (GGS_GalgasDeclarationAST & ioArgument0,
                                                          GGS_LocatedString & outArgument1,
-                                                         GGS__5B_formalParameterAST_5D_ & ioArgument2,
+                                                         GGS__5B_FormalParameterAST_5D_ & ioArgument2,
                                                          Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'lexical_explicit_rule' non terminal
@@ -1962,7 +1962,7 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_lexical_5F_explicit_5F_rule_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_lexical_5F_explicit_5F_rule_ (GGS__5B_abstractLexicalRuleAST_5D_ & ioArgument0,
+  public: virtual void nt_lexical_5F_explicit_5F_rule_ (GGS__5B_AbstractLexicalRuleAST_5D_ & ioArgument0,
                                                         Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'lexical_expression' non terminal
@@ -1970,7 +1970,7 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_lexical_5F_expression_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_lexical_5F_expression_ (GGS_lexicalExpressionAST & outArgument0,
+  public: virtual void nt_lexical_5F_expression_ (GGS_LexicalExpressionAST & outArgument0,
                                                   Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'lexical_factor' non terminal
@@ -1978,7 +1978,7 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_lexical_5F_factor_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_lexical_5F_factor_ (GGS_lexicalExpressionAST & outArgument0,
+  public: virtual void nt_lexical_5F_factor_ (GGS_LexicalExpressionAST & outArgument0,
                                               Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'lexical_implicit_rule' non terminal
@@ -1986,7 +1986,7 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_lexical_5F_implicit_5F_rule_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_lexical_5F_implicit_5F_rule_ (GGS__5B_abstractLexicalRuleAST_5D_ & ioArgument0,
+  public: virtual void nt_lexical_5F_implicit_5F_rule_ (GGS__5B_AbstractLexicalRuleAST_5D_ & ioArgument0,
                                                         Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'lexical_indexing_declaration' non terminal
@@ -1994,7 +1994,7 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_lexical_5F_indexing_5F_declaration_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_lexical_5F_indexing_5F_declaration_ (GGS__5B_indexingAST_5D_ & ioArgument0,
+  public: virtual void nt_lexical_5F_indexing_5F_declaration_ (GGS__5B_IndexingAST_5D_ & ioArgument0,
                                                                Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'lexical_instruction' non terminal
@@ -2002,7 +2002,7 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_lexical_5F_instruction_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_lexical_5F_instruction_ (GGS__5B_lexicalInstructionAST_5D_ & ioArgument0,
+  public: virtual void nt_lexical_5F_instruction_ (GGS__5B_LexicalInstructionAST_5D_ & ioArgument0,
                                                    Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'lexical_list_declaration' non terminal
@@ -2010,7 +2010,7 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_lexical_5F_list_5F_declaration_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_lexical_5F_list_5F_declaration_ (GGS__5B_lexicalListDeclarationAST_5D_ & ioArgument0,
+  public: virtual void nt_lexical_5F_list_5F_declaration_ (GGS__5B_LexicalListDeclarationAST_5D_ & ioArgument0,
                                                            Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'lexical_list_entry' non terminal
@@ -2018,7 +2018,7 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_lexical_5F_list_5F_entry_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_lexical_5F_list_5F_entry_ (GGS__5B_lexicalListEntryAST_5D_ & ioArgument0,
+  public: virtual void nt_lexical_5F_list_5F_entry_ (GGS__5B_LexicalListEntryAST_5D_ & ioArgument0,
                                                      Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'lexical_message_declaration' non terminal
@@ -2026,7 +2026,7 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_lexical_5F_message_5F_declaration_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_lexical_5F_message_5F_declaration_ (GGS__5B_lexicalMessageDeclarationAST_5D_ & ioArgument0,
+  public: virtual void nt_lexical_5F_message_5F_declaration_ (GGS__5B_LexicalMessageDeclarationAST_5D_ & ioArgument0,
                                                               Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'lexical_output_effective_argument' non terminal
@@ -2034,7 +2034,7 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_lexical_5F_output_5F_effective_5F_argument_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_lexical_5F_output_5F_effective_5F_argument_ (GGS_lexicalRoutineOrFunctionFormalInputArgumentAST & outArgument0,
+  public: virtual void nt_lexical_5F_output_5F_effective_5F_argument_ (GGS_LexicalRoutineOrFunctionFormalInputArgumentAST & outArgument0,
                                                                        Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'lexical_property_declaration' non terminal
@@ -2042,7 +2042,7 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_lexical_5F_property_5F_declaration_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_lexical_5F_property_5F_declaration_ (GGS__5B_lexicalAttributeAST_5D_ & ioArgument0,
+  public: virtual void nt_lexical_5F_property_5F_declaration_ (GGS__5B_LexicalAttributeAST_5D_ & ioArgument0,
                                                                Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'lexical_routine' non terminal
@@ -2050,7 +2050,7 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_lexical_5F_routine_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_lexical_5F_routine_ (GGS__5B_lexicalRoutineAST_5D_ & ioArgument0,
+  public: virtual void nt_lexical_5F_routine_ (GGS__5B_LexicalRoutineAST_5D_ & ioArgument0,
                                                Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'lexical_send_instruction' non terminal
@@ -2058,7 +2058,7 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_lexical_5F_send_5F_instruction_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_lexical_5F_send_5F_instruction_ (GGS_lexicalInstructionAST & outArgument0,
+  public: virtual void nt_lexical_5F_send_5F_instruction_ (GGS_LexicalInstructionAST & outArgument0,
                                                            Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'lexical_term' non terminal
@@ -2066,7 +2066,7 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_lexical_5F_term_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_lexical_5F_term_ (GGS_lexicalExpressionAST & outArgument0,
+  public: virtual void nt_lexical_5F_term_ (GGS_LexicalExpressionAST & outArgument0,
                                             Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'map_insert_setter_declaration' non terminal
@@ -2074,7 +2074,7 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_map_5F_insert_5F_setter_5F_declaration_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_map_5F_insert_5F_setter_5F_declaration_ (GGS__5B_insertSetterAST_5D_ & ioArgument0,
+  public: virtual void nt_map_5F_insert_5F_setter_5F_declaration_ (GGS__5B_InsertSetterAST_5D_ & ioArgument0,
                                                                    Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'method_declaration' non terminal
@@ -2083,7 +2083,7 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
 
 //----------- '' label
   public: virtual void nt_method_5F_declaration_ (const GGS_LocatedString inArgument0,
-                                                  GGS_galgasDeclarationAST & ioArgument1,
+                                                  GGS_GalgasDeclarationAST & ioArgument1,
                                                   Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'non_empty_output_expression_list' non terminal
@@ -2091,8 +2091,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_non_5F_empty_5F_output_5F_expression_5F_list_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_non_5F_empty_5F_output_5F_expression_5F_list_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                                         GGS__5B_actualOutputArgumentAST_5D_ & outArgument1,
+  public: virtual void nt_non_5F_empty_5F_output_5F_expression_5F_list_ (GGS_GalgasDeclarationAST & ioArgument0,
+                                                                         GGS__5B_ActualOutputArgumentAST_5D_ & outArgument1,
                                                                          Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'nonterminal_declaration' non terminal
@@ -2100,8 +2100,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_nonterminal_5F_declaration_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_nonterminal_5F_declaration_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                       GGS__5B_nonterminalDeclarationAST_5D_ & ioArgument1,
+  public: virtual void nt_nonterminal_5F_declaration_ (GGS_GalgasDeclarationAST & ioArgument0,
+                                                       GGS__5B_NonterminalDeclarationAST_5D_ & ioArgument1,
                                                        Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'output_expression_list' non terminal
@@ -2109,8 +2109,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_output_5F_expression_5F_list_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_output_5F_expression_5F_list_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                         GGS__5B_actualOutputArgumentAST_5D_ & outArgument1,
+  public: virtual void nt_output_5F_expression_5F_list_ (GGS_GalgasDeclarationAST & ioArgument0,
+                                                         GGS__5B_ActualOutputArgumentAST_5D_ & outArgument1,
                                                          Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'poisoned_var_list' non terminal
@@ -2126,8 +2126,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_primary_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_primary_ (GGS_galgasDeclarationAST & ioArgument0,
-                                    GGS_semanticExpressionAST & outArgument1,
+  public: virtual void nt_primary_ (GGS_GalgasDeclarationAST & ioArgument0,
+                                    GGS_SemanticExpressionAST & outArgument1,
                                     Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'primary_beginning_by_dot' non terminal
@@ -2135,8 +2135,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_primary_5F_beginning_5F_by_5F_dot_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_primary_5F_beginning_5F_by_5F_dot_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                              GGS_semanticExpressionAST & outArgument1,
+  public: virtual void nt_primary_5F_beginning_5F_by_5F_dot_ (GGS_GalgasDeclarationAST & ioArgument0,
+                                                              GGS_SemanticExpressionAST & outArgument1,
                                                               Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'primary_beginning_by_type' non terminal
@@ -2145,8 +2145,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
 
 //----------- '' label
   public: virtual void nt_primary_5F_beginning_5F_by_5F_type_ (const GGS_LocatedString inArgument0,
-                                                               GGS_galgasDeclarationAST & ioArgument1,
-                                                               GGS_semanticExpressionAST & outArgument2,
+                                                               GGS_GalgasDeclarationAST & ioArgument1,
+                                                               GGS_SemanticExpressionAST & outArgument2,
                                                                Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'primary_beginning_by_type_dot_name' non terminal
@@ -2156,8 +2156,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
 //----------- '' label
   public: virtual void nt_primary_5F_beginning_5F_by_5F_type_5F_dot_5F_name_ (const GGS_LocatedString inArgument0,
                                                                               const GGS_LocatedString inArgument1,
-                                                                              GGS_galgasDeclarationAST & ioArgument2,
-                                                                              GGS_semanticExpressionAST & outArgument3,
+                                                                              GGS_GalgasDeclarationAST & ioArgument2,
+                                                                              GGS_SemanticExpressionAST & outArgument3,
                                                                               Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'property_declaration' non terminal
@@ -2165,8 +2165,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_property_5F_declaration_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_property_5F_declaration_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                    GGS__5B_propertyInCollectionAST_5D_ & ioArgument1,
+  public: virtual void nt_property_5F_declaration_ (GGS_GalgasDeclarationAST & ioArgument0,
+                                                    GGS__5B_PropertyInCollectionAST_5D_ & ioArgument1,
                                                     Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'relation_factor' non terminal
@@ -2174,8 +2174,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_relation_5F_factor_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_relation_5F_factor_ (GGS_galgasDeclarationAST & ioArgument0,
-                                               GGS_semanticExpressionAST & outArgument1,
+  public: virtual void nt_relation_5F_factor_ (GGS_GalgasDeclarationAST & ioArgument0,
+                                               GGS_SemanticExpressionAST & outArgument1,
                                                Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'remove_setter_declaration' non terminal
@@ -2183,7 +2183,7 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_remove_5F_setter_5F_declaration_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_remove_5F_setter_5F_declaration_ (GGS__5B_mapAccessorAST_5D_ & ioArgument0,
+  public: virtual void nt_remove_5F_setter_5F_declaration_ (GGS__5B_MapAccessorAST_5D_ & ioArgument0,
                                                             Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'repeat_while_branch' non terminal
@@ -2191,7 +2191,7 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_repeat_5F_while_5F_branch_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_repeat_5F_while_5F_branch_ (GGS__5B_lexicalWhileBranchAST_5D_ & ioArgument0,
+  public: virtual void nt_repeat_5F_while_5F_branch_ (GGS__5B_LexicalWhileBranchAST_5D_ & ioArgument0,
                                                       Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'replace_setter_declaration' non terminal
@@ -2199,7 +2199,7 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_replace_5F_setter_5F_declaration_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_replace_5F_setter_5F_declaration_ (GGS__5B_mapAccessorAST_5D_ & ioArgument0,
+  public: virtual void nt_replace_5F_setter_5F_declaration_ (GGS__5B_MapAccessorAST_5D_ & ioArgument0,
                                                              Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'search_method_declaration' non terminal
@@ -2207,7 +2207,7 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_search_5F_method_5F_declaration_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_search_5F_method_5F_declaration_ (GGS__5B_mapAccessorAST_5D_ & ioArgument0,
+  public: virtual void nt_search_5F_method_5F_declaration_ (GGS__5B_MapAccessorAST_5D_ & ioArgument0,
                                                             Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'search_subcript_declaration' non terminal
@@ -2215,7 +2215,7 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_search_5F_subcript_5F_declaration_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_search_5F_subcript_5F_declaration_ (GGS__5B_mapAccessorAST_5D_ & ioArgument0,
+  public: virtual void nt_search_5F_subcript_5F_declaration_ (GGS__5B_MapAccessorAST_5D_ & ioArgument0,
                                                               Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'semantic_instruction' non terminal
@@ -2223,8 +2223,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_semantic_5F_instruction_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_semantic_5F_instruction_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                    GGS_semanticInstructionAST & outArgument1,
+  public: virtual void nt_semantic_5F_instruction_ (GGS_GalgasDeclarationAST & ioArgument0,
+                                                    GGS_SemanticInstructionAST & outArgument1,
                                                     Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'semantic_instruction_beginning_with_identifier' non terminal
@@ -2232,9 +2232,9 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_semantic_5F_instruction_5F_beginning_5F_with_5F_identifier_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_semantic_5F_instruction_5F_beginning_5F_with_5F_identifier_ (GGS_galgasDeclarationAST & ioArgument0,
+  public: virtual void nt_semantic_5F_instruction_5F_beginning_5F_with_5F_identifier_ (GGS_GalgasDeclarationAST & ioArgument0,
                                                                                        const GGS_Bool inArgument1,
-                                                                                       GGS_semanticInstructionAST & outArgument2,
+                                                                                       GGS_SemanticInstructionAST & outArgument2,
                                                                                        Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'semantic_instruction_list' non terminal
@@ -2242,8 +2242,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_semantic_5F_instruction_5F_list_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_semantic_5F_instruction_5F_list_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                            GGS__5B_semanticInstructionAST_5D_ & outArgument1,
+  public: virtual void nt_semantic_5F_instruction_5F_list_ (GGS_GalgasDeclarationAST & ioArgument0,
+                                                            GGS__5B_SemanticInstructionAST_5D_ & outArgument1,
                                                             Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'simple_expression' non terminal
@@ -2251,8 +2251,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_simple_5F_expression_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_simple_5F_expression_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                 GGS_semanticExpressionAST & outArgument1,
+  public: virtual void nt_simple_5F_expression_ (GGS_GalgasDeclarationAST & ioArgument0,
+                                                 GGS_SemanticExpressionAST & outArgument1,
                                                  Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'simple_type_definition' non terminal
@@ -2260,7 +2260,7 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_simple_5F_type_5F_definition_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_simple_5F_type_5F_definition_ (GGS_galgasDeclarationAST & ioArgument0,
+  public: virtual void nt_simple_5F_type_5F_definition_ (GGS_GalgasDeclarationAST & ioArgument0,
                                                          GGS_LocatedString & outArgument1,
                                                          Lexique_galgasScanner_34_ * inCompiler) ;
 
@@ -2270,8 +2270,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
 
 //----------- '' label
   public: virtual void nt_simple_5F_type_5F_followed_5F_by_5F_dot_5F_type_ (const GGS_LocatedString inArgument0,
-                                                                            GGS_galgasDeclarationAST & ioArgument1,
-                                                                            GGS_semanticExpressionAST & outArgument2,
+                                                                            GGS_GalgasDeclarationAST & ioArgument1,
+                                                                            GGS_SemanticExpressionAST & outArgument2,
                                                                             Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'sorted_array_sort_descriptor' non terminal
@@ -2279,7 +2279,7 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_sorted_5F_array_5F_sort_5F_descriptor_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_sorted_5F_array_5F_sort_5F_descriptor_ (GGS__5B_sortedArraySortDescriptorAST_5D_ & ioArgument0,
+  public: virtual void nt_sorted_5F_array_5F_sort_5F_descriptor_ (GGS__5B_SortedArraySortDescriptorAST_5D_ & ioArgument0,
                                                                   Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'start_symbol' non terminal
@@ -2287,19 +2287,19 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_start_5F_symbol_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_start_5F_symbol_ (GGS_galgasDeclarationAST & ioArgument0,
+  public: virtual void nt_start_5F_symbol_ (GGS_GalgasDeclarationAST & ioArgument0,
                                             Lexique_galgasScanner_34_ * inCompiler) ;
 
 //--- Start symbol
   public: static void performSourceFileParsing_ (Compiler * inCompiler,
                                                  GGS_LocatedString inFileName,
-                                                 GGS_galgasDeclarationAST & ioArgument0
+                                                 GGS_GalgasDeclarationAST & ioArgument0
                                                  COMMA_LOCATION_ARGS) ;
 
   public: static void _performSourceStringParsing_ (Compiler * inCompiler,
                                                     GGS_String inSourceString,
                                                     GGS_String inNameString,
-                                                    GGS_galgasDeclarationAST & ioArgument0
+                                                    GGS_GalgasDeclarationAST & ioArgument0
                                                     COMMA_LOCATION_ARGS) ;
 
 //--- Indexing
@@ -2319,9 +2319,9 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_switch_5F_case_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_switch_5F_case_ (GGS_galgasDeclarationAST & ioArgument0,
+  public: virtual void nt_switch_5F_case_ (GGS_GalgasDeclarationAST & ioArgument0,
                                            GGS__5B_LocatedString_5D_ & outArgument1,
-                                           GGS__5B_switchExtractedValuesAST_5D_ & outArgument2,
+                                           GGS__5B_SwitchExtractedValuesAST_5D_ & outArgument2,
                                            Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'switch_extracted_values' non terminal
@@ -2329,8 +2329,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_switch_5F_extracted_5F_values_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_switch_5F_extracted_5F_values_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                          GGS__5B_switchExtractedValuesAST_5D_ & outArgument1,
+  public: virtual void nt_switch_5F_extracted_5F_values_ (GGS_GalgasDeclarationAST & ioArgument0,
+                                                          GGS__5B_SwitchExtractedValuesAST_5D_ & outArgument1,
                                                           Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'syntax_directed_translation_result' non terminal
@@ -2338,8 +2338,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_syntax_5F_directed_5F_translation_5F_result_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_syntax_5F_directed_5F_translation_5F_result_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                                        GGS_abstractGrammarInstructionSyntaxDirectedTranslationResult & outArgument1,
+  public: virtual void nt_syntax_5F_directed_5F_translation_5F_result_ (GGS_GalgasDeclarationAST & ioArgument0,
+                                                                        GGS_AbstractGrammarInstructionSyntaxDirectedTranslationResult & outArgument1,
                                                                         Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'syntax_instruction' non terminal
@@ -2347,8 +2347,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_syntax_5F_instruction_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_syntax_5F_instruction_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                  GGS_syntaxInstructionAST & outArgument1,
+  public: virtual void nt_syntax_5F_instruction_ (GGS_GalgasDeclarationAST & ioArgument0,
+                                                  GGS_SyntaxInstructionAST & outArgument1,
                                                   Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'syntax_instruction_list' non terminal
@@ -2356,8 +2356,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_syntax_5F_instruction_5F_list_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_syntax_5F_instruction_5F_list_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                          GGS__5B_syntaxInstructionAST_5D_ & outArgument1,
+  public: virtual void nt_syntax_5F_instruction_5F_list_ (GGS_GalgasDeclarationAST & ioArgument0,
+                                                          GGS__5B_SyntaxInstructionAST_5D_ & outArgument1,
                                                           Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'syntax_rule_declaration' non terminal
@@ -2365,8 +2365,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_syntax_5F_rule_5F_declaration_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_syntax_5F_rule_5F_declaration_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                          GGS__5B_syntaxRuleAST_5D_ & ioArgument1,
+  public: virtual void nt_syntax_5F_rule_5F_declaration_ (GGS_GalgasDeclarationAST & ioArgument0,
+                                                          GGS__5B_SyntaxRuleAST_5D_ & ioArgument1,
                                                           Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'syntax_rule_label' non terminal
@@ -2374,9 +2374,9 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_syntax_5F_rule_5F_label_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_syntax_5F_rule_5F_label_ (GGS_galgasDeclarationAST & ioArgument0,
+  public: virtual void nt_syntax_5F_rule_5F_label_ (GGS_GalgasDeclarationAST & ioArgument0,
                                                     const GGS_LocatedString inArgument1,
-                                                    GGS__5B_syntaxRuleLabelAST_5D_ & ioArgument2,
+                                                    GGS__5B_SyntaxRuleLabelAST_5D_ & ioArgument2,
                                                     Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'template_for_instruction_element' non terminal
@@ -2384,8 +2384,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_template_5F_for_5F_instruction_5F_element_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_template_5F_for_5F_instruction_5F_element_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                                      GGS__5B_templateStringForInstructionEnumeratedElementAST_5D_ & ioArgument1,
+  public: virtual void nt_template_5F_for_5F_instruction_5F_element_ (GGS_GalgasDeclarationAST & ioArgument0,
+                                                                      GGS__5B_TemplateStringForInstructionEnumeratedElementAST_5D_ & ioArgument1,
                                                                       Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'template_for_instruction_enumerated_object' non terminal
@@ -2393,8 +2393,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_template_5F_for_5F_instruction_5F_enumerated_5F_object_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_template_5F_for_5F_instruction_5F_enumerated_5F_object_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                                                   GGS_abstractTemplateStringEnumeratedCollectionAST & outArgument1,
+  public: virtual void nt_template_5F_for_5F_instruction_5F_enumerated_5F_object_ (GGS_GalgasDeclarationAST & ioArgument0,
+                                                                                   GGS_AbstractTemplateStringEnumeratedCollectionAST & outArgument1,
                                                                                    Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'template_string_if_instruction_core' non terminal
@@ -2402,8 +2402,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_template_5F_string_5F_if_5F_instruction_5F_core_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_template_5F_string_5F_if_5F_instruction_5F_core_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                                            GGS_templateStringAbstractInstructionAST & outArgument1,
+  public: virtual void nt_template_5F_string_5F_if_5F_instruction_5F_core_ (GGS_GalgasDeclarationAST & ioArgument0,
+                                                                            GGS_TemplateStringAbstractInstructionAST & outArgument1,
                                                                             Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'template_string_instruction' non terminal
@@ -2411,8 +2411,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_template_5F_string_5F_instruction_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_template_5F_string_5F_instruction_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                              GGS_templateStringAbstractInstructionAST & outArgument1,
+  public: virtual void nt_template_5F_string_5F_instruction_ (GGS_GalgasDeclarationAST & ioArgument0,
+                                                              GGS_TemplateStringAbstractInstructionAST & outArgument1,
                                                               Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'template_string_instruction_list' non terminal
@@ -2420,8 +2420,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_template_5F_string_5F_instruction_5F_list_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_template_5F_string_5F_instruction_5F_list_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                                      GGS__5B_templateStringAbstractInstructionAST_5D_ & outArgument1,
+  public: virtual void nt_template_5F_string_5F_instruction_5F_list_ (GGS_GalgasDeclarationAST & ioArgument0,
+                                                                      GGS__5B_TemplateStringAbstractInstructionAST_5D_ & outArgument1,
                                                                       Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'template_switch_case' non terminal
@@ -2430,7 +2430,7 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
 
 //----------- '' label
   public: virtual void nt_template_5F_switch_5F_case_ (GGS__5B_LocatedString_5D_ & outArgument0,
-                                                       GGS__5B_switchExtractedValuesAST_5D_ & outArgument1,
+                                                       GGS__5B_SwitchExtractedValuesAST_5D_ & outArgument1,
                                                        Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'term' non terminal
@@ -2438,8 +2438,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_term_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_term_ (GGS_galgasDeclarationAST & ioArgument0,
-                                 GGS_semanticExpressionAST & outArgument1,
+  public: virtual void nt_term_ (GGS_GalgasDeclarationAST & ioArgument0,
+                                 GGS_SemanticExpressionAST & outArgument1,
                                  Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'terminal_declaration' non terminal
@@ -2447,7 +2447,7 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_terminal_5F_declaration_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_terminal_5F_declaration_ (GGS__5B_terminalDeclarationAST_5D_ & ioArgument0,
+  public: virtual void nt_terminal_5F_declaration_ (GGS__5B_TerminalDeclarationAST_5D_ & ioArgument0,
                                                     Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'terminal_instruction_indexing' non terminal
@@ -2463,7 +2463,7 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_type_5F_definition_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_type_5F_definition_ (GGS_galgasDeclarationAST & ioArgument0,
+  public: virtual void nt_type_5F_definition_ (GGS_GalgasDeclarationAST & ioArgument0,
                                                GGS_LocatedString & outArgument1,
                                                Lexique_galgasScanner_34_ * inCompiler) ;
 

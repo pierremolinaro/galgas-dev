@@ -441,7 +441,7 @@ printDecisionTable (const PureBNFproductionsList & inPureBNFproductions,
 //--------------------------------------------------------------------------------------------------
 
 static void
-generate_LL1_grammar_Cpp_file (const GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis & inNonTerminalSymbolSortedListForGrammarAnalysis,
+generate_LL1_grammar_Cpp_file (const GGS_NonTerminalSymbolSortedArrayForGrammarAnalysis & inNonTerminalSymbolSortedListForGrammarAnalysis,
                                const uint32_t inOriginalGrammarStartSymbol,
                                const String & inTargetFileName,
                                String & ioCppFileContents,
@@ -460,7 +460,7 @@ generate_LL1_grammar_Cpp_file (const GGS_nonTerminalSymbolSortedArrayForGrammarA
   ioCppFileContents.appendCString ("static const int32_t gProductions_") ;
   ioCppFileContents.appendString (inTargetFileName) ;
   ioCppFileContents.appendCString (" [] = {\n") ;
-  UpEnumerator_nonTerminalSymbolSortedArrayForGrammarAnalysis nonTerminal (inNonTerminalSymbolSortedListForGrammarAnalysis) ;
+  UpEnumerator_NonTerminalSymbolSortedArrayForGrammarAnalysis nonTerminal (inNonTerminalSymbolSortedListForGrammarAnalysis) ;
   int16_t productionIndex = 0 ;
   bool first = true ;
   while (nonTerminal.hasCurrentObject ()) {
@@ -600,7 +600,7 @@ generate_LL1_grammar_Cpp_file (const GGS_nonTerminalSymbolSortedArrayForGrammarA
                                      "indexing",
                                      "") ;
     ioCppFileContents.appendCString ("}\n\n") ;
-    UpEnumerator_nonterminalSymbolLabelMapForGrammarAnalysis currentAltForNonTerminal (nonTerminal.current (HERE).mProperty_mNonterminalSymbolParametersMap) ;
+    UpEnumerator_NonterminalSymbolLabelMapForGrammarAnalysis currentAltForNonTerminal (nonTerminal.current (HERE).mProperty_mNonterminalSymbolParametersMap) ;
     while (currentAltForNonTerminal.hasCurrentObject ()) {
       ioCppFileContents.appendCString ("void cGrammar_") ;
       ioCppFileContents.appendString (inTargetFileName.identifierRepresentation ()) ;
@@ -609,23 +609,23 @@ generate_LL1_grammar_Cpp_file (const GGS_nonTerminalSymbolSortedArrayForGrammarA
       ioCppFileContents.appendCString ("_") ;
       ioCppFileContents.appendString (currentAltForNonTerminal.current (HERE).mProperty_lkey.mProperty_string.stringValue ().identifierRepresentation ()) ;
       ioCppFileContents.appendCString (" (") ;
-      UpEnumerator__5B_signatureElementForGrammarAnalysis_5D_ parametre (currentAltForNonTerminal.current (HERE).mProperty_mFormalParametersList) ;
+      UpEnumerator__5B_SignatureElementForGrammarAnalysis_5D_ parametre (currentAltForNonTerminal.current (HERE).mProperty_mFormalParametersList) ;
       int16_t numeroParametre = 1 ;
       while (parametre.hasCurrentObject ()) {
-        if (parametre.current (HERE).mProperty_mFormalArgumentPassingModeForGrammarAnalysis.enumValue () == GGS_formalArgumentPassingModeAST::Enumeration::enum_argumentConstantIn) {
+        if (parametre.current (HERE).mProperty_mFormalArgumentPassingModeForGrammarAnalysis.enumValue () == GGS_FormalArgumentPassingModeAST::Enumeration::enum_argumentConstantIn) {
           ioCppFileContents.appendCString ("const ") ;
         }
         ioCppFileContents.appendCString ("GGS_") ;
         ioCppFileContents.appendString (parametre.current (HERE).mProperty_mGalgasTypeNameForGrammarAnalysis.mProperty_string.stringValue ().identifierRepresentation ()) ;
         switch (parametre.current (HERE).mProperty_mFormalArgumentPassingModeForGrammarAnalysis.enumValue ()) {
-        case GGS_formalArgumentPassingModeAST::Enumeration::enum_argumentConstantIn :
+        case GGS_FormalArgumentPassingModeAST::Enumeration::enum_argumentConstantIn :
           ioCppFileContents.appendCString (" ") ;
           break ;
-        case GGS_formalArgumentPassingModeAST::Enumeration::enum_argumentVarIn :
+        case GGS_FormalArgumentPassingModeAST::Enumeration::enum_argumentVarIn :
           ioCppFileContents.appendCString (" ") ;
           break ;
-        case GGS_formalArgumentPassingModeAST::Enumeration::enum_argumentInOut :
-        case GGS_formalArgumentPassingModeAST::Enumeration::enum_argumentOut :
+        case GGS_FormalArgumentPassingModeAST::Enumeration::enum_argumentInOut :
+        case GGS_FormalArgumentPassingModeAST::Enumeration::enum_argumentOut :
           ioCppFileContents.appendCString (" & ") ;
           break ;
         default : break ;
@@ -757,24 +757,24 @@ generate_LL1_grammar_Cpp_file (const GGS_nonTerminalSymbolSortedArrayForGrammarA
           ioCppFileContents.appendCString (",\n                                ") ;
         }
         ioCppFileContents.appendCString ("GGS_LocatedString inFilePath") ;
-        UpEnumerator__5B_signatureElementForGrammarAnalysis_5D_ parametre (currentAltForNonTerminal.current (HERE).mProperty_mFormalParametersList) ;
+        UpEnumerator__5B_SignatureElementForGrammarAnalysis_5D_ parametre (currentAltForNonTerminal.current (HERE).mProperty_mFormalParametersList) ;
         int16_t numeroParametre = 1 ;
         while (parametre.hasCurrentObject ()) {
           ioCppFileContents.appendCString (",\n                                ") ;
-          if (parametre.current (HERE).mProperty_mFormalArgumentPassingModeForGrammarAnalysis.enumValue () == GGS_formalArgumentPassingModeAST::Enumeration::enum_argumentConstantIn) {
+          if (parametre.current (HERE).mProperty_mFormalArgumentPassingModeForGrammarAnalysis.enumValue () == GGS_FormalArgumentPassingModeAST::Enumeration::enum_argumentConstantIn) {
             ioCppFileContents.appendCString ("const ") ;
           }
           ioCppFileContents.appendCString ("GGS_") ;
           ioCppFileContents.appendString (parametre.current (HERE).mProperty_mGalgasTypeNameForGrammarAnalysis.mProperty_string.stringValue ().identifierRepresentation ()) ;
           switch (parametre.current (HERE).mProperty_mFormalArgumentPassingModeForGrammarAnalysis.enumValue ()) {
-          case GGS_formalArgumentPassingModeAST::Enumeration::enum_argumentConstantIn :
+          case GGS_FormalArgumentPassingModeAST::Enumeration::enum_argumentConstantIn :
             ioCppFileContents.appendCString (" ") ;
             break ;
-          case GGS_formalArgumentPassingModeAST::Enumeration::enum_argumentVarIn :
+          case GGS_FormalArgumentPassingModeAST::Enumeration::enum_argumentVarIn :
             ioCppFileContents.appendCString (" ") ;
             break ;
-          case GGS_formalArgumentPassingModeAST::Enumeration::enum_argumentInOut :
-          case GGS_formalArgumentPassingModeAST::Enumeration::enum_argumentOut :
+          case GGS_FormalArgumentPassingModeAST::Enumeration::enum_argumentInOut :
+          case GGS_FormalArgumentPassingModeAST::Enumeration::enum_argumentOut :
             ioCppFileContents.appendCString (" & ") ;
             break ;
           default : break ;
@@ -883,20 +883,20 @@ generate_LL1_grammar_Cpp_file (const GGS_nonTerminalSymbolSortedArrayForGrammarA
         numeroParametre = 1 ;
         while (parametre.hasCurrentObject ()) {
           ioCppFileContents.appendCString (",\n                                ") ;
-          if (parametre.current (HERE).mProperty_mFormalArgumentPassingModeForGrammarAnalysis.enumValue () == GGS_formalArgumentPassingModeAST::Enumeration::enum_argumentConstantIn) {
+          if (parametre.current (HERE).mProperty_mFormalArgumentPassingModeForGrammarAnalysis.enumValue () == GGS_FormalArgumentPassingModeAST::Enumeration::enum_argumentConstantIn) {
             ioCppFileContents.appendCString ("const ") ;
           }
           ioCppFileContents.appendCString ("GGS_") ;
           ioCppFileContents.appendString (parametre.current (HERE).mProperty_mGalgasTypeNameForGrammarAnalysis.mProperty_string.stringValue ().identifierRepresentation ()) ;
           switch (parametre.current (HERE).mProperty_mFormalArgumentPassingModeForGrammarAnalysis.enumValue ()) {
-          case GGS_formalArgumentPassingModeAST::Enumeration::enum_argumentConstantIn :
+          case GGS_FormalArgumentPassingModeAST::Enumeration::enum_argumentConstantIn :
             ioCppFileContents.appendCString (" ") ;
             break ;
-          case GGS_formalArgumentPassingModeAST::Enumeration::enum_argumentVarIn :
+          case GGS_FormalArgumentPassingModeAST::Enumeration::enum_argumentVarIn :
             ioCppFileContents.appendCString (" ") ;
             break ;
-          case GGS_formalArgumentPassingModeAST::Enumeration::enum_argumentInOut :
-          case GGS_formalArgumentPassingModeAST::Enumeration::enum_argumentOut :
+          case GGS_FormalArgumentPassingModeAST::Enumeration::enum_argumentInOut :
+          case GGS_FormalArgumentPassingModeAST::Enumeration::enum_argumentOut :
             ioCppFileContents.appendCString (" & ") ;
             break ;
           default : break ;
@@ -994,7 +994,7 @@ LL1_computations (const PureBNFproductionsList & inPureBNFproductions,
                   const GenericUniqueArray <bool> & inVocabularyDerivingToEmpty_Array,
                   const BinaryDecisionDiagramRelation & inFIRSTsets,
                   const BinaryDecisionDiagramRelation & inFOLLOWsets,
-                  const GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis & inNonTerminalSymbolSortedListForGrammarAnalysis,
+                  const GGS_NonTerminalSymbolSortedArrayForGrammarAnalysis & inNonTerminalSymbolSortedListForGrammarAnalysis,
                   const uint32_t inOriginalGrammarStartSymbol,
                   const String & inTargetFileName,
                   String & ioCppFileContents,

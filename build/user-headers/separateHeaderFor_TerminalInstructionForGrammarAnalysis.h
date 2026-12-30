@@ -3,13 +3,13 @@
 
 //--- END OF USER ZONE 1
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @terminalInstructionForGrammarAnalysis class
+// Phase 2: pointer class for @TerminalInstructionForGrammarAnalysis class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_terminalInstructionForGrammarAnalysis : public cPtr_abstractSyntaxInstructionForGrammarAnalysis {
+class cPtr_TerminalInstructionForGrammarAnalysis : public cPtr_AbstractSyntaxInstructionForGrammarAnalysis {
 
 //--------------------------------- Initializers
-  public: void terminalInstructionForGrammarAnalysis_init_21__21__21_ (const class GGS_Location & inOperand0,
+  public: void TerminalInstructionForGrammarAnalysis_init_21__21__21_ (const class GGS_Location & inOperand0,
                                                                        const class GGS_LocatedString & inOperand1,
                                                                        const class GGS_U_33__32_ & inOperand2,
                                                                        Compiler * inCompiler) ;
@@ -19,7 +19,7 @@ class cPtr_terminalInstructionForGrammarAnalysis : public cPtr_abstractSyntaxIns
   public: virtual class GGS_Bool getter_isLinear (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc tikzNodeForSyntaxInstruction
-  public: virtual void method_tikzNodeForSyntaxInstruction (class GGS__5B_row_5D_ & arg_ioRowList,
+  public: virtual void method_tikzNodeForSyntaxInstruction (class GGS__5B_Row_5D_ & arg_ioRowList,
            const class GGS_U_33__32_ arg_inRow,
            class GGS_U_33__32_ & arg_ioColumn,
            class GGS_String & arg_ioCurrentNode,
@@ -54,10 +54,10 @@ class cPtr_terminalInstructionForGrammarAnalysis : public cPtr_abstractSyntaxIns
 
 
 //--- Default constructor
-  public: cPtr_terminalInstructionForGrammarAnalysis (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_TerminalInstructionForGrammarAnalysis (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_terminalInstructionForGrammarAnalysis (const GGS_Location & in_mStartLocation,
+  public: cPtr_TerminalInstructionForGrammarAnalysis (const GGS_Location & in_mStartLocation,
                                                       const GGS_LocatedString & in_mTerminalSymbolName,
                                                       const GGS_U_33__32_ & in_mTerminalSymbolIndex,
                                                       Compiler * inCompiler
@@ -67,7 +67,7 @@ class cPtr_terminalInstructionForGrammarAnalysis : public cPtr_abstractSyntaxIns
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@terminalInstructionForGrammarAnalysis" ; }
+  public: virtual const char * internalDescription (void) const override { return "@TerminalInstructionForGrammarAnalysis" ; }
 
 
 

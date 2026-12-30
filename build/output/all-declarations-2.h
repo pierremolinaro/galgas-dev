@@ -10,10 +10,10 @@
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: optionset @typeFeatures
+// Phase 1: optionset @TypeFeatures
 //--------------------------------------------------------------------------------------------------
 
-class GGS_typeFeatures final {
+class GGS_TypeFeatures final {
 //--------------------------------- Properties
   private: uint64_t mFlags ;
   private: bool mIsValid ;
@@ -23,118 +23,118 @@ class GGS_typeFeatures final {
   public: inline void drop (void) { mIsValid = false ; }
 
 //--------------------------------- Default constructor
-  public: GGS_typeFeatures (void) ;
+  public: GGS_TypeFeatures (void) ;
 
 //--------------------------------- Private constructor
-  private: GGS_typeFeatures (const uint64_t inFlags) ;
+  private: GGS_TypeFeatures (const uint64_t inFlags) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_typeFeatures init (LOCATION_ARGS) ;
+  public: static GGS_TypeFeatures init (LOCATION_ARGS) ;
 
 //--------------------------------- GALGAS class functions
-  public: static class GGS_typeFeatures class_func_andAssignOperatorWithExpression (LOCATION_ARGS) ;
+  public: static class GGS_TypeFeatures class_func_andAssignOperatorWithExpression (LOCATION_ARGS) ;
 
-  public: static class GGS_typeFeatures class_func_clonable (LOCATION_ARGS) ;
+  public: static class GGS_TypeFeatures class_func_clonable (LOCATION_ARGS) ;
 
-  public: static class GGS_typeFeatures class_func_comparable (LOCATION_ARGS) ;
+  public: static class GGS_TypeFeatures class_func_comparable (LOCATION_ARGS) ;
 
-  public: static class GGS_typeFeatures class_func_divAssignOperatorWithExpression (LOCATION_ARGS) ;
+  public: static class GGS_TypeFeatures class_func_divAssignOperatorWithExpression (LOCATION_ARGS) ;
 
-  public: static class GGS_typeFeatures class_func_doNotGenererateObjectCompare (LOCATION_ARGS) ;
+  public: static class GGS_TypeFeatures class_func_doNotGenererateObjectCompare (LOCATION_ARGS) ;
 
-  public: static class GGS_typeFeatures class_func_equatable (LOCATION_ARGS) ;
+  public: static class GGS_TypeFeatures class_func_equatable (LOCATION_ARGS) ;
 
-  public: static class GGS_typeFeatures class_func_generateDescriptionGetterDeclaration (LOCATION_ARGS) ;
+  public: static class GGS_TypeFeatures class_func_generateDescriptionGetterDeclaration (LOCATION_ARGS) ;
 
-  public: static class GGS_typeFeatures class_func_generateSynthetizedInitializer (LOCATION_ARGS) ;
+  public: static class GGS_TypeFeatures class_func_generateSynthetizedInitializer (LOCATION_ARGS) ;
 
-  public: static class GGS_typeFeatures class_func_infixAddOperator (LOCATION_ARGS) ;
+  public: static class GGS_TypeFeatures class_func_infixAddOperator (LOCATION_ARGS) ;
 
-  public: static class GGS_typeFeatures class_func_infixAddOperatorNoOVF (LOCATION_ARGS) ;
+  public: static class GGS_TypeFeatures class_func_infixAddOperatorNoOVF (LOCATION_ARGS) ;
 
-  public: static class GGS_typeFeatures class_func_infixAndOperator (LOCATION_ARGS) ;
+  public: static class GGS_TypeFeatures class_func_infixAndOperator (LOCATION_ARGS) ;
 
-  public: static class GGS_typeFeatures class_func_infixDivOperator (LOCATION_ARGS) ;
+  public: static class GGS_TypeFeatures class_func_infixDivOperator (LOCATION_ARGS) ;
 
-  public: static class GGS_typeFeatures class_func_infixDivOperatorNoOVF (LOCATION_ARGS) ;
+  public: static class GGS_TypeFeatures class_func_infixDivOperatorNoOVF (LOCATION_ARGS) ;
 
-  public: static class GGS_typeFeatures class_func_infixModOperator (LOCATION_ARGS) ;
+  public: static class GGS_TypeFeatures class_func_infixModOperator (LOCATION_ARGS) ;
 
-  public: static class GGS_typeFeatures class_func_infixMulOperator (LOCATION_ARGS) ;
+  public: static class GGS_TypeFeatures class_func_infixMulOperator (LOCATION_ARGS) ;
 
-  public: static class GGS_typeFeatures class_func_infixMulOperatorNoOVF (LOCATION_ARGS) ;
+  public: static class GGS_TypeFeatures class_func_infixMulOperatorNoOVF (LOCATION_ARGS) ;
 
-  public: static class GGS_typeFeatures class_func_infixOrOperator (LOCATION_ARGS) ;
+  public: static class GGS_TypeFeatures class_func_infixOrOperator (LOCATION_ARGS) ;
 
-  public: static class GGS_typeFeatures class_func_infixShiftOperator (LOCATION_ARGS) ;
+  public: static class GGS_TypeFeatures class_func_infixShiftOperator (LOCATION_ARGS) ;
 
-  public: static class GGS_typeFeatures class_func_infixSubOperator (LOCATION_ARGS) ;
+  public: static class GGS_TypeFeatures class_func_infixSubOperator (LOCATION_ARGS) ;
 
-  public: static class GGS_typeFeatures class_func_infixSubOperatorNoOVF (LOCATION_ARGS) ;
+  public: static class GGS_TypeFeatures class_func_infixSubOperatorNoOVF (LOCATION_ARGS) ;
 
-  public: static class GGS_typeFeatures class_func_infixXorOperator (LOCATION_ARGS) ;
+  public: static class GGS_TypeFeatures class_func_infixXorOperator (LOCATION_ARGS) ;
 
-  public: static class GGS_typeFeatures class_func_minusAssignOperatorWithExpression (LOCATION_ARGS) ;
+  public: static class GGS_TypeFeatures class_func_minusAssignOperatorWithExpression (LOCATION_ARGS) ;
 
-  public: static class GGS_typeFeatures class_func_mulAssignOperatorWithExpression (LOCATION_ARGS) ;
+  public: static class GGS_TypeFeatures class_func_mulAssignOperatorWithExpression (LOCATION_ARGS) ;
 
-  public: static class GGS_typeFeatures class_func_orAssignOperatorWithExpression (LOCATION_ARGS) ;
+  public: static class GGS_TypeFeatures class_func_orAssignOperatorWithExpression (LOCATION_ARGS) ;
 
-  public: static class GGS_typeFeatures class_func_plusAssignOperatorWithExpression (LOCATION_ARGS) ;
+  public: static class GGS_TypeFeatures class_func_plusAssignOperatorWithExpression (LOCATION_ARGS) ;
 
-  public: static class GGS_typeFeatures class_func_prefixMinusOperator (LOCATION_ARGS) ;
+  public: static class GGS_TypeFeatures class_func_prefixMinusOperator (LOCATION_ARGS) ;
 
-  public: static class GGS_typeFeatures class_func_prefixMinusOperatorNoOVF (LOCATION_ARGS) ;
+  public: static class GGS_TypeFeatures class_func_prefixMinusOperatorNoOVF (LOCATION_ARGS) ;
 
-  public: static class GGS_typeFeatures class_func_prefixNotOperator (LOCATION_ARGS) ;
+  public: static class GGS_TypeFeatures class_func_prefixNotOperator (LOCATION_ARGS) ;
 
-  public: static class GGS_typeFeatures class_func_prefixPlusOperator (LOCATION_ARGS) ;
+  public: static class GGS_TypeFeatures class_func_prefixPlusOperator (LOCATION_ARGS) ;
 
-  public: static class GGS_typeFeatures class_func_prefixTildeOperator (LOCATION_ARGS) ;
+  public: static class GGS_TypeFeatures class_func_prefixTildeOperator (LOCATION_ARGS) ;
 
-  public: static class GGS_typeFeatures class_func_referenceEquatable (LOCATION_ARGS) ;
+  public: static class GGS_TypeFeatures class_func_referenceEquatable (LOCATION_ARGS) ;
 
-  public: static class GGS_typeFeatures class_func_xorAssignOperatorWithExpression (LOCATION_ARGS) ;
+  public: static class GGS_TypeFeatures class_func_xorAssignOperatorWithExpression (LOCATION_ARGS) ;
 
 //--------------------------------- &= operator
-  public: void andAssignOperation (const GGS_typeFeatures inOperand,
+  public: void andAssignOperation (const GGS_TypeFeatures inOperand,
                                    Compiler * inCompiler
                                    COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- |= operator
-  public: void orAssignOperation (const GGS_typeFeatures inOperand,
+  public: void orAssignOperation (const GGS_TypeFeatures inOperand,
                                   Compiler * inCompiler
                                   COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- ^= operator
-  public: void xorAssignOperation (const GGS_typeFeatures inOperand,
+  public: void xorAssignOperation (const GGS_TypeFeatures inOperand,
                                    Compiler * inCompiler
                                    COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- -= operator
-  public: void minusAssignOperation (const GGS_typeFeatures inOperand,
+  public: void minusAssignOperation (const GGS_TypeFeatures inOperand,
                                      Compiler * inCompiler
                                      COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- & operator
-  public: GGS_typeFeatures operator_and (const GGS_typeFeatures & inOperand
+  public: GGS_TypeFeatures operator_and (const GGS_TypeFeatures & inOperand
                                          COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- | operator
-  public: GGS_typeFeatures operator_or (const GGS_typeFeatures & inOperand
+  public: GGS_TypeFeatures operator_or (const GGS_TypeFeatures & inOperand
                                         COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- ^ operator
-  public: GGS_typeFeatures operator_xor (const GGS_typeFeatures & inOperand
+  public: GGS_TypeFeatures operator_xor (const GGS_TypeFeatures & inOperand
                                          COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- ~ operator
-  public: GGS_typeFeatures operator_tilde (LOCATION_ARGS) const ;
+  public: GGS_TypeFeatures operator_tilde (LOCATION_ARGS) const ;
 
 //--------------------------------- - operator
-  public: GGS_typeFeatures subtract_operation (const GGS_typeFeatures & inOperand,
+  public: GGS_TypeFeatures subtract_operation (const GGS_TypeFeatures & inOperand,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const ;
 
@@ -148,7 +148,7 @@ class GGS_typeFeatures final {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_Bool getter_contains (const class GGS_typeFeatures & constinOperand0
+  public: class GGS_Bool getter_contains (const class GGS_TypeFeatures & constinOperand0
                                           COMMA_LOCATION_ARGS) const ;
 
 
@@ -160,12 +160,12 @@ class GGS_typeFeatures final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum @headerKind (no associated value)
+//   enum @HeaderKind (no associated value)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_headerKind final {
+class GGS_HeaderKind final {
 //--------------------------------- Default constructor
-  public: GGS_headerKind (void) ;
+  public: GGS_HeaderKind (void) ;
 
 //--------------------------------- Enumeration
   public: enum class Enumeration : uint32_t {
@@ -198,11 +198,11 @@ class GGS_headerKind final {
 
 //--------------------------------- Initializers
 //--------------------------------- GALGAS class functions
-  public: static class GGS_headerKind class_func_noHeader (LOCATION_ARGS) ;
+  public: static class GGS_HeaderKind class_func_noHeader (LOCATION_ARGS) ;
 
-  public: static class GGS_headerKind class_func_oneHeader (LOCATION_ARGS) ;
+  public: static class GGS_HeaderKind class_func_oneHeader (LOCATION_ARGS) ;
 
-  public: static class GGS_headerKind class_func_twoHeaders (LOCATION_ARGS) ;
+  public: static class GGS_HeaderKind class_func_twoHeaders (LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
   public: GGS_String getter_description (LOCATION_ARGS) const ;
@@ -223,10 +223,10 @@ class GGS_headerKind final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @unifiedTypeDefinition struct
+// Phase 1: @UnifiedTypeDefinition struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_unifiedTypeDefinition final {
+class GGS_UnifiedTypeDefinition final {
 //--------------------------------- Properties
   public: GGS_LocatedString mProperty_typeName ;
   public: inline GGS_LocatedString readProperty_typeName (void) const {
@@ -248,18 +248,18 @@ class GGS_unifiedTypeDefinition final {
     return mProperty_isFinal ;
   }
 
-  public: GGS_unifiedTypeMapEntry mProperty_superType ;
-  public: inline GGS_unifiedTypeMapEntry readProperty_superType (void) const {
+  public: GGS_UnifiedTypeMapEntry mProperty_superType ;
+  public: inline GGS_UnifiedTypeMapEntry readProperty_superType (void) const {
     return mProperty_superType ;
   }
 
-  public: GGS_typeKindEnum mProperty_typeKind ;
-  public: inline GGS_typeKindEnum readProperty_typeKind (void) const {
+  public: GGS_TypeKindEnum mProperty_typeKind ;
+  public: inline GGS_TypeKindEnum readProperty_typeKind (void) const {
     return mProperty_typeKind ;
   }
 
-  public: GGS_constantIndexMap mProperty_enumConstantMap ;
-  public: inline GGS_constantIndexMap readProperty_enumConstantMap (void) const {
+  public: GGS_ConstantIndexMap mProperty_enumConstantMap ;
+  public: inline GGS_ConstantIndexMap readProperty_enumConstantMap (void) const {
     return mProperty_enumConstantMap ;
   }
 
@@ -268,73 +268,73 @@ class GGS_unifiedTypeDefinition final {
     return mProperty_supportArrayLiteral ;
   }
 
-  public: GGS__5B_typedProperty_5D_ mProperty_allTypedPropertyList ;
-  public: inline GGS__5B_typedProperty_5D_ readProperty_allTypedPropertyList (void) const {
+  public: GGS__5B_TypedProperty_5D_ mProperty_allTypedPropertyList ;
+  public: inline GGS__5B_TypedProperty_5D_ readProperty_allTypedPropertyList (void) const {
     return mProperty_allTypedPropertyList ;
   }
 
-  public: GGS_propertyMap mProperty_propertyMap ;
-  public: inline GGS_propertyMap readProperty_propertyMap (void) const {
+  public: GGS_PropertyMap mProperty_propertyMap ;
+  public: inline GGS_PropertyMap readProperty_propertyMap (void) const {
     return mProperty_propertyMap ;
   }
 
-  public: GGS__5B_typedProperty_5D_ mProperty_currentTypedPropertyList ;
-  public: inline GGS__5B_typedProperty_5D_ readProperty_currentTypedPropertyList (void) const {
+  public: GGS__5B_TypedProperty_5D_ mProperty_currentTypedPropertyList ;
+  public: inline GGS__5B_TypedProperty_5D_ readProperty_currentTypedPropertyList (void) const {
     return mProperty_currentTypedPropertyList ;
   }
 
-  public: GGS_initializerMap mProperty_initializerMap ;
-  public: inline GGS_initializerMap readProperty_initializerMap (void) const {
+  public: GGS_InitializerMap mProperty_initializerMap ;
+  public: inline GGS_InitializerMap readProperty_initializerMap (void) const {
     return mProperty_initializerMap ;
   }
 
-  public: GGS_classFunctionMap mProperty_classFunctionMap ;
-  public: inline GGS_classFunctionMap readProperty_classFunctionMap (void) const {
+  public: GGS_ClassFunctionMap mProperty_classFunctionMap ;
+  public: inline GGS_ClassFunctionMap readProperty_classFunctionMap (void) const {
     return mProperty_classFunctionMap ;
   }
 
-  public: GGS_getterMap mProperty_getterMap ;
-  public: inline GGS_getterMap readProperty_getterMap (void) const {
+  public: GGS_GetterMap mProperty_getterMap ;
+  public: inline GGS_GetterMap readProperty_getterMap (void) const {
     return mProperty_getterMap ;
   }
 
-  public: GGS_setterMap mProperty_setterMap ;
-  public: inline GGS_setterMap readProperty_setterMap (void) const {
+  public: GGS_SetterMap mProperty_setterMap ;
+  public: inline GGS_SetterMap readProperty_setterMap (void) const {
     return mProperty_setterMap ;
   }
 
-  public: GGS_instanceMethodMap mProperty_instanceMethodMap ;
-  public: inline GGS_instanceMethodMap readProperty_instanceMethodMap (void) const {
+  public: GGS_InstanceMethodMap mProperty_instanceMethodMap ;
+  public: inline GGS_InstanceMethodMap readProperty_instanceMethodMap (void) const {
     return mProperty_instanceMethodMap ;
   }
 
-  public: GGS_classMethodMap mProperty_classMethodMap ;
-  public: inline GGS_classMethodMap readProperty_classMethodMap (void) const {
+  public: GGS_ClassMethodMap mProperty_classMethodMap ;
+  public: inline GGS_ClassMethodMap readProperty_classMethodMap (void) const {
     return mProperty_classMethodMap ;
   }
 
-  public: GGS_unifiedTypeMapEntry mProperty_unwrappedType ;
-  public: inline GGS_unifiedTypeMapEntry readProperty_unwrappedType (void) const {
+  public: GGS_UnifiedTypeMapEntry mProperty_unwrappedType ;
+  public: inline GGS_UnifiedTypeMapEntry readProperty_unwrappedType (void) const {
     return mProperty_unwrappedType ;
   }
 
-  public: GGS_readSubscriptMap mProperty_readSubscriptMap ;
-  public: inline GGS_readSubscriptMap readProperty_readSubscriptMap (void) const {
+  public: GGS_ReadSubscriptMap mProperty_readSubscriptMap ;
+  public: inline GGS_ReadSubscriptMap readProperty_readSubscriptMap (void) const {
     return mProperty_readSubscriptMap ;
   }
 
-  public: GGS_writeSubscriptMap mProperty_writeSubscriptMap ;
-  public: inline GGS_writeSubscriptMap readProperty_writeSubscriptMap (void) const {
+  public: GGS_WriteSubscriptMap mProperty_writeSubscriptMap ;
+  public: inline GGS_WriteSubscriptMap readProperty_writeSubscriptMap (void) const {
     return mProperty_writeSubscriptMap ;
   }
 
-  public: GGS__5B_enumerationDescriptor_5D_ mProperty_enumerationDescriptorList ;
-  public: inline GGS__5B_enumerationDescriptor_5D_ readProperty_enumerationDescriptorList (void) const {
+  public: GGS__5B_EnumerationDescriptor_5D_ mProperty_enumerationDescriptorList ;
+  public: inline GGS__5B_EnumerationDescriptor_5D_ readProperty_enumerationDescriptorList (void) const {
     return mProperty_enumerationDescriptorList ;
   }
 
-  public: GGS_typeFeatures mProperty_features ;
-  public: inline GGS_typeFeatures readProperty_features (void) const {
+  public: GGS_TypeFeatures mProperty_features ;
+  public: inline GGS_TypeFeatures readProperty_features (void) const {
     return mProperty_features ;
   }
 
@@ -343,8 +343,8 @@ class GGS_unifiedTypeDefinition final {
     return mProperty_generateHeaderInSeparateFile ;
   }
 
-  public: GGS_unifiedTypeMapEntry mProperty_typeForEnumeratedElement ;
-  public: inline GGS_unifiedTypeMapEntry readProperty_typeForEnumeratedElement (void) const {
+  public: GGS_UnifiedTypeMapEntry mProperty_typeForEnumeratedElement ;
+  public: inline GGS_UnifiedTypeMapEntry readProperty_typeForEnumeratedElement (void) const {
     return mProperty_typeForEnumeratedElement ;
   }
 
@@ -353,8 +353,8 @@ class GGS_unifiedTypeDefinition final {
     return mProperty_headerFileName ;
   }
 
-  public: GGS_headerKind mProperty_headerKind ;
-  public: inline GGS_headerKind readProperty_headerKind (void) const {
+  public: GGS_HeaderKind mProperty_headerKind ;
+  public: inline GGS_HeaderKind readProperty_headerKind (void) const {
     return mProperty_headerKind ;
   }
 
@@ -363,7 +363,7 @@ class GGS_unifiedTypeDefinition final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_unifiedTypeDefinition (void) ;
+  public: GGS_UnifiedTypeDefinition (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setTypeName (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -382,15 +382,15 @@ class GGS_unifiedTypeDefinition final {
     mProperty_isFinal = inValue ;
   }
 
-  public: inline void setter_setSuperType (const GGS_unifiedTypeMapEntry & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setSuperType (const GGS_UnifiedTypeMapEntry & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_superType = inValue ;
   }
 
-  public: inline void setter_setTypeKind (const GGS_typeKindEnum & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setTypeKind (const GGS_TypeKindEnum & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_typeKind = inValue ;
   }
 
-  public: inline void setter_setEnumConstantMap (const GGS_constantIndexMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setEnumConstantMap (const GGS_ConstantIndexMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_enumConstantMap = inValue ;
   }
 
@@ -398,59 +398,59 @@ class GGS_unifiedTypeDefinition final {
     mProperty_supportArrayLiteral = inValue ;
   }
 
-  public: inline void setter_setAllTypedPropertyList (const GGS__5B_typedProperty_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setAllTypedPropertyList (const GGS__5B_TypedProperty_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_allTypedPropertyList = inValue ;
   }
 
-  public: inline void setter_setPropertyMap (const GGS_propertyMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setPropertyMap (const GGS_PropertyMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_propertyMap = inValue ;
   }
 
-  public: inline void setter_setCurrentTypedPropertyList (const GGS__5B_typedProperty_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setCurrentTypedPropertyList (const GGS__5B_TypedProperty_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_currentTypedPropertyList = inValue ;
   }
 
-  public: inline void setter_setInitializerMap (const GGS_initializerMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setInitializerMap (const GGS_InitializerMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_initializerMap = inValue ;
   }
 
-  public: inline void setter_setClassFunctionMap (const GGS_classFunctionMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setClassFunctionMap (const GGS_ClassFunctionMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_classFunctionMap = inValue ;
   }
 
-  public: inline void setter_setGetterMap (const GGS_getterMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setGetterMap (const GGS_GetterMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_getterMap = inValue ;
   }
 
-  public: inline void setter_setSetterMap (const GGS_setterMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setSetterMap (const GGS_SetterMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_setterMap = inValue ;
   }
 
-  public: inline void setter_setInstanceMethodMap (const GGS_instanceMethodMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setInstanceMethodMap (const GGS_InstanceMethodMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_instanceMethodMap = inValue ;
   }
 
-  public: inline void setter_setClassMethodMap (const GGS_classMethodMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setClassMethodMap (const GGS_ClassMethodMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_classMethodMap = inValue ;
   }
 
-  public: inline void setter_setUnwrappedType (const GGS_unifiedTypeMapEntry & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setUnwrappedType (const GGS_UnifiedTypeMapEntry & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_unwrappedType = inValue ;
   }
 
-  public: inline void setter_setReadSubscriptMap (const GGS_readSubscriptMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setReadSubscriptMap (const GGS_ReadSubscriptMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_readSubscriptMap = inValue ;
   }
 
-  public: inline void setter_setWriteSubscriptMap (const GGS_writeSubscriptMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setWriteSubscriptMap (const GGS_WriteSubscriptMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_writeSubscriptMap = inValue ;
   }
 
-  public: inline void setter_setEnumerationDescriptorList (const GGS__5B_enumerationDescriptor_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setEnumerationDescriptorList (const GGS__5B_EnumerationDescriptor_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_enumerationDescriptorList = inValue ;
   }
 
-  public: inline void setter_setFeatures (const GGS_typeFeatures & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setFeatures (const GGS_TypeFeatures & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_features = inValue ;
   }
 
@@ -458,7 +458,7 @@ class GGS_unifiedTypeDefinition final {
     mProperty_generateHeaderInSeparateFile = inValue ;
   }
 
-  public: inline void setter_setTypeForEnumeratedElement (const GGS_unifiedTypeMapEntry & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setTypeForEnumeratedElement (const GGS_UnifiedTypeMapEntry & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_typeForEnumeratedElement = inValue ;
   }
 
@@ -466,7 +466,7 @@ class GGS_unifiedTypeDefinition final {
     mProperty_headerFileName = inValue ;
   }
 
-  public: inline void setter_setHeaderKind (const GGS_headerKind & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setHeaderKind (const GGS_HeaderKind & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_headerKind = inValue ;
   }
 
@@ -474,68 +474,68 @@ class GGS_unifiedTypeDefinition final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_unifiedTypeDefinition (const GGS_LocatedString & in_typeName,
+  public: GGS_UnifiedTypeDefinition (const GGS_LocatedString & in_typeName,
                                      const GGS_Bool & in_isPredefined,
                                      const GGS_Bool & in_isConcrete,
                                      const GGS_Bool & in_isFinal,
-                                     const GGS_unifiedTypeMapEntry & in_superType,
-                                     const GGS_typeKindEnum & in_typeKind,
-                                     const GGS_constantIndexMap & in_enumConstantMap,
+                                     const GGS_UnifiedTypeMapEntry & in_superType,
+                                     const GGS_TypeKindEnum & in_typeKind,
+                                     const GGS_ConstantIndexMap & in_enumConstantMap,
                                      const GGS_Bool & in_supportArrayLiteral,
-                                     const GGS__5B_typedProperty_5D_ & in_allTypedPropertyList,
-                                     const GGS_propertyMap & in_propertyMap,
-                                     const GGS__5B_typedProperty_5D_ & in_currentTypedPropertyList,
-                                     const GGS_initializerMap & in_initializerMap,
-                                     const GGS_classFunctionMap & in_classFunctionMap,
-                                     const GGS_getterMap & in_getterMap,
-                                     const GGS_setterMap & in_setterMap,
-                                     const GGS_instanceMethodMap & in_instanceMethodMap,
-                                     const GGS_classMethodMap & in_classMethodMap,
-                                     const GGS_unifiedTypeMapEntry & in_unwrappedType,
-                                     const GGS_readSubscriptMap & in_readSubscriptMap,
-                                     const GGS_writeSubscriptMap & in_writeSubscriptMap,
-                                     const GGS__5B_enumerationDescriptor_5D_ & in_enumerationDescriptorList,
-                                     const GGS_typeFeatures & in_features,
+                                     const GGS__5B_TypedProperty_5D_ & in_allTypedPropertyList,
+                                     const GGS_PropertyMap & in_propertyMap,
+                                     const GGS__5B_TypedProperty_5D_ & in_currentTypedPropertyList,
+                                     const GGS_InitializerMap & in_initializerMap,
+                                     const GGS_ClassFunctionMap & in_classFunctionMap,
+                                     const GGS_GetterMap & in_getterMap,
+                                     const GGS_SetterMap & in_setterMap,
+                                     const GGS_InstanceMethodMap & in_instanceMethodMap,
+                                     const GGS_ClassMethodMap & in_classMethodMap,
+                                     const GGS_UnifiedTypeMapEntry & in_unwrappedType,
+                                     const GGS_ReadSubscriptMap & in_readSubscriptMap,
+                                     const GGS_WriteSubscriptMap & in_writeSubscriptMap,
+                                     const GGS__5B_EnumerationDescriptor_5D_ & in_enumerationDescriptorList,
+                                     const GGS_TypeFeatures & in_features,
                                      const GGS_Bool & in_generateHeaderInSeparateFile,
-                                     const GGS_unifiedTypeMapEntry & in_typeForEnumeratedElement,
+                                     const GGS_UnifiedTypeMapEntry & in_typeForEnumeratedElement,
                                      const GGS_String & in_headerFileName,
-                                     const GGS_headerKind & in_headerKind) ;
+                                     const GGS_HeaderKind & in_headerKind) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_unifiedTypeDefinition (const GGS_unifiedTypeDefinition & inSource) ;
+  public: GGS_UnifiedTypeDefinition (const GGS_UnifiedTypeDefinition & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_unifiedTypeDefinition & operator = (const GGS_unifiedTypeDefinition & inSource) ;
+  public: GGS_UnifiedTypeDefinition & operator = (const GGS_UnifiedTypeDefinition & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_unifiedTypeDefinition init_21_typeName_21_isPredefined_21_isConcrete_21_isFinal_21_superType_21_typeKind_21_enumConstantMap_21_supportArrayLiteral_21_allTypedPropertyList_21_propertyMap_21_currentTypedPropertyList_21_initializerMap_21_classFunctionMap_21_getterMap_21_setterMap_21_instanceMethodMap_21_classMethodMap_21_unwrappedType_21_readSubscriptMap_21_writeSubscriptMap_21_enumerationDescriptorList_21_features_21_generateHeaderInSeparateFile_21_typeForEnumeratedElement_21_headerFileName_21_headerKind (const class GGS_LocatedString & inOperand0,
+  public: static GGS_UnifiedTypeDefinition init_21_typeName_21_isPredefined_21_isConcrete_21_isFinal_21_superType_21_typeKind_21_enumConstantMap_21_supportArrayLiteral_21_allTypedPropertyList_21_propertyMap_21_currentTypedPropertyList_21_initializerMap_21_classFunctionMap_21_getterMap_21_setterMap_21_instanceMethodMap_21_classMethodMap_21_unwrappedType_21_readSubscriptMap_21_writeSubscriptMap_21_enumerationDescriptorList_21_features_21_generateHeaderInSeparateFile_21_typeForEnumeratedElement_21_headerFileName_21_headerKind (const class GGS_LocatedString & inOperand0,
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   const class GGS_Bool & inOperand1,
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   const class GGS_Bool & inOperand2,
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   const class GGS_Bool & inOperand3,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  const class GGS_unifiedTypeMapEntry & inOperand4,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  const class GGS_typeKindEnum & inOperand5,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  const class GGS_constantIndexMap & inOperand6,
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  const class GGS_UnifiedTypeMapEntry & inOperand4,
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  const class GGS_TypeKindEnum & inOperand5,
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  const class GGS_ConstantIndexMap & inOperand6,
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   const class GGS_Bool & inOperand7,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  const class GGS__5B_typedProperty_5D_ & inOperand8,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  const class GGS_propertyMap & inOperand9,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  const class GGS__5B_typedProperty_5D_ & inOperand10,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  const class GGS_initializerMap & inOperand11,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  const class GGS_classFunctionMap & inOperand12,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  const class GGS_getterMap & inOperand13,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  const class GGS_setterMap & inOperand14,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  const class GGS_instanceMethodMap & inOperand15,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  const class GGS_classMethodMap & inOperand16,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  const class GGS_unifiedTypeMapEntry & inOperand17,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  const class GGS_readSubscriptMap & inOperand18,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  const class GGS_writeSubscriptMap & inOperand19,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  const class GGS__5B_enumerationDescriptor_5D_ & inOperand20,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  const class GGS_typeFeatures & inOperand21,
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  const class GGS__5B_TypedProperty_5D_ & inOperand8,
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  const class GGS_PropertyMap & inOperand9,
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  const class GGS__5B_TypedProperty_5D_ & inOperand10,
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  const class GGS_InitializerMap & inOperand11,
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  const class GGS_ClassFunctionMap & inOperand12,
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  const class GGS_GetterMap & inOperand13,
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  const class GGS_SetterMap & inOperand14,
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  const class GGS_InstanceMethodMap & inOperand15,
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  const class GGS_ClassMethodMap & inOperand16,
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  const class GGS_UnifiedTypeMapEntry & inOperand17,
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  const class GGS_ReadSubscriptMap & inOperand18,
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  const class GGS_WriteSubscriptMap & inOperand19,
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  const class GGS__5B_EnumerationDescriptor_5D_ & inOperand20,
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  const class GGS_TypeFeatures & inOperand21,
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   const class GGS_Bool & inOperand22,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  const class GGS_unifiedTypeMapEntry & inOperand23,
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  const class GGS_UnifiedTypeMapEntry & inOperand23,
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   const class GGS_String & inOperand24,
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  const class GGS_headerKind & inOperand25,
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  const class GGS_HeaderKind & inOperand25,
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   Compiler * inCompiler
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   COMMA_LOCATION_ARGS) ;
 
@@ -558,34 +558,34 @@ class GGS_unifiedTypeDefinition final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//  Extension func @typeKindEnum.string (as function)
+//  Extension func @TypeKindEnum.string (as function)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_String extensionGetter_string (const class GGS_typeKindEnum & inObject,
+class GGS_String extensionGetter_string (const class GGS_TypeKindEnum & inObject,
                                          Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Extension func @typeFeatures.generateCppObjectComparison (as function)
+//  Extension func @TypeFeatures.generateCppObjectComparison (as function)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_Bool extensionGetter_generateCppObjectComparison (const class GGS_typeFeatures & inObject,
+class GGS_Bool extensionGetter_generateCppObjectComparison (const class GGS_TypeFeatures & inObject,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @functionSignatureElement struct
+// Phase 1: @FunctionSignatureElement struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_functionSignatureElement final {
+class GGS_FunctionSignatureElement final {
 //--------------------------------- Properties
   public: GGS_LocatedString mProperty_mFormalSelector ;
   public: inline GGS_LocatedString readProperty_mFormalSelector (void) const {
     return mProperty_mFormalSelector ;
   }
 
-  public: GGS_unifiedTypeMapEntry mProperty_mFormalArgumentType ;
-  public: inline GGS_unifiedTypeMapEntry readProperty_mFormalArgumentType (void) const {
+  public: GGS_UnifiedTypeMapEntry mProperty_mFormalArgumentType ;
+  public: inline GGS_UnifiedTypeMapEntry readProperty_mFormalArgumentType (void) const {
     return mProperty_mFormalArgumentType ;
   }
 
@@ -604,14 +604,14 @@ class GGS_functionSignatureElement final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_functionSignatureElement (void) ;
+  public: GGS_FunctionSignatureElement (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setMFormalSelector (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mFormalSelector = inValue ;
   }
 
-  public: inline void setter_setMFormalArgumentType (const GGS_unifiedTypeMapEntry & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMFormalArgumentType (const GGS_UnifiedTypeMapEntry & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mFormalArgumentType = inValue ;
   }
 
@@ -627,22 +627,22 @@ class GGS_functionSignatureElement final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_functionSignatureElement (const GGS_LocatedString & in_mFormalSelector,
-                                        const GGS_unifiedTypeMapEntry & in_mFormalArgumentType,
+  public: GGS_FunctionSignatureElement (const GGS_LocatedString & in_mFormalSelector,
+                                        const GGS_UnifiedTypeMapEntry & in_mFormalArgumentType,
                                         const GGS_String & in_mFormalArgumentName,
                                         const GGS_Bool & in_isConstant) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_functionSignatureElement (const GGS_functionSignatureElement & inSource) ;
+  public: GGS_FunctionSignatureElement (const GGS_FunctionSignatureElement & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_functionSignatureElement & operator = (const GGS_functionSignatureElement & inSource) ;
+  public: GGS_FunctionSignatureElement & operator = (const GGS_FunctionSignatureElement & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_functionSignatureElement init_21__21__21__21_ (const class GGS_LocatedString & inOperand0,
-                                                                    const class GGS_unifiedTypeMapEntry & inOperand1,
+  public: static GGS_FunctionSignatureElement init_21__21__21__21_ (const class GGS_LocatedString & inOperand0,
+                                                                    const class GGS_UnifiedTypeMapEntry & inOperand1,
                                                                     const class GGS_String & inOperand2,
                                                                     const class GGS_Bool & inOperand3,
                                                                     Compiler * inCompiler
@@ -667,16 +667,16 @@ class GGS_functionSignatureElement final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: [nonTerminalLabelAST] array
+// Phase 1: [NonTerminalLabelAST] array
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator__5B_nonTerminalLabelAST_5D_ final {
+class DownEnumerator__5B_NonTerminalLabelAST_5D_ final {
 //--- Constructor
-  public: DownEnumerator__5B_nonTerminalLabelAST_5D_ (const class GGS__5B_nonTerminalLabelAST_5D_ & inOperand) ;
+  public: DownEnumerator__5B_NonTerminalLabelAST_5D_ (const class GGS__5B_NonTerminalLabelAST_5D_ & inOperand) ;
 
 //--- No copy
-  private: DownEnumerator__5B_nonTerminalLabelAST_5D_ (const DownEnumerator__5B_nonTerminalLabelAST_5D_ &) = delete ;
-  private: DownEnumerator__5B_nonTerminalLabelAST_5D_ & operator = (const DownEnumerator__5B_nonTerminalLabelAST_5D_ &) = delete ;
+  private: DownEnumerator__5B_NonTerminalLabelAST_5D_ (const DownEnumerator__5B_NonTerminalLabelAST_5D_ &) = delete ;
+  private: DownEnumerator__5B_NonTerminalLabelAST_5D_ & operator = (const DownEnumerator__5B_NonTerminalLabelAST_5D_ &) = delete ;
 
 //---
   public: inline bool hasCurrentObject (void) const { return mCurrent >= 0 ; }
@@ -686,22 +686,22 @@ class DownEnumerator__5B_nonTerminalLabelAST_5D_ final {
   public: inline int32_t index (void) { return mCurrent ; }
 
 //--- Current element access
-  public: class GGS_nonTerminalLabelAST current (LOCATION_ARGS) const ;
+  public: class GGS_NonTerminalLabelAST current (LOCATION_ARGS) const ;
 
 //---- Properties
-  private: const GenericArray <GGS_nonTerminalLabelAST> mSharedArray ;
+  private: const GenericArray <GGS_NonTerminalLabelAST> mSharedArray ;
   private: int32_t mCurrent ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class UpEnumerator__5B_nonTerminalLabelAST_5D_ final {
+class UpEnumerator__5B_NonTerminalLabelAST_5D_ final {
 //--- Constructor
-  public: UpEnumerator__5B_nonTerminalLabelAST_5D_ (const class GGS__5B_nonTerminalLabelAST_5D_ & inOperand) ;
+  public: UpEnumerator__5B_NonTerminalLabelAST_5D_ (const class GGS__5B_NonTerminalLabelAST_5D_ & inOperand) ;
 
 //--- No copy
-  private: UpEnumerator__5B_nonTerminalLabelAST_5D_ (const UpEnumerator__5B_nonTerminalLabelAST_5D_ &) = delete ;
-  private: UpEnumerator__5B_nonTerminalLabelAST_5D_ & operator = (const UpEnumerator__5B_nonTerminalLabelAST_5D_ &) = delete ;
+  private: UpEnumerator__5B_NonTerminalLabelAST_5D_ (const UpEnumerator__5B_NonTerminalLabelAST_5D_ &) = delete ;
+  private: UpEnumerator__5B_NonTerminalLabelAST_5D_ & operator = (const UpEnumerator__5B_NonTerminalLabelAST_5D_ &) = delete ;
 
 //---
   public: inline bool hasCurrentObject (void) const { return mCurrent < mSharedArray.count () ; }
@@ -714,30 +714,30 @@ class UpEnumerator__5B_nonTerminalLabelAST_5D_ final {
   public: inline int32_t index (void) { return mCurrent ; }
 
 //--- Current element access
-  public: class GGS_nonTerminalLabelAST current (LOCATION_ARGS) const ;
+  public: class GGS_NonTerminalLabelAST current (LOCATION_ARGS) const ;
 
 //---- Properties
-  private: const GenericArray <GGS_nonTerminalLabelAST> mSharedArray ;
+  private: const GenericArray <GGS_NonTerminalLabelAST> mSharedArray ;
   private: int32_t mCurrent ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_nonTerminalLabelAST_5D_ final {
+class GGS__5B_NonTerminalLabelAST_5D_ final {
 //--------------------------------- Private property
-  private: GenericArray <GGS_nonTerminalLabelAST> mSharedArray ;
+  private: GenericArray <GGS_NonTerminalLabelAST> mSharedArray ;
   private: bool mIsValid ;
 
 //--------------------------------- Default constructor
-  public: GGS__5B_nonTerminalLabelAST_5D_ (void) ;
+  public: GGS__5B_NonTerminalLabelAST_5D_ (void) ;
 
 //--------------------------------- Handle copy
-  public: GGS__5B_nonTerminalLabelAST_5D_ (const GGS__5B_nonTerminalLabelAST_5D_ & inSource) ;
-  public: GGS__5B_nonTerminalLabelAST_5D_ & operator = (const GGS__5B_nonTerminalLabelAST_5D_ & inSource) ;
+  public: GGS__5B_NonTerminalLabelAST_5D_ (const GGS__5B_NonTerminalLabelAST_5D_ & inSource) ;
+  public: GGS__5B_NonTerminalLabelAST_5D_ & operator = (const GGS__5B_NonTerminalLabelAST_5D_ & inSource) ;
 
 //--------------------------------- Friends
- friend class UpEnumerator__5B_nonTerminalLabelAST_5D_ ;
- friend class DownEnumerator__5B_nonTerminalLabelAST_5D_ ;
+ friend class UpEnumerator__5B_NonTerminalLabelAST_5D_ ;
+ friend class DownEnumerator__5B_NonTerminalLabelAST_5D_ ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -751,18 +751,18 @@ class GGS__5B_nonTerminalLabelAST_5D_ final {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS__5B_nonTerminalLabelAST_5D_ init (LOCATION_ARGS) ;
+  public: static GGS__5B_NonTerminalLabelAST_5D_ init (LOCATION_ARGS) ;
 
 //--------------------------------- += operator
-  public: void plusAssignOperation (const GGS__5B_nonTerminalLabelAST_5D_ inOperand,
+  public: void plusAssignOperation (const GGS__5B_NonTerminalLabelAST_5D_ inOperand,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- ++= operator
-  public: void plusPlusAssignOperation (const GGS_nonTerminalLabelAST & inOperand
+  public: void plusPlusAssignOperation (const GGS_NonTerminalLabelAST & inOperand
                                         COMMA_LOCATION_ARGS) ;
 //--------------------------------- + operator
-  public: GGS__5B_nonTerminalLabelAST_5D_ add_operation (const GGS__5B_nonTerminalLabelAST_5D_ & inOperand,
+  public: GGS__5B_NonTerminalLabelAST_5D_ add_operation (const GGS__5B_NonTerminalLabelAST_5D_ & inOperand,
                                                          Compiler * inCompiler
                                                          COMMA_LOCATION_ARGS) const ;
 
@@ -771,16 +771,16 @@ class GGS__5B_nonTerminalLabelAST_5D_ final {
 
 
 //--------------------------------- Setters
-  public: void setter_append (class GGS_nonTerminalLabelAST constinArgument0,
+  public: void setter_append (class GGS_NonTerminalLabelAST constinArgument0,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
-  public: void setter_insert (class GGS_nonTerminalLabelAST constinArgument0,
+  public: void setter_insert (class GGS_NonTerminalLabelAST constinArgument0,
                               class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
-  public: void setter_remove (class GGS_nonTerminalLabelAST & outArgument0,
+  public: void setter_remove (class GGS_NonTerminalLabelAST & outArgument0,
                               class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
@@ -788,11 +788,11 @@ class GGS__5B_nonTerminalLabelAST_5D_ final {
   public: void setter_removeAll (Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
-  public: void setter_removeFirst (class GGS_nonTerminalLabelAST & outArgument0,
+  public: void setter_removeFirst (class GGS_NonTerminalLabelAST & outArgument0,
                                    Compiler * inCompiler
                                    COMMA_LOCATION_ARGS) ;
 
-  public: void setter_removeLast (class GGS_nonTerminalLabelAST & outArgument0,
+  public: void setter_removeLast (class GGS_NonTerminalLabelAST & outArgument0,
                                   Compiler * inCompiler
                                   COMMA_LOCATION_ARGS) ;
 
@@ -803,28 +803,28 @@ class GGS__5B_nonTerminalLabelAST_5D_ final {
 //--------------------------------- Getters
   public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
-  public: class GGS_nonTerminalLabelAST getter_first (Compiler * inCompiler
+  public: class GGS_NonTerminalLabelAST getter_first (Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_nonTerminalLabelAST getter_last (Compiler * inCompiler
+  public: class GGS_NonTerminalLabelAST getter_last (Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_nonTerminalLabelAST_5D_ getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_NonTerminalLabelAST_5D_ getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_nonTerminalLabelAST_5D_ getter_removingLast (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_NonTerminalLabelAST_5D_ getter_removingLast (const class GGS_U_33__32_ & constinOperand0,
                                                                      Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_nonTerminalLabelAST_5D_ getter_sublist (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_NonTerminalLabelAST_5D_ getter_sublist (const class GGS_U_33__32_ & constinOperand0,
                                                                 const class GGS_U_33__32_ & constinOperand1,
                                                                 Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_nonTerminalLabelAST readSubscript__3F_ (const class GGS_U_33__32_ & in0,
+  public: class GGS_NonTerminalLabelAST readSubscript__3F_ (const class GGS_U_33__32_ & in0,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) const ;
 
@@ -832,7 +832,7 @@ class GGS__5B_nonTerminalLabelAST_5D_ final {
 
 //--------------------------------- Write subcripts
   public: void writeSubscript__3F_ (const class GGS_U_33__32_ in0,
-                                    const class GGS_nonTerminalLabelAST inValue,
+                                    const class GGS_NonTerminalLabelAST inValue,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
@@ -840,18 +840,18 @@ class GGS__5B_nonTerminalLabelAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @nonTerminalLabelAST struct
+// Phase 1: @NonTerminalLabelAST struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_nonTerminalLabelAST final {
+class GGS_NonTerminalLabelAST final {
 //--------------------------------- Properties
   public: GGS_LocatedString mProperty_mLabelName ;
   public: inline GGS_LocatedString readProperty_mLabelName (void) const {
     return mProperty_mLabelName ;
   }
 
-  public: GGS__5B_formalParameterAST_5D_ mProperty_mFormalArgumentList ;
-  public: inline GGS__5B_formalParameterAST_5D_ readProperty_mFormalArgumentList (void) const {
+  public: GGS__5B_FormalParameterAST_5D_ mProperty_mFormalArgumentList ;
+  public: inline GGS__5B_FormalParameterAST_5D_ readProperty_mFormalArgumentList (void) const {
     return mProperty_mFormalArgumentList ;
   }
 
@@ -865,14 +865,14 @@ class GGS_nonTerminalLabelAST final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_nonTerminalLabelAST (void) ;
+  public: GGS_NonTerminalLabelAST (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setMLabelName (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mLabelName = inValue ;
   }
 
-  public: inline void setter_setMFormalArgumentList (const GGS__5B_formalParameterAST_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMFormalArgumentList (const GGS__5B_FormalParameterAST_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mFormalArgumentList = inValue ;
   }
 
@@ -884,21 +884,21 @@ class GGS_nonTerminalLabelAST final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_nonTerminalLabelAST (const GGS_LocatedString & in_mLabelName,
-                                   const GGS__5B_formalParameterAST_5D_ & in_mFormalArgumentList,
+  public: GGS_NonTerminalLabelAST (const GGS_LocatedString & in_mLabelName,
+                                   const GGS__5B_FormalParameterAST_5D_ & in_mFormalArgumentList,
                                    const GGS_Location & in_mEndOfArgumentLocation) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_nonTerminalLabelAST (const GGS_nonTerminalLabelAST & inSource) ;
+  public: GGS_NonTerminalLabelAST (const GGS_NonTerminalLabelAST & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_nonTerminalLabelAST & operator = (const GGS_nonTerminalLabelAST & inSource) ;
+  public: GGS_NonTerminalLabelAST & operator = (const GGS_NonTerminalLabelAST & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_nonTerminalLabelAST init_21__21__21_ (const class GGS_LocatedString & inOperand0,
-                                                           const class GGS__5B_formalParameterAST_5D_ & inOperand1,
+  public: static GGS_NonTerminalLabelAST init_21__21__21_ (const class GGS_LocatedString & inOperand0,
+                                                           const class GGS__5B_FormalParameterAST_5D_ & inOperand1,
                                                            const class GGS_Location & inOperand2,
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) ;
@@ -922,16 +922,16 @@ class GGS_nonTerminalLabelAST final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: [signatureElementForGrammarAnalysis] array
+// Phase 1: [SignatureElementForGrammarAnalysis] array
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator__5B_signatureElementForGrammarAnalysis_5D_ final {
+class DownEnumerator__5B_SignatureElementForGrammarAnalysis_5D_ final {
 //--- Constructor
-  public: DownEnumerator__5B_signatureElementForGrammarAnalysis_5D_ (const class GGS__5B_signatureElementForGrammarAnalysis_5D_ & inOperand) ;
+  public: DownEnumerator__5B_SignatureElementForGrammarAnalysis_5D_ (const class GGS__5B_SignatureElementForGrammarAnalysis_5D_ & inOperand) ;
 
 //--- No copy
-  private: DownEnumerator__5B_signatureElementForGrammarAnalysis_5D_ (const DownEnumerator__5B_signatureElementForGrammarAnalysis_5D_ &) = delete ;
-  private: DownEnumerator__5B_signatureElementForGrammarAnalysis_5D_ & operator = (const DownEnumerator__5B_signatureElementForGrammarAnalysis_5D_ &) = delete ;
+  private: DownEnumerator__5B_SignatureElementForGrammarAnalysis_5D_ (const DownEnumerator__5B_SignatureElementForGrammarAnalysis_5D_ &) = delete ;
+  private: DownEnumerator__5B_SignatureElementForGrammarAnalysis_5D_ & operator = (const DownEnumerator__5B_SignatureElementForGrammarAnalysis_5D_ &) = delete ;
 
 //---
   public: inline bool hasCurrentObject (void) const { return mCurrent >= 0 ; }
@@ -941,22 +941,22 @@ class DownEnumerator__5B_signatureElementForGrammarAnalysis_5D_ final {
   public: inline int32_t index (void) { return mCurrent ; }
 
 //--- Current element access
-  public: class GGS_signatureElementForGrammarAnalysis current (LOCATION_ARGS) const ;
+  public: class GGS_SignatureElementForGrammarAnalysis current (LOCATION_ARGS) const ;
 
 //---- Properties
-  private: const GenericArray <GGS_signatureElementForGrammarAnalysis> mSharedArray ;
+  private: const GenericArray <GGS_SignatureElementForGrammarAnalysis> mSharedArray ;
   private: int32_t mCurrent ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class UpEnumerator__5B_signatureElementForGrammarAnalysis_5D_ final {
+class UpEnumerator__5B_SignatureElementForGrammarAnalysis_5D_ final {
 //--- Constructor
-  public: UpEnumerator__5B_signatureElementForGrammarAnalysis_5D_ (const class GGS__5B_signatureElementForGrammarAnalysis_5D_ & inOperand) ;
+  public: UpEnumerator__5B_SignatureElementForGrammarAnalysis_5D_ (const class GGS__5B_SignatureElementForGrammarAnalysis_5D_ & inOperand) ;
 
 //--- No copy
-  private: UpEnumerator__5B_signatureElementForGrammarAnalysis_5D_ (const UpEnumerator__5B_signatureElementForGrammarAnalysis_5D_ &) = delete ;
-  private: UpEnumerator__5B_signatureElementForGrammarAnalysis_5D_ & operator = (const UpEnumerator__5B_signatureElementForGrammarAnalysis_5D_ &) = delete ;
+  private: UpEnumerator__5B_SignatureElementForGrammarAnalysis_5D_ (const UpEnumerator__5B_SignatureElementForGrammarAnalysis_5D_ &) = delete ;
+  private: UpEnumerator__5B_SignatureElementForGrammarAnalysis_5D_ & operator = (const UpEnumerator__5B_SignatureElementForGrammarAnalysis_5D_ &) = delete ;
 
 //---
   public: inline bool hasCurrentObject (void) const { return mCurrent < mSharedArray.count () ; }
@@ -969,30 +969,30 @@ class UpEnumerator__5B_signatureElementForGrammarAnalysis_5D_ final {
   public: inline int32_t index (void) { return mCurrent ; }
 
 //--- Current element access
-  public: class GGS_signatureElementForGrammarAnalysis current (LOCATION_ARGS) const ;
+  public: class GGS_SignatureElementForGrammarAnalysis current (LOCATION_ARGS) const ;
 
 //---- Properties
-  private: const GenericArray <GGS_signatureElementForGrammarAnalysis> mSharedArray ;
+  private: const GenericArray <GGS_SignatureElementForGrammarAnalysis> mSharedArray ;
   private: int32_t mCurrent ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_signatureElementForGrammarAnalysis_5D_ final {
+class GGS__5B_SignatureElementForGrammarAnalysis_5D_ final {
 //--------------------------------- Private property
-  private: GenericArray <GGS_signatureElementForGrammarAnalysis> mSharedArray ;
+  private: GenericArray <GGS_SignatureElementForGrammarAnalysis> mSharedArray ;
   private: bool mIsValid ;
 
 //--------------------------------- Default constructor
-  public: GGS__5B_signatureElementForGrammarAnalysis_5D_ (void) ;
+  public: GGS__5B_SignatureElementForGrammarAnalysis_5D_ (void) ;
 
 //--------------------------------- Handle copy
-  public: GGS__5B_signatureElementForGrammarAnalysis_5D_ (const GGS__5B_signatureElementForGrammarAnalysis_5D_ & inSource) ;
-  public: GGS__5B_signatureElementForGrammarAnalysis_5D_ & operator = (const GGS__5B_signatureElementForGrammarAnalysis_5D_ & inSource) ;
+  public: GGS__5B_SignatureElementForGrammarAnalysis_5D_ (const GGS__5B_SignatureElementForGrammarAnalysis_5D_ & inSource) ;
+  public: GGS__5B_SignatureElementForGrammarAnalysis_5D_ & operator = (const GGS__5B_SignatureElementForGrammarAnalysis_5D_ & inSource) ;
 
 //--------------------------------- Friends
- friend class UpEnumerator__5B_signatureElementForGrammarAnalysis_5D_ ;
- friend class DownEnumerator__5B_signatureElementForGrammarAnalysis_5D_ ;
+ friend class UpEnumerator__5B_SignatureElementForGrammarAnalysis_5D_ ;
+ friend class DownEnumerator__5B_SignatureElementForGrammarAnalysis_5D_ ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -1006,18 +1006,18 @@ class GGS__5B_signatureElementForGrammarAnalysis_5D_ final {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS__5B_signatureElementForGrammarAnalysis_5D_ init (LOCATION_ARGS) ;
+  public: static GGS__5B_SignatureElementForGrammarAnalysis_5D_ init (LOCATION_ARGS) ;
 
 //--------------------------------- += operator
-  public: void plusAssignOperation (const GGS__5B_signatureElementForGrammarAnalysis_5D_ inOperand,
+  public: void plusAssignOperation (const GGS__5B_SignatureElementForGrammarAnalysis_5D_ inOperand,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- ++= operator
-  public: void plusPlusAssignOperation (const GGS_signatureElementForGrammarAnalysis & inOperand
+  public: void plusPlusAssignOperation (const GGS_SignatureElementForGrammarAnalysis & inOperand
                                         COMMA_LOCATION_ARGS) ;
 //--------------------------------- + operator
-  public: GGS__5B_signatureElementForGrammarAnalysis_5D_ add_operation (const GGS__5B_signatureElementForGrammarAnalysis_5D_ & inOperand,
+  public: GGS__5B_SignatureElementForGrammarAnalysis_5D_ add_operation (const GGS__5B_SignatureElementForGrammarAnalysis_5D_ & inOperand,
                                                                         Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) const ;
 
@@ -1026,16 +1026,16 @@ class GGS__5B_signatureElementForGrammarAnalysis_5D_ final {
 
 
 //--------------------------------- Setters
-  public: void setter_append (class GGS_signatureElementForGrammarAnalysis constinArgument0,
+  public: void setter_append (class GGS_SignatureElementForGrammarAnalysis constinArgument0,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
-  public: void setter_insert (class GGS_signatureElementForGrammarAnalysis constinArgument0,
+  public: void setter_insert (class GGS_SignatureElementForGrammarAnalysis constinArgument0,
                               class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
-  public: void setter_remove (class GGS_signatureElementForGrammarAnalysis & outArgument0,
+  public: void setter_remove (class GGS_SignatureElementForGrammarAnalysis & outArgument0,
                               class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
@@ -1043,11 +1043,11 @@ class GGS__5B_signatureElementForGrammarAnalysis_5D_ final {
   public: void setter_removeAll (Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
-  public: void setter_removeFirst (class GGS_signatureElementForGrammarAnalysis & outArgument0,
+  public: void setter_removeFirst (class GGS_SignatureElementForGrammarAnalysis & outArgument0,
                                    Compiler * inCompiler
                                    COMMA_LOCATION_ARGS) ;
 
-  public: void setter_removeLast (class GGS_signatureElementForGrammarAnalysis & outArgument0,
+  public: void setter_removeLast (class GGS_SignatureElementForGrammarAnalysis & outArgument0,
                                   Compiler * inCompiler
                                   COMMA_LOCATION_ARGS) ;
 
@@ -1058,28 +1058,28 @@ class GGS__5B_signatureElementForGrammarAnalysis_5D_ final {
 //--------------------------------- Getters
   public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
-  public: class GGS_signatureElementForGrammarAnalysis getter_first (Compiler * inCompiler
+  public: class GGS_SignatureElementForGrammarAnalysis getter_first (Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_signatureElementForGrammarAnalysis getter_last (Compiler * inCompiler
+  public: class GGS_SignatureElementForGrammarAnalysis getter_last (Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_signatureElementForGrammarAnalysis_5D_ getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_SignatureElementForGrammarAnalysis_5D_ getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
                                                                                      Compiler * inCompiler
                                                                                      COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_signatureElementForGrammarAnalysis_5D_ getter_removingLast (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_SignatureElementForGrammarAnalysis_5D_ getter_removingLast (const class GGS_U_33__32_ & constinOperand0,
                                                                                     Compiler * inCompiler
                                                                                     COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_signatureElementForGrammarAnalysis_5D_ getter_sublist (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_SignatureElementForGrammarAnalysis_5D_ getter_sublist (const class GGS_U_33__32_ & constinOperand0,
                                                                                const class GGS_U_33__32_ & constinOperand1,
                                                                                Compiler * inCompiler
                                                                                COMMA_LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_signatureElementForGrammarAnalysis readSubscript__3F_ (const class GGS_U_33__32_ & in0,
+  public: class GGS_SignatureElementForGrammarAnalysis readSubscript__3F_ (const class GGS_U_33__32_ & in0,
                                                                            Compiler * inCompiler
                                                                            COMMA_LOCATION_ARGS) const ;
 
@@ -1087,7 +1087,7 @@ class GGS__5B_signatureElementForGrammarAnalysis_5D_ final {
 
 //--------------------------------- Write subcripts
   public: void writeSubscript__3F_ (const class GGS_U_33__32_ in0,
-                                    const class GGS_signatureElementForGrammarAnalysis inValue,
+                                    const class GGS_SignatureElementForGrammarAnalysis inValue,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
@@ -1095,13 +1095,13 @@ class GGS__5B_signatureElementForGrammarAnalysis_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @signatureElementForGrammarAnalysis struct
+// Phase 1: @SignatureElementForGrammarAnalysis struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_signatureElementForGrammarAnalysis final {
+class GGS_SignatureElementForGrammarAnalysis final {
 //--------------------------------- Properties
-  public: GGS_formalArgumentPassingModeAST mProperty_mFormalArgumentPassingModeForGrammarAnalysis ;
-  public: inline GGS_formalArgumentPassingModeAST readProperty_mFormalArgumentPassingModeForGrammarAnalysis (void) const {
+  public: GGS_FormalArgumentPassingModeAST mProperty_mFormalArgumentPassingModeForGrammarAnalysis ;
+  public: inline GGS_FormalArgumentPassingModeAST readProperty_mFormalArgumentPassingModeForGrammarAnalysis (void) const {
     return mProperty_mFormalArgumentPassingModeForGrammarAnalysis ;
   }
 
@@ -1115,10 +1115,10 @@ class GGS_signatureElementForGrammarAnalysis final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_signatureElementForGrammarAnalysis (void) ;
+  public: GGS_SignatureElementForGrammarAnalysis (void) ;
 
 //--------------------------------- Property setters
-  public: inline void setter_setMFormalArgumentPassingModeForGrammarAnalysis (const GGS_formalArgumentPassingModeAST & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMFormalArgumentPassingModeForGrammarAnalysis (const GGS_FormalArgumentPassingModeAST & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mFormalArgumentPassingModeForGrammarAnalysis = inValue ;
   }
 
@@ -1130,19 +1130,19 @@ class GGS_signatureElementForGrammarAnalysis final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_signatureElementForGrammarAnalysis (const GGS_formalArgumentPassingModeAST & in_mFormalArgumentPassingModeForGrammarAnalysis,
+  public: GGS_SignatureElementForGrammarAnalysis (const GGS_FormalArgumentPassingModeAST & in_mFormalArgumentPassingModeForGrammarAnalysis,
                                                   const GGS_LocatedString & in_mGalgasTypeNameForGrammarAnalysis) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_signatureElementForGrammarAnalysis (const GGS_signatureElementForGrammarAnalysis & inSource) ;
+  public: GGS_SignatureElementForGrammarAnalysis (const GGS_SignatureElementForGrammarAnalysis & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_signatureElementForGrammarAnalysis & operator = (const GGS_signatureElementForGrammarAnalysis & inSource) ;
+  public: GGS_SignatureElementForGrammarAnalysis & operator = (const GGS_SignatureElementForGrammarAnalysis & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_signatureElementForGrammarAnalysis init_21__21_ (const class GGS_formalArgumentPassingModeAST & inOperand0,
+  public: static GGS_SignatureElementForGrammarAnalysis init_21__21_ (const class GGS_FormalArgumentPassingModeAST & inOperand0,
                                                                       const class GGS_LocatedString & inOperand1,
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) ;
@@ -1166,16 +1166,16 @@ class GGS_signatureElementForGrammarAnalysis final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: [syntaxInstructionAST] array
+// Phase 1: [SyntaxInstructionAST] array
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator__5B_syntaxInstructionAST_5D_ final {
+class DownEnumerator__5B_SyntaxInstructionAST_5D_ final {
 //--- Constructor
-  public: DownEnumerator__5B_syntaxInstructionAST_5D_ (const class GGS__5B_syntaxInstructionAST_5D_ & inOperand) ;
+  public: DownEnumerator__5B_SyntaxInstructionAST_5D_ (const class GGS__5B_SyntaxInstructionAST_5D_ & inOperand) ;
 
 //--- No copy
-  private: DownEnumerator__5B_syntaxInstructionAST_5D_ (const DownEnumerator__5B_syntaxInstructionAST_5D_ &) = delete ;
-  private: DownEnumerator__5B_syntaxInstructionAST_5D_ & operator = (const DownEnumerator__5B_syntaxInstructionAST_5D_ &) = delete ;
+  private: DownEnumerator__5B_SyntaxInstructionAST_5D_ (const DownEnumerator__5B_SyntaxInstructionAST_5D_ &) = delete ;
+  private: DownEnumerator__5B_SyntaxInstructionAST_5D_ & operator = (const DownEnumerator__5B_SyntaxInstructionAST_5D_ &) = delete ;
 
 //---
   public: inline bool hasCurrentObject (void) const { return mCurrent >= 0 ; }
@@ -1185,22 +1185,22 @@ class DownEnumerator__5B_syntaxInstructionAST_5D_ final {
   public: inline int32_t index (void) { return mCurrent ; }
 
 //--- Current element access
-  public: class GGS_syntaxInstructionAST current (LOCATION_ARGS) const ;
+  public: class GGS_SyntaxInstructionAST current (LOCATION_ARGS) const ;
 
 //---- Properties
-  private: const GenericArray <GGS_syntaxInstructionAST> mSharedArray ;
+  private: const GenericArray <GGS_SyntaxInstructionAST> mSharedArray ;
   private: int32_t mCurrent ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class UpEnumerator__5B_syntaxInstructionAST_5D_ final {
+class UpEnumerator__5B_SyntaxInstructionAST_5D_ final {
 //--- Constructor
-  public: UpEnumerator__5B_syntaxInstructionAST_5D_ (const class GGS__5B_syntaxInstructionAST_5D_ & inOperand) ;
+  public: UpEnumerator__5B_SyntaxInstructionAST_5D_ (const class GGS__5B_SyntaxInstructionAST_5D_ & inOperand) ;
 
 //--- No copy
-  private: UpEnumerator__5B_syntaxInstructionAST_5D_ (const UpEnumerator__5B_syntaxInstructionAST_5D_ &) = delete ;
-  private: UpEnumerator__5B_syntaxInstructionAST_5D_ & operator = (const UpEnumerator__5B_syntaxInstructionAST_5D_ &) = delete ;
+  private: UpEnumerator__5B_SyntaxInstructionAST_5D_ (const UpEnumerator__5B_SyntaxInstructionAST_5D_ &) = delete ;
+  private: UpEnumerator__5B_SyntaxInstructionAST_5D_ & operator = (const UpEnumerator__5B_SyntaxInstructionAST_5D_ &) = delete ;
 
 //---
   public: inline bool hasCurrentObject (void) const { return mCurrent < mSharedArray.count () ; }
@@ -1213,30 +1213,30 @@ class UpEnumerator__5B_syntaxInstructionAST_5D_ final {
   public: inline int32_t index (void) { return mCurrent ; }
 
 //--- Current element access
-  public: class GGS_syntaxInstructionAST current (LOCATION_ARGS) const ;
+  public: class GGS_SyntaxInstructionAST current (LOCATION_ARGS) const ;
 
 //---- Properties
-  private: const GenericArray <GGS_syntaxInstructionAST> mSharedArray ;
+  private: const GenericArray <GGS_SyntaxInstructionAST> mSharedArray ;
   private: int32_t mCurrent ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_syntaxInstructionAST_5D_ final {
+class GGS__5B_SyntaxInstructionAST_5D_ final {
 //--------------------------------- Private property
-  private: GenericArray <GGS_syntaxInstructionAST> mSharedArray ;
+  private: GenericArray <GGS_SyntaxInstructionAST> mSharedArray ;
   private: bool mIsValid ;
 
 //--------------------------------- Default constructor
-  public: GGS__5B_syntaxInstructionAST_5D_ (void) ;
+  public: GGS__5B_SyntaxInstructionAST_5D_ (void) ;
 
 //--------------------------------- Handle copy
-  public: GGS__5B_syntaxInstructionAST_5D_ (const GGS__5B_syntaxInstructionAST_5D_ & inSource) ;
-  public: GGS__5B_syntaxInstructionAST_5D_ & operator = (const GGS__5B_syntaxInstructionAST_5D_ & inSource) ;
+  public: GGS__5B_SyntaxInstructionAST_5D_ (const GGS__5B_SyntaxInstructionAST_5D_ & inSource) ;
+  public: GGS__5B_SyntaxInstructionAST_5D_ & operator = (const GGS__5B_SyntaxInstructionAST_5D_ & inSource) ;
 
 //--------------------------------- Friends
- friend class UpEnumerator__5B_syntaxInstructionAST_5D_ ;
- friend class DownEnumerator__5B_syntaxInstructionAST_5D_ ;
+ friend class UpEnumerator__5B_SyntaxInstructionAST_5D_ ;
+ friend class DownEnumerator__5B_SyntaxInstructionAST_5D_ ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -1250,18 +1250,18 @@ class GGS__5B_syntaxInstructionAST_5D_ final {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS__5B_syntaxInstructionAST_5D_ init (LOCATION_ARGS) ;
+  public: static GGS__5B_SyntaxInstructionAST_5D_ init (LOCATION_ARGS) ;
 
 //--------------------------------- += operator
-  public: void plusAssignOperation (const GGS__5B_syntaxInstructionAST_5D_ inOperand,
+  public: void plusAssignOperation (const GGS__5B_SyntaxInstructionAST_5D_ inOperand,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- ++= operator
-  public: void plusPlusAssignOperation (const GGS_syntaxInstructionAST & inOperand
+  public: void plusPlusAssignOperation (const GGS_SyntaxInstructionAST & inOperand
                                         COMMA_LOCATION_ARGS) ;
 //--------------------------------- + operator
-  public: GGS__5B_syntaxInstructionAST_5D_ add_operation (const GGS__5B_syntaxInstructionAST_5D_ & inOperand,
+  public: GGS__5B_SyntaxInstructionAST_5D_ add_operation (const GGS__5B_SyntaxInstructionAST_5D_ & inOperand,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) const ;
 
@@ -1270,16 +1270,16 @@ class GGS__5B_syntaxInstructionAST_5D_ final {
 
 
 //--------------------------------- Setters
-  public: void setter_append (class GGS_syntaxInstructionAST constinArgument0,
+  public: void setter_append (class GGS_SyntaxInstructionAST constinArgument0,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
-  public: void setter_insert (class GGS_syntaxInstructionAST constinArgument0,
+  public: void setter_insert (class GGS_SyntaxInstructionAST constinArgument0,
                               class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
-  public: void setter_remove (class GGS_syntaxInstructionAST & outArgument0,
+  public: void setter_remove (class GGS_SyntaxInstructionAST & outArgument0,
                               class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
@@ -1287,11 +1287,11 @@ class GGS__5B_syntaxInstructionAST_5D_ final {
   public: void setter_removeAll (Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
-  public: void setter_removeFirst (class GGS_syntaxInstructionAST & outArgument0,
+  public: void setter_removeFirst (class GGS_SyntaxInstructionAST & outArgument0,
                                    Compiler * inCompiler
                                    COMMA_LOCATION_ARGS) ;
 
-  public: void setter_removeLast (class GGS_syntaxInstructionAST & outArgument0,
+  public: void setter_removeLast (class GGS_SyntaxInstructionAST & outArgument0,
                                   Compiler * inCompiler
                                   COMMA_LOCATION_ARGS) ;
 
@@ -1302,28 +1302,28 @@ class GGS__5B_syntaxInstructionAST_5D_ final {
 //--------------------------------- Getters
   public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
-  public: class GGS_syntaxInstructionAST getter_first (Compiler * inCompiler
+  public: class GGS_SyntaxInstructionAST getter_first (Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_syntaxInstructionAST getter_last (Compiler * inCompiler
+  public: class GGS_SyntaxInstructionAST getter_last (Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_syntaxInstructionAST_5D_ getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_SyntaxInstructionAST_5D_ getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_syntaxInstructionAST_5D_ getter_removingLast (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_SyntaxInstructionAST_5D_ getter_removingLast (const class GGS_U_33__32_ & constinOperand0,
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_syntaxInstructionAST_5D_ getter_sublist (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_SyntaxInstructionAST_5D_ getter_sublist (const class GGS_U_33__32_ & constinOperand0,
                                                                  const class GGS_U_33__32_ & constinOperand1,
                                                                  Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_syntaxInstructionAST readSubscript__3F_ (const class GGS_U_33__32_ & in0,
+  public: class GGS_SyntaxInstructionAST readSubscript__3F_ (const class GGS_U_33__32_ & in0,
                                                              Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) const ;
 
@@ -1331,7 +1331,7 @@ class GGS__5B_syntaxInstructionAST_5D_ final {
 
 //--------------------------------- Write subcripts
   public: void writeSubscript__3F_ (const class GGS_U_33__32_ in0,
-                                    const class GGS_syntaxInstructionAST inValue,
+                                    const class GGS_SyntaxInstructionAST inValue,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
@@ -1339,16 +1339,16 @@ class GGS__5B_syntaxInstructionAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: [ruleDeclarationAST] array
+// Phase 1: [RuleDeclarationAST] array
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator__5B_ruleDeclarationAST_5D_ final {
+class DownEnumerator__5B_RuleDeclarationAST_5D_ final {
 //--- Constructor
-  public: DownEnumerator__5B_ruleDeclarationAST_5D_ (const class GGS__5B_ruleDeclarationAST_5D_ & inOperand) ;
+  public: DownEnumerator__5B_RuleDeclarationAST_5D_ (const class GGS__5B_RuleDeclarationAST_5D_ & inOperand) ;
 
 //--- No copy
-  private: DownEnumerator__5B_ruleDeclarationAST_5D_ (const DownEnumerator__5B_ruleDeclarationAST_5D_ &) = delete ;
-  private: DownEnumerator__5B_ruleDeclarationAST_5D_ & operator = (const DownEnumerator__5B_ruleDeclarationAST_5D_ &) = delete ;
+  private: DownEnumerator__5B_RuleDeclarationAST_5D_ (const DownEnumerator__5B_RuleDeclarationAST_5D_ &) = delete ;
+  private: DownEnumerator__5B_RuleDeclarationAST_5D_ & operator = (const DownEnumerator__5B_RuleDeclarationAST_5D_ &) = delete ;
 
 //---
   public: inline bool hasCurrentObject (void) const { return mCurrent >= 0 ; }
@@ -1358,22 +1358,22 @@ class DownEnumerator__5B_ruleDeclarationAST_5D_ final {
   public: inline int32_t index (void) { return mCurrent ; }
 
 //--- Current element access
-  public: class GGS_ruleDeclarationAST current (LOCATION_ARGS) const ;
+  public: class GGS_RuleDeclarationAST current (LOCATION_ARGS) const ;
 
 //---- Properties
-  private: const GenericArray <GGS_ruleDeclarationAST> mSharedArray ;
+  private: const GenericArray <GGS_RuleDeclarationAST> mSharedArray ;
   private: int32_t mCurrent ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class UpEnumerator__5B_ruleDeclarationAST_5D_ final {
+class UpEnumerator__5B_RuleDeclarationAST_5D_ final {
 //--- Constructor
-  public: UpEnumerator__5B_ruleDeclarationAST_5D_ (const class GGS__5B_ruleDeclarationAST_5D_ & inOperand) ;
+  public: UpEnumerator__5B_RuleDeclarationAST_5D_ (const class GGS__5B_RuleDeclarationAST_5D_ & inOperand) ;
 
 //--- No copy
-  private: UpEnumerator__5B_ruleDeclarationAST_5D_ (const UpEnumerator__5B_ruleDeclarationAST_5D_ &) = delete ;
-  private: UpEnumerator__5B_ruleDeclarationAST_5D_ & operator = (const UpEnumerator__5B_ruleDeclarationAST_5D_ &) = delete ;
+  private: UpEnumerator__5B_RuleDeclarationAST_5D_ (const UpEnumerator__5B_RuleDeclarationAST_5D_ &) = delete ;
+  private: UpEnumerator__5B_RuleDeclarationAST_5D_ & operator = (const UpEnumerator__5B_RuleDeclarationAST_5D_ &) = delete ;
 
 //---
   public: inline bool hasCurrentObject (void) const { return mCurrent < mSharedArray.count () ; }
@@ -1386,30 +1386,30 @@ class UpEnumerator__5B_ruleDeclarationAST_5D_ final {
   public: inline int32_t index (void) { return mCurrent ; }
 
 //--- Current element access
-  public: class GGS_ruleDeclarationAST current (LOCATION_ARGS) const ;
+  public: class GGS_RuleDeclarationAST current (LOCATION_ARGS) const ;
 
 //---- Properties
-  private: const GenericArray <GGS_ruleDeclarationAST> mSharedArray ;
+  private: const GenericArray <GGS_RuleDeclarationAST> mSharedArray ;
   private: int32_t mCurrent ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_ruleDeclarationAST_5D_ final {
+class GGS__5B_RuleDeclarationAST_5D_ final {
 //--------------------------------- Private property
-  private: GenericArray <GGS_ruleDeclarationAST> mSharedArray ;
+  private: GenericArray <GGS_RuleDeclarationAST> mSharedArray ;
   private: bool mIsValid ;
 
 //--------------------------------- Default constructor
-  public: GGS__5B_ruleDeclarationAST_5D_ (void) ;
+  public: GGS__5B_RuleDeclarationAST_5D_ (void) ;
 
 //--------------------------------- Handle copy
-  public: GGS__5B_ruleDeclarationAST_5D_ (const GGS__5B_ruleDeclarationAST_5D_ & inSource) ;
-  public: GGS__5B_ruleDeclarationAST_5D_ & operator = (const GGS__5B_ruleDeclarationAST_5D_ & inSource) ;
+  public: GGS__5B_RuleDeclarationAST_5D_ (const GGS__5B_RuleDeclarationAST_5D_ & inSource) ;
+  public: GGS__5B_RuleDeclarationAST_5D_ & operator = (const GGS__5B_RuleDeclarationAST_5D_ & inSource) ;
 
 //--------------------------------- Friends
- friend class UpEnumerator__5B_ruleDeclarationAST_5D_ ;
- friend class DownEnumerator__5B_ruleDeclarationAST_5D_ ;
+ friend class UpEnumerator__5B_RuleDeclarationAST_5D_ ;
+ friend class DownEnumerator__5B_RuleDeclarationAST_5D_ ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -1423,18 +1423,18 @@ class GGS__5B_ruleDeclarationAST_5D_ final {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS__5B_ruleDeclarationAST_5D_ init (LOCATION_ARGS) ;
+  public: static GGS__5B_RuleDeclarationAST_5D_ init (LOCATION_ARGS) ;
 
 //--------------------------------- += operator
-  public: void plusAssignOperation (const GGS__5B_ruleDeclarationAST_5D_ inOperand,
+  public: void plusAssignOperation (const GGS__5B_RuleDeclarationAST_5D_ inOperand,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- ++= operator
-  public: void plusPlusAssignOperation (const GGS_ruleDeclarationAST & inOperand
+  public: void plusPlusAssignOperation (const GGS_RuleDeclarationAST & inOperand
                                         COMMA_LOCATION_ARGS) ;
 //--------------------------------- + operator
-  public: GGS__5B_ruleDeclarationAST_5D_ add_operation (const GGS__5B_ruleDeclarationAST_5D_ & inOperand,
+  public: GGS__5B_RuleDeclarationAST_5D_ add_operation (const GGS__5B_RuleDeclarationAST_5D_ & inOperand,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) const ;
 
@@ -1443,16 +1443,16 @@ class GGS__5B_ruleDeclarationAST_5D_ final {
 
 
 //--------------------------------- Setters
-  public: void setter_append (class GGS_ruleDeclarationAST constinArgument0,
+  public: void setter_append (class GGS_RuleDeclarationAST constinArgument0,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
-  public: void setter_insert (class GGS_ruleDeclarationAST constinArgument0,
+  public: void setter_insert (class GGS_RuleDeclarationAST constinArgument0,
                               class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
-  public: void setter_remove (class GGS_ruleDeclarationAST & outArgument0,
+  public: void setter_remove (class GGS_RuleDeclarationAST & outArgument0,
                               class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
@@ -1460,11 +1460,11 @@ class GGS__5B_ruleDeclarationAST_5D_ final {
   public: void setter_removeAll (Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
-  public: void setter_removeFirst (class GGS_ruleDeclarationAST & outArgument0,
+  public: void setter_removeFirst (class GGS_RuleDeclarationAST & outArgument0,
                                    Compiler * inCompiler
                                    COMMA_LOCATION_ARGS) ;
 
-  public: void setter_removeLast (class GGS_ruleDeclarationAST & outArgument0,
+  public: void setter_removeLast (class GGS_RuleDeclarationAST & outArgument0,
                                   Compiler * inCompiler
                                   COMMA_LOCATION_ARGS) ;
 
@@ -1475,28 +1475,28 @@ class GGS__5B_ruleDeclarationAST_5D_ final {
 //--------------------------------- Getters
   public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
-  public: class GGS_ruleDeclarationAST getter_first (Compiler * inCompiler
+  public: class GGS_RuleDeclarationAST getter_first (Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_ruleDeclarationAST getter_last (Compiler * inCompiler
+  public: class GGS_RuleDeclarationAST getter_last (Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_ruleDeclarationAST_5D_ getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_RuleDeclarationAST_5D_ getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
                                                                      Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_ruleDeclarationAST_5D_ getter_removingLast (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_RuleDeclarationAST_5D_ getter_removingLast (const class GGS_U_33__32_ & constinOperand0,
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_ruleDeclarationAST_5D_ getter_sublist (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_RuleDeclarationAST_5D_ getter_sublist (const class GGS_U_33__32_ & constinOperand0,
                                                                const class GGS_U_33__32_ & constinOperand1,
                                                                Compiler * inCompiler
                                                                COMMA_LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_ruleDeclarationAST readSubscript__3F_ (const class GGS_U_33__32_ & in0,
+  public: class GGS_RuleDeclarationAST readSubscript__3F_ (const class GGS_U_33__32_ & in0,
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) const ;
 
@@ -1504,7 +1504,7 @@ class GGS__5B_ruleDeclarationAST_5D_ final {
 
 //--------------------------------- Write subcripts
   public: void writeSubscript__3F_ (const class GGS_U_33__32_ in0,
-                                    const class GGS_ruleDeclarationAST inValue,
+                                    const class GGS_RuleDeclarationAST inValue,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
@@ -1512,16 +1512,16 @@ class GGS__5B_ruleDeclarationAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: [ruleLabelImplementationAST] array
+// Phase 1: [RuleLabelImplementationAST] array
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator__5B_ruleLabelImplementationAST_5D_ final {
+class DownEnumerator__5B_RuleLabelImplementationAST_5D_ final {
 //--- Constructor
-  public: DownEnumerator__5B_ruleLabelImplementationAST_5D_ (const class GGS__5B_ruleLabelImplementationAST_5D_ & inOperand) ;
+  public: DownEnumerator__5B_RuleLabelImplementationAST_5D_ (const class GGS__5B_RuleLabelImplementationAST_5D_ & inOperand) ;
 
 //--- No copy
-  private: DownEnumerator__5B_ruleLabelImplementationAST_5D_ (const DownEnumerator__5B_ruleLabelImplementationAST_5D_ &) = delete ;
-  private: DownEnumerator__5B_ruleLabelImplementationAST_5D_ & operator = (const DownEnumerator__5B_ruleLabelImplementationAST_5D_ &) = delete ;
+  private: DownEnumerator__5B_RuleLabelImplementationAST_5D_ (const DownEnumerator__5B_RuleLabelImplementationAST_5D_ &) = delete ;
+  private: DownEnumerator__5B_RuleLabelImplementationAST_5D_ & operator = (const DownEnumerator__5B_RuleLabelImplementationAST_5D_ &) = delete ;
 
 //---
   public: inline bool hasCurrentObject (void) const { return mCurrent >= 0 ; }
@@ -1531,22 +1531,22 @@ class DownEnumerator__5B_ruleLabelImplementationAST_5D_ final {
   public: inline int32_t index (void) { return mCurrent ; }
 
 //--- Current element access
-  public: class GGS_ruleLabelImplementationAST current (LOCATION_ARGS) const ;
+  public: class GGS_RuleLabelImplementationAST current (LOCATION_ARGS) const ;
 
 //---- Properties
-  private: const GenericArray <GGS_ruleLabelImplementationAST> mSharedArray ;
+  private: const GenericArray <GGS_RuleLabelImplementationAST> mSharedArray ;
   private: int32_t mCurrent ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class UpEnumerator__5B_ruleLabelImplementationAST_5D_ final {
+class UpEnumerator__5B_RuleLabelImplementationAST_5D_ final {
 //--- Constructor
-  public: UpEnumerator__5B_ruleLabelImplementationAST_5D_ (const class GGS__5B_ruleLabelImplementationAST_5D_ & inOperand) ;
+  public: UpEnumerator__5B_RuleLabelImplementationAST_5D_ (const class GGS__5B_RuleLabelImplementationAST_5D_ & inOperand) ;
 
 //--- No copy
-  private: UpEnumerator__5B_ruleLabelImplementationAST_5D_ (const UpEnumerator__5B_ruleLabelImplementationAST_5D_ &) = delete ;
-  private: UpEnumerator__5B_ruleLabelImplementationAST_5D_ & operator = (const UpEnumerator__5B_ruleLabelImplementationAST_5D_ &) = delete ;
+  private: UpEnumerator__5B_RuleLabelImplementationAST_5D_ (const UpEnumerator__5B_RuleLabelImplementationAST_5D_ &) = delete ;
+  private: UpEnumerator__5B_RuleLabelImplementationAST_5D_ & operator = (const UpEnumerator__5B_RuleLabelImplementationAST_5D_ &) = delete ;
 
 //---
   public: inline bool hasCurrentObject (void) const { return mCurrent < mSharedArray.count () ; }
@@ -1559,30 +1559,30 @@ class UpEnumerator__5B_ruleLabelImplementationAST_5D_ final {
   public: inline int32_t index (void) { return mCurrent ; }
 
 //--- Current element access
-  public: class GGS_ruleLabelImplementationAST current (LOCATION_ARGS) const ;
+  public: class GGS_RuleLabelImplementationAST current (LOCATION_ARGS) const ;
 
 //---- Properties
-  private: const GenericArray <GGS_ruleLabelImplementationAST> mSharedArray ;
+  private: const GenericArray <GGS_RuleLabelImplementationAST> mSharedArray ;
   private: int32_t mCurrent ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_ruleLabelImplementationAST_5D_ final {
+class GGS__5B_RuleLabelImplementationAST_5D_ final {
 //--------------------------------- Private property
-  private: GenericArray <GGS_ruleLabelImplementationAST> mSharedArray ;
+  private: GenericArray <GGS_RuleLabelImplementationAST> mSharedArray ;
   private: bool mIsValid ;
 
 //--------------------------------- Default constructor
-  public: GGS__5B_ruleLabelImplementationAST_5D_ (void) ;
+  public: GGS__5B_RuleLabelImplementationAST_5D_ (void) ;
 
 //--------------------------------- Handle copy
-  public: GGS__5B_ruleLabelImplementationAST_5D_ (const GGS__5B_ruleLabelImplementationAST_5D_ & inSource) ;
-  public: GGS__5B_ruleLabelImplementationAST_5D_ & operator = (const GGS__5B_ruleLabelImplementationAST_5D_ & inSource) ;
+  public: GGS__5B_RuleLabelImplementationAST_5D_ (const GGS__5B_RuleLabelImplementationAST_5D_ & inSource) ;
+  public: GGS__5B_RuleLabelImplementationAST_5D_ & operator = (const GGS__5B_RuleLabelImplementationAST_5D_ & inSource) ;
 
 //--------------------------------- Friends
- friend class UpEnumerator__5B_ruleLabelImplementationAST_5D_ ;
- friend class DownEnumerator__5B_ruleLabelImplementationAST_5D_ ;
+ friend class UpEnumerator__5B_RuleLabelImplementationAST_5D_ ;
+ friend class DownEnumerator__5B_RuleLabelImplementationAST_5D_ ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -1596,18 +1596,18 @@ class GGS__5B_ruleLabelImplementationAST_5D_ final {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS__5B_ruleLabelImplementationAST_5D_ init (LOCATION_ARGS) ;
+  public: static GGS__5B_RuleLabelImplementationAST_5D_ init (LOCATION_ARGS) ;
 
 //--------------------------------- += operator
-  public: void plusAssignOperation (const GGS__5B_ruleLabelImplementationAST_5D_ inOperand,
+  public: void plusAssignOperation (const GGS__5B_RuleLabelImplementationAST_5D_ inOperand,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- ++= operator
-  public: void plusPlusAssignOperation (const GGS_ruleLabelImplementationAST & inOperand
+  public: void plusPlusAssignOperation (const GGS_RuleLabelImplementationAST & inOperand
                                         COMMA_LOCATION_ARGS) ;
 //--------------------------------- + operator
-  public: GGS__5B_ruleLabelImplementationAST_5D_ add_operation (const GGS__5B_ruleLabelImplementationAST_5D_ & inOperand,
+  public: GGS__5B_RuleLabelImplementationAST_5D_ add_operation (const GGS__5B_RuleLabelImplementationAST_5D_ & inOperand,
                                                                 Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) const ;
 
@@ -1616,16 +1616,16 @@ class GGS__5B_ruleLabelImplementationAST_5D_ final {
 
 
 //--------------------------------- Setters
-  public: void setter_append (class GGS_ruleLabelImplementationAST constinArgument0,
+  public: void setter_append (class GGS_RuleLabelImplementationAST constinArgument0,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
-  public: void setter_insert (class GGS_ruleLabelImplementationAST constinArgument0,
+  public: void setter_insert (class GGS_RuleLabelImplementationAST constinArgument0,
                               class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
-  public: void setter_remove (class GGS_ruleLabelImplementationAST & outArgument0,
+  public: void setter_remove (class GGS_RuleLabelImplementationAST & outArgument0,
                               class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
@@ -1633,11 +1633,11 @@ class GGS__5B_ruleLabelImplementationAST_5D_ final {
   public: void setter_removeAll (Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
-  public: void setter_removeFirst (class GGS_ruleLabelImplementationAST & outArgument0,
+  public: void setter_removeFirst (class GGS_RuleLabelImplementationAST & outArgument0,
                                    Compiler * inCompiler
                                    COMMA_LOCATION_ARGS) ;
 
-  public: void setter_removeLast (class GGS_ruleLabelImplementationAST & outArgument0,
+  public: void setter_removeLast (class GGS_RuleLabelImplementationAST & outArgument0,
                                   Compiler * inCompiler
                                   COMMA_LOCATION_ARGS) ;
 
@@ -1648,28 +1648,28 @@ class GGS__5B_ruleLabelImplementationAST_5D_ final {
 //--------------------------------- Getters
   public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
-  public: class GGS_ruleLabelImplementationAST getter_first (Compiler * inCompiler
+  public: class GGS_RuleLabelImplementationAST getter_first (Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_ruleLabelImplementationAST getter_last (Compiler * inCompiler
+  public: class GGS_RuleLabelImplementationAST getter_last (Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_ruleLabelImplementationAST_5D_ getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_RuleLabelImplementationAST_5D_ getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
                                                                              Compiler * inCompiler
                                                                              COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_ruleLabelImplementationAST_5D_ getter_removingLast (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_RuleLabelImplementationAST_5D_ getter_removingLast (const class GGS_U_33__32_ & constinOperand0,
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_ruleLabelImplementationAST_5D_ getter_sublist (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_RuleLabelImplementationAST_5D_ getter_sublist (const class GGS_U_33__32_ & constinOperand0,
                                                                        const class GGS_U_33__32_ & constinOperand1,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_ruleLabelImplementationAST readSubscript__3F_ (const class GGS_U_33__32_ & in0,
+  public: class GGS_RuleLabelImplementationAST readSubscript__3F_ (const class GGS_U_33__32_ & in0,
                                                                    Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) const ;
 
@@ -1677,7 +1677,7 @@ class GGS__5B_ruleLabelImplementationAST_5D_ final {
 
 //--------------------------------- Write subcripts
   public: void writeSubscript__3F_ (const class GGS_U_33__32_ in0,
-                                    const class GGS_ruleLabelImplementationAST inValue,
+                                    const class GGS_RuleLabelImplementationAST inValue,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
@@ -1685,10 +1685,10 @@ class GGS__5B_ruleLabelImplementationAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ruleDeclarationAST struct
+// Phase 1: @RuleDeclarationAST struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_ruleDeclarationAST final {
+class GGS_RuleDeclarationAST final {
 //--------------------------------- Properties
   public: GGS_String mProperty_mNonterminalName ;
   public: inline GGS_String readProperty_mNonterminalName (void) const {
@@ -1700,8 +1700,8 @@ class GGS_ruleDeclarationAST final {
     return mProperty_mRuleIndex ;
   }
 
-  public: GGS__5B_ruleLabelImplementationAST_5D_ mProperty_mLabelImplementationList ;
-  public: inline GGS__5B_ruleLabelImplementationAST_5D_ readProperty_mLabelImplementationList (void) const {
+  public: GGS__5B_RuleLabelImplementationAST_5D_ mProperty_mLabelImplementationList ;
+  public: inline GGS__5B_RuleLabelImplementationAST_5D_ readProperty_mLabelImplementationList (void) const {
     return mProperty_mLabelImplementationList ;
   }
 
@@ -1710,7 +1710,7 @@ class GGS_ruleDeclarationAST final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_ruleDeclarationAST (void) ;
+  public: GGS_RuleDeclarationAST (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setMNonterminalName (const GGS_String & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -1721,7 +1721,7 @@ class GGS_ruleDeclarationAST final {
     mProperty_mRuleIndex = inValue ;
   }
 
-  public: inline void setter_setMLabelImplementationList (const GGS__5B_ruleLabelImplementationAST_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMLabelImplementationList (const GGS__5B_RuleLabelImplementationAST_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mLabelImplementationList = inValue ;
   }
 
@@ -1729,22 +1729,22 @@ class GGS_ruleDeclarationAST final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_ruleDeclarationAST (const GGS_String & in_mNonterminalName,
+  public: GGS_RuleDeclarationAST (const GGS_String & in_mNonterminalName,
                                   const GGS_U_33__32_ & in_mRuleIndex,
-                                  const GGS__5B_ruleLabelImplementationAST_5D_ & in_mLabelImplementationList) ;
+                                  const GGS__5B_RuleLabelImplementationAST_5D_ & in_mLabelImplementationList) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_ruleDeclarationAST (const GGS_ruleDeclarationAST & inSource) ;
+  public: GGS_RuleDeclarationAST (const GGS_RuleDeclarationAST & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_ruleDeclarationAST & operator = (const GGS_ruleDeclarationAST & inSource) ;
+  public: GGS_RuleDeclarationAST & operator = (const GGS_RuleDeclarationAST & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_ruleDeclarationAST init_21__21__21_ (const class GGS_String & inOperand0,
+  public: static GGS_RuleDeclarationAST init_21__21__21_ (const class GGS_String & inOperand0,
                                                           const class GGS_U_33__32_ & inOperand1,
-                                                          const class GGS__5B_ruleLabelImplementationAST_5D_ & inOperand2,
+                                                          const class GGS__5B_RuleLabelImplementationAST_5D_ & inOperand2,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) ;
 
@@ -1767,16 +1767,16 @@ class GGS_ruleDeclarationAST final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: [formalParameterForGeneration] array
+// Phase 1: [FormalParameterForGeneration] array
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator__5B_formalParameterForGeneration_5D_ final {
+class DownEnumerator__5B_FormalParameterForGeneration_5D_ final {
 //--- Constructor
-  public: DownEnumerator__5B_formalParameterForGeneration_5D_ (const class GGS__5B_formalParameterForGeneration_5D_ & inOperand) ;
+  public: DownEnumerator__5B_FormalParameterForGeneration_5D_ (const class GGS__5B_FormalParameterForGeneration_5D_ & inOperand) ;
 
 //--- No copy
-  private: DownEnumerator__5B_formalParameterForGeneration_5D_ (const DownEnumerator__5B_formalParameterForGeneration_5D_ &) = delete ;
-  private: DownEnumerator__5B_formalParameterForGeneration_5D_ & operator = (const DownEnumerator__5B_formalParameterForGeneration_5D_ &) = delete ;
+  private: DownEnumerator__5B_FormalParameterForGeneration_5D_ (const DownEnumerator__5B_FormalParameterForGeneration_5D_ &) = delete ;
+  private: DownEnumerator__5B_FormalParameterForGeneration_5D_ & operator = (const DownEnumerator__5B_FormalParameterForGeneration_5D_ &) = delete ;
 
 //---
   public: inline bool hasCurrentObject (void) const { return mCurrent >= 0 ; }
@@ -1786,22 +1786,22 @@ class DownEnumerator__5B_formalParameterForGeneration_5D_ final {
   public: inline int32_t index (void) { return mCurrent ; }
 
 //--- Current element access
-  public: class GGS_formalParameterForGeneration current (LOCATION_ARGS) const ;
+  public: class GGS_FormalParameterForGeneration current (LOCATION_ARGS) const ;
 
 //---- Properties
-  private: const GenericArray <GGS_formalParameterForGeneration> mSharedArray ;
+  private: const GenericArray <GGS_FormalParameterForGeneration> mSharedArray ;
   private: int32_t mCurrent ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class UpEnumerator__5B_formalParameterForGeneration_5D_ final {
+class UpEnumerator__5B_FormalParameterForGeneration_5D_ final {
 //--- Constructor
-  public: UpEnumerator__5B_formalParameterForGeneration_5D_ (const class GGS__5B_formalParameterForGeneration_5D_ & inOperand) ;
+  public: UpEnumerator__5B_FormalParameterForGeneration_5D_ (const class GGS__5B_FormalParameterForGeneration_5D_ & inOperand) ;
 
 //--- No copy
-  private: UpEnumerator__5B_formalParameterForGeneration_5D_ (const UpEnumerator__5B_formalParameterForGeneration_5D_ &) = delete ;
-  private: UpEnumerator__5B_formalParameterForGeneration_5D_ & operator = (const UpEnumerator__5B_formalParameterForGeneration_5D_ &) = delete ;
+  private: UpEnumerator__5B_FormalParameterForGeneration_5D_ (const UpEnumerator__5B_FormalParameterForGeneration_5D_ &) = delete ;
+  private: UpEnumerator__5B_FormalParameterForGeneration_5D_ & operator = (const UpEnumerator__5B_FormalParameterForGeneration_5D_ &) = delete ;
 
 //---
   public: inline bool hasCurrentObject (void) const { return mCurrent < mSharedArray.count () ; }
@@ -1814,30 +1814,30 @@ class UpEnumerator__5B_formalParameterForGeneration_5D_ final {
   public: inline int32_t index (void) { return mCurrent ; }
 
 //--- Current element access
-  public: class GGS_formalParameterForGeneration current (LOCATION_ARGS) const ;
+  public: class GGS_FormalParameterForGeneration current (LOCATION_ARGS) const ;
 
 //---- Properties
-  private: const GenericArray <GGS_formalParameterForGeneration> mSharedArray ;
+  private: const GenericArray <GGS_FormalParameterForGeneration> mSharedArray ;
   private: int32_t mCurrent ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_formalParameterForGeneration_5D_ final {
+class GGS__5B_FormalParameterForGeneration_5D_ final {
 //--------------------------------- Private property
-  private: GenericArray <GGS_formalParameterForGeneration> mSharedArray ;
+  private: GenericArray <GGS_FormalParameterForGeneration> mSharedArray ;
   private: bool mIsValid ;
 
 //--------------------------------- Default constructor
-  public: GGS__5B_formalParameterForGeneration_5D_ (void) ;
+  public: GGS__5B_FormalParameterForGeneration_5D_ (void) ;
 
 //--------------------------------- Handle copy
-  public: GGS__5B_formalParameterForGeneration_5D_ (const GGS__5B_formalParameterForGeneration_5D_ & inSource) ;
-  public: GGS__5B_formalParameterForGeneration_5D_ & operator = (const GGS__5B_formalParameterForGeneration_5D_ & inSource) ;
+  public: GGS__5B_FormalParameterForGeneration_5D_ (const GGS__5B_FormalParameterForGeneration_5D_ & inSource) ;
+  public: GGS__5B_FormalParameterForGeneration_5D_ & operator = (const GGS__5B_FormalParameterForGeneration_5D_ & inSource) ;
 
 //--------------------------------- Friends
- friend class UpEnumerator__5B_formalParameterForGeneration_5D_ ;
- friend class DownEnumerator__5B_formalParameterForGeneration_5D_ ;
+ friend class UpEnumerator__5B_FormalParameterForGeneration_5D_ ;
+ friend class DownEnumerator__5B_FormalParameterForGeneration_5D_ ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -1851,18 +1851,18 @@ class GGS__5B_formalParameterForGeneration_5D_ final {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS__5B_formalParameterForGeneration_5D_ init (LOCATION_ARGS) ;
+  public: static GGS__5B_FormalParameterForGeneration_5D_ init (LOCATION_ARGS) ;
 
 //--------------------------------- += operator
-  public: void plusAssignOperation (const GGS__5B_formalParameterForGeneration_5D_ inOperand,
+  public: void plusAssignOperation (const GGS__5B_FormalParameterForGeneration_5D_ inOperand,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- ++= operator
-  public: void plusPlusAssignOperation (const GGS_formalParameterForGeneration & inOperand
+  public: void plusPlusAssignOperation (const GGS_FormalParameterForGeneration & inOperand
                                         COMMA_LOCATION_ARGS) ;
 //--------------------------------- + operator
-  public: GGS__5B_formalParameterForGeneration_5D_ add_operation (const GGS__5B_formalParameterForGeneration_5D_ & inOperand,
+  public: GGS__5B_FormalParameterForGeneration_5D_ add_operation (const GGS__5B_FormalParameterForGeneration_5D_ & inOperand,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) const ;
 
@@ -1871,16 +1871,16 @@ class GGS__5B_formalParameterForGeneration_5D_ final {
 
 
 //--------------------------------- Setters
-  public: void setter_append (class GGS_formalParameterForGeneration constinArgument0,
+  public: void setter_append (class GGS_FormalParameterForGeneration constinArgument0,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
-  public: void setter_insert (class GGS_formalParameterForGeneration constinArgument0,
+  public: void setter_insert (class GGS_FormalParameterForGeneration constinArgument0,
                               class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
-  public: void setter_remove (class GGS_formalParameterForGeneration & outArgument0,
+  public: void setter_remove (class GGS_FormalParameterForGeneration & outArgument0,
                               class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
@@ -1888,11 +1888,11 @@ class GGS__5B_formalParameterForGeneration_5D_ final {
   public: void setter_removeAll (Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
-  public: void setter_removeFirst (class GGS_formalParameterForGeneration & outArgument0,
+  public: void setter_removeFirst (class GGS_FormalParameterForGeneration & outArgument0,
                                    Compiler * inCompiler
                                    COMMA_LOCATION_ARGS) ;
 
-  public: void setter_removeLast (class GGS_formalParameterForGeneration & outArgument0,
+  public: void setter_removeLast (class GGS_FormalParameterForGeneration & outArgument0,
                                   Compiler * inCompiler
                                   COMMA_LOCATION_ARGS) ;
 
@@ -1903,28 +1903,28 @@ class GGS__5B_formalParameterForGeneration_5D_ final {
 //--------------------------------- Getters
   public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
-  public: class GGS_formalParameterForGeneration getter_first (Compiler * inCompiler
+  public: class GGS_FormalParameterForGeneration getter_first (Compiler * inCompiler
                                                                COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_formalParameterForGeneration getter_last (Compiler * inCompiler
+  public: class GGS_FormalParameterForGeneration getter_last (Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_formalParameterForGeneration_5D_ getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_FormalParameterForGeneration_5D_ getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
                                                                                Compiler * inCompiler
                                                                                COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_formalParameterForGeneration_5D_ getter_removingLast (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_FormalParameterForGeneration_5D_ getter_removingLast (const class GGS_U_33__32_ & constinOperand0,
                                                                               Compiler * inCompiler
                                                                               COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_formalParameterForGeneration_5D_ getter_sublist (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_FormalParameterForGeneration_5D_ getter_sublist (const class GGS_U_33__32_ & constinOperand0,
                                                                          const class GGS_U_33__32_ & constinOperand1,
                                                                          Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_formalParameterForGeneration readSubscript__3F_ (const class GGS_U_33__32_ & in0,
+  public: class GGS_FormalParameterForGeneration readSubscript__3F_ (const class GGS_U_33__32_ & in0,
                                                                      Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) const ;
 
@@ -1932,7 +1932,7 @@ class GGS__5B_formalParameterForGeneration_5D_ final {
 
 //--------------------------------- Write subcripts
   public: void writeSubscript__3F_ (const class GGS_U_33__32_ in0,
-                                    const class GGS_formalParameterForGeneration inValue,
+                                    const class GGS_FormalParameterForGeneration inValue,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
@@ -1940,23 +1940,23 @@ class GGS__5B_formalParameterForGeneration_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @formalParameterForGeneration struct
+// Phase 1: @FormalParameterForGeneration struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_formalParameterForGeneration final {
+class GGS_FormalParameterForGeneration final {
 //--------------------------------- Properties
   public: GGS_LocatedString mProperty_mFormalSelector ;
   public: inline GGS_LocatedString readProperty_mFormalSelector (void) const {
     return mProperty_mFormalSelector ;
   }
 
-  public: GGS_formalArgumentPassingModeAST mProperty_mFormalArgumentPassingMode ;
-  public: inline GGS_formalArgumentPassingModeAST readProperty_mFormalArgumentPassingMode (void) const {
+  public: GGS_FormalArgumentPassingModeAST mProperty_mFormalArgumentPassingMode ;
+  public: inline GGS_FormalArgumentPassingModeAST readProperty_mFormalArgumentPassingMode (void) const {
     return mProperty_mFormalArgumentPassingMode ;
   }
 
-  public: GGS_unifiedTypeMapEntry mProperty_mFormalArgumentType ;
-  public: inline GGS_unifiedTypeMapEntry readProperty_mFormalArgumentType (void) const {
+  public: GGS_UnifiedTypeMapEntry mProperty_mFormalArgumentType ;
+  public: inline GGS_UnifiedTypeMapEntry readProperty_mFormalArgumentType (void) const {
     return mProperty_mFormalArgumentType ;
   }
 
@@ -1975,18 +1975,18 @@ class GGS_formalParameterForGeneration final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_formalParameterForGeneration (void) ;
+  public: GGS_FormalParameterForGeneration (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setMFormalSelector (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mFormalSelector = inValue ;
   }
 
-  public: inline void setter_setMFormalArgumentPassingMode (const GGS_formalArgumentPassingModeAST & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMFormalArgumentPassingMode (const GGS_FormalArgumentPassingModeAST & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mFormalArgumentPassingMode = inValue ;
   }
 
-  public: inline void setter_setMFormalArgumentType (const GGS_unifiedTypeMapEntry & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMFormalArgumentType (const GGS_UnifiedTypeMapEntry & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mFormalArgumentType = inValue ;
   }
 
@@ -2002,24 +2002,24 @@ class GGS_formalParameterForGeneration final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_formalParameterForGeneration (const GGS_LocatedString & in_mFormalSelector,
-                                            const GGS_formalArgumentPassingModeAST & in_mFormalArgumentPassingMode,
-                                            const GGS_unifiedTypeMapEntry & in_mFormalArgumentType,
+  public: GGS_FormalParameterForGeneration (const GGS_LocatedString & in_mFormalSelector,
+                                            const GGS_FormalArgumentPassingModeAST & in_mFormalArgumentPassingMode,
+                                            const GGS_UnifiedTypeMapEntry & in_mFormalArgumentType,
                                             const GGS_LocatedString & in_mFormalArgumentName,
                                             const GGS_String & in_mFormalArgumentCppName) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_formalParameterForGeneration (const GGS_formalParameterForGeneration & inSource) ;
+  public: GGS_FormalParameterForGeneration (const GGS_FormalParameterForGeneration & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_formalParameterForGeneration & operator = (const GGS_formalParameterForGeneration & inSource) ;
+  public: GGS_FormalParameterForGeneration & operator = (const GGS_FormalParameterForGeneration & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_formalParameterForGeneration init_21__21__21__21__21_ (const class GGS_LocatedString & inOperand0,
-                                                                            const class GGS_formalArgumentPassingModeAST & inOperand1,
-                                                                            const class GGS_unifiedTypeMapEntry & inOperand2,
+  public: static GGS_FormalParameterForGeneration init_21__21__21__21__21_ (const class GGS_LocatedString & inOperand0,
+                                                                            const class GGS_FormalArgumentPassingModeAST & inOperand1,
+                                                                            const class GGS_UnifiedTypeMapEntry & inOperand2,
                                                                             const class GGS_LocatedString & inOperand3,
                                                                             const class GGS_String & inOperand4,
                                                                             Compiler * inCompiler
@@ -2044,18 +2044,18 @@ class GGS_formalParameterForGeneration final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @nonterminalMap map
+// Phase 1: @NonterminalMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
 
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator_nonterminalMap final {
+class DownEnumerator_NonterminalMap final {
 
-  public: DownEnumerator_nonterminalMap (const class GGS_nonterminalMap & inMap) ;
+  public: DownEnumerator_NonterminalMap (const class GGS_NonterminalMap & inMap) ;
 
-  public: ~ DownEnumerator_nonterminalMap (void) = default ;
+  public: ~ DownEnumerator_NonterminalMap (void) = default ;
 
   public: inline bool hasCurrentObject (void) const { return mIndex >= 0 ; }
 
@@ -2063,23 +2063,23 @@ class DownEnumerator_nonterminalMap final {
 
   public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
 
-  public: class GGS_nonterminalLabelMap current_mLabelMap (LOCATION_ARGS) const ;
+  public: class GGS_NonterminalLabelMap current_mLabelMap (LOCATION_ARGS) const ;
 
-  public: class GGS_nonterminalMap_2D_element current (LOCATION_ARGS) const ;
+  public: class GGS_NonterminalMap_2D_ELEMENT current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_nonterminalMap_2D_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_NonterminalMap_2D_ELEMENT>> mInfoArray ;
   private: int32_t mIndex ;
 
-  private: DownEnumerator_nonterminalMap (const DownEnumerator_nonterminalMap &) = delete ;
-  private: DownEnumerator_nonterminalMap & operator = (const DownEnumerator_nonterminalMap &) = delete ;
+  private: DownEnumerator_NonterminalMap (const DownEnumerator_NonterminalMap &) = delete ;
+  private: DownEnumerator_NonterminalMap & operator = (const DownEnumerator_NonterminalMap &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class UpEnumerator_nonterminalMap final {
-  public: UpEnumerator_nonterminalMap (const class GGS_nonterminalMap & inMap)  ;
+class UpEnumerator_NonterminalMap final {
+  public: UpEnumerator_NonterminalMap (const class GGS_NonterminalMap & inMap)  ;
 
-  public: ~ UpEnumerator_nonterminalMap (void) = default ;
+  public: ~ UpEnumerator_NonterminalMap (void) = default ;
 
   public: inline bool hasCurrentObject (void) const { return mIndex < mInfoArray.count () ; }
 
@@ -2088,32 +2088,32 @@ class UpEnumerator_nonterminalMap final {
   public: inline void rewind (void) { mIndex = 0 ; }
 
   public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
-  public: class GGS_nonterminalLabelMap current_mLabelMap (LOCATION_ARGS) const ;
-  public: class GGS_nonterminalMap_2D_element current (LOCATION_ARGS) const ;
+  public: class GGS_NonterminalLabelMap current_mLabelMap (LOCATION_ARGS) const ;
+  public: class GGS_NonterminalMap_2D_ELEMENT current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_nonterminalMap_2D_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_NonterminalMap_2D_ELEMENT>> mInfoArray ;
   private: int32_t mIndex ;
 
-  private: UpEnumerator_nonterminalMap (const UpEnumerator_nonterminalMap &) = delete ;
-  private: UpEnumerator_nonterminalMap & operator = (const UpEnumerator_nonterminalMap &) = delete ;
+  private: UpEnumerator_NonterminalMap (const UpEnumerator_NonterminalMap &) = delete ;
+  private: UpEnumerator_NonterminalMap & operator = (const UpEnumerator_NonterminalMap &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_nonterminalMap final {
+class GGS_NonterminalMap final {
 
 //--- Private property
-  private: OptionalSharedRef <GenericMapRoot <GGS_nonterminalMap_2D_element>> mSharedRoot ;
+  private: OptionalSharedRef <GenericMapRoot <GGS_NonterminalMap_2D_ELEMENT>> mSharedRoot ;
 
 //--- Default constructor
-  public: GGS_nonterminalMap (void) ;
+  public: GGS_NonterminalMap (void) ;
 
 //--- Destructor
-  public: ~ GGS_nonterminalMap (void) ;
+  public: ~ GGS_NonterminalMap (void) ;
 
 //--- Handle copy
-  public: GGS_nonterminalMap (const GGS_nonterminalMap & inSource) ;
-  public: GGS_nonterminalMap & operator = (const GGS_nonterminalMap & inSource) ;
+  public: GGS_NonterminalMap (const GGS_NonterminalMap & inSource) ;
+  public: GGS_NonterminalMap & operator = (const GGS_NonterminalMap & inSource) ;
 
 //--- Build
   protected: void build (LOCATION_ARGS) ;
@@ -2127,20 +2127,20 @@ class GGS_nonterminalMap final {
 
 
 //--- performInsert
-  protected: void performInsert (const class GGS_nonterminalMap_2D_element & inElement,
+  protected: void performInsert (const class GGS_NonterminalMap_2D_ELEMENT & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
 //--- infoForKey
-  protected: const SharedGenericPtrWithValueSemantics <GGS_nonterminalMap_2D_element> infoForKey (const String & inKey) const ;
+  protected: const SharedGenericPtrWithValueSemantics <GGS_NonterminalMap_2D_ELEMENT> infoForKey (const String & inKey) const ;
 
 //--- Count
   public: int32_t count (void) const ;
 
 //--- sortedInfoArray
-  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_nonterminalMap_2D_element>> sortedInfoArray (void) const ;
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_NonterminalMap_2D_ELEMENT>> sortedInfoArray (void) const ;
 
 //--- findNearestKey
   protected: void findNearestKey (const String & inKey,
@@ -2149,7 +2149,7 @@ class GGS_nonterminalMap final {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_nonterminalMap init (LOCATION_ARGS) ;
+  public: static GGS_NonterminalMap init (LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
   public: GGS_String getter_description (LOCATION_ARGS) const ;
@@ -2157,11 +2157,11 @@ class GGS_nonterminalMap final {
 
 //--------------------------------- Setters
   public: void setter_insertKey (class GGS_LocatedString constinArgument0,
-                                 class GGS_nonterminalLabelMap constinArgument1,
+                                 class GGS_NonterminalLabelMap constinArgument1,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMLabelMapForKey (class GGS_nonterminalLabelMap constinArgument0,
+  public: void setter_setMLabelMapForKey (class GGS_NonterminalLabelMap constinArgument0,
                                           class GGS_String constinArgument1,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) ;
@@ -2169,7 +2169,7 @@ class GGS_nonterminalMap final {
 
 //--------------------------------- Instance Methods
   public: void method_searchKey (class GGS_LocatedString constinArgument0,
-                                 class GGS_nonterminalLabelMap & outArgument1,
+                                 class GGS_NonterminalLabelMap & outArgument1,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) const ;
 
@@ -2192,7 +2192,7 @@ class GGS_nonterminalMap final {
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_nonterminalMap_2D_element_3F_ readSubscript__3F_ (const class GGS_String & in0,
+  public: class GGS_NonterminalMap_2D_ELEMENT_3F_ readSubscript__3F_ (const class GGS_String & in0,
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) const ;
 
@@ -2200,24 +2200,24 @@ class GGS_nonterminalMap final {
 
 //--------------------------------- Write subcripts
 //--------------------------------- Friend
-  friend class UpEnumerator_nonterminalMap ;
-  friend class DownEnumerator_nonterminalMap ;
+  friend class UpEnumerator_NonterminalMap ;
+  friend class DownEnumerator_NonterminalMap ;
 
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @nonterminalLabelMap map
+// Phase 1: @NonterminalLabelMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
 
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator_nonterminalLabelMap final {
+class DownEnumerator_NonterminalLabelMap final {
 
-  public: DownEnumerator_nonterminalLabelMap (const class GGS_nonterminalLabelMap & inMap) ;
+  public: DownEnumerator_NonterminalLabelMap (const class GGS_NonterminalLabelMap & inMap) ;
 
-  public: ~ DownEnumerator_nonterminalLabelMap (void) = default ;
+  public: ~ DownEnumerator_NonterminalLabelMap (void) = default ;
 
   public: inline bool hasCurrentObject (void) const { return mIndex >= 0 ; }
 
@@ -2225,27 +2225,27 @@ class DownEnumerator_nonterminalLabelMap final {
 
   public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
 
-  public: class GGS__5B_formalParameterForGeneration_5D_ current_mSignatureForGeneration (LOCATION_ARGS) const ;
+  public: class GGS__5B_FormalParameterForGeneration_5D_ current_mSignatureForGeneration (LOCATION_ARGS) const ;
 
-  public: class GGS__5B_formalParameterSignatureElement_5D_ current_mSignature (LOCATION_ARGS) const ;
+  public: class GGS__5B_FormalParameterSignatureElement_5D_ current_mSignature (LOCATION_ARGS) const ;
 
   public: class GGS_Location current_mEndOfArgumentLocation (LOCATION_ARGS) const ;
 
-  public: class GGS_nonterminalLabelMap_2D_element current (LOCATION_ARGS) const ;
+  public: class GGS_NonterminalLabelMap_2D_ELEMENT current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_nonterminalLabelMap_2D_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_NonterminalLabelMap_2D_ELEMENT>> mInfoArray ;
   private: int32_t mIndex ;
 
-  private: DownEnumerator_nonterminalLabelMap (const DownEnumerator_nonterminalLabelMap &) = delete ;
-  private: DownEnumerator_nonterminalLabelMap & operator = (const DownEnumerator_nonterminalLabelMap &) = delete ;
+  private: DownEnumerator_NonterminalLabelMap (const DownEnumerator_NonterminalLabelMap &) = delete ;
+  private: DownEnumerator_NonterminalLabelMap & operator = (const DownEnumerator_NonterminalLabelMap &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class UpEnumerator_nonterminalLabelMap final {
-  public: UpEnumerator_nonterminalLabelMap (const class GGS_nonterminalLabelMap & inMap)  ;
+class UpEnumerator_NonterminalLabelMap final {
+  public: UpEnumerator_NonterminalLabelMap (const class GGS_NonterminalLabelMap & inMap)  ;
 
-  public: ~ UpEnumerator_nonterminalLabelMap (void) = default ;
+  public: ~ UpEnumerator_NonterminalLabelMap (void) = default ;
 
   public: inline bool hasCurrentObject (void) const { return mIndex < mInfoArray.count () ; }
 
@@ -2254,34 +2254,34 @@ class UpEnumerator_nonterminalLabelMap final {
   public: inline void rewind (void) { mIndex = 0 ; }
 
   public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
-  public: class GGS__5B_formalParameterForGeneration_5D_ current_mSignatureForGeneration (LOCATION_ARGS) const ;
-  public: class GGS__5B_formalParameterSignatureElement_5D_ current_mSignature (LOCATION_ARGS) const ;
+  public: class GGS__5B_FormalParameterForGeneration_5D_ current_mSignatureForGeneration (LOCATION_ARGS) const ;
+  public: class GGS__5B_FormalParameterSignatureElement_5D_ current_mSignature (LOCATION_ARGS) const ;
   public: class GGS_Location current_mEndOfArgumentLocation (LOCATION_ARGS) const ;
-  public: class GGS_nonterminalLabelMap_2D_element current (LOCATION_ARGS) const ;
+  public: class GGS_NonterminalLabelMap_2D_ELEMENT current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_nonterminalLabelMap_2D_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_NonterminalLabelMap_2D_ELEMENT>> mInfoArray ;
   private: int32_t mIndex ;
 
-  private: UpEnumerator_nonterminalLabelMap (const UpEnumerator_nonterminalLabelMap &) = delete ;
-  private: UpEnumerator_nonterminalLabelMap & operator = (const UpEnumerator_nonterminalLabelMap &) = delete ;
+  private: UpEnumerator_NonterminalLabelMap (const UpEnumerator_NonterminalLabelMap &) = delete ;
+  private: UpEnumerator_NonterminalLabelMap & operator = (const UpEnumerator_NonterminalLabelMap &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_nonterminalLabelMap final {
+class GGS_NonterminalLabelMap final {
 
 //--- Private property
-  private: OptionalSharedRef <GenericMapRoot <GGS_nonterminalLabelMap_2D_element>> mSharedRoot ;
+  private: OptionalSharedRef <GenericMapRoot <GGS_NonterminalLabelMap_2D_ELEMENT>> mSharedRoot ;
 
 //--- Default constructor
-  public: GGS_nonterminalLabelMap (void) ;
+  public: GGS_NonterminalLabelMap (void) ;
 
 //--- Destructor
-  public: ~ GGS_nonterminalLabelMap (void) ;
+  public: ~ GGS_NonterminalLabelMap (void) ;
 
 //--- Handle copy
-  public: GGS_nonterminalLabelMap (const GGS_nonterminalLabelMap & inSource) ;
-  public: GGS_nonterminalLabelMap & operator = (const GGS_nonterminalLabelMap & inSource) ;
+  public: GGS_NonterminalLabelMap (const GGS_NonterminalLabelMap & inSource) ;
+  public: GGS_NonterminalLabelMap & operator = (const GGS_NonterminalLabelMap & inSource) ;
 
 //--- Build
   protected: void build (LOCATION_ARGS) ;
@@ -2295,20 +2295,20 @@ class GGS_nonterminalLabelMap final {
 
 
 //--- performInsert
-  protected: void performInsert (const class GGS_nonterminalLabelMap_2D_element & inElement,
+  protected: void performInsert (const class GGS_NonterminalLabelMap_2D_ELEMENT & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
 //--- infoForKey
-  protected: const SharedGenericPtrWithValueSemantics <GGS_nonterminalLabelMap_2D_element> infoForKey (const String & inKey) const ;
+  protected: const SharedGenericPtrWithValueSemantics <GGS_NonterminalLabelMap_2D_ELEMENT> infoForKey (const String & inKey) const ;
 
 //--- Count
   public: int32_t count (void) const ;
 
 //--- sortedInfoArray
-  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_nonterminalLabelMap_2D_element>> sortedInfoArray (void) const ;
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_NonterminalLabelMap_2D_ELEMENT>> sortedInfoArray (void) const ;
 
 //--- findNearestKey
   protected: void findNearestKey (const String & inKey,
@@ -2317,7 +2317,7 @@ class GGS_nonterminalLabelMap final {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_nonterminalLabelMap init (LOCATION_ARGS) ;
+  public: static GGS_NonterminalLabelMap init (LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
   public: GGS_String getter_description (LOCATION_ARGS) const ;
@@ -2325,8 +2325,8 @@ class GGS_nonterminalLabelMap final {
 
 //--------------------------------- Setters
   public: void setter_insertKey (class GGS_LocatedString constinArgument0,
-                                 class GGS__5B_formalParameterForGeneration_5D_ constinArgument1,
-                                 class GGS__5B_formalParameterSignatureElement_5D_ constinArgument2,
+                                 class GGS__5B_FormalParameterForGeneration_5D_ constinArgument1,
+                                 class GGS__5B_FormalParameterSignatureElement_5D_ constinArgument2,
                                  class GGS_Location constinArgument3,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
@@ -2336,12 +2336,12 @@ class GGS_nonterminalLabelMap final {
                                                        Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMSignatureForGenerationForKey (class GGS__5B_formalParameterForGeneration_5D_ constinArgument0,
+  public: void setter_setMSignatureForGenerationForKey (class GGS__5B_FormalParameterForGeneration_5D_ constinArgument0,
                                                         class GGS_String constinArgument1,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMSignatureForKey (class GGS__5B_formalParameterSignatureElement_5D_ constinArgument0,
+  public: void setter_setMSignatureForKey (class GGS__5B_FormalParameterSignatureElement_5D_ constinArgument0,
                                            class GGS_String constinArgument1,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) ;
@@ -2349,8 +2349,8 @@ class GGS_nonterminalLabelMap final {
 
 //--------------------------------- Instance Methods
   public: void method_searchKey (class GGS_LocatedString constinArgument0,
-                                 class GGS__5B_formalParameterForGeneration_5D_ & outArgument1,
-                                 class GGS__5B_formalParameterSignatureElement_5D_ & outArgument2,
+                                 class GGS__5B_FormalParameterForGeneration_5D_ & outArgument1,
+                                 class GGS__5B_FormalParameterSignatureElement_5D_ & outArgument2,
                                  class GGS_Location & outArgument3,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) const ;
@@ -2374,7 +2374,7 @@ class GGS_nonterminalLabelMap final {
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_nonterminalLabelMap_2D_element_3F_ readSubscript__3F_ (const class GGS_String & in0,
+  public: class GGS_NonterminalLabelMap_2D_ELEMENT_3F_ readSubscript__3F_ (const class GGS_String & in0,
                                                                            Compiler * inCompiler
                                                                            COMMA_LOCATION_ARGS) const ;
 
@@ -2382,24 +2382,24 @@ class GGS_nonterminalLabelMap final {
 
 //--------------------------------- Write subcripts
 //--------------------------------- Friend
-  friend class UpEnumerator_nonterminalLabelMap ;
-  friend class DownEnumerator_nonterminalLabelMap ;
+  friend class UpEnumerator_NonterminalLabelMap ;
+  friend class DownEnumerator_NonterminalLabelMap ;
 
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @nonterminalMap-element struct
+// Phase 1: @NonterminalMap-ELEMENT struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_nonterminalMap_2D_element final {
+class GGS_NonterminalMap_2D_ELEMENT final {
 //--------------------------------- Properties
   public: GGS_LocatedString mProperty_lkey ;
   public: inline GGS_LocatedString readProperty_lkey (void) const {
     return mProperty_lkey ;
   }
 
-  public: GGS_nonterminalLabelMap mProperty_mLabelMap ;
-  public: inline GGS_nonterminalLabelMap readProperty_mLabelMap (void) const {
+  public: GGS_NonterminalLabelMap mProperty_mLabelMap ;
+  public: inline GGS_NonterminalLabelMap readProperty_mLabelMap (void) const {
     return mProperty_mLabelMap ;
   }
 
@@ -2408,14 +2408,14 @@ class GGS_nonterminalMap_2D_element final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_nonterminalMap_2D_element (void) ;
+  public: GGS_NonterminalMap_2D_ELEMENT (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setLkey (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_lkey = inValue ;
   }
 
-  public: inline void setter_setMLabelMap (const GGS_nonterminalLabelMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMLabelMap (const GGS_NonterminalLabelMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mLabelMap = inValue ;
   }
 
@@ -2423,20 +2423,20 @@ class GGS_nonterminalMap_2D_element final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_nonterminalMap_2D_element (const GGS_LocatedString & in_lkey,
-                                         const GGS_nonterminalLabelMap & in_mLabelMap) ;
+  public: GGS_NonterminalMap_2D_ELEMENT (const GGS_LocatedString & in_lkey,
+                                         const GGS_NonterminalLabelMap & in_mLabelMap) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_nonterminalMap_2D_element (const GGS_nonterminalMap_2D_element & inSource) ;
+  public: GGS_NonterminalMap_2D_ELEMENT (const GGS_NonterminalMap_2D_ELEMENT & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_nonterminalMap_2D_element & operator = (const GGS_nonterminalMap_2D_element & inSource) ;
+  public: GGS_NonterminalMap_2D_ELEMENT & operator = (const GGS_NonterminalMap_2D_ELEMENT & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_nonterminalMap_2D_element init_21__21_ (const class GGS_LocatedString & inOperand0,
-                                                             const class GGS_nonterminalLabelMap & inOperand1,
+  public: static GGS_NonterminalMap_2D_ELEMENT init_21__21_ (const class GGS_LocatedString & inOperand0,
+                                                             const class GGS_NonterminalLabelMap & inOperand1,
                                                              Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) ;
 
@@ -2459,27 +2459,27 @@ class GGS_nonterminalMap_2D_element final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: nonterminalMap-element? optional
+// Phase 1: NonterminalMap-ELEMENT? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_nonterminalMap_2D_element_3F_ {
+class GGS_NonterminalMap_2D_ELEMENT_3F_ {
 //--------------------------------- Private property
-  private: GGS_nonterminalMap_2D_element mValue ;
+  private: GGS_NonterminalMap_2D_ELEMENT mValue ;
   private: OptionalState mState ;
 
 //--------------------------------- Default constructor
-  public: GGS_nonterminalMap_2D_element_3F_ (void) ;
+  public: GGS_NonterminalMap_2D_ELEMENT_3F_ (void) ;
 
 //--------------------------------- Constructor from unwrapped type
-  public: GGS_nonterminalMap_2D_element_3F_ (const GGS_nonterminalMap_2D_element & inSource) ;
+  public: GGS_NonterminalMap_2D_ELEMENT_3F_ (const GGS_NonterminalMap_2D_ELEMENT & inSource) ;
 
 //--------------------------------- nil initializer
-  public: static GGS_nonterminalMap_2D_element_3F_ init_nil (void) ;
+  public: static GGS_NonterminalMap_2D_ELEMENT_3F_ init_nil (void) ;
 
   public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
 
   public: bool isValuated (void) const ;
-  public: inline GGS_nonterminalMap_2D_element unwrappedValue (void) const {
+  public: inline GGS_NonterminalMap_2D_ELEMENT unwrappedValue (void) const {
     return mValue ;
   }
 
@@ -2520,16 +2520,16 @@ class GGS_nonterminalMap_2D_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: [formalInputParameterForGeneration] array
+// Phase 1: [FormalInputParameterForGeneration] array
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator__5B_formalInputParameterForGeneration_5D_ final {
+class DownEnumerator__5B_FormalInputParameterForGeneration_5D_ final {
 //--- Constructor
-  public: DownEnumerator__5B_formalInputParameterForGeneration_5D_ (const class GGS__5B_formalInputParameterForGeneration_5D_ & inOperand) ;
+  public: DownEnumerator__5B_FormalInputParameterForGeneration_5D_ (const class GGS__5B_FormalInputParameterForGeneration_5D_ & inOperand) ;
 
 //--- No copy
-  private: DownEnumerator__5B_formalInputParameterForGeneration_5D_ (const DownEnumerator__5B_formalInputParameterForGeneration_5D_ &) = delete ;
-  private: DownEnumerator__5B_formalInputParameterForGeneration_5D_ & operator = (const DownEnumerator__5B_formalInputParameterForGeneration_5D_ &) = delete ;
+  private: DownEnumerator__5B_FormalInputParameterForGeneration_5D_ (const DownEnumerator__5B_FormalInputParameterForGeneration_5D_ &) = delete ;
+  private: DownEnumerator__5B_FormalInputParameterForGeneration_5D_ & operator = (const DownEnumerator__5B_FormalInputParameterForGeneration_5D_ &) = delete ;
 
 //---
   public: inline bool hasCurrentObject (void) const { return mCurrent >= 0 ; }
@@ -2539,22 +2539,22 @@ class DownEnumerator__5B_formalInputParameterForGeneration_5D_ final {
   public: inline int32_t index (void) { return mCurrent ; }
 
 //--- Current element access
-  public: class GGS_formalInputParameterForGeneration current (LOCATION_ARGS) const ;
+  public: class GGS_FormalInputParameterForGeneration current (LOCATION_ARGS) const ;
 
 //---- Properties
-  private: const GenericArray <GGS_formalInputParameterForGeneration> mSharedArray ;
+  private: const GenericArray <GGS_FormalInputParameterForGeneration> mSharedArray ;
   private: int32_t mCurrent ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class UpEnumerator__5B_formalInputParameterForGeneration_5D_ final {
+class UpEnumerator__5B_FormalInputParameterForGeneration_5D_ final {
 //--- Constructor
-  public: UpEnumerator__5B_formalInputParameterForGeneration_5D_ (const class GGS__5B_formalInputParameterForGeneration_5D_ & inOperand) ;
+  public: UpEnumerator__5B_FormalInputParameterForGeneration_5D_ (const class GGS__5B_FormalInputParameterForGeneration_5D_ & inOperand) ;
 
 //--- No copy
-  private: UpEnumerator__5B_formalInputParameterForGeneration_5D_ (const UpEnumerator__5B_formalInputParameterForGeneration_5D_ &) = delete ;
-  private: UpEnumerator__5B_formalInputParameterForGeneration_5D_ & operator = (const UpEnumerator__5B_formalInputParameterForGeneration_5D_ &) = delete ;
+  private: UpEnumerator__5B_FormalInputParameterForGeneration_5D_ (const UpEnumerator__5B_FormalInputParameterForGeneration_5D_ &) = delete ;
+  private: UpEnumerator__5B_FormalInputParameterForGeneration_5D_ & operator = (const UpEnumerator__5B_FormalInputParameterForGeneration_5D_ &) = delete ;
 
 //---
   public: inline bool hasCurrentObject (void) const { return mCurrent < mSharedArray.count () ; }
@@ -2567,30 +2567,30 @@ class UpEnumerator__5B_formalInputParameterForGeneration_5D_ final {
   public: inline int32_t index (void) { return mCurrent ; }
 
 //--- Current element access
-  public: class GGS_formalInputParameterForGeneration current (LOCATION_ARGS) const ;
+  public: class GGS_FormalInputParameterForGeneration current (LOCATION_ARGS) const ;
 
 //---- Properties
-  private: const GenericArray <GGS_formalInputParameterForGeneration> mSharedArray ;
+  private: const GenericArray <GGS_FormalInputParameterForGeneration> mSharedArray ;
   private: int32_t mCurrent ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_formalInputParameterForGeneration_5D_ final {
+class GGS__5B_FormalInputParameterForGeneration_5D_ final {
 //--------------------------------- Private property
-  private: GenericArray <GGS_formalInputParameterForGeneration> mSharedArray ;
+  private: GenericArray <GGS_FormalInputParameterForGeneration> mSharedArray ;
   private: bool mIsValid ;
 
 //--------------------------------- Default constructor
-  public: GGS__5B_formalInputParameterForGeneration_5D_ (void) ;
+  public: GGS__5B_FormalInputParameterForGeneration_5D_ (void) ;
 
 //--------------------------------- Handle copy
-  public: GGS__5B_formalInputParameterForGeneration_5D_ (const GGS__5B_formalInputParameterForGeneration_5D_ & inSource) ;
-  public: GGS__5B_formalInputParameterForGeneration_5D_ & operator = (const GGS__5B_formalInputParameterForGeneration_5D_ & inSource) ;
+  public: GGS__5B_FormalInputParameterForGeneration_5D_ (const GGS__5B_FormalInputParameterForGeneration_5D_ & inSource) ;
+  public: GGS__5B_FormalInputParameterForGeneration_5D_ & operator = (const GGS__5B_FormalInputParameterForGeneration_5D_ & inSource) ;
 
 //--------------------------------- Friends
- friend class UpEnumerator__5B_formalInputParameterForGeneration_5D_ ;
- friend class DownEnumerator__5B_formalInputParameterForGeneration_5D_ ;
+ friend class UpEnumerator__5B_FormalInputParameterForGeneration_5D_ ;
+ friend class DownEnumerator__5B_FormalInputParameterForGeneration_5D_ ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -2604,18 +2604,18 @@ class GGS__5B_formalInputParameterForGeneration_5D_ final {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS__5B_formalInputParameterForGeneration_5D_ init (LOCATION_ARGS) ;
+  public: static GGS__5B_FormalInputParameterForGeneration_5D_ init (LOCATION_ARGS) ;
 
 //--------------------------------- += operator
-  public: void plusAssignOperation (const GGS__5B_formalInputParameterForGeneration_5D_ inOperand,
+  public: void plusAssignOperation (const GGS__5B_FormalInputParameterForGeneration_5D_ inOperand,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- ++= operator
-  public: void plusPlusAssignOperation (const GGS_formalInputParameterForGeneration & inOperand
+  public: void plusPlusAssignOperation (const GGS_FormalInputParameterForGeneration & inOperand
                                         COMMA_LOCATION_ARGS) ;
 //--------------------------------- + operator
-  public: GGS__5B_formalInputParameterForGeneration_5D_ add_operation (const GGS__5B_formalInputParameterForGeneration_5D_ & inOperand,
+  public: GGS__5B_FormalInputParameterForGeneration_5D_ add_operation (const GGS__5B_FormalInputParameterForGeneration_5D_ & inOperand,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) const ;
 
@@ -2624,16 +2624,16 @@ class GGS__5B_formalInputParameterForGeneration_5D_ final {
 
 
 //--------------------------------- Setters
-  public: void setter_append (class GGS_formalInputParameterForGeneration constinArgument0,
+  public: void setter_append (class GGS_FormalInputParameterForGeneration constinArgument0,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
-  public: void setter_insert (class GGS_formalInputParameterForGeneration constinArgument0,
+  public: void setter_insert (class GGS_FormalInputParameterForGeneration constinArgument0,
                               class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
-  public: void setter_remove (class GGS_formalInputParameterForGeneration & outArgument0,
+  public: void setter_remove (class GGS_FormalInputParameterForGeneration & outArgument0,
                               class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
@@ -2641,11 +2641,11 @@ class GGS__5B_formalInputParameterForGeneration_5D_ final {
   public: void setter_removeAll (Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
-  public: void setter_removeFirst (class GGS_formalInputParameterForGeneration & outArgument0,
+  public: void setter_removeFirst (class GGS_FormalInputParameterForGeneration & outArgument0,
                                    Compiler * inCompiler
                                    COMMA_LOCATION_ARGS) ;
 
-  public: void setter_removeLast (class GGS_formalInputParameterForGeneration & outArgument0,
+  public: void setter_removeLast (class GGS_FormalInputParameterForGeneration & outArgument0,
                                   Compiler * inCompiler
                                   COMMA_LOCATION_ARGS) ;
 
@@ -2656,28 +2656,28 @@ class GGS__5B_formalInputParameterForGeneration_5D_ final {
 //--------------------------------- Getters
   public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
-  public: class GGS_formalInputParameterForGeneration getter_first (Compiler * inCompiler
+  public: class GGS_FormalInputParameterForGeneration getter_first (Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_formalInputParameterForGeneration getter_last (Compiler * inCompiler
+  public: class GGS_FormalInputParameterForGeneration getter_last (Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_formalInputParameterForGeneration_5D_ getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_FormalInputParameterForGeneration_5D_ getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
                                                                                     Compiler * inCompiler
                                                                                     COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_formalInputParameterForGeneration_5D_ getter_removingLast (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_FormalInputParameterForGeneration_5D_ getter_removingLast (const class GGS_U_33__32_ & constinOperand0,
                                                                                    Compiler * inCompiler
                                                                                    COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_formalInputParameterForGeneration_5D_ getter_sublist (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_FormalInputParameterForGeneration_5D_ getter_sublist (const class GGS_U_33__32_ & constinOperand0,
                                                                               const class GGS_U_33__32_ & constinOperand1,
                                                                               Compiler * inCompiler
                                                                               COMMA_LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_formalInputParameterForGeneration readSubscript__3F_ (const class GGS_U_33__32_ & in0,
+  public: class GGS_FormalInputParameterForGeneration readSubscript__3F_ (const class GGS_U_33__32_ & in0,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) const ;
 
@@ -2685,7 +2685,7 @@ class GGS__5B_formalInputParameterForGeneration_5D_ final {
 
 //--------------------------------- Write subcripts
   public: void writeSubscript__3F_ (const class GGS_U_33__32_ in0,
-                                    const class GGS_formalInputParameterForGeneration inValue,
+                                    const class GGS_FormalInputParameterForGeneration inValue,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
@@ -2693,18 +2693,18 @@ class GGS__5B_formalInputParameterForGeneration_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @formalInputParameterForGeneration struct
+// Phase 1: @FormalInputParameterForGeneration struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_formalInputParameterForGeneration final {
+class GGS_FormalInputParameterForGeneration final {
 //--------------------------------- Properties
   public: GGS_LocatedString mProperty_mFormalSelector ;
   public: inline GGS_LocatedString readProperty_mFormalSelector (void) const {
     return mProperty_mFormalSelector ;
   }
 
-  public: GGS_unifiedTypeMapEntry mProperty_mFormalArgumentType ;
-  public: inline GGS_unifiedTypeMapEntry readProperty_mFormalArgumentType (void) const {
+  public: GGS_UnifiedTypeMapEntry mProperty_mFormalArgumentType ;
+  public: inline GGS_UnifiedTypeMapEntry readProperty_mFormalArgumentType (void) const {
     return mProperty_mFormalArgumentType ;
   }
 
@@ -2728,14 +2728,14 @@ class GGS_formalInputParameterForGeneration final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_formalInputParameterForGeneration (void) ;
+  public: GGS_FormalInputParameterForGeneration (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setMFormalSelector (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mFormalSelector = inValue ;
   }
 
-  public: inline void setter_setMFormalArgumentType (const GGS_unifiedTypeMapEntry & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMFormalArgumentType (const GGS_UnifiedTypeMapEntry & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mFormalArgumentType = inValue ;
   }
 
@@ -2755,23 +2755,23 @@ class GGS_formalInputParameterForGeneration final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_formalInputParameterForGeneration (const GGS_LocatedString & in_mFormalSelector,
-                                                 const GGS_unifiedTypeMapEntry & in_mFormalArgumentType,
+  public: GGS_FormalInputParameterForGeneration (const GGS_LocatedString & in_mFormalSelector,
+                                                 const GGS_UnifiedTypeMapEntry & in_mFormalArgumentType,
                                                  const GGS_String & in_mFormalArgumentCppName,
                                                  const GGS_LocatedString & in_mFormalArgumentName,
                                                  const GGS_Bool & in_mIsConstant) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_formalInputParameterForGeneration (const GGS_formalInputParameterForGeneration & inSource) ;
+  public: GGS_FormalInputParameterForGeneration (const GGS_FormalInputParameterForGeneration & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_formalInputParameterForGeneration & operator = (const GGS_formalInputParameterForGeneration & inSource) ;
+  public: GGS_FormalInputParameterForGeneration & operator = (const GGS_FormalInputParameterForGeneration & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_formalInputParameterForGeneration init_21__21__21__21__21_ (const class GGS_LocatedString & inOperand0,
-                                                                                 const class GGS_unifiedTypeMapEntry & inOperand1,
+  public: static GGS_FormalInputParameterForGeneration init_21__21__21__21__21_ (const class GGS_LocatedString & inOperand0,
+                                                                                 const class GGS_UnifiedTypeMapEntry & inOperand1,
                                                                                  const class GGS_String & inOperand2,
                                                                                  const class GGS_LocatedString & inOperand3,
                                                                                  const class GGS_Bool & inOperand4,
@@ -2797,15 +2797,15 @@ class GGS_formalInputParameterForGeneration final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @semanticDeclarationWithHeaderForGeneration reference class
+// Phase 1: @SemanticDeclarationWithHeaderForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_semanticDeclarationWithHeaderForGeneration : public GGS_semanticDeclarationForGeneration {
+class GGS_SemanticDeclarationWithHeaderForGeneration : public GGS_SemanticDeclarationForGeneration {
 //--------------------------------- Default constructor
-  public: GGS_semanticDeclarationWithHeaderForGeneration (void) ;
+  public: GGS_SemanticDeclarationWithHeaderForGeneration (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_semanticDeclarationWithHeaderForGeneration (const class cPtr_semanticDeclarationWithHeaderForGeneration * inSourcePtr) ;
+  public: GGS_SemanticDeclarationWithHeaderForGeneration (const class cPtr_SemanticDeclarationWithHeaderForGeneration * inSourcePtr) ;
 
 //--------------------------------- Property access
   public: class GGS_Bool readProperty_generateHeader (void) const ;
@@ -2817,14 +2817,14 @@ class GGS_semanticDeclarationWithHeaderForGeneration : public GGS_semanticDeclar
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_semanticDeclarationWithHeaderForGeneration init_21_infoMessage_21_generateHeader_21_implementationCppFileName (const class GGS_String & inOperand0,
+  public: static GGS_SemanticDeclarationWithHeaderForGeneration init_21_infoMessage_21_generateHeader_21_implementationCppFileName (const class GGS_String & inOperand0,
                                                                                                                                     const class GGS_Bool & inOperand1,
                                                                                                                                     const class GGS_String & inOperand2,
                                                                                                                                     Compiler * inCompiler
                                                                                                                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_semanticDeclarationWithHeaderForGeneration & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_SemanticDeclarationWithHeaderForGeneration & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -2841,13 +2841,13 @@ class GGS_semanticDeclarationWithHeaderForGeneration : public GGS_semanticDeclar
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @semanticDeclarationWithHeaderForGeneration class
+// Phase 2: pointer class for @SemanticDeclarationWithHeaderForGeneration class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_semanticDeclarationWithHeaderForGeneration : public cPtr_semanticDeclarationForGeneration {
+class cPtr_SemanticDeclarationWithHeaderForGeneration : public cPtr_SemanticDeclarationForGeneration {
 
 //--------------------------------- Initializers
-  public: void semanticDeclarationWithHeaderForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName (const class GGS_String & inOperand0,
+  public: void SemanticDeclarationWithHeaderForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName (const class GGS_String & inOperand0,
                                                                                                                               const class GGS_Bool & inOperand1,
                                                                                                                               const class GGS_String & inOperand2,
                                                                                                                               Compiler * inCompiler) ;
@@ -2860,7 +2860,7 @@ class cPtr_semanticDeclarationWithHeaderForGeneration : public cPtr_semanticDecl
   public: virtual class GGS_Bool getter_hasCppHeaderFile (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension func headerKind
-  public: virtual class GGS_headerKind getter_headerKind (Compiler * COMMA_LOCATION_ARGS) const override ;
+  public: virtual class GGS_HeaderKind getter_headerKind (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension func isPredefined
   public: virtual class GGS_Bool getter_isPredefined (Compiler * COMMA_LOCATION_ARGS) const override ;
@@ -2872,10 +2872,10 @@ class cPtr_semanticDeclarationWithHeaderForGeneration : public cPtr_semanticDecl
 
 
 //--- Default constructor
-  public: cPtr_semanticDeclarationWithHeaderForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_SemanticDeclarationWithHeaderForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_semanticDeclarationWithHeaderForGeneration (const GGS_String & in_infoMessage,
+  public: cPtr_SemanticDeclarationWithHeaderForGeneration (const GGS_String & in_infoMessage,
                                                            const GGS_Bool & in_generateHeader,
                                                            const GGS_String & in_implementationCppFileName,
                                                            Compiler * inCompiler
@@ -2887,31 +2887,31 @@ class cPtr_semanticDeclarationWithHeaderForGeneration : public cPtr_semanticDecl
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @semanticTypeForGeneration reference class
+// Phase 1: @SemanticTypeForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_semanticTypeForGeneration : public GGS_semanticDeclarationForGeneration {
+class GGS_SemanticTypeForGeneration : public GGS_SemanticDeclarationForGeneration {
 //--------------------------------- Default constructor
-  public: GGS_semanticTypeForGeneration (void) ;
+  public: GGS_SemanticTypeForGeneration (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_semanticTypeForGeneration (const class cPtr_semanticTypeForGeneration * inSourcePtr) ;
+  public: GGS_SemanticTypeForGeneration (const class cPtr_SemanticTypeForGeneration * inSourcePtr) ;
 
 //--------------------------------- Property access
-  public: class GGS_unifiedTypeMapEntry readProperty_mSelfTypeEntry (void) const ;
+  public: class GGS_UnifiedTypeMapEntry readProperty_mSelfTypeEntry (void) const ;
 
 
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_semanticTypeForGeneration init_21_infoMessage_21_ (const class GGS_String & inOperand0,
-                                                                        const class GGS_unifiedTypeMapEntry & inOperand1,
+  public: static GGS_SemanticTypeForGeneration init_21_infoMessage_21_ (const class GGS_String & inOperand0,
+                                                                        const class GGS_UnifiedTypeMapEntry & inOperand1,
                                                                         Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_semanticTypeForGeneration & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_SemanticTypeForGeneration & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -2928,14 +2928,14 @@ class GGS_semanticTypeForGeneration : public GGS_semanticDeclarationForGeneratio
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @semanticTypeForGeneration class
+// Phase 2: pointer class for @SemanticTypeForGeneration class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_semanticTypeForGeneration : public cPtr_semanticDeclarationForGeneration {
+class cPtr_SemanticTypeForGeneration : public cPtr_SemanticDeclarationForGeneration {
 
 //--------------------------------- Initializers
-  public: void semanticTypeForGeneration_init_21_infoMessage_21_ (const class GGS_String & inOperand0,
-                                                                  const class GGS_unifiedTypeMapEntry & inOperand1,
+  public: void SemanticTypeForGeneration_init_21_infoMessage_21_ (const class GGS_String & inOperand0,
+                                                                  const class GGS_UnifiedTypeMapEntry & inOperand1,
                                                                   Compiler * inCompiler) ;
 
 
@@ -2946,22 +2946,22 @@ class cPtr_semanticTypeForGeneration : public cPtr_semanticDeclarationForGenerat
   public: virtual class GGS_Bool getter_hasCppHeaderFile (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension func headerKind
-  public: virtual class GGS_headerKind getter_headerKind (Compiler * COMMA_LOCATION_ARGS) const override ;
+  public: virtual class GGS_HeaderKind getter_headerKind (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension func isPredefined
   public: virtual class GGS_Bool getter_isPredefined (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 
 //--- Properties
-  public: GGS_unifiedTypeMapEntry mProperty_mSelfTypeEntry ;
+  public: GGS_UnifiedTypeMapEntry mProperty_mSelfTypeEntry ;
 
 
 //--- Default constructor
-  public: cPtr_semanticTypeForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_SemanticTypeForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_semanticTypeForGeneration (const GGS_String & in_infoMessage,
-                                          const GGS_unifiedTypeMapEntry & in_mSelfTypeEntry,
+  public: cPtr_SemanticTypeForGeneration (const GGS_String & in_infoMessage,
+                                          const GGS_UnifiedTypeMapEntry & in_mSelfTypeEntry,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) ;
 
@@ -2971,16 +2971,16 @@ class cPtr_semanticTypeForGeneration : public cPtr_semanticDeclarationForGenerat
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: [actualInputParameterAST] array
+// Phase 1: [ActualInputParameterAST] array
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator__5B_actualInputParameterAST_5D_ final {
+class DownEnumerator__5B_ActualInputParameterAST_5D_ final {
 //--- Constructor
-  public: DownEnumerator__5B_actualInputParameterAST_5D_ (const class GGS__5B_actualInputParameterAST_5D_ & inOperand) ;
+  public: DownEnumerator__5B_ActualInputParameterAST_5D_ (const class GGS__5B_ActualInputParameterAST_5D_ & inOperand) ;
 
 //--- No copy
-  private: DownEnumerator__5B_actualInputParameterAST_5D_ (const DownEnumerator__5B_actualInputParameterAST_5D_ &) = delete ;
-  private: DownEnumerator__5B_actualInputParameterAST_5D_ & operator = (const DownEnumerator__5B_actualInputParameterAST_5D_ &) = delete ;
+  private: DownEnumerator__5B_ActualInputParameterAST_5D_ (const DownEnumerator__5B_ActualInputParameterAST_5D_ &) = delete ;
+  private: DownEnumerator__5B_ActualInputParameterAST_5D_ & operator = (const DownEnumerator__5B_ActualInputParameterAST_5D_ &) = delete ;
 
 //---
   public: inline bool hasCurrentObject (void) const { return mCurrent >= 0 ; }
@@ -2990,22 +2990,22 @@ class DownEnumerator__5B_actualInputParameterAST_5D_ final {
   public: inline int32_t index (void) { return mCurrent ; }
 
 //--- Current element access
-  public: class GGS_actualInputParameterAST current (LOCATION_ARGS) const ;
+  public: class GGS_ActualInputParameterAST current (LOCATION_ARGS) const ;
 
 //---- Properties
-  private: const GenericArray <GGS_actualInputParameterAST> mSharedArray ;
+  private: const GenericArray <GGS_ActualInputParameterAST> mSharedArray ;
   private: int32_t mCurrent ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class UpEnumerator__5B_actualInputParameterAST_5D_ final {
+class UpEnumerator__5B_ActualInputParameterAST_5D_ final {
 //--- Constructor
-  public: UpEnumerator__5B_actualInputParameterAST_5D_ (const class GGS__5B_actualInputParameterAST_5D_ & inOperand) ;
+  public: UpEnumerator__5B_ActualInputParameterAST_5D_ (const class GGS__5B_ActualInputParameterAST_5D_ & inOperand) ;
 
 //--- No copy
-  private: UpEnumerator__5B_actualInputParameterAST_5D_ (const UpEnumerator__5B_actualInputParameterAST_5D_ &) = delete ;
-  private: UpEnumerator__5B_actualInputParameterAST_5D_ & operator = (const UpEnumerator__5B_actualInputParameterAST_5D_ &) = delete ;
+  private: UpEnumerator__5B_ActualInputParameterAST_5D_ (const UpEnumerator__5B_ActualInputParameterAST_5D_ &) = delete ;
+  private: UpEnumerator__5B_ActualInputParameterAST_5D_ & operator = (const UpEnumerator__5B_ActualInputParameterAST_5D_ &) = delete ;
 
 //---
   public: inline bool hasCurrentObject (void) const { return mCurrent < mSharedArray.count () ; }
@@ -3018,30 +3018,30 @@ class UpEnumerator__5B_actualInputParameterAST_5D_ final {
   public: inline int32_t index (void) { return mCurrent ; }
 
 //--- Current element access
-  public: class GGS_actualInputParameterAST current (LOCATION_ARGS) const ;
+  public: class GGS_ActualInputParameterAST current (LOCATION_ARGS) const ;
 
 //---- Properties
-  private: const GenericArray <GGS_actualInputParameterAST> mSharedArray ;
+  private: const GenericArray <GGS_ActualInputParameterAST> mSharedArray ;
   private: int32_t mCurrent ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_actualInputParameterAST_5D_ final {
+class GGS__5B_ActualInputParameterAST_5D_ final {
 //--------------------------------- Private property
-  private: GenericArray <GGS_actualInputParameterAST> mSharedArray ;
+  private: GenericArray <GGS_ActualInputParameterAST> mSharedArray ;
   private: bool mIsValid ;
 
 //--------------------------------- Default constructor
-  public: GGS__5B_actualInputParameterAST_5D_ (void) ;
+  public: GGS__5B_ActualInputParameterAST_5D_ (void) ;
 
 //--------------------------------- Handle copy
-  public: GGS__5B_actualInputParameterAST_5D_ (const GGS__5B_actualInputParameterAST_5D_ & inSource) ;
-  public: GGS__5B_actualInputParameterAST_5D_ & operator = (const GGS__5B_actualInputParameterAST_5D_ & inSource) ;
+  public: GGS__5B_ActualInputParameterAST_5D_ (const GGS__5B_ActualInputParameterAST_5D_ & inSource) ;
+  public: GGS__5B_ActualInputParameterAST_5D_ & operator = (const GGS__5B_ActualInputParameterAST_5D_ & inSource) ;
 
 //--------------------------------- Friends
- friend class UpEnumerator__5B_actualInputParameterAST_5D_ ;
- friend class DownEnumerator__5B_actualInputParameterAST_5D_ ;
+ friend class UpEnumerator__5B_ActualInputParameterAST_5D_ ;
+ friend class DownEnumerator__5B_ActualInputParameterAST_5D_ ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -3055,18 +3055,18 @@ class GGS__5B_actualInputParameterAST_5D_ final {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS__5B_actualInputParameterAST_5D_ init (LOCATION_ARGS) ;
+  public: static GGS__5B_ActualInputParameterAST_5D_ init (LOCATION_ARGS) ;
 
 //--------------------------------- += operator
-  public: void plusAssignOperation (const GGS__5B_actualInputParameterAST_5D_ inOperand,
+  public: void plusAssignOperation (const GGS__5B_ActualInputParameterAST_5D_ inOperand,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- ++= operator
-  public: void plusPlusAssignOperation (const GGS_actualInputParameterAST & inOperand
+  public: void plusPlusAssignOperation (const GGS_ActualInputParameterAST & inOperand
                                         COMMA_LOCATION_ARGS) ;
 //--------------------------------- + operator
-  public: GGS__5B_actualInputParameterAST_5D_ add_operation (const GGS__5B_actualInputParameterAST_5D_ & inOperand,
+  public: GGS__5B_ActualInputParameterAST_5D_ add_operation (const GGS__5B_ActualInputParameterAST_5D_ & inOperand,
                                                              Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) const ;
 
@@ -3075,16 +3075,16 @@ class GGS__5B_actualInputParameterAST_5D_ final {
 
 
 //--------------------------------- Setters
-  public: void setter_append (class GGS_actualInputParameterAST constinArgument0,
+  public: void setter_append (class GGS_ActualInputParameterAST constinArgument0,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
-  public: void setter_insert (class GGS_actualInputParameterAST constinArgument0,
+  public: void setter_insert (class GGS_ActualInputParameterAST constinArgument0,
                               class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
-  public: void setter_remove (class GGS_actualInputParameterAST & outArgument0,
+  public: void setter_remove (class GGS_ActualInputParameterAST & outArgument0,
                               class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
@@ -3092,11 +3092,11 @@ class GGS__5B_actualInputParameterAST_5D_ final {
   public: void setter_removeAll (Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
-  public: void setter_removeFirst (class GGS_actualInputParameterAST & outArgument0,
+  public: void setter_removeFirst (class GGS_ActualInputParameterAST & outArgument0,
                                    Compiler * inCompiler
                                    COMMA_LOCATION_ARGS) ;
 
-  public: void setter_removeLast (class GGS_actualInputParameterAST & outArgument0,
+  public: void setter_removeLast (class GGS_ActualInputParameterAST & outArgument0,
                                   Compiler * inCompiler
                                   COMMA_LOCATION_ARGS) ;
 
@@ -3107,28 +3107,28 @@ class GGS__5B_actualInputParameterAST_5D_ final {
 //--------------------------------- Getters
   public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
-  public: class GGS_actualInputParameterAST getter_first (Compiler * inCompiler
+  public: class GGS_ActualInputParameterAST getter_first (Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_actualInputParameterAST getter_last (Compiler * inCompiler
+  public: class GGS_ActualInputParameterAST getter_last (Compiler * inCompiler
                                                          COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_actualInputParameterAST_5D_ getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_ActualInputParameterAST_5D_ getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_actualInputParameterAST_5D_ getter_removingLast (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_ActualInputParameterAST_5D_ getter_removingLast (const class GGS_U_33__32_ & constinOperand0,
                                                                          Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_actualInputParameterAST_5D_ getter_sublist (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_ActualInputParameterAST_5D_ getter_sublist (const class GGS_U_33__32_ & constinOperand0,
                                                                     const class GGS_U_33__32_ & constinOperand1,
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_actualInputParameterAST readSubscript__3F_ (const class GGS_U_33__32_ & in0,
+  public: class GGS_ActualInputParameterAST readSubscript__3F_ (const class GGS_U_33__32_ & in0,
                                                                 Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) const ;
 
@@ -3136,7 +3136,7 @@ class GGS__5B_actualInputParameterAST_5D_ final {
 
 //--------------------------------- Write subcripts
   public: void writeSubscript__3F_ (const class GGS_U_33__32_ in0,
-                                    const class GGS_actualInputParameterAST inValue,
+                                    const class GGS_ActualInputParameterAST inValue,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
@@ -3144,15 +3144,15 @@ class GGS__5B_actualInputParameterAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @abstractInputParameter reference class
+// Phase 1: @AbstractInputParameter reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_abstractInputParameter : public AC_GALGAS_reference_class {
+class GGS_AbstractInputParameter : public AC_GALGAS_reference_class {
 //--------------------------------- Default constructor
-  public: GGS_abstractInputParameter (void) ;
+  public: GGS_AbstractInputParameter (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_abstractInputParameter (const class cPtr_abstractInputParameter * inSourcePtr) ;
+  public: GGS_AbstractInputParameter (const class cPtr_AbstractInputParameter * inSourcePtr) ;
 
 //--------------------------------- Property access
 
@@ -3160,11 +3160,11 @@ class GGS_abstractInputParameter : public AC_GALGAS_reference_class {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_abstractInputParameter init (Compiler * inCompiler
+  public: static GGS_AbstractInputParameter init (Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_abstractInputParameter & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_AbstractInputParameter & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -3181,18 +3181,18 @@ class GGS_abstractInputParameter : public AC_GALGAS_reference_class {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @actualInputParameterAST struct
+// Phase 1: @ActualInputParameterAST struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_actualInputParameterAST final {
+class GGS_ActualInputParameterAST final {
 //--------------------------------- Properties
   public: GGS_LocatedString mProperty_mActualSelector ;
   public: inline GGS_LocatedString readProperty_mActualSelector (void) const {
     return mProperty_mActualSelector ;
   }
 
-  public: GGS_abstractInputParameter mProperty_mInputParameter ;
-  public: inline GGS_abstractInputParameter readProperty_mInputParameter (void) const {
+  public: GGS_AbstractInputParameter mProperty_mInputParameter ;
+  public: inline GGS_AbstractInputParameter readProperty_mInputParameter (void) const {
     return mProperty_mInputParameter ;
   }
 
@@ -3201,14 +3201,14 @@ class GGS_actualInputParameterAST final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_actualInputParameterAST (void) ;
+  public: GGS_ActualInputParameterAST (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setMActualSelector (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mActualSelector = inValue ;
   }
 
-  public: inline void setter_setMInputParameter (const GGS_abstractInputParameter & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMInputParameter (const GGS_AbstractInputParameter & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mInputParameter = inValue ;
   }
 
@@ -3216,20 +3216,20 @@ class GGS_actualInputParameterAST final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_actualInputParameterAST (const GGS_LocatedString & in_mActualSelector,
-                                       const GGS_abstractInputParameter & in_mInputParameter) ;
+  public: GGS_ActualInputParameterAST (const GGS_LocatedString & in_mActualSelector,
+                                       const GGS_AbstractInputParameter & in_mInputParameter) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_actualInputParameterAST (const GGS_actualInputParameterAST & inSource) ;
+  public: GGS_ActualInputParameterAST (const GGS_ActualInputParameterAST & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_actualInputParameterAST & operator = (const GGS_actualInputParameterAST & inSource) ;
+  public: GGS_ActualInputParameterAST & operator = (const GGS_ActualInputParameterAST & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_actualInputParameterAST init_21__21_ (const class GGS_LocatedString & inOperand0,
-                                                           const class GGS_abstractInputParameter & inOperand1,
+  public: static GGS_ActualInputParameterAST init_21__21_ (const class GGS_LocatedString & inOperand0,
+                                                           const class GGS_AbstractInputParameter & inOperand1,
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) ;
 
@@ -3252,16 +3252,16 @@ class GGS_actualInputParameterAST final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: [syntaxComponentForGrammarAnalysis] array
+// Phase 1: [SyntaxComponentForGrammarAnalysis] array
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator__5B_syntaxComponentForGrammarAnalysis_5D_ final {
+class DownEnumerator__5B_SyntaxComponentForGrammarAnalysis_5D_ final {
 //--- Constructor
-  public: DownEnumerator__5B_syntaxComponentForGrammarAnalysis_5D_ (const class GGS__5B_syntaxComponentForGrammarAnalysis_5D_ & inOperand) ;
+  public: DownEnumerator__5B_SyntaxComponentForGrammarAnalysis_5D_ (const class GGS__5B_SyntaxComponentForGrammarAnalysis_5D_ & inOperand) ;
 
 //--- No copy
-  private: DownEnumerator__5B_syntaxComponentForGrammarAnalysis_5D_ (const DownEnumerator__5B_syntaxComponentForGrammarAnalysis_5D_ &) = delete ;
-  private: DownEnumerator__5B_syntaxComponentForGrammarAnalysis_5D_ & operator = (const DownEnumerator__5B_syntaxComponentForGrammarAnalysis_5D_ &) = delete ;
+  private: DownEnumerator__5B_SyntaxComponentForGrammarAnalysis_5D_ (const DownEnumerator__5B_SyntaxComponentForGrammarAnalysis_5D_ &) = delete ;
+  private: DownEnumerator__5B_SyntaxComponentForGrammarAnalysis_5D_ & operator = (const DownEnumerator__5B_SyntaxComponentForGrammarAnalysis_5D_ &) = delete ;
 
 //---
   public: inline bool hasCurrentObject (void) const { return mCurrent >= 0 ; }
@@ -3271,22 +3271,22 @@ class DownEnumerator__5B_syntaxComponentForGrammarAnalysis_5D_ final {
   public: inline int32_t index (void) { return mCurrent ; }
 
 //--- Current element access
-  public: class GGS_syntaxComponentForGrammarAnalysis current (LOCATION_ARGS) const ;
+  public: class GGS_SyntaxComponentForGrammarAnalysis current (LOCATION_ARGS) const ;
 
 //---- Properties
-  private: const GenericArray <GGS_syntaxComponentForGrammarAnalysis> mSharedArray ;
+  private: const GenericArray <GGS_SyntaxComponentForGrammarAnalysis> mSharedArray ;
   private: int32_t mCurrent ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class UpEnumerator__5B_syntaxComponentForGrammarAnalysis_5D_ final {
+class UpEnumerator__5B_SyntaxComponentForGrammarAnalysis_5D_ final {
 //--- Constructor
-  public: UpEnumerator__5B_syntaxComponentForGrammarAnalysis_5D_ (const class GGS__5B_syntaxComponentForGrammarAnalysis_5D_ & inOperand) ;
+  public: UpEnumerator__5B_SyntaxComponentForGrammarAnalysis_5D_ (const class GGS__5B_SyntaxComponentForGrammarAnalysis_5D_ & inOperand) ;
 
 //--- No copy
-  private: UpEnumerator__5B_syntaxComponentForGrammarAnalysis_5D_ (const UpEnumerator__5B_syntaxComponentForGrammarAnalysis_5D_ &) = delete ;
-  private: UpEnumerator__5B_syntaxComponentForGrammarAnalysis_5D_ & operator = (const UpEnumerator__5B_syntaxComponentForGrammarAnalysis_5D_ &) = delete ;
+  private: UpEnumerator__5B_SyntaxComponentForGrammarAnalysis_5D_ (const UpEnumerator__5B_SyntaxComponentForGrammarAnalysis_5D_ &) = delete ;
+  private: UpEnumerator__5B_SyntaxComponentForGrammarAnalysis_5D_ & operator = (const UpEnumerator__5B_SyntaxComponentForGrammarAnalysis_5D_ &) = delete ;
 
 //---
   public: inline bool hasCurrentObject (void) const { return mCurrent < mSharedArray.count () ; }
@@ -3299,30 +3299,30 @@ class UpEnumerator__5B_syntaxComponentForGrammarAnalysis_5D_ final {
   public: inline int32_t index (void) { return mCurrent ; }
 
 //--- Current element access
-  public: class GGS_syntaxComponentForGrammarAnalysis current (LOCATION_ARGS) const ;
+  public: class GGS_SyntaxComponentForGrammarAnalysis current (LOCATION_ARGS) const ;
 
 //---- Properties
-  private: const GenericArray <GGS_syntaxComponentForGrammarAnalysis> mSharedArray ;
+  private: const GenericArray <GGS_SyntaxComponentForGrammarAnalysis> mSharedArray ;
   private: int32_t mCurrent ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_syntaxComponentForGrammarAnalysis_5D_ final {
+class GGS__5B_SyntaxComponentForGrammarAnalysis_5D_ final {
 //--------------------------------- Private property
-  private: GenericArray <GGS_syntaxComponentForGrammarAnalysis> mSharedArray ;
+  private: GenericArray <GGS_SyntaxComponentForGrammarAnalysis> mSharedArray ;
   private: bool mIsValid ;
 
 //--------------------------------- Default constructor
-  public: GGS__5B_syntaxComponentForGrammarAnalysis_5D_ (void) ;
+  public: GGS__5B_SyntaxComponentForGrammarAnalysis_5D_ (void) ;
 
 //--------------------------------- Handle copy
-  public: GGS__5B_syntaxComponentForGrammarAnalysis_5D_ (const GGS__5B_syntaxComponentForGrammarAnalysis_5D_ & inSource) ;
-  public: GGS__5B_syntaxComponentForGrammarAnalysis_5D_ & operator = (const GGS__5B_syntaxComponentForGrammarAnalysis_5D_ & inSource) ;
+  public: GGS__5B_SyntaxComponentForGrammarAnalysis_5D_ (const GGS__5B_SyntaxComponentForGrammarAnalysis_5D_ & inSource) ;
+  public: GGS__5B_SyntaxComponentForGrammarAnalysis_5D_ & operator = (const GGS__5B_SyntaxComponentForGrammarAnalysis_5D_ & inSource) ;
 
 //--------------------------------- Friends
- friend class UpEnumerator__5B_syntaxComponentForGrammarAnalysis_5D_ ;
- friend class DownEnumerator__5B_syntaxComponentForGrammarAnalysis_5D_ ;
+ friend class UpEnumerator__5B_SyntaxComponentForGrammarAnalysis_5D_ ;
+ friend class DownEnumerator__5B_SyntaxComponentForGrammarAnalysis_5D_ ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -3336,18 +3336,18 @@ class GGS__5B_syntaxComponentForGrammarAnalysis_5D_ final {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS__5B_syntaxComponentForGrammarAnalysis_5D_ init (LOCATION_ARGS) ;
+  public: static GGS__5B_SyntaxComponentForGrammarAnalysis_5D_ init (LOCATION_ARGS) ;
 
 //--------------------------------- += operator
-  public: void plusAssignOperation (const GGS__5B_syntaxComponentForGrammarAnalysis_5D_ inOperand,
+  public: void plusAssignOperation (const GGS__5B_SyntaxComponentForGrammarAnalysis_5D_ inOperand,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- ++= operator
-  public: void plusPlusAssignOperation (const GGS_syntaxComponentForGrammarAnalysis & inOperand
+  public: void plusPlusAssignOperation (const GGS_SyntaxComponentForGrammarAnalysis & inOperand
                                         COMMA_LOCATION_ARGS) ;
 //--------------------------------- + operator
-  public: GGS__5B_syntaxComponentForGrammarAnalysis_5D_ add_operation (const GGS__5B_syntaxComponentForGrammarAnalysis_5D_ & inOperand,
+  public: GGS__5B_SyntaxComponentForGrammarAnalysis_5D_ add_operation (const GGS__5B_SyntaxComponentForGrammarAnalysis_5D_ & inOperand,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) const ;
 
@@ -3356,16 +3356,16 @@ class GGS__5B_syntaxComponentForGrammarAnalysis_5D_ final {
 
 
 //--------------------------------- Setters
-  public: void setter_append (class GGS_syntaxComponentForGrammarAnalysis constinArgument0,
+  public: void setter_append (class GGS_SyntaxComponentForGrammarAnalysis constinArgument0,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
-  public: void setter_insert (class GGS_syntaxComponentForGrammarAnalysis constinArgument0,
+  public: void setter_insert (class GGS_SyntaxComponentForGrammarAnalysis constinArgument0,
                               class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
-  public: void setter_remove (class GGS_syntaxComponentForGrammarAnalysis & outArgument0,
+  public: void setter_remove (class GGS_SyntaxComponentForGrammarAnalysis & outArgument0,
                               class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
@@ -3373,11 +3373,11 @@ class GGS__5B_syntaxComponentForGrammarAnalysis_5D_ final {
   public: void setter_removeAll (Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
-  public: void setter_removeFirst (class GGS_syntaxComponentForGrammarAnalysis & outArgument0,
+  public: void setter_removeFirst (class GGS_SyntaxComponentForGrammarAnalysis & outArgument0,
                                    Compiler * inCompiler
                                    COMMA_LOCATION_ARGS) ;
 
-  public: void setter_removeLast (class GGS_syntaxComponentForGrammarAnalysis & outArgument0,
+  public: void setter_removeLast (class GGS_SyntaxComponentForGrammarAnalysis & outArgument0,
                                   Compiler * inCompiler
                                   COMMA_LOCATION_ARGS) ;
 
@@ -3388,28 +3388,28 @@ class GGS__5B_syntaxComponentForGrammarAnalysis_5D_ final {
 //--------------------------------- Getters
   public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
-  public: class GGS_syntaxComponentForGrammarAnalysis getter_first (Compiler * inCompiler
+  public: class GGS_SyntaxComponentForGrammarAnalysis getter_first (Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_syntaxComponentForGrammarAnalysis getter_last (Compiler * inCompiler
+  public: class GGS_SyntaxComponentForGrammarAnalysis getter_last (Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_syntaxComponentForGrammarAnalysis_5D_ getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_SyntaxComponentForGrammarAnalysis_5D_ getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
                                                                                     Compiler * inCompiler
                                                                                     COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_syntaxComponentForGrammarAnalysis_5D_ getter_removingLast (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_SyntaxComponentForGrammarAnalysis_5D_ getter_removingLast (const class GGS_U_33__32_ & constinOperand0,
                                                                                    Compiler * inCompiler
                                                                                    COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_syntaxComponentForGrammarAnalysis_5D_ getter_sublist (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_SyntaxComponentForGrammarAnalysis_5D_ getter_sublist (const class GGS_U_33__32_ & constinOperand0,
                                                                               const class GGS_U_33__32_ & constinOperand1,
                                                                               Compiler * inCompiler
                                                                               COMMA_LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_syntaxComponentForGrammarAnalysis readSubscript__3F_ (const class GGS_U_33__32_ & in0,
+  public: class GGS_SyntaxComponentForGrammarAnalysis readSubscript__3F_ (const class GGS_U_33__32_ & in0,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) const ;
 
@@ -3417,7 +3417,7 @@ class GGS__5B_syntaxComponentForGrammarAnalysis_5D_ final {
 
 //--------------------------------- Write subcripts
   public: void writeSubscript__3F_ (const class GGS_U_33__32_ in0,
-                                    const class GGS_syntaxComponentForGrammarAnalysis inValue,
+                                    const class GGS_SyntaxComponentForGrammarAnalysis inValue,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
@@ -3425,16 +3425,16 @@ class GGS__5B_syntaxComponentForGrammarAnalysis_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: [productionRuleForGrammarAnalysis] array
+// Phase 1: [ProductionRuleForGrammarAnalysis] array
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator__5B_productionRuleForGrammarAnalysis_5D_ final {
+class DownEnumerator__5B_ProductionRuleForGrammarAnalysis_5D_ final {
 //--- Constructor
-  public: DownEnumerator__5B_productionRuleForGrammarAnalysis_5D_ (const class GGS__5B_productionRuleForGrammarAnalysis_5D_ & inOperand) ;
+  public: DownEnumerator__5B_ProductionRuleForGrammarAnalysis_5D_ (const class GGS__5B_ProductionRuleForGrammarAnalysis_5D_ & inOperand) ;
 
 //--- No copy
-  private: DownEnumerator__5B_productionRuleForGrammarAnalysis_5D_ (const DownEnumerator__5B_productionRuleForGrammarAnalysis_5D_ &) = delete ;
-  private: DownEnumerator__5B_productionRuleForGrammarAnalysis_5D_ & operator = (const DownEnumerator__5B_productionRuleForGrammarAnalysis_5D_ &) = delete ;
+  private: DownEnumerator__5B_ProductionRuleForGrammarAnalysis_5D_ (const DownEnumerator__5B_ProductionRuleForGrammarAnalysis_5D_ &) = delete ;
+  private: DownEnumerator__5B_ProductionRuleForGrammarAnalysis_5D_ & operator = (const DownEnumerator__5B_ProductionRuleForGrammarAnalysis_5D_ &) = delete ;
 
 //---
   public: inline bool hasCurrentObject (void) const { return mCurrent >= 0 ; }
@@ -3444,22 +3444,22 @@ class DownEnumerator__5B_productionRuleForGrammarAnalysis_5D_ final {
   public: inline int32_t index (void) { return mCurrent ; }
 
 //--- Current element access
-  public: class GGS_productionRuleForGrammarAnalysis current (LOCATION_ARGS) const ;
+  public: class GGS_ProductionRuleForGrammarAnalysis current (LOCATION_ARGS) const ;
 
 //---- Properties
-  private: const GenericArray <GGS_productionRuleForGrammarAnalysis> mSharedArray ;
+  private: const GenericArray <GGS_ProductionRuleForGrammarAnalysis> mSharedArray ;
   private: int32_t mCurrent ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class UpEnumerator__5B_productionRuleForGrammarAnalysis_5D_ final {
+class UpEnumerator__5B_ProductionRuleForGrammarAnalysis_5D_ final {
 //--- Constructor
-  public: UpEnumerator__5B_productionRuleForGrammarAnalysis_5D_ (const class GGS__5B_productionRuleForGrammarAnalysis_5D_ & inOperand) ;
+  public: UpEnumerator__5B_ProductionRuleForGrammarAnalysis_5D_ (const class GGS__5B_ProductionRuleForGrammarAnalysis_5D_ & inOperand) ;
 
 //--- No copy
-  private: UpEnumerator__5B_productionRuleForGrammarAnalysis_5D_ (const UpEnumerator__5B_productionRuleForGrammarAnalysis_5D_ &) = delete ;
-  private: UpEnumerator__5B_productionRuleForGrammarAnalysis_5D_ & operator = (const UpEnumerator__5B_productionRuleForGrammarAnalysis_5D_ &) = delete ;
+  private: UpEnumerator__5B_ProductionRuleForGrammarAnalysis_5D_ (const UpEnumerator__5B_ProductionRuleForGrammarAnalysis_5D_ &) = delete ;
+  private: UpEnumerator__5B_ProductionRuleForGrammarAnalysis_5D_ & operator = (const UpEnumerator__5B_ProductionRuleForGrammarAnalysis_5D_ &) = delete ;
 
 //---
   public: inline bool hasCurrentObject (void) const { return mCurrent < mSharedArray.count () ; }
@@ -3472,30 +3472,30 @@ class UpEnumerator__5B_productionRuleForGrammarAnalysis_5D_ final {
   public: inline int32_t index (void) { return mCurrent ; }
 
 //--- Current element access
-  public: class GGS_productionRuleForGrammarAnalysis current (LOCATION_ARGS) const ;
+  public: class GGS_ProductionRuleForGrammarAnalysis current (LOCATION_ARGS) const ;
 
 //---- Properties
-  private: const GenericArray <GGS_productionRuleForGrammarAnalysis> mSharedArray ;
+  private: const GenericArray <GGS_ProductionRuleForGrammarAnalysis> mSharedArray ;
   private: int32_t mCurrent ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_productionRuleForGrammarAnalysis_5D_ final {
+class GGS__5B_ProductionRuleForGrammarAnalysis_5D_ final {
 //--------------------------------- Private property
-  private: GenericArray <GGS_productionRuleForGrammarAnalysis> mSharedArray ;
+  private: GenericArray <GGS_ProductionRuleForGrammarAnalysis> mSharedArray ;
   private: bool mIsValid ;
 
 //--------------------------------- Default constructor
-  public: GGS__5B_productionRuleForGrammarAnalysis_5D_ (void) ;
+  public: GGS__5B_ProductionRuleForGrammarAnalysis_5D_ (void) ;
 
 //--------------------------------- Handle copy
-  public: GGS__5B_productionRuleForGrammarAnalysis_5D_ (const GGS__5B_productionRuleForGrammarAnalysis_5D_ & inSource) ;
-  public: GGS__5B_productionRuleForGrammarAnalysis_5D_ & operator = (const GGS__5B_productionRuleForGrammarAnalysis_5D_ & inSource) ;
+  public: GGS__5B_ProductionRuleForGrammarAnalysis_5D_ (const GGS__5B_ProductionRuleForGrammarAnalysis_5D_ & inSource) ;
+  public: GGS__5B_ProductionRuleForGrammarAnalysis_5D_ & operator = (const GGS__5B_ProductionRuleForGrammarAnalysis_5D_ & inSource) ;
 
 //--------------------------------- Friends
- friend class UpEnumerator__5B_productionRuleForGrammarAnalysis_5D_ ;
- friend class DownEnumerator__5B_productionRuleForGrammarAnalysis_5D_ ;
+ friend class UpEnumerator__5B_ProductionRuleForGrammarAnalysis_5D_ ;
+ friend class DownEnumerator__5B_ProductionRuleForGrammarAnalysis_5D_ ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -3509,18 +3509,18 @@ class GGS__5B_productionRuleForGrammarAnalysis_5D_ final {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS__5B_productionRuleForGrammarAnalysis_5D_ init (LOCATION_ARGS) ;
+  public: static GGS__5B_ProductionRuleForGrammarAnalysis_5D_ init (LOCATION_ARGS) ;
 
 //--------------------------------- += operator
-  public: void plusAssignOperation (const GGS__5B_productionRuleForGrammarAnalysis_5D_ inOperand,
+  public: void plusAssignOperation (const GGS__5B_ProductionRuleForGrammarAnalysis_5D_ inOperand,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- ++= operator
-  public: void plusPlusAssignOperation (const GGS_productionRuleForGrammarAnalysis & inOperand
+  public: void plusPlusAssignOperation (const GGS_ProductionRuleForGrammarAnalysis & inOperand
                                         COMMA_LOCATION_ARGS) ;
 //--------------------------------- + operator
-  public: GGS__5B_productionRuleForGrammarAnalysis_5D_ add_operation (const GGS__5B_productionRuleForGrammarAnalysis_5D_ & inOperand,
+  public: GGS__5B_ProductionRuleForGrammarAnalysis_5D_ add_operation (const GGS__5B_ProductionRuleForGrammarAnalysis_5D_ & inOperand,
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) const ;
 
@@ -3529,16 +3529,16 @@ class GGS__5B_productionRuleForGrammarAnalysis_5D_ final {
 
 
 //--------------------------------- Setters
-  public: void setter_append (class GGS_productionRuleForGrammarAnalysis constinArgument0,
+  public: void setter_append (class GGS_ProductionRuleForGrammarAnalysis constinArgument0,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
-  public: void setter_insert (class GGS_productionRuleForGrammarAnalysis constinArgument0,
+  public: void setter_insert (class GGS_ProductionRuleForGrammarAnalysis constinArgument0,
                               class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
-  public: void setter_remove (class GGS_productionRuleForGrammarAnalysis & outArgument0,
+  public: void setter_remove (class GGS_ProductionRuleForGrammarAnalysis & outArgument0,
                               class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
@@ -3546,11 +3546,11 @@ class GGS__5B_productionRuleForGrammarAnalysis_5D_ final {
   public: void setter_removeAll (Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
-  public: void setter_removeFirst (class GGS_productionRuleForGrammarAnalysis & outArgument0,
+  public: void setter_removeFirst (class GGS_ProductionRuleForGrammarAnalysis & outArgument0,
                                    Compiler * inCompiler
                                    COMMA_LOCATION_ARGS) ;
 
-  public: void setter_removeLast (class GGS_productionRuleForGrammarAnalysis & outArgument0,
+  public: void setter_removeLast (class GGS_ProductionRuleForGrammarAnalysis & outArgument0,
                                   Compiler * inCompiler
                                   COMMA_LOCATION_ARGS) ;
 
@@ -3561,28 +3561,28 @@ class GGS__5B_productionRuleForGrammarAnalysis_5D_ final {
 //--------------------------------- Getters
   public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
-  public: class GGS_productionRuleForGrammarAnalysis getter_first (Compiler * inCompiler
+  public: class GGS_ProductionRuleForGrammarAnalysis getter_first (Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_productionRuleForGrammarAnalysis getter_last (Compiler * inCompiler
+  public: class GGS_ProductionRuleForGrammarAnalysis getter_last (Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_productionRuleForGrammarAnalysis_5D_ getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_ProductionRuleForGrammarAnalysis_5D_ getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
                                                                                    Compiler * inCompiler
                                                                                    COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_productionRuleForGrammarAnalysis_5D_ getter_removingLast (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_ProductionRuleForGrammarAnalysis_5D_ getter_removingLast (const class GGS_U_33__32_ & constinOperand0,
                                                                                   Compiler * inCompiler
                                                                                   COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_productionRuleForGrammarAnalysis_5D_ getter_sublist (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_ProductionRuleForGrammarAnalysis_5D_ getter_sublist (const class GGS_U_33__32_ & constinOperand0,
                                                                              const class GGS_U_33__32_ & constinOperand1,
                                                                              Compiler * inCompiler
                                                                              COMMA_LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_productionRuleForGrammarAnalysis readSubscript__3F_ (const class GGS_U_33__32_ & in0,
+  public: class GGS_ProductionRuleForGrammarAnalysis readSubscript__3F_ (const class GGS_U_33__32_ & in0,
                                                                          Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) const ;
 
@@ -3590,7 +3590,7 @@ class GGS__5B_productionRuleForGrammarAnalysis_5D_ final {
 
 //--------------------------------- Write subcripts
   public: void writeSubscript__3F_ (const class GGS_U_33__32_ in0,
-                                    const class GGS_productionRuleForGrammarAnalysis inValue,
+                                    const class GGS_ProductionRuleForGrammarAnalysis inValue,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
@@ -3598,13 +3598,13 @@ class GGS__5B_productionRuleForGrammarAnalysis_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @syntaxComponentForGrammarAnalysis struct
+// Phase 1: @SyntaxComponentForGrammarAnalysis struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_syntaxComponentForGrammarAnalysis final {
+class GGS_SyntaxComponentForGrammarAnalysis final {
 //--------------------------------- Properties
-  public: GGS__5B_productionRuleForGrammarAnalysis_5D_ mProperty_mProductionRulesList ;
-  public: inline GGS__5B_productionRuleForGrammarAnalysis_5D_ readProperty_mProductionRulesList (void) const {
+  public: GGS__5B_ProductionRuleForGrammarAnalysis_5D_ mProperty_mProductionRulesList ;
+  public: inline GGS__5B_ProductionRuleForGrammarAnalysis_5D_ readProperty_mProductionRulesList (void) const {
     return mProperty_mProductionRulesList ;
   }
 
@@ -3618,10 +3618,10 @@ class GGS_syntaxComponentForGrammarAnalysis final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_syntaxComponentForGrammarAnalysis (void) ;
+  public: GGS_SyntaxComponentForGrammarAnalysis (void) ;
 
 //--------------------------------- Property setters
-  public: inline void setter_setMProductionRulesList (const GGS__5B_productionRuleForGrammarAnalysis_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMProductionRulesList (const GGS__5B_ProductionRuleForGrammarAnalysis_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mProductionRulesList = inValue ;
   }
 
@@ -3633,19 +3633,19 @@ class GGS_syntaxComponentForGrammarAnalysis final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_syntaxComponentForGrammarAnalysis (const GGS__5B_productionRuleForGrammarAnalysis_5D_ & in_mProductionRulesList,
+  public: GGS_SyntaxComponentForGrammarAnalysis (const GGS__5B_ProductionRuleForGrammarAnalysis_5D_ & in_mProductionRulesList,
                                                  const GGS_LocatedString & in_mSyntaxComponentName) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_syntaxComponentForGrammarAnalysis (const GGS_syntaxComponentForGrammarAnalysis & inSource) ;
+  public: GGS_SyntaxComponentForGrammarAnalysis (const GGS_SyntaxComponentForGrammarAnalysis & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_syntaxComponentForGrammarAnalysis & operator = (const GGS_syntaxComponentForGrammarAnalysis & inSource) ;
+  public: GGS_SyntaxComponentForGrammarAnalysis & operator = (const GGS_SyntaxComponentForGrammarAnalysis & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_syntaxComponentForGrammarAnalysis init_21__21_ (const class GGS__5B_productionRuleForGrammarAnalysis_5D_ & inOperand0,
+  public: static GGS_SyntaxComponentForGrammarAnalysis init_21__21_ (const class GGS__5B_ProductionRuleForGrammarAnalysis_5D_ & inOperand0,
                                                                      const class GGS_LocatedString & inOperand1,
                                                                      Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) ;
@@ -3669,16 +3669,16 @@ class GGS_syntaxComponentForGrammarAnalysis final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: [row] array
+// Phase 1: [Row] array
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator__5B_row_5D_ final {
+class DownEnumerator__5B_Row_5D_ final {
 //--- Constructor
-  public: DownEnumerator__5B_row_5D_ (const class GGS__5B_row_5D_ & inOperand) ;
+  public: DownEnumerator__5B_Row_5D_ (const class GGS__5B_Row_5D_ & inOperand) ;
 
 //--- No copy
-  private: DownEnumerator__5B_row_5D_ (const DownEnumerator__5B_row_5D_ &) = delete ;
-  private: DownEnumerator__5B_row_5D_ & operator = (const DownEnumerator__5B_row_5D_ &) = delete ;
+  private: DownEnumerator__5B_Row_5D_ (const DownEnumerator__5B_Row_5D_ &) = delete ;
+  private: DownEnumerator__5B_Row_5D_ & operator = (const DownEnumerator__5B_Row_5D_ &) = delete ;
 
 //---
   public: inline bool hasCurrentObject (void) const { return mCurrent >= 0 ; }
@@ -3688,22 +3688,22 @@ class DownEnumerator__5B_row_5D_ final {
   public: inline int32_t index (void) { return mCurrent ; }
 
 //--- Current element access
-  public: class GGS_row current (LOCATION_ARGS) const ;
+  public: class GGS_Row current (LOCATION_ARGS) const ;
 
 //---- Properties
-  private: const GenericArray <GGS_row> mSharedArray ;
+  private: const GenericArray <GGS_Row> mSharedArray ;
   private: int32_t mCurrent ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class UpEnumerator__5B_row_5D_ final {
+class UpEnumerator__5B_Row_5D_ final {
 //--- Constructor
-  public: UpEnumerator__5B_row_5D_ (const class GGS__5B_row_5D_ & inOperand) ;
+  public: UpEnumerator__5B_Row_5D_ (const class GGS__5B_Row_5D_ & inOperand) ;
 
 //--- No copy
-  private: UpEnumerator__5B_row_5D_ (const UpEnumerator__5B_row_5D_ &) = delete ;
-  private: UpEnumerator__5B_row_5D_ & operator = (const UpEnumerator__5B_row_5D_ &) = delete ;
+  private: UpEnumerator__5B_Row_5D_ (const UpEnumerator__5B_Row_5D_ &) = delete ;
+  private: UpEnumerator__5B_Row_5D_ & operator = (const UpEnumerator__5B_Row_5D_ &) = delete ;
 
 //---
   public: inline bool hasCurrentObject (void) const { return mCurrent < mSharedArray.count () ; }
@@ -3716,30 +3716,30 @@ class UpEnumerator__5B_row_5D_ final {
   public: inline int32_t index (void) { return mCurrent ; }
 
 //--- Current element access
-  public: class GGS_row current (LOCATION_ARGS) const ;
+  public: class GGS_Row current (LOCATION_ARGS) const ;
 
 //---- Properties
-  private: const GenericArray <GGS_row> mSharedArray ;
+  private: const GenericArray <GGS_Row> mSharedArray ;
   private: int32_t mCurrent ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_row_5D_ final {
+class GGS__5B_Row_5D_ final {
 //--------------------------------- Private property
-  private: GenericArray <GGS_row> mSharedArray ;
+  private: GenericArray <GGS_Row> mSharedArray ;
   private: bool mIsValid ;
 
 //--------------------------------- Default constructor
-  public: GGS__5B_row_5D_ (void) ;
+  public: GGS__5B_Row_5D_ (void) ;
 
 //--------------------------------- Handle copy
-  public: GGS__5B_row_5D_ (const GGS__5B_row_5D_ & inSource) ;
-  public: GGS__5B_row_5D_ & operator = (const GGS__5B_row_5D_ & inSource) ;
+  public: GGS__5B_Row_5D_ (const GGS__5B_Row_5D_ & inSource) ;
+  public: GGS__5B_Row_5D_ & operator = (const GGS__5B_Row_5D_ & inSource) ;
 
 //--------------------------------- Friends
- friend class UpEnumerator__5B_row_5D_ ;
- friend class DownEnumerator__5B_row_5D_ ;
+ friend class UpEnumerator__5B_Row_5D_ ;
+ friend class DownEnumerator__5B_Row_5D_ ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -3753,18 +3753,18 @@ class GGS__5B_row_5D_ final {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS__5B_row_5D_ init (LOCATION_ARGS) ;
+  public: static GGS__5B_Row_5D_ init (LOCATION_ARGS) ;
 
 //--------------------------------- += operator
-  public: void plusAssignOperation (const GGS__5B_row_5D_ inOperand,
+  public: void plusAssignOperation (const GGS__5B_Row_5D_ inOperand,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- ++= operator
-  public: void plusPlusAssignOperation (const GGS_row & inOperand
+  public: void plusPlusAssignOperation (const GGS_Row & inOperand
                                         COMMA_LOCATION_ARGS) ;
 //--------------------------------- + operator
-  public: GGS__5B_row_5D_ add_operation (const GGS__5B_row_5D_ & inOperand,
+  public: GGS__5B_Row_5D_ add_operation (const GGS__5B_Row_5D_ & inOperand,
                                          Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) const ;
 
@@ -3773,16 +3773,16 @@ class GGS__5B_row_5D_ final {
 
 
 //--------------------------------- Setters
-  public: void setter_append (class GGS_row constinArgument0,
+  public: void setter_append (class GGS_Row constinArgument0,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
-  public: void setter_insert (class GGS_row constinArgument0,
+  public: void setter_insert (class GGS_Row constinArgument0,
                               class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
-  public: void setter_remove (class GGS_row & outArgument0,
+  public: void setter_remove (class GGS_Row & outArgument0,
                               class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
@@ -3790,11 +3790,11 @@ class GGS__5B_row_5D_ final {
   public: void setter_removeAll (Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
-  public: void setter_removeFirst (class GGS_row & outArgument0,
+  public: void setter_removeFirst (class GGS_Row & outArgument0,
                                    Compiler * inCompiler
                                    COMMA_LOCATION_ARGS) ;
 
-  public: void setter_removeLast (class GGS_row & outArgument0,
+  public: void setter_removeLast (class GGS_Row & outArgument0,
                                   Compiler * inCompiler
                                   COMMA_LOCATION_ARGS) ;
 
@@ -3805,28 +3805,28 @@ class GGS__5B_row_5D_ final {
 //--------------------------------- Getters
   public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
-  public: class GGS_row getter_first (Compiler * inCompiler
+  public: class GGS_Row getter_first (Compiler * inCompiler
                                       COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_row getter_last (Compiler * inCompiler
+  public: class GGS_Row getter_last (Compiler * inCompiler
                                      COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_row_5D_ getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_Row_5D_ getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_row_5D_ getter_removingLast (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_Row_5D_ getter_removingLast (const class GGS_U_33__32_ & constinOperand0,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_row_5D_ getter_sublist (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_Row_5D_ getter_sublist (const class GGS_U_33__32_ & constinOperand0,
                                                 const class GGS_U_33__32_ & constinOperand1,
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_row readSubscript__3F_ (const class GGS_U_33__32_ & in0,
+  public: class GGS_Row readSubscript__3F_ (const class GGS_U_33__32_ & in0,
                                             Compiler * inCompiler
                                             COMMA_LOCATION_ARGS) const ;
 
@@ -3834,7 +3834,7 @@ class GGS__5B_row_5D_ final {
 
 //--------------------------------- Write subcripts
   public: void writeSubscript__3F_ (const class GGS_U_33__32_ in0,
-                                    const class GGS_row inValue,
+                                    const class GGS_Row inValue,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
@@ -3842,10 +3842,10 @@ class GGS__5B_row_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @row struct
+// Phase 1: @Row struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_row final {
+class GGS_Row final {
 //--------------------------------- Properties
   public: GGS__5B_StringString_5D_ mProperty_columns ;
   public: inline GGS__5B_StringString_5D_ readProperty_columns (void) const {
@@ -3857,7 +3857,7 @@ class GGS_row final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_row (void) ;
+  public: GGS_Row (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setColumns (const GGS__5B_StringString_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -3868,18 +3868,18 @@ class GGS_row final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_row (const GGS__5B_StringString_5D_ & in_columns) ;
+  public: GGS_Row (const GGS__5B_StringString_5D_ & in_columns) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_row (const GGS_row & inSource) ;
+  public: GGS_Row (const GGS_Row & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_row & operator = (const GGS_row & inSource) ;
+  public: GGS_Row & operator = (const GGS_Row & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_row init_21_ (const class GGS__5B_StringString_5D_ & inOperand0,
+  public: static GGS_Row init_21_ (const class GGS__5B_StringString_5D_ & inOperand0,
                                    Compiler * inCompiler
                                    COMMA_LOCATION_ARGS) ;
 
@@ -3902,10 +3902,10 @@ class GGS_row final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @productionRuleForGrammarAnalysis struct
+// Phase 1: @ProductionRuleForGrammarAnalysis struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_productionRuleForGrammarAnalysis final {
+class GGS_ProductionRuleForGrammarAnalysis final {
 //--------------------------------- Properties
   public: GGS_LocatedString mProperty_mLeftNonterminalSymbol ;
   public: inline GGS_LocatedString readProperty_mLeftNonterminalSymbol (void) const {
@@ -3917,8 +3917,8 @@ class GGS_productionRuleForGrammarAnalysis final {
     return mProperty_mLeftNonterminalSymbolIndex ;
   }
 
-  public: GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ mProperty_mInstructionList ;
-  public: inline GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ readProperty_mInstructionList (void) const {
+  public: GGS__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_ mProperty_mInstructionList ;
+  public: inline GGS__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_ readProperty_mInstructionList (void) const {
     return mProperty_mInstructionList ;
   }
 
@@ -3932,7 +3932,7 @@ class GGS_productionRuleForGrammarAnalysis final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_productionRuleForGrammarAnalysis (void) ;
+  public: GGS_ProductionRuleForGrammarAnalysis (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setMLeftNonterminalSymbol (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -3943,7 +3943,7 @@ class GGS_productionRuleForGrammarAnalysis final {
     mProperty_mLeftNonterminalSymbolIndex = inValue ;
   }
 
-  public: inline void setter_setMInstructionList (const GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMInstructionList (const GGS__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mInstructionList = inValue ;
   }
 
@@ -3955,23 +3955,23 @@ class GGS_productionRuleForGrammarAnalysis final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_productionRuleForGrammarAnalysis (const GGS_LocatedString & in_mLeftNonterminalSymbol,
+  public: GGS_ProductionRuleForGrammarAnalysis (const GGS_LocatedString & in_mLeftNonterminalSymbol,
                                                 const GGS_U_33__32_ & in_mLeftNonterminalSymbolIndex,
-                                                const GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ & in_mInstructionList,
+                                                const GGS__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_ & in_mInstructionList,
                                                 const GGS_U_33__32_ & in_mProductionIndex) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_productionRuleForGrammarAnalysis (const GGS_productionRuleForGrammarAnalysis & inSource) ;
+  public: GGS_ProductionRuleForGrammarAnalysis (const GGS_ProductionRuleForGrammarAnalysis & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_productionRuleForGrammarAnalysis & operator = (const GGS_productionRuleForGrammarAnalysis & inSource) ;
+  public: GGS_ProductionRuleForGrammarAnalysis & operator = (const GGS_ProductionRuleForGrammarAnalysis & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_productionRuleForGrammarAnalysis init_21__21__21__21_ (const class GGS_LocatedString & inOperand0,
+  public: static GGS_ProductionRuleForGrammarAnalysis init_21__21__21__21_ (const class GGS_LocatedString & inOperand0,
                                                                             const class GGS_U_33__32_ & inOperand1,
-                                                                            const class GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ & inOperand2,
+                                                                            const class GGS__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_ & inOperand2,
                                                                             const class GGS_U_33__32_ & inOperand3,
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) ;
@@ -3995,10 +3995,10 @@ class GGS_productionRuleForGrammarAnalysis final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @productionRuleForGrammarAnalysis.displayRuleVertically
+//   Extension proc @ProductionRuleForGrammarAnalysis.displayRuleVertically
 //--------------------------------------------------------------------------------------------------
 
-void extensionMethod_displayRuleVertically (const class GGS_productionRuleForGrammarAnalysis inObject,
+void extensionMethod_displayRuleVertically (const class GGS_ProductionRuleForGrammarAnalysis inObject,
                                             const class GGS_String constin_inSyntaxComponentName,
                                             class GGS_String & io_ioGeneratedCode,
                                             Compiler * inCompiler
@@ -4013,10 +4013,10 @@ class GGS_String function_escapeForTex (const class GGS_String & constinArgument
                                         COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension mutating proc @[row].appendRow
+//   Extension mutating proc @[Row].appendRow
 //--------------------------------------------------------------------------------------------------
 
-void extensionSetter_appendRow (class GGS__5B_row_5D_ & ioObject,
+void extensionSetter_appendRow (class GGS__5B_Row_5D_ & ioObject,
                                 const class GGS_String constin_inNodeDefinition,
                                 const class GGS_U_33__32_ constin_inRow,
                                 const class GGS_U_33__32_ constin_inColumn,
@@ -4025,11 +4025,11 @@ void extensionSetter_appendRow (class GGS__5B_row_5D_ & ioObject,
                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension proc @abstractSyntaxInstructionForGrammarAnalysis.tikzNodeForSyntaxInstruction
+//   Abstract extension proc @AbstractSyntaxInstructionForGrammarAnalysis.tikzNodeForSyntaxInstruction
 //--------------------------------------------------------------------------------------------------
 
-void callExtensionMethod_tikzNodeForSyntaxInstruction (class cPtr_abstractSyntaxInstructionForGrammarAnalysis * inObject,
-                                                       class GGS__5B_row_5D_ & io_ioRowList,
+void callExtensionMethod_tikzNodeForSyntaxInstruction (class cPtr_AbstractSyntaxInstructionForGrammarAnalysis * inObject,
+                                                       class GGS__5B_Row_5D_ & io_ioRowList,
                                                        const class GGS_U_33__32_ constin_inRow,
                                                        class GGS_U_33__32_ & io_ioColumn,
                                                        class GGS_String & io_ioCurrentNode,
@@ -4041,11 +4041,11 @@ void callExtensionMethod_tikzNodeForSyntaxInstruction (class cPtr_abstractSyntax
                                                        COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @[abstractSyntaxInstructionForGrammarAnalysis].tikzNodeForSyntaxInstruction
+//   Extension proc @[AbstractSyntaxInstructionForGrammarAnalysis].tikzNodeForSyntaxInstruction
 //--------------------------------------------------------------------------------------------------
 
-void extensionMethod_tikzNodeForSyntaxInstruction (const class GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ inObject,
-                                                   class GGS__5B_row_5D_ & io_ioRowList,
+void extensionMethod_tikzNodeForSyntaxInstruction (const class GGS__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_ inObject,
+                                                   class GGS__5B_Row_5D_ & io_ioRowList,
                                                    const class GGS_U_33__32_ constin_inRow,
                                                    class GGS_U_33__32_ & io_ioColumn,
                                                    class GGS_String & io_ioCurrentNode,
@@ -4057,34 +4057,34 @@ void extensionMethod_tikzNodeForSyntaxInstruction (const class GGS__5B_abstractS
                                                    COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Extension func @[abstractSyntaxInstructionForGrammarAnalysis].displayVertically (as function)
+//  Extension func @[AbstractSyntaxInstructionForGrammarAnalysis].displayVertically (as function)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_Bool extensionGetter_displayVertically (const class GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ & inObject,
+class GGS_Bool extensionGetter_displayVertically (const class GGS__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_ & inObject,
                                                   Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension func @abstractSyntaxInstructionForGrammarAnalysis.isLinear
+//   Abstract extension func @AbstractSyntaxInstructionForGrammarAnalysis.isLinear
 //--------------------------------------------------------------------------------------------------
 
-class GGS_Bool callExtensionGetter_isLinear (const class cPtr_abstractSyntaxInstructionForGrammarAnalysis * inObject,
+class GGS_Bool callExtensionGetter_isLinear (const class cPtr_AbstractSyntaxInstructionForGrammarAnalysis * inObject,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @uselessEntityLocationMap map
+// Phase 1: @UselessEntityLocationMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
 
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator_uselessEntityLocationMap final {
+class DownEnumerator_UselessEntityLocationMap final {
 
-  public: DownEnumerator_uselessEntityLocationMap (const class GGS_uselessEntityLocationMap & inMap) ;
+  public: DownEnumerator_UselessEntityLocationMap (const class GGS_UselessEntityLocationMap & inMap) ;
 
-  public: ~ DownEnumerator_uselessEntityLocationMap (void) = default ;
+  public: ~ DownEnumerator_UselessEntityLocationMap (void) = default ;
 
   public: inline bool hasCurrentObject (void) const { return mIndex >= 0 ; }
 
@@ -4096,21 +4096,21 @@ class DownEnumerator_uselessEntityLocationMap final {
 
   public: class GGS_Location current_mLocation (LOCATION_ARGS) const ;
 
-  public: class GGS_uselessEntityLocationMap_2D_element current (LOCATION_ARGS) const ;
+  public: class GGS_UselessEntityLocationMap_2D_ELEMENT current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_uselessEntityLocationMap_2D_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_UselessEntityLocationMap_2D_ELEMENT>> mInfoArray ;
   private: int32_t mIndex ;
 
-  private: DownEnumerator_uselessEntityLocationMap (const DownEnumerator_uselessEntityLocationMap &) = delete ;
-  private: DownEnumerator_uselessEntityLocationMap & operator = (const DownEnumerator_uselessEntityLocationMap &) = delete ;
+  private: DownEnumerator_UselessEntityLocationMap (const DownEnumerator_UselessEntityLocationMap &) = delete ;
+  private: DownEnumerator_UselessEntityLocationMap & operator = (const DownEnumerator_UselessEntityLocationMap &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class UpEnumerator_uselessEntityLocationMap final {
-  public: UpEnumerator_uselessEntityLocationMap (const class GGS_uselessEntityLocationMap & inMap)  ;
+class UpEnumerator_UselessEntityLocationMap final {
+  public: UpEnumerator_UselessEntityLocationMap (const class GGS_UselessEntityLocationMap & inMap)  ;
 
-  public: ~ UpEnumerator_uselessEntityLocationMap (void) = default ;
+  public: ~ UpEnumerator_UselessEntityLocationMap (void) = default ;
 
   public: inline bool hasCurrentObject (void) const { return mIndex < mInfoArray.count () ; }
 
@@ -4121,31 +4121,31 @@ class UpEnumerator_uselessEntityLocationMap final {
   public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
   public: class GGS_String current_mUnusedEntityName (LOCATION_ARGS) const ;
   public: class GGS_Location current_mLocation (LOCATION_ARGS) const ;
-  public: class GGS_uselessEntityLocationMap_2D_element current (LOCATION_ARGS) const ;
+  public: class GGS_UselessEntityLocationMap_2D_ELEMENT current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_uselessEntityLocationMap_2D_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_UselessEntityLocationMap_2D_ELEMENT>> mInfoArray ;
   private: int32_t mIndex ;
 
-  private: UpEnumerator_uselessEntityLocationMap (const UpEnumerator_uselessEntityLocationMap &) = delete ;
-  private: UpEnumerator_uselessEntityLocationMap & operator = (const UpEnumerator_uselessEntityLocationMap &) = delete ;
+  private: UpEnumerator_UselessEntityLocationMap (const UpEnumerator_UselessEntityLocationMap &) = delete ;
+  private: UpEnumerator_UselessEntityLocationMap & operator = (const UpEnumerator_UselessEntityLocationMap &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_uselessEntityLocationMap final {
+class GGS_UselessEntityLocationMap final {
 
 //--- Private property
-  private: OptionalSharedRef <GenericMapRoot <GGS_uselessEntityLocationMap_2D_element>> mSharedRoot ;
+  private: OptionalSharedRef <GenericMapRoot <GGS_UselessEntityLocationMap_2D_ELEMENT>> mSharedRoot ;
 
 //--- Default constructor
-  public: GGS_uselessEntityLocationMap (void) ;
+  public: GGS_UselessEntityLocationMap (void) ;
 
 //--- Destructor
-  public: ~ GGS_uselessEntityLocationMap (void) ;
+  public: ~ GGS_UselessEntityLocationMap (void) ;
 
 //--- Handle copy
-  public: GGS_uselessEntityLocationMap (const GGS_uselessEntityLocationMap & inSource) ;
-  public: GGS_uselessEntityLocationMap & operator = (const GGS_uselessEntityLocationMap & inSource) ;
+  public: GGS_UselessEntityLocationMap (const GGS_UselessEntityLocationMap & inSource) ;
+  public: GGS_UselessEntityLocationMap & operator = (const GGS_UselessEntityLocationMap & inSource) ;
 
 //--- Build
   protected: void build (LOCATION_ARGS) ;
@@ -4159,20 +4159,20 @@ class GGS_uselessEntityLocationMap final {
 
 
 //--- performInsert
-  protected: void performInsert (const class GGS_uselessEntityLocationMap_2D_element & inElement,
+  protected: void performInsert (const class GGS_UselessEntityLocationMap_2D_ELEMENT & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
 //--- infoForKey
-  protected: const SharedGenericPtrWithValueSemantics <GGS_uselessEntityLocationMap_2D_element> infoForKey (const String & inKey) const ;
+  protected: const SharedGenericPtrWithValueSemantics <GGS_UselessEntityLocationMap_2D_ELEMENT> infoForKey (const String & inKey) const ;
 
 //--- Count
   public: int32_t count (void) const ;
 
 //--- sortedInfoArray
-  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_uselessEntityLocationMap_2D_element>> sortedInfoArray (void) const ;
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_UselessEntityLocationMap_2D_ELEMENT>> sortedInfoArray (void) const ;
 
 //--- findNearestKey
   protected: void findNearestKey (const String & inKey,
@@ -4181,7 +4181,7 @@ class GGS_uselessEntityLocationMap final {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_uselessEntityLocationMap init (LOCATION_ARGS) ;
+  public: static GGS_UselessEntityLocationMap init (LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
   public: GGS_String getter_description (LOCATION_ARGS) const ;
@@ -4225,7 +4225,7 @@ class GGS_uselessEntityLocationMap final {
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_uselessEntityLocationMap_2D_element_3F_ readSubscript__3F_ (const class GGS_String & in0,
+  public: class GGS_UselessEntityLocationMap_2D_ELEMENT_3F_ readSubscript__3F_ (const class GGS_String & in0,
                                                                                 Compiler * inCompiler
                                                                                 COMMA_LOCATION_ARGS) const ;
 
@@ -4233,16 +4233,16 @@ class GGS_uselessEntityLocationMap final {
 
 //--------------------------------- Write subcripts
 //--------------------------------- Friend
-  friend class UpEnumerator_uselessEntityLocationMap ;
-  friend class DownEnumerator_uselessEntityLocationMap ;
+  friend class UpEnumerator_UselessEntityLocationMap ;
+  friend class DownEnumerator_UselessEntityLocationMap ;
 
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @uselessEntityLocationMap-element struct
+// Phase 1: @UselessEntityLocationMap-ELEMENT struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_uselessEntityLocationMap_2D_element final {
+class GGS_UselessEntityLocationMap_2D_ELEMENT final {
 //--------------------------------- Properties
   public: GGS_LocatedString mProperty_lkey ;
   public: inline GGS_LocatedString readProperty_lkey (void) const {
@@ -4264,7 +4264,7 @@ class GGS_uselessEntityLocationMap_2D_element final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_uselessEntityLocationMap_2D_element (void) ;
+  public: GGS_UselessEntityLocationMap_2D_ELEMENT (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setLkey (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -4283,20 +4283,20 @@ class GGS_uselessEntityLocationMap_2D_element final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_uselessEntityLocationMap_2D_element (const GGS_LocatedString & in_lkey,
+  public: GGS_UselessEntityLocationMap_2D_ELEMENT (const GGS_LocatedString & in_lkey,
                                                    const GGS_String & in_mUnusedEntityName,
                                                    const GGS_Location & in_mLocation) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_uselessEntityLocationMap_2D_element (const GGS_uselessEntityLocationMap_2D_element & inSource) ;
+  public: GGS_UselessEntityLocationMap_2D_ELEMENT (const GGS_UselessEntityLocationMap_2D_ELEMENT & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_uselessEntityLocationMap_2D_element & operator = (const GGS_uselessEntityLocationMap_2D_element & inSource) ;
+  public: GGS_UselessEntityLocationMap_2D_ELEMENT & operator = (const GGS_UselessEntityLocationMap_2D_ELEMENT & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_uselessEntityLocationMap_2D_element init_21__21__21_ (const class GGS_LocatedString & inOperand0,
+  public: static GGS_UselessEntityLocationMap_2D_ELEMENT init_21__21__21_ (const class GGS_LocatedString & inOperand0,
                                                                            const class GGS_String & inOperand1,
                                                                            const class GGS_Location & inOperand2,
                                                                            Compiler * inCompiler
@@ -4321,27 +4321,27 @@ class GGS_uselessEntityLocationMap_2D_element final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: uselessEntityLocationMap-element? optional
+// Phase 1: UselessEntityLocationMap-ELEMENT? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_uselessEntityLocationMap_2D_element_3F_ {
+class GGS_UselessEntityLocationMap_2D_ELEMENT_3F_ {
 //--------------------------------- Private property
-  private: GGS_uselessEntityLocationMap_2D_element mValue ;
+  private: GGS_UselessEntityLocationMap_2D_ELEMENT mValue ;
   private: OptionalState mState ;
 
 //--------------------------------- Default constructor
-  public: GGS_uselessEntityLocationMap_2D_element_3F_ (void) ;
+  public: GGS_UselessEntityLocationMap_2D_ELEMENT_3F_ (void) ;
 
 //--------------------------------- Constructor from unwrapped type
-  public: GGS_uselessEntityLocationMap_2D_element_3F_ (const GGS_uselessEntityLocationMap_2D_element & inSource) ;
+  public: GGS_UselessEntityLocationMap_2D_ELEMENT_3F_ (const GGS_UselessEntityLocationMap_2D_ELEMENT & inSource) ;
 
 //--------------------------------- nil initializer
-  public: static GGS_uselessEntityLocationMap_2D_element_3F_ init_nil (void) ;
+  public: static GGS_UselessEntityLocationMap_2D_ELEMENT_3F_ init_nil (void) ;
 
   public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
 
   public: bool isValuated (void) const ;
-  public: inline GGS_uselessEntityLocationMap_2D_element unwrappedValue (void) const {
+  public: inline GGS_UselessEntityLocationMap_2D_ELEMENT unwrappedValue (void) const {
     return mValue ;
   }
 
@@ -4382,18 +4382,18 @@ class GGS_uselessEntityLocationMap_2D_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @headerCompositionMap map
+// Phase 1: @HeaderCompositionMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
 
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator_headerCompositionMap final {
+class DownEnumerator_HeaderCompositionMap final {
 
-  public: DownEnumerator_headerCompositionMap (const class GGS_headerCompositionMap & inMap) ;
+  public: DownEnumerator_HeaderCompositionMap (const class GGS_HeaderCompositionMap & inMap) ;
 
-  public: ~ DownEnumerator_headerCompositionMap (void) = default ;
+  public: ~ DownEnumerator_HeaderCompositionMap (void) = default ;
 
   public: inline bool hasCurrentObject (void) const { return mIndex >= 0 ; }
 
@@ -4405,21 +4405,21 @@ class DownEnumerator_headerCompositionMap final {
 
   public: class GGS_String current_mHeaderString (LOCATION_ARGS) const ;
 
-  public: class GGS_headerCompositionMap_2D_element current (LOCATION_ARGS) const ;
+  public: class GGS_HeaderCompositionMap_2D_ELEMENT current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_headerCompositionMap_2D_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_HeaderCompositionMap_2D_ELEMENT>> mInfoArray ;
   private: int32_t mIndex ;
 
-  private: DownEnumerator_headerCompositionMap (const DownEnumerator_headerCompositionMap &) = delete ;
-  private: DownEnumerator_headerCompositionMap & operator = (const DownEnumerator_headerCompositionMap &) = delete ;
+  private: DownEnumerator_HeaderCompositionMap (const DownEnumerator_HeaderCompositionMap &) = delete ;
+  private: DownEnumerator_HeaderCompositionMap & operator = (const DownEnumerator_HeaderCompositionMap &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class UpEnumerator_headerCompositionMap final {
-  public: UpEnumerator_headerCompositionMap (const class GGS_headerCompositionMap & inMap)  ;
+class UpEnumerator_HeaderCompositionMap final {
+  public: UpEnumerator_HeaderCompositionMap (const class GGS_HeaderCompositionMap & inMap)  ;
 
-  public: ~ UpEnumerator_headerCompositionMap (void) = default ;
+  public: ~ UpEnumerator_HeaderCompositionMap (void) = default ;
 
   public: inline bool hasCurrentObject (void) const { return mIndex < mInfoArray.count () ; }
 
@@ -4430,31 +4430,31 @@ class UpEnumerator_headerCompositionMap final {
   public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
   public: class GGS_StringSet current_mInclusion (LOCATION_ARGS) const ;
   public: class GGS_String current_mHeaderString (LOCATION_ARGS) const ;
-  public: class GGS_headerCompositionMap_2D_element current (LOCATION_ARGS) const ;
+  public: class GGS_HeaderCompositionMap_2D_ELEMENT current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_headerCompositionMap_2D_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_HeaderCompositionMap_2D_ELEMENT>> mInfoArray ;
   private: int32_t mIndex ;
 
-  private: UpEnumerator_headerCompositionMap (const UpEnumerator_headerCompositionMap &) = delete ;
-  private: UpEnumerator_headerCompositionMap & operator = (const UpEnumerator_headerCompositionMap &) = delete ;
+  private: UpEnumerator_HeaderCompositionMap (const UpEnumerator_HeaderCompositionMap &) = delete ;
+  private: UpEnumerator_HeaderCompositionMap & operator = (const UpEnumerator_HeaderCompositionMap &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_headerCompositionMap final {
+class GGS_HeaderCompositionMap final {
 
 //--- Private property
-  private: OptionalSharedRef <GenericMapRoot <GGS_headerCompositionMap_2D_element>> mSharedRoot ;
+  private: OptionalSharedRef <GenericMapRoot <GGS_HeaderCompositionMap_2D_ELEMENT>> mSharedRoot ;
 
 //--- Default constructor
-  public: GGS_headerCompositionMap (void) ;
+  public: GGS_HeaderCompositionMap (void) ;
 
 //--- Destructor
-  public: ~ GGS_headerCompositionMap (void) ;
+  public: ~ GGS_HeaderCompositionMap (void) ;
 
 //--- Handle copy
-  public: GGS_headerCompositionMap (const GGS_headerCompositionMap & inSource) ;
-  public: GGS_headerCompositionMap & operator = (const GGS_headerCompositionMap & inSource) ;
+  public: GGS_HeaderCompositionMap (const GGS_HeaderCompositionMap & inSource) ;
+  public: GGS_HeaderCompositionMap & operator = (const GGS_HeaderCompositionMap & inSource) ;
 
 //--- Build
   protected: void build (LOCATION_ARGS) ;
@@ -4468,20 +4468,20 @@ class GGS_headerCompositionMap final {
 
 
 //--- performInsert
-  protected: void performInsert (const class GGS_headerCompositionMap_2D_element & inElement,
+  protected: void performInsert (const class GGS_HeaderCompositionMap_2D_ELEMENT & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
 //--- infoForKey
-  protected: const SharedGenericPtrWithValueSemantics <GGS_headerCompositionMap_2D_element> infoForKey (const String & inKey) const ;
+  protected: const SharedGenericPtrWithValueSemantics <GGS_HeaderCompositionMap_2D_ELEMENT> infoForKey (const String & inKey) const ;
 
 //--- Count
   public: int32_t count (void) const ;
 
 //--- sortedInfoArray
-  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_headerCompositionMap_2D_element>> sortedInfoArray (void) const ;
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_HeaderCompositionMap_2D_ELEMENT>> sortedInfoArray (void) const ;
 
 //--- findNearestKey
   protected: void findNearestKey (const String & inKey,
@@ -4490,7 +4490,7 @@ class GGS_headerCompositionMap final {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_headerCompositionMap init (LOCATION_ARGS) ;
+  public: static GGS_HeaderCompositionMap init (LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
   public: GGS_String getter_description (LOCATION_ARGS) const ;
@@ -4540,7 +4540,7 @@ class GGS_headerCompositionMap final {
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_headerCompositionMap_2D_element_3F_ readSubscript__3F_ (const class GGS_String & in0,
+  public: class GGS_HeaderCompositionMap_2D_ELEMENT_3F_ readSubscript__3F_ (const class GGS_String & in0,
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) const ;
 
@@ -4548,16 +4548,16 @@ class GGS_headerCompositionMap final {
 
 //--------------------------------- Write subcripts
 //--------------------------------- Friend
-  friend class UpEnumerator_headerCompositionMap ;
-  friend class DownEnumerator_headerCompositionMap ;
+  friend class UpEnumerator_HeaderCompositionMap ;
+  friend class DownEnumerator_HeaderCompositionMap ;
 
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @headerCompositionMap-element struct
+// Phase 1: @HeaderCompositionMap-ELEMENT struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_headerCompositionMap_2D_element final {
+class GGS_HeaderCompositionMap_2D_ELEMENT final {
 //--------------------------------- Properties
   public: GGS_LocatedString mProperty_lkey ;
   public: inline GGS_LocatedString readProperty_lkey (void) const {
@@ -4579,7 +4579,7 @@ class GGS_headerCompositionMap_2D_element final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_headerCompositionMap_2D_element (void) ;
+  public: GGS_HeaderCompositionMap_2D_ELEMENT (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setLkey (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -4598,20 +4598,20 @@ class GGS_headerCompositionMap_2D_element final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_headerCompositionMap_2D_element (const GGS_LocatedString & in_lkey,
+  public: GGS_HeaderCompositionMap_2D_ELEMENT (const GGS_LocatedString & in_lkey,
                                                const GGS_StringSet & in_mInclusion,
                                                const GGS_String & in_mHeaderString) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_headerCompositionMap_2D_element (const GGS_headerCompositionMap_2D_element & inSource) ;
+  public: GGS_HeaderCompositionMap_2D_ELEMENT (const GGS_HeaderCompositionMap_2D_ELEMENT & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_headerCompositionMap_2D_element & operator = (const GGS_headerCompositionMap_2D_element & inSource) ;
+  public: GGS_HeaderCompositionMap_2D_ELEMENT & operator = (const GGS_HeaderCompositionMap_2D_ELEMENT & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_headerCompositionMap_2D_element init_21__21__21_ (const class GGS_LocatedString & inOperand0,
+  public: static GGS_HeaderCompositionMap_2D_ELEMENT init_21__21__21_ (const class GGS_LocatedString & inOperand0,
                                                                        const class GGS_StringSet & inOperand1,
                                                                        const class GGS_String & inOperand2,
                                                                        Compiler * inCompiler
@@ -4636,27 +4636,27 @@ class GGS_headerCompositionMap_2D_element final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: headerCompositionMap-element? optional
+// Phase 1: HeaderCompositionMap-ELEMENT? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_headerCompositionMap_2D_element_3F_ {
+class GGS_HeaderCompositionMap_2D_ELEMENT_3F_ {
 //--------------------------------- Private property
-  private: GGS_headerCompositionMap_2D_element mValue ;
+  private: GGS_HeaderCompositionMap_2D_ELEMENT mValue ;
   private: OptionalState mState ;
 
 //--------------------------------- Default constructor
-  public: GGS_headerCompositionMap_2D_element_3F_ (void) ;
+  public: GGS_HeaderCompositionMap_2D_ELEMENT_3F_ (void) ;
 
 //--------------------------------- Constructor from unwrapped type
-  public: GGS_headerCompositionMap_2D_element_3F_ (const GGS_headerCompositionMap_2D_element & inSource) ;
+  public: GGS_HeaderCompositionMap_2D_ELEMENT_3F_ (const GGS_HeaderCompositionMap_2D_ELEMENT & inSource) ;
 
 //--------------------------------- nil initializer
-  public: static GGS_headerCompositionMap_2D_element_3F_ init_nil (void) ;
+  public: static GGS_HeaderCompositionMap_2D_ELEMENT_3F_ init_nil (void) ;
 
   public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
 
   public: bool isValuated (void) const ;
-  public: inline GGS_headerCompositionMap_2D_element unwrappedValue (void) const {
+  public: inline GGS_HeaderCompositionMap_2D_ELEMENT unwrappedValue (void) const {
     return mValue ;
   }
 
@@ -4697,18 +4697,18 @@ class GGS_headerCompositionMap_2D_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @headerRepartitionMap map
+// Phase 1: @HeaderRepartitionMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
 
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator_headerRepartitionMap final {
+class DownEnumerator_HeaderRepartitionMap final {
 
-  public: DownEnumerator_headerRepartitionMap (const class GGS_headerRepartitionMap & inMap) ;
+  public: DownEnumerator_HeaderRepartitionMap (const class GGS_HeaderRepartitionMap & inMap) ;
 
-  public: ~ DownEnumerator_headerRepartitionMap (void) = default ;
+  public: ~ DownEnumerator_HeaderRepartitionMap (void) = default ;
 
   public: inline bool hasCurrentObject (void) const { return mIndex >= 0 ; }
 
@@ -4718,21 +4718,21 @@ class DownEnumerator_headerRepartitionMap final {
 
   public: class GGS_String current_mHeaderFileName (LOCATION_ARGS) const ;
 
-  public: class GGS_headerRepartitionMap_2D_element current (LOCATION_ARGS) const ;
+  public: class GGS_HeaderRepartitionMap_2D_ELEMENT current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_headerRepartitionMap_2D_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_HeaderRepartitionMap_2D_ELEMENT>> mInfoArray ;
   private: int32_t mIndex ;
 
-  private: DownEnumerator_headerRepartitionMap (const DownEnumerator_headerRepartitionMap &) = delete ;
-  private: DownEnumerator_headerRepartitionMap & operator = (const DownEnumerator_headerRepartitionMap &) = delete ;
+  private: DownEnumerator_HeaderRepartitionMap (const DownEnumerator_HeaderRepartitionMap &) = delete ;
+  private: DownEnumerator_HeaderRepartitionMap & operator = (const DownEnumerator_HeaderRepartitionMap &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class UpEnumerator_headerRepartitionMap final {
-  public: UpEnumerator_headerRepartitionMap (const class GGS_headerRepartitionMap & inMap)  ;
+class UpEnumerator_HeaderRepartitionMap final {
+  public: UpEnumerator_HeaderRepartitionMap (const class GGS_HeaderRepartitionMap & inMap)  ;
 
-  public: ~ UpEnumerator_headerRepartitionMap (void) = default ;
+  public: ~ UpEnumerator_HeaderRepartitionMap (void) = default ;
 
   public: inline bool hasCurrentObject (void) const { return mIndex < mInfoArray.count () ; }
 
@@ -4742,31 +4742,31 @@ class UpEnumerator_headerRepartitionMap final {
 
   public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
   public: class GGS_String current_mHeaderFileName (LOCATION_ARGS) const ;
-  public: class GGS_headerRepartitionMap_2D_element current (LOCATION_ARGS) const ;
+  public: class GGS_HeaderRepartitionMap_2D_ELEMENT current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_headerRepartitionMap_2D_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_HeaderRepartitionMap_2D_ELEMENT>> mInfoArray ;
   private: int32_t mIndex ;
 
-  private: UpEnumerator_headerRepartitionMap (const UpEnumerator_headerRepartitionMap &) = delete ;
-  private: UpEnumerator_headerRepartitionMap & operator = (const UpEnumerator_headerRepartitionMap &) = delete ;
+  private: UpEnumerator_HeaderRepartitionMap (const UpEnumerator_HeaderRepartitionMap &) = delete ;
+  private: UpEnumerator_HeaderRepartitionMap & operator = (const UpEnumerator_HeaderRepartitionMap &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_headerRepartitionMap final {
+class GGS_HeaderRepartitionMap final {
 
 //--- Private property
-  private: OptionalSharedRef <GenericMapRoot <GGS_headerRepartitionMap_2D_element>> mSharedRoot ;
+  private: OptionalSharedRef <GenericMapRoot <GGS_HeaderRepartitionMap_2D_ELEMENT>> mSharedRoot ;
 
 //--- Default constructor
-  public: GGS_headerRepartitionMap (void) ;
+  public: GGS_HeaderRepartitionMap (void) ;
 
 //--- Destructor
-  public: ~ GGS_headerRepartitionMap (void) ;
+  public: ~ GGS_HeaderRepartitionMap (void) ;
 
 //--- Handle copy
-  public: GGS_headerRepartitionMap (const GGS_headerRepartitionMap & inSource) ;
-  public: GGS_headerRepartitionMap & operator = (const GGS_headerRepartitionMap & inSource) ;
+  public: GGS_HeaderRepartitionMap (const GGS_HeaderRepartitionMap & inSource) ;
+  public: GGS_HeaderRepartitionMap & operator = (const GGS_HeaderRepartitionMap & inSource) ;
 
 //--- Build
   protected: void build (LOCATION_ARGS) ;
@@ -4780,20 +4780,20 @@ class GGS_headerRepartitionMap final {
 
 
 //--- performInsert
-  protected: void performInsert (const class GGS_headerRepartitionMap_2D_element & inElement,
+  protected: void performInsert (const class GGS_HeaderRepartitionMap_2D_ELEMENT & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
 //--- infoForKey
-  protected: const SharedGenericPtrWithValueSemantics <GGS_headerRepartitionMap_2D_element> infoForKey (const String & inKey) const ;
+  protected: const SharedGenericPtrWithValueSemantics <GGS_HeaderRepartitionMap_2D_ELEMENT> infoForKey (const String & inKey) const ;
 
 //--- Count
   public: int32_t count (void) const ;
 
 //--- sortedInfoArray
-  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_headerRepartitionMap_2D_element>> sortedInfoArray (void) const ;
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_HeaderRepartitionMap_2D_ELEMENT>> sortedInfoArray (void) const ;
 
 //--- findNearestKey
   protected: void findNearestKey (const String & inKey,
@@ -4802,7 +4802,7 @@ class GGS_headerRepartitionMap final {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_headerRepartitionMap init (LOCATION_ARGS) ;
+  public: static GGS_HeaderRepartitionMap init (LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
   public: GGS_String getter_description (LOCATION_ARGS) const ;
@@ -4845,7 +4845,7 @@ class GGS_headerRepartitionMap final {
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_headerRepartitionMap_2D_element_3F_ readSubscript__3F_ (const class GGS_String & in0,
+  public: class GGS_HeaderRepartitionMap_2D_ELEMENT_3F_ readSubscript__3F_ (const class GGS_String & in0,
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) const ;
 
@@ -4853,16 +4853,16 @@ class GGS_headerRepartitionMap final {
 
 //--------------------------------- Write subcripts
 //--------------------------------- Friend
-  friend class UpEnumerator_headerRepartitionMap ;
-  friend class DownEnumerator_headerRepartitionMap ;
+  friend class UpEnumerator_HeaderRepartitionMap ;
+  friend class DownEnumerator_HeaderRepartitionMap ;
 
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @headerRepartitionMap-element struct
+// Phase 1: @HeaderRepartitionMap-ELEMENT struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_headerRepartitionMap_2D_element final {
+class GGS_HeaderRepartitionMap_2D_ELEMENT final {
 //--------------------------------- Properties
   public: GGS_LocatedString mProperty_lkey ;
   public: inline GGS_LocatedString readProperty_lkey (void) const {
@@ -4879,7 +4879,7 @@ class GGS_headerRepartitionMap_2D_element final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_headerRepartitionMap_2D_element (void) ;
+  public: GGS_HeaderRepartitionMap_2D_ELEMENT (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setLkey (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -4894,19 +4894,19 @@ class GGS_headerRepartitionMap_2D_element final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_headerRepartitionMap_2D_element (const GGS_LocatedString & in_lkey,
+  public: GGS_HeaderRepartitionMap_2D_ELEMENT (const GGS_LocatedString & in_lkey,
                                                const GGS_String & in_mHeaderFileName) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_headerRepartitionMap_2D_element (const GGS_headerRepartitionMap_2D_element & inSource) ;
+  public: GGS_HeaderRepartitionMap_2D_ELEMENT (const GGS_HeaderRepartitionMap_2D_ELEMENT & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_headerRepartitionMap_2D_element & operator = (const GGS_headerRepartitionMap_2D_element & inSource) ;
+  public: GGS_HeaderRepartitionMap_2D_ELEMENT & operator = (const GGS_HeaderRepartitionMap_2D_ELEMENT & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_headerRepartitionMap_2D_element init_21__21_ (const class GGS_LocatedString & inOperand0,
+  public: static GGS_HeaderRepartitionMap_2D_ELEMENT init_21__21_ (const class GGS_LocatedString & inOperand0,
                                                                    const class GGS_String & inOperand1,
                                                                    Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) ;
@@ -4930,27 +4930,27 @@ class GGS_headerRepartitionMap_2D_element final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: headerRepartitionMap-element? optional
+// Phase 1: HeaderRepartitionMap-ELEMENT? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_headerRepartitionMap_2D_element_3F_ {
+class GGS_HeaderRepartitionMap_2D_ELEMENT_3F_ {
 //--------------------------------- Private property
-  private: GGS_headerRepartitionMap_2D_element mValue ;
+  private: GGS_HeaderRepartitionMap_2D_ELEMENT mValue ;
   private: OptionalState mState ;
 
 //--------------------------------- Default constructor
-  public: GGS_headerRepartitionMap_2D_element_3F_ (void) ;
+  public: GGS_HeaderRepartitionMap_2D_ELEMENT_3F_ (void) ;
 
 //--------------------------------- Constructor from unwrapped type
-  public: GGS_headerRepartitionMap_2D_element_3F_ (const GGS_headerRepartitionMap_2D_element & inSource) ;
+  public: GGS_HeaderRepartitionMap_2D_ELEMENT_3F_ (const GGS_HeaderRepartitionMap_2D_ELEMENT & inSource) ;
 
 //--------------------------------- nil initializer
-  public: static GGS_headerRepartitionMap_2D_element_3F_ init_nil (void) ;
+  public: static GGS_HeaderRepartitionMap_2D_ELEMENT_3F_ init_nil (void) ;
 
   public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
 
   public: bool isValuated (void) const ;
-  public: inline GGS_headerRepartitionMap_2D_element unwrappedValue (void) const {
+  public: inline GGS_HeaderRepartitionMap_2D_ELEMENT unwrappedValue (void) const {
     return mValue ;
   }
 
@@ -4991,15 +4991,15 @@ class GGS_headerRepartitionMap_2D_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @lexicalImplicitRuleAST reference class
+// Phase 1: @LexicalImplicitRuleAST reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lexicalImplicitRuleAST : public GGS_abstractLexicalRuleAST {
+class GGS_LexicalImplicitRuleAST : public GGS_AbstractLexicalRuleAST {
 //--------------------------------- Default constructor
-  public: GGS_lexicalImplicitRuleAST (void) ;
+  public: GGS_LexicalImplicitRuleAST (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_lexicalImplicitRuleAST (const class cPtr_lexicalImplicitRuleAST * inSourcePtr) ;
+  public: GGS_LexicalImplicitRuleAST (const class cPtr_LexicalImplicitRuleAST * inSourcePtr) ;
 
 //--------------------------------- Property access
   public: class GGS_LocatedString readProperty_mListName (void) const ;
@@ -5009,12 +5009,12 @@ class GGS_lexicalImplicitRuleAST : public GGS_abstractLexicalRuleAST {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_lexicalImplicitRuleAST init_21_ (const class GGS_LocatedString & inOperand0,
+  public: static GGS_LexicalImplicitRuleAST init_21_ (const class GGS_LocatedString & inOperand0,
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_lexicalImplicitRuleAST & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_LexicalImplicitRuleAST & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -5031,31 +5031,31 @@ class GGS_lexicalImplicitRuleAST : public GGS_abstractLexicalRuleAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @lexicalImplicitRuleAST class
+// Phase 2: pointer class for @LexicalImplicitRuleAST class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_lexicalImplicitRuleAST : public cPtr_abstractLexicalRuleAST {
+class cPtr_LexicalImplicitRuleAST : public cPtr_AbstractLexicalRuleAST {
 
 //--------------------------------- Initializers
-  public: void lexicalImplicitRuleAST_init_21_ (const class GGS_LocatedString & inOperand0,
+  public: void LexicalImplicitRuleAST_init_21_ (const class GGS_LocatedString & inOperand0,
                                                 Compiler * inCompiler) ;
 
 
 //--- Extension func generateLexicalRuleCode
   public: virtual class GGS_String getter_generateLexicalRuleCode (const class GGS_String inScannerClassName,
-           const class GGS_lexiqueAnalysisContext _inLexiqueAnalysisContext,
+           const class GGS_LexiqueAnalysisContext _inLexiqueAnalysisContext,
            Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension func generateSwiftCocoaCode
   public: virtual class GGS_String getter_generateSwiftCocoaCode (const class GGS_String inScannerClassName,
-           const class GGS_lexiqueAnalysisContext _inLexiqueAnalysisContext,
+           const class GGS_LexiqueAnalysisContext _inLexiqueAnalysisContext,
            Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension func lexicalRuleUsesLoopLocalVar
   public: virtual class GGS_Bool getter_lexicalRuleUsesLoopLocalVar (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc checkLexicalRule
-  public: virtual void method_checkLexicalRule (class GGS_lexiqueAnalysisContext & arg_ioLexiqueAnalysisContext,
+  public: virtual void method_checkLexicalRule (class GGS_LexiqueAnalysisContext & arg_ioLexiqueAnalysisContext,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
@@ -5064,10 +5064,10 @@ class cPtr_lexicalImplicitRuleAST : public cPtr_abstractLexicalRuleAST {
 
 
 //--- Default constructor
-  public: cPtr_lexicalImplicitRuleAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_LexicalImplicitRuleAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_lexicalImplicitRuleAST (const GGS_LocatedString & in_mListName,
+  public: cPtr_LexicalImplicitRuleAST (const GGS_LocatedString & in_mListName,
                                        Compiler * inCompiler
                                        COMMA_LOCATION_ARGS) ;
 
@@ -5075,7 +5075,7 @@ class cPtr_lexicalImplicitRuleAST : public cPtr_abstractLexicalRuleAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@lexicalImplicitRuleAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@LexicalImplicitRuleAST" ; }
 
 
 
@@ -5083,18 +5083,18 @@ class cPtr_lexicalImplicitRuleAST : public cPtr_abstractLexicalRuleAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @lexicalExplicitTokenListMap map
+// Phase 1: @LexicalExplicitTokenListMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
 
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator_lexicalExplicitTokenListMap final {
+class DownEnumerator_LexicalExplicitTokenListMap final {
 
-  public: DownEnumerator_lexicalExplicitTokenListMap (const class GGS_lexicalExplicitTokenListMap & inMap) ;
+  public: DownEnumerator_LexicalExplicitTokenListMap (const class GGS_LexicalExplicitTokenListMap & inMap) ;
 
-  public: ~ DownEnumerator_lexicalExplicitTokenListMap (void) = default ;
+  public: ~ DownEnumerator_LexicalExplicitTokenListMap (void) = default ;
 
   public: inline bool hasCurrentObject (void) const { return mIndex >= 0 ; }
 
@@ -5106,21 +5106,21 @@ class DownEnumerator_lexicalExplicitTokenListMap final {
 
   public: class GGS_Bool current_atomicSelection (LOCATION_ARGS) const ;
 
-  public: class GGS_lexicalExplicitTokenListMap_2D_element current (LOCATION_ARGS) const ;
+  public: class GGS_LexicalExplicitTokenListMap_2D_ELEMENT current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_lexicalExplicitTokenListMap_2D_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_LexicalExplicitTokenListMap_2D_ELEMENT>> mInfoArray ;
   private: int32_t mIndex ;
 
-  private: DownEnumerator_lexicalExplicitTokenListMap (const DownEnumerator_lexicalExplicitTokenListMap &) = delete ;
-  private: DownEnumerator_lexicalExplicitTokenListMap & operator = (const DownEnumerator_lexicalExplicitTokenListMap &) = delete ;
+  private: DownEnumerator_LexicalExplicitTokenListMap (const DownEnumerator_LexicalExplicitTokenListMap &) = delete ;
+  private: DownEnumerator_LexicalExplicitTokenListMap & operator = (const DownEnumerator_LexicalExplicitTokenListMap &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class UpEnumerator_lexicalExplicitTokenListMap final {
-  public: UpEnumerator_lexicalExplicitTokenListMap (const class GGS_lexicalExplicitTokenListMap & inMap)  ;
+class UpEnumerator_LexicalExplicitTokenListMap final {
+  public: UpEnumerator_LexicalExplicitTokenListMap (const class GGS_LexicalExplicitTokenListMap & inMap)  ;
 
-  public: ~ UpEnumerator_lexicalExplicitTokenListMap (void) = default ;
+  public: ~ UpEnumerator_LexicalExplicitTokenListMap (void) = default ;
 
   public: inline bool hasCurrentObject (void) const { return mIndex < mInfoArray.count () ; }
 
@@ -5131,31 +5131,31 @@ class UpEnumerator_lexicalExplicitTokenListMap final {
   public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
   public: class GGS_LocatedString current_mTerminal (LOCATION_ARGS) const ;
   public: class GGS_Bool current_atomicSelection (LOCATION_ARGS) const ;
-  public: class GGS_lexicalExplicitTokenListMap_2D_element current (LOCATION_ARGS) const ;
+  public: class GGS_LexicalExplicitTokenListMap_2D_ELEMENT current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_lexicalExplicitTokenListMap_2D_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_LexicalExplicitTokenListMap_2D_ELEMENT>> mInfoArray ;
   private: int32_t mIndex ;
 
-  private: UpEnumerator_lexicalExplicitTokenListMap (const UpEnumerator_lexicalExplicitTokenListMap &) = delete ;
-  private: UpEnumerator_lexicalExplicitTokenListMap & operator = (const UpEnumerator_lexicalExplicitTokenListMap &) = delete ;
+  private: UpEnumerator_LexicalExplicitTokenListMap (const UpEnumerator_LexicalExplicitTokenListMap &) = delete ;
+  private: UpEnumerator_LexicalExplicitTokenListMap & operator = (const UpEnumerator_LexicalExplicitTokenListMap &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lexicalExplicitTokenListMap final {
+class GGS_LexicalExplicitTokenListMap final {
 
 //--- Private property
-  private: OptionalSharedRef <GenericMapRoot <GGS_lexicalExplicitTokenListMap_2D_element>> mSharedRoot ;
+  private: OptionalSharedRef <GenericMapRoot <GGS_LexicalExplicitTokenListMap_2D_ELEMENT>> mSharedRoot ;
 
 //--- Default constructor
-  public: GGS_lexicalExplicitTokenListMap (void) ;
+  public: GGS_LexicalExplicitTokenListMap (void) ;
 
 //--- Destructor
-  public: ~ GGS_lexicalExplicitTokenListMap (void) ;
+  public: ~ GGS_LexicalExplicitTokenListMap (void) ;
 
 //--- Handle copy
-  public: GGS_lexicalExplicitTokenListMap (const GGS_lexicalExplicitTokenListMap & inSource) ;
-  public: GGS_lexicalExplicitTokenListMap & operator = (const GGS_lexicalExplicitTokenListMap & inSource) ;
+  public: GGS_LexicalExplicitTokenListMap (const GGS_LexicalExplicitTokenListMap & inSource) ;
+  public: GGS_LexicalExplicitTokenListMap & operator = (const GGS_LexicalExplicitTokenListMap & inSource) ;
 
 //--- Build
   protected: void build (LOCATION_ARGS) ;
@@ -5169,20 +5169,20 @@ class GGS_lexicalExplicitTokenListMap final {
 
 
 //--- performInsert
-  protected: void performInsert (const class GGS_lexicalExplicitTokenListMap_2D_element & inElement,
+  protected: void performInsert (const class GGS_LexicalExplicitTokenListMap_2D_ELEMENT & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
 //--- infoForKey
-  protected: const SharedGenericPtrWithValueSemantics <GGS_lexicalExplicitTokenListMap_2D_element> infoForKey (const String & inKey) const ;
+  protected: const SharedGenericPtrWithValueSemantics <GGS_LexicalExplicitTokenListMap_2D_ELEMENT> infoForKey (const String & inKey) const ;
 
 //--- Count
   public: int32_t count (void) const ;
 
 //--- sortedInfoArray
-  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_lexicalExplicitTokenListMap_2D_element>> sortedInfoArray (void) const ;
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_LexicalExplicitTokenListMap_2D_ELEMENT>> sortedInfoArray (void) const ;
 
 //--- findNearestKey
   protected: void findNearestKey (const String & inKey,
@@ -5191,7 +5191,7 @@ class GGS_lexicalExplicitTokenListMap final {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_lexicalExplicitTokenListMap init (LOCATION_ARGS) ;
+  public: static GGS_LexicalExplicitTokenListMap init (LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
   public: GGS_String getter_description (LOCATION_ARGS) const ;
@@ -5241,7 +5241,7 @@ class GGS_lexicalExplicitTokenListMap final {
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_lexicalExplicitTokenListMap_2D_element_3F_ readSubscript__3F_ (const class GGS_String & in0,
+  public: class GGS_LexicalExplicitTokenListMap_2D_ELEMENT_3F_ readSubscript__3F_ (const class GGS_String & in0,
                                                                                    Compiler * inCompiler
                                                                                    COMMA_LOCATION_ARGS) const ;
 
@@ -5249,16 +5249,16 @@ class GGS_lexicalExplicitTokenListMap final {
 
 //--------------------------------- Write subcripts
 //--------------------------------- Friend
-  friend class UpEnumerator_lexicalExplicitTokenListMap ;
-  friend class DownEnumerator_lexicalExplicitTokenListMap ;
+  friend class UpEnumerator_LexicalExplicitTokenListMap ;
+  friend class DownEnumerator_LexicalExplicitTokenListMap ;
 
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @lexicalExplicitTokenListMap-element struct
+// Phase 1: @LexicalExplicitTokenListMap-ELEMENT struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lexicalExplicitTokenListMap_2D_element final {
+class GGS_LexicalExplicitTokenListMap_2D_ELEMENT final {
 //--------------------------------- Properties
   public: GGS_LocatedString mProperty_lkey ;
   public: inline GGS_LocatedString readProperty_lkey (void) const {
@@ -5280,7 +5280,7 @@ class GGS_lexicalExplicitTokenListMap_2D_element final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_lexicalExplicitTokenListMap_2D_element (void) ;
+  public: GGS_LexicalExplicitTokenListMap_2D_ELEMENT (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setLkey (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -5299,20 +5299,20 @@ class GGS_lexicalExplicitTokenListMap_2D_element final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_lexicalExplicitTokenListMap_2D_element (const GGS_LocatedString & in_lkey,
+  public: GGS_LexicalExplicitTokenListMap_2D_ELEMENT (const GGS_LocatedString & in_lkey,
                                                       const GGS_LocatedString & in_mTerminal,
                                                       const GGS_Bool & in_atomicSelection) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_lexicalExplicitTokenListMap_2D_element (const GGS_lexicalExplicitTokenListMap_2D_element & inSource) ;
+  public: GGS_LexicalExplicitTokenListMap_2D_ELEMENT (const GGS_LexicalExplicitTokenListMap_2D_ELEMENT & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_lexicalExplicitTokenListMap_2D_element & operator = (const GGS_lexicalExplicitTokenListMap_2D_element & inSource) ;
+  public: GGS_LexicalExplicitTokenListMap_2D_ELEMENT & operator = (const GGS_LexicalExplicitTokenListMap_2D_ELEMENT & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_lexicalExplicitTokenListMap_2D_element init_21__21__21_atomicSelection (const class GGS_LocatedString & inOperand0,
+  public: static GGS_LexicalExplicitTokenListMap_2D_ELEMENT init_21__21__21_atomicSelection (const class GGS_LocatedString & inOperand0,
                                                                                              const class GGS_LocatedString & inOperand1,
                                                                                              const class GGS_Bool & inOperand2,
                                                                                              Compiler * inCompiler
@@ -5337,27 +5337,27 @@ class GGS_lexicalExplicitTokenListMap_2D_element final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: lexicalExplicitTokenListMap-element? optional
+// Phase 1: LexicalExplicitTokenListMap-ELEMENT? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lexicalExplicitTokenListMap_2D_element_3F_ {
+class GGS_LexicalExplicitTokenListMap_2D_ELEMENT_3F_ {
 //--------------------------------- Private property
-  private: GGS_lexicalExplicitTokenListMap_2D_element mValue ;
+  private: GGS_LexicalExplicitTokenListMap_2D_ELEMENT mValue ;
   private: OptionalState mState ;
 
 //--------------------------------- Default constructor
-  public: GGS_lexicalExplicitTokenListMap_2D_element_3F_ (void) ;
+  public: GGS_LexicalExplicitTokenListMap_2D_ELEMENT_3F_ (void) ;
 
 //--------------------------------- Constructor from unwrapped type
-  public: GGS_lexicalExplicitTokenListMap_2D_element_3F_ (const GGS_lexicalExplicitTokenListMap_2D_element & inSource) ;
+  public: GGS_LexicalExplicitTokenListMap_2D_ELEMENT_3F_ (const GGS_LexicalExplicitTokenListMap_2D_ELEMENT & inSource) ;
 
 //--------------------------------- nil initializer
-  public: static GGS_lexicalExplicitTokenListMap_2D_element_3F_ init_nil (void) ;
+  public: static GGS_LexicalExplicitTokenListMap_2D_ELEMENT_3F_ init_nil (void) ;
 
   public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
 
   public: bool isValuated (void) const ;
-  public: inline GGS_lexicalExplicitTokenListMap_2D_element unwrappedValue (void) const {
+  public: inline GGS_LexicalExplicitTokenListMap_2D_ELEMENT unwrappedValue (void) const {
     return mValue ;
   }
 
@@ -5398,10 +5398,10 @@ class GGS_lexicalExplicitTokenListMap_2D_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @sortedToken struct
+// Phase 1: @SortedToken struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_sortedToken final {
+class GGS_SortedToken final {
 //--------------------------------- Properties
   public: GGS_U_33__32_ mProperty_mLength ;
   public: inline GGS_U_33__32_ readProperty_mLength (void) const {
@@ -5423,7 +5423,7 @@ class GGS_sortedToken final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_sortedToken (void) ;
+  public: GGS_SortedToken (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setMLength (const GGS_U_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -5442,20 +5442,20 @@ class GGS_sortedToken final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_sortedToken (const GGS_U_33__32_ & in_mLength,
+  public: GGS_SortedToken (const GGS_U_33__32_ & in_mLength,
                            const GGS_String & in_mName,
                            const GGS_String & in_mTerminalName) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_sortedToken (const GGS_sortedToken & inSource) ;
+  public: GGS_SortedToken (const GGS_SortedToken & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_sortedToken & operator = (const GGS_sortedToken & inSource) ;
+  public: GGS_SortedToken & operator = (const GGS_SortedToken & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_sortedToken init_21__21__21_ (const class GGS_U_33__32_ & inOperand0,
+  public: static GGS_SortedToken init_21__21__21_ (const class GGS_U_33__32_ & inOperand0,
                                                    const class GGS_String & inOperand1,
                                                    const class GGS_String & inOperand2,
                                                    Compiler * inCompiler
@@ -5480,16 +5480,16 @@ class GGS_sortedToken final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: sortedTokenArray array
+// Phase 1: SortedTokenArray array
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator_sortedTokenArray final {
+class DownEnumerator_SortedTokenArray final {
 //--- Constructor
-  public: DownEnumerator_sortedTokenArray (const class GGS_sortedTokenArray & inOperand) ;
+  public: DownEnumerator_SortedTokenArray (const class GGS_SortedTokenArray & inOperand) ;
 
 //--- No copy
-  private: DownEnumerator_sortedTokenArray (const DownEnumerator_sortedTokenArray &) = delete ;
-  private: DownEnumerator_sortedTokenArray & operator = (const DownEnumerator_sortedTokenArray &) = delete ;
+  private: DownEnumerator_SortedTokenArray (const DownEnumerator_SortedTokenArray &) = delete ;
+  private: DownEnumerator_SortedTokenArray & operator = (const DownEnumerator_SortedTokenArray &) = delete ;
 
 //---
   public: inline bool hasCurrentObject (void) const { return mCurrent >= 0 ; }
@@ -5499,22 +5499,22 @@ class DownEnumerator_sortedTokenArray final {
   public: inline int32_t index (void) { return mCurrent ; }
 
 //--- Current element access
-  public: class GGS_sortedToken current (LOCATION_ARGS) const ;
+  public: class GGS_SortedToken current (LOCATION_ARGS) const ;
 
 //---- Properties
-  private: const GenericArray <GGS_sortedToken> mSharedArray ;
+  private: const GenericArray <GGS_SortedToken> mSharedArray ;
   private: int32_t mCurrent ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class UpEnumerator_sortedTokenArray final {
+class UpEnumerator_SortedTokenArray final {
 //--- Constructor
-  public: UpEnumerator_sortedTokenArray (const class GGS_sortedTokenArray & inOperand) ;
+  public: UpEnumerator_SortedTokenArray (const class GGS_SortedTokenArray & inOperand) ;
 
 //--- No copy
-  private: UpEnumerator_sortedTokenArray (const UpEnumerator_sortedTokenArray &) = delete ;
-  private: UpEnumerator_sortedTokenArray & operator = (const UpEnumerator_sortedTokenArray &) = delete ;
+  private: UpEnumerator_SortedTokenArray (const UpEnumerator_SortedTokenArray &) = delete ;
+  private: UpEnumerator_SortedTokenArray & operator = (const UpEnumerator_SortedTokenArray &) = delete ;
 
 //---
   public: inline bool hasCurrentObject (void) const { return mCurrent < mSharedArray.count () ; }
@@ -5527,30 +5527,30 @@ class UpEnumerator_sortedTokenArray final {
   public: inline int32_t index (void) { return mCurrent ; }
 
 //--- Current element access
-  public: class GGS_sortedToken current (LOCATION_ARGS) const ;
+  public: class GGS_SortedToken current (LOCATION_ARGS) const ;
 
 //---- Properties
-  private: const GenericArray <GGS_sortedToken> mSharedArray ;
+  private: const GenericArray <GGS_SortedToken> mSharedArray ;
   private: int32_t mCurrent ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_sortedTokenArray final {
+class GGS_SortedTokenArray final {
 //--------------------------------- Private property
-  private: GenericArray <GGS_sortedToken> mSharedArray ;
+  private: GenericArray <GGS_SortedToken> mSharedArray ;
   private: bool mIsValid ;
 
 //--------------------------------- Default constructor
-  public: GGS_sortedTokenArray (void) ;
+  public: GGS_SortedTokenArray (void) ;
 
 //--------------------------------- Handle copy
-  public: GGS_sortedTokenArray (const GGS_sortedTokenArray & inSource) ;
-  public: GGS_sortedTokenArray & operator = (const GGS_sortedTokenArray & inSource) ;
+  public: GGS_SortedTokenArray (const GGS_SortedTokenArray & inSource) ;
+  public: GGS_SortedTokenArray & operator = (const GGS_SortedTokenArray & inSource) ;
 
 //--------------------------------- Friends
- friend class UpEnumerator_sortedTokenArray ;
- friend class DownEnumerator_sortedTokenArray ;
+ friend class UpEnumerator_SortedTokenArray ;
+ friend class DownEnumerator_SortedTokenArray ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -5564,18 +5564,18 @@ class GGS_sortedTokenArray final {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_sortedTokenArray init (LOCATION_ARGS) ;
+  public: static GGS_SortedTokenArray init (LOCATION_ARGS) ;
 
 //--------------------------------- += operator
-  public: void plusAssignOperation (const GGS_sortedTokenArray inOperand,
+  public: void plusAssignOperation (const GGS_SortedTokenArray inOperand,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- ++= operator
-  public: void plusPlusAssignOperation (const GGS_sortedToken & inOperand
+  public: void plusPlusAssignOperation (const GGS_SortedToken & inOperand
                                         COMMA_LOCATION_ARGS) ;
 //--------------------------------- + operator
-  public: GGS_sortedTokenArray add_operation (const GGS_sortedTokenArray & inOperand,
+  public: GGS_SortedTokenArray add_operation (const GGS_SortedTokenArray & inOperand,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) const ;
 
@@ -5584,11 +5584,11 @@ class GGS_sortedTokenArray final {
 
 
 //--------------------------------- Setters
-  public: void setter_append (class GGS_sortedToken constinArgument0,
+  public: void setter_append (class GGS_SortedToken constinArgument0,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
-  public: void setter_remove (class GGS_sortedToken & outArgument0,
+  public: void setter_remove (class GGS_SortedToken & outArgument0,
                               class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
@@ -5596,11 +5596,11 @@ class GGS_sortedTokenArray final {
   public: void setter_removeAll (Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
-  public: void setter_removeFirst (class GGS_sortedToken & outArgument0,
+  public: void setter_removeFirst (class GGS_SortedToken & outArgument0,
                                    Compiler * inCompiler
                                    COMMA_LOCATION_ARGS) ;
 
-  public: void setter_removeLast (class GGS_sortedToken & outArgument0,
+  public: void setter_removeLast (class GGS_SortedToken & outArgument0,
                                   Compiler * inCompiler
                                   COMMA_LOCATION_ARGS) ;
 
@@ -5611,24 +5611,24 @@ class GGS_sortedTokenArray final {
 //--------------------------------- Getters
   public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
-  public: class GGS_sortedToken getter_first (Compiler * inCompiler
+  public: class GGS_SortedToken getter_first (Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_sortedToken getter_last (Compiler * inCompiler
+  public: class GGS_SortedToken getter_last (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_sortedTokenArray getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS_SortedTokenArray getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_sortedTokenArray getter_sublist (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS_SortedTokenArray getter_sublist (const class GGS_U_33__32_ & constinOperand0,
                                                      const class GGS_U_33__32_ & constinOperand1,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_sortedToken readSubscript__3F_ (const class GGS_U_33__32_ & in0,
+  public: class GGS_SortedToken readSubscript__3F_ (const class GGS_U_33__32_ & in0,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const ;
 
@@ -5639,18 +5639,18 @@ class GGS_sortedTokenArray final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @lexicalExplicitTokenListMapMap map
+// Phase 1: @LexicalExplicitTokenListMapMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
 
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator_lexicalExplicitTokenListMapMap final {
+class DownEnumerator_LexicalExplicitTokenListMapMap final {
 
-  public: DownEnumerator_lexicalExplicitTokenListMapMap (const class GGS_lexicalExplicitTokenListMapMap & inMap) ;
+  public: DownEnumerator_LexicalExplicitTokenListMapMap (const class GGS_LexicalExplicitTokenListMapMap & inMap) ;
 
-  public: ~ DownEnumerator_lexicalExplicitTokenListMapMap (void) = default ;
+  public: ~ DownEnumerator_LexicalExplicitTokenListMapMap (void) = default ;
 
   public: inline bool hasCurrentObject (void) const { return mIndex >= 0 ; }
 
@@ -5658,27 +5658,27 @@ class DownEnumerator_lexicalExplicitTokenListMapMap final {
 
   public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
 
-  public: class GGS_lexicalExplicitTokenListMap current_mExplicitTokenListMap (LOCATION_ARGS) const ;
+  public: class GGS_LexicalExplicitTokenListMap current_mExplicitTokenListMap (LOCATION_ARGS) const ;
 
-  public: class GGS_sortedTokenArray current_mTokenSortedList (LOCATION_ARGS) const ;
+  public: class GGS_SortedTokenArray current_mTokenSortedList (LOCATION_ARGS) const ;
 
   public: class GGS_Bool current_mShouldBeGenerated (LOCATION_ARGS) const ;
 
-  public: class GGS_lexicalExplicitTokenListMapMap_2D_element current (LOCATION_ARGS) const ;
+  public: class GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_lexicalExplicitTokenListMapMap_2D_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT>> mInfoArray ;
   private: int32_t mIndex ;
 
-  private: DownEnumerator_lexicalExplicitTokenListMapMap (const DownEnumerator_lexicalExplicitTokenListMapMap &) = delete ;
-  private: DownEnumerator_lexicalExplicitTokenListMapMap & operator = (const DownEnumerator_lexicalExplicitTokenListMapMap &) = delete ;
+  private: DownEnumerator_LexicalExplicitTokenListMapMap (const DownEnumerator_LexicalExplicitTokenListMapMap &) = delete ;
+  private: DownEnumerator_LexicalExplicitTokenListMapMap & operator = (const DownEnumerator_LexicalExplicitTokenListMapMap &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class UpEnumerator_lexicalExplicitTokenListMapMap final {
-  public: UpEnumerator_lexicalExplicitTokenListMapMap (const class GGS_lexicalExplicitTokenListMapMap & inMap)  ;
+class UpEnumerator_LexicalExplicitTokenListMapMap final {
+  public: UpEnumerator_LexicalExplicitTokenListMapMap (const class GGS_LexicalExplicitTokenListMapMap & inMap)  ;
 
-  public: ~ UpEnumerator_lexicalExplicitTokenListMapMap (void) = default ;
+  public: ~ UpEnumerator_LexicalExplicitTokenListMapMap (void) = default ;
 
   public: inline bool hasCurrentObject (void) const { return mIndex < mInfoArray.count () ; }
 
@@ -5687,34 +5687,34 @@ class UpEnumerator_lexicalExplicitTokenListMapMap final {
   public: inline void rewind (void) { mIndex = 0 ; }
 
   public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
-  public: class GGS_lexicalExplicitTokenListMap current_mExplicitTokenListMap (LOCATION_ARGS) const ;
-  public: class GGS_sortedTokenArray current_mTokenSortedList (LOCATION_ARGS) const ;
+  public: class GGS_LexicalExplicitTokenListMap current_mExplicitTokenListMap (LOCATION_ARGS) const ;
+  public: class GGS_SortedTokenArray current_mTokenSortedList (LOCATION_ARGS) const ;
   public: class GGS_Bool current_mShouldBeGenerated (LOCATION_ARGS) const ;
-  public: class GGS_lexicalExplicitTokenListMapMap_2D_element current (LOCATION_ARGS) const ;
+  public: class GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_lexicalExplicitTokenListMapMap_2D_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT>> mInfoArray ;
   private: int32_t mIndex ;
 
-  private: UpEnumerator_lexicalExplicitTokenListMapMap (const UpEnumerator_lexicalExplicitTokenListMapMap &) = delete ;
-  private: UpEnumerator_lexicalExplicitTokenListMapMap & operator = (const UpEnumerator_lexicalExplicitTokenListMapMap &) = delete ;
+  private: UpEnumerator_LexicalExplicitTokenListMapMap (const UpEnumerator_LexicalExplicitTokenListMapMap &) = delete ;
+  private: UpEnumerator_LexicalExplicitTokenListMapMap & operator = (const UpEnumerator_LexicalExplicitTokenListMapMap &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lexicalExplicitTokenListMapMap final {
+class GGS_LexicalExplicitTokenListMapMap final {
 
 //--- Private property
-  private: OptionalSharedRef <GenericMapRoot <GGS_lexicalExplicitTokenListMapMap_2D_element>> mSharedRoot ;
+  private: OptionalSharedRef <GenericMapRoot <GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT>> mSharedRoot ;
 
 //--- Default constructor
-  public: GGS_lexicalExplicitTokenListMapMap (void) ;
+  public: GGS_LexicalExplicitTokenListMapMap (void) ;
 
 //--- Destructor
-  public: ~ GGS_lexicalExplicitTokenListMapMap (void) ;
+  public: ~ GGS_LexicalExplicitTokenListMapMap (void) ;
 
 //--- Handle copy
-  public: GGS_lexicalExplicitTokenListMapMap (const GGS_lexicalExplicitTokenListMapMap & inSource) ;
-  public: GGS_lexicalExplicitTokenListMapMap & operator = (const GGS_lexicalExplicitTokenListMapMap & inSource) ;
+  public: GGS_LexicalExplicitTokenListMapMap (const GGS_LexicalExplicitTokenListMapMap & inSource) ;
+  public: GGS_LexicalExplicitTokenListMapMap & operator = (const GGS_LexicalExplicitTokenListMapMap & inSource) ;
 
 //--- Build
   protected: void build (LOCATION_ARGS) ;
@@ -5728,20 +5728,20 @@ class GGS_lexicalExplicitTokenListMapMap final {
 
 
 //--- performInsert
-  protected: void performInsert (const class GGS_lexicalExplicitTokenListMapMap_2D_element & inElement,
+  protected: void performInsert (const class GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
 //--- infoForKey
-  protected: const SharedGenericPtrWithValueSemantics <GGS_lexicalExplicitTokenListMapMap_2D_element> infoForKey (const String & inKey) const ;
+  protected: const SharedGenericPtrWithValueSemantics <GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT> infoForKey (const String & inKey) const ;
 
 //--- Count
   public: int32_t count (void) const ;
 
 //--- sortedInfoArray
-  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_lexicalExplicitTokenListMapMap_2D_element>> sortedInfoArray (void) const ;
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT>> sortedInfoArray (void) const ;
 
 //--- findNearestKey
   protected: void findNearestKey (const String & inKey,
@@ -5750,7 +5750,7 @@ class GGS_lexicalExplicitTokenListMapMap final {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_lexicalExplicitTokenListMapMap init (LOCATION_ARGS) ;
+  public: static GGS_LexicalExplicitTokenListMapMap init (LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
   public: GGS_String getter_description (LOCATION_ARGS) const ;
@@ -5758,13 +5758,13 @@ class GGS_lexicalExplicitTokenListMapMap final {
 
 //--------------------------------- Setters
   public: void setter_insertKey (class GGS_LocatedString constinArgument0,
-                                 class GGS_lexicalExplicitTokenListMap constinArgument1,
-                                 class GGS_sortedTokenArray constinArgument2,
+                                 class GGS_LexicalExplicitTokenListMap constinArgument1,
+                                 class GGS_SortedTokenArray constinArgument2,
                                  class GGS_Bool constinArgument3,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMExplicitTokenListMapForKey (class GGS_lexicalExplicitTokenListMap constinArgument0,
+  public: void setter_setMExplicitTokenListMapForKey (class GGS_LexicalExplicitTokenListMap constinArgument0,
                                                       class GGS_String constinArgument1,
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) ;
@@ -5774,7 +5774,7 @@ class GGS_lexicalExplicitTokenListMapMap final {
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMTokenSortedListForKey (class GGS_sortedTokenArray constinArgument0,
+  public: void setter_setMTokenSortedListForKey (class GGS_SortedTokenArray constinArgument0,
                                                  class GGS_String constinArgument1,
                                                  Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) ;
@@ -5782,8 +5782,8 @@ class GGS_lexicalExplicitTokenListMapMap final {
 
 //--------------------------------- Instance Methods
   public: void method_searchKey (class GGS_LocatedString constinArgument0,
-                                 class GGS_lexicalExplicitTokenListMap & outArgument1,
-                                 class GGS_sortedTokenArray & outArgument2,
+                                 class GGS_LexicalExplicitTokenListMap & outArgument1,
+                                 class GGS_SortedTokenArray & outArgument2,
                                  class GGS_Bool & outArgument3,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) const ;
@@ -5807,7 +5807,7 @@ class GGS_lexicalExplicitTokenListMapMap final {
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_lexicalExplicitTokenListMapMap_2D_element_3F_ readSubscript__3F_ (const class GGS_String & in0,
+  public: class GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT_3F_ readSubscript__3F_ (const class GGS_String & in0,
                                                                                       Compiler * inCompiler
                                                                                       COMMA_LOCATION_ARGS) const ;
 
@@ -5815,29 +5815,29 @@ class GGS_lexicalExplicitTokenListMapMap final {
 
 //--------------------------------- Write subcripts
 //--------------------------------- Friend
-  friend class UpEnumerator_lexicalExplicitTokenListMapMap ;
-  friend class DownEnumerator_lexicalExplicitTokenListMapMap ;
+  friend class UpEnumerator_LexicalExplicitTokenListMapMap ;
+  friend class DownEnumerator_LexicalExplicitTokenListMapMap ;
 
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @lexicalExplicitTokenListMapMap-element struct
+// Phase 1: @LexicalExplicitTokenListMapMap-ELEMENT struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lexicalExplicitTokenListMapMap_2D_element final {
+class GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT final {
 //--------------------------------- Properties
   public: GGS_LocatedString mProperty_lkey ;
   public: inline GGS_LocatedString readProperty_lkey (void) const {
     return mProperty_lkey ;
   }
 
-  public: GGS_lexicalExplicitTokenListMap mProperty_mExplicitTokenListMap ;
-  public: inline GGS_lexicalExplicitTokenListMap readProperty_mExplicitTokenListMap (void) const {
+  public: GGS_LexicalExplicitTokenListMap mProperty_mExplicitTokenListMap ;
+  public: inline GGS_LexicalExplicitTokenListMap readProperty_mExplicitTokenListMap (void) const {
     return mProperty_mExplicitTokenListMap ;
   }
 
-  public: GGS_sortedTokenArray mProperty_mTokenSortedList ;
-  public: inline GGS_sortedTokenArray readProperty_mTokenSortedList (void) const {
+  public: GGS_SortedTokenArray mProperty_mTokenSortedList ;
+  public: inline GGS_SortedTokenArray readProperty_mTokenSortedList (void) const {
     return mProperty_mTokenSortedList ;
   }
 
@@ -5851,18 +5851,18 @@ class GGS_lexicalExplicitTokenListMapMap_2D_element final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_lexicalExplicitTokenListMapMap_2D_element (void) ;
+  public: GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setLkey (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_lkey = inValue ;
   }
 
-  public: inline void setter_setMExplicitTokenListMap (const GGS_lexicalExplicitTokenListMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMExplicitTokenListMap (const GGS_LexicalExplicitTokenListMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mExplicitTokenListMap = inValue ;
   }
 
-  public: inline void setter_setMTokenSortedList (const GGS_sortedTokenArray & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMTokenSortedList (const GGS_SortedTokenArray & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mTokenSortedList = inValue ;
   }
 
@@ -5874,23 +5874,23 @@ class GGS_lexicalExplicitTokenListMapMap_2D_element final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_lexicalExplicitTokenListMapMap_2D_element (const GGS_LocatedString & in_lkey,
-                                                         const GGS_lexicalExplicitTokenListMap & in_mExplicitTokenListMap,
-                                                         const GGS_sortedTokenArray & in_mTokenSortedList,
+  public: GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT (const GGS_LocatedString & in_lkey,
+                                                         const GGS_LexicalExplicitTokenListMap & in_mExplicitTokenListMap,
+                                                         const GGS_SortedTokenArray & in_mTokenSortedList,
                                                          const GGS_Bool & in_mShouldBeGenerated) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_lexicalExplicitTokenListMapMap_2D_element (const GGS_lexicalExplicitTokenListMapMap_2D_element & inSource) ;
+  public: GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT (const GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_lexicalExplicitTokenListMapMap_2D_element & operator = (const GGS_lexicalExplicitTokenListMapMap_2D_element & inSource) ;
+  public: GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT & operator = (const GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_lexicalExplicitTokenListMapMap_2D_element init_21__21__21__21_ (const class GGS_LocatedString & inOperand0,
-                                                                                     const class GGS_lexicalExplicitTokenListMap & inOperand1,
-                                                                                     const class GGS_sortedTokenArray & inOperand2,
+  public: static GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT init_21__21__21__21_ (const class GGS_LocatedString & inOperand0,
+                                                                                     const class GGS_LexicalExplicitTokenListMap & inOperand1,
+                                                                                     const class GGS_SortedTokenArray & inOperand2,
                                                                                      const class GGS_Bool & inOperand3,
                                                                                      Compiler * inCompiler
                                                                                      COMMA_LOCATION_ARGS) ;
@@ -5914,27 +5914,27 @@ class GGS_lexicalExplicitTokenListMapMap_2D_element final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: lexicalExplicitTokenListMapMap-element? optional
+// Phase 1: LexicalExplicitTokenListMapMap-ELEMENT? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lexicalExplicitTokenListMapMap_2D_element_3F_ {
+class GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT_3F_ {
 //--------------------------------- Private property
-  private: GGS_lexicalExplicitTokenListMapMap_2D_element mValue ;
+  private: GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT mValue ;
   private: OptionalState mState ;
 
 //--------------------------------- Default constructor
-  public: GGS_lexicalExplicitTokenListMapMap_2D_element_3F_ (void) ;
+  public: GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT_3F_ (void) ;
 
 //--------------------------------- Constructor from unwrapped type
-  public: GGS_lexicalExplicitTokenListMapMap_2D_element_3F_ (const GGS_lexicalExplicitTokenListMapMap_2D_element & inSource) ;
+  public: GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT_3F_ (const GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT & inSource) ;
 
 //--------------------------------- nil initializer
-  public: static GGS_lexicalExplicitTokenListMapMap_2D_element_3F_ init_nil (void) ;
+  public: static GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT_3F_ init_nil (void) ;
 
   public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
 
   public: bool isValuated (void) const ;
-  public: inline GGS_lexicalExplicitTokenListMapMap_2D_element unwrappedValue (void) const {
+  public: inline GGS_LexicalExplicitTokenListMapMap_2D_ELEMENT unwrappedValue (void) const {
     return mValue ;
   }
 
@@ -5975,18 +5975,18 @@ class GGS_lexicalExplicitTokenListMapMap_2D_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @lexicalMessageMap map
+// Phase 1: @LexicalMessageMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
 
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator_lexicalMessageMap final {
+class DownEnumerator_LexicalMessageMap final {
 
-  public: DownEnumerator_lexicalMessageMap (const class GGS_lexicalMessageMap & inMap) ;
+  public: DownEnumerator_LexicalMessageMap (const class GGS_LexicalMessageMap & inMap) ;
 
-  public: ~ DownEnumerator_lexicalMessageMap (void) = default ;
+  public: ~ DownEnumerator_LexicalMessageMap (void) = default ;
 
   public: inline bool hasCurrentObject (void) const { return mIndex >= 0 ; }
 
@@ -5998,21 +5998,21 @@ class DownEnumerator_lexicalMessageMap final {
 
   public: class GGS_Bool current_mMessageIsUsed (LOCATION_ARGS) const ;
 
-  public: class GGS_lexicalMessageMap_2D_element current (LOCATION_ARGS) const ;
+  public: class GGS_LexicalMessageMap_2D_ELEMENT current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_lexicalMessageMap_2D_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_LexicalMessageMap_2D_ELEMENT>> mInfoArray ;
   private: int32_t mIndex ;
 
-  private: DownEnumerator_lexicalMessageMap (const DownEnumerator_lexicalMessageMap &) = delete ;
-  private: DownEnumerator_lexicalMessageMap & operator = (const DownEnumerator_lexicalMessageMap &) = delete ;
+  private: DownEnumerator_LexicalMessageMap (const DownEnumerator_LexicalMessageMap &) = delete ;
+  private: DownEnumerator_LexicalMessageMap & operator = (const DownEnumerator_LexicalMessageMap &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class UpEnumerator_lexicalMessageMap final {
-  public: UpEnumerator_lexicalMessageMap (const class GGS_lexicalMessageMap & inMap)  ;
+class UpEnumerator_LexicalMessageMap final {
+  public: UpEnumerator_LexicalMessageMap (const class GGS_LexicalMessageMap & inMap)  ;
 
-  public: ~ UpEnumerator_lexicalMessageMap (void) = default ;
+  public: ~ UpEnumerator_LexicalMessageMap (void) = default ;
 
   public: inline bool hasCurrentObject (void) const { return mIndex < mInfoArray.count () ; }
 
@@ -6023,31 +6023,31 @@ class UpEnumerator_lexicalMessageMap final {
   public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
   public: class GGS_LocatedString current_mLexicalMessage (LOCATION_ARGS) const ;
   public: class GGS_Bool current_mMessageIsUsed (LOCATION_ARGS) const ;
-  public: class GGS_lexicalMessageMap_2D_element current (LOCATION_ARGS) const ;
+  public: class GGS_LexicalMessageMap_2D_ELEMENT current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_lexicalMessageMap_2D_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_LexicalMessageMap_2D_ELEMENT>> mInfoArray ;
   private: int32_t mIndex ;
 
-  private: UpEnumerator_lexicalMessageMap (const UpEnumerator_lexicalMessageMap &) = delete ;
-  private: UpEnumerator_lexicalMessageMap & operator = (const UpEnumerator_lexicalMessageMap &) = delete ;
+  private: UpEnumerator_LexicalMessageMap (const UpEnumerator_LexicalMessageMap &) = delete ;
+  private: UpEnumerator_LexicalMessageMap & operator = (const UpEnumerator_LexicalMessageMap &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lexicalMessageMap final {
+class GGS_LexicalMessageMap final {
 
 //--- Private property
-  private: OptionalSharedRef <GenericMapRoot <GGS_lexicalMessageMap_2D_element>> mSharedRoot ;
+  private: OptionalSharedRef <GenericMapRoot <GGS_LexicalMessageMap_2D_ELEMENT>> mSharedRoot ;
 
 //--- Default constructor
-  public: GGS_lexicalMessageMap (void) ;
+  public: GGS_LexicalMessageMap (void) ;
 
 //--- Destructor
-  public: ~ GGS_lexicalMessageMap (void) ;
+  public: ~ GGS_LexicalMessageMap (void) ;
 
 //--- Handle copy
-  public: GGS_lexicalMessageMap (const GGS_lexicalMessageMap & inSource) ;
-  public: GGS_lexicalMessageMap & operator = (const GGS_lexicalMessageMap & inSource) ;
+  public: GGS_LexicalMessageMap (const GGS_LexicalMessageMap & inSource) ;
+  public: GGS_LexicalMessageMap & operator = (const GGS_LexicalMessageMap & inSource) ;
 
 //--- Build
   protected: void build (LOCATION_ARGS) ;
@@ -6061,20 +6061,20 @@ class GGS_lexicalMessageMap final {
 
 
 //--- performInsert
-  protected: void performInsert (const class GGS_lexicalMessageMap_2D_element & inElement,
+  protected: void performInsert (const class GGS_LexicalMessageMap_2D_ELEMENT & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
 //--- infoForKey
-  protected: const SharedGenericPtrWithValueSemantics <GGS_lexicalMessageMap_2D_element> infoForKey (const String & inKey) const ;
+  protected: const SharedGenericPtrWithValueSemantics <GGS_LexicalMessageMap_2D_ELEMENT> infoForKey (const String & inKey) const ;
 
 //--- Count
   public: int32_t count (void) const ;
 
 //--- sortedInfoArray
-  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_lexicalMessageMap_2D_element>> sortedInfoArray (void) const ;
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_LexicalMessageMap_2D_ELEMENT>> sortedInfoArray (void) const ;
 
 //--- findNearestKey
   protected: void findNearestKey (const String & inKey,
@@ -6083,7 +6083,7 @@ class GGS_lexicalMessageMap final {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_lexicalMessageMap init (LOCATION_ARGS) ;
+  public: static GGS_LexicalMessageMap init (LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
   public: GGS_String getter_description (LOCATION_ARGS) const ;
@@ -6096,7 +6096,7 @@ class GGS_lexicalMessageMap final {
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
-  public: void setter_replaceKey (class GGS_lexicalMessageMap_2D_element constinArgument0,
+  public: void setter_replaceKey (class GGS_LexicalMessageMap_2D_ELEMENT constinArgument0,
                                   Compiler * inCompiler
                                   COMMA_LOCATION_ARGS) ;
 
@@ -6137,11 +6137,11 @@ class GGS_lexicalMessageMap final {
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_lexicalMessageMap_2D_element_3F_ readSubscript__3F_ (const class GGS_String & in0,
+  public: class GGS_LexicalMessageMap_2D_ELEMENT_3F_ readSubscript__3F_ (const class GGS_String & in0,
                                                                          Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_lexicalMessageMap_2D_element readSubscript__3F_searchKey (const class GGS_LocatedString & in0,
+  public: class GGS_LexicalMessageMap_2D_ELEMENT readSubscript__3F_searchKey (const class GGS_LocatedString & in0,
                                                                               Compiler * inCompiler
                                                                               COMMA_LOCATION_ARGS) const ;
 
@@ -6149,16 +6149,16 @@ class GGS_lexicalMessageMap final {
 
 //--------------------------------- Write subcripts
 //--------------------------------- Friend
-  friend class UpEnumerator_lexicalMessageMap ;
-  friend class DownEnumerator_lexicalMessageMap ;
+  friend class UpEnumerator_LexicalMessageMap ;
+  friend class DownEnumerator_LexicalMessageMap ;
 
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @lexicalMessageMap-element struct
+// Phase 1: @LexicalMessageMap-ELEMENT struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lexicalMessageMap_2D_element final {
+class GGS_LexicalMessageMap_2D_ELEMENT final {
 //--------------------------------- Properties
   public: GGS_LocatedString mProperty_lkey ;
   public: inline GGS_LocatedString readProperty_lkey (void) const {
@@ -6180,7 +6180,7 @@ class GGS_lexicalMessageMap_2D_element final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_lexicalMessageMap_2D_element (void) ;
+  public: GGS_LexicalMessageMap_2D_ELEMENT (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setLkey (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -6199,20 +6199,20 @@ class GGS_lexicalMessageMap_2D_element final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_lexicalMessageMap_2D_element (const GGS_LocatedString & in_lkey,
+  public: GGS_LexicalMessageMap_2D_ELEMENT (const GGS_LocatedString & in_lkey,
                                             const GGS_LocatedString & in_mLexicalMessage,
                                             const GGS_Bool & in_mMessageIsUsed) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_lexicalMessageMap_2D_element (const GGS_lexicalMessageMap_2D_element & inSource) ;
+  public: GGS_LexicalMessageMap_2D_ELEMENT (const GGS_LexicalMessageMap_2D_ELEMENT & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_lexicalMessageMap_2D_element & operator = (const GGS_lexicalMessageMap_2D_element & inSource) ;
+  public: GGS_LexicalMessageMap_2D_ELEMENT & operator = (const GGS_LexicalMessageMap_2D_ELEMENT & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_lexicalMessageMap_2D_element init_21__21__21_ (const class GGS_LocatedString & inOperand0,
+  public: static GGS_LexicalMessageMap_2D_ELEMENT init_21__21__21_ (const class GGS_LocatedString & inOperand0,
                                                                     const class GGS_LocatedString & inOperand1,
                                                                     const class GGS_Bool & inOperand2,
                                                                     Compiler * inCompiler
@@ -6237,27 +6237,27 @@ class GGS_lexicalMessageMap_2D_element final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: lexicalMessageMap-element? optional
+// Phase 1: LexicalMessageMap-ELEMENT? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lexicalMessageMap_2D_element_3F_ {
+class GGS_LexicalMessageMap_2D_ELEMENT_3F_ {
 //--------------------------------- Private property
-  private: GGS_lexicalMessageMap_2D_element mValue ;
+  private: GGS_LexicalMessageMap_2D_ELEMENT mValue ;
   private: OptionalState mState ;
 
 //--------------------------------- Default constructor
-  public: GGS_lexicalMessageMap_2D_element_3F_ (void) ;
+  public: GGS_LexicalMessageMap_2D_ELEMENT_3F_ (void) ;
 
 //--------------------------------- Constructor from unwrapped type
-  public: GGS_lexicalMessageMap_2D_element_3F_ (const GGS_lexicalMessageMap_2D_element & inSource) ;
+  public: GGS_LexicalMessageMap_2D_ELEMENT_3F_ (const GGS_LexicalMessageMap_2D_ELEMENT & inSource) ;
 
 //--------------------------------- nil initializer
-  public: static GGS_lexicalMessageMap_2D_element_3F_ init_nil (void) ;
+  public: static GGS_LexicalMessageMap_2D_ELEMENT_3F_ init_nil (void) ;
 
   public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
 
   public: bool isValuated (void) const ;
-  public: inline GGS_lexicalMessageMap_2D_element unwrappedValue (void) const {
+  public: inline GGS_LexicalMessageMap_2D_ELEMENT unwrappedValue (void) const {
     return mValue ;
   }
 
@@ -6298,12 +6298,12 @@ class GGS_lexicalMessageMap_2D_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum @lexicalArgumentModeAST (no associated value)
+//   enum @LexicalArgumentModeAST (no associated value)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lexicalArgumentModeAST final {
+class GGS_LexicalArgumentModeAST final {
 //--------------------------------- Default constructor
-  public: GGS_lexicalArgumentModeAST (void) ;
+  public: GGS_LexicalArgumentModeAST (void) ;
 
 //--------------------------------- Enumeration
   public: enum class Enumeration : uint32_t {
@@ -6335,15 +6335,15 @@ class GGS_lexicalArgumentModeAST final {
 
 //--------------------------------- Initializers
 //--------------------------------- GALGAS class functions
-  public: static class GGS_lexicalArgumentModeAST class_func_lexicalInputMode (LOCATION_ARGS) ;
+  public: static class GGS_LexicalArgumentModeAST class_func_lexicalInputMode (LOCATION_ARGS) ;
 
-  public: static class GGS_lexicalArgumentModeAST class_func_lexicalInputOutputMode (LOCATION_ARGS) ;
+  public: static class GGS_LexicalArgumentModeAST class_func_lexicalInputOutputMode (LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
   public: GGS_String getter_description (LOCATION_ARGS) const ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_lexicalArgumentModeAST & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_LexicalArgumentModeAST & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -6360,13 +6360,13 @@ class GGS_lexicalArgumentModeAST final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @lexicalFunctionFormalArgumentAST struct
+// Phase 1: @LexicalFunctionFormalArgumentAST struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lexicalFunctionFormalArgumentAST final {
+class GGS_LexicalFunctionFormalArgumentAST final {
 //--------------------------------- Properties
-  public: GGS_lexicalTypeEnum mProperty_mLexicalType ;
-  public: inline GGS_lexicalTypeEnum readProperty_mLexicalType (void) const {
+  public: GGS_LexicalTypeEnum mProperty_mLexicalType ;
+  public: inline GGS_LexicalTypeEnum readProperty_mLexicalType (void) const {
     return mProperty_mLexicalType ;
   }
 
@@ -6380,10 +6380,10 @@ class GGS_lexicalFunctionFormalArgumentAST final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_lexicalFunctionFormalArgumentAST (void) ;
+  public: GGS_LexicalFunctionFormalArgumentAST (void) ;
 
 //--------------------------------- Property setters
-  public: inline void setter_setMLexicalType (const GGS_lexicalTypeEnum & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMLexicalType (const GGS_LexicalTypeEnum & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mLexicalType = inValue ;
   }
 
@@ -6395,19 +6395,19 @@ class GGS_lexicalFunctionFormalArgumentAST final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_lexicalFunctionFormalArgumentAST (const GGS_lexicalTypeEnum & in_mLexicalType,
+  public: GGS_LexicalFunctionFormalArgumentAST (const GGS_LexicalTypeEnum & in_mLexicalType,
                                                 const GGS_String & in_mArgumentNameForComment) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_lexicalFunctionFormalArgumentAST (const GGS_lexicalFunctionFormalArgumentAST & inSource) ;
+  public: GGS_LexicalFunctionFormalArgumentAST (const GGS_LexicalFunctionFormalArgumentAST & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_lexicalFunctionFormalArgumentAST & operator = (const GGS_lexicalFunctionFormalArgumentAST & inSource) ;
+  public: GGS_LexicalFunctionFormalArgumentAST & operator = (const GGS_LexicalFunctionFormalArgumentAST & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_lexicalFunctionFormalArgumentAST init_21__21_ (const class GGS_lexicalTypeEnum & inOperand0,
+  public: static GGS_LexicalFunctionFormalArgumentAST init_21__21_ (const class GGS_LexicalTypeEnum & inOperand0,
                                                                     const class GGS_String & inOperand1,
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) ;
@@ -6431,16 +6431,16 @@ class GGS_lexicalFunctionFormalArgumentAST final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: [lexicalFunctionFormalArgumentAST] array
+// Phase 1: [LexicalFunctionFormalArgumentAST] array
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator__5B_lexicalFunctionFormalArgumentAST_5D_ final {
+class DownEnumerator__5B_LexicalFunctionFormalArgumentAST_5D_ final {
 //--- Constructor
-  public: DownEnumerator__5B_lexicalFunctionFormalArgumentAST_5D_ (const class GGS__5B_lexicalFunctionFormalArgumentAST_5D_ & inOperand) ;
+  public: DownEnumerator__5B_LexicalFunctionFormalArgumentAST_5D_ (const class GGS__5B_LexicalFunctionFormalArgumentAST_5D_ & inOperand) ;
 
 //--- No copy
-  private: DownEnumerator__5B_lexicalFunctionFormalArgumentAST_5D_ (const DownEnumerator__5B_lexicalFunctionFormalArgumentAST_5D_ &) = delete ;
-  private: DownEnumerator__5B_lexicalFunctionFormalArgumentAST_5D_ & operator = (const DownEnumerator__5B_lexicalFunctionFormalArgumentAST_5D_ &) = delete ;
+  private: DownEnumerator__5B_LexicalFunctionFormalArgumentAST_5D_ (const DownEnumerator__5B_LexicalFunctionFormalArgumentAST_5D_ &) = delete ;
+  private: DownEnumerator__5B_LexicalFunctionFormalArgumentAST_5D_ & operator = (const DownEnumerator__5B_LexicalFunctionFormalArgumentAST_5D_ &) = delete ;
 
 //---
   public: inline bool hasCurrentObject (void) const { return mCurrent >= 0 ; }
@@ -6450,22 +6450,22 @@ class DownEnumerator__5B_lexicalFunctionFormalArgumentAST_5D_ final {
   public: inline int32_t index (void) { return mCurrent ; }
 
 //--- Current element access
-  public: class GGS_lexicalFunctionFormalArgumentAST current (LOCATION_ARGS) const ;
+  public: class GGS_LexicalFunctionFormalArgumentAST current (LOCATION_ARGS) const ;
 
 //---- Properties
-  private: const GenericArray <GGS_lexicalFunctionFormalArgumentAST> mSharedArray ;
+  private: const GenericArray <GGS_LexicalFunctionFormalArgumentAST> mSharedArray ;
   private: int32_t mCurrent ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class UpEnumerator__5B_lexicalFunctionFormalArgumentAST_5D_ final {
+class UpEnumerator__5B_LexicalFunctionFormalArgumentAST_5D_ final {
 //--- Constructor
-  public: UpEnumerator__5B_lexicalFunctionFormalArgumentAST_5D_ (const class GGS__5B_lexicalFunctionFormalArgumentAST_5D_ & inOperand) ;
+  public: UpEnumerator__5B_LexicalFunctionFormalArgumentAST_5D_ (const class GGS__5B_LexicalFunctionFormalArgumentAST_5D_ & inOperand) ;
 
 //--- No copy
-  private: UpEnumerator__5B_lexicalFunctionFormalArgumentAST_5D_ (const UpEnumerator__5B_lexicalFunctionFormalArgumentAST_5D_ &) = delete ;
-  private: UpEnumerator__5B_lexicalFunctionFormalArgumentAST_5D_ & operator = (const UpEnumerator__5B_lexicalFunctionFormalArgumentAST_5D_ &) = delete ;
+  private: UpEnumerator__5B_LexicalFunctionFormalArgumentAST_5D_ (const UpEnumerator__5B_LexicalFunctionFormalArgumentAST_5D_ &) = delete ;
+  private: UpEnumerator__5B_LexicalFunctionFormalArgumentAST_5D_ & operator = (const UpEnumerator__5B_LexicalFunctionFormalArgumentAST_5D_ &) = delete ;
 
 //---
   public: inline bool hasCurrentObject (void) const { return mCurrent < mSharedArray.count () ; }
@@ -6478,30 +6478,30 @@ class UpEnumerator__5B_lexicalFunctionFormalArgumentAST_5D_ final {
   public: inline int32_t index (void) { return mCurrent ; }
 
 //--- Current element access
-  public: class GGS_lexicalFunctionFormalArgumentAST current (LOCATION_ARGS) const ;
+  public: class GGS_LexicalFunctionFormalArgumentAST current (LOCATION_ARGS) const ;
 
 //---- Properties
-  private: const GenericArray <GGS_lexicalFunctionFormalArgumentAST> mSharedArray ;
+  private: const GenericArray <GGS_LexicalFunctionFormalArgumentAST> mSharedArray ;
   private: int32_t mCurrent ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_lexicalFunctionFormalArgumentAST_5D_ final {
+class GGS__5B_LexicalFunctionFormalArgumentAST_5D_ final {
 //--------------------------------- Private property
-  private: GenericArray <GGS_lexicalFunctionFormalArgumentAST> mSharedArray ;
+  private: GenericArray <GGS_LexicalFunctionFormalArgumentAST> mSharedArray ;
   private: bool mIsValid ;
 
 //--------------------------------- Default constructor
-  public: GGS__5B_lexicalFunctionFormalArgumentAST_5D_ (void) ;
+  public: GGS__5B_LexicalFunctionFormalArgumentAST_5D_ (void) ;
 
 //--------------------------------- Handle copy
-  public: GGS__5B_lexicalFunctionFormalArgumentAST_5D_ (const GGS__5B_lexicalFunctionFormalArgumentAST_5D_ & inSource) ;
-  public: GGS__5B_lexicalFunctionFormalArgumentAST_5D_ & operator = (const GGS__5B_lexicalFunctionFormalArgumentAST_5D_ & inSource) ;
+  public: GGS__5B_LexicalFunctionFormalArgumentAST_5D_ (const GGS__5B_LexicalFunctionFormalArgumentAST_5D_ & inSource) ;
+  public: GGS__5B_LexicalFunctionFormalArgumentAST_5D_ & operator = (const GGS__5B_LexicalFunctionFormalArgumentAST_5D_ & inSource) ;
 
 //--------------------------------- Friends
- friend class UpEnumerator__5B_lexicalFunctionFormalArgumentAST_5D_ ;
- friend class DownEnumerator__5B_lexicalFunctionFormalArgumentAST_5D_ ;
+ friend class UpEnumerator__5B_LexicalFunctionFormalArgumentAST_5D_ ;
+ friend class DownEnumerator__5B_LexicalFunctionFormalArgumentAST_5D_ ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -6515,18 +6515,18 @@ class GGS__5B_lexicalFunctionFormalArgumentAST_5D_ final {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS__5B_lexicalFunctionFormalArgumentAST_5D_ init (LOCATION_ARGS) ;
+  public: static GGS__5B_LexicalFunctionFormalArgumentAST_5D_ init (LOCATION_ARGS) ;
 
 //--------------------------------- += operator
-  public: void plusAssignOperation (const GGS__5B_lexicalFunctionFormalArgumentAST_5D_ inOperand,
+  public: void plusAssignOperation (const GGS__5B_LexicalFunctionFormalArgumentAST_5D_ inOperand,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- ++= operator
-  public: void plusPlusAssignOperation (const GGS_lexicalFunctionFormalArgumentAST & inOperand
+  public: void plusPlusAssignOperation (const GGS_LexicalFunctionFormalArgumentAST & inOperand
                                         COMMA_LOCATION_ARGS) ;
 //--------------------------------- + operator
-  public: GGS__5B_lexicalFunctionFormalArgumentAST_5D_ add_operation (const GGS__5B_lexicalFunctionFormalArgumentAST_5D_ & inOperand,
+  public: GGS__5B_LexicalFunctionFormalArgumentAST_5D_ add_operation (const GGS__5B_LexicalFunctionFormalArgumentAST_5D_ & inOperand,
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) const ;
 
@@ -6535,16 +6535,16 @@ class GGS__5B_lexicalFunctionFormalArgumentAST_5D_ final {
 
 
 //--------------------------------- Setters
-  public: void setter_append (class GGS_lexicalFunctionFormalArgumentAST constinArgument0,
+  public: void setter_append (class GGS_LexicalFunctionFormalArgumentAST constinArgument0,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
-  public: void setter_insert (class GGS_lexicalFunctionFormalArgumentAST constinArgument0,
+  public: void setter_insert (class GGS_LexicalFunctionFormalArgumentAST constinArgument0,
                               class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
-  public: void setter_remove (class GGS_lexicalFunctionFormalArgumentAST & outArgument0,
+  public: void setter_remove (class GGS_LexicalFunctionFormalArgumentAST & outArgument0,
                               class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
@@ -6552,11 +6552,11 @@ class GGS__5B_lexicalFunctionFormalArgumentAST_5D_ final {
   public: void setter_removeAll (Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
-  public: void setter_removeFirst (class GGS_lexicalFunctionFormalArgumentAST & outArgument0,
+  public: void setter_removeFirst (class GGS_LexicalFunctionFormalArgumentAST & outArgument0,
                                    Compiler * inCompiler
                                    COMMA_LOCATION_ARGS) ;
 
-  public: void setter_removeLast (class GGS_lexicalFunctionFormalArgumentAST & outArgument0,
+  public: void setter_removeLast (class GGS_LexicalFunctionFormalArgumentAST & outArgument0,
                                   Compiler * inCompiler
                                   COMMA_LOCATION_ARGS) ;
 
@@ -6567,28 +6567,28 @@ class GGS__5B_lexicalFunctionFormalArgumentAST_5D_ final {
 //--------------------------------- Getters
   public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
-  public: class GGS_lexicalFunctionFormalArgumentAST getter_first (Compiler * inCompiler
+  public: class GGS_LexicalFunctionFormalArgumentAST getter_first (Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_lexicalFunctionFormalArgumentAST getter_last (Compiler * inCompiler
+  public: class GGS_LexicalFunctionFormalArgumentAST getter_last (Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_lexicalFunctionFormalArgumentAST_5D_ getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_LexicalFunctionFormalArgumentAST_5D_ getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
                                                                                    Compiler * inCompiler
                                                                                    COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_lexicalFunctionFormalArgumentAST_5D_ getter_removingLast (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_LexicalFunctionFormalArgumentAST_5D_ getter_removingLast (const class GGS_U_33__32_ & constinOperand0,
                                                                                   Compiler * inCompiler
                                                                                   COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_lexicalFunctionFormalArgumentAST_5D_ getter_sublist (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_LexicalFunctionFormalArgumentAST_5D_ getter_sublist (const class GGS_U_33__32_ & constinOperand0,
                                                                              const class GGS_U_33__32_ & constinOperand1,
                                                                              Compiler * inCompiler
                                                                              COMMA_LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_lexicalFunctionFormalArgumentAST readSubscript__3F_ (const class GGS_U_33__32_ & in0,
+  public: class GGS_LexicalFunctionFormalArgumentAST readSubscript__3F_ (const class GGS_U_33__32_ & in0,
                                                                          Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) const ;
 
@@ -6596,7 +6596,7 @@ class GGS__5B_lexicalFunctionFormalArgumentAST_5D_ final {
 
 //--------------------------------- Write subcripts
   public: void writeSubscript__3F_ (const class GGS_U_33__32_ in0,
-                                    const class GGS_lexicalFunctionFormalArgumentAST inValue,
+                                    const class GGS_LexicalFunctionFormalArgumentAST inValue,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
@@ -6604,18 +6604,18 @@ class GGS__5B_lexicalFunctionFormalArgumentAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @lexicalFunctionMap map
+// Phase 1: @LexicalFunctionMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
 
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator_lexicalFunctionMap final {
+class DownEnumerator_LexicalFunctionMap final {
 
-  public: DownEnumerator_lexicalFunctionMap (const class GGS_lexicalFunctionMap & inMap) ;
+  public: DownEnumerator_LexicalFunctionMap (const class GGS_LexicalFunctionMap & inMap) ;
 
-  public: ~ DownEnumerator_lexicalFunctionMap (void) = default ;
+  public: ~ DownEnumerator_LexicalFunctionMap (void) = default ;
 
   public: inline bool hasCurrentObject (void) const { return mIndex >= 0 ; }
 
@@ -6623,25 +6623,25 @@ class DownEnumerator_lexicalFunctionMap final {
 
   public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
 
-  public: class GGS__5B_lexicalFunctionFormalArgumentAST_5D_ current_mLexicalTypeList (LOCATION_ARGS) const ;
+  public: class GGS__5B_LexicalFunctionFormalArgumentAST_5D_ current_mLexicalTypeList (LOCATION_ARGS) const ;
 
-  public: class GGS_lexicalTypeEnum current_mReturnedLexicalType (LOCATION_ARGS) const ;
+  public: class GGS_LexicalTypeEnum current_mReturnedLexicalType (LOCATION_ARGS) const ;
 
-  public: class GGS_lexicalFunctionMap_2D_element current (LOCATION_ARGS) const ;
+  public: class GGS_LexicalFunctionMap_2D_ELEMENT current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_lexicalFunctionMap_2D_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_LexicalFunctionMap_2D_ELEMENT>> mInfoArray ;
   private: int32_t mIndex ;
 
-  private: DownEnumerator_lexicalFunctionMap (const DownEnumerator_lexicalFunctionMap &) = delete ;
-  private: DownEnumerator_lexicalFunctionMap & operator = (const DownEnumerator_lexicalFunctionMap &) = delete ;
+  private: DownEnumerator_LexicalFunctionMap (const DownEnumerator_LexicalFunctionMap &) = delete ;
+  private: DownEnumerator_LexicalFunctionMap & operator = (const DownEnumerator_LexicalFunctionMap &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class UpEnumerator_lexicalFunctionMap final {
-  public: UpEnumerator_lexicalFunctionMap (const class GGS_lexicalFunctionMap & inMap)  ;
+class UpEnumerator_LexicalFunctionMap final {
+  public: UpEnumerator_LexicalFunctionMap (const class GGS_LexicalFunctionMap & inMap)  ;
 
-  public: ~ UpEnumerator_lexicalFunctionMap (void) = default ;
+  public: ~ UpEnumerator_LexicalFunctionMap (void) = default ;
 
   public: inline bool hasCurrentObject (void) const { return mIndex < mInfoArray.count () ; }
 
@@ -6650,33 +6650,33 @@ class UpEnumerator_lexicalFunctionMap final {
   public: inline void rewind (void) { mIndex = 0 ; }
 
   public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
-  public: class GGS__5B_lexicalFunctionFormalArgumentAST_5D_ current_mLexicalTypeList (LOCATION_ARGS) const ;
-  public: class GGS_lexicalTypeEnum current_mReturnedLexicalType (LOCATION_ARGS) const ;
-  public: class GGS_lexicalFunctionMap_2D_element current (LOCATION_ARGS) const ;
+  public: class GGS__5B_LexicalFunctionFormalArgumentAST_5D_ current_mLexicalTypeList (LOCATION_ARGS) const ;
+  public: class GGS_LexicalTypeEnum current_mReturnedLexicalType (LOCATION_ARGS) const ;
+  public: class GGS_LexicalFunctionMap_2D_ELEMENT current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_lexicalFunctionMap_2D_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_LexicalFunctionMap_2D_ELEMENT>> mInfoArray ;
   private: int32_t mIndex ;
 
-  private: UpEnumerator_lexicalFunctionMap (const UpEnumerator_lexicalFunctionMap &) = delete ;
-  private: UpEnumerator_lexicalFunctionMap & operator = (const UpEnumerator_lexicalFunctionMap &) = delete ;
+  private: UpEnumerator_LexicalFunctionMap (const UpEnumerator_LexicalFunctionMap &) = delete ;
+  private: UpEnumerator_LexicalFunctionMap & operator = (const UpEnumerator_LexicalFunctionMap &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lexicalFunctionMap final {
+class GGS_LexicalFunctionMap final {
 
 //--- Private property
-  private: OptionalSharedRef <GenericMapRoot <GGS_lexicalFunctionMap_2D_element>> mSharedRoot ;
+  private: OptionalSharedRef <GenericMapRoot <GGS_LexicalFunctionMap_2D_ELEMENT>> mSharedRoot ;
 
 //--- Default constructor
-  public: GGS_lexicalFunctionMap (void) ;
+  public: GGS_LexicalFunctionMap (void) ;
 
 //--- Destructor
-  public: ~ GGS_lexicalFunctionMap (void) ;
+  public: ~ GGS_LexicalFunctionMap (void) ;
 
 //--- Handle copy
-  public: GGS_lexicalFunctionMap (const GGS_lexicalFunctionMap & inSource) ;
-  public: GGS_lexicalFunctionMap & operator = (const GGS_lexicalFunctionMap & inSource) ;
+  public: GGS_LexicalFunctionMap (const GGS_LexicalFunctionMap & inSource) ;
+  public: GGS_LexicalFunctionMap & operator = (const GGS_LexicalFunctionMap & inSource) ;
 
 //--- Build
   protected: void build (LOCATION_ARGS) ;
@@ -6690,20 +6690,20 @@ class GGS_lexicalFunctionMap final {
 
 
 //--- performInsert
-  protected: void performInsert (const class GGS_lexicalFunctionMap_2D_element & inElement,
+  protected: void performInsert (const class GGS_LexicalFunctionMap_2D_ELEMENT & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
 //--- infoForKey
-  protected: const SharedGenericPtrWithValueSemantics <GGS_lexicalFunctionMap_2D_element> infoForKey (const String & inKey) const ;
+  protected: const SharedGenericPtrWithValueSemantics <GGS_LexicalFunctionMap_2D_ELEMENT> infoForKey (const String & inKey) const ;
 
 //--- Count
   public: int32_t count (void) const ;
 
 //--- sortedInfoArray
-  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_lexicalFunctionMap_2D_element>> sortedInfoArray (void) const ;
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_LexicalFunctionMap_2D_ELEMENT>> sortedInfoArray (void) const ;
 
 //--- findNearestKey
   protected: void findNearestKey (const String & inKey,
@@ -6712,7 +6712,7 @@ class GGS_lexicalFunctionMap final {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_lexicalFunctionMap init (LOCATION_ARGS) ;
+  public: static GGS_LexicalFunctionMap init (LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
   public: GGS_String getter_description (LOCATION_ARGS) const ;
@@ -6720,17 +6720,17 @@ class GGS_lexicalFunctionMap final {
 
 //--------------------------------- Setters
   public: void setter_insertKey (class GGS_LocatedString constinArgument0,
-                                 class GGS__5B_lexicalFunctionFormalArgumentAST_5D_ constinArgument1,
-                                 class GGS_lexicalTypeEnum constinArgument2,
+                                 class GGS__5B_LexicalFunctionFormalArgumentAST_5D_ constinArgument1,
+                                 class GGS_LexicalTypeEnum constinArgument2,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMLexicalTypeListForKey (class GGS__5B_lexicalFunctionFormalArgumentAST_5D_ constinArgument0,
+  public: void setter_setMLexicalTypeListForKey (class GGS__5B_LexicalFunctionFormalArgumentAST_5D_ constinArgument0,
                                                  class GGS_String constinArgument1,
                                                  Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMReturnedLexicalTypeForKey (class GGS_lexicalTypeEnum constinArgument0,
+  public: void setter_setMReturnedLexicalTypeForKey (class GGS_LexicalTypeEnum constinArgument0,
                                                      class GGS_String constinArgument1,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
@@ -6738,8 +6738,8 @@ class GGS_lexicalFunctionMap final {
 
 //--------------------------------- Instance Methods
   public: void method_searchKey (class GGS_LocatedString constinArgument0,
-                                 class GGS__5B_lexicalFunctionFormalArgumentAST_5D_ & outArgument1,
-                                 class GGS_lexicalTypeEnum & outArgument2,
+                                 class GGS__5B_LexicalFunctionFormalArgumentAST_5D_ & outArgument1,
+                                 class GGS_LexicalTypeEnum & outArgument2,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) const ;
 
@@ -6762,7 +6762,7 @@ class GGS_lexicalFunctionMap final {
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_lexicalFunctionMap_2D_element_3F_ readSubscript__3F_ (const class GGS_String & in0,
+  public: class GGS_LexicalFunctionMap_2D_ELEMENT_3F_ readSubscript__3F_ (const class GGS_String & in0,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) const ;
 
@@ -6770,29 +6770,29 @@ class GGS_lexicalFunctionMap final {
 
 //--------------------------------- Write subcripts
 //--------------------------------- Friend
-  friend class UpEnumerator_lexicalFunctionMap ;
-  friend class DownEnumerator_lexicalFunctionMap ;
+  friend class UpEnumerator_LexicalFunctionMap ;
+  friend class DownEnumerator_LexicalFunctionMap ;
 
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @lexicalFunctionMap-element struct
+// Phase 1: @LexicalFunctionMap-ELEMENT struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lexicalFunctionMap_2D_element final {
+class GGS_LexicalFunctionMap_2D_ELEMENT final {
 //--------------------------------- Properties
   public: GGS_LocatedString mProperty_lkey ;
   public: inline GGS_LocatedString readProperty_lkey (void) const {
     return mProperty_lkey ;
   }
 
-  public: GGS__5B_lexicalFunctionFormalArgumentAST_5D_ mProperty_mLexicalTypeList ;
-  public: inline GGS__5B_lexicalFunctionFormalArgumentAST_5D_ readProperty_mLexicalTypeList (void) const {
+  public: GGS__5B_LexicalFunctionFormalArgumentAST_5D_ mProperty_mLexicalTypeList ;
+  public: inline GGS__5B_LexicalFunctionFormalArgumentAST_5D_ readProperty_mLexicalTypeList (void) const {
     return mProperty_mLexicalTypeList ;
   }
 
-  public: GGS_lexicalTypeEnum mProperty_mReturnedLexicalType ;
-  public: inline GGS_lexicalTypeEnum readProperty_mReturnedLexicalType (void) const {
+  public: GGS_LexicalTypeEnum mProperty_mReturnedLexicalType ;
+  public: inline GGS_LexicalTypeEnum readProperty_mReturnedLexicalType (void) const {
     return mProperty_mReturnedLexicalType ;
   }
 
@@ -6801,18 +6801,18 @@ class GGS_lexicalFunctionMap_2D_element final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_lexicalFunctionMap_2D_element (void) ;
+  public: GGS_LexicalFunctionMap_2D_ELEMENT (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setLkey (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_lkey = inValue ;
   }
 
-  public: inline void setter_setMLexicalTypeList (const GGS__5B_lexicalFunctionFormalArgumentAST_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMLexicalTypeList (const GGS__5B_LexicalFunctionFormalArgumentAST_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mLexicalTypeList = inValue ;
   }
 
-  public: inline void setter_setMReturnedLexicalType (const GGS_lexicalTypeEnum & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMReturnedLexicalType (const GGS_LexicalTypeEnum & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mReturnedLexicalType = inValue ;
   }
 
@@ -6820,22 +6820,22 @@ class GGS_lexicalFunctionMap_2D_element final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_lexicalFunctionMap_2D_element (const GGS_LocatedString & in_lkey,
-                                             const GGS__5B_lexicalFunctionFormalArgumentAST_5D_ & in_mLexicalTypeList,
-                                             const GGS_lexicalTypeEnum & in_mReturnedLexicalType) ;
+  public: GGS_LexicalFunctionMap_2D_ELEMENT (const GGS_LocatedString & in_lkey,
+                                             const GGS__5B_LexicalFunctionFormalArgumentAST_5D_ & in_mLexicalTypeList,
+                                             const GGS_LexicalTypeEnum & in_mReturnedLexicalType) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_lexicalFunctionMap_2D_element (const GGS_lexicalFunctionMap_2D_element & inSource) ;
+  public: GGS_LexicalFunctionMap_2D_ELEMENT (const GGS_LexicalFunctionMap_2D_ELEMENT & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_lexicalFunctionMap_2D_element & operator = (const GGS_lexicalFunctionMap_2D_element & inSource) ;
+  public: GGS_LexicalFunctionMap_2D_ELEMENT & operator = (const GGS_LexicalFunctionMap_2D_ELEMENT & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_lexicalFunctionMap_2D_element init_21__21__21_ (const class GGS_LocatedString & inOperand0,
-                                                                     const class GGS__5B_lexicalFunctionFormalArgumentAST_5D_ & inOperand1,
-                                                                     const class GGS_lexicalTypeEnum & inOperand2,
+  public: static GGS_LexicalFunctionMap_2D_ELEMENT init_21__21__21_ (const class GGS_LocatedString & inOperand0,
+                                                                     const class GGS__5B_LexicalFunctionFormalArgumentAST_5D_ & inOperand1,
+                                                                     const class GGS_LexicalTypeEnum & inOperand2,
                                                                      Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) ;
 
@@ -6858,27 +6858,27 @@ class GGS_lexicalFunctionMap_2D_element final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: lexicalFunctionMap-element? optional
+// Phase 1: LexicalFunctionMap-ELEMENT? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lexicalFunctionMap_2D_element_3F_ {
+class GGS_LexicalFunctionMap_2D_ELEMENT_3F_ {
 //--------------------------------- Private property
-  private: GGS_lexicalFunctionMap_2D_element mValue ;
+  private: GGS_LexicalFunctionMap_2D_ELEMENT mValue ;
   private: OptionalState mState ;
 
 //--------------------------------- Default constructor
-  public: GGS_lexicalFunctionMap_2D_element_3F_ (void) ;
+  public: GGS_LexicalFunctionMap_2D_ELEMENT_3F_ (void) ;
 
 //--------------------------------- Constructor from unwrapped type
-  public: GGS_lexicalFunctionMap_2D_element_3F_ (const GGS_lexicalFunctionMap_2D_element & inSource) ;
+  public: GGS_LexicalFunctionMap_2D_ELEMENT_3F_ (const GGS_LexicalFunctionMap_2D_ELEMENT & inSource) ;
 
 //--------------------------------- nil initializer
-  public: static GGS_lexicalFunctionMap_2D_element_3F_ init_nil (void) ;
+  public: static GGS_LexicalFunctionMap_2D_ELEMENT_3F_ init_nil (void) ;
 
   public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
 
   public: bool isValuated (void) const ;
-  public: inline GGS_lexicalFunctionMap_2D_element unwrappedValue (void) const {
+  public: inline GGS_LexicalFunctionMap_2D_ELEMENT unwrappedValue (void) const {
     return mValue ;
   }
 
@@ -6919,18 +6919,18 @@ class GGS_lexicalFunctionMap_2D_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @lexicalTagMap map
+// Phase 1: @LexicalTagMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
 
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator_lexicalTagMap final {
+class DownEnumerator_LexicalTagMap final {
 
-  public: DownEnumerator_lexicalTagMap (const class GGS_lexicalTagMap & inMap) ;
+  public: DownEnumerator_LexicalTagMap (const class GGS_LexicalTagMap & inMap) ;
 
-  public: ~ DownEnumerator_lexicalTagMap (void) = default ;
+  public: ~ DownEnumerator_LexicalTagMap (void) = default ;
 
   public: inline bool hasCurrentObject (void) const { return mIndex >= 0 ; }
 
@@ -6938,21 +6938,21 @@ class DownEnumerator_lexicalTagMap final {
 
   public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
 
-  public: class GGS_lexicalTagMap_2D_element current (LOCATION_ARGS) const ;
+  public: class GGS_LexicalTagMap_2D_ELEMENT current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_lexicalTagMap_2D_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_LexicalTagMap_2D_ELEMENT>> mInfoArray ;
   private: int32_t mIndex ;
 
-  private: DownEnumerator_lexicalTagMap (const DownEnumerator_lexicalTagMap &) = delete ;
-  private: DownEnumerator_lexicalTagMap & operator = (const DownEnumerator_lexicalTagMap &) = delete ;
+  private: DownEnumerator_LexicalTagMap (const DownEnumerator_LexicalTagMap &) = delete ;
+  private: DownEnumerator_LexicalTagMap & operator = (const DownEnumerator_LexicalTagMap &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class UpEnumerator_lexicalTagMap final {
-  public: UpEnumerator_lexicalTagMap (const class GGS_lexicalTagMap & inMap)  ;
+class UpEnumerator_LexicalTagMap final {
+  public: UpEnumerator_LexicalTagMap (const class GGS_LexicalTagMap & inMap)  ;
 
-  public: ~ UpEnumerator_lexicalTagMap (void) = default ;
+  public: ~ UpEnumerator_LexicalTagMap (void) = default ;
 
   public: inline bool hasCurrentObject (void) const { return mIndex < mInfoArray.count () ; }
 
@@ -6961,31 +6961,31 @@ class UpEnumerator_lexicalTagMap final {
   public: inline void rewind (void) { mIndex = 0 ; }
 
   public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
-  public: class GGS_lexicalTagMap_2D_element current (LOCATION_ARGS) const ;
+  public: class GGS_LexicalTagMap_2D_ELEMENT current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_lexicalTagMap_2D_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_LexicalTagMap_2D_ELEMENT>> mInfoArray ;
   private: int32_t mIndex ;
 
-  private: UpEnumerator_lexicalTagMap (const UpEnumerator_lexicalTagMap &) = delete ;
-  private: UpEnumerator_lexicalTagMap & operator = (const UpEnumerator_lexicalTagMap &) = delete ;
+  private: UpEnumerator_LexicalTagMap (const UpEnumerator_LexicalTagMap &) = delete ;
+  private: UpEnumerator_LexicalTagMap & operator = (const UpEnumerator_LexicalTagMap &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lexicalTagMap final {
+class GGS_LexicalTagMap final {
 
 //--- Private property
-  private: OptionalSharedRef <GenericMapRoot <GGS_lexicalTagMap_2D_element>> mSharedRoot ;
+  private: OptionalSharedRef <GenericMapRoot <GGS_LexicalTagMap_2D_ELEMENT>> mSharedRoot ;
 
 //--- Default constructor
-  public: GGS_lexicalTagMap (void) ;
+  public: GGS_LexicalTagMap (void) ;
 
 //--- Destructor
-  public: ~ GGS_lexicalTagMap (void) ;
+  public: ~ GGS_LexicalTagMap (void) ;
 
 //--- Handle copy
-  public: GGS_lexicalTagMap (const GGS_lexicalTagMap & inSource) ;
-  public: GGS_lexicalTagMap & operator = (const GGS_lexicalTagMap & inSource) ;
+  public: GGS_LexicalTagMap (const GGS_LexicalTagMap & inSource) ;
+  public: GGS_LexicalTagMap & operator = (const GGS_LexicalTagMap & inSource) ;
 
 //--- Build
   protected: void build (LOCATION_ARGS) ;
@@ -6999,20 +6999,20 @@ class GGS_lexicalTagMap final {
 
 
 //--- performInsert
-  protected: void performInsert (const class GGS_lexicalTagMap_2D_element & inElement,
+  protected: void performInsert (const class GGS_LexicalTagMap_2D_ELEMENT & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
 //--- infoForKey
-  protected: const SharedGenericPtrWithValueSemantics <GGS_lexicalTagMap_2D_element> infoForKey (const String & inKey) const ;
+  protected: const SharedGenericPtrWithValueSemantics <GGS_LexicalTagMap_2D_ELEMENT> infoForKey (const String & inKey) const ;
 
 //--- Count
   public: int32_t count (void) const ;
 
 //--- sortedInfoArray
-  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_lexicalTagMap_2D_element>> sortedInfoArray (void) const ;
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_LexicalTagMap_2D_ELEMENT>> sortedInfoArray (void) const ;
 
 //--- findNearestKey
   protected: void findNearestKey (const String & inKey,
@@ -7021,9 +7021,9 @@ class GGS_lexicalTagMap final {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_lexicalTagMap init (LOCATION_ARGS) ;
+  public: static GGS_LexicalTagMap init (LOCATION_ARGS) ;
 
-  public: static GGS_lexicalTagMap init_21_overridenMap (const class GGS_lexicalTagMap & inOperand0
+  public: static GGS_LexicalTagMap init_21_overridenMap (const class GGS_LexicalTagMap & inOperand0
                                                          COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
@@ -7064,12 +7064,12 @@ class GGS_lexicalTagMap final {
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_lexicalTagMap getter_overriddenMap (Compiler * inCompiler
+  public: class GGS_LexicalTagMap getter_overriddenMap (Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_lexicalTagMap_2D_element_3F_ readSubscript__3F_ (const class GGS_String & in0,
+  public: class GGS_LexicalTagMap_2D_ELEMENT_3F_ readSubscript__3F_ (const class GGS_String & in0,
                                                                      Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) const ;
 
@@ -7077,16 +7077,16 @@ class GGS_lexicalTagMap final {
 
 //--------------------------------- Write subcripts
 //--------------------------------- Friend
-  friend class UpEnumerator_lexicalTagMap ;
-  friend class DownEnumerator_lexicalTagMap ;
+  friend class UpEnumerator_LexicalTagMap ;
+  friend class DownEnumerator_LexicalTagMap ;
 
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @lexicalTagMap-element struct
+// Phase 1: @LexicalTagMap-ELEMENT struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lexicalTagMap_2D_element final {
+class GGS_LexicalTagMap_2D_ELEMENT final {
 //--------------------------------- Properties
   public: GGS_LocatedString mProperty_lkey ;
   public: inline GGS_LocatedString readProperty_lkey (void) const {
@@ -7098,7 +7098,7 @@ class GGS_lexicalTagMap_2D_element final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_lexicalTagMap_2D_element (void) ;
+  public: GGS_LexicalTagMap_2D_ELEMENT (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setLkey (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -7109,18 +7109,18 @@ class GGS_lexicalTagMap_2D_element final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_lexicalTagMap_2D_element (const GGS_LocatedString & in_lkey) ;
+  public: GGS_LexicalTagMap_2D_ELEMENT (const GGS_LocatedString & in_lkey) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_lexicalTagMap_2D_element (const GGS_lexicalTagMap_2D_element & inSource) ;
+  public: GGS_LexicalTagMap_2D_ELEMENT (const GGS_LexicalTagMap_2D_ELEMENT & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_lexicalTagMap_2D_element & operator = (const GGS_lexicalTagMap_2D_element & inSource) ;
+  public: GGS_LexicalTagMap_2D_ELEMENT & operator = (const GGS_LexicalTagMap_2D_ELEMENT & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_lexicalTagMap_2D_element init_21_ (const class GGS_LocatedString & inOperand0,
+  public: static GGS_LexicalTagMap_2D_ELEMENT init_21_ (const class GGS_LocatedString & inOperand0,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) ;
 
@@ -7143,27 +7143,27 @@ class GGS_lexicalTagMap_2D_element final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: lexicalTagMap-element? optional
+// Phase 1: LexicalTagMap-ELEMENT? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lexicalTagMap_2D_element_3F_ {
+class GGS_LexicalTagMap_2D_ELEMENT_3F_ {
 //--------------------------------- Private property
-  private: GGS_lexicalTagMap_2D_element mValue ;
+  private: GGS_LexicalTagMap_2D_ELEMENT mValue ;
   private: OptionalState mState ;
 
 //--------------------------------- Default constructor
-  public: GGS_lexicalTagMap_2D_element_3F_ (void) ;
+  public: GGS_LexicalTagMap_2D_ELEMENT_3F_ (void) ;
 
 //--------------------------------- Constructor from unwrapped type
-  public: GGS_lexicalTagMap_2D_element_3F_ (const GGS_lexicalTagMap_2D_element & inSource) ;
+  public: GGS_LexicalTagMap_2D_ELEMENT_3F_ (const GGS_LexicalTagMap_2D_ELEMENT & inSource) ;
 
 //--------------------------------- nil initializer
-  public: static GGS_lexicalTagMap_2D_element_3F_ init_nil (void) ;
+  public: static GGS_LexicalTagMap_2D_ELEMENT_3F_ init_nil (void) ;
 
   public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
 
   public: bool isValuated (void) const ;
-  public: inline GGS_lexicalTagMap_2D_element unwrappedValue (void) const {
+  public: inline GGS_LexicalTagMap_2D_ELEMENT unwrappedValue (void) const {
     return mValue ;
   }
 
@@ -7204,18 +7204,18 @@ class GGS_lexicalTagMap_2D_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @lexicalRoutineMap map
+// Phase 1: @LexicalRoutineMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
 
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator_lexicalRoutineMap final {
+class DownEnumerator_LexicalRoutineMap final {
 
-  public: DownEnumerator_lexicalRoutineMap (const class GGS_lexicalRoutineMap & inMap) ;
+  public: DownEnumerator_LexicalRoutineMap (const class GGS_LexicalRoutineMap & inMap) ;
 
-  public: ~ DownEnumerator_lexicalRoutineMap (void) = default ;
+  public: ~ DownEnumerator_LexicalRoutineMap (void) = default ;
 
   public: inline bool hasCurrentObject (void) const { return mIndex >= 0 ; }
 
@@ -7223,27 +7223,27 @@ class DownEnumerator_lexicalRoutineMap final {
 
   public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
 
-  public: class GGS__5B_lexicalRoutineFormalArgumentAST_5D_ current_mLexicalRoutineFormalArgumentList (LOCATION_ARGS) const ;
+  public: class GGS__5B_LexicalRoutineFormalArgumentAST_5D_ current_mLexicalRoutineFormalArgumentList (LOCATION_ARGS) const ;
 
   public: class GGS__5B_String_5D_ current_mErrorMessageList (LOCATION_ARGS) const ;
 
   public: class GGS_Bool current_tokenArgument (LOCATION_ARGS) const ;
 
-  public: class GGS_lexicalRoutineMap_2D_element current (LOCATION_ARGS) const ;
+  public: class GGS_LexicalRoutineMap_2D_ELEMENT current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_lexicalRoutineMap_2D_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_LexicalRoutineMap_2D_ELEMENT>> mInfoArray ;
   private: int32_t mIndex ;
 
-  private: DownEnumerator_lexicalRoutineMap (const DownEnumerator_lexicalRoutineMap &) = delete ;
-  private: DownEnumerator_lexicalRoutineMap & operator = (const DownEnumerator_lexicalRoutineMap &) = delete ;
+  private: DownEnumerator_LexicalRoutineMap (const DownEnumerator_LexicalRoutineMap &) = delete ;
+  private: DownEnumerator_LexicalRoutineMap & operator = (const DownEnumerator_LexicalRoutineMap &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class UpEnumerator_lexicalRoutineMap final {
-  public: UpEnumerator_lexicalRoutineMap (const class GGS_lexicalRoutineMap & inMap)  ;
+class UpEnumerator_LexicalRoutineMap final {
+  public: UpEnumerator_LexicalRoutineMap (const class GGS_LexicalRoutineMap & inMap)  ;
 
-  public: ~ UpEnumerator_lexicalRoutineMap (void) = default ;
+  public: ~ UpEnumerator_LexicalRoutineMap (void) = default ;
 
   public: inline bool hasCurrentObject (void) const { return mIndex < mInfoArray.count () ; }
 
@@ -7252,34 +7252,34 @@ class UpEnumerator_lexicalRoutineMap final {
   public: inline void rewind (void) { mIndex = 0 ; }
 
   public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
-  public: class GGS__5B_lexicalRoutineFormalArgumentAST_5D_ current_mLexicalRoutineFormalArgumentList (LOCATION_ARGS) const ;
+  public: class GGS__5B_LexicalRoutineFormalArgumentAST_5D_ current_mLexicalRoutineFormalArgumentList (LOCATION_ARGS) const ;
   public: class GGS__5B_String_5D_ current_mErrorMessageList (LOCATION_ARGS) const ;
   public: class GGS_Bool current_tokenArgument (LOCATION_ARGS) const ;
-  public: class GGS_lexicalRoutineMap_2D_element current (LOCATION_ARGS) const ;
+  public: class GGS_LexicalRoutineMap_2D_ELEMENT current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_lexicalRoutineMap_2D_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_LexicalRoutineMap_2D_ELEMENT>> mInfoArray ;
   private: int32_t mIndex ;
 
-  private: UpEnumerator_lexicalRoutineMap (const UpEnumerator_lexicalRoutineMap &) = delete ;
-  private: UpEnumerator_lexicalRoutineMap & operator = (const UpEnumerator_lexicalRoutineMap &) = delete ;
+  private: UpEnumerator_LexicalRoutineMap (const UpEnumerator_LexicalRoutineMap &) = delete ;
+  private: UpEnumerator_LexicalRoutineMap & operator = (const UpEnumerator_LexicalRoutineMap &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lexicalRoutineMap final {
+class GGS_LexicalRoutineMap final {
 
 //--- Private property
-  private: OptionalSharedRef <GenericMapRoot <GGS_lexicalRoutineMap_2D_element>> mSharedRoot ;
+  private: OptionalSharedRef <GenericMapRoot <GGS_LexicalRoutineMap_2D_ELEMENT>> mSharedRoot ;
 
 //--- Default constructor
-  public: GGS_lexicalRoutineMap (void) ;
+  public: GGS_LexicalRoutineMap (void) ;
 
 //--- Destructor
-  public: ~ GGS_lexicalRoutineMap (void) ;
+  public: ~ GGS_LexicalRoutineMap (void) ;
 
 //--- Handle copy
-  public: GGS_lexicalRoutineMap (const GGS_lexicalRoutineMap & inSource) ;
-  public: GGS_lexicalRoutineMap & operator = (const GGS_lexicalRoutineMap & inSource) ;
+  public: GGS_LexicalRoutineMap (const GGS_LexicalRoutineMap & inSource) ;
+  public: GGS_LexicalRoutineMap & operator = (const GGS_LexicalRoutineMap & inSource) ;
 
 //--- Build
   protected: void build (LOCATION_ARGS) ;
@@ -7293,20 +7293,20 @@ class GGS_lexicalRoutineMap final {
 
 
 //--- performInsert
-  protected: void performInsert (const class GGS_lexicalRoutineMap_2D_element & inElement,
+  protected: void performInsert (const class GGS_LexicalRoutineMap_2D_ELEMENT & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
 //--- infoForKey
-  protected: const SharedGenericPtrWithValueSemantics <GGS_lexicalRoutineMap_2D_element> infoForKey (const String & inKey) const ;
+  protected: const SharedGenericPtrWithValueSemantics <GGS_LexicalRoutineMap_2D_ELEMENT> infoForKey (const String & inKey) const ;
 
 //--- Count
   public: int32_t count (void) const ;
 
 //--- sortedInfoArray
-  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_lexicalRoutineMap_2D_element>> sortedInfoArray (void) const ;
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_LexicalRoutineMap_2D_ELEMENT>> sortedInfoArray (void) const ;
 
 //--- findNearestKey
   protected: void findNearestKey (const String & inKey,
@@ -7315,7 +7315,7 @@ class GGS_lexicalRoutineMap final {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_lexicalRoutineMap init (LOCATION_ARGS) ;
+  public: static GGS_LexicalRoutineMap init (LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
   public: GGS_String getter_description (LOCATION_ARGS) const ;
@@ -7323,7 +7323,7 @@ class GGS_lexicalRoutineMap final {
 
 //--------------------------------- Setters
   public: void setter_insertKey (class GGS_LocatedString constinArgument0,
-                                 class GGS__5B_lexicalRoutineFormalArgumentAST_5D_ constinArgument1,
+                                 class GGS__5B_LexicalRoutineFormalArgumentAST_5D_ constinArgument1,
                                  class GGS__5B_String_5D_ constinArgument2,
                                  class GGS_Bool constinArgument3,
                                  Compiler * inCompiler
@@ -7334,7 +7334,7 @@ class GGS_lexicalRoutineMap final {
                                                   Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMLexicalRoutineFormalArgumentListForKey (class GGS__5B_lexicalRoutineFormalArgumentAST_5D_ constinArgument0,
+  public: void setter_setMLexicalRoutineFormalArgumentListForKey (class GGS__5B_LexicalRoutineFormalArgumentAST_5D_ constinArgument0,
                                                                   class GGS_String constinArgument1,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) ;
@@ -7347,7 +7347,7 @@ class GGS_lexicalRoutineMap final {
 
 //--------------------------------- Instance Methods
   public: void method_searchKey (class GGS_LocatedString constinArgument0,
-                                 class GGS__5B_lexicalRoutineFormalArgumentAST_5D_ & outArgument1,
+                                 class GGS__5B_LexicalRoutineFormalArgumentAST_5D_ & outArgument1,
                                  class GGS__5B_String_5D_ & outArgument2,
                                  class GGS_Bool & outArgument3,
                                  Compiler * inCompiler
@@ -7372,7 +7372,7 @@ class GGS_lexicalRoutineMap final {
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_lexicalRoutineMap_2D_element_3F_ readSubscript__3F_ (const class GGS_String & in0,
+  public: class GGS_LexicalRoutineMap_2D_ELEMENT_3F_ readSubscript__3F_ (const class GGS_String & in0,
                                                                          Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) const ;
 
@@ -7380,22 +7380,22 @@ class GGS_lexicalRoutineMap final {
 
 //--------------------------------- Write subcripts
 //--------------------------------- Friend
-  friend class UpEnumerator_lexicalRoutineMap ;
-  friend class DownEnumerator_lexicalRoutineMap ;
+  friend class UpEnumerator_LexicalRoutineMap ;
+  friend class DownEnumerator_LexicalRoutineMap ;
 
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: [lexicalRoutineFormalArgumentAST] array
+// Phase 1: [LexicalRoutineFormalArgumentAST] array
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator__5B_lexicalRoutineFormalArgumentAST_5D_ final {
+class DownEnumerator__5B_LexicalRoutineFormalArgumentAST_5D_ final {
 //--- Constructor
-  public: DownEnumerator__5B_lexicalRoutineFormalArgumentAST_5D_ (const class GGS__5B_lexicalRoutineFormalArgumentAST_5D_ & inOperand) ;
+  public: DownEnumerator__5B_LexicalRoutineFormalArgumentAST_5D_ (const class GGS__5B_LexicalRoutineFormalArgumentAST_5D_ & inOperand) ;
 
 //--- No copy
-  private: DownEnumerator__5B_lexicalRoutineFormalArgumentAST_5D_ (const DownEnumerator__5B_lexicalRoutineFormalArgumentAST_5D_ &) = delete ;
-  private: DownEnumerator__5B_lexicalRoutineFormalArgumentAST_5D_ & operator = (const DownEnumerator__5B_lexicalRoutineFormalArgumentAST_5D_ &) = delete ;
+  private: DownEnumerator__5B_LexicalRoutineFormalArgumentAST_5D_ (const DownEnumerator__5B_LexicalRoutineFormalArgumentAST_5D_ &) = delete ;
+  private: DownEnumerator__5B_LexicalRoutineFormalArgumentAST_5D_ & operator = (const DownEnumerator__5B_LexicalRoutineFormalArgumentAST_5D_ &) = delete ;
 
 //---
   public: inline bool hasCurrentObject (void) const { return mCurrent >= 0 ; }
@@ -7405,22 +7405,22 @@ class DownEnumerator__5B_lexicalRoutineFormalArgumentAST_5D_ final {
   public: inline int32_t index (void) { return mCurrent ; }
 
 //--- Current element access
-  public: class GGS_lexicalRoutineFormalArgumentAST current (LOCATION_ARGS) const ;
+  public: class GGS_LexicalRoutineFormalArgumentAST current (LOCATION_ARGS) const ;
 
 //---- Properties
-  private: const GenericArray <GGS_lexicalRoutineFormalArgumentAST> mSharedArray ;
+  private: const GenericArray <GGS_LexicalRoutineFormalArgumentAST> mSharedArray ;
   private: int32_t mCurrent ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class UpEnumerator__5B_lexicalRoutineFormalArgumentAST_5D_ final {
+class UpEnumerator__5B_LexicalRoutineFormalArgumentAST_5D_ final {
 //--- Constructor
-  public: UpEnumerator__5B_lexicalRoutineFormalArgumentAST_5D_ (const class GGS__5B_lexicalRoutineFormalArgumentAST_5D_ & inOperand) ;
+  public: UpEnumerator__5B_LexicalRoutineFormalArgumentAST_5D_ (const class GGS__5B_LexicalRoutineFormalArgumentAST_5D_ & inOperand) ;
 
 //--- No copy
-  private: UpEnumerator__5B_lexicalRoutineFormalArgumentAST_5D_ (const UpEnumerator__5B_lexicalRoutineFormalArgumentAST_5D_ &) = delete ;
-  private: UpEnumerator__5B_lexicalRoutineFormalArgumentAST_5D_ & operator = (const UpEnumerator__5B_lexicalRoutineFormalArgumentAST_5D_ &) = delete ;
+  private: UpEnumerator__5B_LexicalRoutineFormalArgumentAST_5D_ (const UpEnumerator__5B_LexicalRoutineFormalArgumentAST_5D_ &) = delete ;
+  private: UpEnumerator__5B_LexicalRoutineFormalArgumentAST_5D_ & operator = (const UpEnumerator__5B_LexicalRoutineFormalArgumentAST_5D_ &) = delete ;
 
 //---
   public: inline bool hasCurrentObject (void) const { return mCurrent < mSharedArray.count () ; }
@@ -7433,30 +7433,30 @@ class UpEnumerator__5B_lexicalRoutineFormalArgumentAST_5D_ final {
   public: inline int32_t index (void) { return mCurrent ; }
 
 //--- Current element access
-  public: class GGS_lexicalRoutineFormalArgumentAST current (LOCATION_ARGS) const ;
+  public: class GGS_LexicalRoutineFormalArgumentAST current (LOCATION_ARGS) const ;
 
 //---- Properties
-  private: const GenericArray <GGS_lexicalRoutineFormalArgumentAST> mSharedArray ;
+  private: const GenericArray <GGS_LexicalRoutineFormalArgumentAST> mSharedArray ;
   private: int32_t mCurrent ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_lexicalRoutineFormalArgumentAST_5D_ final {
+class GGS__5B_LexicalRoutineFormalArgumentAST_5D_ final {
 //--------------------------------- Private property
-  private: GenericArray <GGS_lexicalRoutineFormalArgumentAST> mSharedArray ;
+  private: GenericArray <GGS_LexicalRoutineFormalArgumentAST> mSharedArray ;
   private: bool mIsValid ;
 
 //--------------------------------- Default constructor
-  public: GGS__5B_lexicalRoutineFormalArgumentAST_5D_ (void) ;
+  public: GGS__5B_LexicalRoutineFormalArgumentAST_5D_ (void) ;
 
 //--------------------------------- Handle copy
-  public: GGS__5B_lexicalRoutineFormalArgumentAST_5D_ (const GGS__5B_lexicalRoutineFormalArgumentAST_5D_ & inSource) ;
-  public: GGS__5B_lexicalRoutineFormalArgumentAST_5D_ & operator = (const GGS__5B_lexicalRoutineFormalArgumentAST_5D_ & inSource) ;
+  public: GGS__5B_LexicalRoutineFormalArgumentAST_5D_ (const GGS__5B_LexicalRoutineFormalArgumentAST_5D_ & inSource) ;
+  public: GGS__5B_LexicalRoutineFormalArgumentAST_5D_ & operator = (const GGS__5B_LexicalRoutineFormalArgumentAST_5D_ & inSource) ;
 
 //--------------------------------- Friends
- friend class UpEnumerator__5B_lexicalRoutineFormalArgumentAST_5D_ ;
- friend class DownEnumerator__5B_lexicalRoutineFormalArgumentAST_5D_ ;
+ friend class UpEnumerator__5B_LexicalRoutineFormalArgumentAST_5D_ ;
+ friend class DownEnumerator__5B_LexicalRoutineFormalArgumentAST_5D_ ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -7470,18 +7470,18 @@ class GGS__5B_lexicalRoutineFormalArgumentAST_5D_ final {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS__5B_lexicalRoutineFormalArgumentAST_5D_ init (LOCATION_ARGS) ;
+  public: static GGS__5B_LexicalRoutineFormalArgumentAST_5D_ init (LOCATION_ARGS) ;
 
 //--------------------------------- += operator
-  public: void plusAssignOperation (const GGS__5B_lexicalRoutineFormalArgumentAST_5D_ inOperand,
+  public: void plusAssignOperation (const GGS__5B_LexicalRoutineFormalArgumentAST_5D_ inOperand,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- ++= operator
-  public: void plusPlusAssignOperation (const GGS_lexicalRoutineFormalArgumentAST & inOperand
+  public: void plusPlusAssignOperation (const GGS_LexicalRoutineFormalArgumentAST & inOperand
                                         COMMA_LOCATION_ARGS) ;
 //--------------------------------- + operator
-  public: GGS__5B_lexicalRoutineFormalArgumentAST_5D_ add_operation (const GGS__5B_lexicalRoutineFormalArgumentAST_5D_ & inOperand,
+  public: GGS__5B_LexicalRoutineFormalArgumentAST_5D_ add_operation (const GGS__5B_LexicalRoutineFormalArgumentAST_5D_ & inOperand,
                                                                      Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) const ;
 
@@ -7490,16 +7490,16 @@ class GGS__5B_lexicalRoutineFormalArgumentAST_5D_ final {
 
 
 //--------------------------------- Setters
-  public: void setter_append (class GGS_lexicalRoutineFormalArgumentAST constinArgument0,
+  public: void setter_append (class GGS_LexicalRoutineFormalArgumentAST constinArgument0,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
-  public: void setter_insert (class GGS_lexicalRoutineFormalArgumentAST constinArgument0,
+  public: void setter_insert (class GGS_LexicalRoutineFormalArgumentAST constinArgument0,
                               class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
-  public: void setter_remove (class GGS_lexicalRoutineFormalArgumentAST & outArgument0,
+  public: void setter_remove (class GGS_LexicalRoutineFormalArgumentAST & outArgument0,
                               class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
@@ -7507,11 +7507,11 @@ class GGS__5B_lexicalRoutineFormalArgumentAST_5D_ final {
   public: void setter_removeAll (Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
-  public: void setter_removeFirst (class GGS_lexicalRoutineFormalArgumentAST & outArgument0,
+  public: void setter_removeFirst (class GGS_LexicalRoutineFormalArgumentAST & outArgument0,
                                    Compiler * inCompiler
                                    COMMA_LOCATION_ARGS) ;
 
-  public: void setter_removeLast (class GGS_lexicalRoutineFormalArgumentAST & outArgument0,
+  public: void setter_removeLast (class GGS_LexicalRoutineFormalArgumentAST & outArgument0,
                                   Compiler * inCompiler
                                   COMMA_LOCATION_ARGS) ;
 
@@ -7522,28 +7522,28 @@ class GGS__5B_lexicalRoutineFormalArgumentAST_5D_ final {
 //--------------------------------- Getters
   public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
-  public: class GGS_lexicalRoutineFormalArgumentAST getter_first (Compiler * inCompiler
+  public: class GGS_LexicalRoutineFormalArgumentAST getter_first (Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_lexicalRoutineFormalArgumentAST getter_last (Compiler * inCompiler
+  public: class GGS_LexicalRoutineFormalArgumentAST getter_last (Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_lexicalRoutineFormalArgumentAST_5D_ getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_LexicalRoutineFormalArgumentAST_5D_ getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
                                                                                   Compiler * inCompiler
                                                                                   COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_lexicalRoutineFormalArgumentAST_5D_ getter_removingLast (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_LexicalRoutineFormalArgumentAST_5D_ getter_removingLast (const class GGS_U_33__32_ & constinOperand0,
                                                                                  Compiler * inCompiler
                                                                                  COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_lexicalRoutineFormalArgumentAST_5D_ getter_sublist (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_LexicalRoutineFormalArgumentAST_5D_ getter_sublist (const class GGS_U_33__32_ & constinOperand0,
                                                                             const class GGS_U_33__32_ & constinOperand1,
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_lexicalRoutineFormalArgumentAST readSubscript__3F_ (const class GGS_U_33__32_ & in0,
+  public: class GGS_LexicalRoutineFormalArgumentAST readSubscript__3F_ (const class GGS_U_33__32_ & in0,
                                                                         Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) const ;
 
@@ -7551,7 +7551,7 @@ class GGS__5B_lexicalRoutineFormalArgumentAST_5D_ final {
 
 //--------------------------------- Write subcripts
   public: void writeSubscript__3F_ (const class GGS_U_33__32_ in0,
-                                    const class GGS_lexicalRoutineFormalArgumentAST inValue,
+                                    const class GGS_LexicalRoutineFormalArgumentAST inValue,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
@@ -7559,18 +7559,18 @@ class GGS__5B_lexicalRoutineFormalArgumentAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @lexicalRoutineMap-element struct
+// Phase 1: @LexicalRoutineMap-ELEMENT struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lexicalRoutineMap_2D_element final {
+class GGS_LexicalRoutineMap_2D_ELEMENT final {
 //--------------------------------- Properties
   public: GGS_LocatedString mProperty_lkey ;
   public: inline GGS_LocatedString readProperty_lkey (void) const {
     return mProperty_lkey ;
   }
 
-  public: GGS__5B_lexicalRoutineFormalArgumentAST_5D_ mProperty_mLexicalRoutineFormalArgumentList ;
-  public: inline GGS__5B_lexicalRoutineFormalArgumentAST_5D_ readProperty_mLexicalRoutineFormalArgumentList (void) const {
+  public: GGS__5B_LexicalRoutineFormalArgumentAST_5D_ mProperty_mLexicalRoutineFormalArgumentList ;
+  public: inline GGS__5B_LexicalRoutineFormalArgumentAST_5D_ readProperty_mLexicalRoutineFormalArgumentList (void) const {
     return mProperty_mLexicalRoutineFormalArgumentList ;
   }
 
@@ -7589,14 +7589,14 @@ class GGS_lexicalRoutineMap_2D_element final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_lexicalRoutineMap_2D_element (void) ;
+  public: GGS_LexicalRoutineMap_2D_ELEMENT (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setLkey (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_lkey = inValue ;
   }
 
-  public: inline void setter_setMLexicalRoutineFormalArgumentList (const GGS__5B_lexicalRoutineFormalArgumentAST_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMLexicalRoutineFormalArgumentList (const GGS__5B_LexicalRoutineFormalArgumentAST_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mLexicalRoutineFormalArgumentList = inValue ;
   }
 
@@ -7612,22 +7612,22 @@ class GGS_lexicalRoutineMap_2D_element final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_lexicalRoutineMap_2D_element (const GGS_LocatedString & in_lkey,
-                                            const GGS__5B_lexicalRoutineFormalArgumentAST_5D_ & in_mLexicalRoutineFormalArgumentList,
+  public: GGS_LexicalRoutineMap_2D_ELEMENT (const GGS_LocatedString & in_lkey,
+                                            const GGS__5B_LexicalRoutineFormalArgumentAST_5D_ & in_mLexicalRoutineFormalArgumentList,
                                             const GGS__5B_String_5D_ & in_mErrorMessageList,
                                             const GGS_Bool & in_tokenArgument) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_lexicalRoutineMap_2D_element (const GGS_lexicalRoutineMap_2D_element & inSource) ;
+  public: GGS_LexicalRoutineMap_2D_ELEMENT (const GGS_LexicalRoutineMap_2D_ELEMENT & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_lexicalRoutineMap_2D_element & operator = (const GGS_lexicalRoutineMap_2D_element & inSource) ;
+  public: GGS_LexicalRoutineMap_2D_ELEMENT & operator = (const GGS_LexicalRoutineMap_2D_ELEMENT & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_lexicalRoutineMap_2D_element init_21__21__21__21_tokenArgument (const class GGS_LocatedString & inOperand0,
-                                                                                     const class GGS__5B_lexicalRoutineFormalArgumentAST_5D_ & inOperand1,
+  public: static GGS_LexicalRoutineMap_2D_ELEMENT init_21__21__21__21_tokenArgument (const class GGS_LocatedString & inOperand0,
+                                                                                     const class GGS__5B_LexicalRoutineFormalArgumentAST_5D_ & inOperand1,
                                                                                      const class GGS__5B_String_5D_ & inOperand2,
                                                                                      const class GGS_Bool & inOperand3,
                                                                                      Compiler * inCompiler
@@ -7652,27 +7652,27 @@ class GGS_lexicalRoutineMap_2D_element final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: lexicalRoutineMap-element? optional
+// Phase 1: LexicalRoutineMap-ELEMENT? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lexicalRoutineMap_2D_element_3F_ {
+class GGS_LexicalRoutineMap_2D_ELEMENT_3F_ {
 //--------------------------------- Private property
-  private: GGS_lexicalRoutineMap_2D_element mValue ;
+  private: GGS_LexicalRoutineMap_2D_ELEMENT mValue ;
   private: OptionalState mState ;
 
 //--------------------------------- Default constructor
-  public: GGS_lexicalRoutineMap_2D_element_3F_ (void) ;
+  public: GGS_LexicalRoutineMap_2D_ELEMENT_3F_ (void) ;
 
 //--------------------------------- Constructor from unwrapped type
-  public: GGS_lexicalRoutineMap_2D_element_3F_ (const GGS_lexicalRoutineMap_2D_element & inSource) ;
+  public: GGS_LexicalRoutineMap_2D_ELEMENT_3F_ (const GGS_LexicalRoutineMap_2D_ELEMENT & inSource) ;
 
 //--------------------------------- nil initializer
-  public: static GGS_lexicalRoutineMap_2D_element_3F_ init_nil (void) ;
+  public: static GGS_LexicalRoutineMap_2D_ELEMENT_3F_ init_nil (void) ;
 
   public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
 
   public: bool isValuated (void) const ;
-  public: inline GGS_lexicalRoutineMap_2D_element unwrappedValue (void) const {
+  public: inline GGS_LexicalRoutineMap_2D_ELEMENT unwrappedValue (void) const {
     return mValue ;
   }
 
@@ -7713,18 +7713,18 @@ class GGS_lexicalRoutineMap_2D_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @terminalMap map
+// Phase 1: @TerminalMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
 
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator_terminalMap final {
+class DownEnumerator_TerminalMap final {
 
-  public: DownEnumerator_terminalMap (const class GGS_terminalMap & inMap) ;
+  public: DownEnumerator_TerminalMap (const class GGS_TerminalMap & inMap) ;
 
-  public: ~ DownEnumerator_terminalMap (void) = default ;
+  public: ~ DownEnumerator_TerminalMap (void) = default ;
 
   public: inline bool hasCurrentObject (void) const { return mIndex >= 0 ; }
 
@@ -7732,23 +7732,23 @@ class DownEnumerator_terminalMap final {
 
   public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
 
-  public: class GGS__5B_lexicalSentValue_5D_ current_mSentAttributeList (LOCATION_ARGS) const ;
+  public: class GGS__5B_LexicalSentValue_5D_ current_mSentAttributeList (LOCATION_ARGS) const ;
 
-  public: class GGS_terminalMap_2D_element current (LOCATION_ARGS) const ;
+  public: class GGS_TerminalMap_2D_ELEMENT current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_terminalMap_2D_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_TerminalMap_2D_ELEMENT>> mInfoArray ;
   private: int32_t mIndex ;
 
-  private: DownEnumerator_terminalMap (const DownEnumerator_terminalMap &) = delete ;
-  private: DownEnumerator_terminalMap & operator = (const DownEnumerator_terminalMap &) = delete ;
+  private: DownEnumerator_TerminalMap (const DownEnumerator_TerminalMap &) = delete ;
+  private: DownEnumerator_TerminalMap & operator = (const DownEnumerator_TerminalMap &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class UpEnumerator_terminalMap final {
-  public: UpEnumerator_terminalMap (const class GGS_terminalMap & inMap)  ;
+class UpEnumerator_TerminalMap final {
+  public: UpEnumerator_TerminalMap (const class GGS_TerminalMap & inMap)  ;
 
-  public: ~ UpEnumerator_terminalMap (void) = default ;
+  public: ~ UpEnumerator_TerminalMap (void) = default ;
 
   public: inline bool hasCurrentObject (void) const { return mIndex < mInfoArray.count () ; }
 
@@ -7757,32 +7757,32 @@ class UpEnumerator_terminalMap final {
   public: inline void rewind (void) { mIndex = 0 ; }
 
   public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
-  public: class GGS__5B_lexicalSentValue_5D_ current_mSentAttributeList (LOCATION_ARGS) const ;
-  public: class GGS_terminalMap_2D_element current (LOCATION_ARGS) const ;
+  public: class GGS__5B_LexicalSentValue_5D_ current_mSentAttributeList (LOCATION_ARGS) const ;
+  public: class GGS_TerminalMap_2D_ELEMENT current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_terminalMap_2D_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_TerminalMap_2D_ELEMENT>> mInfoArray ;
   private: int32_t mIndex ;
 
-  private: UpEnumerator_terminalMap (const UpEnumerator_terminalMap &) = delete ;
-  private: UpEnumerator_terminalMap & operator = (const UpEnumerator_terminalMap &) = delete ;
+  private: UpEnumerator_TerminalMap (const UpEnumerator_TerminalMap &) = delete ;
+  private: UpEnumerator_TerminalMap & operator = (const UpEnumerator_TerminalMap &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_terminalMap final {
+class GGS_TerminalMap final {
 
 //--- Private property
-  private: OptionalSharedRef <GenericMapRoot <GGS_terminalMap_2D_element>> mSharedRoot ;
+  private: OptionalSharedRef <GenericMapRoot <GGS_TerminalMap_2D_ELEMENT>> mSharedRoot ;
 
 //--- Default constructor
-  public: GGS_terminalMap (void) ;
+  public: GGS_TerminalMap (void) ;
 
 //--- Destructor
-  public: ~ GGS_terminalMap (void) ;
+  public: ~ GGS_TerminalMap (void) ;
 
 //--- Handle copy
-  public: GGS_terminalMap (const GGS_terminalMap & inSource) ;
-  public: GGS_terminalMap & operator = (const GGS_terminalMap & inSource) ;
+  public: GGS_TerminalMap (const GGS_TerminalMap & inSource) ;
+  public: GGS_TerminalMap & operator = (const GGS_TerminalMap & inSource) ;
 
 //--- Build
   protected: void build (LOCATION_ARGS) ;
@@ -7796,20 +7796,20 @@ class GGS_terminalMap final {
 
 
 //--- performInsert
-  protected: void performInsert (const class GGS_terminalMap_2D_element & inElement,
+  protected: void performInsert (const class GGS_TerminalMap_2D_ELEMENT & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
 //--- infoForKey
-  protected: const SharedGenericPtrWithValueSemantics <GGS_terminalMap_2D_element> infoForKey (const String & inKey) const ;
+  protected: const SharedGenericPtrWithValueSemantics <GGS_TerminalMap_2D_ELEMENT> infoForKey (const String & inKey) const ;
 
 //--- Count
   public: int32_t count (void) const ;
 
 //--- sortedInfoArray
-  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_terminalMap_2D_element>> sortedInfoArray (void) const ;
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_TerminalMap_2D_ELEMENT>> sortedInfoArray (void) const ;
 
 //--- findNearestKey
   protected: void findNearestKey (const String & inKey,
@@ -7818,7 +7818,7 @@ class GGS_terminalMap final {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_terminalMap init (LOCATION_ARGS) ;
+  public: static GGS_TerminalMap init (LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
   public: GGS_String getter_description (LOCATION_ARGS) const ;
@@ -7826,11 +7826,11 @@ class GGS_terminalMap final {
 
 //--------------------------------- Setters
   public: void setter_insertKey (class GGS_LocatedString constinArgument0,
-                                 class GGS__5B_lexicalSentValue_5D_ constinArgument1,
+                                 class GGS__5B_LexicalSentValue_5D_ constinArgument1,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMSentAttributeListForKey (class GGS__5B_lexicalSentValue_5D_ constinArgument0,
+  public: void setter_setMSentAttributeListForKey (class GGS__5B_LexicalSentValue_5D_ constinArgument0,
                                                    class GGS_String constinArgument1,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) ;
@@ -7838,7 +7838,7 @@ class GGS_terminalMap final {
 
 //--------------------------------- Instance Methods
   public: void method_searchKey (class GGS_LocatedString constinArgument0,
-                                 class GGS__5B_lexicalSentValue_5D_ & outArgument1,
+                                 class GGS__5B_LexicalSentValue_5D_ & outArgument1,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) const ;
 
@@ -7861,7 +7861,7 @@ class GGS_terminalMap final {
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_terminalMap_2D_element_3F_ readSubscript__3F_ (const class GGS_String & in0,
+  public: class GGS_TerminalMap_2D_ELEMENT_3F_ readSubscript__3F_ (const class GGS_String & in0,
                                                                    Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) const ;
 
@@ -7869,24 +7869,24 @@ class GGS_terminalMap final {
 
 //--------------------------------- Write subcripts
 //--------------------------------- Friend
-  friend class UpEnumerator_terminalMap ;
-  friend class DownEnumerator_terminalMap ;
+  friend class UpEnumerator_TerminalMap ;
+  friend class DownEnumerator_TerminalMap ;
 
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @terminalMap-element struct
+// Phase 1: @TerminalMap-ELEMENT struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_terminalMap_2D_element final {
+class GGS_TerminalMap_2D_ELEMENT final {
 //--------------------------------- Properties
   public: GGS_LocatedString mProperty_lkey ;
   public: inline GGS_LocatedString readProperty_lkey (void) const {
     return mProperty_lkey ;
   }
 
-  public: GGS__5B_lexicalSentValue_5D_ mProperty_mSentAttributeList ;
-  public: inline GGS__5B_lexicalSentValue_5D_ readProperty_mSentAttributeList (void) const {
+  public: GGS__5B_LexicalSentValue_5D_ mProperty_mSentAttributeList ;
+  public: inline GGS__5B_LexicalSentValue_5D_ readProperty_mSentAttributeList (void) const {
     return mProperty_mSentAttributeList ;
   }
 
@@ -7895,14 +7895,14 @@ class GGS_terminalMap_2D_element final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_terminalMap_2D_element (void) ;
+  public: GGS_TerminalMap_2D_ELEMENT (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setLkey (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_lkey = inValue ;
   }
 
-  public: inline void setter_setMSentAttributeList (const GGS__5B_lexicalSentValue_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMSentAttributeList (const GGS__5B_LexicalSentValue_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mSentAttributeList = inValue ;
   }
 
@@ -7910,20 +7910,20 @@ class GGS_terminalMap_2D_element final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_terminalMap_2D_element (const GGS_LocatedString & in_lkey,
-                                      const GGS__5B_lexicalSentValue_5D_ & in_mSentAttributeList) ;
+  public: GGS_TerminalMap_2D_ELEMENT (const GGS_LocatedString & in_lkey,
+                                      const GGS__5B_LexicalSentValue_5D_ & in_mSentAttributeList) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_terminalMap_2D_element (const GGS_terminalMap_2D_element & inSource) ;
+  public: GGS_TerminalMap_2D_ELEMENT (const GGS_TerminalMap_2D_ELEMENT & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_terminalMap_2D_element & operator = (const GGS_terminalMap_2D_element & inSource) ;
+  public: GGS_TerminalMap_2D_ELEMENT & operator = (const GGS_TerminalMap_2D_ELEMENT & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_terminalMap_2D_element init_21__21_ (const class GGS_LocatedString & inOperand0,
-                                                          const class GGS__5B_lexicalSentValue_5D_ & inOperand1,
+  public: static GGS_TerminalMap_2D_ELEMENT init_21__21_ (const class GGS_LocatedString & inOperand0,
+                                                          const class GGS__5B_LexicalSentValue_5D_ & inOperand1,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) ;
 
@@ -7946,27 +7946,27 @@ class GGS_terminalMap_2D_element final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: terminalMap-element? optional
+// Phase 1: TerminalMap-ELEMENT? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_terminalMap_2D_element_3F_ {
+class GGS_TerminalMap_2D_ELEMENT_3F_ {
 //--------------------------------- Private property
-  private: GGS_terminalMap_2D_element mValue ;
+  private: GGS_TerminalMap_2D_ELEMENT mValue ;
   private: OptionalState mState ;
 
 //--------------------------------- Default constructor
-  public: GGS_terminalMap_2D_element_3F_ (void) ;
+  public: GGS_TerminalMap_2D_ELEMENT_3F_ (void) ;
 
 //--------------------------------- Constructor from unwrapped type
-  public: GGS_terminalMap_2D_element_3F_ (const GGS_terminalMap_2D_element & inSource) ;
+  public: GGS_TerminalMap_2D_ELEMENT_3F_ (const GGS_TerminalMap_2D_ELEMENT & inSource) ;
 
 //--------------------------------- nil initializer
-  public: static GGS_terminalMap_2D_element_3F_ init_nil (void) ;
+  public: static GGS_TerminalMap_2D_ELEMENT_3F_ init_nil (void) ;
 
   public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
 
   public: bool isValuated (void) const ;
-  public: inline GGS_terminalMap_2D_element unwrappedValue (void) const {
+  public: inline GGS_TerminalMap_2D_ELEMENT unwrappedValue (void) const {
     return mValue ;
   }
 
@@ -8007,18 +8007,18 @@ class GGS_terminalMap_2D_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @lexicalAttributeMap map
+// Phase 1: @LexicalAttributeMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
 
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator_lexicalAttributeMap final {
+class DownEnumerator_LexicalAttributeMap final {
 
-  public: DownEnumerator_lexicalAttributeMap (const class GGS_lexicalAttributeMap & inMap) ;
+  public: DownEnumerator_LexicalAttributeMap (const class GGS_LexicalAttributeMap & inMap) ;
 
-  public: ~ DownEnumerator_lexicalAttributeMap (void) = default ;
+  public: ~ DownEnumerator_LexicalAttributeMap (void) = default ;
 
   public: inline bool hasCurrentObject (void) const { return mIndex >= 0 ; }
 
@@ -8026,23 +8026,23 @@ class DownEnumerator_lexicalAttributeMap final {
 
   public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
 
-  public: class GGS_lexicalTypeEnum current_mLexicalType (LOCATION_ARGS) const ;
+  public: class GGS_LexicalTypeEnum current_mLexicalType (LOCATION_ARGS) const ;
 
-  public: class GGS_lexicalAttributeMap_2D_element current (LOCATION_ARGS) const ;
+  public: class GGS_LexicalAttributeMap_2D_ELEMENT current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_lexicalAttributeMap_2D_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_LexicalAttributeMap_2D_ELEMENT>> mInfoArray ;
   private: int32_t mIndex ;
 
-  private: DownEnumerator_lexicalAttributeMap (const DownEnumerator_lexicalAttributeMap &) = delete ;
-  private: DownEnumerator_lexicalAttributeMap & operator = (const DownEnumerator_lexicalAttributeMap &) = delete ;
+  private: DownEnumerator_LexicalAttributeMap (const DownEnumerator_LexicalAttributeMap &) = delete ;
+  private: DownEnumerator_LexicalAttributeMap & operator = (const DownEnumerator_LexicalAttributeMap &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class UpEnumerator_lexicalAttributeMap final {
-  public: UpEnumerator_lexicalAttributeMap (const class GGS_lexicalAttributeMap & inMap)  ;
+class UpEnumerator_LexicalAttributeMap final {
+  public: UpEnumerator_LexicalAttributeMap (const class GGS_LexicalAttributeMap & inMap)  ;
 
-  public: ~ UpEnumerator_lexicalAttributeMap (void) = default ;
+  public: ~ UpEnumerator_LexicalAttributeMap (void) = default ;
 
   public: inline bool hasCurrentObject (void) const { return mIndex < mInfoArray.count () ; }
 
@@ -8051,32 +8051,32 @@ class UpEnumerator_lexicalAttributeMap final {
   public: inline void rewind (void) { mIndex = 0 ; }
 
   public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
-  public: class GGS_lexicalTypeEnum current_mLexicalType (LOCATION_ARGS) const ;
-  public: class GGS_lexicalAttributeMap_2D_element current (LOCATION_ARGS) const ;
+  public: class GGS_LexicalTypeEnum current_mLexicalType (LOCATION_ARGS) const ;
+  public: class GGS_LexicalAttributeMap_2D_ELEMENT current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_lexicalAttributeMap_2D_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_LexicalAttributeMap_2D_ELEMENT>> mInfoArray ;
   private: int32_t mIndex ;
 
-  private: UpEnumerator_lexicalAttributeMap (const UpEnumerator_lexicalAttributeMap &) = delete ;
-  private: UpEnumerator_lexicalAttributeMap & operator = (const UpEnumerator_lexicalAttributeMap &) = delete ;
+  private: UpEnumerator_LexicalAttributeMap (const UpEnumerator_LexicalAttributeMap &) = delete ;
+  private: UpEnumerator_LexicalAttributeMap & operator = (const UpEnumerator_LexicalAttributeMap &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lexicalAttributeMap final {
+class GGS_LexicalAttributeMap final {
 
 //--- Private property
-  private: OptionalSharedRef <GenericMapRoot <GGS_lexicalAttributeMap_2D_element>> mSharedRoot ;
+  private: OptionalSharedRef <GenericMapRoot <GGS_LexicalAttributeMap_2D_ELEMENT>> mSharedRoot ;
 
 //--- Default constructor
-  public: GGS_lexicalAttributeMap (void) ;
+  public: GGS_LexicalAttributeMap (void) ;
 
 //--- Destructor
-  public: ~ GGS_lexicalAttributeMap (void) ;
+  public: ~ GGS_LexicalAttributeMap (void) ;
 
 //--- Handle copy
-  public: GGS_lexicalAttributeMap (const GGS_lexicalAttributeMap & inSource) ;
-  public: GGS_lexicalAttributeMap & operator = (const GGS_lexicalAttributeMap & inSource) ;
+  public: GGS_LexicalAttributeMap (const GGS_LexicalAttributeMap & inSource) ;
+  public: GGS_LexicalAttributeMap & operator = (const GGS_LexicalAttributeMap & inSource) ;
 
 //--- Build
   protected: void build (LOCATION_ARGS) ;
@@ -8090,20 +8090,20 @@ class GGS_lexicalAttributeMap final {
 
 
 //--- performInsert
-  protected: void performInsert (const class GGS_lexicalAttributeMap_2D_element & inElement,
+  protected: void performInsert (const class GGS_LexicalAttributeMap_2D_ELEMENT & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
 //--- infoForKey
-  protected: const SharedGenericPtrWithValueSemantics <GGS_lexicalAttributeMap_2D_element> infoForKey (const String & inKey) const ;
+  protected: const SharedGenericPtrWithValueSemantics <GGS_LexicalAttributeMap_2D_ELEMENT> infoForKey (const String & inKey) const ;
 
 //--- Count
   public: int32_t count (void) const ;
 
 //--- sortedInfoArray
-  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_lexicalAttributeMap_2D_element>> sortedInfoArray (void) const ;
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_LexicalAttributeMap_2D_ELEMENT>> sortedInfoArray (void) const ;
 
 //--- findNearestKey
   protected: void findNearestKey (const String & inKey,
@@ -8112,7 +8112,7 @@ class GGS_lexicalAttributeMap final {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_lexicalAttributeMap init (LOCATION_ARGS) ;
+  public: static GGS_LexicalAttributeMap init (LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
   public: GGS_String getter_description (LOCATION_ARGS) const ;
@@ -8120,11 +8120,11 @@ class GGS_lexicalAttributeMap final {
 
 //--------------------------------- Setters
   public: void setter_insertKey (class GGS_LocatedString constinArgument0,
-                                 class GGS_lexicalTypeEnum constinArgument1,
+                                 class GGS_LexicalTypeEnum constinArgument1,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMLexicalTypeForKey (class GGS_lexicalTypeEnum constinArgument0,
+  public: void setter_setMLexicalTypeForKey (class GGS_LexicalTypeEnum constinArgument0,
                                              class GGS_String constinArgument1,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) ;
@@ -8132,7 +8132,7 @@ class GGS_lexicalAttributeMap final {
 
 //--------------------------------- Instance Methods
   public: void method_searchKey (class GGS_LocatedString constinArgument0,
-                                 class GGS_lexicalTypeEnum & outArgument1,
+                                 class GGS_LexicalTypeEnum & outArgument1,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) const ;
 
@@ -8155,7 +8155,7 @@ class GGS_lexicalAttributeMap final {
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_lexicalAttributeMap_2D_element_3F_ readSubscript__3F_ (const class GGS_String & in0,
+  public: class GGS_LexicalAttributeMap_2D_ELEMENT_3F_ readSubscript__3F_ (const class GGS_String & in0,
                                                                            Compiler * inCompiler
                                                                            COMMA_LOCATION_ARGS) const ;
 
@@ -8163,24 +8163,24 @@ class GGS_lexicalAttributeMap final {
 
 //--------------------------------- Write subcripts
 //--------------------------------- Friend
-  friend class UpEnumerator_lexicalAttributeMap ;
-  friend class DownEnumerator_lexicalAttributeMap ;
+  friend class UpEnumerator_LexicalAttributeMap ;
+  friend class DownEnumerator_LexicalAttributeMap ;
 
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @lexicalAttributeMap-element struct
+// Phase 1: @LexicalAttributeMap-ELEMENT struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lexicalAttributeMap_2D_element final {
+class GGS_LexicalAttributeMap_2D_ELEMENT final {
 //--------------------------------- Properties
   public: GGS_LocatedString mProperty_lkey ;
   public: inline GGS_LocatedString readProperty_lkey (void) const {
     return mProperty_lkey ;
   }
 
-  public: GGS_lexicalTypeEnum mProperty_mLexicalType ;
-  public: inline GGS_lexicalTypeEnum readProperty_mLexicalType (void) const {
+  public: GGS_LexicalTypeEnum mProperty_mLexicalType ;
+  public: inline GGS_LexicalTypeEnum readProperty_mLexicalType (void) const {
     return mProperty_mLexicalType ;
   }
 
@@ -8189,14 +8189,14 @@ class GGS_lexicalAttributeMap_2D_element final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_lexicalAttributeMap_2D_element (void) ;
+  public: GGS_LexicalAttributeMap_2D_ELEMENT (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setLkey (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_lkey = inValue ;
   }
 
-  public: inline void setter_setMLexicalType (const GGS_lexicalTypeEnum & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMLexicalType (const GGS_LexicalTypeEnum & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mLexicalType = inValue ;
   }
 
@@ -8204,20 +8204,20 @@ class GGS_lexicalAttributeMap_2D_element final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_lexicalAttributeMap_2D_element (const GGS_LocatedString & in_lkey,
-                                              const GGS_lexicalTypeEnum & in_mLexicalType) ;
+  public: GGS_LexicalAttributeMap_2D_ELEMENT (const GGS_LocatedString & in_lkey,
+                                              const GGS_LexicalTypeEnum & in_mLexicalType) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_lexicalAttributeMap_2D_element (const GGS_lexicalAttributeMap_2D_element & inSource) ;
+  public: GGS_LexicalAttributeMap_2D_ELEMENT (const GGS_LexicalAttributeMap_2D_ELEMENT & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_lexicalAttributeMap_2D_element & operator = (const GGS_lexicalAttributeMap_2D_element & inSource) ;
+  public: GGS_LexicalAttributeMap_2D_ELEMENT & operator = (const GGS_LexicalAttributeMap_2D_ELEMENT & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_lexicalAttributeMap_2D_element init_21__21_ (const class GGS_LocatedString & inOperand0,
-                                                                  const class GGS_lexicalTypeEnum & inOperand1,
+  public: static GGS_LexicalAttributeMap_2D_ELEMENT init_21__21_ (const class GGS_LocatedString & inOperand0,
+                                                                  const class GGS_LexicalTypeEnum & inOperand1,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) ;
 
@@ -8240,27 +8240,27 @@ class GGS_lexicalAttributeMap_2D_element final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: lexicalAttributeMap-element? optional
+// Phase 1: LexicalAttributeMap-ELEMENT? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lexicalAttributeMap_2D_element_3F_ {
+class GGS_LexicalAttributeMap_2D_ELEMENT_3F_ {
 //--------------------------------- Private property
-  private: GGS_lexicalAttributeMap_2D_element mValue ;
+  private: GGS_LexicalAttributeMap_2D_ELEMENT mValue ;
   private: OptionalState mState ;
 
 //--------------------------------- Default constructor
-  public: GGS_lexicalAttributeMap_2D_element_3F_ (void) ;
+  public: GGS_LexicalAttributeMap_2D_ELEMENT_3F_ (void) ;
 
 //--------------------------------- Constructor from unwrapped type
-  public: GGS_lexicalAttributeMap_2D_element_3F_ (const GGS_lexicalAttributeMap_2D_element & inSource) ;
+  public: GGS_LexicalAttributeMap_2D_ELEMENT_3F_ (const GGS_LexicalAttributeMap_2D_ELEMENT & inSource) ;
 
 //--------------------------------- nil initializer
-  public: static GGS_lexicalAttributeMap_2D_element_3F_ init_nil (void) ;
+  public: static GGS_LexicalAttributeMap_2D_ELEMENT_3F_ init_nil (void) ;
 
   public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
 
   public: bool isValuated (void) const ;
-  public: inline GGS_lexicalAttributeMap_2D_element unwrappedValue (void) const {
+  public: inline GGS_LexicalAttributeMap_2D_ELEMENT unwrappedValue (void) const {
     return mValue ;
   }
 
@@ -9541,85 +9541,85 @@ class GGS__5B_BuildFile_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @[actualParameterAST].analyzeRoutineArguments
+//   Extension proc @[ActualParameterAST].analyzeRoutineArguments
 //--------------------------------------------------------------------------------------------------
 
-void extensionMethod_analyzeRoutineArguments (const class GGS__5B_actualParameterAST_5D_ inObject,
+void extensionMethod_analyzeRoutineArguments (const class GGS__5B_ActualParameterAST_5D_ inObject,
                                               const class GGS_LocatedString constin_inUsefulnessCallerEntityName,
-                                              class GGS_usefulEntitiesGraph & io_ioUsefulEntitiesGraph,
-                                              const class GGS_analysisContext constin_inAnalysisContext,
-                                              class GGS_unifiedTypeMap & io_ioTypeMap,
+                                              class GGS_UsefulEntitiesGraph & io_ioUsefulEntitiesGraph,
+                                              const class GGS_AnalysisContext constin_inAnalysisContext,
+                                              class GGS_UnifiedTypeMap & io_ioTypeMap,
                                               const class GGS_LocatedString constin_inRoutineName,
                                               const class GGS_String constin_inInvokedEntityName,
-                                              const class GGS__5B_formalParameterSignatureElement_5D_ constin_inRoutineSignature,
-                                              class GGS_localVarManager & io_ioVariableMap,
-                                              class GGS__5B_semanticInstructionForGeneration_5D_ & io_ioInstructionListForGeneration,
-                                              class GGS__5B_actualParameterForGeneration_5D_ & out_outActualParameterListForGeneration,
+                                              const class GGS__5B_FormalParameterSignatureElement_5D_ constin_inRoutineSignature,
+                                              class GGS_LocalVarManager & io_ioVariableMap,
+                                              class GGS__5B_SemanticInstructionForGeneration_5D_ & io_ioInstructionListForGeneration,
+                                              class GGS__5B_ActualParameterForGeneration_5D_ & out_outActualParameterListForGeneration,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension proc @actualParameterAST.checkAgainstFormalArgument
+//   Abstract extension proc @ActualParameterAST.checkAgainstFormalArgument
 //--------------------------------------------------------------------------------------------------
 
-void callExtensionMethod_checkAgainstFormalArgument (class cPtr_actualParameterAST * inObject,
+void callExtensionMethod_checkAgainstFormalArgument (class cPtr_ActualParameterAST * inObject,
                                                      const class GGS_LocatedString constin_inUsefulnessCallerEntityName,
-                                                     class GGS_usefulEntitiesGraph & io_ioUsefulEntitiesGraph,
-                                                     const class GGS_analysisContext constin_inAnalysisContext,
-                                                     class GGS_unifiedTypeMap & io_ioTypeMap,
+                                                     class GGS_UsefulEntitiesGraph & io_ioUsefulEntitiesGraph,
+                                                     const class GGS_AnalysisContext constin_inAnalysisContext,
+                                                     class GGS_UnifiedTypeMap & io_ioTypeMap,
                                                      const class GGS_LocatedString constin_inFormalSelector,
-                                                     const class GGS_unifiedTypeMapEntry constin_inFormalArgumentType,
-                                                     const class GGS_formalArgumentPassingModeAST constin_inFormalArgumentPassingMode,
-                                                     class GGS_localVarManager & io_ioVariableMap,
-                                                     class GGS__5B_actualParameterForGeneration_5D_ & io_ioActualParameterListForGeneration,
+                                                     const class GGS_UnifiedTypeMapEntry constin_inFormalArgumentType,
+                                                     const class GGS_FormalArgumentPassingModeAST constin_inFormalArgumentPassingMode,
+                                                     class GGS_LocalVarManager & io_ioVariableMap,
+                                                     class GGS__5B_ActualParameterForGeneration_5D_ & io_ioActualParameterListForGeneration,
                                                      class GGS_StringSet & io_ioExclusiveVariableSet,
-                                                     class GGS__5B_semanticInstructionForGeneration_5D_ & io_ioInstructionListForGeneration,
+                                                     class GGS__5B_SemanticInstructionForGeneration_5D_ & io_ioInstructionListForGeneration,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension proc @actualParameterAST.enterParameterInSemanticContext
+//   Abstract extension proc @ActualParameterAST.enterParameterInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
-void callExtensionMethod_enterParameterInSemanticContext (class cPtr_actualParameterAST * inObject,
-                                                          class GGS_unifiedTypeMap & io_ioTypeMap,
+void callExtensionMethod_enterParameterInSemanticContext (class cPtr_ActualParameterAST * inObject,
+                                                          class GGS_UnifiedTypeMap & io_ioTypeMap,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension func @actualParameterAST.isCompatibleWith
+//   Abstract extension func @ActualParameterAST.isCompatibleWith
 //--------------------------------------------------------------------------------------------------
 
-class GGS_Bool callExtensionGetter_isCompatibleWith (const class cPtr_actualParameterAST * inObject,
-                                                     const class GGS_formalArgumentPassingModeAST constin__5F_inFormalPassingMode,
+class GGS_Bool callExtensionGetter_isCompatibleWith (const class cPtr_ActualParameterAST * inObject,
+                                                     const class GGS_FormalArgumentPassingModeAST constin__5F_inFormalPassingMode,
                                                      const class GGS_String constin__5F_inSelector,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension proc @actualParameterAST.enterInActualOutputParameterList
+//   Abstract extension proc @ActualParameterAST.enterInActualOutputParameterList
 //--------------------------------------------------------------------------------------------------
 
-void callExtensionMethod_enterInActualOutputParameterList (class cPtr_actualParameterAST * inObject,
-                                                           class GGS__5B_actualOutputArgumentAST_5D_ & io_ioActualOutputArgumentList,
+void callExtensionMethod_enterInActualOutputParameterList (class cPtr_ActualParameterAST * inObject,
+                                                           class GGS__5B_ActualOutputArgumentAST_5D_ & io_ioActualOutputArgumentList,
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @outputActualParameterAST reference class
+// Phase 1: @OutputActualParameterAST reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_outputActualParameterAST : public GGS_actualParameterAST {
+class GGS_OutputActualParameterAST : public GGS_ActualParameterAST {
 //--------------------------------- Default constructor
-  public: GGS_outputActualParameterAST (void) ;
+  public: GGS_OutputActualParameterAST (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_outputActualParameterAST (const class cPtr_outputActualParameterAST * inSourcePtr) ;
+  public: GGS_OutputActualParameterAST (const class cPtr_OutputActualParameterAST * inSourcePtr) ;
 
 //--------------------------------- Property access
   public: class GGS_LocatedString readProperty_mActualSelector (void) const ;
 
-  public: class GGS_semanticExpressionAST readProperty_mOutputActualParameterExpression (void) const ;
+  public: class GGS_SemanticExpressionAST readProperty_mOutputActualParameterExpression (void) const ;
 
   public: class GGS_Location readProperty_mEndOfExpressionLocation (void) const ;
 
@@ -9628,14 +9628,14 @@ class GGS_outputActualParameterAST : public GGS_actualParameterAST {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_outputActualParameterAST init_21__21__21_ (const class GGS_LocatedString & inOperand0,
-                                                                const class GGS_semanticExpressionAST & inOperand1,
+  public: static GGS_OutputActualParameterAST init_21__21__21_ (const class GGS_LocatedString & inOperand0,
+                                                                const class GGS_SemanticExpressionAST & inOperand1,
                                                                 const class GGS_Location & inOperand2,
                                                                 Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_outputActualParameterAST & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_OutputActualParameterAST & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -9652,58 +9652,58 @@ class GGS_outputActualParameterAST : public GGS_actualParameterAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @outputActualParameterAST class
+// Phase 2: pointer class for @OutputActualParameterAST class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_outputActualParameterAST : public cPtr_actualParameterAST {
+class cPtr_OutputActualParameterAST : public cPtr_ActualParameterAST {
 
 //--------------------------------- Initializers
-  public: void outputActualParameterAST_init_21__21__21_ (const class GGS_LocatedString & inOperand0,
-                                                          const class GGS_semanticExpressionAST & inOperand1,
+  public: void OutputActualParameterAST_init_21__21__21_ (const class GGS_LocatedString & inOperand0,
+                                                          const class GGS_SemanticExpressionAST & inOperand1,
                                                           const class GGS_Location & inOperand2,
                                                           Compiler * inCompiler) ;
 
 
 //--- Extension func isCompatibleWith
-  public: virtual class GGS_Bool getter_isCompatibleWith (const class GGS_formalArgumentPassingModeAST _inFormalPassingMode,
+  public: virtual class GGS_Bool getter_isCompatibleWith (const class GGS_FormalArgumentPassingModeAST _inFormalPassingMode,
            const class GGS_String _inSelector,
            Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc checkAgainstFormalArgument
   public: virtual void method_checkAgainstFormalArgument (const class GGS_LocatedString arg_inUsefulnessCallerEntityName,
-           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
-           const class GGS_analysisContext arg_inAnalysisContext,
-           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_UsefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_AnalysisContext arg_inAnalysisContext,
+           class GGS_UnifiedTypeMap & arg_ioTypeMap,
            const class GGS_LocatedString arg_inFormalSelector,
-           const class GGS_unifiedTypeMapEntry arg_inFormalArgumentType,
-           const class GGS_formalArgumentPassingModeAST arg_inFormalArgumentPassingMode,
-           class GGS_localVarManager & arg_ioVariableMap,
-           class GGS__5B_actualParameterForGeneration_5D_ & arg_ioActualParameterListForGeneration,
+           const class GGS_UnifiedTypeMapEntry arg_inFormalArgumentType,
+           const class GGS_FormalArgumentPassingModeAST arg_inFormalArgumentPassingMode,
+           class GGS_LocalVarManager & arg_ioVariableMap,
+           class GGS__5B_ActualParameterForGeneration_5D_ & arg_ioActualParameterListForGeneration,
            class GGS_StringSet & arg_ioExclusiveVariableSet,
-           class GGS__5B_semanticInstructionForGeneration_5D_ & arg_ioInstructionListForGeneration,
+           class GGS__5B_SemanticInstructionForGeneration_5D_ & arg_ioInstructionListForGeneration,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc enterInActualOutputParameterList
-  public: virtual void method_enterInActualOutputParameterList (class GGS__5B_actualOutputArgumentAST_5D_ & arg_ioActualOutputArgumentList,
+  public: virtual void method_enterInActualOutputParameterList (class GGS__5B_ActualOutputArgumentAST_5D_ & arg_ioActualOutputArgumentList,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc enterParameterInSemanticContext
-  public: virtual void method_enterParameterInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
+  public: virtual void method_enterParameterInSemanticContext (class GGS_UnifiedTypeMap & arg_ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
 //--- Properties
   public: GGS_LocatedString mProperty_mActualSelector ;
-  public: GGS_semanticExpressionAST mProperty_mOutputActualParameterExpression ;
+  public: GGS_SemanticExpressionAST mProperty_mOutputActualParameterExpression ;
   public: GGS_Location mProperty_mEndOfExpressionLocation ;
 
 
 //--- Default constructor
-  public: cPtr_outputActualParameterAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_OutputActualParameterAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_outputActualParameterAST (const GGS_LocatedString & in_mActualSelector,
-                                         const GGS_semanticExpressionAST & in_mOutputActualParameterExpression,
+  public: cPtr_OutputActualParameterAST (const GGS_LocatedString & in_mActualSelector,
+                                         const GGS_SemanticExpressionAST & in_mOutputActualParameterExpression,
                                          const GGS_Location & in_mEndOfExpressionLocation,
                                          Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) ;
@@ -9712,7 +9712,7 @@ class cPtr_outputActualParameterAST : public cPtr_actualParameterAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@outputActualParameterAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@OutputActualParameterAST" ; }
 
 
 
@@ -9720,16 +9720,16 @@ class cPtr_outputActualParameterAST : public cPtr_actualParameterAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: [unifiedTypeMapEntry] array
+// Phase 1: [UnifiedTypeMapEntry] array
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator__5B_unifiedTypeMapEntry_5D_ final {
+class DownEnumerator__5B_UnifiedTypeMapEntry_5D_ final {
 //--- Constructor
-  public: DownEnumerator__5B_unifiedTypeMapEntry_5D_ (const class GGS__5B_unifiedTypeMapEntry_5D_ & inOperand) ;
+  public: DownEnumerator__5B_UnifiedTypeMapEntry_5D_ (const class GGS__5B_UnifiedTypeMapEntry_5D_ & inOperand) ;
 
 //--- No copy
-  private: DownEnumerator__5B_unifiedTypeMapEntry_5D_ (const DownEnumerator__5B_unifiedTypeMapEntry_5D_ &) = delete ;
-  private: DownEnumerator__5B_unifiedTypeMapEntry_5D_ & operator = (const DownEnumerator__5B_unifiedTypeMapEntry_5D_ &) = delete ;
+  private: DownEnumerator__5B_UnifiedTypeMapEntry_5D_ (const DownEnumerator__5B_UnifiedTypeMapEntry_5D_ &) = delete ;
+  private: DownEnumerator__5B_UnifiedTypeMapEntry_5D_ & operator = (const DownEnumerator__5B_UnifiedTypeMapEntry_5D_ &) = delete ;
 
 //---
   public: inline bool hasCurrentObject (void) const { return mCurrent >= 0 ; }
@@ -9739,22 +9739,22 @@ class DownEnumerator__5B_unifiedTypeMapEntry_5D_ final {
   public: inline int32_t index (void) { return mCurrent ; }
 
 //--- Current element access
-  public: class GGS_unifiedTypeMapEntry current (LOCATION_ARGS) const ;
+  public: class GGS_UnifiedTypeMapEntry current (LOCATION_ARGS) const ;
 
 //---- Properties
-  private: const GenericArray <GGS_unifiedTypeMapEntry> mSharedArray ;
+  private: const GenericArray <GGS_UnifiedTypeMapEntry> mSharedArray ;
   private: int32_t mCurrent ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class UpEnumerator__5B_unifiedTypeMapEntry_5D_ final {
+class UpEnumerator__5B_UnifiedTypeMapEntry_5D_ final {
 //--- Constructor
-  public: UpEnumerator__5B_unifiedTypeMapEntry_5D_ (const class GGS__5B_unifiedTypeMapEntry_5D_ & inOperand) ;
+  public: UpEnumerator__5B_UnifiedTypeMapEntry_5D_ (const class GGS__5B_UnifiedTypeMapEntry_5D_ & inOperand) ;
 
 //--- No copy
-  private: UpEnumerator__5B_unifiedTypeMapEntry_5D_ (const UpEnumerator__5B_unifiedTypeMapEntry_5D_ &) = delete ;
-  private: UpEnumerator__5B_unifiedTypeMapEntry_5D_ & operator = (const UpEnumerator__5B_unifiedTypeMapEntry_5D_ &) = delete ;
+  private: UpEnumerator__5B_UnifiedTypeMapEntry_5D_ (const UpEnumerator__5B_UnifiedTypeMapEntry_5D_ &) = delete ;
+  private: UpEnumerator__5B_UnifiedTypeMapEntry_5D_ & operator = (const UpEnumerator__5B_UnifiedTypeMapEntry_5D_ &) = delete ;
 
 //---
   public: inline bool hasCurrentObject (void) const { return mCurrent < mSharedArray.count () ; }
@@ -9767,30 +9767,30 @@ class UpEnumerator__5B_unifiedTypeMapEntry_5D_ final {
   public: inline int32_t index (void) { return mCurrent ; }
 
 //--- Current element access
-  public: class GGS_unifiedTypeMapEntry current (LOCATION_ARGS) const ;
+  public: class GGS_UnifiedTypeMapEntry current (LOCATION_ARGS) const ;
 
 //---- Properties
-  private: const GenericArray <GGS_unifiedTypeMapEntry> mSharedArray ;
+  private: const GenericArray <GGS_UnifiedTypeMapEntry> mSharedArray ;
   private: int32_t mCurrent ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_unifiedTypeMapEntry_5D_ final {
+class GGS__5B_UnifiedTypeMapEntry_5D_ final {
 //--------------------------------- Private property
-  private: GenericArray <GGS_unifiedTypeMapEntry> mSharedArray ;
+  private: GenericArray <GGS_UnifiedTypeMapEntry> mSharedArray ;
   private: bool mIsValid ;
 
 //--------------------------------- Default constructor
-  public: GGS__5B_unifiedTypeMapEntry_5D_ (void) ;
+  public: GGS__5B_UnifiedTypeMapEntry_5D_ (void) ;
 
 //--------------------------------- Handle copy
-  public: GGS__5B_unifiedTypeMapEntry_5D_ (const GGS__5B_unifiedTypeMapEntry_5D_ & inSource) ;
-  public: GGS__5B_unifiedTypeMapEntry_5D_ & operator = (const GGS__5B_unifiedTypeMapEntry_5D_ & inSource) ;
+  public: GGS__5B_UnifiedTypeMapEntry_5D_ (const GGS__5B_UnifiedTypeMapEntry_5D_ & inSource) ;
+  public: GGS__5B_UnifiedTypeMapEntry_5D_ & operator = (const GGS__5B_UnifiedTypeMapEntry_5D_ & inSource) ;
 
 //--------------------------------- Friends
- friend class UpEnumerator__5B_unifiedTypeMapEntry_5D_ ;
- friend class DownEnumerator__5B_unifiedTypeMapEntry_5D_ ;
+ friend class UpEnumerator__5B_UnifiedTypeMapEntry_5D_ ;
+ friend class DownEnumerator__5B_UnifiedTypeMapEntry_5D_ ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -9804,18 +9804,18 @@ class GGS__5B_unifiedTypeMapEntry_5D_ final {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS__5B_unifiedTypeMapEntry_5D_ init (LOCATION_ARGS) ;
+  public: static GGS__5B_UnifiedTypeMapEntry_5D_ init (LOCATION_ARGS) ;
 
 //--------------------------------- += operator
-  public: void plusAssignOperation (const GGS__5B_unifiedTypeMapEntry_5D_ inOperand,
+  public: void plusAssignOperation (const GGS__5B_UnifiedTypeMapEntry_5D_ inOperand,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- ++= operator
-  public: void plusPlusAssignOperation (const GGS_unifiedTypeMapEntry & inOperand
+  public: void plusPlusAssignOperation (const GGS_UnifiedTypeMapEntry & inOperand
                                         COMMA_LOCATION_ARGS) ;
 //--------------------------------- + operator
-  public: GGS__5B_unifiedTypeMapEntry_5D_ add_operation (const GGS__5B_unifiedTypeMapEntry_5D_ & inOperand,
+  public: GGS__5B_UnifiedTypeMapEntry_5D_ add_operation (const GGS__5B_UnifiedTypeMapEntry_5D_ & inOperand,
                                                          Compiler * inCompiler
                                                          COMMA_LOCATION_ARGS) const ;
 
@@ -9824,16 +9824,16 @@ class GGS__5B_unifiedTypeMapEntry_5D_ final {
 
 
 //--------------------------------- Setters
-  public: void setter_append (class GGS_unifiedTypeMapEntry constinArgument0,
+  public: void setter_append (class GGS_UnifiedTypeMapEntry constinArgument0,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
-  public: void setter_insert (class GGS_unifiedTypeMapEntry constinArgument0,
+  public: void setter_insert (class GGS_UnifiedTypeMapEntry constinArgument0,
                               class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
-  public: void setter_remove (class GGS_unifiedTypeMapEntry & outArgument0,
+  public: void setter_remove (class GGS_UnifiedTypeMapEntry & outArgument0,
                               class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
@@ -9841,11 +9841,11 @@ class GGS__5B_unifiedTypeMapEntry_5D_ final {
   public: void setter_removeAll (Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
-  public: void setter_removeFirst (class GGS_unifiedTypeMapEntry & outArgument0,
+  public: void setter_removeFirst (class GGS_UnifiedTypeMapEntry & outArgument0,
                                    Compiler * inCompiler
                                    COMMA_LOCATION_ARGS) ;
 
-  public: void setter_removeLast (class GGS_unifiedTypeMapEntry & outArgument0,
+  public: void setter_removeLast (class GGS_UnifiedTypeMapEntry & outArgument0,
                                   Compiler * inCompiler
                                   COMMA_LOCATION_ARGS) ;
 
@@ -9856,28 +9856,28 @@ class GGS__5B_unifiedTypeMapEntry_5D_ final {
 //--------------------------------- Getters
   public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
-  public: class GGS_unifiedTypeMapEntry getter_first (Compiler * inCompiler
+  public: class GGS_UnifiedTypeMapEntry getter_first (Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_unifiedTypeMapEntry getter_last (Compiler * inCompiler
+  public: class GGS_UnifiedTypeMapEntry getter_last (Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_unifiedTypeMapEntry_5D_ getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_UnifiedTypeMapEntry_5D_ getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_unifiedTypeMapEntry_5D_ getter_removingLast (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_UnifiedTypeMapEntry_5D_ getter_removingLast (const class GGS_U_33__32_ & constinOperand0,
                                                                      Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_unifiedTypeMapEntry_5D_ getter_sublist (const class GGS_U_33__32_ & constinOperand0,
+  public: class GGS__5B_UnifiedTypeMapEntry_5D_ getter_sublist (const class GGS_U_33__32_ & constinOperand0,
                                                                 const class GGS_U_33__32_ & constinOperand1,
                                                                 Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_unifiedTypeMapEntry readSubscript__3F_ (const class GGS_U_33__32_ & in0,
+  public: class GGS_UnifiedTypeMapEntry readSubscript__3F_ (const class GGS_U_33__32_ & in0,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) const ;
 
@@ -9885,7 +9885,7 @@ class GGS__5B_unifiedTypeMapEntry_5D_ final {
 
 //--------------------------------- Write subcripts
   public: void writeSubscript__3F_ (const class GGS_U_33__32_ in0,
-                                    const class GGS_unifiedTypeMapEntry inValue,
+                                    const class GGS_UnifiedTypeMapEntry inValue,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
@@ -9893,15 +9893,15 @@ class GGS__5B_unifiedTypeMapEntry_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @outputInputActualParameterAST reference class
+// Phase 1: @OutputInputActualParameterAST reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_outputInputActualParameterAST : public GGS_actualParameterAST {
+class GGS_OutputInputActualParameterAST : public GGS_ActualParameterAST {
 //--------------------------------- Default constructor
-  public: GGS_outputInputActualParameterAST (void) ;
+  public: GGS_OutputInputActualParameterAST (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_outputInputActualParameterAST (const class cPtr_outputInputActualParameterAST * inSourcePtr) ;
+  public: GGS_OutputInputActualParameterAST (const class cPtr_OutputInputActualParameterAST * inSourcePtr) ;
 
 //--------------------------------- Property access
   public: class GGS_LocatedString readProperty_mActualSelector (void) const ;
@@ -9915,14 +9915,14 @@ class GGS_outputInputActualParameterAST : public GGS_actualParameterAST {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_outputInputActualParameterAST init_21__21__21_ (const class GGS_LocatedString & inOperand0,
+  public: static GGS_OutputInputActualParameterAST init_21__21__21_ (const class GGS_LocatedString & inOperand0,
                                                                      const class GGS_LocatedString & inOperand1,
                                                                      const class GGS__5B_LocatedString_5D_ & inOperand2,
                                                                      Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_outputInputActualParameterAST & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_OutputInputActualParameterAST & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -9939,43 +9939,43 @@ class GGS_outputInputActualParameterAST : public GGS_actualParameterAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @outputInputActualParameterAST class
+// Phase 2: pointer class for @OutputInputActualParameterAST class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_outputInputActualParameterAST : public cPtr_actualParameterAST {
+class cPtr_OutputInputActualParameterAST : public cPtr_ActualParameterAST {
 
 //--------------------------------- Initializers
-  public: void outputInputActualParameterAST_init_21__21__21_ (const class GGS_LocatedString & inOperand0,
+  public: void OutputInputActualParameterAST_init_21__21__21_ (const class GGS_LocatedString & inOperand0,
                                                                const class GGS_LocatedString & inOperand1,
                                                                const class GGS__5B_LocatedString_5D_ & inOperand2,
                                                                Compiler * inCompiler) ;
 
 
 //--- Extension func isCompatibleWith
-  public: virtual class GGS_Bool getter_isCompatibleWith (const class GGS_formalArgumentPassingModeAST _inFormalPassingMode,
+  public: virtual class GGS_Bool getter_isCompatibleWith (const class GGS_FormalArgumentPassingModeAST _inFormalPassingMode,
            const class GGS_String _inSelector,
            Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc checkAgainstFormalArgument
   public: virtual void method_checkAgainstFormalArgument (const class GGS_LocatedString arg_inUsefulnessCallerEntityName,
-           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
-           const class GGS_analysisContext arg_inAnalysisContext,
-           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_UsefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_AnalysisContext arg_inAnalysisContext,
+           class GGS_UnifiedTypeMap & arg_ioTypeMap,
            const class GGS_LocatedString arg_inFormalSelector,
-           const class GGS_unifiedTypeMapEntry arg_inFormalArgumentType,
-           const class GGS_formalArgumentPassingModeAST arg_inFormalArgumentPassingMode,
-           class GGS_localVarManager & arg_ioVariableMap,
-           class GGS__5B_actualParameterForGeneration_5D_ & arg_ioActualParameterListForGeneration,
+           const class GGS_UnifiedTypeMapEntry arg_inFormalArgumentType,
+           const class GGS_FormalArgumentPassingModeAST arg_inFormalArgumentPassingMode,
+           class GGS_LocalVarManager & arg_ioVariableMap,
+           class GGS__5B_ActualParameterForGeneration_5D_ & arg_ioActualParameterListForGeneration,
            class GGS_StringSet & arg_ioExclusiveVariableSet,
-           class GGS__5B_semanticInstructionForGeneration_5D_ & arg_ioInstructionListForGeneration,
+           class GGS__5B_SemanticInstructionForGeneration_5D_ & arg_ioInstructionListForGeneration,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc enterInActualOutputParameterList
-  public: virtual void method_enterInActualOutputParameterList (class GGS__5B_actualOutputArgumentAST_5D_ & arg_ioActualOutputArgumentList,
+  public: virtual void method_enterInActualOutputParameterList (class GGS__5B_ActualOutputArgumentAST_5D_ & arg_ioActualOutputArgumentList,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc enterParameterInSemanticContext
-  public: virtual void method_enterParameterInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
+  public: virtual void method_enterParameterInSemanticContext (class GGS_UnifiedTypeMap & arg_ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
@@ -9986,10 +9986,10 @@ class cPtr_outputInputActualParameterAST : public cPtr_actualParameterAST {
 
 
 //--- Default constructor
-  public: cPtr_outputInputActualParameterAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_OutputInputActualParameterAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_outputInputActualParameterAST (const GGS_LocatedString & in_mActualSelector,
+  public: cPtr_OutputInputActualParameterAST (const GGS_LocatedString & in_mActualSelector,
                                               const GGS_LocatedString & in_mOutputInputActualParameterName,
                                               const GGS__5B_LocatedString_5D_ & in_mStructAttributeList,
                                               Compiler * inCompiler
@@ -9999,7 +9999,7 @@ class cPtr_outputInputActualParameterAST : public cPtr_actualParameterAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@outputInputActualParameterAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@OutputInputActualParameterAST" ; }
 
 
 
@@ -10007,33 +10007,33 @@ class cPtr_outputInputActualParameterAST : public cPtr_actualParameterAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @outputInputJokerParameterAST reference class
+// Phase 1: @OutputInputJokerParameterAST reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_outputInputJokerParameterAST : public GGS_actualParameterAST {
+class GGS_OutputInputJokerParameterAST : public GGS_ActualParameterAST {
 //--------------------------------- Default constructor
-  public: GGS_outputInputJokerParameterAST (void) ;
+  public: GGS_OutputInputJokerParameterAST (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_outputInputJokerParameterAST (const class cPtr_outputInputJokerParameterAST * inSourcePtr) ;
+  public: GGS_OutputInputJokerParameterAST (const class cPtr_OutputInputJokerParameterAST * inSourcePtr) ;
 
 //--------------------------------- Property access
   public: class GGS_LocatedString readProperty_mActualSelector (void) const ;
 
-  public: class GGS_semanticExpressionAST readProperty_expression (void) const ;
+  public: class GGS_SemanticExpressionAST readProperty_expression (void) const ;
 
 
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_outputInputJokerParameterAST init_21__21_ (const class GGS_LocatedString & inOperand0,
-                                                                const class GGS_semanticExpressionAST & inOperand1,
+  public: static GGS_OutputInputJokerParameterAST init_21__21_ (const class GGS_LocatedString & inOperand0,
+                                                                const class GGS_SemanticExpressionAST & inOperand1,
                                                                 Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_outputInputJokerParameterAST & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_OutputInputJokerParameterAST & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -10050,56 +10050,56 @@ class GGS_outputInputJokerParameterAST : public GGS_actualParameterAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @outputInputJokerParameterAST class
+// Phase 2: pointer class for @OutputInputJokerParameterAST class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_outputInputJokerParameterAST : public cPtr_actualParameterAST {
+class cPtr_OutputInputJokerParameterAST : public cPtr_ActualParameterAST {
 
 //--------------------------------- Initializers
-  public: void outputInputJokerParameterAST_init_21__21_ (const class GGS_LocatedString & inOperand0,
-                                                          const class GGS_semanticExpressionAST & inOperand1,
+  public: void OutputInputJokerParameterAST_init_21__21_ (const class GGS_LocatedString & inOperand0,
+                                                          const class GGS_SemanticExpressionAST & inOperand1,
                                                           Compiler * inCompiler) ;
 
 
 //--- Extension func isCompatibleWith
-  public: virtual class GGS_Bool getter_isCompatibleWith (const class GGS_formalArgumentPassingModeAST _inFormalPassingMode,
+  public: virtual class GGS_Bool getter_isCompatibleWith (const class GGS_FormalArgumentPassingModeAST _inFormalPassingMode,
            const class GGS_String _inSelector,
            Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc checkAgainstFormalArgument
   public: virtual void method_checkAgainstFormalArgument (const class GGS_LocatedString arg_inUsefulnessCallerEntityName,
-           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
-           const class GGS_analysisContext arg_inAnalysisContext,
-           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_UsefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_AnalysisContext arg_inAnalysisContext,
+           class GGS_UnifiedTypeMap & arg_ioTypeMap,
            const class GGS_LocatedString arg_inFormalSelector,
-           const class GGS_unifiedTypeMapEntry arg_inFormalArgumentType,
-           const class GGS_formalArgumentPassingModeAST arg_inFormalArgumentPassingMode,
-           class GGS_localVarManager & arg_ioVariableMap,
-           class GGS__5B_actualParameterForGeneration_5D_ & arg_ioActualParameterListForGeneration,
+           const class GGS_UnifiedTypeMapEntry arg_inFormalArgumentType,
+           const class GGS_FormalArgumentPassingModeAST arg_inFormalArgumentPassingMode,
+           class GGS_LocalVarManager & arg_ioVariableMap,
+           class GGS__5B_ActualParameterForGeneration_5D_ & arg_ioActualParameterListForGeneration,
            class GGS_StringSet & arg_ioExclusiveVariableSet,
-           class GGS__5B_semanticInstructionForGeneration_5D_ & arg_ioInstructionListForGeneration,
+           class GGS__5B_SemanticInstructionForGeneration_5D_ & arg_ioInstructionListForGeneration,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc enterInActualOutputParameterList
-  public: virtual void method_enterInActualOutputParameterList (class GGS__5B_actualOutputArgumentAST_5D_ & arg_ioActualOutputArgumentList,
+  public: virtual void method_enterInActualOutputParameterList (class GGS__5B_ActualOutputArgumentAST_5D_ & arg_ioActualOutputArgumentList,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc enterParameterInSemanticContext
-  public: virtual void method_enterParameterInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
+  public: virtual void method_enterParameterInSemanticContext (class GGS_UnifiedTypeMap & arg_ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
 //--- Properties
   public: GGS_LocatedString mProperty_mActualSelector ;
-  public: GGS_semanticExpressionAST mProperty_expression ;
+  public: GGS_SemanticExpressionAST mProperty_expression ;
 
 
 //--- Default constructor
-  public: cPtr_outputInputJokerParameterAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_OutputInputJokerParameterAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_outputInputJokerParameterAST (const GGS_LocatedString & in_mActualSelector,
-                                             const GGS_semanticExpressionAST & in_expression,
+  public: cPtr_OutputInputJokerParameterAST (const GGS_LocatedString & in_mActualSelector,
+                                             const GGS_SemanticExpressionAST & in_expression,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) ;
 
@@ -10107,7 +10107,7 @@ class cPtr_outputInputJokerParameterAST : public cPtr_actualParameterAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@outputInputJokerParameterAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@OutputInputJokerParameterAST" ; }
 
 
 
@@ -10115,15 +10115,15 @@ class cPtr_outputInputJokerParameterAST : public cPtr_actualParameterAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @outputInputSelfParameterAST reference class
+// Phase 1: @OutputInputSelfParameterAST reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_outputInputSelfParameterAST : public GGS_actualParameterAST {
+class GGS_OutputInputSelfParameterAST : public GGS_ActualParameterAST {
 //--------------------------------- Default constructor
-  public: GGS_outputInputSelfParameterAST (void) ;
+  public: GGS_OutputInputSelfParameterAST (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_outputInputSelfParameterAST (const class cPtr_outputInputSelfParameterAST * inSourcePtr) ;
+  public: GGS_OutputInputSelfParameterAST (const class cPtr_OutputInputSelfParameterAST * inSourcePtr) ;
 
 //--------------------------------- Property access
   public: class GGS_LocatedString readProperty_mActualSelector (void) const ;
@@ -10133,12 +10133,12 @@ class GGS_outputInputSelfParameterAST : public GGS_actualParameterAST {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_outputInputSelfParameterAST init_21_ (const class GGS_LocatedString & inOperand0,
+  public: static GGS_OutputInputSelfParameterAST init_21_ (const class GGS_LocatedString & inOperand0,
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_outputInputSelfParameterAST & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_OutputInputSelfParameterAST & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -10155,41 +10155,41 @@ class GGS_outputInputSelfParameterAST : public GGS_actualParameterAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @outputInputSelfParameterAST class
+// Phase 2: pointer class for @OutputInputSelfParameterAST class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_outputInputSelfParameterAST : public cPtr_actualParameterAST {
+class cPtr_OutputInputSelfParameterAST : public cPtr_ActualParameterAST {
 
 //--------------------------------- Initializers
-  public: void outputInputSelfParameterAST_init_21_ (const class GGS_LocatedString & inOperand0,
+  public: void OutputInputSelfParameterAST_init_21_ (const class GGS_LocatedString & inOperand0,
                                                      Compiler * inCompiler) ;
 
 
 //--- Extension func isCompatibleWith
-  public: virtual class GGS_Bool getter_isCompatibleWith (const class GGS_formalArgumentPassingModeAST _inFormalPassingMode,
+  public: virtual class GGS_Bool getter_isCompatibleWith (const class GGS_FormalArgumentPassingModeAST _inFormalPassingMode,
            const class GGS_String _inSelector,
            Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc checkAgainstFormalArgument
   public: virtual void method_checkAgainstFormalArgument (const class GGS_LocatedString arg_inUsefulnessCallerEntityName,
-           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
-           const class GGS_analysisContext arg_inAnalysisContext,
-           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_UsefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_AnalysisContext arg_inAnalysisContext,
+           class GGS_UnifiedTypeMap & arg_ioTypeMap,
            const class GGS_LocatedString arg_inFormalSelector,
-           const class GGS_unifiedTypeMapEntry arg_inFormalArgumentType,
-           const class GGS_formalArgumentPassingModeAST arg_inFormalArgumentPassingMode,
-           class GGS_localVarManager & arg_ioVariableMap,
-           class GGS__5B_actualParameterForGeneration_5D_ & arg_ioActualParameterListForGeneration,
+           const class GGS_UnifiedTypeMapEntry arg_inFormalArgumentType,
+           const class GGS_FormalArgumentPassingModeAST arg_inFormalArgumentPassingMode,
+           class GGS_LocalVarManager & arg_ioVariableMap,
+           class GGS__5B_ActualParameterForGeneration_5D_ & arg_ioActualParameterListForGeneration,
            class GGS_StringSet & arg_ioExclusiveVariableSet,
-           class GGS__5B_semanticInstructionForGeneration_5D_ & arg_ioInstructionListForGeneration,
+           class GGS__5B_SemanticInstructionForGeneration_5D_ & arg_ioInstructionListForGeneration,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc enterInActualOutputParameterList
-  public: virtual void method_enterInActualOutputParameterList (class GGS__5B_actualOutputArgumentAST_5D_ & arg_ioActualOutputArgumentList,
+  public: virtual void method_enterInActualOutputParameterList (class GGS__5B_ActualOutputArgumentAST_5D_ & arg_ioActualOutputArgumentList,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc enterParameterInSemanticContext
-  public: virtual void method_enterParameterInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
+  public: virtual void method_enterParameterInSemanticContext (class GGS_UnifiedTypeMap & arg_ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
@@ -10198,10 +10198,10 @@ class cPtr_outputInputSelfParameterAST : public cPtr_actualParameterAST {
 
 
 //--- Default constructor
-  public: cPtr_outputInputSelfParameterAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_OutputInputSelfParameterAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_outputInputSelfParameterAST (const GGS_LocatedString & in_mActualSelector,
+  public: cPtr_OutputInputSelfParameterAST (const GGS_LocatedString & in_mActualSelector,
                                             Compiler * inCompiler
                                             COMMA_LOCATION_ARGS) ;
 
@@ -10209,7 +10209,7 @@ class cPtr_outputInputSelfParameterAST : public cPtr_actualParameterAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@outputInputSelfParameterAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@OutputInputSelfParameterAST" ; }
 
 
 
@@ -10217,15 +10217,15 @@ class cPtr_outputInputSelfParameterAST : public cPtr_actualParameterAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @inputActualExistingVariableParameterAST reference class
+// Phase 1: @InputActualExistingVariableParameterAST reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_inputActualExistingVariableParameterAST : public GGS_actualParameterAST {
+class GGS_InputActualExistingVariableParameterAST : public GGS_ActualParameterAST {
 //--------------------------------- Default constructor
-  public: GGS_inputActualExistingVariableParameterAST (void) ;
+  public: GGS_InputActualExistingVariableParameterAST (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_inputActualExistingVariableParameterAST (const class cPtr_inputActualExistingVariableParameterAST * inSourcePtr) ;
+  public: GGS_InputActualExistingVariableParameterAST (const class cPtr_InputActualExistingVariableParameterAST * inSourcePtr) ;
 
 //--------------------------------- Property access
   public: class GGS_LocatedString readProperty_mActualSelector (void) const ;
@@ -10239,14 +10239,14 @@ class GGS_inputActualExistingVariableParameterAST : public GGS_actualParameterAS
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_inputActualExistingVariableParameterAST init_21__21__21_ (const class GGS_LocatedString & inOperand0,
+  public: static GGS_InputActualExistingVariableParameterAST init_21__21__21_ (const class GGS_LocatedString & inOperand0,
                                                                                const class GGS_LocatedString & inOperand1,
                                                                                const class GGS__5B_LocatedString_5D_ & inOperand2,
                                                                                Compiler * inCompiler
                                                                                COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_inputActualExistingVariableParameterAST & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_InputActualExistingVariableParameterAST & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -10263,43 +10263,43 @@ class GGS_inputActualExistingVariableParameterAST : public GGS_actualParameterAS
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @inputActualExistingVariableParameterAST class
+// Phase 2: pointer class for @InputActualExistingVariableParameterAST class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_inputActualExistingVariableParameterAST : public cPtr_actualParameterAST {
+class cPtr_InputActualExistingVariableParameterAST : public cPtr_ActualParameterAST {
 
 //--------------------------------- Initializers
-  public: void inputActualExistingVariableParameterAST_init_21__21__21_ (const class GGS_LocatedString & inOperand0,
+  public: void InputActualExistingVariableParameterAST_init_21__21__21_ (const class GGS_LocatedString & inOperand0,
                                                                          const class GGS_LocatedString & inOperand1,
                                                                          const class GGS__5B_LocatedString_5D_ & inOperand2,
                                                                          Compiler * inCompiler) ;
 
 
 //--- Extension func isCompatibleWith
-  public: virtual class GGS_Bool getter_isCompatibleWith (const class GGS_formalArgumentPassingModeAST _inFormalPassingMode,
+  public: virtual class GGS_Bool getter_isCompatibleWith (const class GGS_FormalArgumentPassingModeAST _inFormalPassingMode,
            const class GGS_String _inSelector,
            Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc checkAgainstFormalArgument
   public: virtual void method_checkAgainstFormalArgument (const class GGS_LocatedString arg_inUsefulnessCallerEntityName,
-           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
-           const class GGS_analysisContext arg_inAnalysisContext,
-           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_UsefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_AnalysisContext arg_inAnalysisContext,
+           class GGS_UnifiedTypeMap & arg_ioTypeMap,
            const class GGS_LocatedString arg_inFormalSelector,
-           const class GGS_unifiedTypeMapEntry arg_inFormalArgumentType,
-           const class GGS_formalArgumentPassingModeAST arg_inFormalArgumentPassingMode,
-           class GGS_localVarManager & arg_ioVariableMap,
-           class GGS__5B_actualParameterForGeneration_5D_ & arg_ioActualParameterListForGeneration,
+           const class GGS_UnifiedTypeMapEntry arg_inFormalArgumentType,
+           const class GGS_FormalArgumentPassingModeAST arg_inFormalArgumentPassingMode,
+           class GGS_LocalVarManager & arg_ioVariableMap,
+           class GGS__5B_ActualParameterForGeneration_5D_ & arg_ioActualParameterListForGeneration,
            class GGS_StringSet & arg_ioExclusiveVariableSet,
-           class GGS__5B_semanticInstructionForGeneration_5D_ & arg_ioInstructionListForGeneration,
+           class GGS__5B_SemanticInstructionForGeneration_5D_ & arg_ioInstructionListForGeneration,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc enterInActualOutputParameterList
-  public: virtual void method_enterInActualOutputParameterList (class GGS__5B_actualOutputArgumentAST_5D_ & arg_ioActualOutputArgumentList,
+  public: virtual void method_enterInActualOutputParameterList (class GGS__5B_ActualOutputArgumentAST_5D_ & arg_ioActualOutputArgumentList,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc enterParameterInSemanticContext
-  public: virtual void method_enterParameterInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
+  public: virtual void method_enterParameterInSemanticContext (class GGS_UnifiedTypeMap & arg_ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
@@ -10310,10 +10310,10 @@ class cPtr_inputActualExistingVariableParameterAST : public cPtr_actualParameter
 
 
 //--- Default constructor
-  public: cPtr_inputActualExistingVariableParameterAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_InputActualExistingVariableParameterAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_inputActualExistingVariableParameterAST (const GGS_LocatedString & in_mActualSelector,
+  public: cPtr_InputActualExistingVariableParameterAST (const GGS_LocatedString & in_mActualSelector,
                                                         const GGS_LocatedString & in_mInputActualParameterName,
                                                         const GGS__5B_LocatedString_5D_ & in_mPoisonedVarNameList,
                                                         Compiler * inCompiler
@@ -10323,7 +10323,7 @@ class cPtr_inputActualExistingVariableParameterAST : public cPtr_actualParameter
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@inputActualExistingVariableParameterAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@InputActualExistingVariableParameterAST" ; }
 
 
 
@@ -10331,15 +10331,15 @@ class cPtr_inputActualExistingVariableParameterAST : public cPtr_actualParameter
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @inputActualSelfPropertyParameterAST reference class
+// Phase 1: @InputActualSelfPropertyParameterAST reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_inputActualSelfPropertyParameterAST : public GGS_actualParameterAST {
+class GGS_InputActualSelfPropertyParameterAST : public GGS_ActualParameterAST {
 //--------------------------------- Default constructor
-  public: GGS_inputActualSelfPropertyParameterAST (void) ;
+  public: GGS_InputActualSelfPropertyParameterAST (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_inputActualSelfPropertyParameterAST (const class cPtr_inputActualSelfPropertyParameterAST * inSourcePtr) ;
+  public: GGS_InputActualSelfPropertyParameterAST (const class cPtr_InputActualSelfPropertyParameterAST * inSourcePtr) ;
 
 //--------------------------------- Property access
   public: class GGS_LocatedString readProperty_mActualSelector (void) const ;
@@ -10353,14 +10353,14 @@ class GGS_inputActualSelfPropertyParameterAST : public GGS_actualParameterAST {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_inputActualSelfPropertyParameterAST init_21__21__21_ (const class GGS_LocatedString & inOperand0,
+  public: static GGS_InputActualSelfPropertyParameterAST init_21__21__21_ (const class GGS_LocatedString & inOperand0,
                                                                            const class GGS_LocatedString & inOperand1,
                                                                            const class GGS__5B_LocatedString_5D_ & inOperand2,
                                                                            Compiler * inCompiler
                                                                            COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_inputActualSelfPropertyParameterAST & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_InputActualSelfPropertyParameterAST & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -10377,43 +10377,43 @@ class GGS_inputActualSelfPropertyParameterAST : public GGS_actualParameterAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @inputActualSelfPropertyParameterAST class
+// Phase 2: pointer class for @InputActualSelfPropertyParameterAST class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_inputActualSelfPropertyParameterAST : public cPtr_actualParameterAST {
+class cPtr_InputActualSelfPropertyParameterAST : public cPtr_ActualParameterAST {
 
 //--------------------------------- Initializers
-  public: void inputActualSelfPropertyParameterAST_init_21__21__21_ (const class GGS_LocatedString & inOperand0,
+  public: void InputActualSelfPropertyParameterAST_init_21__21__21_ (const class GGS_LocatedString & inOperand0,
                                                                      const class GGS_LocatedString & inOperand1,
                                                                      const class GGS__5B_LocatedString_5D_ & inOperand2,
                                                                      Compiler * inCompiler) ;
 
 
 //--- Extension func isCompatibleWith
-  public: virtual class GGS_Bool getter_isCompatibleWith (const class GGS_formalArgumentPassingModeAST _inFormalPassingMode,
+  public: virtual class GGS_Bool getter_isCompatibleWith (const class GGS_FormalArgumentPassingModeAST _inFormalPassingMode,
            const class GGS_String _inSelector,
            Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc checkAgainstFormalArgument
   public: virtual void method_checkAgainstFormalArgument (const class GGS_LocatedString arg_inUsefulnessCallerEntityName,
-           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
-           const class GGS_analysisContext arg_inAnalysisContext,
-           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_UsefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_AnalysisContext arg_inAnalysisContext,
+           class GGS_UnifiedTypeMap & arg_ioTypeMap,
            const class GGS_LocatedString arg_inFormalSelector,
-           const class GGS_unifiedTypeMapEntry arg_inFormalArgumentType,
-           const class GGS_formalArgumentPassingModeAST arg_inFormalArgumentPassingMode,
-           class GGS_localVarManager & arg_ioVariableMap,
-           class GGS__5B_actualParameterForGeneration_5D_ & arg_ioActualParameterListForGeneration,
+           const class GGS_UnifiedTypeMapEntry arg_inFormalArgumentType,
+           const class GGS_FormalArgumentPassingModeAST arg_inFormalArgumentPassingMode,
+           class GGS_LocalVarManager & arg_ioVariableMap,
+           class GGS__5B_ActualParameterForGeneration_5D_ & arg_ioActualParameterListForGeneration,
            class GGS_StringSet & arg_ioExclusiveVariableSet,
-           class GGS__5B_semanticInstructionForGeneration_5D_ & arg_ioInstructionListForGeneration,
+           class GGS__5B_SemanticInstructionForGeneration_5D_ & arg_ioInstructionListForGeneration,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc enterInActualOutputParameterList
-  public: virtual void method_enterInActualOutputParameterList (class GGS__5B_actualOutputArgumentAST_5D_ & arg_ioActualOutputArgumentList,
+  public: virtual void method_enterInActualOutputParameterList (class GGS__5B_ActualOutputArgumentAST_5D_ & arg_ioActualOutputArgumentList,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc enterParameterInSemanticContext
-  public: virtual void method_enterParameterInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
+  public: virtual void method_enterParameterInSemanticContext (class GGS_UnifiedTypeMap & arg_ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
@@ -10424,10 +10424,10 @@ class cPtr_inputActualSelfPropertyParameterAST : public cPtr_actualParameterAST 
 
 
 //--- Default constructor
-  public: cPtr_inputActualSelfPropertyParameterAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_InputActualSelfPropertyParameterAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_inputActualSelfPropertyParameterAST (const GGS_LocatedString & in_mActualSelector,
+  public: cPtr_InputActualSelfPropertyParameterAST (const GGS_LocatedString & in_mActualSelector,
                                                     const GGS_LocatedString & in_mInputActualSelfPropertyName,
                                                     const GGS__5B_LocatedString_5D_ & in_mPoisonedVarNameList,
                                                     Compiler * inCompiler
@@ -10437,7 +10437,7 @@ class cPtr_inputActualSelfPropertyParameterAST : public cPtr_actualParameterAST 
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@inputActualSelfPropertyParameterAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@InputActualSelfPropertyParameterAST" ; }
 
 
 
@@ -10445,15 +10445,15 @@ class cPtr_inputActualSelfPropertyParameterAST : public cPtr_actualParameterAST 
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @inputActualSelfParameterAST reference class
+// Phase 1: @InputActualSelfParameterAST reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_inputActualSelfParameterAST : public GGS_actualParameterAST {
+class GGS_InputActualSelfParameterAST : public GGS_ActualParameterAST {
 //--------------------------------- Default constructor
-  public: GGS_inputActualSelfParameterAST (void) ;
+  public: GGS_InputActualSelfParameterAST (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_inputActualSelfParameterAST (const class cPtr_inputActualSelfParameterAST * inSourcePtr) ;
+  public: GGS_InputActualSelfParameterAST (const class cPtr_InputActualSelfParameterAST * inSourcePtr) ;
 
 //--------------------------------- Property access
   public: class GGS_LocatedString readProperty_mActualSelector (void) const ;
@@ -10467,14 +10467,14 @@ class GGS_inputActualSelfParameterAST : public GGS_actualParameterAST {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_inputActualSelfParameterAST init_21__21__21_ (const class GGS_LocatedString & inOperand0,
+  public: static GGS_InputActualSelfParameterAST init_21__21__21_ (const class GGS_LocatedString & inOperand0,
                                                                    const class GGS_Location & inOperand1,
                                                                    const class GGS__5B_LocatedString_5D_ & inOperand2,
                                                                    Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_inputActualSelfParameterAST & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_InputActualSelfParameterAST & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -10491,43 +10491,43 @@ class GGS_inputActualSelfParameterAST : public GGS_actualParameterAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @inputActualSelfParameterAST class
+// Phase 2: pointer class for @InputActualSelfParameterAST class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_inputActualSelfParameterAST : public cPtr_actualParameterAST {
+class cPtr_InputActualSelfParameterAST : public cPtr_ActualParameterAST {
 
 //--------------------------------- Initializers
-  public: void inputActualSelfParameterAST_init_21__21__21_ (const class GGS_LocatedString & inOperand0,
+  public: void InputActualSelfParameterAST_init_21__21__21_ (const class GGS_LocatedString & inOperand0,
                                                              const class GGS_Location & inOperand1,
                                                              const class GGS__5B_LocatedString_5D_ & inOperand2,
                                                              Compiler * inCompiler) ;
 
 
 //--- Extension func isCompatibleWith
-  public: virtual class GGS_Bool getter_isCompatibleWith (const class GGS_formalArgumentPassingModeAST _inFormalPassingMode,
+  public: virtual class GGS_Bool getter_isCompatibleWith (const class GGS_FormalArgumentPassingModeAST _inFormalPassingMode,
            const class GGS_String _inSelector,
            Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc checkAgainstFormalArgument
   public: virtual void method_checkAgainstFormalArgument (const class GGS_LocatedString arg_inUsefulnessCallerEntityName,
-           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
-           const class GGS_analysisContext arg_inAnalysisContext,
-           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_UsefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_AnalysisContext arg_inAnalysisContext,
+           class GGS_UnifiedTypeMap & arg_ioTypeMap,
            const class GGS_LocatedString arg_inFormalSelector,
-           const class GGS_unifiedTypeMapEntry arg_inFormalArgumentType,
-           const class GGS_formalArgumentPassingModeAST arg_inFormalArgumentPassingMode,
-           class GGS_localVarManager & arg_ioVariableMap,
-           class GGS__5B_actualParameterForGeneration_5D_ & arg_ioActualParameterListForGeneration,
+           const class GGS_UnifiedTypeMapEntry arg_inFormalArgumentType,
+           const class GGS_FormalArgumentPassingModeAST arg_inFormalArgumentPassingMode,
+           class GGS_LocalVarManager & arg_ioVariableMap,
+           class GGS__5B_ActualParameterForGeneration_5D_ & arg_ioActualParameterListForGeneration,
            class GGS_StringSet & arg_ioExclusiveVariableSet,
-           class GGS__5B_semanticInstructionForGeneration_5D_ & arg_ioInstructionListForGeneration,
+           class GGS__5B_SemanticInstructionForGeneration_5D_ & arg_ioInstructionListForGeneration,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc enterInActualOutputParameterList
-  public: virtual void method_enterInActualOutputParameterList (class GGS__5B_actualOutputArgumentAST_5D_ & arg_ioActualOutputArgumentList,
+  public: virtual void method_enterInActualOutputParameterList (class GGS__5B_ActualOutputArgumentAST_5D_ & arg_ioActualOutputArgumentList,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc enterParameterInSemanticContext
-  public: virtual void method_enterParameterInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
+  public: virtual void method_enterParameterInSemanticContext (class GGS_UnifiedTypeMap & arg_ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
@@ -10538,10 +10538,10 @@ class cPtr_inputActualSelfParameterAST : public cPtr_actualParameterAST {
 
 
 //--- Default constructor
-  public: cPtr_inputActualSelfParameterAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_InputActualSelfParameterAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_inputActualSelfParameterAST (const GGS_LocatedString & in_mActualSelector,
+  public: cPtr_InputActualSelfParameterAST (const GGS_LocatedString & in_mActualSelector,
                                             const GGS_Location & in_mSelfLocation,
                                             const GGS__5B_LocatedString_5D_ & in_mPoisonedVarNameList,
                                             Compiler * inCompiler
@@ -10551,7 +10551,7 @@ class cPtr_inputActualSelfParameterAST : public cPtr_actualParameterAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@inputActualSelfParameterAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@InputActualSelfParameterAST" ; }
 
 
 
@@ -10559,15 +10559,15 @@ class cPtr_inputActualSelfParameterAST : public cPtr_actualParameterAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @inputActualNewVariableParameterAST reference class
+// Phase 1: @InputActualNewVariableParameterAST reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_inputActualNewVariableParameterAST : public GGS_actualParameterAST {
+class GGS_InputActualNewVariableParameterAST : public GGS_ActualParameterAST {
 //--------------------------------- Default constructor
-  public: GGS_inputActualNewVariableParameterAST (void) ;
+  public: GGS_InputActualNewVariableParameterAST (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_inputActualNewVariableParameterAST (const class cPtr_inputActualNewVariableParameterAST * inSourcePtr) ;
+  public: GGS_InputActualNewVariableParameterAST (const class cPtr_InputActualNewVariableParameterAST * inSourcePtr) ;
 
 //--------------------------------- Property access
   public: class GGS_LocatedString readProperty_mActualSelector (void) const ;
@@ -10583,7 +10583,7 @@ class GGS_inputActualNewVariableParameterAST : public GGS_actualParameterAST {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_inputActualNewVariableParameterAST init_21__21__21__21_ (const class GGS_LocatedString & inOperand0,
+  public: static GGS_InputActualNewVariableParameterAST init_21__21__21__21_ (const class GGS_LocatedString & inOperand0,
                                                                               const class GGS_LocatedString & inOperand1,
                                                                               const class GGS_LocatedString & inOperand2,
                                                                               const class GGS__5B_LocatedString_5D_ & inOperand3,
@@ -10591,7 +10591,7 @@ class GGS_inputActualNewVariableParameterAST : public GGS_actualParameterAST {
                                                                               COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_inputActualNewVariableParameterAST & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_InputActualNewVariableParameterAST & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -10608,13 +10608,13 @@ class GGS_inputActualNewVariableParameterAST : public GGS_actualParameterAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @inputActualNewVariableParameterAST class
+// Phase 2: pointer class for @InputActualNewVariableParameterAST class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_inputActualNewVariableParameterAST : public cPtr_actualParameterAST {
+class cPtr_InputActualNewVariableParameterAST : public cPtr_ActualParameterAST {
 
 //--------------------------------- Initializers
-  public: void inputActualNewVariableParameterAST_init_21__21__21__21_ (const class GGS_LocatedString & inOperand0,
+  public: void InputActualNewVariableParameterAST_init_21__21__21__21_ (const class GGS_LocatedString & inOperand0,
                                                                         const class GGS_LocatedString & inOperand1,
                                                                         const class GGS_LocatedString & inOperand2,
                                                                         const class GGS__5B_LocatedString_5D_ & inOperand3,
@@ -10622,30 +10622,30 @@ class cPtr_inputActualNewVariableParameterAST : public cPtr_actualParameterAST {
 
 
 //--- Extension func isCompatibleWith
-  public: virtual class GGS_Bool getter_isCompatibleWith (const class GGS_formalArgumentPassingModeAST _inFormalPassingMode,
+  public: virtual class GGS_Bool getter_isCompatibleWith (const class GGS_FormalArgumentPassingModeAST _inFormalPassingMode,
            const class GGS_String _inSelector,
            Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc checkAgainstFormalArgument
   public: virtual void method_checkAgainstFormalArgument (const class GGS_LocatedString arg_inUsefulnessCallerEntityName,
-           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
-           const class GGS_analysisContext arg_inAnalysisContext,
-           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_UsefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_AnalysisContext arg_inAnalysisContext,
+           class GGS_UnifiedTypeMap & arg_ioTypeMap,
            const class GGS_LocatedString arg_inFormalSelector,
-           const class GGS_unifiedTypeMapEntry arg_inFormalArgumentType,
-           const class GGS_formalArgumentPassingModeAST arg_inFormalArgumentPassingMode,
-           class GGS_localVarManager & arg_ioVariableMap,
-           class GGS__5B_actualParameterForGeneration_5D_ & arg_ioActualParameterListForGeneration,
+           const class GGS_UnifiedTypeMapEntry arg_inFormalArgumentType,
+           const class GGS_FormalArgumentPassingModeAST arg_inFormalArgumentPassingMode,
+           class GGS_LocalVarManager & arg_ioVariableMap,
+           class GGS__5B_ActualParameterForGeneration_5D_ & arg_ioActualParameterListForGeneration,
            class GGS_StringSet & arg_ioExclusiveVariableSet,
-           class GGS__5B_semanticInstructionForGeneration_5D_ & arg_ioInstructionListForGeneration,
+           class GGS__5B_SemanticInstructionForGeneration_5D_ & arg_ioInstructionListForGeneration,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc enterInActualOutputParameterList
-  public: virtual void method_enterInActualOutputParameterList (class GGS__5B_actualOutputArgumentAST_5D_ & arg_ioActualOutputArgumentList,
+  public: virtual void method_enterInActualOutputParameterList (class GGS__5B_ActualOutputArgumentAST_5D_ & arg_ioActualOutputArgumentList,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc enterParameterInSemanticContext
-  public: virtual void method_enterParameterInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
+  public: virtual void method_enterParameterInSemanticContext (class GGS_UnifiedTypeMap & arg_ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
@@ -10657,10 +10657,10 @@ class cPtr_inputActualNewVariableParameterAST : public cPtr_actualParameterAST {
 
 
 //--- Default constructor
-  public: cPtr_inputActualNewVariableParameterAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_InputActualNewVariableParameterAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_inputActualNewVariableParameterAST (const GGS_LocatedString & in_mActualSelector,
+  public: cPtr_InputActualNewVariableParameterAST (const GGS_LocatedString & in_mActualSelector,
                                                    const GGS_LocatedString & in_mInputOptionalActualTypeName,
                                                    const GGS_LocatedString & in_mInputActualParameterName,
                                                    const GGS__5B_LocatedString_5D_ & in_mPoisonedVarNameList,
@@ -10671,7 +10671,7 @@ class cPtr_inputActualNewVariableParameterAST : public cPtr_actualParameterAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@inputActualNewVariableParameterAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@InputActualNewVariableParameterAST" ; }
 
 
 
@@ -10679,15 +10679,15 @@ class cPtr_inputActualNewVariableParameterAST : public cPtr_actualParameterAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @inputActualNewConstantParameterAST reference class
+// Phase 1: @InputActualNewConstantParameterAST reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_inputActualNewConstantParameterAST : public GGS_actualParameterAST {
+class GGS_InputActualNewConstantParameterAST : public GGS_ActualParameterAST {
 //--------------------------------- Default constructor
-  public: GGS_inputActualNewConstantParameterAST (void) ;
+  public: GGS_InputActualNewConstantParameterAST (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_inputActualNewConstantParameterAST (const class cPtr_inputActualNewConstantParameterAST * inSourcePtr) ;
+  public: GGS_InputActualNewConstantParameterAST (const class cPtr_InputActualNewConstantParameterAST * inSourcePtr) ;
 
 //--------------------------------- Property access
   public: class GGS_LocatedString readProperty_mActualSelector (void) const ;
@@ -10705,7 +10705,7 @@ class GGS_inputActualNewConstantParameterAST : public GGS_actualParameterAST {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_inputActualNewConstantParameterAST init_21__21__21__21__21_ (const class GGS_LocatedString & inOperand0,
+  public: static GGS_InputActualNewConstantParameterAST init_21__21__21__21__21_ (const class GGS_LocatedString & inOperand0,
                                                                                   const class GGS_LocatedString & inOperand1,
                                                                                   const class GGS_LocatedString & inOperand2,
                                                                                   const class GGS_Bool & inOperand3,
@@ -10714,7 +10714,7 @@ class GGS_inputActualNewConstantParameterAST : public GGS_actualParameterAST {
                                                                                   COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_inputActualNewConstantParameterAST & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_InputActualNewConstantParameterAST & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -10731,13 +10731,13 @@ class GGS_inputActualNewConstantParameterAST : public GGS_actualParameterAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @inputActualNewConstantParameterAST class
+// Phase 2: pointer class for @InputActualNewConstantParameterAST class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_inputActualNewConstantParameterAST : public cPtr_actualParameterAST {
+class cPtr_InputActualNewConstantParameterAST : public cPtr_ActualParameterAST {
 
 //--------------------------------- Initializers
-  public: void inputActualNewConstantParameterAST_init_21__21__21__21__21_ (const class GGS_LocatedString & inOperand0,
+  public: void InputActualNewConstantParameterAST_init_21__21__21__21__21_ (const class GGS_LocatedString & inOperand0,
                                                                             const class GGS_LocatedString & inOperand1,
                                                                             const class GGS_LocatedString & inOperand2,
                                                                             const class GGS_Bool & inOperand3,
@@ -10746,30 +10746,30 @@ class cPtr_inputActualNewConstantParameterAST : public cPtr_actualParameterAST {
 
 
 //--- Extension func isCompatibleWith
-  public: virtual class GGS_Bool getter_isCompatibleWith (const class GGS_formalArgumentPassingModeAST _inFormalPassingMode,
+  public: virtual class GGS_Bool getter_isCompatibleWith (const class GGS_FormalArgumentPassingModeAST _inFormalPassingMode,
            const class GGS_String _inSelector,
            Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc checkAgainstFormalArgument
   public: virtual void method_checkAgainstFormalArgument (const class GGS_LocatedString arg_inUsefulnessCallerEntityName,
-           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
-           const class GGS_analysisContext arg_inAnalysisContext,
-           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_UsefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_AnalysisContext arg_inAnalysisContext,
+           class GGS_UnifiedTypeMap & arg_ioTypeMap,
            const class GGS_LocatedString arg_inFormalSelector,
-           const class GGS_unifiedTypeMapEntry arg_inFormalArgumentType,
-           const class GGS_formalArgumentPassingModeAST arg_inFormalArgumentPassingMode,
-           class GGS_localVarManager & arg_ioVariableMap,
-           class GGS__5B_actualParameterForGeneration_5D_ & arg_ioActualParameterListForGeneration,
+           const class GGS_UnifiedTypeMapEntry arg_inFormalArgumentType,
+           const class GGS_FormalArgumentPassingModeAST arg_inFormalArgumentPassingMode,
+           class GGS_LocalVarManager & arg_ioVariableMap,
+           class GGS__5B_ActualParameterForGeneration_5D_ & arg_ioActualParameterListForGeneration,
            class GGS_StringSet & arg_ioExclusiveVariableSet,
-           class GGS__5B_semanticInstructionForGeneration_5D_ & arg_ioInstructionListForGeneration,
+           class GGS__5B_SemanticInstructionForGeneration_5D_ & arg_ioInstructionListForGeneration,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc enterInActualOutputParameterList
-  public: virtual void method_enterInActualOutputParameterList (class GGS__5B_actualOutputArgumentAST_5D_ & arg_ioActualOutputArgumentList,
+  public: virtual void method_enterInActualOutputParameterList (class GGS__5B_ActualOutputArgumentAST_5D_ & arg_ioActualOutputArgumentList,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc enterParameterInSemanticContext
-  public: virtual void method_enterParameterInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
+  public: virtual void method_enterParameterInSemanticContext (class GGS_UnifiedTypeMap & arg_ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
@@ -10782,10 +10782,10 @@ class cPtr_inputActualNewConstantParameterAST : public cPtr_actualParameterAST {
 
 
 //--- Default constructor
-  public: cPtr_inputActualNewConstantParameterAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_InputActualNewConstantParameterAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_inputActualNewConstantParameterAST (const GGS_LocatedString & in_mActualSelector,
+  public: cPtr_InputActualNewConstantParameterAST (const GGS_LocatedString & in_mActualSelector,
                                                    const GGS_LocatedString & in_mInputOptionalActualTypeName,
                                                    const GGS_LocatedString & in_mInputActualParameterName,
                                                    const GGS_Bool & in_mMarkedAsUnused,
@@ -10797,7 +10797,7 @@ class cPtr_inputActualNewConstantParameterAST : public cPtr_actualParameterAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@inputActualNewConstantParameterAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@InputActualNewConstantParameterAST" ; }
 
 
 
@@ -10805,15 +10805,15 @@ class cPtr_inputActualNewConstantParameterAST : public cPtr_actualParameterAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @inputSingleJokerActualParameterAST reference class
+// Phase 1: @InputSingleJokerActualParameterAST reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_inputSingleJokerActualParameterAST : public GGS_actualParameterAST {
+class GGS_InputSingleJokerActualParameterAST : public GGS_ActualParameterAST {
 //--------------------------------- Default constructor
-  public: GGS_inputSingleJokerActualParameterAST (void) ;
+  public: GGS_InputSingleJokerActualParameterAST (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_inputSingleJokerActualParameterAST (const class cPtr_inputSingleJokerActualParameterAST * inSourcePtr) ;
+  public: GGS_InputSingleJokerActualParameterAST (const class cPtr_InputSingleJokerActualParameterAST * inSourcePtr) ;
 
 //--------------------------------- Property access
   public: class GGS_LocatedString readProperty_mActualSelector (void) const ;
@@ -10825,13 +10825,13 @@ class GGS_inputSingleJokerActualParameterAST : public GGS_actualParameterAST {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_inputSingleJokerActualParameterAST init_21__21_ (const class GGS_LocatedString & inOperand0,
+  public: static GGS_InputSingleJokerActualParameterAST init_21__21_ (const class GGS_LocatedString & inOperand0,
                                                                       const class GGS__5B_LocatedString_5D_ & inOperand1,
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_inputSingleJokerActualParameterAST & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_InputSingleJokerActualParameterAST & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -10848,42 +10848,42 @@ class GGS_inputSingleJokerActualParameterAST : public GGS_actualParameterAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @inputSingleJokerActualParameterAST class
+// Phase 2: pointer class for @InputSingleJokerActualParameterAST class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_inputSingleJokerActualParameterAST : public cPtr_actualParameterAST {
+class cPtr_InputSingleJokerActualParameterAST : public cPtr_ActualParameterAST {
 
 //--------------------------------- Initializers
-  public: void inputSingleJokerActualParameterAST_init_21__21_ (const class GGS_LocatedString & inOperand0,
+  public: void InputSingleJokerActualParameterAST_init_21__21_ (const class GGS_LocatedString & inOperand0,
                                                                 const class GGS__5B_LocatedString_5D_ & inOperand1,
                                                                 Compiler * inCompiler) ;
 
 
 //--- Extension func isCompatibleWith
-  public: virtual class GGS_Bool getter_isCompatibleWith (const class GGS_formalArgumentPassingModeAST _inFormalPassingMode,
+  public: virtual class GGS_Bool getter_isCompatibleWith (const class GGS_FormalArgumentPassingModeAST _inFormalPassingMode,
            const class GGS_String _inSelector,
            Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc checkAgainstFormalArgument
   public: virtual void method_checkAgainstFormalArgument (const class GGS_LocatedString arg_inUsefulnessCallerEntityName,
-           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
-           const class GGS_analysisContext arg_inAnalysisContext,
-           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_UsefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_AnalysisContext arg_inAnalysisContext,
+           class GGS_UnifiedTypeMap & arg_ioTypeMap,
            const class GGS_LocatedString arg_inFormalSelector,
-           const class GGS_unifiedTypeMapEntry arg_inFormalArgumentType,
-           const class GGS_formalArgumentPassingModeAST arg_inFormalArgumentPassingMode,
-           class GGS_localVarManager & arg_ioVariableMap,
-           class GGS__5B_actualParameterForGeneration_5D_ & arg_ioActualParameterListForGeneration,
+           const class GGS_UnifiedTypeMapEntry arg_inFormalArgumentType,
+           const class GGS_FormalArgumentPassingModeAST arg_inFormalArgumentPassingMode,
+           class GGS_LocalVarManager & arg_ioVariableMap,
+           class GGS__5B_ActualParameterForGeneration_5D_ & arg_ioActualParameterListForGeneration,
            class GGS_StringSet & arg_ioExclusiveVariableSet,
-           class GGS__5B_semanticInstructionForGeneration_5D_ & arg_ioInstructionListForGeneration,
+           class GGS__5B_SemanticInstructionForGeneration_5D_ & arg_ioInstructionListForGeneration,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc enterInActualOutputParameterList
-  public: virtual void method_enterInActualOutputParameterList (class GGS__5B_actualOutputArgumentAST_5D_ & arg_ioActualOutputArgumentList,
+  public: virtual void method_enterInActualOutputParameterList (class GGS__5B_ActualOutputArgumentAST_5D_ & arg_ioActualOutputArgumentList,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc enterParameterInSemanticContext
-  public: virtual void method_enterParameterInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
+  public: virtual void method_enterParameterInSemanticContext (class GGS_UnifiedTypeMap & arg_ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
@@ -10893,10 +10893,10 @@ class cPtr_inputSingleJokerActualParameterAST : public cPtr_actualParameterAST {
 
 
 //--- Default constructor
-  public: cPtr_inputSingleJokerActualParameterAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_InputSingleJokerActualParameterAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_inputSingleJokerActualParameterAST (const GGS_LocatedString & in_mActualSelector,
+  public: cPtr_InputSingleJokerActualParameterAST (const GGS_LocatedString & in_mActualSelector,
                                                    const GGS__5B_LocatedString_5D_ & in_mPoisonedVarNameList,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) ;
@@ -10905,7 +10905,7 @@ class cPtr_inputSingleJokerActualParameterAST : public cPtr_actualParameterAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@inputSingleJokerActualParameterAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@InputSingleJokerActualParameterAST" ; }
 
 
 
@@ -10913,15 +10913,15 @@ class cPtr_inputSingleJokerActualParameterAST : public cPtr_actualParameterAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @inputJokerActualParameterAST reference class
+// Phase 1: @InputJokerActualParameterAST reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_inputJokerActualParameterAST : public GGS_actualParameterAST {
+class GGS_InputJokerActualParameterAST : public GGS_ActualParameterAST {
 //--------------------------------- Default constructor
-  public: GGS_inputJokerActualParameterAST (void) ;
+  public: GGS_InputJokerActualParameterAST (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_inputJokerActualParameterAST (const class cPtr_inputJokerActualParameterAST * inSourcePtr) ;
+  public: GGS_InputJokerActualParameterAST (const class cPtr_InputJokerActualParameterAST * inSourcePtr) ;
 
 //--------------------------------- Property access
   public: class GGS_Location readProperty_mQualifierLocation (void) const ;
@@ -10933,13 +10933,13 @@ class GGS_inputJokerActualParameterAST : public GGS_actualParameterAST {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_inputJokerActualParameterAST init_21__21_ (const class GGS_Location & inOperand0,
+  public: static GGS_InputJokerActualParameterAST init_21__21_ (const class GGS_Location & inOperand0,
                                                                 const class GGS_U_33__32_ & inOperand1,
                                                                 Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_inputJokerActualParameterAST & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_InputJokerActualParameterAST & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -10956,42 +10956,42 @@ class GGS_inputJokerActualParameterAST : public GGS_actualParameterAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @inputJokerActualParameterAST class
+// Phase 2: pointer class for @InputJokerActualParameterAST class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_inputJokerActualParameterAST : public cPtr_actualParameterAST {
+class cPtr_InputJokerActualParameterAST : public cPtr_ActualParameterAST {
 
 //--------------------------------- Initializers
-  public: void inputJokerActualParameterAST_init_21__21_ (const class GGS_Location & inOperand0,
+  public: void InputJokerActualParameterAST_init_21__21_ (const class GGS_Location & inOperand0,
                                                           const class GGS_U_33__32_ & inOperand1,
                                                           Compiler * inCompiler) ;
 
 
 //--- Extension func isCompatibleWith
-  public: virtual class GGS_Bool getter_isCompatibleWith (const class GGS_formalArgumentPassingModeAST _inFormalPassingMode,
+  public: virtual class GGS_Bool getter_isCompatibleWith (const class GGS_FormalArgumentPassingModeAST _inFormalPassingMode,
            const class GGS_String _inSelector,
            Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc checkAgainstFormalArgument
   public: virtual void method_checkAgainstFormalArgument (const class GGS_LocatedString arg_inUsefulnessCallerEntityName,
-           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
-           const class GGS_analysisContext arg_inAnalysisContext,
-           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_UsefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_AnalysisContext arg_inAnalysisContext,
+           class GGS_UnifiedTypeMap & arg_ioTypeMap,
            const class GGS_LocatedString arg_inFormalSelector,
-           const class GGS_unifiedTypeMapEntry arg_inFormalArgumentType,
-           const class GGS_formalArgumentPassingModeAST arg_inFormalArgumentPassingMode,
-           class GGS_localVarManager & arg_ioVariableMap,
-           class GGS__5B_actualParameterForGeneration_5D_ & arg_ioActualParameterListForGeneration,
+           const class GGS_UnifiedTypeMapEntry arg_inFormalArgumentType,
+           const class GGS_FormalArgumentPassingModeAST arg_inFormalArgumentPassingMode,
+           class GGS_LocalVarManager & arg_ioVariableMap,
+           class GGS__5B_ActualParameterForGeneration_5D_ & arg_ioActualParameterListForGeneration,
            class GGS_StringSet & arg_ioExclusiveVariableSet,
-           class GGS__5B_semanticInstructionForGeneration_5D_ & arg_ioInstructionListForGeneration,
+           class GGS__5B_SemanticInstructionForGeneration_5D_ & arg_ioInstructionListForGeneration,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc enterInActualOutputParameterList
-  public: virtual void method_enterInActualOutputParameterList (class GGS__5B_actualOutputArgumentAST_5D_ & arg_ioActualOutputArgumentList,
+  public: virtual void method_enterInActualOutputParameterList (class GGS__5B_ActualOutputArgumentAST_5D_ & arg_ioActualOutputArgumentList,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc enterParameterInSemanticContext
-  public: virtual void method_enterParameterInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
+  public: virtual void method_enterParameterInSemanticContext (class GGS_UnifiedTypeMap & arg_ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
@@ -11001,10 +11001,10 @@ class cPtr_inputJokerActualParameterAST : public cPtr_actualParameterAST {
 
 
 //--- Default constructor
-  public: cPtr_inputJokerActualParameterAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_InputJokerActualParameterAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_inputJokerActualParameterAST (const GGS_Location & in_mQualifierLocation,
+  public: cPtr_InputJokerActualParameterAST (const GGS_Location & in_mQualifierLocation,
                                              const GGS_U_33__32_ & in_mJokerIndex,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) ;
@@ -11013,7 +11013,7 @@ class cPtr_inputJokerActualParameterAST : public cPtr_actualParameterAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@inputJokerActualParameterAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@InputJokerActualParameterAST" ; }
 
 
 
@@ -11021,57 +11021,57 @@ class cPtr_inputJokerActualParameterAST : public cPtr_actualParameterAST {
 
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension proc @abstractLexicalRuleAST.checkLexicalRule
+//   Abstract extension proc @AbstractLexicalRuleAST.checkLexicalRule
 //--------------------------------------------------------------------------------------------------
 
-void callExtensionMethod_checkLexicalRule (class cPtr_abstractLexicalRuleAST * inObject,
-                                           class GGS_lexiqueAnalysisContext & io_ioLexiqueAnalysisContext,
+void callExtensionMethod_checkLexicalRule (class cPtr_AbstractLexicalRuleAST * inObject,
+                                           class GGS_LexiqueAnalysisContext & io_ioLexiqueAnalysisContext,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @lexiqueAnalysisContext struct
+// Phase 1: @LexiqueAnalysisContext struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lexiqueAnalysisContext final {
+class GGS_LexiqueAnalysisContext final {
 //--------------------------------- Properties
   public: GGS_String mProperty_mLexiqueName ;
   public: inline GGS_String readProperty_mLexiqueName (void) const {
     return mProperty_mLexiqueName ;
   }
 
-  public: GGS_lexicalRoutineMap mProperty_mLexicalRoutineMap ;
-  public: inline GGS_lexicalRoutineMap readProperty_mLexicalRoutineMap (void) const {
+  public: GGS_LexicalRoutineMap mProperty_mLexicalRoutineMap ;
+  public: inline GGS_LexicalRoutineMap readProperty_mLexicalRoutineMap (void) const {
     return mProperty_mLexicalRoutineMap ;
   }
 
-  public: GGS_lexicalFunctionMap mProperty_mLexicalFunctionMap ;
-  public: inline GGS_lexicalFunctionMap readProperty_mLexicalFunctionMap (void) const {
+  public: GGS_LexicalFunctionMap mProperty_mLexicalFunctionMap ;
+  public: inline GGS_LexicalFunctionMap readProperty_mLexicalFunctionMap (void) const {
     return mProperty_mLexicalFunctionMap ;
   }
 
-  public: GGS_lexicalMessageMap mProperty_mLexicalMessageMap ;
-  public: inline GGS_lexicalMessageMap readProperty_mLexicalMessageMap (void) const {
+  public: GGS_LexicalMessageMap mProperty_mLexicalMessageMap ;
+  public: inline GGS_LexicalMessageMap readProperty_mLexicalMessageMap (void) const {
     return mProperty_mLexicalMessageMap ;
   }
 
-  public: GGS_terminalMap mProperty_mTerminalMap ;
-  public: inline GGS_terminalMap readProperty_mTerminalMap (void) const {
+  public: GGS_TerminalMap mProperty_mTerminalMap ;
+  public: inline GGS_TerminalMap readProperty_mTerminalMap (void) const {
     return mProperty_mTerminalMap ;
   }
 
-  public: GGS__5B_terminalAST_5D_ mProperty_mTerminalList ;
-  public: inline GGS__5B_terminalAST_5D_ readProperty_mTerminalList (void) const {
+  public: GGS__5B_TerminalAST_5D_ mProperty_mTerminalList ;
+  public: inline GGS__5B_TerminalAST_5D_ readProperty_mTerminalList (void) const {
     return mProperty_mTerminalList ;
   }
 
-  public: GGS_lexicalAttributeMap mProperty_mLexicalAttributeMap ;
-  public: inline GGS_lexicalAttributeMap readProperty_mLexicalAttributeMap (void) const {
+  public: GGS_LexicalAttributeMap mProperty_mLexicalAttributeMap ;
+  public: inline GGS_LexicalAttributeMap readProperty_mLexicalAttributeMap (void) const {
     return mProperty_mLexicalAttributeMap ;
   }
 
-  public: GGS_lexicalExplicitTokenListMapMap mProperty_mLexicalTokenListMap ;
-  public: inline GGS_lexicalExplicitTokenListMapMap readProperty_mLexicalTokenListMap (void) const {
+  public: GGS_LexicalExplicitTokenListMapMap mProperty_mLexicalTokenListMap ;
+  public: inline GGS_LexicalExplicitTokenListMapMap readProperty_mLexicalTokenListMap (void) const {
     return mProperty_mLexicalTokenListMap ;
   }
 
@@ -11090,38 +11090,38 @@ class GGS_lexiqueAnalysisContext final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_lexiqueAnalysisContext (void) ;
+  public: GGS_LexiqueAnalysisContext (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setMLexiqueName (const GGS_String & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mLexiqueName = inValue ;
   }
 
-  public: inline void setter_setMLexicalRoutineMap (const GGS_lexicalRoutineMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMLexicalRoutineMap (const GGS_LexicalRoutineMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mLexicalRoutineMap = inValue ;
   }
 
-  public: inline void setter_setMLexicalFunctionMap (const GGS_lexicalFunctionMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMLexicalFunctionMap (const GGS_LexicalFunctionMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mLexicalFunctionMap = inValue ;
   }
 
-  public: inline void setter_setMLexicalMessageMap (const GGS_lexicalMessageMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMLexicalMessageMap (const GGS_LexicalMessageMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mLexicalMessageMap = inValue ;
   }
 
-  public: inline void setter_setMTerminalMap (const GGS_terminalMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMTerminalMap (const GGS_TerminalMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mTerminalMap = inValue ;
   }
 
-  public: inline void setter_setMTerminalList (const GGS__5B_terminalAST_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMTerminalList (const GGS__5B_TerminalAST_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mTerminalList = inValue ;
   }
 
-  public: inline void setter_setMLexicalAttributeMap (const GGS_lexicalAttributeMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMLexicalAttributeMap (const GGS_LexicalAttributeMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mLexicalAttributeMap = inValue ;
   }
 
-  public: inline void setter_setMLexicalTokenListMap (const GGS_lexicalExplicitTokenListMapMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMLexicalTokenListMap (const GGS_LexicalExplicitTokenListMapMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mLexicalTokenListMap = inValue ;
   }
 
@@ -11137,34 +11137,34 @@ class GGS_lexiqueAnalysisContext final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_lexiqueAnalysisContext (const GGS_String & in_mLexiqueName,
-                                      const GGS_lexicalRoutineMap & in_mLexicalRoutineMap,
-                                      const GGS_lexicalFunctionMap & in_mLexicalFunctionMap,
-                                      const GGS_lexicalMessageMap & in_mLexicalMessageMap,
-                                      const GGS_terminalMap & in_mTerminalMap,
-                                      const GGS__5B_terminalAST_5D_ & in_mTerminalList,
-                                      const GGS_lexicalAttributeMap & in_mLexicalAttributeMap,
-                                      const GGS_lexicalExplicitTokenListMapMap & in_mLexicalTokenListMap,
+  public: GGS_LexiqueAnalysisContext (const GGS_String & in_mLexiqueName,
+                                      const GGS_LexicalRoutineMap & in_mLexicalRoutineMap,
+                                      const GGS_LexicalFunctionMap & in_mLexicalFunctionMap,
+                                      const GGS_LexicalMessageMap & in_mLexicalMessageMap,
+                                      const GGS_TerminalMap & in_mTerminalMap,
+                                      const GGS__5B_TerminalAST_5D_ & in_mTerminalList,
+                                      const GGS_LexicalAttributeMap & in_mLexicalAttributeMap,
+                                      const GGS_LexicalExplicitTokenListMapMap & in_mLexicalTokenListMap,
                                       const GGS_StringSet & in_mUnicodeStringToGenerate,
                                       const GGS_StringSet & in_mUnicodeTestFunctions) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_lexiqueAnalysisContext (const GGS_lexiqueAnalysisContext & inSource) ;
+  public: GGS_LexiqueAnalysisContext (const GGS_LexiqueAnalysisContext & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_lexiqueAnalysisContext & operator = (const GGS_lexiqueAnalysisContext & inSource) ;
+  public: GGS_LexiqueAnalysisContext & operator = (const GGS_LexiqueAnalysisContext & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_lexiqueAnalysisContext init_21__21__21__21__21__21__21__21__21__21_ (const class GGS_String & inOperand0,
-                                                                                          const class GGS_lexicalRoutineMap & inOperand1,
-                                                                                          const class GGS_lexicalFunctionMap & inOperand2,
-                                                                                          const class GGS_lexicalMessageMap & inOperand3,
-                                                                                          const class GGS_terminalMap & inOperand4,
-                                                                                          const class GGS__5B_terminalAST_5D_ & inOperand5,
-                                                                                          const class GGS_lexicalAttributeMap & inOperand6,
-                                                                                          const class GGS_lexicalExplicitTokenListMapMap & inOperand7,
+  public: static GGS_LexiqueAnalysisContext init_21__21__21__21__21__21__21__21__21__21_ (const class GGS_String & inOperand0,
+                                                                                          const class GGS_LexicalRoutineMap & inOperand1,
+                                                                                          const class GGS_LexicalFunctionMap & inOperand2,
+                                                                                          const class GGS_LexicalMessageMap & inOperand3,
+                                                                                          const class GGS_TerminalMap & inOperand4,
+                                                                                          const class GGS__5B_TerminalAST_5D_ & inOperand5,
+                                                                                          const class GGS_LexicalAttributeMap & inOperand6,
+                                                                                          const class GGS_LexicalExplicitTokenListMapMap & inOperand7,
                                                                                           const class GGS_StringSet & inOperand8,
                                                                                           const class GGS_StringSet & inOperand9,
                                                                                           Compiler * inCompiler
@@ -11189,30 +11189,30 @@ class GGS_lexiqueAnalysisContext final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension func @abstractLexicalRuleAST.generateLexicalRuleCode
+//   Abstract extension func @AbstractLexicalRuleAST.generateLexicalRuleCode
 //--------------------------------------------------------------------------------------------------
 
-class GGS_String callExtensionGetter_generateLexicalRuleCode (const class cPtr_abstractLexicalRuleAST * inObject,
+class GGS_String callExtensionGetter_generateLexicalRuleCode (const class cPtr_AbstractLexicalRuleAST * inObject,
                                                               const class GGS_String constin_inScannerClassName,
-                                                              const class GGS_lexiqueAnalysisContext constin__5F_inLexiqueAnalysisContext,
+                                                              const class GGS_LexiqueAnalysisContext constin__5F_inLexiqueAnalysisContext,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension func @abstractLexicalRuleAST.lexicalRuleUsesLoopLocalVar
+//   Abstract extension func @AbstractLexicalRuleAST.lexicalRuleUsesLoopLocalVar
 //--------------------------------------------------------------------------------------------------
 
-class GGS_Bool callExtensionGetter_lexicalRuleUsesLoopLocalVar (const class cPtr_abstractLexicalRuleAST * inObject,
+class GGS_Bool callExtensionGetter_lexicalRuleUsesLoopLocalVar (const class cPtr_AbstractLexicalRuleAST * inObject,
                                                                 Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension func @abstractLexicalRuleAST.generateSwiftCocoaCode
+//   Abstract extension func @AbstractLexicalRuleAST.generateSwiftCocoaCode
 //--------------------------------------------------------------------------------------------------
 
-class GGS_String callExtensionGetter_generateSwiftCocoaCode (const class cPtr_abstractLexicalRuleAST * inObject,
+class GGS_String callExtensionGetter_generateSwiftCocoaCode (const class cPtr_AbstractLexicalRuleAST * inObject,
                                                              const class GGS_String constin_inScannerClassName,
-                                                             const class GGS_lexiqueAnalysisContext constin__5F_inLexiqueAnalysisContext,
+                                                             const class GGS_LexiqueAnalysisContext constin__5F_inLexiqueAnalysisContext,
                                                              Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) ;
 

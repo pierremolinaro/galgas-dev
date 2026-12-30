@@ -49,13 +49,13 @@ GrammarVocabulary::~GrammarVocabulary (void) {
 //--------------------------------------------------------------------------------------------------
 
 void GrammarVocabulary::
-buildVocabulary (const GGS_terminalSymbolsMapForGrammarAnalysis & inTerminalSymbolMap,
-                 const GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis & inNonTerminalSymbolSortedListForGrammarAnalysis,
+buildVocabulary (const GGS_TerminalSymbolsMapForGrammarAnalysis & inTerminalSymbolMap,
+                 const GGS_NonTerminalSymbolSortedArrayForGrammarAnalysis & inNonTerminalSymbolSortedListForGrammarAnalysis,
                  const uint32_t inOriginalGrammarStartSymbol) {
   mOriginalGrammarSymbolsCount = 0 ;
 //--- Append terminal symbols
   mTerminalSymbolsCount = (int32_t) inTerminalSymbolMap.count () ;
-  UpEnumerator_terminalSymbolsMapForGrammarAnalysis t (inTerminalSymbolMap) ;
+  UpEnumerator_TerminalSymbolsMapForGrammarAnalysis t (inTerminalSymbolMap) ;
   while (t.hasCurrentObject ()) {
     mStringsArray.appendObject ("") ;  
     t.gotoNextObject () ;
@@ -70,7 +70,7 @@ buildVocabulary (const GGS_terminalSymbolsMapForGrammarAnalysis & inTerminalSymb
   mStringsArray.appendObject ("") ; // Empty string symbol
   mTerminalSymbolsCount += 1 ;
 //--- Append non terminal symbols from original grammar
-  UpEnumerator_nonTerminalSymbolSortedArrayForGrammarAnalysis nonTerminal (inNonTerminalSymbolSortedListForGrammarAnalysis) ;
+  UpEnumerator_NonTerminalSymbolSortedArrayForGrammarAnalysis nonTerminal (inNonTerminalSymbolSortedListForGrammarAnalysis) ;
   while (nonTerminal.hasCurrentObject ()) {
     mStringsArray.appendObject (nonTerminal.current (HERE).mProperty_mNonTerminalSymbol.mProperty_string.stringValue ()) ;  
     nonTerminal.gotoNextObject () ;
