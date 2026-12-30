@@ -44,8 +44,8 @@ mFixItArray (inFixItArray) {
 
 void appendFixItActions (GenericArray <FixItDescription> & ioArray,
                          const EnumFixItKind inKind,
-                         const GGS__5B_string_5D_ & inList) {
-  UpEnumerator__5B_string_5D_ enumerator (inList) ;
+                         const GGS__5B_String_5D_ & inList) {
+  UpEnumerator__5B_String_5D_ enumerator (inList) ;
   while (enumerator.hasCurrentObject ()) {
     const String s = enumerator.current (HERE).stringValue () ;
     ioArray.appendObject (FixItDescription (inKind, s)) ;
@@ -57,8 +57,8 @@ void appendFixItActions (GenericArray <FixItDescription> & ioArray,
 
 void appendFixItActions (GenericArray <FixItDescription> & ioArray,
                          const EnumFixItKind inKind,
-                         const GGS__5B_lstring_5D_ & inList) {
-  UpEnumerator__5B_lstring_5D_ enumerator (inList) ;
+                         const GGS__5B_lString_5D_ & inList) {
+  UpEnumerator__5B_lString_5D_ enumerator (inList) ;
   while (enumerator.hasCurrentObject ()) {
     const String s = enumerator.current (HERE).mProperty_string.stringValue () ;
     ioArray.appendObject (FixItDescription (inKind, s)) ;
@@ -83,7 +83,7 @@ void appendFixItActions (GenericArray <FixItDescription> & ioArray,
 
 void appendFixItActions (GenericArray <FixItDescription> & ioArray,
                          const EnumFixItKind inKind,
-                         const GGS_string & inString) {
+                         const GGS_String & inString) {
   const String s = inString.stringValue () ;
   ioArray.appendObject (FixItDescription (inKind, s)) ;
 }

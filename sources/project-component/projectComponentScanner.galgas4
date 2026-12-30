@@ -29,7 +29,7 @@ lexique projectComponentScanner {
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   var @Char charValue
-  var @string tokenString
+  var @String tokenString
   var @BigInt bigintValue
   var @u32 uint32value
 
@@ -248,7 +248,7 @@ lexique projectComponentScanner {
   //   CHARACTER STINGR
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  case $"string"$ ! tokenString style stringStyle #nonAtomicSelection #errorMessage "a character string constant \"...\""
+  case $literal-string$ ! tokenString style stringStyle #nonAtomicSelection #errorMessage "a character string constant \"...\""
   
   #errorMessage incorrectStringEnd : "string does not end with '\"'"
   
@@ -262,7 +262,7 @@ lexique projectComponentScanner {
     end
     select
     case '"' :
-      send $"string"$
+      send $literal-string$
     default
       error incorrectStringEnd
     end

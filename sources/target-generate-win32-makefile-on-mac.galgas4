@@ -21,10 +21,10 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-proc generateMakefileMinGWOnMacOSXTarget (let @string inProjectDirectory,
-                                          ?buildDirName: let @string inBuildDirectoryName,
-                                          let @string inProjectName) {
-  let @string dir = inProjectDirectory + "/makefile-win32-on-macosx"
+proc generateMakefileMinGWOnMacOSXTarget (let @String inProjectDirectory,
+                                          ?buildDirName: let @String inBuildDirectoryName,
+                                          let @String inProjectName) {
+  let @String dir = inProjectDirectory + "/makefile-win32-on-macosx"
   dir.makeDirectory ()
   let s1 = build_win32_on_mac (inProjectName, inBuildDirectoryName)
   s1.writeToExecutableFileWhenDifferentContents (dir + "/build.py", ?*)
@@ -38,12 +38,12 @@ proc generateMakefileMinGWOnMacOSXTarget (let @string inProjectDirectory,
   s5.writeToExecutableFileWhenDifferentContents (dir +"/build+release.py", ?*)
   let s6 = clean_win32_on_mac ()
   s6.writeToExecutableFileWhenDifferentContents (dir +"/clean.py", ?*)
-  @string.deleteFileIfExists (dir + "/makefile")
+  @String.deleteFileIfExists (dir + "/makefile")
 }
 
 //--------------------------------------------------------------------------------------------------
 
-private func clean_win32_on_mac () -> @string {
+private func clean_win32_on_mac () -> @String {
   result = """
 #! /usr/bin/python3
 # -*- coding: UTF-8 -*-
@@ -78,7 +78,7 @@ if childProcess.returncode != 0 :
 
 //--------------------------------------------------------------------------------------------------
 
-private func build_win32_on_mac (?@string project_name, ?@string build_dir_name) -> @string {
+private func build_win32_on_mac (?@String project_name, ?@String build_dir_name) -> @String {
   result = """
 #! /usr/bin/python3
 # -*- coding: UTF-8 -*-
@@ -117,7 +117,7 @@ buildForWin32OnMacOSX (dictionary, jsonFilePath, "#(!project_name)#", "#(!build_
 
 //--------------------------------------------------------------------------------------------------
 
-private func build_verbose_win32_on_mac () -> @string {
+private func build_verbose_win32_on_mac () -> @String {
   result = """
 #! /usr/bin/python3
 # -*- coding: UTF-8 -*-
@@ -152,7 +152,7 @@ if childProcess.returncode != 0 :
 
 //--------------------------------------------------------------------------------------------------
 
-private func build_debug_win32_on_mac () -> @string {
+private func build_debug_win32_on_mac () -> @String {
   result = """
 #! /usr/bin/python3
 # -*- coding: UTF-8 -*-
@@ -187,7 +187,7 @@ if childProcess.returncode != 0 :
 
 //--------------------------------------------------------------------------------------------------
 
-private func build_release_win32_on_mac () -> @string {
+private func build_release_win32_on_mac () -> @String {
   result = """
 #! /usr/bin/python3
 # -*- coding: UTF-8 -*-
@@ -222,7 +222,7 @@ if childProcess.returncode != 0 :
 
 //--------------------------------------------------------------------------------------------------
 
-private func build_lto_win32_on_mac () -> @string {
+private func build_lto_win32_on_mac () -> @String {
   result = """
 #! /usr/bin/python3
 # -*- coding: UTF-8 -*-

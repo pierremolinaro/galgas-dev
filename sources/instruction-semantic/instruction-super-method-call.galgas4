@@ -44,7 +44,7 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class @superMethodCallInstructionAST : @semanticInstructionAST {
-  private let @lstring mMethodName
+  private let @lString mMethodName
   private let [@actualParameterAST] mActualParameterList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -58,7 +58,7 @@ final class @superMethodCallInstructionAST : @semanticInstructionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticInstruction  (
-                        let @lstring inUsefulnessCallerEntityName,
+                        let @lString inUsefulnessCallerEntityName,
                         ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                         let @analysisContext inAnalysisContext,
                         ?!@unifiedTypeMap ioTypeMap,
@@ -134,7 +134,7 @@ final class @superMethodCallInstructionAST : @semanticInstructionAST {
 
 final class @superMethodCallInstructionForGeneration : @semanticInstructionForGeneration {
   private let @Location mInstructionLocation
-  private let @string mMethodName
+  private let @String mMethodName
   private let [@actualParameterForGeneration] mActualParameterList
   private let @Bool mHasCompilerArgument
   private let @unifiedTypeMapEntry mBaseType
@@ -145,11 +145,11 @@ final class @superMethodCallInstructionForGeneration : @semanticInstructionForGe
                                        ?!@u32 ioTemporaryVariableIndex,
                                        ?!@StringSet ioUnusedVariableCppNameSet,
                                        let @Bool _inGenerateSyntaxDirectedTranslationString,
-                                       ?!@string ioGeneratedCode) {
+                                       ?!@String ioGeneratedCode) {
   //---
-    var parameterCppNameList = [@string] ()
-    var jokerParametersToReleaseList = [@string] ()
-    var inputVariableList = [@string] ()
+    var parameterCppNameList = [@String] ()
+    var jokerParametersToReleaseList = [@String] ()
+    var inputVariableList = [@String] ()
     for actual in self.mActualParameterList do
       actual.generateActualParameter (!?ioInclusionSet, !?ioTemporaryVariableIndex, !?ioGeneratedCode, !?jokerParametersToReleaseList, !?inputVariableList, !?ioUnusedVariableCppNameSet, ?let parameterCppName)
       parameterCppNameList ++= parameterCppName

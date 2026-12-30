@@ -20,7 +20,7 @@
 //--------------------------------------------------------------------------------------------------
 
 final class @procCallInstructionAST : @semanticInstructionAST {
-  private let @lstring mRoutineName
+  private let @lString mRoutineName
   private let [@actualParameterAST] mActualParameterList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -33,7 +33,7 @@ final class @procCallInstructionAST : @semanticInstructionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSemanticInstruction (let @lstring inUsefulnessCallerEntityName,
+  override proc analyzeSemanticInstruction (let @lString inUsefulnessCallerEntityName,
                                               ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                               let @analysisContext inAnalysisContext,
                                               ?!@unifiedTypeMap ioTypeMap,
@@ -86,7 +86,7 @@ final class @procCallInstructionAST : @semanticInstructionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @procCallInstructionForGeneration : @semanticInstructionForGeneration {
-  private let @lstring routineMangledName #initArgLabel
+  private let @lString routineMangledName #initArgLabel
   private let [@actualParameterForGeneration] mActualParameterList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -95,13 +95,13 @@ final class @procCallInstructionForGeneration : @semanticInstructionForGeneratio
                                      ?!@u32 ioTemporaryVariableIndex,
                                      ?!@StringSet ioUnusedVariableCppNameSet,
                                      @Bool _inGenerateSyntaxDirectedTranslationString,
-                                     ?!@string ioGeneratedCode) {
+                                     ?!@String ioGeneratedCode) {
     ioInclusionSet ++= "proc-" + self.routineMangledName.string.fileNameRepresentation
     ioGeneratedCode += "{\n"
   //--- Parameters
-    var [@string] parameterCppNameList = @()
-    var [@string] jokerParametersToReleaseList = @()
-    var [@string] inputVariableList = @()
+    var [@String] parameterCppNameList = @()
+    var [@String] jokerParametersToReleaseList = @()
+    var [@String] inputVariableList = @()
     for entry in self.mActualParameterList do
       entry.generateActualParameter (
         !?ioInclusionSet,

@@ -109,7 +109,7 @@ final class @templateStringIfInstructionAST : @templateStringAbstractInstruction
   //
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc templateInstructionAnalysis (let @lstring inUsefulnessCallerEntityName,
+  override proc templateInstructionAnalysis (let @lString inUsefulnessCallerEntityName,
                                              ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                              let @analysisContext inAnalysisContext,
                                              ?!@unifiedTypeMap ioTypeMap,
@@ -192,9 +192,9 @@ final class @templateStringIfInstructionForGeneration : @templateStringInstructi
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc templateCodeGeneration (@string inTargetVarCppName,
-                                        @string inColumnVarCppName,
-                                        ?!@string ioGeneratedCode,
+  override proc templateCodeGeneration (@String inTargetVarCppName,
+                                        @String inColumnVarCppName,
+                                        ?!@String ioGeneratedCode,
                                         ?!@StringSet ioInclusionSet,
                                         ?!@u32 ioTemporaryVariableIndex,
                                         ?!@StringSet ioUnusedVariableCppNameSet,
@@ -205,7 +205,7 @@ final class @templateStringIfInstructionForGeneration : @templateStringInstructi
       !?ioTemporaryVariableIndex,
       !?ioUnusedVariableCppNameSet,
       !?ioGeneratedCode,
-      ?let @string testVar
+      ?let @String testVar
     )
   //--- Then branch
     ioGeneratedCode += "if (GalgasBool::boolTrue == " + testVar + ") {\n"

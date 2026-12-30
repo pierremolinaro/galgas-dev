@@ -27,9 +27,9 @@ abstract class @lexicalExpressionAST {
 
   abstract proc checkLexicalExpression (?!@lexiqueAnalysisContext _ioLexiqueAnalysisContext)
 
-  abstract func generateSwiftConditionCode (?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string
+  abstract func generateSwiftConditionCode (?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String
 
-  abstract func generateCppConditionCode (?context:let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string
+  abstract func generateCppConditionCode (?context:let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String
 
 }
 
@@ -50,7 +50,7 @@ final class @lexicalOrExpressionAST : @lexicalExpressionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func generateSwiftConditionCode (?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @string {
+  override func generateSwiftConditionCode (?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
     result = self.mLeftOperand.generateSwiftConditionCode (inLexiqueAnalysisContext)
     result += " || "
     result += self.mRightOperand.generateSwiftConditionCode (inLexiqueAnalysisContext)
@@ -58,7 +58,7 @@ final class @lexicalOrExpressionAST : @lexicalExpressionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func generateCppConditionCode (?context:let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @string {
+  override func generateCppConditionCode (?context:let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
     result = self.mLeftOperand.generateCppConditionCode (!context: inLexiqueAnalysisContext)
     result += " || "
     result += self.mRightOperand.generateCppConditionCode (!context: inLexiqueAnalysisContext)
@@ -73,7 +73,7 @@ final class @lexicalOrExpressionAST : @lexicalExpressionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @lexicalCharacterSetMatchAST : @lexicalExpressionAST {
-  private let @lstring mCharacterSetName
+  private let @lString mCharacterSetName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -85,13 +85,13 @@ final class @lexicalCharacterSetMatchAST : @lexicalExpressionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func generateSwiftConditionCode (?let @lexiqueAnalysisContext _inLexiqueAnalysisContext ) -> @string {
+  override func generateSwiftConditionCode (?let @lexiqueAnalysisContext _inLexiqueAnalysisContext ) -> @String {
     result = "self.testForChar_" +  self.mCharacterSetName.string + " ()"
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func generateCppConditionCode (?context:let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
+  override func generateCppConditionCode (?context:let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
     result = "testForChar_" + self.mCharacterSetName.string + " ()"
   }
 
@@ -113,7 +113,7 @@ final class @lexicalCharacterMatchAST : @lexicalExpressionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func generateSwiftConditionCode (?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
+  override func generateSwiftConditionCode (?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
     result = "self.testForInputChar ("
     result += self.mCharacter.char.u32.string
     result += ")"
@@ -121,7 +121,7 @@ final class @lexicalCharacterMatchAST : @lexicalExpressionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func generateCppConditionCode (?context:let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
+  override func generateCppConditionCode (?context:let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
     result = "testForInputUTF32Char ("
     result += self.mCharacter.char.utf32CharConstantRepresentation
     result += ")"
@@ -146,7 +146,7 @@ final class @lexicalCharacterIntervalMatchAST : @lexicalExpressionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func generateSwiftConditionCode (?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
+  override func generateSwiftConditionCode (?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
     result = ""
     result = "self.testForInput (fromChar: "
     result += self.mLowerBound.char.u32.string
@@ -157,7 +157,7 @@ final class @lexicalCharacterIntervalMatchAST : @lexicalExpressionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func generateCppConditionCode (?context:let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
+  override func generateCppConditionCode (?context:let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
     result = ""
     result = "testForInputUTF32CharRange ("
     result += self.mLowerBound.char.utf32CharConstantRepresentation
@@ -175,7 +175,7 @@ final class @lexicalCharacterIntervalMatchAST : @lexicalExpressionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @lexicalStringMatchAST : @lexicalExpressionAST {
-  private let @lstring mString
+  private let @lString mString
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -185,14 +185,14 @@ final class @lexicalStringMatchAST : @lexicalExpressionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func generateSwiftConditionCode (?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
+  override func generateSwiftConditionCode (?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
     result = "self.testForInputString (" + self.mString.string.utf8Representation
     result += ", advance: true)"
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func generateCppConditionCode (?context:let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @string {
+  override func generateCppConditionCode (?context:let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
     result = "testForInputUTF32String (kUnicodeString_" + inLexiqueAnalysisContext.mLexiqueName.identifierRepresentation + "_" + self.mString.string.identifierRepresentation
     result += ", true)"
   }
@@ -206,9 +206,9 @@ final class @lexicalStringMatchAST : @lexicalExpressionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @lexicalStringNotMatchAST : @lexicalExpressionAST {
-  private let [@lstring] mStringArray
+  private let [@lString] mStringArray
   private let @Bool advanceOnMatch
-  private let @lstring mErrorMessage
+  private let @lString mErrorMessage
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -221,7 +221,7 @@ final class @lexicalStringNotMatchAST : @lexicalExpressionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func generateSwiftConditionCode (?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
+  override func generateSwiftConditionCode (?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
     result = "self.notTestForInputString (["
     for lstr in self.mStringArray
       do result += lstr.string.utf8RepresentationEscapingQuestionMark
@@ -232,7 +232,7 @@ final class @lexicalStringNotMatchAST : @lexicalExpressionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func generateCppConditionCode (?context:let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @string {
+  override func generateCppConditionCode (?context:let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
     result = "notTestForInputUTF32String ({"
     for lstr in self.mStringArray
     do

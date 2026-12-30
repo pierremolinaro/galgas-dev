@@ -35,7 +35,7 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class @lexicalErrorInstructionAST : @lexicalInstructionAST {
-  private let @lstring mErrorMessageName
+  private let @lString mErrorMessageName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -46,8 +46,8 @@ final class @lexicalErrorInstructionAST : @lexicalInstructionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func generateSwiftInstructionCode (?let @string _inScannerClassName,
-                                              ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
+  override func generateSwiftInstructionCode (?let @String _inScannerClassName,
+                                              ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
     result = "scanningOk = false\n"
   }
 
@@ -60,8 +60,8 @@ final class @lexicalErrorInstructionAST : @lexicalInstructionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 
-  override func generateLexicalInstructionCode (?let @string inScannerClassName,
-                              ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
+  override func generateLexicalInstructionCode (?let @String inScannerClassName,
+                              ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
     result = "lexicalError (gLexicalMessage_" + inScannerClassName + "_" + self.mErrorMessageName + " COMMA_LINE_AND_SOURCE_FILE) ;\n"
   }
 

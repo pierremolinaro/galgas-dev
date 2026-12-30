@@ -22,7 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-private let @lstring timer_type_name = "Timer".nowhere
+private let @lString timer_type_name = "Timer".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
@@ -53,13 +53,13 @@ final class @timerTypeDeclarationAST : @semanticDeclarationAST {
     ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
     ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
     ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lstring ("@" + timer_type_name.string, .nowhere)
+    let key = @lString ("@" + timer_type_name.string, .nowhere)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func keyRepresentation () ->@string {
+  override func keyRepresentation () ->@String {
     result = "@" + timer_type_name
   }
 
@@ -96,7 +96,7 @@ final class @timerTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"string",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
@@ -179,9 +179,9 @@ final class @timerTypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lstring] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  let @string _inProductDirectory,
+                                  let @String _inProductDirectory,
                                   let @semanticContext _inSemanticContext,
                                   ?!@unifiedTypeMap ioTypeMap,
                                   let @predefinedTypes _inPredefinedTypes,
@@ -216,7 +216,7 @@ final class @timerTypeDeclarationAST : @semanticDeclarationAST {
 
 //--------------------------------------------------------------------------------------------------
 
-private func timerCppDeclarationString () -> @string {
+private func timerCppDeclarationString () -> @String {
     result = """
 //--------------------------------------------------------------------------------------------------
 //   @Timer type

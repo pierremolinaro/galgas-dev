@@ -24,39 +24,39 @@
 //--------------------------------------------------------------------------------------------------
 
 extension @lexicalRoutineOrFunctionFormalInputArgumentAST {
-  abstract func generateSwiftCocoaRoutineOrFunctionArgument () -> @string
+  abstract func generateSwiftCocoaRoutineOrFunctionArgument () -> @String
 }
 
 //--------------------------------------------------------------------------------------------------
 
 override func @lexicalAttributeInputArgumentAST.generateSwiftCocoaRoutineOrFunctionArgument
-  () -> @string {
+  () -> @String {
   result = "mLexicalAttribute_" + self.mAttributeName
 }
 
 //--------------------------------------------------------------------------------------------------
 
 override func @lexicalCharacterInputArgumentAST.generateSwiftCocoaRoutineOrFunctionArgument
-  () -> @string {
+  () -> @String {
   result = self.mCharacter.char.u32.string
 }
 
 //--------------------------------------------------------------------------------------------------
 
-override func @lexicalUnsignedInputArgumentAST.generateSwiftCocoaRoutineOrFunctionArgument () -> @string {
+override func @lexicalUnsignedInputArgumentAST.generateSwiftCocoaRoutineOrFunctionArgument () -> @String {
   result = self.mUnsigned.bigint.string
 }
 
 //--------------------------------------------------------------------------------------------------
 
 override func @lexicalCurrentCharacterInputArgumentAST.generateSwiftCocoaRoutineOrFunctionArgument
-  () -> @string {
+  () -> @String {
   result = "self.previousChar"
 }
 
 //--------------------------------------------------------------------------------------------------
 
-override func @lexicalFunctionInputArgumentAST.generateSwiftCocoaRoutineOrFunctionArgument () -> @string {
+override func @lexicalFunctionInputArgumentAST.generateSwiftCocoaRoutineOrFunctionArgument () -> @String {
   result = "self.function_" + self.mFunctionName + " ("
   for lexicalActualInputArgument in self.mFunctionActualArgumentList
   do result += lexicalActualInputArgument.generateSwiftCocoaRoutineOrFunctionArgument
@@ -68,22 +68,22 @@ override func @lexicalFunctionInputArgumentAST.generateSwiftCocoaRoutineOrFuncti
 //--------------------------------------------------------------------------------------------------
 
 extension @lexicalSendDefaultActionAST {
-  abstract func generateSwiftCocoaDefaultSendCode(?let @string inScannerClassName) -> @string
+  abstract func generateSwiftCocoaDefaultSendCode(?let @String inScannerClassName) -> @String
 }
 
 //--------------------------------------------------------------------------------------------------
 
 override func @lexicalSendTerminalByDefaultAST.generateSwiftCocoaDefaultSendCode
-  (?let @string inScannerClassName
-  ) -> @string {
+  (?let @String inScannerClassName
+  ) -> @String {
   result = "tokenCode = " + inScannerClassName + "_1_" + self.mDefaultSentTerminal.string.identifierRepresentation + " ;\n"
 }
 
 //--------------------------------------------------------------------------------------------------
 
 override func @lexicalErrorByDefaultAST.generateSwiftCocoaDefaultSendCode
-  (?let @string _inScannerClassName
-  ) -> @string {
+  (?let @String _inScannerClassName
+  ) -> @String {
   result = "scanningOk = false\n"
 }
 

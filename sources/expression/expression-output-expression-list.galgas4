@@ -20,14 +20,14 @@
 //--------------------------------------------------------------------------------------------------
 
 struct @actualOutputArgumentAST {
-  public let @lstring mActualSelector
+  public let @lString mActualSelector
   public let @semanticExpressionAST mExpression
   public let @Location mEndOfExpressionLocation
 }
 
 //--------------------------------------------------------------------------------------------------
 
-func [@actualOutputArgumentAST].initializerSignature () -> @string {
+func [@actualOutputArgumentAST].initializerSignature () -> @String {
   result = "init"
   for effectiveParameter in self do
     result += "!" + effectiveParameter.mActualSelector
@@ -36,7 +36,7 @@ func [@actualOutputArgumentAST].initializerSignature () -> @string {
 
 //--------------------------------------------------------------------------------------------------
 
-func [@actualOutputArgumentAST].subcriptSignature () -> @string {
+func [@actualOutputArgumentAST].subcriptSignature () -> @String {
   result = ""
   for effectiveParameter in self do
     result += "?" + effectiveParameter.mActualSelector
@@ -64,7 +64,7 @@ syntax extension galgas4Syntax {
     outExpressionList = @()
     select
       repeat
-        let @lstring selector
+        let @lString selector
         select
           $!selector:$ (?selector)
 //        or § 
@@ -88,7 +88,7 @@ syntax extension galgas4Syntax {
                                            ![@actualOutputArgumentAST] outExpressionList) {
     outExpressionList = @()
     repeat
-      let @lstring selector
+      let @lString selector
       select
         $!selector:$ (?selector)
 //      or §

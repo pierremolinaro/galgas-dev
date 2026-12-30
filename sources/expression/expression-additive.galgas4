@@ -134,7 +134,7 @@ override proc @rightShiftExpressionAST.enterExpressionInSemanticContext
 //································································································
 
 override proc @rightShiftExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let @lstring inUsefulnessCallerEntityName,
+  (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   ?inferenceType: let @unifiedTypeMapEntry inInferenceType,
   let @analysisContext inAnalysisContext,
@@ -206,7 +206,7 @@ override proc @leftShiftExpressionAST.enterExpressionInSemanticContext
 //································································································
 
 override proc @leftShiftExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let @lstring inUsefulnessCallerEntityName,
+  (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   ?inferenceType: let @unifiedTypeMapEntry inInferenceType,
   let @analysisContext inAnalysisContext,
@@ -278,7 +278,7 @@ override proc @addExpressionNoOverflowAST.enterExpressionInSemanticContext
 //································································································
 
 override proc @addExpressionNoOverflowAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let @lstring inUsefulnessCallerEntityName,
+  (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   ?inferenceType: let @unifiedTypeMapEntry inInferenceType,
   let @analysisContext inAnalysisContext,
@@ -345,7 +345,7 @@ override proc @addExpressionAST.enterExpressionInSemanticContext
 //································································································
 
 override proc @addExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let @lstring inUsefulnessCallerEntityName,
+  (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   ?inferenceType: let @unifiedTypeMapEntry inInferenceType,
   let @analysisContext inAnalysisContext,
@@ -411,7 +411,7 @@ override proc @subExpressionNoOverflowAST.enterExpressionInSemanticContext
 //································································································
 
 override proc @subExpressionNoOverflowAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let @lstring inUsefulnessCallerEntityName,
+  (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   ?inferenceType: let @unifiedTypeMapEntry inInferenceType,
   let @analysisContext inAnalysisContext,
@@ -478,7 +478,7 @@ override proc @subExpressionAST.enterExpressionInSemanticContext
 //································································································
 
 override proc @subExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let @lstring inUsefulnessCallerEntityName,
+  (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   ?inferenceType: let @unifiedTypeMapEntry inInferenceType,
   let @analysisContext inAnalysisContext,
@@ -564,18 +564,18 @@ final class @binaryOperatorExpressionForGeneration : @semanticExpressionForGener
 //································································································
 
 override proc @binaryOperatorExpressionForGeneration.generateExpression
-  (?!@string ioGeneratedCode,
+  (?!@String ioGeneratedCode,
   ?!@StringSet ioInclusionSet,
   ?!@u32 ioTemporaryVariableIndex,
   ?!@StringSet ioUnusedVariableCppNameSet,
-  !@string outCppExpression ) {
+  !@String outCppExpression ) {
   self.mLeftExpression.mResultType.addHeaderFileName (!?ioInclusionSet)
 //--- Left operand
   self.mLeftExpression.generateExpression (!?ioGeneratedCode, !?ioInclusionSet, !?ioTemporaryVariableIndex, !?ioUnusedVariableCppNameSet, ?let leftTemporaryOperand)
 //--- Right operand
   self.mRightExpression.generateExpression (!?ioGeneratedCode, !?ioInclusionSet, !?ioTemporaryVariableIndex, !?ioUnusedVariableCppNameSet, ?let rightTemporaryOperand)
 //--- Generate Comparison
-  let @string operatorString
+  let @String operatorString
   let @Bool hasCompilerOption
   switch self.mOperator
   case rightShift    :

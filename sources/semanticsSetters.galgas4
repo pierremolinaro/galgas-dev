@@ -24,9 +24,9 @@
 
 proc enterModifierWithInputArgument (?!@setterMap ioSetterMap,
   ?!@unifiedTypeMap ioUnifiedTypeMap,
-  ?argTypeName:let @string inInputArgumentTypeName,
-  ?argName:let @string inInputArgumentName,
-  ?setterName:let @string inSetterName,
+  ?argTypeName:let @String inInputArgumentTypeName,
+  ?argName:let @String inInputArgumentName,
+  ?setterName:let @String inSetterName,
   ?compilerArg:let @Bool inHasCompilerArgument) {
   !?ioUnifiedTypeMap.makeEntryFromString (inInputArgumentTypeName, ?let argumentTypeIndex)
   var [@formalParameterSignatureElement] argList = @()
@@ -44,11 +44,11 @@ proc enterModifierWithInputArgument (?!@setterMap ioSetterMap,
 
 proc enterModifierWithOutputAndInputArguments (?!@setterMap ioSetterMap,
   ?!@unifiedTypeMap ioUnifiedTypeMap,
-  ?outputArgTypeName:let @string inOutputArgumentTypeName,
-  ?outputArgName:let @string inOutputArgumentName,
-  ?inputArgTypeName:let @string inInputArgumentTypeName,
-  ?inputArgName:let @string inInputArgumentName,
-  ?setterName:let @string inSetterName,
+  ?outputArgTypeName:let @String inOutputArgumentTypeName,
+  ?outputArgName:let @String inOutputArgumentName,
+  ?inputArgTypeName:let @String inInputArgumentTypeName,
+  ?inputArgName:let @String inInputArgumentName,
+  ?setterName:let @String inSetterName,
   ?compilerArg:let @Bool inHasCompilerArgument) {
   !?ioUnifiedTypeMap.makeEntryFromString (inOutputArgumentTypeName, ?let outputArgumentTypeIndex)
   !?ioUnifiedTypeMap.makeEntryFromString (inInputArgumentTypeName, ?let inputArgumentTypeIndex)
@@ -68,11 +68,11 @@ proc enterModifierWithOutputAndInputArguments (?!@setterMap ioSetterMap,
 
 proc enterModifierWith2InputArguments (?!@setterMap ioSetterMap,
   ?!@unifiedTypeMap ioUnifiedTypeMap,
-  ?arg1TypeName:let @string inInputArgument1TypeName,
-  ?arg1Name:let @string inInputArgument1Name,
-  ?arg2TypeName:let @string inInputArgument2TypeName,
-  ?arg2Name:let @string inInputArgument2Name,
-  ?setterName:let @string inSetterName,
+  ?arg1TypeName:let @String inInputArgument1TypeName,
+  ?arg1Name:let @String inInputArgument1Name,
+  ?arg2TypeName:let @String inInputArgument2TypeName,
+  ?arg2Name:let @String inInputArgument2Name,
+  ?setterName:let @String inSetterName,
   ?compilerArg:let @Bool inHasCompilerArgument) {
   var [@formalParameterSignatureElement] argList = @()
   !?ioUnifiedTypeMap.makeEntryFromString (inInputArgument1TypeName, ?@unifiedTypeMapEntry argumentTypeIndex)
@@ -91,7 +91,7 @@ proc enterModifierWith2InputArguments (?!@setterMap ioSetterMap,
 //--------------------------------------------------------------------------------------------------
 
 proc enterModifierWithoutArgument (?!@setterMap ioSetterMap,
-                                   @string inSetterName,
+                                   @String inSetterName,
                                    ?compilerArg: @Bool inHasCompilerArgument) {
   !?ioSetterMap.insertOrReplace (
     inSetterName.nowhere,

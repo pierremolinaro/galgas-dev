@@ -27,14 +27,14 @@
 //--------------------------------------------------------------------------------------------------
 
 proc @semanticInstructionForGeneration.appendSyntaxSignature ( // Capture all semantic instructions
-  let @string _inPosfix,
+  let @String _inPosfix,
   ?![@semanticInstructionForGeneration] _ioInstructionListForGeneration) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
 func syntaxSignatureOfInstructionList (
-  ?let @string inPosfix,
+  ?let @String inPosfix,
   ?let [@semanticInstructionForGeneration] inInstructionList)
   -> [@semanticInstructionForGeneration]
 {

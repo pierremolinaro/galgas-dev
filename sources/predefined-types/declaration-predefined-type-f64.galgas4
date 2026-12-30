@@ -22,7 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-private let @lstring f64_type_name = "F64".nowhere
+private let @lString f64_type_name = "F64".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
@@ -53,13 +53,13 @@ final class @F64TypeDeclarationAST : @semanticDeclarationAST {
     ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
     ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
     ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lstring ("@" + f64_type_name.string, .nowhere)
+    let key = @lString ("@" + f64_type_name.string, .nowhere)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func keyRepresentation () ->@string {
+  override func keyRepresentation () ->@String {
     result = "@" + f64_type_name
   }
 
@@ -103,7 +103,7 @@ final class @F64TypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"string",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
@@ -283,9 +283,9 @@ final class @F64TypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lstring] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  let @string _inProductDirectory,
+                                  let @String _inProductDirectory,
                                   let @semanticContext _inSemanticContext,
                                   ?!@unifiedTypeMap ioTypeMap,
                                   let @predefinedTypes _inPredefinedTypes,
@@ -320,7 +320,7 @@ final class @F64TypeDeclarationAST : @semanticDeclarationAST {
 
 //--------------------------------------------------------------------------------------------------
 
-private func f64CppDeclarationString () -> @string {
+private func f64CppDeclarationString () -> @String {
     result = """
 //--------------------------------------------------------------------------------------------------
 //  F64 type

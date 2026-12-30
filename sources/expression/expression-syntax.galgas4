@@ -27,10 +27,10 @@ syntax galgas4Syntax : galgasScanner4 {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <type_definition> (?!@galgasDeclarationAST ioDeclarations,
-                          !@lstring outTypeName)
+                          !@lString outTypeName)
 
   rule <simple_type_definition> (?!@galgasDeclarationAST _ioDeclarations,
-                                 !@lstring outTypeName)
+                                 !@lString outTypeName)
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

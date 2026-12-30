@@ -107,7 +107,7 @@ override proc @andExpressionAST.enterExpressionInSemanticContext
 //································································································
 
 override proc @andExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let @lstring inUsefulnessCallerEntityName,
+  (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   ?inferenceType: let @unifiedTypeMapEntry inInferenceType,
   let @analysisContext inAnalysisContext,
@@ -164,7 +164,7 @@ override proc @andShortExpressionAST.enterExpressionInSemanticContext
 //································································································
 
 override proc @andShortExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let @lstring inUsefulnessCallerEntityName,
+  (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   ?inferenceType: let @unifiedTypeMapEntry inInferenceType,
   let @analysisContext inAnalysisContext,
@@ -219,11 +219,11 @@ final class @andShortExpressionForGeneration : @semanticExpressionForGeneration 
 //································································································
 
 override proc @andShortExpressionForGeneration.generateExpression
-  (?!@string ioGeneratedCode,
+  (?!@String ioGeneratedCode,
   ?!@StringSet ioInclusionSet,
   ?!@u32 ioTemporaryVariableIndex,
   ?!@StringSet ioUnusedVariableCppNameSet,
-  !@string outCppExpression ) {
+  !@String outCppExpression ) {
   self.mLeftExpression.mResultType.addHeaderFileName (!?ioInclusionSet)
 //--- Left operand
   self.mLeftExpression.generateExpression
@@ -231,7 +231,7 @@ override proc @andShortExpressionForGeneration.generateExpression
     !?ioInclusionSet,
     !?ioTemporaryVariableIndex,
     !?ioUnusedVariableCppNameSet,
-    ?let @string leftTemporaryOperand
+    ?let @String leftTemporaryOperand
   )
 //--- Generate Comparison
   let testVar = "test_" + ioTemporaryVariableIndex.string ; ioTemporaryVariableIndex += 1
@@ -244,7 +244,7 @@ override proc @andShortExpressionForGeneration.generateExpression
     !?ioInclusionSet,
     !?ioTemporaryVariableIndex,
     !?ioUnusedVariableCppNameSet,
-    ?let @string rightTemporaryOperand
+    ?let @String rightTemporaryOperand
   )
   ioGeneratedCode += testVar + " = " + rightTemporaryOperand + " ;\n"
   !?ioGeneratedCode.decIndentation (2)

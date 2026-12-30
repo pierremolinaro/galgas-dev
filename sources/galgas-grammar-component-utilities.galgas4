@@ -75,7 +75,7 @@ proc handleNonTerminalDeclarationsFromRuleList (?!@nonTerminalSymbolMapForGramma
 //--------------------------------------------------------------------------------------------------
 
 proc buildRuleList (let @nonTerminalSymbolMapForGrammarAnalysis inNonTerminalMapForGrammarAnalysis,
-                    let @lstring inSyntaxComponentName,
+                    let @lString inSyntaxComponentName,
                     let [@syntaxRuleAST] inRuleList,
                     ?!@terminalSymbolsMapForGrammarAnalysis ioActuallyUsedTerminalSymbolMap,
                     ?![@syntaxComponentForGrammarAnalysis] ioSyntaxComponentListForGrammarAnalysis,

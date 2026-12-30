@@ -22,7 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-func @Location.sourceFile () -> @string {
+func @Location.sourceFile () -> @String {
   if self.isNowhere then
     result = "SOURCE_FILE (\"\", 0)"
   else
@@ -32,17 +32,17 @@ func @Location.sourceFile () -> @string {
 
 //--------------------------------------------------------------------------------------------------
 
-func @Location.commaSourceFile () -> @string {
+func @Location.commaSourceFile () -> @String {
   result = " COMMA_" + self.sourceFile
 }
 
 //--------------------------------------------------------------------------------------------------
 
-let @string gCompilerCppName = "inCompiler"
+let @String gCompilerCppName = "inCompiler"
 
 //--------------------------------------------------------------------------------------------------
 
-let @string gSyntaxDirectedTranslationResultVarName = "ioSyntaxDirectedTranslationResult"
+let @String gSyntaxDirectedTranslationResultVarName = "ioSyntaxDirectedTranslationResult"
 
 //--------------------------------------------------------------------------------------------------
 
@@ -115,7 +115,7 @@ map @lexiqueComponentMapForSemanticAnalysis {
 //--------------------------------------------------------------------------------------------------
 
 map @syntaxComponentMap {
-  let @lstring mLexiqueName
+  let @lString mLexiqueName
   let [@nonterminalDeclarationAST] mNonterminalDeclarationList
   let [@syntaxRuleAST] mRuleList
   let @Bool mHasTranslateFeature
@@ -227,7 +227,7 @@ map @extensionSetterMapForBuildingContext {
 //--------------------------------------------------------------------------------------------------
 
 map @extensionGetterMapForType {
-  public let @lstring mResultTypeName
+  public let @lString mResultTypeName
   public let [@formalInputParameterAST] mInputFormalParameterList
   public let @methodQualifier mQualifier
   #insertSetter insertKey #errorMessage "the '%K' func has been already declared in %L"
@@ -246,12 +246,12 @@ map @extensionGetterMapForBuildingContext {
 //--------------------------------------------------------------------------------------------------
 
 extension @semanticDeclarationAST {
-  abstract func keyRepresentation () -> @string
+  abstract func keyRepresentation () -> @String
 }
 
 //--------------------------------------------------------------------------------------------------
 
-override func @galgas3SyntaxComponentAST.keyRepresentation () -> @string {
+override func @galgas3SyntaxComponentAST.keyRepresentation () -> @String {
   result = "syntax " + self.mSyntaxComponentName
 }
 
@@ -267,7 +267,7 @@ proc addExtensions (let @extensionInitializerForBuildingContext inExtensionIniti
      let @extensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
      ?!@semanticContext _ioSemanticContext,
      ?!@unifiedTypeMap ioTypeMap,
-     let @lstring inTypeName,
+     let @lString inTypeName,
      ?isClass: let @Bool inIsClass,
      ?!@initializerMap ioInitializerMap,
      ?!@getterMap ioGetterMap,

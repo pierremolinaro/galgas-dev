@@ -51,7 +51,7 @@ override proc @literalCharExpressionAST.enterExpressionInSemanticContext
 //································································································
 
 override proc @literalCharExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let @lstring _inUsefulnessCallerEntityName,
+  (?usefulnessCallerEntityName: let @lString _inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
   ?inferenceType: let @unifiedTypeMapEntry _inType,
   let @analysisContext inAnalysisContext,
@@ -77,11 +77,11 @@ final class @literalCharExpressionForGeneration : @semanticExpressionForGenerati
 //································································································
 
 override proc @literalCharExpressionForGeneration.generateExpression
-  (?!@string _ioGeneratedCode,
+  (?!@String _ioGeneratedCode,
   ?!@StringSet _ioInclusionSet,
   ?!@u32 _ioTemporaryVariableIndex,
   ?!@StringSet _ioUnusedVariableCppNameSet,
-  !@string outCppExpression ) {
+  !@String outCppExpression ) {
   outCppExpression = "GGS_Char (utf32 (" + self.mCharacter.u32.string + "))"
 }
 

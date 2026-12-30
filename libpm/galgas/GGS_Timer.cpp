@@ -15,14 +15,14 @@ mTimer () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_Timer::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_Timer::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s.appendCString ("<not built>") ;
   }else{
     s.appendString (mTimer.timeString ()) ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -79,10 +79,10 @@ GGS_u_33__32_ GGS_Timer::getter_msFromStart (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_Timer::getter_string (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
+GGS_String GGS_Timer::getter_string (UNUSED_LOCATION_ARGS) const {
+  GGS_String result ;
   if (isValid ()) {
-    result = GGS_string (mTimer.timeString ()) ;
+    result = GGS_String (mTimer.timeString ()) ;
   }
   return result ;
 }

@@ -93,27 +93,27 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 struct @associatedValue {
-  public let @lstring typeName
-  public let @lstring valueName
+  public let @lString typeName
+  public let @lString valueName
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct @enumConstant {
-  public let @lstring name
+  public let @lString name
   public let [@associatedValue] associatedValueTypeList
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class @enumDeclarationAST : @semanticDeclarationAST {
-  private let @lstring enumTypeName
+  private let @lString enumTypeName
   private let [@enumConstant] mConstantList
   private let @structComparison comparison #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func associatedDeclaration () -> @string? {
+  override func associatedDeclaration () -> @String? {
     result = """
 #(for constant in self.mConstantList do
       if constant.associatedValueTypeList.count > 0 then
@@ -144,7 +144,7 @@ final class @enumDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func keyRepresentation () -> @string {
+  override func keyRepresentation () -> @String {
     result = "enum @" + self.enumTypeName
   }
 
@@ -153,7 +153,7 @@ final class @enumDeclarationAST : @semanticDeclarationAST {
   override proc addAssociatedElement (?!@galgasDeclarationAST ioDeclarations) {
     for constant in self.mConstantList do
       if constant.associatedValueTypeList.count > 0 then
-        let associatedTypeName = @lstring (
+        let associatedTypeName = @lString (
           makeEmbeddedTypeName (!outer: self.enumTypeName, !inner: constant.name),
           constant.name
         )
@@ -196,14 +196,14 @@ final class @enumDeclarationAST : @semanticDeclarationAST {
         ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
         ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
         ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList ) {
-    let key = @lstring ("@" + self.enumTypeName, self.enumTypeName.location)
+    let key = @lString ("@" + self.enumTypeName, self.enumTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   //--- There is a circular reference if all constants names current type in associated values
     var circularReference = true
     for constant in self.mConstantList while circularReference do
       var namesCurrentType = false
       for associatedValue in constant.associatedValueTypeList while not namesCurrentType do
-        let propertyKey = @lstring ("@" + associatedValue.typeName, associatedValue.typeName)
+        let propertyKey = @lString ("@" + associatedValue.typeName, associatedValue.typeName)
         if propertyKey.string == key.string then
           namesCurrentType = true
         end
@@ -216,7 +216,7 @@ final class @enumDeclarationAST : @semanticDeclarationAST {
     if circularReference then
       for constant in self.mConstantList do
         for associatedValue in constant.associatedValueTypeList do
-          let propertyKey = @lstring ("@" + associatedValue.typeName, associatedValue.typeName)
+          let propertyKey = @lString ("@" + associatedValue.typeName, associatedValue.typeName)
           if propertyKey.string != key.string then
             !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: propertyKey)
           end
@@ -332,9 +332,9 @@ final class @enumDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lstring] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  @string _inProductDirectory,
+                                  @String _inProductDirectory,
                                   @semanticContext _inSemanticContext,
                                   ?!@unifiedTypeMap ioTypeMap,
                                   @predefinedTypes _inPredefinedTypes,
@@ -347,7 +347,7 @@ final class @enumDeclarationAST : @semanticDeclarationAST {
     end
   //--- Constant list
     var [@unifiedTypeMapEntry] associatedValuesTypes = @()
-    var constantList = [@string] ()
+    var constantList = [@String] ()
     var [@enumConstantForGeneration] enumConstantListForGeneration = @()
     var constantMap = @constantIndexMap ()
     for constant in self.mConstantList do
@@ -408,7 +408,7 @@ final class @enumDeclarationAST : @semanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 struct @enumConstantForGeneration {
-  public let @string name
+  public let @String name
   public let [@associatedValueDescriptor] associatedValueTypeList
 }
 
@@ -421,7 +421,7 @@ final class @enumTypeForGeneration : @semanticTypeForGeneration {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc appendDeclaration1 (?!@StringSet _ioInclusionSet,
-                                     !@string outHeader ) {
+                                     !@String outHeader ) {
 //    for type in self.associatedValuesTypes do
 //      type.addHeaderFileName1 (!?ioInclusionSet)
 //    end
@@ -463,7 +463,7 @@ final class @enumTypeForGeneration : @semanticTypeForGeneration {
 
   override proc appendSpecificImplementation (let @unifiedTypeMap _inTypeMap,
                                               ?!@StringSet ioInclusionSet,
-                                              !@string outImplementation) {
+                                              !@String outImplementation) {
     for type in self.associatedValuesTypes do
       type.addHeaderFileName (!?ioInclusionSet)
     end
@@ -498,8 +498,8 @@ final class @enumTypeForGeneration : @semanticTypeForGeneration {
 //!  CODE GENERATION (no associated values)
 //--------------------------------------------------------------------------------------------------
 
-private func enumTypeHeader1NoAssociatedValues (?@string type_identifier,
-                                                ?[@enumConstantForGeneration] constant_list) -> @string {
+private func enumTypeHeader1NoAssociatedValues (?@String type_identifier,
+                                                ?[@enumConstantForGeneration] constant_list) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //   enum @#(!type_identifier)# (no associated value)
@@ -542,10 +542,10 @@ class GGS_#(!type_identifier)# final {
 
 //--------------------------------------------------------------------------------------------------
 
-private func enumTypeSpecificImplementationNoAssociatedValues (@string type_name,
-                                             ?@string type_identifier,
+private func enumTypeSpecificImplementationNoAssociatedValues (@String type_name,
+                                             ?@String type_identifier,
                                              ?[@enumConstantForGeneration] constant_list,
-                                             ?@Bool generate_comparison) -> @string {
+                                             ?@Bool generate_comparison) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //  Enum @#(!type_name)# (no associated value)
@@ -585,14 +585,14 @@ GGS_Bool GGS_#(!type_identifier)#::is (const Enumeration inTestedValue) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_#(!type_identifier)#::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_#(!type_identifier)#::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = gEnumNameArrayFor_#(!type_identifier)# [size_t (mEnumerationValue)] ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 #(if generate_comparison then
@@ -620,9 +620,9 @@ ComparisonResult GGS_#(!type_identifier)#::objectCompare (const GGS_#(!type_iden
 //!  CODE GENERATION (with associated values)
 //--------------------------------------------------------------------------------------------------
 
-private func enumTypeHeader1WithAssociatedValues (?@string type_identifier,
-                                                  ?@string type_name,
-                                                  ?[@enumConstantForGeneration] constant_list) -> @string {
+private func enumTypeHeader1WithAssociatedValues (?@String type_identifier,
+                                                  ?@String type_name,
+                                                  ?[@enumConstantForGeneration] constant_list) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //   enum @#(!type_identifier)# (with associated values)
@@ -681,10 +681,10 @@ end
 
 //--------------------------------------------------------------------------------------------------
 
-private func enumTypeSpecificImplementationWithAssociatedValues (@string type_name,
-                                             ?@string type_identifier,
+private func enumTypeSpecificImplementationWithAssociatedValues (@String type_name,
+                                             ?@String type_identifier,
                                              ?[@enumConstantForGeneration] constant_list,
-                                             ?@Bool generate_comparison) -> @string {
+                                             ?@Bool generate_comparison) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //  Enum @#(!type_name)#  (with associated values)
@@ -838,8 +838,8 @@ end)#
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_#(!type_identifier)#::getter_description (UNUSED_LOCATION_ARGS) const {
-  return GGS_string (gEnumNameArrayFor_#(!type_identifier)# [uint32_t (mEnumerationValue)]) ;
+GGS_String GGS_#(!type_identifier)#::getter_description (UNUSED_LOCATION_ARGS) const {
+  return GGS_String (gEnumNameArrayFor_#(!type_identifier)# [uint32_t (mEnumerationValue)]) ;
 }
 
 #(if generate_comparison then

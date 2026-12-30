@@ -183,49 +183,49 @@ GGS_BigInt GGS_U_38_::getter_bigint (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_U_38_::getter_string (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
+GGS_String GGS_U_38_::getter_string (UNUSED_LOCATION_ARGS) const {
+  GGS_String result ;
   if (isValid ()) {
     String s ;
     s.appendUnsigned (mU8) ;
-    result = GGS_string (s) ;
+    result = GGS_String (s) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_U_38_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_U_38_::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (isValid ()) {
     s.appendUnsigned (mU8) ;
   }else{
     s.appendCString ("<not built>") ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_U_38_::getter_hexString (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
+GGS_String GGS_U_38_::getter_hexString (UNUSED_LOCATION_ARGS) const {
+  GGS_String result ;
   if (isValid ()) {
     String s ;
     s.appendCString ("0x") ;
     s.appendUnsignedHex (mU8) ;
-    result = GGS_string (s) ;
+    result = GGS_String (s) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_U_38_::getter_xString (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
+GGS_String GGS_U_38_::getter_xString (UNUSED_LOCATION_ARGS) const {
+  GGS_String result ;
   if (isValid ()) {
     String s ;
     s.appendUnsignedHex (mU8) ;
-    result = GGS_string (s) ;
+    result = GGS_String (s) ;
   }
   return result ;
 }

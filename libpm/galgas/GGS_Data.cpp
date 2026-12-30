@@ -32,7 +32,7 @@ GGS_Data GGS_Data::init (UNUSED_LOCATION_ARGS) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Data GGS_Data::init_21_contentsAtPath (const GGS_string & inFilePath,
+GGS_Data GGS_Data::init_21_contentsAtPath (const GGS_String & inFilePath,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) {
   GGS_Data result ;
@@ -70,7 +70,7 @@ ComparisonResult GGS_Data::objectCompare (const GGS_Data & inOperand) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_Data::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_Data::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (isValid ()) {
     s.appendSigned (mData.count ()) ;
@@ -81,7 +81,7 @@ GGS_string GGS_Data::getter_description (UNUSED_LOCATION_ARGS) const {
   }else{
     s.appendCString ("<not built>") ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -96,8 +96,8 @@ GGS_u_33__32_ GGS_Data::getter_count (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_Data::getter_cStringRepresentation (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
+GGS_String GGS_Data::getter_cStringRepresentation (UNUSED_LOCATION_ARGS) const {
+  GGS_String result ;
   if (isValid ()) {
     String s ;
     s.appendUnsigned (mData (0 COMMA_HERE)) ;
@@ -108,7 +108,7 @@ GGS_string GGS_Data::getter_cStringRepresentation (UNUSED_LOCATION_ARGS) const {
         s.appendCString ("\n") ;
       }
     }
-    result = GGS_string (s) ;
+    result = GGS_String (s) ;
   }
   return result ;
 }
@@ -175,7 +175,7 @@ void GGS_Data::setter_appendUIntLE (GGS_u_33__32_ inArgument0
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_Data::setter_appendUTF_38_String (GGS_string inString
+void GGS_Data::setter_appendUTF_38_String (GGS_String inString
                                            COMMA_UNUSED_LOCATION_ARGS) {
   if (inString.isValid ()) {
     const String s = inString.stringValue () ;
@@ -202,7 +202,7 @@ void GGS_Data::setter_appendData (GGS_Data inData
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_Data::method_writeToFileWhenDifferentContents (GGS_string inFilePath,
+void GGS_Data::method_writeToFileWhenDifferentContents (GGS_String inFilePath,
                                                         GGS_Bool & outFileWritten,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) const {
@@ -252,7 +252,7 @@ void GGS_Data::method_writeToFileWhenDifferentContents (GGS_string inFilePath,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_Data::method_writeToFile (GGS_string inFilePath,
+void GGS_Data::method_writeToFile (GGS_String inFilePath,
                                    Compiler * inCompiler
                                    COMMA_LOCATION_ARGS) const {
   if (inFilePath.isValid ()) {
@@ -293,7 +293,7 @@ void GGS_Data::method_writeToFile (GGS_string inFilePath,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_Data::method_writeToExecutableFile (GGS_string inFilePath,
+void GGS_Data::method_writeToExecutableFile (GGS_String inFilePath,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const {
   if (inFilePath.isValid ()) {

@@ -9,7 +9,7 @@ proc testsuite_type_categories() {
   !?aList.append (3)
   !?aList.append (4)
   print ("Sum 1 + 2 + 3 + 4 = ") ; println (aList.sum.description)
-  print ("Hello !") ; println (@lstring ("Hello", .here).op.description)
+  print ("Hello !") ; println (@lString ("Hello", .here).op.description)
   let @U64 v
   let cst = 7
   cst.u64.square (?v)
@@ -17,10 +17,10 @@ proc testsuite_type_categories() {
   let @u32 u
   aList.sum (?u)
   println (u.description)
-  let @string s
-  let strcst = @lstring ("Hello", .here) ; strcst.op (?s)
+  let @String s
+  let strcst = @lString ("Hello", .here) ; strcst.op (?s)
   println (s.description)
-  var ls = @lstring ("Hello", .here)
+  var ls = @lString ("Hello", .here)
   !?ls.appendInt (3)
   println (ls.description)
   !?aList.appendSquare (9)
@@ -41,7 +41,7 @@ func [@u32].sum() -> @u32 {
   end
 }
 
-func @lstring.op() -> @string {
+func @lString.op() -> @String {
   result = self.string + " !"
 }
 
@@ -57,12 +57,12 @@ proc [@u32].sum (!@u32 outResult) {
   end
 }
 
-proc @lstring.op (!@string outResult) {
+proc @lString.op (!@String outResult) {
   outResult = self.string + " !"
 }
 
 //----------- Extension setters
-mutating proc @lstring.appendInt (@u32 inValue) {
+mutating proc @lString.appendInt (@u32 inValue) {
   self.string += inValue.string
 }
 
@@ -74,7 +74,7 @@ mutating proc [@U64].prependSquare (let @U64 inValue) {
   !?self.insert (inValue.square, !at: 0)
 }
 
-mutating proc @string.concatList (let [@string] inList) {
+mutating proc @String.concatList (let [@String] inList) {
   for value in inList do
     self += value
   end

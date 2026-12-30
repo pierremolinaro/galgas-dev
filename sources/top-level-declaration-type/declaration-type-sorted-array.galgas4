@@ -33,7 +33,7 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <sorted_array_sort_descriptor> (?![@sortedArraySortDescriptorAST] ioSortedListSortDescriptorList) {
-    $identifier$ (?let @lstring propertyName)
+    $identifier$ (?let @lString propertyName)
     let @Bool ascending
     select
       $<$
@@ -53,20 +53,20 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 struct @sortedArraySortDescriptorAST {
-  public let @lstring mSortedAttributeName
+  public let @lString mSortedAttributeName
   public let @Bool mAscending
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class @sortedArrayTypeDeclarationAST : @semanticDeclarationAST {
-  private let @lstring sortedArrayTypeName #initArgLabel
-  private let @lstring elementTypeName #initArgLabel
+  private let @lString sortedArrayTypeName #initArgLabel
+  private let @lString elementTypeName #initArgLabel
   private let [@sortedArraySortDescriptorAST] sortDescriptorList #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func keyRepresentation () ->@string {
+  override func keyRepresentation () ->@String {
     result = "sorted array [@" + self.sortedArrayTypeName + "]"
   }
 
@@ -95,9 +95,9 @@ final class @sortedArrayTypeDeclarationAST : @semanticDeclarationAST {
                     ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
                     ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
                     ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lstring ("@" + self.sortedArrayTypeName, self.sortedArrayTypeName.location)
+    let key = @lString ("@" + self.sortedArrayTypeName, self.sortedArrayTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
-    let elementKey = @lstring ("@" + self.elementTypeName, self.elementTypeName.location)
+    let elementKey = @lString ("@" + self.elementTypeName, self.elementTypeName.location)
     !?ioSemanticTypePrecedenceGraph.noteNode (@("@" + self.elementTypeName, self.elementTypeName))
     !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: elementKey)
   }
@@ -278,9 +278,9 @@ final class @sortedArrayTypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lstring] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  let @string _inProductDirectory,
+                                  let @String _inProductDirectory,
                                   let @semanticContext _inSemanticContext,
                                   ?!@unifiedTypeMap ioTypeMap,
                                   let @predefinedTypes _inPredefinedTypes,
@@ -340,7 +340,7 @@ final class @sortedArrayTypeDeclarationAST : @semanticDeclarationAST {
 
 struct @sortedArraySortProperty {
   let @Bool ascending
-  let @string name
+  let @String name
   let @unifiedTypeMapEntry type
 }
 
@@ -353,7 +353,7 @@ final class @sortedArrayTypeForGeneration : @semanticTypeForGeneration {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc appendDeclaration1 (?!@StringSet ioInclusionSet,
-                                    !@string outHeader) {
+                                    !@String outHeader) {
     let selfTypeDefinition = self.mSelfTypeEntry.definition
     self.elementType.addHeaderFileName1 (!?ioInclusionSet)
     outHeader = sortedArrayTypeHeader1 (
@@ -382,7 +382,7 @@ final class @sortedArrayTypeForGeneration : @semanticTypeForGeneration {
 
   override proc appendSpecificImplementation (let @unifiedTypeMap _inTypeMap,
                                               ?!@StringSet ioInclusionSet,
-                                              !@string outImplementation) {
+                                              !@String outImplementation) {
     self.elementType.addHeaderFileName (!?ioInclusionSet)
     self.mSelfTypeEntry.addHeaderFileName (!?ioInclusionSet)
     let selfTypeDefinition = self.mSelfTypeEntry.definition
@@ -401,9 +401,9 @@ final class @sortedArrayTypeForGeneration : @semanticTypeForGeneration {
 
 //--------------------------------------------------------------------------------------------------
 
-private func sortedArrayTypeHeader1 (@string type_name,
-                                     ?@string type_identifier,
-                                     ?@string element_type_identifier) -> @string {
+private func sortedArrayTypeHeader1 (@String type_name,
+                                     ?@String type_identifier,
+                                     ?@String element_type_identifier) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //#(!" Phase 1: " + type_name + " array")#
@@ -492,11 +492,11 @@ class GGS_#(!type_identifier)# final {
 
 //--------------------------------------------------------------------------------------------------
 
-private func sortedArrayTypeSpecificImplementation (@string type_name,
-                                                    ?@string type_identifier,
-                                                    ?@string element_type_identifier,
+private func sortedArrayTypeSpecificImplementation (@String type_name,
+                                                    ?@String type_identifier,
+                                                    ?@String element_type_identifier,
                                                     ?@Bool generate_comparison,
-                                                    ?[@sortedArraySortProperty] sort_property_array) -> @string {
+                                                    ?[@sortedArraySortProperty] sort_property_array) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //#(!"Class for element of '@" + type_name + "' array")#
@@ -565,7 +565,7 @@ void GGS_#(!type_identifier)#::removeAll (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_#(!type_identifier)#::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_#(!type_identifier)#::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -577,7 +577,7 @@ GGS_string GGS_#(!type_identifier)#::getter_description (UNUSED_LOCATION_ARGS) c
       s.appendCString ("s") ;
     }
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------

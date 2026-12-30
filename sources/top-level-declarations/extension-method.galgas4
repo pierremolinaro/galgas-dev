@@ -23,7 +23,7 @@ syntax extension galgas4Syntax {
 
   rule <declaration> (?!@galgasDeclarationAST ioDeclarations) {
     $proc$
-    <simple_type_definition> (!?ioDeclarations, ?var @lstring typeName)
+    <simple_type_definition> (!?ioDeclarations, ?var @lString typeName)
     $.$
     repeat
     while
@@ -31,7 +31,7 @@ syntax extension galgas4Syntax {
       typeName = makeEmbeddedTypeLName (!outer: typeName, !inner: t)
       $.$
     end
-    $identifier$ (?let @lstring methodName) indexing (extensionMethodDefinition)
+    $identifier$ (?let @lString methodName) indexing (extensionMethodDefinition)
     <formal_parameter_list> (!?ioDeclarations, ?let [@formalParameterAST] formalParameterList)
     ${$
     <semantic_instruction_list> (!?ioDeclarations, ?let [@semanticInstructionAST] routineInstructionList)
@@ -49,10 +49,10 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <method_declaration> (let @lstring inTypeName,
+  rule <method_declaration> (let @lString inTypeName,
                              ?!@galgasDeclarationAST ioDeclarations) {
     $proc$
-    $identifier$ (?let @lstring methodName) indexing (extensionMethodDefinition)
+    $identifier$ (?let @lString methodName) indexing (extensionMethodDefinition)
     <formal_parameter_list> (!?ioDeclarations, ?let [@formalParameterAST] formalParameterList)
     ${$
     <semantic_instruction_list> (!?ioDeclarations, ?let [@semanticInstructionAST] routineInstructionList)
@@ -75,15 +75,15 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class @extensionMethodAST : @semanticDeclarationAST {
-  private let @lstring mTypeName
-  private let @lstring mExtensionMethodName
+  private let @lString mTypeName
+  private let @lString mExtensionMethodName
   private let [@formalParameterAST] mExtensionMethodFormalParameterList
   private let [@semanticInstructionAST] mExtensionMethodInstructionList
   private let @Location mEndOfMethodLocation
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func keyRepresentation () -> @string {
+  override func keyRepresentation () -> @String {
     result = "extension proc @" + self.mTypeName + " " + self.mExtensionMethodName
   }
 
@@ -97,7 +97,7 @@ final class @extensionMethodAST : @semanticDeclarationAST {
      ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
      ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
      ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lstring (
+    let key = @lString (
       "extension proc @" + self.mTypeName + " " + self.mExtensionMethodName,
       self.mExtensionMethodName.location
     )
@@ -133,9 +133,9 @@ final class @extensionMethodAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lstring] _ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@lString] _ioUsefulnessRootEntities,
                                     ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                    let @string _inProductDirectory,
+                                    let @String _inProductDirectory,
                                     let @semanticContext inSemanticContext,
                                     ?!@unifiedTypeMap ioTypeMap,
                                     let @predefinedTypes inPredefinedTypes,
@@ -147,8 +147,8 @@ final class @extensionMethodAST : @semanticDeclarationAST {
     !?ioUsefulEntitiesGraph.addEdge (!from: typeNameForUsefulness, !to: nameForUsefulness)
   //--- Self type
     let @unifiedTypeMapEntry selfType = ioTypeMap.typeMapEntryForLKey ( self.mTypeName)
-    let @string selfObjectNameString
-    let @string selfObjectPropertyAccessorString
+    let @String selfObjectNameString
+    let @String selfObjectPropertyAccessorString
     let @Bool implementedAsFunction
   //--- Check self type is a class
     let isClass = selfType.definition.typeKind is classType
@@ -225,7 +225,7 @@ override proc @extensionMethodAST.buildExtensionListMaps (
 
 final class @extensionMethodForGeneration : @semanticDeclarationWithHeaderForGeneration {
   private let @unifiedTypeMapEntry mReceiverType
-  private let @string mExtensionMethodName
+  private let @String mExtensionMethodName
   private let @Bool mImplementedAsFunction
   private let [@formalParameterForGeneration] mExtensionMethodFormalParameterList
   private let [@typedProperty] mTypedAttributeList
@@ -241,7 +241,7 @@ override func @extensionMethodForGeneration.headerKind () ->@headerKind {
 //································································································
 
 override proc @extensionMethodForGeneration.appendDeclaration1 (?!@StringSet _ioInclusionSet,
-                                                                  !@string outHeader) {
+                                                                  !@String outHeader) {
   if self.mImplementedAsFunction then
     outHeader = extensionMethodAsFunctionDeclaration (
       self.mReceiverType.definition.typeName.string,
@@ -261,7 +261,7 @@ override proc @extensionMethodForGeneration.appendDeclaration1 (?!@StringSet _io
 
 override proc @extensionMethodForGeneration.appendSpecificImplementation (let @unifiedTypeMap _inTypeMap,
                                                     ?!@StringSet ioInclusionSet,
-                                                    !@string outImplementation) {
+                                                    !@String outImplementation) {
   if self.mImplementedAsFunction then
     var [@formalParameterForGeneration] extensionMethodFormalParameterList = self.mExtensionMethodFormalParameterList
     !?extensionMethodFormalParameterList.insert (
@@ -280,7 +280,7 @@ override proc @extensionMethodForGeneration.appendSpecificImplementation (let @u
       true, // Generate location Argument
       false, // Do not generate 'resetTemplateString'
       false, // Do not generate syntaxDirectedTranslationString argument
-      ?let @string code
+      ?let @String code
     )
     outImplementation = extensionMethodAsFunctionImplementation (
       self.mReceiverType.definition.typeName.string,
@@ -314,7 +314,7 @@ override proc @extensionMethodForGeneration.appendSpecificImplementation (let @u
       self.mExtensionMethodName,
       self.mExtensionMethodFormalParameterList,
       self.mSemanticInstructionListForGeneration,
-      ?let @string methodImplementation
+      ?let @String methodImplementation
     )
     outImplementation = extensionMethodImplementation (
       self.mReceiverType.definition.typeName.string,
@@ -327,9 +327,9 @@ override proc @extensionMethodForGeneration.appendSpecificImplementation (let @u
 
 //--------------------------------------------------------------------------------------------------
 
-private func extensionMethodDeclaration (@string class_name,
-                                         @string method_name,
-                                         [@formalParameterForGeneration] formal_argument_list) -> @string {
+private func extensionMethodDeclaration (@String class_name,
+                                         @String method_name,
+                                         [@formalParameterForGeneration] formal_argument_list) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //   Extension proc @#(!class_name)#.#(!method_name)#
@@ -356,9 +356,9 @@ void callExtensionMethod_#(!method_name.identifierRepresentation)# (#(?^)#class 
 
 //--------------------------------------------------------------------------------------------------
 
-private func extensionMethodAsFunctionDeclaration (@string type_name,
-                                                   @string method_name,
-                                                   [@formalParameterForGeneration] formal_argument_list) -> @string {
+private func extensionMethodAsFunctionDeclaration (@String type_name,
+                                                   @String method_name,
+                                                   [@formalParameterForGeneration] formal_argument_list) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //   Extension proc @#(!type_name)#.#(!method_name)#
@@ -385,10 +385,10 @@ void extensionMethod_#(!method_name.identifierRepresentation)# (#(?^)#const clas
 
 //--------------------------------------------------------------------------------------------------
 
-private func extensionMethodImplementation (@string class_name,
-                                            @string method_name,
+private func extensionMethodImplementation (@String class_name,
+                                            @String method_name,
                                             [@formalParameterForGeneration] formal_argument_list,
-                                            @string method_implementation) -> @string {
+                                            @String method_implementation) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //   Extension proc @#(!class_name)#.#(!method_name)#
@@ -443,9 +443,9 @@ void callExtensionMethod_#(!method_name.identifierRepresentation)# (#(?^)#cPtr_#
 
 //--------------------------------------------------------------------------------------------------
 
-func extensionMethodAsFunctionImplementation (@string type_name,
-                                              @string method_name,
-                                              @string method_implementation) -> @string {
+func extensionMethodAsFunctionImplementation (@String type_name,
+                                              @String method_name,
+                                              @String method_implementation) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //   Extension proc @#(!type_name)#.#(!method_name)#

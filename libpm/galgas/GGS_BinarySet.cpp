@@ -57,7 +57,7 @@ GGS_BinarySet GGS_BinarySet::init_21_bit (const GGS_u_33__32_ & inBitIndex
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_BinarySet GGS_BinarySet::init_21_predicateString (const GGS_string & inBitString,
+GGS_BinarySet GGS_BinarySet::init_21_predicateString (const GGS_String & inBitString,
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) {
   GGS_BinarySet result ;
@@ -390,7 +390,7 @@ GGS_BinarySet GGS_BinarySet::operator_tilde (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_BinarySet::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_BinarySet::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s.appendCString ("<not built>") ;
@@ -406,7 +406,7 @@ GGS_string GGS_BinarySet::getter_description (UNUSED_LOCATION_ARGS) const {
       s.appendCString ("s") ;
     }
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -605,15 +605,15 @@ GGS__5B_U_36__34__5D_ GGS_BinarySet::getter_uint_36__34_ValueList (const GGS_u_3
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_string_5D_ GGS_BinarySet::getter_stringValueListWithNameList (const GGS_u_33__32_ & inVariableCount,
-                                                                      const GGS__5B_string_5D_ & inStringList,
+GGS__5B_String_5D_ GGS_BinarySet::getter_stringValueListWithNameList (const GGS_u_33__32_ & inVariableCount,
+                                                                      const GGS__5B_String_5D_ & inStringList,
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) const {
-  GGS__5B_string_5D_ result ;
+  GGS__5B_String_5D_ result ;
   if (isValid () && inVariableCount.isValid () && inStringList.isValid ()) {
     GenericUniqueArray <uint64_t> valuesArray ;
     mBDD.buildValue64Array (valuesArray, inVariableCount.u32 ()) ;
-    result = GGS__5B_string_5D_::init (THERE) ;
+    result = GGS__5B_String_5D_::init (THERE) ;
     for (int32_t i=0 ; i<valuesArray.count () ; i++) {
       const uint32_t v = (uint32_t) (valuesArray (i COMMA_HERE) & UINT32_MAX) ;
       GGS_u_33__32_ object = GGS_u_33__32_ (v) ;
@@ -625,10 +625,10 @@ GGS__5B_string_5D_ GGS_BinarySet::getter_stringValueListWithNameList (const GGS_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_string_5D_ GGS_BinarySet::getter_compressedStringValueList (const GGS_u_33__32_ & inVariableCount,
+GGS__5B_String_5D_ GGS_BinarySet::getter_compressedStringValueList (const GGS_u_33__32_ & inVariableCount,
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) const {
-  GGS__5B_string_5D_ result ;
+  GGS__5B_String_5D_ result ;
   if (isValid () && inVariableCount.isValid ()) {
     const uint32_t variableCount = inVariableCount.u32 () ;
     const uint32_t actualVariableCount = mBDD.significantVariableCount () ;
@@ -643,10 +643,10 @@ GGS__5B_string_5D_ GGS_BinarySet::getter_compressedStringValueList (const GGS_u_
     }else{
       GenericUniqueArray <String> valuesArray ;
       mBDD.buildCompressedBigEndianStringValueArray (valuesArray, variableCount COMMA_THERE) ;
-      result = GGS__5B_string_5D_::init (THERE) ;
+      result = GGS__5B_String_5D_::init (THERE) ;
       for (int32_t i=0 ; i<valuesArray.count () ; i++) {
         const String v = valuesArray (i COMMA_HERE) ;
-        result.plusPlusAssignOperation (GGS_string (v) COMMA_HERE) ;
+        result.plusPlusAssignOperation (GGS_String (v) COMMA_HERE) ;
       }
     }
   }
@@ -655,16 +655,16 @@ GGS__5B_string_5D_ GGS_BinarySet::getter_compressedStringValueList (const GGS_u_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_string_5D_ GGS_BinarySet::getter_stringValueList (const GGS_u_33__32_ & inVariableCount
+GGS__5B_String_5D_ GGS_BinarySet::getter_stringValueList (const GGS_u_33__32_ & inVariableCount
                                                           COMMA_LOCATION_ARGS) const {
-  GGS__5B_string_5D_ result ;
+  GGS__5B_String_5D_ result ;
   if (isValid () && inVariableCount.isValid ()) {
     GenericUniqueArray <String> valuesArray ;
     mBDD.buildBigEndianStringValueArray (valuesArray, inVariableCount.u32 ()) ;
-    result = GGS__5B_string_5D_::init (THERE) ;
+    result = GGS__5B_String_5D_::init (THERE) ;
     for (int32_t i=0 ; i<valuesArray.count () ; i++) {
       const String v = valuesArray (i COMMA_HERE) ;
-      result.plusPlusAssignOperation (GGS_string (v) COMMA_HERE) ;
+      result.plusPlusAssignOperation (GGS_String (v) COMMA_HERE) ;
     }
   }
   return result ;
@@ -672,8 +672,8 @@ GGS__5B_string_5D_ GGS_BinarySet::getter_stringValueList (const GGS_u_33__32_ & 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_BinarySet::getter_predicateStringValue (LOCATION_ARGS) const {
-  return GGS_string (mBDD.queryStringValue (THERE)) ;
+GGS_String GGS_BinarySet::getter_predicateStringValue (LOCATION_ARGS) const {
+  return GGS_String (mBDD.queryStringValue (THERE)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -722,14 +722,14 @@ GGS_BinarySet GGS_BinarySet::getter_existOnBitIndexAndBeyond (const GGS_u_33__32
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_BinarySet::getter_print (const GGS__5B_string_5D_ & inVariableList,
+GGS_String GGS_BinarySet::getter_print (const GGS__5B_String_5D_ & inVariableList,
                                         const GGS__5B_u_33__32__5D_ & inBDDCount
                                         COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
+  GGS_String result ;
   if (isValid () && inVariableList.isValid () && inBDDCount.isValid ()) {
     GenericUniqueArray <String> variablesNames ;
     GenericUniqueArray <int32_t> bitCounts ;
-    UpEnumerator__5B_string_5D_ variableEnumerator (inVariableList) ;
+    UpEnumerator__5B_String_5D_ variableEnumerator (inVariableList) ;
     UpEnumerator__5B_u_33__32__5D_ bddCountEnumerator (inBDDCount) ;
     while (variableEnumerator.hasCurrentObject () && bddCountEnumerator.hasCurrentObject ()) {
       const String name = variableEnumerator.current (HERE).stringValue () ;
@@ -741,7 +741,7 @@ GGS_string GGS_BinarySet::getter_print (const GGS__5B_string_5D_ & inVariableLis
     }
     String s ;
     mBDD.print (s, variablesNames, bitCounts) ;
-    result = GGS_string (s) ;
+    result = GGS_String (s) ;
   }
   return result ;
 }
@@ -780,28 +780,28 @@ GGS_U_36__34_ GGS_BinarySet::getter_nodeCount (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_BinarySet::getter_graphviz (const GGS__5B_string_5D_ & inBitNameList
+GGS_String GGS_BinarySet::getter_graphviz (const GGS__5B_String_5D_ & inBitNameList
                                            COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
+  GGS_String result ;
   if (isValid () && inBitNameList.isValid ()) {
     GenericUniqueArray <String> bitNameArray ;
-    UpEnumerator__5B_string_5D_ variableEnumerator (inBitNameList) ;
+    UpEnumerator__5B_String_5D_ variableEnumerator (inBitNameList) ;
     while (variableEnumerator.hasCurrentObject ()) {
       const String name = variableEnumerator.current (HERE).stringValue () ;
       bitNameArray.appendObject (name) ;
       variableEnumerator.gotoNextObject () ;
     }
-    result = GGS_string (mBDD.graphvizRepresentationWithNames (bitNameArray)) ;
+    result = GGS_String (mBDD.graphvizRepresentationWithNames (bitNameArray)) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_BinarySet::getter_graphvizDump (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
+GGS_String GGS_BinarySet::getter_graphvizDump (UNUSED_LOCATION_ARGS) const {
+  GGS_String result ;
   if (isValid ()) {
-    result = GGS_string (mBDD.graphvizRepresentation ()) ;
+    result = GGS_String (mBDD.graphvizRepresentation ()) ;
   }
   return result ;
 }

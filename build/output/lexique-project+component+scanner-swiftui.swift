@@ -100,7 +100,7 @@ class ScannerFor_projectComponentScanner : AbstractScanner {
       10, // 3 : projectComponentScanner_1__27_char_27_
       12, // 4 : projectComponentScanner_1_comment
       12, // 5 : projectComponentScanner_1_commentMark
-      11, // 6 : projectComponentScanner_1__22_string_22_
+      11, // 6 : projectComponentScanner_1_literal_2D_string
       2, // 7 : projectComponentScanner_1__23_macAppBundleBaseName
       2, // 8 : projectComponentScanner_1__23_codeblocks_2D_linux_33__32_
       2, // 9 : projectComponentScanner_1__23_codeblocks_2D_linux_36__34_
@@ -142,7 +142,7 @@ class ScannerFor_projectComponentScanner : AbstractScanner {
       true, // 3 : projectComponentScanner_1__27_char_27_
       false, // 4 : projectComponentScanner_1_comment
       false, // 5 : projectComponentScanner_1_commentMark
-      false, // 6 : projectComponentScanner_1__22_string_22_
+      false, // 6 : projectComponentScanner_1_literal_2D_string
       true, // 7 : projectComponentScanner_1__23_macAppBundleBaseName
       true, // 8 : projectComponentScanner_1__23_codeblocks_2D_linux_33__32_
       true, // 9 : projectComponentScanner_1__23_codeblocks_2D_linux_36__34_
@@ -469,7 +469,7 @@ class ScannerFor_projectComponentScanner : AbstractScanner {
       }
       loop = true
       if scanningOk && (self.testForInputChar (34)) {
-        tokenCode = projectComponentScanner_1__22_string_22_
+        tokenCode = projectComponentScanner_1_literal_2D_string
       }else{
         scanningOk = false
       }
@@ -586,7 +586,7 @@ let projectComponentScanner_1_literalInt : UInt16 = 2
 let projectComponentScanner_1__27_char_27_ : UInt16 = 3
 let projectComponentScanner_1_comment : UInt16 = 4
 let projectComponentScanner_1_commentMark : UInt16 = 5
-let projectComponentScanner_1__22_string_22_ : UInt16 = 6
+let projectComponentScanner_1_literal_2D_string : UInt16 = 6
 let projectComponentScanner_1__23_macAppBundleBaseName : UInt16 = 7
 let projectComponentScanner_1__23_codeblocks_2D_linux_33__32_ : UInt16 = 8
 let projectComponentScanner_1__23_codeblocks_2D_linux_36__34_ : UInt16 = 9

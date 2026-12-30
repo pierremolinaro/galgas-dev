@@ -103,7 +103,7 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
       6, // 5 : galgasScanner4_1__24_terminal_24_
       12, // 6 : galgasScanner4_1_comment
       12, // 7 : galgasScanner4_1_commentMark
-      11, // 8 : galgasScanner4_1__22__22__22_string_22__22__22_
+      11, // 8 : galgasScanner4_1__22__22__22_multi_2D_line_2D_string_22__22__22_
       11, // 9 : galgasScanner4_1__22__22__22_string_23__28_
       11, // 10 : galgasScanner4_1__29__23_string_23__28_
       11, // 11 : galgasScanner4_1__29__23_string_22__22__22_
@@ -120,7 +120,7 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
       4, // 22 : galgasScanner4_1__3C__3D_
       4, // 23 : galgasScanner4_1__3C__3C_
       7, // 24 : galgasScanner4_1__3C_non_5F_terminal_3E_
-      11, // 25 : galgasScanner4_1__22_string_22_
+      11, // 25 : galgasScanner4_1_literal_2D_string
       1, // 26 : galgasScanner4_1_abstract
       1, // 27 : galgasScanner4_1_after
       1, // 28 : galgasScanner4_1_as
@@ -288,7 +288,7 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
       true, // 5 : galgasScanner4_1__24_terminal_24_
       false, // 6 : galgasScanner4_1_comment
       false, // 7 : galgasScanner4_1_commentMark
-      false, // 8 : galgasScanner4_1__22__22__22_string_22__22__22_
+      false, // 8 : galgasScanner4_1__22__22__22_multi_2D_line_2D_string_22__22__22_
       false, // 9 : galgasScanner4_1__22__22__22_string_23__28_
       false, // 10 : galgasScanner4_1__29__23_string_23__28_
       false, // 11 : galgasScanner4_1__29__23_string_22__22__22_
@@ -305,7 +305,7 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
       true, // 22 : galgasScanner4_1__3C__3D_
       true, // 23 : galgasScanner4_1__3C__3C_
       true, // 24 : galgasScanner4_1__3C_non_5F_terminal_3E_
-      false, // 25 : galgasScanner4_1__22_string_22_
+      false, // 25 : galgasScanner4_1_literal_2D_string
       true, // 26 : galgasScanner4_1_abstract
       true, // 27 : galgasScanner4_1_after
       true, // 28 : galgasScanner4_1_as
@@ -896,7 +896,7 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
       }
       loop = true
       if scanningOk && (self.testForInputString ("\"\"\"", advance: true)) {
-        tokenCode = galgasScanner4_1__22__22__22_string_22__22__22_
+        tokenCode = galgasScanner4_1__22__22__22_multi_2D_line_2D_string_22__22__22_
       }else if scanningOk && (self.testForInputString ("#(", advance: true)) {
         tokenCode = galgasScanner4_1__22__22__22_string_23__28_
       }else{
@@ -1154,7 +1154,7 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
       }
       loop = true
       if scanningOk && (self.testForInputChar (34)) {
-        tokenCode = galgasScanner4_1__22_string_22_
+        tokenCode = galgasScanner4_1_literal_2D_string
       }else{
         scanningOk = false
       }
@@ -1362,7 +1362,7 @@ let galgasScanner4_1__27_char_27_ : UInt16 = 4
 let galgasScanner4_1__24_terminal_24_ : UInt16 = 5
 let galgasScanner4_1_comment : UInt16 = 6
 let galgasScanner4_1_commentMark : UInt16 = 7
-let galgasScanner4_1__22__22__22_string_22__22__22_ : UInt16 = 8
+let galgasScanner4_1__22__22__22_multi_2D_line_2D_string_22__22__22_ : UInt16 = 8
 let galgasScanner4_1__22__22__22_string_23__28_ : UInt16 = 9
 let galgasScanner4_1__29__23_string_23__28_ : UInt16 = 10
 let galgasScanner4_1__29__23_string_22__22__22_ : UInt16 = 11
@@ -1379,7 +1379,7 @@ let galgasScanner4_1__3C_ : UInt16 = 21
 let galgasScanner4_1__3C__3D_ : UInt16 = 22
 let galgasScanner4_1__3C__3C_ : UInt16 = 23
 let galgasScanner4_1__3C_non_5F_terminal_3E_ : UInt16 = 24
-let galgasScanner4_1__22_string_22_ : UInt16 = 25
+let galgasScanner4_1_literal_2D_string : UInt16 = 25
 let galgasScanner4_1_abstract : UInt16 = 26
 let galgasScanner4_1_after : UInt16 = 27
 let galgasScanner4_1_as : UInt16 = 28

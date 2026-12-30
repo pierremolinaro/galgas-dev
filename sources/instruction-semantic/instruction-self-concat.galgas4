@@ -111,7 +111,7 @@ final class @selfDivEqualExpressionInstructionAST : @semanticInstructionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticInstruction  (
-                        let @lstring inUsefulnessCallerEntityName,
+                        let @lString inUsefulnessCallerEntityName,
                         ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                         let @analysisContext inAnalysisContext,
                         ?!@unifiedTypeMap ioTypeMap,
@@ -180,7 +180,7 @@ final class @selfPlusEqualExpressionInstructionAST : @semanticInstructionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSemanticInstruction  (@lstring inUsefulnessCallerEntityName,
+  override proc analyzeSemanticInstruction  (@lString inUsefulnessCallerEntityName,
                                              ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                              @analysisContext inAnalysisContext,
                                              ?!@unifiedTypeMap ioTypeMap,
@@ -240,8 +240,8 @@ final class @selfPlusEqualExpressionInstructionAST : @semanticInstructionAST {
 
   //--- Check target variable, or self.property
 //    var @unifiedTypeMapEntry targetType
-//    let @string targetVariableCppName
-//    let @string nameForCheckingFormalParameterUsing
+//    let @String targetVariableCppName
+//    let @String nameForCheckingFormalParameterUsing
 //    if self.mPrefixedBySelf then
 //      if let selfAvailable = inAnalysisContext.selfAvailability as? available then
 //        let propertyMap = selfAvailable.type.definition.propertyMap
@@ -324,7 +324,7 @@ final class @selfPlusPlusEqualExpressionInstructionAST : @semanticInstructionAST
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSemanticInstruction  (@lstring inUsefulnessCallerEntityName,
+  override proc analyzeSemanticInstruction  (@lString inUsefulnessCallerEntityName,
                                              ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                              @analysisContext inAnalysisContext,
                                              ?!@unifiedTypeMap ioTypeMap,
@@ -394,7 +394,7 @@ final class @selfMinusEqualExpressionInstructionAST : @semanticInstructionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticInstruction  (
-                        let @lstring inUsefulnessCallerEntityName,
+                        let @lString inUsefulnessCallerEntityName,
                         ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                         let @analysisContext inAnalysisContext,
                         ?!@unifiedTypeMap ioTypeMap,
@@ -464,7 +464,7 @@ final class @selfMulEqualExpressionInstructionAST : @semanticInstructionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticInstruction  (
-                        let @lstring inUsefulnessCallerEntityName,
+                        let @lString inUsefulnessCallerEntityName,
                         ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                         let @analysisContext inAnalysisContext,
                         ?!@unifiedTypeMap ioTypeMap,

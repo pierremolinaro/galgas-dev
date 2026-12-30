@@ -20,7 +20,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-private let @lstring application_type_name = "Application".nowhere
+private let @lString application_type_name = "Application".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
@@ -51,13 +51,13 @@ final class @ApplicationTypeDeclarationAST : @semanticDeclarationAST {
     ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
     ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
     ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lstring ("@" + application_type_name.string, .nowhere)
+    let key = @lString ("@" + application_type_name.string, .nowhere)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func keyRepresentation () ->@string {
+  override func keyRepresentation () ->@String {
     result = "@" + application_type_name
   }
 
@@ -113,21 +113,21 @@ final class @ApplicationTypeDeclarationAST : @semanticDeclarationAST {
       !?classFunctionMap,
       !?ioTypeMap,
       !name:"system",
-      !resultTypeName:"string",
+      !resultTypeName:"String",
       !hasLexiqueArg:false
     )
     enterClassFunctionWithoutArgument (
       !?classFunctionMap,
       !?ioTypeMap,
       !name:"projectVersionString",
-      !resultTypeName:"string",
+      !resultTypeName:"String",
       !hasLexiqueArg:false
     )
     enterClassFunctionWithoutArgument (
       !?classFunctionMap,
       !?ioTypeMap,
       !name:"galgasVersionString",
-      !resultTypeName:"string",
+      !resultTypeName:"String",
       !hasLexiqueArg:false
     )
   //--- Class functions for lexical keyword lists
@@ -142,9 +142,9 @@ final class @ApplicationTypeDeclarationAST : @semanticDeclarationAST {
       !?classFunctionMap,
       !?ioTypeMap,
       !name:"keywordListForIdentifier",
-      !argTypeName:"string",
+      !argTypeName: "String",
       !argName:"inIdentifier",
-      !resultTypeName:"[string]",
+      !resultTypeName:"[String]",
       !hasLexiqueArg:false
     )
   //--- Getter map
@@ -215,9 +215,9 @@ final class @ApplicationTypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lstring] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  let @string _inProductDirectory,
+                                  let @String _inProductDirectory,
                                   let @semanticContext _inSemanticContext,
                                   ?!@unifiedTypeMap ioTypeMap,
                                   let @predefinedTypes _inPredefinedTypes,
@@ -252,7 +252,7 @@ final class @ApplicationTypeDeclarationAST : @semanticDeclarationAST {
 
 //--------------------------------------------------------------------------------------------------
 
-private func applicationCppDeclarationString () -> @string {
+private func applicationCppDeclarationString () -> @String {
     result = """
 //--------------------------------------------------------------------------------------------------
 // @Application package

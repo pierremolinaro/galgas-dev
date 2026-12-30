@@ -1,8 +1,8 @@
 //case . "LR1_grammar"
 //#errorMessage "an '.LR1_grammar' source file"
-//?sourceFilePath:@lstring inSourceFile {
+//?sourceFilePath:@lString inSourceFile {
 //  grammar LR1_grammar_grammar () in inSourceFile
 //}
 
-proc buildProject (?sourceFilePath: @string _inSourceFile) {
+proc buildProject (?sourceFilePath: @String _inSourceFile) {
 }

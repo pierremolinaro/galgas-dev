@@ -75,7 +75,7 @@ override proc @notExpressionAST.enterExpressionInSemanticContext
 //································································································
 
 override proc @notExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let @lstring inUsefulnessCallerEntityName,
+  (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   ?inferenceType: let @unifiedTypeMapEntry _inType,
   let @analysisContext inAnalysisContext,
@@ -123,11 +123,11 @@ final class @notExpressionForGeneration : @semanticExpressionForGeneration {
 //································································································
 
 override proc @notExpressionForGeneration.generateExpression
-  (?!@string ioGeneratedCode,
+  (?!@String ioGeneratedCode,
   ?!@StringSet ioInclusionSet,
   ?!@u32 ioTemporaryVariableIndex,
   ?!@StringSet ioUnusedVariableCppNameSet,
-  !@string outCppExpression ) {
+  !@String outCppExpression ) {
   self.mExpression.mResultType.addHeaderFileName (!?ioInclusionSet)
 //--- Operand
   self.mExpression.generateExpression (!?ioGeneratedCode, !?ioInclusionSet, !?ioTemporaryVariableIndex, !?ioUnusedVariableCppNameSet, ?let operand)

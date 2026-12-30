@@ -25,7 +25,7 @@ syntax extension galgas4Syntax {
 
   rule <primary> (?!@galgasDeclarationAST ioDeclarations,
                  !@semanticExpressionAST outExpression ) {
-    $identifier$ (?let @lstring functionName) indexing (functionCall)
+    $identifier$ (?let @lString functionName) indexing (functionCall)
     $($
     <output_expression_list> (!?ioDeclarations, ?let [@actualOutputArgumentAST] expressionList)
     $)$
@@ -41,7 +41,7 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class @functionCallExpressionAST : @semanticExpressionAST {
-  private let @lstring mFunctionName
+  private let @lString mFunctionName
   private let [@actualOutputArgumentAST] mExpressionList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -56,7 +56,7 @@ final class @functionCallExpressionAST : @semanticExpressionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @lstring inUsefulnessCallerEntityName,
+  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
                                            ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                            ?inferenceType: let @unifiedTypeMapEntry _inType,
                                            let @analysisContext inAnalysisContext,
@@ -105,7 +105,7 @@ final class @functionCallExpressionAST : @semanticExpressionAST {
           !?expression
         )
         if formalArg.mFormalSelector.string != actualArg.mActualSelector.string then
-          let @string s = "!" + if formalArg.mFormalSelector.string != ""
+          let @String s = "!" + if formalArg.mFormalSelector.string != ""
             then formalArg.mFormalSelector.string + ":"
             else ""
           end
@@ -132,22 +132,22 @@ final class @functionCallExpressionAST : @semanticExpressionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @functionCallExpressionForGeneration : @semanticExpressionForGeneration {
-  private let @string mFunctionName
+  private let @String mFunctionName
   private let [@semanticExpressionForGeneration] mExpressions
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateExpression (?!@string ioGeneratedCode,
+  override proc generateExpression (?!@String ioGeneratedCode,
                                       ?!@StringSet ioInclusionSet,
                                       ?!@u32 ioTemporaryVariableIndex,
                                       ?!@StringSet ioUnusedVariableCppNameSet,
-                                      !@string outCppExpression ) {
+                                      !@String outCppExpression ) {
   //--- Add return type header
     self.mResultType.addHeaderFileName (!?ioInclusionSet)
   //--- Add function header
     ioInclusionSet ++= "func-" + self.mFunctionName.fileNameRepresentation
   //---
-    var parameterList = [@string] ()
+    var parameterList = [@String] ()
     for exp in self.mExpressions do
       exp.generateExpression (!?ioGeneratedCode, !?ioInclusionSet, !?ioTemporaryVariableIndex, !?ioUnusedVariableCppNameSet, ?let parameter)
       parameterList ++= parameter

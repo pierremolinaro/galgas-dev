@@ -22,7 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-private let @lstring data_type_name = "Data".nowhere
+private let @lString data_type_name = "Data".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
@@ -53,13 +53,13 @@ final class @DataTypeDeclarationAST : @semanticDeclarationAST {
     ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
     ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
     ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lstring ("@" + data_type_name.string, .nowhere)
+    let key = @lString ("@" + data_type_name.string, .nowhere)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func keyRepresentation () ->@string {
+  override func keyRepresentation () ->@String {
     result = "@" + data_type_name
   }
 
@@ -89,7 +89,7 @@ final class @DataTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "cStringRepresentation",
-      !returnedTypeName: "string",
+      !returnedTypeName: "String",
       !hasCompilerArgument: false
     )
   //--- Class Method map
@@ -139,7 +139,7 @@ final class @DataTypeDeclarationAST : @semanticDeclarationAST {
     enterModifierWithInputArgument (
       !?setterMap,
       !?ioTypeMap,
-      !argTypeName: "string",
+      !argTypeName: "String",
       !argName: "inValue",
       !setterName: "appendUTF8String",
       !compilerArg: false
@@ -157,7 +157,7 @@ final class @DataTypeDeclarationAST : @semanticDeclarationAST {
     enterInstanceMethodWithInputArgument (
       !?instanceMethodMap,
       !?ioTypeMap,
-      !inputArgTypeName: "string",
+      !inputArgTypeName: "String",
       !inputArgName: "inFilePath",
       !methodName: "writeToFile",
       true
@@ -165,13 +165,13 @@ final class @DataTypeDeclarationAST : @semanticDeclarationAST {
     enterInstanceMethodWithInputArgument (
       !?instanceMethodMap,
       !?ioTypeMap,
-      !inputArgTypeName: "string",
+      !inputArgTypeName: "String",
       !inputArgName: "inFilePath",
       !methodName: "writeToExecutableFile",
       true
     )
     var [@formalParameterSignatureElement] argList = @()
-    !?ioTypeMap.makeEntryFromString ("string", ?@unifiedTypeMapEntry t)
+    !?ioTypeMap.makeEntryFromString ("String", ?@unifiedTypeMapEntry t)
     argList ++= @("".nowhere, t, @formalArgumentPassingModeAST. argumentConstantIn, "inFilePath")
     !?ioTypeMap.makeEntryFromString ("Bool", ?t)
     argList ++= @("".nowhere, t, @formalArgumentPassingModeAST. argumentOut, "outFileModified")
@@ -192,7 +192,7 @@ final class @DataTypeDeclarationAST : @semanticDeclarationAST {
     )
     !?initializerMap.enter (
       !args: [
-        @("contentsAtPath".nowhere, "string".nowhere, "inPath".nowhere, false, true)
+        @("contentsAtPath".nowhere, "String".nowhere, "inPath".nowhere, false, true)
       ],
       !hasCompilerArg: true,
       !?ioTypeMap
@@ -249,9 +249,9 @@ final class @DataTypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lstring] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  let @string _inProductDirectory,
+                                  let @String _inProductDirectory,
                                   let @semanticContext _inSemanticContext,
                                   ?!@unifiedTypeMap ioTypeMap,
                                   let @predefinedTypes _inPredefinedTypes,
@@ -286,7 +286,7 @@ final class @DataTypeDeclarationAST : @semanticDeclarationAST {
 
 //--------------------------------------------------------------------------------------------------
 
-private func dataCppDeclarationString () -> @string {
+private func dataCppDeclarationString () -> @String {
     result = """
 //--------------------------------------------------------------------------------------------------
 //   Phase 1: @Data enumerator

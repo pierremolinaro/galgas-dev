@@ -23,7 +23,7 @@ syntax extension galgas4Syntax {
 
   rule <syntax_instruction> (?!@galgasDeclarationAST ioDeclarations,
                              !@syntaxInstructionAST outInstruction) {
-    $\$terminal\$$ (?let @lstring terminalName) indexing (terminalReference)
+    $\$terminal\$$ (?let @lString terminalName) indexing (terminalReference)
     <actual_input_parameter_list> (!?ioDeclarations, ?let actualInputParameterList)
     <terminal_instruction_indexing> (?let indexNameList)
   //--- Get syntax directed translation result string
@@ -56,12 +56,12 @@ syntax extension galgas4Syntax {
       $indexing$
       $($
       repeat
-        $identifier$ (?let @lstring indexName) indexing (indexingNameReference)
-        let @lstring postfixName
+        $identifier$ (?let @lString indexName) indexing (indexingNameReference)
+        let @lString postfixName
         select
           postfixName = "".nowhere
         or
-          $"string"$ (?postfixName)
+          $literal-string$ (?postfixName)
         end
         outIndexNameList ++= @(indexName, postfixName)
       while
@@ -80,7 +80,7 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class @terminalCheckInstructionAST : @syntaxInstructionAST {
-  private let @lstring mTerminalName
+  private let @lString mTerminalName
   private let [@actualInputParameterAST] mActualInputParameterList
   private let [@LStringLString] mIndexingKeyList // Empty list if no index
   private let @abstractGrammarInstructionSyntaxDirectedTranslationResult mGrammarInstructionSyntaxDirectedTranslationPreceedingDelimitor
@@ -110,15 +110,15 @@ final class @terminalCheckInstructionAST : @syntaxInstructionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSyntaxInstruction (
-    let @lstring _inUsefulnessCallerEntityName,
+    let @lString _inUsefulnessCallerEntityName,
     ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
     let @analysisContext inAnalysisContext,
                                   ?!@unifiedTypeMap ioTypeMap,
     let @Bool inHasTranslateFeature,
     let @terminalMap inTerminalMap,
-    let @string inLexiqueName,
+    let @String inLexiqueName,
     let @nonterminalMap _inNonterminalMap,
-    let @string _inComponentName,
+    let @String _inComponentName,
     let @StringSet inIndexNameSet,
     ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
     ?!@localVarManager ioVariableMap,
@@ -190,7 +190,7 @@ final class @terminalCheckInstructionAST : @syntaxInstructionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @terminalInstructionForGrammarAnalysis : @abstractSyntaxInstructionForGrammarAnalysis {
-  public let @lstring mTerminalSymbolName
+  public let @lString mTerminalSymbolName
   public let @u32 mTerminalSymbolIndex
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -198,9 +198,9 @@ final class @terminalInstructionForGrammarAnalysis : @abstractSyntaxInstructionF
   override proc tikzNodeForSyntaxInstruction (?![@row] ioRowList,
                                                 ?fromRow:let @u32 inRow,
                                                 ?!column:@u32 ioColumn,
-                                                ?!node: @string ioCurrentNode,
-                                                ?!arrowShape: @string ioArrowShape,
-                                                ?!arrows:@string ioArrows,
+                                                ?!node: @String ioCurrentNode,
+                                                ?!arrowShape: @String ioArrowShape,
+                                                ?!arrows:@String ioArrows,
                                                 ?!@u32 _ioMaxUsedRowIndex,
                                                 ?debug:let @Bool _inDebug) {
     !?ioRowList.appendRow
@@ -228,9 +228,9 @@ final class @terminalInstructionForGrammarAnalysis : @abstractSyntaxInstructionF
 //--------------------------------------------------------------------------------------------------
 
 struct @terminalCheckAssignement {
-  public let @string mTypeName // Empty string if no declaration
-  public let @string mTargetVarCppName
-  public let @string mSourceLexicalAttributeName
+  public let @String mTypeName // Empty string if no declaration
+  public let @String mTargetVarCppName
+  public let @String mSourceLexicalAttributeName
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -238,8 +238,8 @@ struct @terminalCheckAssignement {
 //--------------------------------------------------------------------------------------------------
 
 final class @terminalCheckInstructionForGeneration : @syntaxInstructionForGeneration {
-  private let @lstring mTerminalName
-  private let @string mLexiqueIdentifier
+  private let @lString mTerminalName
+  private let @String mLexiqueIdentifier
   private let [@terminalCheckAssignement] mTerminalCheckAssignementList
   private let [@LStringLString] mIndexingKeyList
   private let @abstractGrammarInstructionSyntaxDirectedTranslationResult mGrammarInstructionSyntaxDirectedTranslationPreceedingDelimitor
@@ -251,7 +251,7 @@ final class @terminalCheckInstructionForGeneration : @syntaxInstructionForGenera
 //--------------------------------------------------------------------------------------------------
 
 override proc @terminalCheckInstructionForGeneration.appendSyntaxSignature (
-  let @string _inPosfix,
+  let @String _inPosfix,
   ?![@semanticInstructionForGeneration] ioInstructionListForGeneration) {
   ioInstructionListForGeneration ++= @terminalCheckInstructionForGeneration (
     self.mInstructionLocation,
@@ -298,7 +298,7 @@ override proc @terminalCheckInstructionForGeneration.generateInstruction (?!@Str
                                        ?!@u32 _ioTemporaryVariableIndex,
                                        ?!@StringSet ioUnusedVariableCppNameSet,
                                        let @Bool inGenerateSyntaxDirectedTranslationString,
-                                       ?!@string ioGeneratedCode) {
+                                       ?!@String ioGeneratedCode) {
 //--- Get synthetized attributes
   for terminalCheckAssignement in self.mTerminalCheckAssignementList do
     if terminalCheckAssignement.mTypeName != "" then

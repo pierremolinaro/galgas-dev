@@ -119,10 +119,10 @@ void Compiler::writeIssueJSONFile (const String & inFile) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string Compiler::sentString (void) const {
-  GGS_string result ;
+GGS_String Compiler::sentString (void) const {
+  GGS_String result ;
   if (mSentStringIsValid) {
-   result = GGS_string (mSentString) ;
+   result = GGS_String (mSentString) ;
   }
   return result ;
 }
@@ -182,7 +182,7 @@ void Compiler::onTheFlySemanticWarning (const String & inWarningMessage
 
 //--------------------------------------------------------------------------------------------------
 
-void Compiler::printMessageNoLn (const GGS_string & inMessage
+void Compiler::printMessageNoLn (const GGS_String & inMessage
                                  COMMA_LOCATION_ARGS) {
   if (inMessage.isValid ()) {
     ggs_printMessageNoLn (inMessage.stringValue () COMMA_THERE) ;
@@ -198,7 +198,7 @@ void Compiler::printMessageNoLn (const String & inMessage
 
 //--------------------------------------------------------------------------------------------------
 
-void Compiler::printMessageLn (const GGS_string & inMessage
+void Compiler::printMessageLn (const GGS_String & inMessage
                              COMMA_LOCATION_ARGS) {
   if (inMessage.isValid ()) {
     ggs_printMessageLn (inMessage.stringValue () COMMA_THERE) ;
@@ -284,7 +284,7 @@ void Compiler::semanticErrorAtLocation (const GGS_Location & inErrorLocation,
 //--------------------------------------------------------------------------------------------------
 
 void Compiler::emitSemanticError (const GGS_Location & inErrorLocation,
-                                  const GGS_string & inErrorMessage,
+                                  const GGS_String & inErrorMessage,
                                   const GenericArray <FixItDescription> & inFixItArray
                                   COMMA_LOCATION_ARGS) {
   if (inErrorLocation.isValid () && inErrorMessage.isValid ()) {
@@ -303,7 +303,7 @@ void Compiler::emitSemanticError (const GGS_Location & inErrorLocation,
 
 //--------------------------------------------------------------------------------------------------
 
-void Compiler::semanticErrorWith_K_message (const GGS_lstring & inKey,
+void Compiler::semanticErrorWith_K_message (const GGS_lString & inKey,
                                             GenericUniqueArray <String> & ioNearestKeyArray,
                                             const char * in_K_ErrorMessage
                                             COMMA_LOCATION_ARGS) {
@@ -338,7 +338,7 @@ void Compiler::semanticErrorWith_K_message (const GGS_lstring & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-void Compiler::semanticErrorWith_K_L_message (const GGS_lstring & inKey,
+void Compiler::semanticErrorWith_K_L_message (const GGS_lString & inKey,
                                               const char * in_K_L_ErrorMessage,
                                               const GGS_Location & inExistingKeyLocation
                                               COMMA_LOCATION_ARGS) {
@@ -376,7 +376,7 @@ void Compiler::semanticErrorWith_K_L_message (const GGS_lstring & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-void Compiler::semanticWarningWith_K_L_message (const GGS_lstring & inKey,
+void Compiler::semanticWarningWith_K_L_message (const GGS_lString & inKey,
                                                 const char * in_K_L_ErrorMessage,
                                                 const GGS_Location & inExistingKeyLocation
                                                 COMMA_LOCATION_ARGS) {
@@ -433,7 +433,7 @@ void Compiler::semanticWarningAtLocation (const GGS_Location & inWarningLocation
 //--------------------------------------------------------------------------------------------------
 
 void Compiler::emitSemanticWarning (const GGS_Location & inWarningLocation,
-                                      const GGS_string & inWarningMessage,
+                                      const GGS_String & inWarningMessage,
                                       const GenericArray <FixItDescription> & inFixItArray
                                       COMMA_LOCATION_ARGS) {
   if (inWarningLocation.isValid () && inWarningMessage.isValid ()) {

@@ -26,7 +26,7 @@ class @type {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  public let @lstring typeName #initArgLabel
+  public let @lString typeName #initArgLabel
   public let @Bool isPredefined #initArgLabel
   public let @Bool isConcrete #initArgLabel // false if abstract class
   public let @Bool isFinal #initArgLabel // true if not class
@@ -50,7 +50,7 @@ class @type {
   public var @typeFeatures features = @()
   public let @Bool generateHeaderInSeparateFile #initArgLabel // Significant only for classes
   public var @type? typeForEnumeratedElement = nil
-  public let @string headerFileName #initArgLabel // Name of C++ header file that contains type declaration
+  public let @String headerFileName #initArgLabel // Name of C++ header file that contains type declaration
   public let @headerKind headerKind #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -62,7 +62,7 @@ class @type {
 //--------------------------------------------------------------------------------------------------
 
 struct @unifiedTypeDefinition {
-  public let @lstring typeName #initArgLabel
+  public let @lString typeName #initArgLabel
   public let @Bool isPredefined #initArgLabel
   public let @Bool isConcrete #initArgLabel // false if abstract class
   public let @Bool isFinal #initArgLabel // true if not class
@@ -86,7 +86,7 @@ struct @unifiedTypeDefinition {
   public let @typeFeatures features #initArgLabel
   public let @Bool generateHeaderInSeparateFile #initArgLabel // Significant only for classes
   public let @unifiedTypeMapEntry typeForEnumeratedElement #initArgLabel
-  public let @string headerFileName #initArgLabel // Name of C++ header file that contains type declaration
+  public let @String headerFileName #initArgLabel // Name of C++ header file that contains type declaration
   public let @headerKind headerKind #initArgLabel
 }
 
@@ -101,7 +101,7 @@ enum @typeKindEnum {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func string () -> @string {
+  func string () -> @String {
     switch self
       case classType : result = "class"
       case enumType : result = "enumeration"

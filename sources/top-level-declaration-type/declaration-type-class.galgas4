@@ -48,8 +48,8 @@ syntax extension galgas4Syntax {
       finalClass = false
     end
     $class$
-    $@type$ (?let @lstring className) indexing (classDefinition)
-    let @lstring superClassName // Empty if no super class
+    $@type$ (?let @lString className) indexing (classDefinition)
+    let @lString superClassName // Empty if no super class
     select
       superClassName = "".nowhere
     or
@@ -96,8 +96,8 @@ syntax extension galgas4Syntax {
 final class @classDeclarationAST : @semanticDeclarationAST {
   private let @Bool mIsAbstract
   private let @Bool mIsFinal
-  private let @lstring mClassTypeName
-  private let @lstring mSuperClassName // Empty if no super class
+  private let @lString mClassTypeName
+  private let @lString mSuperClassName // Empty if no super class
   private let @Bool mGenerateInSeparateFile
   private let [@propertyInCollectionAST] mPropertyList
   private let @Bool clonable
@@ -119,7 +119,7 @@ final class @classDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func keyRepresentation () -> @string {
+  override func keyRepresentation () -> @String {
     result = "class @" + self.mClassTypeName
   }
 
@@ -133,7 +133,7 @@ final class @classDeclarationAST : @semanticDeclarationAST {
             ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
             ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
             ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lstring ("@" + self.mClassTypeName, self.mClassTypeName.location)
+    let key = @lString ("@" + self.mClassTypeName, self.mClassTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   //--- Add edge from super class
     if self.mSuperClassName.string != "" then
@@ -144,8 +144,8 @@ final class @classDeclarationAST : @semanticDeclarationAST {
     end
   //--- Add edge from property types, note type if optional type
     for property in self.mPropertyList do
-      let propertyKey = @lstring ("@" + property.typeName, self.mSuperClassName.location)
-      if property.typeName.lastCharacter() == '?' then
+      let propertyKey = @lString ("@" + property.typeName, self.mSuperClassName.location)
+      if property.typeName.string.lastCharacter == '?' then
         !?ioSemanticTypePrecedenceGraph.noteNode (propertyKey)
       else
         !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: propertyKey)
@@ -362,9 +362,9 @@ final class @classDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lstring] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
                 ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                let @string _inProductDirectory,
+                let @String _inProductDirectory,
                 let @semanticContext inSemanticContext,
                 ?!@unifiedTypeMap ioTypeMap,
                 let @predefinedTypes inPredefinedTypes,
@@ -501,7 +501,7 @@ final class @classTypeForGeneration : @semanticTypeForGeneration {
   private let [@typedProperty] mCurrentTypedAttributeList
   private let @Bool generateHeaderInSeparateFile // Significant only for classes
   private let @Bool initializerNeedsCompilerVariable
-  private let @string propertyInitializationCode
+  private let @String propertyInitializationCode
   private let [@typedProperty] synthetizedInitializerArgumentList
   private let [@typedProperty] inheritedSynthetizedInitializerArgumentList
   private let @initializerMap initializerMap
@@ -510,7 +510,7 @@ final class @classTypeForGeneration : @semanticTypeForGeneration {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc appendDeclaration1 (?!@StringSet ioInclusionSet,
-                                     !@string outHeader) {
+                                     !@String outHeader) {
     if self.mSuperClass != .null then
       self.mSuperClass.addHeaderFileName (!?ioInclusionSet)
     end
@@ -539,15 +539,15 @@ final class @classTypeForGeneration : @semanticTypeForGeneration {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendDeclaration2 (let @string inOutputDirectory,
+  override proc appendDeclaration2 (let @String inOutputDirectory,
                                      ?!@StringSet ioInclusionSet,
-                                     !@string outHeader) {
+                                     !@String outHeader) {
     for property in self.mCurrentTypedAttributeList do
       property.typeEntry.addHeaderFileName (!?ioInclusionSet)
     end
     let selfTypeDefinition = self.mSelfTypeEntry.definition
       if self.generateHeaderInSeparateFile then
-        let @string part1 = referenceClassTypeHeader2part1 (
+        let @String part1 = referenceClassTypeHeader2part1 (
           selfTypeDefinition.typeName.string,
           self.mSelfTypeEntry.identifierRepresentation,
           if self.mSuperClass == .null then "" else self.mSuperClass.identifierRepresentation end,
@@ -555,15 +555,15 @@ final class @classTypeForGeneration : @semanticTypeForGeneration {
           self.mSelfTypeEntry.definition.instanceMethodMap,
           self.initializerMap
         )
-        let @string part2 = referenceClassTypeHeader2part2 (
+        let @String part2 = referenceClassTypeHeader2part2 (
           selfTypeDefinition.typeName.string,
           self.mSelfTypeEntry.identifierRepresentation,
           self.mCurrentTypedAttributeList,
           self.mIsAbstract,
           self.synthetizedInitializerArgumentList
         )
-        let @string headerFileName = "separateHeaderFor_" + self.mSelfTypeEntry.identifierRepresentation + ".h"
-        @string.generateFileWithPattern (
+        let @String headerFileName = "separateHeaderFor_" + self.mSelfTypeEntry.identifierRepresentation + ".h"
+        @String.generateFileWithPattern (
           !startPath:inOutputDirectory + "/../user-headers",
           !fileName:headerFileName,
           !lineComment:"//",
@@ -598,7 +598,7 @@ final class @classTypeForGeneration : @semanticTypeForGeneration {
 
   override proc appendSpecificImplementation (let @unifiedTypeMap _inTypeMap,
                                                ?!@StringSet ioInclusionSet,
-                                               !@string outImplementation) {
+                                               !@String outImplementation) {
     self.mSelfTypeEntry.addHeaderFileName (!?ioInclusionSet)
     let selfTypeDefinition = self.mSelfTypeEntry.definition
     outImplementation = referenceClassTypeSpecificImplementation (
@@ -622,11 +622,11 @@ final class @classTypeForGeneration : @semanticTypeForGeneration {
 
 //--------------------------------------------------------------------------------------------------
 
-func generateClassGetterDeclaration (?let @lstring inGetterName,
+func generateClassGetterDeclaration (?let @lString inGetterName,
                                     ?let [@functionSignatureElement] inArgumentTypeList,
                                     ?let @Bool inHasCompilerArgument,
                                     ?let @unifiedTypeMapEntry inReturnedType,
-                                    ?let @methodQualifier inQualifier ) -> @string {
+                                    ?let @methodQualifier inQualifier ) -> @String {
   var generateMethodDeclaration = true
   var suffix = ""
 //---
@@ -674,10 +674,10 @@ func generateClassGetterDeclaration (?let @lstring inGetterName,
 
 //--------------------------------------------------------------------------------------------------
 
-func generateClassInstanceMethodDeclaration (?let @lstring inMethodName,
+func generateClassInstanceMethodDeclaration (?let @lString inMethodName,
                                             ?let [@formalParameterSignatureElement] inArgumentTypeList,
                                             ?let @Bool inHasCompilerArgument,
-                                            ?let @methodQualifier inQualifier ) -> @string {
+                                            ?let @methodQualifier inQualifier ) -> @String {
   var generateMethodDeclaration = true
   var suffix = ""
 //---
@@ -733,9 +733,9 @@ func generateClassInstanceMethodDeclaration (?let @lstring inMethodName,
 
 //--------------------------------------------------------------------------------------------------
 
-private func referenceClassTypeHeader1 (@string type_identifier,
-                                        @string super_type_identifier,
-                                        [@typedProperty] current_property_list) -> @string {
+private func referenceClassTypeHeader1 (@String type_identifier,
+                                        @String super_type_identifier,
+                                        [@typedProperty] current_property_list) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //#(!" Phase 1: @" + type_identifier)# reference class
@@ -767,12 +767,12 @@ end)#
 
 //--------------------------------------------------------------------------------------------------
 
-private func referenceClassTypeHeader2part1 (@string type_name,
-                                             @string type_identifier,
-                                             @string super_type_identifier,
+private func referenceClassTypeHeader2part1 (@String type_name,
+                                             @String type_identifier,
+                                             @String super_type_identifier,
                                              @getterMap getter_map,
                                              @instanceMethodMap instance_method_map,
-                                             @initializerMap initializer_map) -> @string {
+                                             @initializerMap initializer_map) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //#(!" Phase 2: pointer class for @" + type_name + " class")#
@@ -818,11 +818,11 @@ end
 
 //--------------------------------------------------------------------------------------------------
 
-private func referenceClassTypeHeader2part2 (@string type_name,
-                                             @string type_identifier,
+private func referenceClassTypeHeader2part2 (@String type_name,
+                                             @String type_identifier,
                                              [@typedProperty] current_property_list,
                                              @Bool is_abstract,
-                                             [@typedProperty] initializer_argument_list) -> @string {
+                                             [@typedProperty] initializer_argument_list) -> @String {
   result = """
 //--- Properties
 #(
@@ -860,17 +860,17 @@ private func referenceClassTypeHeader2part2 (@string type_name,
 
 //--------------------------------------------------------------------------------------------------
 
-private func referenceClassTypeSpecificImplementation (@string type_name,
-                                                       ?@string type_identifier,
-                                                       ?@string super_type_identifier,
+private func referenceClassTypeSpecificImplementation (@String type_name,
+                                                       ?@String type_identifier,
+                                                       ?@String super_type_identifier,
                                                        ?currentPropertyList: [@typedProperty] current_property_list,
                                                        ?allPropertyList: [@typedProperty] all_property_list,
                                                        ?@Bool is_abstract,
-                                                       ?@string constructor_initialization_code,
+                                                       ?@String constructor_initialization_code,
                                                        ?@Bool generate_synthetized_initializer,
                                                        ?[@typedProperty] initializer_argument_list,
                                                        ?[@typedProperty] inherited_initializer_argument_list,
-                                                       ?@Bool clonable) -> @string {
+                                                       ?@Bool clonable) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //#(!" @" + type_identifier)# reference class

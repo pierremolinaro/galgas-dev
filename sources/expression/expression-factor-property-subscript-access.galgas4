@@ -76,7 +76,7 @@ syntax extension galgas4Syntax {
 final class @structPropertyAccessExpressionAST : @semanticExpressionAST {
   private let @Location operatorLocation
   private let @semanticExpressionAST mExpression
-  private let @lstring propertyName
+  private let @lString propertyName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -86,7 +86,7 @@ final class @structPropertyAccessExpressionAST : @semanticExpressionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticExpression
-                      (?usefulnessCallerEntityName: let @lstring inUsefulnessCallerEntityName,
+                      (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
                       ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                       ?inferenceType: let @unifiedTypeMapEntry _inType,
                       let @analysisContext inAnalysisContext,
@@ -164,15 +164,15 @@ final class @structPropertyAccessExpressionAST : @semanticExpressionAST {
 
 final class @propertyAccessExpressionForGeneration : @semanticExpressionForGeneration {
   private let @semanticExpressionForGeneration expression
-  private let @string structFieldName
+  private let @String structFieldName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateExpression (?!@string ioGeneratedCode,
+  override proc generateExpression (?!@String ioGeneratedCode,
                                       ?!@StringSet ioInclusionSet,
                                       ?!@u32 ioTemporaryVariableIndex,
                                       ?!@StringSet ioUnusedVariableCppNameSet,
-                                      !@string outCppExpression ) {
+                                      !@String outCppExpression ) {
     self.mResultType.addHeaderFileName (!?ioInclusionSet)
   //--- Operand
     self.expression.generateExpression
@@ -180,7 +180,7 @@ final class @propertyAccessExpressionForGeneration : @semanticExpressionForGener
       !?ioInclusionSet,
       !?ioTemporaryVariableIndex,
       !?ioUnusedVariableCppNameSet,
-      ?let @string operand
+      ?let @String operand
     )
   //--- Generate
     outCppExpression = operand + ".readProperty_"
@@ -211,7 +211,7 @@ final class @subcriptReadAccessExpressionAST : @semanticExpressionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticExpression
-                                  (?usefulnessCallerEntityName: let @lstring inUsefulnessCallerEntityName,
+                                  (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                   ?inferenceType: let @unifiedTypeMapEntry _inType,
                                   let @analysisContext inAnalysisContext,
@@ -253,7 +253,7 @@ final class @subcriptReadAccessExpressionAST : @semanticExpressionAST {
           !?expression
         )
         if formalArg.mFormalSelector.string != actualArg.mActualSelector.string then
-          let @string s = "!" + if formalArg.mFormalSelector.string != ""
+          let @String s = "!" + if formalArg.mFormalSelector.string != ""
             then formalArg.mFormalSelector.string + ":"
             else ""
           end
@@ -283,16 +283,16 @@ final class @subcriptReadAccessExpressionAST : @semanticExpressionAST {
 
 final class @subcriptReadAccessExpressionForGeneration : @semanticExpressionForGeneration {
   private let @semanticExpressionForGeneration expression
-  private let @string subcriptInvocationName
+  private let @String subcriptInvocationName
   private let [@semanticExpressionForGeneration] actualExpressionList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateExpression (?!@string ioGeneratedCode,
+  override proc generateExpression (?!@String ioGeneratedCode,
                                       ?!@StringSet ioInclusionSet,
                                       ?!@u32 ioTemporaryVariableIndex,
                                       ?!@StringSet ioUnusedVariableCppNameSet,
-                                      !@string outCppExpression ) {
+                                      !@String outCppExpression ) {
     self.mResultType.addHeaderFileName (!?ioInclusionSet)
   //--- Operand
     self.expression.generateExpression
@@ -300,17 +300,17 @@ final class @subcriptReadAccessExpressionForGeneration : @semanticExpressionForG
       !?ioInclusionSet,
       !?ioTemporaryVariableIndex,
       !?ioUnusedVariableCppNameSet,
-      ?let @string operand
+      ?let @String operand
     )
   //--- subcript arments
-    var [@string] subcriptArgumentList = @()
+    var [@String] subcriptArgumentList = @()
     for actualArg in self.actualExpressionList do
       actualArg.generateExpression (
         !?ioGeneratedCode,
         !?ioInclusionSet,
         !?ioTemporaryVariableIndex,
         !?ioUnusedVariableCppNameSet,
-        ?let @string actualArgOperand
+        ?let @String actualArgOperand
       )
       !?subcriptArgumentList.append (actualArgOperand)
     end

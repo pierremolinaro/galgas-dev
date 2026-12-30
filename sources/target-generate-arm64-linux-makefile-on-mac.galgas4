@@ -21,10 +21,10 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-proc generateArm64LinuxMakefileTarget (let @string inProjectDirectory,
-                                       ?buildDirName: let @string inBuildDirectoryName,
-                                       let @string inProjectName) {
-  let @string dir = inProjectDirectory + "/makefile-arm64-linux-on-macosx"
+proc generateArm64LinuxMakefileTarget (let @String inProjectDirectory,
+                                       ?buildDirName: let @String inBuildDirectoryName,
+                                       let @String inProjectName) {
+  let @String dir = inProjectDirectory + "/makefile-arm64-linux-on-macosx"
   dir.makeDirectory ()
   let s1 = build_arm64_linux_on_mac (inProjectName, inBuildDirectoryName)
   s1.writeToExecutableFileWhenDifferentContents (dir +"/build.py", ?*)
@@ -38,12 +38,12 @@ proc generateArm64LinuxMakefileTarget (let @string inProjectDirectory,
   s5.writeToExecutableFileWhenDifferentContents (dir +"/verbose-build.py", ?*)
   let s6 = clean_arm64_linux_on_mac ()
   s6.writeToExecutableFileWhenDifferentContents (dir +"/clean.py", ?*)
-  @string.deleteFileIfExists (dir + "/makefile")
+  @String.deleteFileIfExists (dir + "/makefile")
 }
 
 //--------------------------------------------------------------------------------------------------
 
-private func clean_arm64_linux_on_mac () -> @string {
+private func clean_arm64_linux_on_mac () -> @String {
   result = """
 #! /usr/bin/python3
 # -*- coding: UTF-8 -*-
@@ -78,7 +78,7 @@ if childProcess.returncode != 0 :
 
 //--------------------------------------------------------------------------------------------------
 
-private func build_arm64_linux_on_mac (?@string project_name, ?@string build_dir_name) -> @string {
+private func build_arm64_linux_on_mac (?@String project_name, ?@String build_dir_name) -> @String {
   result = """
 #! /usr/bin/python3
 # -*- coding: UTF-8 -*-
@@ -117,7 +117,7 @@ buildForArm64LinuxOnMacOSX (dictionary, jsonFilePath, "#(!project_name)#", "#(!b
 
 //--------------------------------------------------------------------------------------------------
 
-private func build_verbose_arm64_linux_on_mac () -> @string {
+private func build_verbose_arm64_linux_on_mac () -> @String {
   result = """
 #! /usr/bin/python3
 # -*- coding: UTF-8 -*-
@@ -152,7 +152,7 @@ if childProcess.returncode != 0 :
 
 //--------------------------------------------------------------------------------------------------
 
-private func build_debug_arm64_linux_on_mac () -> @string {
+private func build_debug_arm64_linux_on_mac () -> @String {
   result = """
 #! /usr/bin/python3
 # -*- coding: UTF-8 -*-
@@ -187,7 +187,7 @@ if childProcess.returncode != 0 :
 
 //--------------------------------------------------------------------------------------------------
 
-private func build_release_arm64_linux_on_mac () -> @string {
+private func build_release_arm64_linux_on_mac () -> @String {
   result = """
 #! /usr/bin/python3
 # -*- coding: UTF-8 -*-
@@ -222,7 +222,7 @@ if childProcess.returncode != 0 :
 
 //--------------------------------------------------------------------------------------------------
 
-private func build_lto_arm64_linux_on_mac () -> @string {
+private func build_lto_arm64_linux_on_mac () -> @String {
   result = """
 #! /usr/bin/python3
 # -*- coding: UTF-8 -*-

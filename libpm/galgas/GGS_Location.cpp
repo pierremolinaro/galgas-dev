@@ -169,7 +169,7 @@ ComparisonResult GGS_Location::objectCompare (const GGS_Location & inOperand) co
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_Location::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_Location::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s.appendCString ("<not built>") ;
@@ -186,14 +186,14 @@ GGS_string GGS_Location::getter_description (UNUSED_LOCATION_ARGS) const {
     s.appendCString (":") ;
     s.appendSigned (mInternalLocation->mStartLocation.columnNumber ()) ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_Location::getter_startLocationString (Compiler * inCompiler
+GGS_String GGS_Location::getter_startLocationString (Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) const {
-  GGS_string result ;
+  GGS_String result ;
   if (isValid ()) {
     if (!mInternalLocation->mSourceText.isValid ()) {
       inCompiler->onTheFlyRunTimeError ("'startLocationString' reader cannot be called on a nowhere @location object" COMMA_THERE) ;
@@ -205,7 +205,7 @@ GGS_string GGS_Location::getter_startLocationString (Compiler * inCompiler
       s.appendSigned (mInternalLocation->mStartLocation.lineNumber ()) ;
       s.appendCString (":") ;
       s.appendSigned (mInternalLocation->mStartLocation.columnNumber ()) ;
-      result = GGS_string (s) ;
+      result = GGS_String (s) ;
     }
   }
   return result ;
@@ -214,9 +214,9 @@ GGS_string GGS_Location::getter_startLocationString (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_Location::getter_endLocationString (Compiler * inCompiler
+GGS_String GGS_Location::getter_endLocationString (Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) const {
-  GGS_string result ;
+  GGS_String result ;
   if (isValid ()) {
     if (!mInternalLocation->mSourceText.isValid ()) {
       inCompiler->onTheFlyRunTimeError ("'endLocationString' reader cannot be called on a nowhere @location object" COMMA_THERE) ;
@@ -227,7 +227,7 @@ GGS_string GGS_Location::getter_endLocationString (Compiler * inCompiler
       s.appendSigned (mInternalLocation->mEndLocation.lineNumber ()) ;
       s.appendCString (":") ;
       s.appendSigned (mInternalLocation->mEndLocation.columnNumber ()) ;
-      result = GGS_string (s) ;
+      result = GGS_String (s) ;
     }
   }
   return result ;
@@ -236,14 +236,14 @@ GGS_string GGS_Location::getter_endLocationString (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_Location::getter_file (Compiler * inCompiler
+GGS_String GGS_Location::getter_file (Compiler * inCompiler
                                       COMMA_LOCATION_ARGS) const {
-  GGS_string result ;
+  GGS_String result ;
   if (isValid ()) {
     if (!mInternalLocation->mSourceText.isValid ()) {
       inCompiler->onTheFlyRunTimeError ("'file' reader cannot be called on a nowhere @location object" COMMA_THERE) ;
     }else{
-      result = GGS_string (mInternalLocation->mSourceText.sourceFilePath ()) ;
+      result = GGS_String (mInternalLocation->mSourceText.sourceFilePath ()) ;
     }
   }
   return result ;

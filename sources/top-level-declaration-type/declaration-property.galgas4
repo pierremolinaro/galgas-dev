@@ -86,20 +86,20 @@ syntax extension galgas4Syntax {
 
 struct @propertyInCollectionAST {
   public let @propertyMutability mutability #initArgLabel
-  public let @lstring typeName #initArgLabel
-  public let @lstring name #initArgLabel
+  public let @lString typeName #initArgLabel
+  public let @lString name #initArgLabel
   public let @AccessControlAST accessControl
   public let @Bool hasSelector #initArgLabel
   public let @propertyInCollectionInitializationAST initialization #initArgLabel
 }
 
-proc [@propertyInCollectionAST].buildPropertyInitializationCode (let @lstring inTypeNameForUsefulness,
+proc [@propertyInCollectionAST].buildPropertyInitializationCode (let @lString inTypeNameForUsefulness,
                                         let @semanticContext inSemanticContext,
                                         let @predefinedTypes inPredefinedTypes,
                                         ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                         ?!@unifiedTypeMap ioTypeMap,
                                         !@StringSet outUnusedVariableCppNameSet,
-                                        !@string outInitializationCode) {
+                                        !@String outInitializationCode) {
   outInitializationCode = ""
   var inclusionSet = @StringSet ()
   var @u32 temporaryVariableIndex = 0

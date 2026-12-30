@@ -120,7 +120,7 @@ override proc @orExpressionAST.enterExpressionInSemanticContext
 //································································································
 
 override proc @orExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let @lstring inUsefulnessCallerEntityName,
+  (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   ?inferenceType: let @unifiedTypeMapEntry inInferenceType,
   let @analysisContext inAnalysisContext,
@@ -176,7 +176,7 @@ override proc @orShortExpressionAST.enterExpressionInSemanticContext
 //································································································
 
 override proc @orShortExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let @lstring inUsefulnessCallerEntityName,
+  (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   ?inferenceType: let @unifiedTypeMapEntry inInferenceType,
   let @analysisContext inAnalysisContext,
@@ -231,7 +231,7 @@ override proc @xorExpressionAST.enterExpressionInSemanticContext
 //································································································
 
 override proc @xorExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let @lstring inUsefulnessCallerEntityName,
+  (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   ?inferenceType: let @unifiedTypeMapEntry inInferenceType,
   let @analysisContext inAnalysisContext,
@@ -288,7 +288,7 @@ override proc @closedSliceExpressionAST.enterExpressionInSemanticContext
 //································································································
 
 override proc @closedSliceExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let @lstring inUsefulnessCallerEntityName,
+  (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   ?inferenceType: let @unifiedTypeMapEntry _inInferenceType,
   let @analysisContext inAnalysisContext,
@@ -346,7 +346,7 @@ override proc @openedSliceExpressionAST.enterExpressionInSemanticContext
 //································································································
 
 override proc @openedSliceExpressionAST.analyzeSemanticExpression
-                                              (?usefulnessCallerEntityName: let @lstring inUsefulnessCallerEntityName,
+                                              (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
                                               ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                               ?inferenceType: let @unifiedTypeMapEntry _inInferenceType,
                                               let @analysisContext inAnalysisContext,
@@ -421,11 +421,11 @@ final class @closedSliceExpressionForGeneration : @semanticExpressionForGenerati
 //································································································
 
 override proc @orShortExpressionForGeneration.generateExpression
-  (?!@string ioGeneratedCode,
+  (?!@String ioGeneratedCode,
   ?!@StringSet ioInclusionSet,
   ?!@u32 ioTemporaryVariableIndex,
   ?!@StringSet ioUnusedVariableCppNameSet,
-  !@string outCppExpression ) {
+  !@String outCppExpression ) {
   self.mLeftExpression.mResultType.addHeaderFileName (!?ioInclusionSet)
 //--- Left operand
   self.mLeftExpression.generateExpression (
@@ -433,7 +433,7 @@ override proc @orShortExpressionForGeneration.generateExpression
     !?ioInclusionSet,
     !?ioTemporaryVariableIndex,
     !?ioUnusedVariableCppNameSet,
-    ?let @string leftTemporaryOperand
+    ?let @String leftTemporaryOperand
   )
 //--- Generate Comparison
   let testVar = "test_" + ioTemporaryVariableIndex.string
@@ -447,7 +447,7 @@ override proc @orShortExpressionForGeneration.generateExpression
     !?ioInclusionSet,
     !?ioTemporaryVariableIndex,
     !?ioUnusedVariableCppNameSet,
-    ?let @string rightTemporaryOperand
+    ?let @String rightTemporaryOperand
   )
   ioGeneratedCode += testVar + " = " + rightTemporaryOperand + " ;\n"
   !?ioGeneratedCode.decIndentation (2)
@@ -458,11 +458,11 @@ override proc @orShortExpressionForGeneration.generateExpression
 //································································································
 
 override proc @closedSliceExpressionForGeneration.generateExpression
-  (?!@string ioGeneratedCode,
+  (?!@String ioGeneratedCode,
   ?!@StringSet ioInclusionSet,
   ?!@u32 ioTemporaryVariableIndex,
   ?!@StringSet ioUnusedVariableCppNameSet,
-  !@string outCppExpression ) {
+  !@String outCppExpression ) {
   self.mLeftExpression.mResultType.addHeaderFileName (!?ioInclusionSet)
 //--- Left operand
   self.mLeftExpression.generateExpression
@@ -489,11 +489,11 @@ override proc @closedSliceExpressionForGeneration.generateExpression
 //································································································
 
 override proc @openedSliceExpressionForGeneration.generateExpression
-  (?!@string ioGeneratedCode,
+  (?!@String ioGeneratedCode,
   ?!@StringSet ioInclusionSet,
   ?!@u32 ioTemporaryVariableIndex,
   ?!@StringSet ioUnusedVariableCppNameSet,
-  !@string outCppExpression
+  !@String outCppExpression
 ) {
   self.mLeftExpression.mResultType.addHeaderFileName (!?ioInclusionSet)
 //--- Left operand

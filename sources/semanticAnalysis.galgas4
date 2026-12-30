@@ -40,7 +40,7 @@ proc checkMethodSignatures (let [@formalParameterForGeneration] inTestedSignatur
         error inReferenceLocation:"overriden proc is declared here"
       end
       if tested.mFormalSelector.string != ref.mFormalSelector.string then
-        var @string s
+        var @String s
         switch ref.mFormalArgumentPassingMode
         case argumentConstantIn, argumentVarIn :
           s = "?"
@@ -85,7 +85,7 @@ proc checkGetterSignatures (let [@formalInputParameterForGeneration] inTestedSig
   else
     for ref in inReferenceSignature, tested in inTestedSignature do
       if tested.mFormalSelector.string != ref.mFormalSelector.string then
-        let @string s = "?" + if ref.mFormalSelector.string != "" then ref.mFormalSelector.string + ":" else "" end
+        let @String s = "?" + if ref.mFormalSelector.string != "" then ref.mFormalSelector.string + ":" else "" end
         error tested.mFormalSelector : "the selector should be '" + s + "'" fixit #replaceBy s
       end
       if tested.mFormalArgumentType.definition.typeName.string != ref.mFormalArgumentType.definition.typeName.string then
@@ -118,7 +118,7 @@ proc buildLocalVariableMapAndSignature (let @semanticContext _inSemanticContext,
   outRoutineSignature = []
   for formalArgument in inRoutineSignatureAST do
     let type = ioTypeMap.typeMapEntryForLKey (formalArgument.mFormalArgumentTypeName)
-    let @string formalArgumentCppName
+    let @String formalArgumentCppName
     switch formalArgument.mFormalArgumentPassingMode
     case argumentVarIn :
       formalArgumentCppName = "inArgument_"
@@ -190,7 +190,7 @@ proc buildLocalVariableMapAndSignature (let @semanticContext _inSemanticContext,
 
 //--------------------------------------------------------------------------------------------------
 
-proc analyzeRoutineBody (let @lstring inUsefulnessCallerEntityName,
+proc analyzeRoutineBody (let @lString inUsefulnessCallerEntityName,
                          ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                          let @analysisContext inAnalysisContext,
                          ?!@unifiedTypeMap ioTypeMap,
@@ -243,17 +243,17 @@ proc analyzeRoutineBody (let @lstring inUsefulnessCallerEntityName,
 
 //--------------------------------------------------------------------------------------------------
 
-proc analyzeFunctionBody (let @lstring inUsefulnessCallerEntityName,
+proc analyzeFunctionBody (let @lString inUsefulnessCallerEntityName,
                           ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                           let @analysisContext inAnalysisContext,
                           ?!@unifiedTypeMap ioTypeMap,
                           let [@formalInputParameterAST] inFunctionSignature,
                           let [@semanticInstructionAST] inInstructionList,
-                          let @lstring inResultTypeName,
+                          let @lString inResultTypeName,
                           let @Location inEndOfFunctionLocation,
                           !signatureIR: [@formalInputParameterForGeneration] outSignatureForGeneration,
                           !@unifiedTypeMapEntry outReturnedType,
-                          !@string outResultVariableCppName,
+                          !@String outResultVariableCppName,
                           ![@semanticInstructionForGeneration] outSemanticInstructionListForGeneration) {
   var variableMap = @localVarManager (inAnalysisContext.semanticContext.mGlobalConstantMap)
 //--- Enter formal parameters
@@ -261,7 +261,7 @@ proc analyzeFunctionBody (let @lstring inUsefulnessCallerEntityName,
   for formalArg in inFunctionSignature do
     let parameterType = ioTypeMap.typeMapEntryForLKey (formalArg.mFormalArgumentTypeName)
     if formalArg.mIsConstant then
-      let @string cppName = "constinArgument_" + formalArg.mFormalArgumentName.string.identifierRepresentation
+      let @String cppName = "constinArgument_" + formalArg.mFormalArgumentName.string.identifierRepresentation
       outSignatureForGeneration ++= @(
         formalArg.mFormalSelector,
         parameterType,
@@ -274,7 +274,7 @@ proc analyzeFunctionBody (let @lstring inUsefulnessCallerEntityName,
         !?variableMap.insertConstantInputFormalArgument (formalArg.mFormalArgumentName, parameterType, cppName, cppName)
       end
     else
-      let @string cppName = "inArgument_" + formalArg.mFormalArgumentName.string.identifierRepresentation
+      let @String cppName = "inArgument_" + formalArg.mFormalArgumentName.string.identifierRepresentation
       outSignatureForGeneration ++= @(
         formalArg.mFormalSelector,
         parameterType,
@@ -324,9 +324,9 @@ proc analyzeFunctionBody (let @lstring inUsefulnessCallerEntityName,
 //--------------------------------------------------------------------------------------------------
 
 override proc @galgas3SyntaxComponentAST.semanticAnalysis
-  (?![@lstring] _ioUsefulnessRootEntities,
+  (?![@lString] _ioUsefulnessRootEntities,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-  let @string _inProductDirectory,
+  let @String _inProductDirectory,
   let @semanticContext inSemanticContext,
                                 ?!@unifiedTypeMap ioTypeMap,
   let @predefinedTypes inPredefinedTypes,
@@ -383,7 +383,7 @@ func buildPredefinedTypes (?let @unifiedTypeMap inTypeMap) -> @predefinedTypes {
     inTypeMap.typeMapEntryForLKey ("Location".here),
     inTypeMap.typeMapEntryForLKey ("Bool".here),
     inTypeMap.typeMapEntryForLKey ("Char".here),
-    inTypeMap.typeMapEntryForLKey ("string".here),
+    inTypeMap.typeMapEntryForLKey ("String".here),
     inTypeMap.typeMapEntryForLKey ("u32".here),
     inTypeMap.typeMapEntryForLKey ("S32".here),
     inTypeMap.typeMapEntryForLKey ("U64".here),
@@ -391,7 +391,7 @@ func buildPredefinedTypes (?let @unifiedTypeMap inTypeMap) -> @predefinedTypes {
     inTypeMap.typeMapEntryForLKey ("F64".here),
     inTypeMap.typeMapEntryForLKey ("lBool".here),
     inTypeMap.typeMapEntryForLKey ("lChar".here),
-    inTypeMap.typeMapEntryForLKey ("lstring".here),
+    inTypeMap.typeMapEntryForLKey ("lString".here),
     inTypeMap.typeMapEntryForLKey ("lu32".here),
     inTypeMap.typeMapEntryForLKey ("lS32".here),
     inTypeMap.typeMapEntryForLKey ("lU64".here),
@@ -400,8 +400,8 @@ func buildPredefinedTypes (?let @unifiedTypeMap inTypeMap) -> @predefinedTypes {
     inTypeMap.typeMapEntryForLKey ("lBigInt".here),
     inTypeMap.typeMapEntryForLKey ("BigInt".here),
     inTypeMap.typeMapEntryForLKey ("StringSet".here),
-    inTypeMap.typeMapEntryForLKey ("[string]".here),
-    inTypeMap.typeMapEntryForLKey ("[lstring]".here)
+    inTypeMap.typeMapEntryForLKey ("[String]".here),
+    inTypeMap.typeMapEntryForLKey ("[lString]".here)
   )
 }
 
@@ -430,7 +430,7 @@ map @nonterminalMap {
 //--------------------------------------------------------------------------------------------------
 
 struct @ruleLabelImplementationAST {
-  public let @lstring mLabelName
+  public let @lString mLabelName
   public let [@formalParameterForGeneration] mSignatureForGeneration
   public let [@formalParameterSignatureElement] mSignature
   public let @Location mEndOfArgumentLocation
@@ -440,7 +440,7 @@ struct @ruleLabelImplementationAST {
 //--------------------------------------------------------------------------------------------------
 
 struct @ruleDeclarationAST {
-  public let @string mNonterminalName
+  public let @String mNonterminalName
   public let @u32 mRuleIndex
   public let [@ruleLabelImplementationAST] mLabelImplementationList
 }
@@ -452,7 +452,7 @@ struct @ruleDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 proc enterNonterminalNonTerminalInMapAndCheck
-  (let @lstring inNonTerminalName,
+  (let @lString inNonTerminalName,
   let @nonterminalLabelMap inNonterminalLabelMap,
   ?!@nonterminalMap ioNonterminalDeclarationMap ) {
   if let entry = ioNonterminalDeclarationMap [inNonTerminalName.string] then
@@ -460,7 +460,7 @@ proc enterNonterminalNonTerminalInMapAndCheck
     let @StringSet reDeclarationLabelSet = inNonterminalLabelMap.keySet
     let @StringSet missingLabelSet = firstDeclarationLabelSet - reDeclarationLabelSet
     if missingLabelSet.count > 0 then
-      var @string s = ""
+      var @String s = ""
       for key in missingLabelSet do
         s += "\n-  " + key
       end
@@ -527,15 +527,15 @@ proc buildNonterminalDeclarationsMap
 //--------------------------------------------------------------------------------------------------
 
 override proc @semanticInstructionAST.analyzeSyntaxInstruction
-  (let @lstring inUsefulnessCallerEntityName,
+  (let @lString inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   let @analysisContext inAnalysisContext,
   ?!@unifiedTypeMap ioTypeMap,
   let @Bool _inHasTranslateFeature,
   let @terminalMap _inTerminalMap,
-  let @string _inLexiqueName,
+  let @String _inLexiqueName,
   let @nonterminalMap _inNonterminalMap,
-  let @string _inComponentName,
+  let @String _inComponentName,
   let @StringSet _inIndexNameSet,
   ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
   ?!@localVarManager ioVariableMap,
@@ -557,7 +557,7 @@ override proc @inputParameterAnonymousVariable.analyzeInputParameter
   (let @analysisContext _inAnalysisContext,
   ?!@unifiedTypeMap _ioTypeMap,
   let @lexicalTypeEnum _inRequiredLexicalType,
-  let @string _inLexicalAttributeName,
+  let @String _inLexicalAttributeName,
   ?![@terminalCheckAssignement] _ioTerminalCheckAssignementList,
   ?!@localVarManager _ioVariableMap ) {
 }
@@ -568,10 +568,10 @@ override proc @inputParameterVariable.analyzeInputParameter
   (let @analysisContext inAnalysisContext,
   ?!@unifiedTypeMap _ioTypeMap,
   let @lexicalTypeEnum inRequiredLexicalType,
-  let @string inLexicalAttributeName,
+  let @String inLexicalAttributeName,
   ?![@terminalCheckAssignement] ioTerminalCheckAssignementList,
   ?!@localVarManager ioVariableMap ) {
-  !?ioVariableMap.searchForWriteAccess (self.mActualParameterName, ?let @unifiedTypeMapEntry type, ?let @string cppName, ?*)
+  !?ioVariableMap.searchForWriteAccess (self.mActualParameterName, ?let @unifiedTypeMapEntry type, ?let @String cppName, ?*)
   let @unifiedTypeMapEntry expectedType
   switch inRequiredLexicalType
   case lexicalType_string : expectedType = inAnalysisContext.predefinedTypes.mLStringType
@@ -600,7 +600,7 @@ override proc @inputParameterDeclaredVariable.analyzeInputParameter
   (let @analysisContext inAnalysisContext,
   ?!@unifiedTypeMap ioTypeMap,
   let @lexicalTypeEnum inRequiredLexicalType,
-  let @string inLexicalAttributeName,
+  let @String inLexicalAttributeName,
   ?![@terminalCheckAssignement] ioTerminalCheckAssignementList,
   ?!@localVarManager ioVariableMap ) {
 //--- Expected type
@@ -644,7 +644,7 @@ override proc @inputParameterDeclaredVariable.analyzeInputParameter
 override proc @inputParameterDeclaredConstant.analyzeInputParameter (let @analysisContext inAnalysisContext,
                                                                      ?!@unifiedTypeMap ioTypeMap,
                                                                      let @lexicalTypeEnum inRequiredLexicalType,
-                                                                     let @string inLexicalAttributeName,
+                                                                     let @String inLexicalAttributeName,
                                                                      ?![@terminalCheckAssignement] ioTerminalCheckAssignementList,
                                                                      ?!@localVarManager ioVariableMap) {
 //--- Expected type
@@ -770,9 +770,9 @@ override proc @grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst.
 
 override proc @grammarInstructionSyntaxDirectedTranslationResultNone.generateCode
   (let @Bool inGenerateSyntaxDirectedTranslationString,
-  let @string inAccessMethodName,
+  let @String inAccessMethodName,
   ?!@StringSet ioUnusedVariableCppNameSet,
-  ?!@string ioGeneratedCode ) {
+  ?!@String ioGeneratedCode ) {
   if inGenerateSyntaxDirectedTranslationString then
     ioGeneratedCode += gSyntaxDirectedTranslationResultVarName + ".appendString (" + inAccessMethodName + ") ;\n"
     !?ioUnusedVariableCppNameSet.removeKey (gSyntaxDirectedTranslationResultVarName)
@@ -783,56 +783,56 @@ override proc @grammarInstructionSyntaxDirectedTranslationResultNone.generateCod
 
 override proc @grammarInstructionSyntaxDirectedTranslationDropResult.generateCode
   (let @Bool _inGenerateSyntaxDirectedTranslationString,
-  let @string _inAccessMethodName,
+  let @String _inAccessMethodName,
   ?!@StringSet _ioUnusedVariableCppNameSet,
-  ?!@string _ioGeneratedCode ) {
+  ?!@String _ioGeneratedCode ) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
 override proc @grammarInstructionSyntaxDirectedTranslationResultInVar.generateCode
   (let @Bool _inGenerateSyntaxDirectedTranslationString,
-  let @string inAccessMethodName,
+  let @String inAccessMethodName,
   ?!@StringSet _ioUnusedVariableCppNameSet,
-  ?!@string ioGeneratedCode ) {
+  ?!@String ioGeneratedCode ) {
   let cppName = "var_" + self.mActualParameterName.string.identifierRepresentation + "_" + self.mActualParameterName.location.startLocationIndex
-  ioGeneratedCode += cppName + " = GGS_string (" + inAccessMethodName + ") ;\n"
+  ioGeneratedCode += cppName + " = GGS_String (" + inAccessMethodName + ") ;\n"
 }
 
 //--------------------------------------------------------------------------------------------------
 
 override proc @grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar.generateCode
   (let @Bool _inGenerateSyntaxDirectedTranslationString,
-  let @string inAccessMethodName,
+  let @String inAccessMethodName,
   ?!@StringSet _ioUnusedVariableCppNameSet,
-  ?!@string ioGeneratedCode ) {
+  ?!@String ioGeneratedCode ) {
   let cppName = "var_" + self.mActualParameterName.string.identifierRepresentation + "_" + self.mActualParameterName.location.startLocationIndex
-  ioGeneratedCode += "GGS_string " + cppName + " (" + inAccessMethodName + ") ;\n"
+  ioGeneratedCode += "GGS_String " + cppName + " (" + inAccessMethodName + ") ;\n"
 }
 
 //--------------------------------------------------------------------------------------------------
 
 override proc @grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst.generateCode
   (let @Bool _inGenerateSyntaxDirectedTranslationString,
-  let @string inAccessMethodName,
+  let @String inAccessMethodName,
   ?!@StringSet _ioUnusedVariableCppNameSet,
-  ?!@string ioGeneratedCode ) {
+  ?!@String ioGeneratedCode ) {
   let cppName = "var_" + self.mActualParameterName.string.identifierRepresentation + "_" + self.mActualParameterName.location.startLocationIndex
-  ioGeneratedCode += "const GGS_string " + cppName + " (" + inAccessMethodName + ") ;\n"
+  ioGeneratedCode += "const GGS_String " + cppName + " (" + inAccessMethodName + ") ;\n"
 }
 
 //--------------------------------------------------------------------------------------------------
 
 proc analyzeSyntaxInstructionList
-  (let @lstring inUsefulnessCallerEntityName,
+  (let @lString inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   let @analysisContext inAnalysisContext,
                                 ?!@unifiedTypeMap ioTypeMap,
   let @Bool inHasTranslateFeature,
   let @terminalMap inTerminalMap,
-  let @string inLexiqueName,
+  let @String inLexiqueName,
   let @nonterminalMap inNonterminalMap,
-  let @string  inComponentName,
+  let @String  inComponentName,
   let [@syntaxInstructionAST] inSyntaxInstructionListAST,
   let @Location inEndOfBranchLocation,
   let @StringSet inIndexNameSet,
@@ -871,7 +871,7 @@ proc analyzeSyntaxInstructionList
 //--------------------------------------------------------------------------------------------------
 
 proc semanticAnalysisOfRuleLabel
-  (let @lstring inUsefulnessCallerEntityName,
+  (let @lString inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   let [@formalParameterAST] inFormalArguments,
   let [@syntaxInstructionAST] inSyntaxInstructionList,
@@ -879,9 +879,9 @@ proc semanticAnalysisOfRuleLabel
                                 ?!@unifiedTypeMap ioTypeMap,
   let @terminalMap inTerminalMap,
   let @Bool inHasTranslateFeature,
-  let @string inLexiqueName,
+  let @String inLexiqueName,
   let @nonterminalMap inNonterminalMap,
-  let @string inComponentName,
+  let @String inComponentName,
   let @Location inEndOfInstructionList,
   let @StringSet inIndexNameSet,
   ?!@u32 ioSelectMethodCount,
@@ -932,12 +932,12 @@ proc semanticAnalysisOfRuleLabel
 //--------------------------------------------------------------------------------------------------
 
 private proc semanticAnalysisOfSyntaxComponent
-  (let @lstring inSyntaxComponentUsefulnessName,
+  (let @lString inSyntaxComponentUsefulnessName,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   let [@nonterminalDeclarationAST] inNonterminalDeclarationList,
   let [@syntaxRuleAST] inRuleList,
-  let @string inSyntaxComponentName,
-  let @string inLexiqueName,
+  let @String inSyntaxComponentName,
+  let @String inLexiqueName,
   let @semanticContext inSemanticContext,
                                 ?!@unifiedTypeMap ioTypeMap,
   let @predefinedTypes inPredefinedTypes,

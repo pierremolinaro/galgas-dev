@@ -21,11 +21,11 @@
 //--------------------------------------------------------------------------------------------------
 
 final class @buildOptionValueDeclarationAST : @semanticDeclarationAST {
-  private let @lstring buildOptionValueName
+  private let @lString buildOptionValueName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func keyRepresentation () -> @string {
+  override func keyRepresentation () -> @String {
     result = "build option @" + self.buildOptionValueName
   }
 
@@ -39,7 +39,7 @@ final class @buildOptionValueDeclarationAST : @semanticDeclarationAST {
         ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
         ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
         ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList ) {
-    let key = @lstring ("@" + self.buildOptionValueName, self.buildOptionValueName.location)
+    let key = @lString ("@" + self.buildOptionValueName, self.buildOptionValueName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
@@ -64,7 +64,7 @@ final class @buildOptionValueDeclarationAST : @semanticDeclarationAST {
         !returnedType: boolType
       )
     end  
-    !?ioTypeMap.makeEntry ("string".nowhere, ?let stringType)
+    !?ioTypeMap.makeEntry ("String".nowhere, ?let stringType)
     for stringOption in ioSemanticContext.projectSettings.stringBuildOptionArray do
       !?classFunctionMap.insertKey (
         stringOption.mIdentifier,
@@ -122,9 +122,9 @@ final class @buildOptionValueDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lstring] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  let @string _inProductDirectory,
+                                  let @String _inProductDirectory,
                                   let @semanticContext inSemanticContext,
                                   ?!@unifiedTypeMap ioTypeMap,
                                   let @predefinedTypes _inPredefinedTypes,
@@ -162,7 +162,7 @@ final class @buildOptionTypeForGeneration : @semanticTypeForGeneration {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc appendDeclaration1 (?!@StringSet _ioInclusionSet,
-                                    !@string outHeader) {
+                                    !@String outHeader) {
     let selfTypeDefinition = self.mSelfTypeEntry.definition
     outHeader = optionTypeHeader1 (
       selfTypeDefinition.typeName.string,
@@ -181,7 +181,7 @@ final class @buildOptionTypeForGeneration : @semanticTypeForGeneration {
 
   override proc appendSpecificImplementation (let @unifiedTypeMap _inTypeMap,
                                               ?!@StringSet ioInclusionSet,
-                                              !@string outImplementation) {
+                                              !@String outImplementation) {
     self.mSelfTypeEntry.addHeaderFileName (!?ioInclusionSet)
     let selfTypeDefinition = self.mSelfTypeEntry.definition
     outImplementation = optionTypeSpecificImplementation (
@@ -194,15 +194,15 @@ final class @buildOptionTypeForGeneration : @semanticTypeForGeneration {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendSpecificFiles (let @string inProductDirectory,
+  override proc appendSpecificFiles (let @String inProductDirectory,
                                      ?!@StringSet ioAllProductFileSet,
-                                     ?!swift: [@string] ioSwiftAppProductFileList) {
+                                     ?!swift: [@String] ioSwiftAppProductFileList) {
   //--- Generate Cocoa header
     if @Application.errorCount == 0 then // , not self.mIsPredefined then
     //--- Generate Swift Cocoa Implementation
       ioAllProductFileSet ++= "build-options-swiftui.swift"
       ioSwiftAppProductFileList ++= "build-options-swiftui.swift"
-      @string.generateFileWithPattern (
+      @String.generateFileWithPattern (
         !startPath: inProductDirectory,
         !fileName: "build-options-swiftui.swift",
         !lineComment: "//",
@@ -226,11 +226,11 @@ final class @buildOptionTypeForGeneration : @semanticTypeForGeneration {
 
 //--------------------------------------------------------------------------------------------------
 
-private func optionTypeHeader1 (@string type_name,
-                                ?@string type_identifier,
+private func optionTypeHeader1 (@String type_name,
+                                ?@String type_identifier,
                                 ?[@projectBuildOption] bool_option_array,
                                 ?[@projectBuildOption] uint_option_array,
-                                ?[@projectBuildOption] string_option_array) -> @string {
+                                ?[@projectBuildOption] string_option_array) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //                               Bool options
@@ -264,10 +264,10 @@ class GGS_#(!type_identifier)#  {
 
 //--------------------------------------------------------------------------------------------------
 
-private func optionTypeSpecificImplementation (?@string type_identifier,
+private func optionTypeSpecificImplementation (?@String type_identifier,
                                                ?[@projectBuildOption] bool_option_array,
                                                ?[@projectBuildOption] uint_option_array,
-                                               ?[@projectBuildOption] string_option_array) -> @string {
+                                               ?[@projectBuildOption] string_option_array) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //                               Bool options
@@ -326,8 +326,8 @@ StringCommandLineOption gBuildOption_#(!sortedOption.mIdentifier.string.identifi
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_#(!type_identifier)#::class_func_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)#.readProperty_value ()) ;
+GGS_String GGS_#(!type_identifier)#::class_func_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
+  return GGS_String (gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)#.readProperty_value ()) ;
 }
 #(end)#
 
@@ -338,7 +338,7 @@ GGS_string GGS_#(!type_identifier)#::class_func_#(!sortedOption.mIdentifier.stri
 
 private func optionImplementationSwiftUI ([@projectBuildOption] bool_option_array,
                                           [@projectBuildOption] uint_option_array,
-                                          [@projectBuildOption] string_option_array) -> @string {
+                                          [@projectBuildOption] string_option_array) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 

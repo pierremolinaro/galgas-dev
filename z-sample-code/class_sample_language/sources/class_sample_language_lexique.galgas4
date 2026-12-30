@@ -1,6 +1,6 @@
 lexique class_sample_language_lexique {
 
-  var @string tokenString
+  var @String tokenString
 
   case $identifier$ ! tokenString #errorMessage "an identifier"
 

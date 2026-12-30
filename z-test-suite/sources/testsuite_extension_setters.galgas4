@@ -4,7 +4,7 @@ proc testsuite_extension_setters() {
   println ("*************************************** begin of extension setter test")
   let v = @TestExtensionSetter (1, "Hello")
   var @u32 u = 2
-  let @string s = " World"
+  let @String s = " World"
   v.setter2 (!?u, s)
   println (u.description)
   println (v.description)
@@ -22,7 +22,7 @@ abstract class @abstractTestExtensionSetter {
 }
 
 class @TestExtensionSetter : @abstractTestExtensionSetter {
-  public var @string mString
+  public var @String mString
 }
 
 proc @TestExtensionSetter.setter3 (let @u32 inArg) {
@@ -41,7 +41,7 @@ final class @overridingTestExtensionSetter : @abstractOverridingTestExtensionSet
 }
 
 
-proc @TestExtensionSetter.setter2 (?!@u32 ioArg, let@string inS) {
+proc @TestExtensionSetter.setter2 (?!@u32 ioArg, let@String inS) {
   self.setter1 (!?ioArg)
   self.mString += inS
 }
@@ -53,7 +53,7 @@ override proc @overridingTestExtensionSetter.m() { }
 override abstract proc @abstractOverridingTestExtensionSetter.m()
 
 abstract class @abstractOverridingTestExtensionSetter : @TestExtensionSetter {
-  public let @string mOtherString
+  public let @String mOtherString
 }
 
 //--------------------------------------------------------------------------------------------------

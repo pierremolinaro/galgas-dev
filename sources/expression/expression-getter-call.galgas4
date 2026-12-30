@@ -20,7 +20,7 @@
 
 final class @getterCallExpressionAST : @semanticExpressionAST {
   private let @semanticExpressionAST mReceiver
-  private let @lstring mGetterName
+  private let @lString mGetterName
   private let [@actualOutputArgumentAST] mActualArgumentList
   private let @Location mExpressionLocation
 
@@ -34,7 +34,7 @@ final class @getterCallExpressionAST : @semanticExpressionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticExpression
-                          (?usefulnessCallerEntityName: let @lstring inUsefulnessCallerEntityName,
+                          (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
                           ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                           ?inferenceType: let @unifiedTypeMapEntry _inType,
                           let @analysisContext inAnalysisContext,
@@ -81,7 +81,7 @@ final class @getterCallExpressionAST : @semanticExpressionAST {
             ?@semanticExpressionForGeneration exp
           )
           if formal.mFormalSelector.string != actual.mActualSelector.string then
-            let @string s = "!" + if formal.mFormalSelector.string != "" then formal.mFormalSelector.string + ":" else "" end
+            let @String s = "!" + if formal.mFormalSelector.string != "" then formal.mFormalSelector.string + ":" else "" end
             error actual.mActualSelector : "the selector should be '" + s + "'" fixit #replaceBy s
           end
           checkAssignmentTypeWithImplicitGetterCall (!targetType: formal.mFormalArgumentType, !sourceType: exp.mResultType, actual.mEndOfExpressionLocation, !?exp)
@@ -112,7 +112,7 @@ final class @getterCallExpressionAST : @semanticExpressionAST {
         var hasCompilerArgument = true
         var returnedType = @unifiedTypeMapEntry.null
         var kind = @methodKind.definedAsExtension
-        let [@string] fieldList = @()
+        let [@String] fieldList = @()
         for property in receiverType.definition.currentTypedPropertyList do
           let propertyType = ioTypeMap.typeMapEntryForLKey (@(property.typeEntry.definition.typeName.string, .here))
           let aMap = propertyType.definition.getterMap
@@ -138,7 +138,7 @@ final class @getterCallExpressionAST : @semanticExpressionAST {
           + "' func, and none of its fields defines it"
           spoil getterFormalArgumentTypeList, hasCompilerArgument, returnedType, kind
         elsif matchingReaderCount > 1 then
-          var @string s = ""
+          var @String s = ""
           for value in fieldList
             do s += value
             between s += ", "
@@ -167,7 +167,7 @@ final class @getterCallExpressionAST : @semanticExpressionAST {
               ?@semanticExpressionForGeneration exp
             )
             if formal.mFormalSelector.string != actual.mActualSelector.string then
-              let @string s = "!" + if formal.mFormalSelector.string != "" then formal.mFormalSelector.string + ":" else "" end
+              let @String s = "!" + if formal.mFormalSelector.string != "" then formal.mFormalSelector.string + ":" else "" end
               error actual.mActualSelector : "the selector should be '" + s + "'" fixit #replaceBy s
             end
             checkAssignmentTypeWithImplicitGetterCall (!targetType: formal.mFormalArgumentType, !sourceType: exp.mResultType, actual.mEndOfExpressionLocation, !?exp)
@@ -208,19 +208,19 @@ final class @getterCallExpressionAST : @semanticExpressionAST {
 final class @getterCallExpressionForGeneration : @semanticExpressionForGeneration {
   public let @methodKind mKind
   public let @semanticExpressionForGeneration mReceiverExpression
-  public let [@string] mFieldList
-  public let @string mGetterName
+  public let [@String] mFieldList
+  public let @String mGetterName
   public let [@semanticExpressionForGeneration] mActualArgumentList
   public let @Bool mHasCompilerArgument
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc generateExpression
-    (?!@string ioGeneratedCode,
+    (?!@String ioGeneratedCode,
     ?!@StringSet ioInclusionSet,
     ?!@u32 ioTemporaryVariableIndex,
     ?!@StringSet ioUnusedVariableCppNameSet,
-    !@string outCppExpression
+    !@String outCppExpression
   ) {
   //--- Add return type header
     self.mResultType.addHeaderFileName (!?ioInclusionSet)
@@ -230,10 +230,10 @@ final class @getterCallExpressionForGeneration : @semanticExpressionForGeneratio
       !?ioInclusionSet,
       !?ioTemporaryVariableIndex,
       !?ioUnusedVariableCppNameSet,
-      ?let @string receiverCppName
+      ?let @String receiverCppName
     )
   //--- Reader operands
-    var [@string] getterArgumentCppNameList = @()
+    var [@String] getterArgumentCppNameList = @()
     for expression in self.mActualArgumentList do
       expression.generateExpression
         (!?ioGeneratedCode,

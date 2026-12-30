@@ -34,7 +34,7 @@ syntax extension galgas4Syntax {
       $case$
       <switch_case> (
         !?ioDeclarations,
-        ?let [@lstring] constantNameList,
+        ?let [@lString] constantNameList,
         ?let [@switchExtractedValuesAST] associatedValuesExtraction)
       $:$
       <semantic_instruction_list> (!?ioDeclarations, ?let instructions)
@@ -55,11 +55,11 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <switch_case> (?!@galgasDeclarationAST ioDeclarations,
-                      ![@lstring] outConstantNameList,
+                      ![@lString] outConstantNameList,
                       ![@switchExtractedValuesAST] outAssociatedValuesExtraction) {
     outConstantNameList = @()
     repeat
-      $identifier$ (?let @lstring constantName)
+      $identifier$ (?let @lString constantName)
       !?outConstantNameList.append (constantName)
     while
       $,$
@@ -86,14 +86,14 @@ syntax extension galgas4Syntax {
           $*$
           outAssociatedValuesExtraction ++= @("".here, "".here, false)
          or
-          let @lstring typeName
+          let @lString typeName
           select
             <type_definition> (!?ioDeclarations, ?typeName)
           or
             typeName = "".here
           end
-          $identifier$ (?let @lstring constantName)
-          let constantMarkedAsUnused = constantName.hasPrefix ("_")
+          $identifier$ (?let @lString constantName)
+          let constantMarkedAsUnused = constantName.string.hasPrefix ("_")
           outAssociatedValuesExtraction ++= @(typeName, constantName, constantMarkedAsUnused)
         end
       while
@@ -112,15 +112,15 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 struct @switchExtractedValuesAST {
-  public let @lstring mExtractedValueTypeName
-  public let @lstring mExtractedValueName
+  public let @lString mExtractedValueTypeName
+  public let @lString mExtractedValueName
   public let @Bool mMarkedAsUnused
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct @switchBranchAST {
-  public let [@lstring] mSwitchConstantList
+  public let [@lString] mSwitchConstantList
   public let [@switchExtractedValuesAST] mAssociatedValuesExtraction
   public let [@semanticInstructionAST] mInstructions
   public let @Location mEndOfBranch
@@ -145,7 +145,7 @@ final class @switchInstructionAST : @semanticInstructionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSemanticInstruction (let @lstring inUsefulnessCallerEntityName,
+  override proc analyzeSemanticInstruction (let @lString inUsefulnessCallerEntityName,
                             ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                             let @analysisContext inAnalysisContext,
                             ?!@unifiedTypeMap ioTypeMap,
@@ -261,7 +261,7 @@ final class @switchInstructionAST : @semanticInstructionAST {
     //--- Check all constants have been named
       let forgottenConstants = enumConstantMap.keySet - constantsNamedInSwitchInstruction
       if forgottenConstants.count > 0 then
-        var @string s = ""
+        var @String s = ""
         for key in forgottenConstants do
           s += "\n  - " + key
         end
@@ -294,14 +294,14 @@ final class @switchInstructionAST : @semanticInstructionAST {
 
 struct @extractedAssociatedValueForGeneration {
   public let @unifiedTypeMapEntry mType
-  public let @string mCppName
-  public let @string name
+  public let @String mCppName
+  public let @String name
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct @switchBranchForGeneration {
-  public let [@lstring] mSwitchConstantList
+  public let [@lString] mSwitchConstantList
   public let [@extractedAssociatedValueForGeneration] mExtractedAssociatedValuesForGeneration
   public let @u32 mEndOfBranchLocationIndex
   public let [@semanticInstructionForGeneration] mInstructions
@@ -320,14 +320,14 @@ final class @switchInstructionForGeneration : @semanticInstructionForGeneration 
                                        ?!@u32 ioTemporaryVariableIndex,
                                        ?!@StringSet ioUnusedVariableCppNameSet,
                                        let @Bool inGenerateSyntaxDirectedTranslationString,
-                                       ?!@string ioGeneratedCode) {
+                                       ?!@String ioGeneratedCode) {
   //--- Switch expression
     self.mSwitchExpression.generateExpression
       (!?ioGeneratedCode,
       !?ioInclusionSet,
       !?ioTemporaryVariableIndex,
       !?ioUnusedVariableCppNameSet,
-      ?let @string switchVar
+      ?let @String switchVar
     )
     ioGeneratedCode += "switch (" + switchVar + ".enumValue ()) {\n"
     ioGeneratedCode += "case GGS_"

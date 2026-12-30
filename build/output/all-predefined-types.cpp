@@ -88,7 +88,7 @@ void GGS__5B_U_36__34__5D_::plusPlusAssignOperation (const GGS_U_36__34_ & inVal
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS__5B_U_36__34__5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS__5B_U_36__34__5D_::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -100,7 +100,7 @@ GGS_string GGS__5B_U_36__34__5D_::getter_description (UNUSED_LOCATION_ARGS) cons
       s.appendCString ("s") ;
     }
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -439,24 +439,24 @@ GGS_U_36__34_ UpEnumerator__5B_U_36__34__5D_::current (LOCATION_ARGS) const {
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_stringString_5D_' array
+//Class for element of '@_5B_StringString_5D_' array
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_stringString_5D_::GGS__5B_stringString_5D_ (void) :
+GGS__5B_StringString_5D_::GGS__5B_StringString_5D_ (void) :
 mSharedArray (),
 mIsValid (false) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_stringString_5D_::GGS__5B_stringString_5D_ (const GGS__5B_stringString_5D_ & inSource) :
+GGS__5B_StringString_5D_::GGS__5B_StringString_5D_ (const GGS__5B_StringString_5D_ & inSource) :
 mSharedArray (inSource.mSharedArray),
 mIsValid (inSource.mIsValid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_stringString_5D_ & GGS__5B_stringString_5D_::operator = (const GGS__5B_stringString_5D_ & inSource)  {
+GGS__5B_StringString_5D_ & GGS__5B_StringString_5D_::operator = (const GGS__5B_StringString_5D_ & inSource)  {
   mSharedArray = inSource.mSharedArray ;
   mIsValid = inSource.mIsValid ;
   return *this ;
@@ -464,29 +464,29 @@ GGS__5B_stringString_5D_ & GGS__5B_stringString_5D_::operator = (const GGS__5B_s
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_stringString_5D_ GGS__5B_stringString_5D_::init (UNUSED_LOCATION_ARGS) {
-  GGS__5B_stringString_5D_ result ;
+GGS__5B_StringString_5D_ GGS__5B_StringString_5D_::init (UNUSED_LOCATION_ARGS) {
+  GGS__5B_StringString_5D_ result ;
   result.mIsValid = true ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_stringString_5D_::drop (void) {
+void GGS__5B_StringString_5D_::drop (void) {
   mSharedArray.removeAll () ;
   mIsValid = false ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_stringString_5D_::removeAll (void) {
+void GGS__5B_StringString_5D_::removeAll (void) {
   mSharedArray.removeAll () ;
   mIsValid = true ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_stringString_5D_::plusPlusAssignOperation (const GGS_stringString & inValue
+void GGS__5B_StringString_5D_::plusPlusAssignOperation (const GGS_StringString & inValue
                                                         COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid ()) {
     mSharedArray.appendObject (inValue) ;
@@ -495,7 +495,7 @@ void GGS__5B_stringString_5D_::plusPlusAssignOperation (const GGS_stringString &
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS__5B_stringString_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS__5B_StringString_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -507,12 +507,12 @@ GGS_string GGS__5B_stringString_5D_::getter_description (UNUSED_LOCATION_ARGS) c
       s.appendCString ("s") ;
     }
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B_stringString_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+GGS_u_33__32_ GGS__5B_StringString_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
   GGS_u_33__32_ result ;
   if (isValid ()) {
     result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
@@ -522,10 +522,10 @@ GGS_u_33__32_ GGS__5B_stringString_5D_::getter_count (UNUSED_LOCATION_ARGS) cons
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_stringString_5D_ GGS__5B_stringString_5D_::add_operation (const GGS__5B_stringString_5D_ & inOperand,
+GGS__5B_StringString_5D_ GGS__5B_StringString_5D_::add_operation (const GGS__5B_StringString_5D_ & inOperand,
                                                                   Compiler * /* inCompiler */
                                                                   COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS__5B_stringString_5D_ result ;
+  GGS__5B_StringString_5D_ result ;
   if (isValid () && inOperand.isValid ()) {
     result = *this ;
     result.mSharedArray.appendDataFromPointer (
@@ -538,7 +538,7 @@ GGS__5B_stringString_5D_ GGS__5B_stringString_5D_::add_operation (const GGS__5B_
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_stringString_5D_::plusAssignOperation (const GGS__5B_stringString_5D_ inOperand,
+void GGS__5B_StringString_5D_::plusAssignOperation (const GGS__5B_StringString_5D_ inOperand,
                                                     Compiler * /* inCompiler */
                                                     COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid () && inOperand.isValid ()) {
@@ -551,7 +551,7 @@ void GGS__5B_stringString_5D_::plusAssignOperation (const GGS__5B_stringString_5
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_stringString_5D_::setter_append (const GGS_stringString inValue,
+void GGS__5B_StringString_5D_::setter_append (const GGS_StringString inValue,
                                               Compiler * /* inCompiler */
                                               COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid ()) {
@@ -561,14 +561,14 @@ void GGS__5B_stringString_5D_::setter_append (const GGS_stringString inValue,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_stringString_5D_::setter_removeAll (Compiler * /* inCompiler */
+void GGS__5B_StringString_5D_::setter_removeAll (Compiler * /* inCompiler */
                                                  COMMA_UNUSED_LOCATION_ARGS) {
   removeAll () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_stringString_5D_::setter_insert (const GGS_stringString inValue,
+void GGS__5B_StringString_5D_::setter_insert (const GGS_StringString inValue,
                                               const GGS_u_33__32_ inInsertionIndex,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) {
@@ -589,7 +589,7 @@ void GGS__5B_stringString_5D_::setter_insert (const GGS_stringString inValue,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_stringString_5D_::setter_remove (GGS_stringString & outValue,
+void GGS__5B_StringString_5D_::setter_remove (GGS_StringString & outValue,
                                               const GGS_u_33__32_ inRemoveIndex,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) {
@@ -612,7 +612,7 @@ void GGS__5B_stringString_5D_::setter_remove (GGS_stringString & outValue,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_stringString_5D_::setter_removeFirst (GGS_stringString & outValue,
+void GGS__5B_StringString_5D_::setter_removeFirst (GGS_StringString & outValue,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) {
   if (!isValid ()) {
@@ -629,7 +629,7 @@ void GGS__5B_stringString_5D_::setter_removeFirst (GGS_stringString & outValue,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_stringString_5D_::setter_removeLast (GGS_stringString & outValue,
+void GGS__5B_StringString_5D_::setter_removeLast (GGS_StringString & outValue,
                                                   Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) {
   if (!isValid ()) {
@@ -646,20 +646,20 @@ void GGS__5B_stringString_5D_::setter_removeLast (GGS_stringString & outValue,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_stringString_5D_ GGS__5B_stringString_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+GGS__5B_StringString_5D_ GGS__5B_StringString_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
                                                                          Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) const {
-  GGS__5B_stringString_5D_ result ;
+  GGS__5B_StringString_5D_ result ;
   if (isValid () && inCount.isValid ()) {
     const int32_t n = int32_t (inCount.u32 ()) ;
     const int32_t arrayLength = int32_t (count ()) ;
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_stringString_5D_::init (THERE) ;
+      result = GGS__5B_StringString_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (n, arrayLength - 1) ;
     }else if (n == int32_t (count ())) {
-      result = GGS__5B_stringString_5D_::init (THERE) ;
+      result = GGS__5B_StringString_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
@@ -675,20 +675,20 @@ GGS__5B_stringString_5D_ GGS__5B_stringString_5D_::getter_removingFirst (const G
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_stringString_5D_ GGS__5B_stringString_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+GGS__5B_StringString_5D_ GGS__5B_StringString_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
                                                                         Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) const {
-  GGS__5B_stringString_5D_ result ;
+  GGS__5B_StringString_5D_ result ;
   if (isValid () && inCount.isValid ()) {
     const int32_t n = int32_t (inCount.u32 ()) ;
     const int32_t arrayLength = int32_t (count ()) ;
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_stringString_5D_::init (THERE) ;
+      result = GGS__5B_StringString_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (0, arrayLength - n - 1) ;
     }else if (n == arrayLength) {
-      result = GGS__5B_stringString_5D_::init (THERE) ;
+      result = GGS__5B_StringString_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingLast' getter call with argument ") ;
@@ -704,16 +704,16 @@ GGS__5B_stringString_5D_ GGS__5B_stringString_5D_::getter_removingLast (const GG
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_stringString_5D_ GGS__5B_stringString_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
+GGS__5B_StringString_5D_ GGS__5B_StringString_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
                                                                    const GGS_u_33__32_ & inLength,
                                                                    Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) const {
-  GGS__5B_stringString_5D_ result ;
+  GGS__5B_StringString_5D_ result ;
   if (isValid () && inStartIndex.isValid () && inLength.isValid ()) {
     const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
     const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
-      result = GGS__5B_stringString_5D_::init (THERE) ;
+      result = GGS__5B_StringString_5D_::init (THERE) ;
     }else if (startIndex >= int32_t (count ())) {
       String errorMessage ;
       errorMessage.appendCString ("'sublist' getter call with start index ") ;
@@ -733,7 +733,7 @@ GGS__5B_stringString_5D_ GGS__5B_stringString_5D_::getter_sublist (const GGS_u_3
         errorMessage.appendCString (")") ;
         inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
       }else{
-        result = GGS__5B_stringString_5D_::init (THERE) ;
+        result = GGS__5B_StringString_5D_::init (THERE) ;
         result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
       }
     }
@@ -743,9 +743,9 @@ GGS__5B_stringString_5D_ GGS__5B_stringString_5D_::getter_sublist (const GGS_u_3
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringString GGS__5B_stringString_5D_::getter_first (Compiler * inCompiler
+GGS_StringString GGS__5B_StringString_5D_::getter_first (Compiler * inCompiler
                                                          COMMA_LOCATION_ARGS) const {
-  GGS_stringString result ;
+  GGS_StringString result ;
   if (!isValid ()) {
   }else if (mSharedArray.count () == 0) {
     const String errorMessage = "'first' getter call on an empty array'" ;
@@ -758,9 +758,9 @@ GGS_stringString GGS__5B_stringString_5D_::getter_first (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringString GGS__5B_stringString_5D_::getter_last (Compiler * inCompiler
+GGS_StringString GGS__5B_StringString_5D_::getter_last (Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) const {
-  GGS_stringString result ;
+  GGS_StringString result ;
   if (!isValid ()) {
   }else if (mSharedArray.count () == 0) {
     const String errorMessage = "'last' getter call on an empty array'" ;
@@ -773,10 +773,10 @@ GGS_stringString GGS__5B_stringString_5D_::getter_last (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringString GGS__5B_stringString_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_StringString GGS__5B_StringString_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
                                                                Compiler * inCompiler
                                                                COMMA_LOCATION_ARGS) const {
-  GGS_stringString result ;
+  GGS_StringString result ;
   if (isValid () && inIndex.isValid ()) {
     const uint32_t idx = inIndex.u32 () ;
     if (idx < uint32_t (mSharedArray.count ())) {
@@ -795,8 +795,8 @@ GGS_stringString GGS__5B_stringString_5D_::readSubscript__3F_ (const GGS_u_33__3
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_stringString_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
-                                                    const GGS_stringString inValue,
+void GGS__5B_StringString_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+                                                    const GGS_StringString inValue,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) {
   if (isValid () && inIndex.isValid ()) {
@@ -816,54 +816,54 @@ void GGS__5B_stringString_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_stringString_5D_
+// Down Enumerator for @_5B_StringString_5D_
 //--------------------------------------------------------------------------------------------------
 
-DownEnumerator__5B_stringString_5D_::DownEnumerator__5B_stringString_5D_ (const GGS__5B_stringString_5D_ & inOperand) :
+DownEnumerator__5B_StringString_5D_::DownEnumerator__5B_StringString_5D_ (const GGS__5B_StringString_5D_ & inOperand) :
 mSharedArray (inOperand.mSharedArray),
 mCurrent (inOperand.mSharedArray.count () - 1) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringString DownEnumerator__5B_stringString_5D_::current (LOCATION_ARGS) const {
+GGS_StringString DownEnumerator__5B_StringString_5D_::current (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_stringString_5D_
+// Up Enumerator for @_5B_StringString_5D_
 //--------------------------------------------------------------------------------------------------
 
-UpEnumerator__5B_stringString_5D_::UpEnumerator__5B_stringString_5D_ (const GGS__5B_stringString_5D_ & inOperand) :
+UpEnumerator__5B_StringString_5D_::UpEnumerator__5B_StringString_5D_ (const GGS__5B_StringString_5D_ & inOperand) :
 mSharedArray (inOperand.mSharedArray),
 mCurrent (0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringString UpEnumerator__5B_stringString_5D_::current (LOCATION_ARGS) const {
+GGS_StringString UpEnumerator__5B_StringString_5D_::current (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_string_5D_' array
+//Class for element of '@_5B_String_5D_' array
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_string_5D_::GGS__5B_string_5D_ (void) :
+GGS__5B_String_5D_::GGS__5B_String_5D_ (void) :
 mSharedArray (),
 mIsValid (false) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_string_5D_::GGS__5B_string_5D_ (const GGS__5B_string_5D_ & inSource) :
+GGS__5B_String_5D_::GGS__5B_String_5D_ (const GGS__5B_String_5D_ & inSource) :
 mSharedArray (inSource.mSharedArray),
 mIsValid (inSource.mIsValid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_string_5D_ & GGS__5B_string_5D_::operator = (const GGS__5B_string_5D_ & inSource)  {
+GGS__5B_String_5D_ & GGS__5B_String_5D_::operator = (const GGS__5B_String_5D_ & inSource)  {
   mSharedArray = inSource.mSharedArray ;
   mIsValid = inSource.mIsValid ;
   return *this ;
@@ -871,29 +871,29 @@ GGS__5B_string_5D_ & GGS__5B_string_5D_::operator = (const GGS__5B_string_5D_ & 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_string_5D_ GGS__5B_string_5D_::init (UNUSED_LOCATION_ARGS) {
-  GGS__5B_string_5D_ result ;
+GGS__5B_String_5D_ GGS__5B_String_5D_::init (UNUSED_LOCATION_ARGS) {
+  GGS__5B_String_5D_ result ;
   result.mIsValid = true ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_string_5D_::drop (void) {
+void GGS__5B_String_5D_::drop (void) {
   mSharedArray.removeAll () ;
   mIsValid = false ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_string_5D_::removeAll (void) {
+void GGS__5B_String_5D_::removeAll (void) {
   mSharedArray.removeAll () ;
   mIsValid = true ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_string_5D_::plusPlusAssignOperation (const GGS_string & inValue
+void GGS__5B_String_5D_::plusPlusAssignOperation (const GGS_String & inValue
                                                   COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid ()) {
     mSharedArray.appendObject (inValue) ;
@@ -902,7 +902,7 @@ void GGS__5B_string_5D_::plusPlusAssignOperation (const GGS_string & inValue
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS__5B_string_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS__5B_String_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -914,12 +914,12 @@ GGS_string GGS__5B_string_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
       s.appendCString ("s") ;
     }
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B_string_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+GGS_u_33__32_ GGS__5B_String_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
   GGS_u_33__32_ result ;
   if (isValid ()) {
     result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
@@ -929,10 +929,10 @@ GGS_u_33__32_ GGS__5B_string_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_string_5D_ GGS__5B_string_5D_::add_operation (const GGS__5B_string_5D_ & inOperand,
+GGS__5B_String_5D_ GGS__5B_String_5D_::add_operation (const GGS__5B_String_5D_ & inOperand,
                                                       Compiler * /* inCompiler */
                                                       COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS__5B_string_5D_ result ;
+  GGS__5B_String_5D_ result ;
   if (isValid () && inOperand.isValid ()) {
     result = *this ;
     result.mSharedArray.appendDataFromPointer (
@@ -945,7 +945,7 @@ GGS__5B_string_5D_ GGS__5B_string_5D_::add_operation (const GGS__5B_string_5D_ &
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_string_5D_::plusAssignOperation (const GGS__5B_string_5D_ inOperand,
+void GGS__5B_String_5D_::plusAssignOperation (const GGS__5B_String_5D_ inOperand,
                                               Compiler * /* inCompiler */
                                               COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid () && inOperand.isValid ()) {
@@ -958,7 +958,7 @@ void GGS__5B_string_5D_::plusAssignOperation (const GGS__5B_string_5D_ inOperand
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_string_5D_::setter_append (const GGS_string inValue,
+void GGS__5B_String_5D_::setter_append (const GGS_String inValue,
                                         Compiler * /* inCompiler */
                                         COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid ()) {
@@ -968,14 +968,14 @@ void GGS__5B_string_5D_::setter_append (const GGS_string inValue,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_string_5D_::setter_removeAll (Compiler * /* inCompiler */
+void GGS__5B_String_5D_::setter_removeAll (Compiler * /* inCompiler */
                                                COMMA_UNUSED_LOCATION_ARGS) {
   removeAll () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_string_5D_::setter_insert (const GGS_string inValue,
+void GGS__5B_String_5D_::setter_insert (const GGS_String inValue,
                                         const GGS_u_33__32_ inInsertionIndex,
                                         Compiler * inCompiler
                                         COMMA_LOCATION_ARGS) {
@@ -996,7 +996,7 @@ void GGS__5B_string_5D_::setter_insert (const GGS_string inValue,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_string_5D_::setter_remove (GGS_string & outValue,
+void GGS__5B_String_5D_::setter_remove (GGS_String & outValue,
                                         const GGS_u_33__32_ inRemoveIndex,
                                         Compiler * inCompiler
                                         COMMA_LOCATION_ARGS) {
@@ -1019,7 +1019,7 @@ void GGS__5B_string_5D_::setter_remove (GGS_string & outValue,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_string_5D_::setter_removeFirst (GGS_string & outValue,
+void GGS__5B_String_5D_::setter_removeFirst (GGS_String & outValue,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) {
   if (!isValid ()) {
@@ -1036,7 +1036,7 @@ void GGS__5B_string_5D_::setter_removeFirst (GGS_string & outValue,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_string_5D_::setter_removeLast (GGS_string & outValue,
+void GGS__5B_String_5D_::setter_removeLast (GGS_String & outValue,
                                             Compiler * inCompiler
                                             COMMA_LOCATION_ARGS) {
   if (!isValid ()) {
@@ -1053,20 +1053,20 @@ void GGS__5B_string_5D_::setter_removeLast (GGS_string & outValue,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_string_5D_ GGS__5B_string_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+GGS__5B_String_5D_ GGS__5B_String_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
                                                              Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) const {
-  GGS__5B_string_5D_ result ;
+  GGS__5B_String_5D_ result ;
   if (isValid () && inCount.isValid ()) {
     const int32_t n = int32_t (inCount.u32 ()) ;
     const int32_t arrayLength = int32_t (count ()) ;
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_string_5D_::init (THERE) ;
+      result = GGS__5B_String_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (n, arrayLength - 1) ;
     }else if (n == int32_t (count ())) {
-      result = GGS__5B_string_5D_::init (THERE) ;
+      result = GGS__5B_String_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
@@ -1082,20 +1082,20 @@ GGS__5B_string_5D_ GGS__5B_string_5D_::getter_removingFirst (const GGS_u_33__32_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_string_5D_ GGS__5B_string_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+GGS__5B_String_5D_ GGS__5B_String_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) const {
-  GGS__5B_string_5D_ result ;
+  GGS__5B_String_5D_ result ;
   if (isValid () && inCount.isValid ()) {
     const int32_t n = int32_t (inCount.u32 ()) ;
     const int32_t arrayLength = int32_t (count ()) ;
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_string_5D_::init (THERE) ;
+      result = GGS__5B_String_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (0, arrayLength - n - 1) ;
     }else if (n == arrayLength) {
-      result = GGS__5B_string_5D_::init (THERE) ;
+      result = GGS__5B_String_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingLast' getter call with argument ") ;
@@ -1111,16 +1111,16 @@ GGS__5B_string_5D_ GGS__5B_string_5D_::getter_removingLast (const GGS_u_33__32_ 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_string_5D_ GGS__5B_string_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
+GGS__5B_String_5D_ GGS__5B_String_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
                                                        const GGS_u_33__32_ & inLength,
                                                        Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) const {
-  GGS__5B_string_5D_ result ;
+  GGS__5B_String_5D_ result ;
   if (isValid () && inStartIndex.isValid () && inLength.isValid ()) {
     const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
     const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
-      result = GGS__5B_string_5D_::init (THERE) ;
+      result = GGS__5B_String_5D_::init (THERE) ;
     }else if (startIndex >= int32_t (count ())) {
       String errorMessage ;
       errorMessage.appendCString ("'sublist' getter call with start index ") ;
@@ -1140,7 +1140,7 @@ GGS__5B_string_5D_ GGS__5B_string_5D_::getter_sublist (const GGS_u_33__32_ & inS
         errorMessage.appendCString (")") ;
         inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
       }else{
-        result = GGS__5B_string_5D_::init (THERE) ;
+        result = GGS__5B_String_5D_::init (THERE) ;
         result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
       }
     }
@@ -1150,9 +1150,9 @@ GGS__5B_string_5D_ GGS__5B_string_5D_::getter_sublist (const GGS_u_33__32_ & inS
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS__5B_string_5D_::getter_first (Compiler * inCompiler
+GGS_String GGS__5B_String_5D_::getter_first (Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const {
-  GGS_string result ;
+  GGS_String result ;
   if (!isValid ()) {
   }else if (mSharedArray.count () == 0) {
     const String errorMessage = "'first' getter call on an empty array'" ;
@@ -1165,9 +1165,9 @@ GGS_string GGS__5B_string_5D_::getter_first (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS__5B_string_5D_::getter_last (Compiler * inCompiler
+GGS_String GGS__5B_String_5D_::getter_last (Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const {
-  GGS_string result ;
+  GGS_String result ;
   if (!isValid ()) {
   }else if (mSharedArray.count () == 0) {
     const String errorMessage = "'last' getter call on an empty array'" ;
@@ -1180,10 +1180,10 @@ GGS_string GGS__5B_string_5D_::getter_last (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS__5B_string_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_String GGS__5B_String_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) const {
-  GGS_string result ;
+  GGS_String result ;
   if (isValid () && inIndex.isValid ()) {
     const uint32_t idx = inIndex.u32 () ;
     if (idx < uint32_t (mSharedArray.count ())) {
@@ -1202,8 +1202,8 @@ GGS_string GGS__5B_string_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_string_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
-                                              const GGS_string inValue,
+void GGS__5B_String_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+                                              const GGS_String inValue,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) {
   if (isValid () && inIndex.isValid ()) {
@@ -1223,52 +1223,52 @@ void GGS__5B_string_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_string_5D_
+// Down Enumerator for @_5B_String_5D_
 //--------------------------------------------------------------------------------------------------
 
-DownEnumerator__5B_string_5D_::DownEnumerator__5B_string_5D_ (const GGS__5B_string_5D_ & inOperand) :
+DownEnumerator__5B_String_5D_::DownEnumerator__5B_String_5D_ (const GGS__5B_String_5D_ & inOperand) :
 mSharedArray (inOperand.mSharedArray),
 mCurrent (inOperand.mSharedArray.count () - 1) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string DownEnumerator__5B_string_5D_::current (LOCATION_ARGS) const {
+GGS_String DownEnumerator__5B_String_5D_::current (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_string_5D_
+// Up Enumerator for @_5B_String_5D_
 //--------------------------------------------------------------------------------------------------
 
-UpEnumerator__5B_string_5D_::UpEnumerator__5B_string_5D_ (const GGS__5B_string_5D_ & inOperand) :
+UpEnumerator__5B_String_5D_::UpEnumerator__5B_String_5D_ (const GGS__5B_String_5D_ & inOperand) :
 mSharedArray (inOperand.mSharedArray),
 mCurrent (0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string UpEnumerator__5B_string_5D_::current (LOCATION_ARGS) const {
+GGS_String UpEnumerator__5B_String_5D_::current (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring::GGS_lstring (void) :
+GGS_lString::GGS_lString (void) :
 mProperty_string (),
 mProperty_location () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring::GGS_lstring (const GGS_lstring & inSource) :
+GGS_lString::GGS_lString (const GGS_lString & inSource) :
 mProperty_string (inSource.mProperty_string),
 mProperty_location (inSource.mProperty_location) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring & GGS_lstring::operator = (const GGS_lstring & inSource) {
+GGS_lString & GGS_lString::operator = (const GGS_lString & inSource) {
   mProperty_string = inSource.mProperty_string ;
   mProperty_location = inSource.mProperty_location ;
   return *this ;
@@ -1276,11 +1276,11 @@ GGS_lstring & GGS_lstring::operator = (const GGS_lstring & inSource) {
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_lstring GGS_lstring::init_21__21_ (const GGS_string & in_string,
+GGS_lString GGS_lString::init_21__21_ (const GGS_String & in_string,
                                        const GGS_Location & in_location,
                                        Compiler * inCompiler
                                        COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_lstring result ;
+  GGS_lString result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_string = in_string ;
   result.mProperty_location = in_location ;
@@ -1289,12 +1289,12 @@ GGS_lstring GGS_lstring::init_21__21_ (const GGS_string & in_string,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_lstring::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_lString::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring::GGS_lstring (const GGS_string & inOperand0,
+GGS_lString::GGS_lString (const GGS_String & inOperand0,
                           const GGS_Location & inOperand1) :
 mProperty_string (inOperand0),
 mProperty_location (inOperand1) {
@@ -1302,7 +1302,7 @@ mProperty_location (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_lstring::objectCompare (const GGS_lstring & inOperand) const {
+ComparisonResult GGS_lString::objectCompare (const GGS_lString & inOperand) const {
    ComparisonResult result = ComparisonResult::operandEqual ;
   if (result == ComparisonResult::operandEqual) {
     result = mProperty_string.objectCompare (inOperand.mProperty_string) ;
@@ -1315,48 +1315,48 @@ ComparisonResult GGS_lstring::objectCompare (const GGS_lstring & inOperand) cons
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_lstring::isValid (void) const {
+bool GGS_lString::isValid (void) const {
   return mProperty_string.isValid () && mProperty_location.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_lstring::drop (void) {
+void GGS_lString::drop (void) {
   mProperty_string.drop () ;
   mProperty_location.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_lstring::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_lString::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@lstring" ;
+    s = "@lString" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_lstring_5D_' array
+//Class for element of '@_5B_lString_5D_' array
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_::GGS__5B_lstring_5D_ (void) :
+GGS__5B_lString_5D_::GGS__5B_lString_5D_ (void) :
 mSharedArray (),
 mIsValid (false) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_::GGS__5B_lstring_5D_ (const GGS__5B_lstring_5D_ & inSource) :
+GGS__5B_lString_5D_::GGS__5B_lString_5D_ (const GGS__5B_lString_5D_ & inSource) :
 mSharedArray (inSource.mSharedArray),
 mIsValid (inSource.mIsValid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_ & GGS__5B_lstring_5D_::operator = (const GGS__5B_lstring_5D_ & inSource)  {
+GGS__5B_lString_5D_ & GGS__5B_lString_5D_::operator = (const GGS__5B_lString_5D_ & inSource)  {
   mSharedArray = inSource.mSharedArray ;
   mIsValid = inSource.mIsValid ;
   return *this ;
@@ -1364,29 +1364,29 @@ GGS__5B_lstring_5D_ & GGS__5B_lstring_5D_::operator = (const GGS__5B_lstring_5D_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_ GGS__5B_lstring_5D_::init (UNUSED_LOCATION_ARGS) {
-  GGS__5B_lstring_5D_ result ;
+GGS__5B_lString_5D_ GGS__5B_lString_5D_::init (UNUSED_LOCATION_ARGS) {
+  GGS__5B_lString_5D_ result ;
   result.mIsValid = true ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_lstring_5D_::drop (void) {
+void GGS__5B_lString_5D_::drop (void) {
   mSharedArray.removeAll () ;
   mIsValid = false ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_lstring_5D_::removeAll (void) {
+void GGS__5B_lString_5D_::removeAll (void) {
   mSharedArray.removeAll () ;
   mIsValid = true ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_lstring_5D_::plusPlusAssignOperation (const GGS_lstring & inValue
+void GGS__5B_lString_5D_::plusPlusAssignOperation (const GGS_lString & inValue
                                                    COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid ()) {
     mSharedArray.appendObject (inValue) ;
@@ -1395,7 +1395,7 @@ void GGS__5B_lstring_5D_::plusPlusAssignOperation (const GGS_lstring & inValue
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS__5B_lstring_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS__5B_lString_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -1407,12 +1407,12 @@ GGS_string GGS__5B_lstring_5D_::getter_description (UNUSED_LOCATION_ARGS) const 
       s.appendCString ("s") ;
     }
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B_lstring_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+GGS_u_33__32_ GGS__5B_lString_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
   GGS_u_33__32_ result ;
   if (isValid ()) {
     result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
@@ -1422,10 +1422,10 @@ GGS_u_33__32_ GGS__5B_lstring_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_ GGS__5B_lstring_5D_::add_operation (const GGS__5B_lstring_5D_ & inOperand,
+GGS__5B_lString_5D_ GGS__5B_lString_5D_::add_operation (const GGS__5B_lString_5D_ & inOperand,
                                                         Compiler * /* inCompiler */
                                                         COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS__5B_lstring_5D_ result ;
+  GGS__5B_lString_5D_ result ;
   if (isValid () && inOperand.isValid ()) {
     result = *this ;
     result.mSharedArray.appendDataFromPointer (
@@ -1438,7 +1438,7 @@ GGS__5B_lstring_5D_ GGS__5B_lstring_5D_::add_operation (const GGS__5B_lstring_5D
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_lstring_5D_::plusAssignOperation (const GGS__5B_lstring_5D_ inOperand,
+void GGS__5B_lString_5D_::plusAssignOperation (const GGS__5B_lString_5D_ inOperand,
                                                Compiler * /* inCompiler */
                                                COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid () && inOperand.isValid ()) {
@@ -1451,7 +1451,7 @@ void GGS__5B_lstring_5D_::plusAssignOperation (const GGS__5B_lstring_5D_ inOpera
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_lstring_5D_::setter_append (const GGS_lstring inValue,
+void GGS__5B_lString_5D_::setter_append (const GGS_lString inValue,
                                          Compiler * /* inCompiler */
                                          COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid ()) {
@@ -1461,14 +1461,14 @@ void GGS__5B_lstring_5D_::setter_append (const GGS_lstring inValue,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_lstring_5D_::setter_removeAll (Compiler * /* inCompiler */
+void GGS__5B_lString_5D_::setter_removeAll (Compiler * /* inCompiler */
                                                COMMA_UNUSED_LOCATION_ARGS) {
   removeAll () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_lstring_5D_::setter_insert (const GGS_lstring inValue,
+void GGS__5B_lString_5D_::setter_insert (const GGS_lString inValue,
                                          const GGS_u_33__32_ inInsertionIndex,
                                          Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) {
@@ -1489,7 +1489,7 @@ void GGS__5B_lstring_5D_::setter_insert (const GGS_lstring inValue,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_lstring_5D_::setter_remove (GGS_lstring & outValue,
+void GGS__5B_lString_5D_::setter_remove (GGS_lString & outValue,
                                          const GGS_u_33__32_ inRemoveIndex,
                                          Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) {
@@ -1512,7 +1512,7 @@ void GGS__5B_lstring_5D_::setter_remove (GGS_lstring & outValue,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_lstring_5D_::setter_removeFirst (GGS_lstring & outValue,
+void GGS__5B_lString_5D_::setter_removeFirst (GGS_lString & outValue,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) {
   if (!isValid ()) {
@@ -1529,7 +1529,7 @@ void GGS__5B_lstring_5D_::setter_removeFirst (GGS_lstring & outValue,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_lstring_5D_::setter_removeLast (GGS_lstring & outValue,
+void GGS__5B_lString_5D_::setter_removeLast (GGS_lString & outValue,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) {
   if (!isValid ()) {
@@ -1546,20 +1546,20 @@ void GGS__5B_lstring_5D_::setter_removeLast (GGS_lstring & outValue,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_ GGS__5B_lstring_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+GGS__5B_lString_5D_ GGS__5B_lString_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
                                                                Compiler * inCompiler
                                                                COMMA_LOCATION_ARGS) const {
-  GGS__5B_lstring_5D_ result ;
+  GGS__5B_lString_5D_ result ;
   if (isValid () && inCount.isValid ()) {
     const int32_t n = int32_t (inCount.u32 ()) ;
     const int32_t arrayLength = int32_t (count ()) ;
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_lstring_5D_::init (THERE) ;
+      result = GGS__5B_lString_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (n, arrayLength - 1) ;
     }else if (n == int32_t (count ())) {
-      result = GGS__5B_lstring_5D_::init (THERE) ;
+      result = GGS__5B_lString_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
@@ -1575,20 +1575,20 @@ GGS__5B_lstring_5D_ GGS__5B_lstring_5D_::getter_removingFirst (const GGS_u_33__3
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_ GGS__5B_lstring_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+GGS__5B_lString_5D_ GGS__5B_lString_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) const {
-  GGS__5B_lstring_5D_ result ;
+  GGS__5B_lString_5D_ result ;
   if (isValid () && inCount.isValid ()) {
     const int32_t n = int32_t (inCount.u32 ()) ;
     const int32_t arrayLength = int32_t (count ()) ;
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_lstring_5D_::init (THERE) ;
+      result = GGS__5B_lString_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (0, arrayLength - n - 1) ;
     }else if (n == arrayLength) {
-      result = GGS__5B_lstring_5D_::init (THERE) ;
+      result = GGS__5B_lString_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingLast' getter call with argument ") ;
@@ -1604,16 +1604,16 @@ GGS__5B_lstring_5D_ GGS__5B_lstring_5D_::getter_removingLast (const GGS_u_33__32
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_ GGS__5B_lstring_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
+GGS__5B_lString_5D_ GGS__5B_lString_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
                                                          const GGS_u_33__32_ & inLength,
                                                          Compiler * inCompiler
                                                          COMMA_LOCATION_ARGS) const {
-  GGS__5B_lstring_5D_ result ;
+  GGS__5B_lString_5D_ result ;
   if (isValid () && inStartIndex.isValid () && inLength.isValid ()) {
     const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
     const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
-      result = GGS__5B_lstring_5D_::init (THERE) ;
+      result = GGS__5B_lString_5D_::init (THERE) ;
     }else if (startIndex >= int32_t (count ())) {
       String errorMessage ;
       errorMessage.appendCString ("'sublist' getter call with start index ") ;
@@ -1633,7 +1633,7 @@ GGS__5B_lstring_5D_ GGS__5B_lstring_5D_::getter_sublist (const GGS_u_33__32_ & i
         errorMessage.appendCString (")") ;
         inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
       }else{
-        result = GGS__5B_lstring_5D_::init (THERE) ;
+        result = GGS__5B_lString_5D_::init (THERE) ;
         result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
       }
     }
@@ -1643,9 +1643,9 @@ GGS__5B_lstring_5D_ GGS__5B_lstring_5D_::getter_sublist (const GGS_u_33__32_ & i
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS__5B_lstring_5D_::getter_first (Compiler * inCompiler
+GGS_lString GGS__5B_lString_5D_::getter_first (Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const {
-  GGS_lstring result ;
+  GGS_lString result ;
   if (!isValid ()) {
   }else if (mSharedArray.count () == 0) {
     const String errorMessage = "'first' getter call on an empty array'" ;
@@ -1658,9 +1658,9 @@ GGS_lstring GGS__5B_lstring_5D_::getter_first (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS__5B_lstring_5D_::getter_last (Compiler * inCompiler
+GGS_lString GGS__5B_lString_5D_::getter_last (Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const {
-  GGS_lstring result ;
+  GGS_lString result ;
   if (!isValid ()) {
   }else if (mSharedArray.count () == 0) {
     const String errorMessage = "'last' getter call on an empty array'" ;
@@ -1673,10 +1673,10 @@ GGS_lstring GGS__5B_lstring_5D_::getter_last (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS__5B_lstring_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_lString GGS__5B_lString_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) const {
-  GGS_lstring result ;
+  GGS_lString result ;
   if (isValid () && inIndex.isValid ()) {
     const uint32_t idx = inIndex.u32 () ;
     if (idx < uint32_t (mSharedArray.count ())) {
@@ -1695,8 +1695,8 @@ GGS_lstring GGS__5B_lstring_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inInd
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_lstring_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
-                                               const GGS_lstring inValue,
+void GGS__5B_lString_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+                                               const GGS_lString inValue,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) {
   if (isValid () && inIndex.isValid ()) {
@@ -1716,32 +1716,32 @@ void GGS__5B_lstring_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_lstring_5D_
+// Down Enumerator for @_5B_lString_5D_
 //--------------------------------------------------------------------------------------------------
 
-DownEnumerator__5B_lstring_5D_::DownEnumerator__5B_lstring_5D_ (const GGS__5B_lstring_5D_ & inOperand) :
+DownEnumerator__5B_lString_5D_::DownEnumerator__5B_lString_5D_ (const GGS__5B_lString_5D_ & inOperand) :
 mSharedArray (inOperand.mSharedArray),
 mCurrent (inOperand.mSharedArray.count () - 1) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring DownEnumerator__5B_lstring_5D_::current (LOCATION_ARGS) const {
+GGS_lString DownEnumerator__5B_lString_5D_::current (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_lstring_5D_
+// Up Enumerator for @_5B_lString_5D_
 //--------------------------------------------------------------------------------------------------
 
-UpEnumerator__5B_lstring_5D_::UpEnumerator__5B_lstring_5D_ (const GGS__5B_lstring_5D_ & inOperand) :
+UpEnumerator__5B_lString_5D_::UpEnumerator__5B_lString_5D_ (const GGS__5B_lString_5D_ & inOperand) :
 mSharedArray (inOperand.mSharedArray),
 mCurrent (0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring UpEnumerator__5B_lstring_5D_::current (LOCATION_ARGS) const {
+GGS_lString UpEnumerator__5B_lString_5D_::current (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
@@ -1802,7 +1802,7 @@ void GGS__5B_u_33__32__5D_::plusPlusAssignOperation (const GGS_u_33__32_ & inVal
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS__5B_u_33__32__5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS__5B_u_33__32__5D_::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -1814,7 +1814,7 @@ GGS_string GGS__5B_u_33__32__5D_::getter_description (UNUSED_LOCATION_ARGS) cons
       s.appendCString ("s") ;
     }
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2228,14 +2228,14 @@ void GGS_lBool::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_lBool::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_lBool::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@lBool" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2314,14 +2314,14 @@ void GGS_lBigInt::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_lBigInt::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_lBigInt::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@lBigInt" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2400,14 +2400,14 @@ void GGS_lChar::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_lChar::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_lChar::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@lChar" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2486,14 +2486,14 @@ void GGS_lF_36__34_::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_lF_36__34_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_lF_36__34_::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@lF64" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2572,14 +2572,14 @@ void GGS_lS_33__32_::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_lS_33__32_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_lS_33__32_::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@lS32" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2658,14 +2658,14 @@ void GGS_lS_36__34_::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_lS_36__34_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_lS_36__34_::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@lS64" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2744,14 +2744,14 @@ void GGS_lu_33__32_::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_lu_33__32_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_lu_33__32_::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@lu32" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2830,14 +2830,14 @@ void GGS_lU_36__34_::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_lU_36__34_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_lU_36__34_::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@lU64" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2916,14 +2916,14 @@ void GGS_range::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_range::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_range::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@range" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3299,8 +3299,8 @@ StringCommandLineOption gBuildOption_emit_5F_issue_5F_json_5F_file (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_buildOptionValue::class_func_emit_5F_issue_5F_json_5F_file (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_emit_5F_issue_5F_json_5F_file.readProperty_value ()) ;
+GGS_String GGS_buildOptionValue::class_func_emit_5F_issue_5F_json_5F_file (UNUSED_LOCATION_ARGS) {
+  return GGS_String (gBuildOption_emit_5F_issue_5F_json_5F_file.readProperty_value ()) ;
 }
 //--------------------------------------------------------------------------------------------------
 
@@ -3315,8 +3315,8 @@ StringCommandLineOption gBuildOption_outputKeywordList (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_buildOptionValue::class_func_outputKeywordList (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_outputKeywordList.readProperty_value ()) ;
+GGS_String GGS_buildOptionValue::class_func_outputKeywordList (UNUSED_LOCATION_ARGS) {
+  return GGS_String (gBuildOption_outputKeywordList.readProperty_value ()) ;
 }
 //--------------------------------------------------------------------------------------------------
 
@@ -3331,8 +3331,8 @@ StringCommandLineOption gBuildOption_mode (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_buildOptionValue::class_func_mode (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_mode.readProperty_value ()) ;
+GGS_String GGS_buildOptionValue::class_func_mode (UNUSED_LOCATION_ARGS) {
+  return GGS_String (gBuildOption_mode.readProperty_value ()) ;
 }
 //--------------------------------------------------------------------------------------------------
 
@@ -3347,8 +3347,8 @@ StringCommandLineOption gBuildOption_create_5F_project (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_buildOptionValue::class_func_create_5F_project (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_create_5F_project.readProperty_value ()) ;
+GGS_String GGS_buildOptionValue::class_func_create_5F_project (UNUSED_LOCATION_ARGS) {
+  return GGS_String (gBuildOption_create_5F_project.readProperty_value ()) ;
 }
 
 
@@ -3356,159 +3356,159 @@ GGS_string GGS_buildOptionValue::class_func_create_5F_project (UNUSED_LOCATION_A
 //                               Bool options
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_buildOptionInvocationString::class_func_display_5F_version (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_display_5F_version.invocationString ()) ;
+GGS_String GGS_buildOptionInvocationString::class_func_display_5F_version (UNUSED_LOCATION_ARGS) {
+  return GGS_String (gBuildOption_display_5F_version.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_buildOptionInvocationString::class_func_display_5F_help (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_display_5F_help.invocationString ()) ;
+GGS_String GGS_buildOptionInvocationString::class_func_display_5F_help (UNUSED_LOCATION_ARGS) {
+  return GGS_String (gBuildOption_display_5F_help.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_buildOptionInvocationString::class_func_quiet (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_quiet.invocationString ()) ;
+GGS_String GGS_buildOptionInvocationString::class_func_quiet (UNUSED_LOCATION_ARGS) {
+  return GGS_String (gBuildOption_quiet.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_buildOptionInvocationString::class_func_outputConcreteSyntaxTree (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_outputConcreteSyntaxTree.invocationString ()) ;
+GGS_String GGS_buildOptionInvocationString::class_func_outputConcreteSyntaxTree (UNUSED_LOCATION_ARGS) {
+  return GGS_String (gBuildOption_outputConcreteSyntaxTree.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_buildOptionInvocationString::class_func_log_5F_file_5F_read (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_log_5F_file_5F_read.invocationString ()) ;
+GGS_String GGS_buildOptionInvocationString::class_func_log_5F_file_5F_read (UNUSED_LOCATION_ARGS) {
+  return GGS_String (gBuildOption_log_5F_file_5F_read.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_buildOptionInvocationString::class_func_do_5F_not_5F_generate_5F_any_5F_file (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_do_5F_not_5F_generate_5F_any_5F_file.invocationString ()) ;
+GGS_String GGS_buildOptionInvocationString::class_func_do_5F_not_5F_generate_5F_any_5F_file (UNUSED_LOCATION_ARGS) {
+  return GGS_String (gBuildOption_do_5F_not_5F_generate_5F_any_5F_file.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_buildOptionInvocationString::class_func_treat_5F_warnings_5F_as_5F_error (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_treat_5F_warnings_5F_as_5F_error.invocationString ()) ;
+GGS_String GGS_buildOptionInvocationString::class_func_treat_5F_warnings_5F_as_5F_error (UNUSED_LOCATION_ARGS) {
+  return GGS_String (gBuildOption_treat_5F_warnings_5F_as_5F_error.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_buildOptionInvocationString::class_func_no_5F_color (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_no_5F_color.invocationString ()) ;
+GGS_String GGS_buildOptionInvocationString::class_func_no_5F_color (UNUSED_LOCATION_ARGS) {
+  return GGS_String (gBuildOption_no_5F_color.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_buildOptionInvocationString::class_func_outputHTMLgrammarFile (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_outputHTMLgrammarFile.invocationString ()) ;
+GGS_String GGS_buildOptionInvocationString::class_func_outputHTMLgrammarFile (UNUSED_LOCATION_ARGS) {
+  return GGS_String (gBuildOption_outputHTMLgrammarFile.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_buildOptionInvocationString::class_func_outputGrammarSwiftDescriptionFile (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_outputGrammarSwiftDescriptionFile.invocationString ()) ;
+GGS_String GGS_buildOptionInvocationString::class_func_outputGrammarSwiftDescriptionFile (UNUSED_LOCATION_ARGS) {
+  return GGS_String (gBuildOption_outputGrammarSwiftDescriptionFile.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_buildOptionInvocationString::class_func_outputHTMLTypeListFile (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_outputHTMLTypeListFile.invocationString ()) ;
+GGS_String GGS_buildOptionInvocationString::class_func_outputHTMLTypeListFile (UNUSED_LOCATION_ARGS) {
+  return GGS_String (gBuildOption_outputHTMLTypeListFile.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_buildOptionInvocationString::class_func_printPredefinedLexicalActions (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_printPredefinedLexicalActions.invocationString ()) ;
+GGS_String GGS_buildOptionInvocationString::class_func_printPredefinedLexicalActions (UNUSED_LOCATION_ARGS) {
+  return GGS_String (gBuildOption_printPredefinedLexicalActions.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_buildOptionInvocationString::class_func_generateOneHeader (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_generateOneHeader.invocationString ()) ;
+GGS_String GGS_buildOptionInvocationString::class_func_generateOneHeader (UNUSED_LOCATION_ARGS) {
+  return GGS_String (gBuildOption_generateOneHeader.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_buildOptionInvocationString::class_func_generateManyFiles (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_generateManyFiles.invocationString ()) ;
+GGS_String GGS_buildOptionInvocationString::class_func_generateManyFiles (UNUSED_LOCATION_ARGS) {
+  return GGS_String (gBuildOption_generateManyFiles.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_buildOptionInvocationString::class_func_check_5F_big_5F_int (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_check_5F_big_5F_int.invocationString ()) ;
+GGS_String GGS_buildOptionInvocationString::class_func_check_5F_big_5F_int (UNUSED_LOCATION_ARGS) {
+  return GGS_String (gBuildOption_check_5F_big_5F_int.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_buildOptionInvocationString::class_func_emitSyntaxDiagrams (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_emitSyntaxDiagrams.invocationString ()) ;
+GGS_String GGS_buildOptionInvocationString::class_func_emitSyntaxDiagrams (UNUSED_LOCATION_ARGS) {
+  return GGS_String (gBuildOption_emitSyntaxDiagrams.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_buildOptionInvocationString::class_func_emitClassGraph (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_emitClassGraph.invocationString ()) ;
+GGS_String GGS_buildOptionInvocationString::class_func_emitClassGraph (UNUSED_LOCATION_ARGS) {
+  return GGS_String (gBuildOption_emitClassGraph.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_buildOptionInvocationString::class_func_displayUnicodeLexicalTestFunctions (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_displayUnicodeLexicalTestFunctions.invocationString ()) ;
+GGS_String GGS_buildOptionInvocationString::class_func_displayUnicodeLexicalTestFunctions (UNUSED_LOCATION_ARGS) {
+  return GGS_String (gBuildOption_displayUnicodeLexicalTestFunctions.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_buildOptionInvocationString::class_func_checkEntityUsefulness (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_checkEntityUsefulness.invocationString ()) ;
+GGS_String GGS_buildOptionInvocationString::class_func_checkEntityUsefulness (UNUSED_LOCATION_ARGS) {
+  return GGS_String (gBuildOption_checkEntityUsefulness.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_buildOptionInvocationString::class_func_warnsOnOldStyleEnumeration (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_warnsOnOldStyleEnumeration.invocationString ()) ;
+GGS_String GGS_buildOptionInvocationString::class_func_warnsOnOldStyleEnumeration (UNUSED_LOCATION_ARGS) {
+  return GGS_String (gBuildOption_warnsOnOldStyleEnumeration.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 //                               U32 options
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_buildOptionInvocationString::class_func_max_5F_errors (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_max_5F_errors.invocationString ()) ;
+GGS_String GGS_buildOptionInvocationString::class_func_max_5F_errors (UNUSED_LOCATION_ARGS) {
+  return GGS_String (gBuildOption_max_5F_errors.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_buildOptionInvocationString::class_func_max_5F_warnings (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_max_5F_warnings.invocationString ()) ;
+GGS_String GGS_buildOptionInvocationString::class_func_max_5F_warnings (UNUSED_LOCATION_ARGS) {
+  return GGS_String (gBuildOption_max_5F_warnings.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 //                              String options
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_buildOptionInvocationString::class_func_emit_5F_issue_5F_json_5F_file (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_emit_5F_issue_5F_json_5F_file.invocationString ()) ;
+GGS_String GGS_buildOptionInvocationString::class_func_emit_5F_issue_5F_json_5F_file (UNUSED_LOCATION_ARGS) {
+  return GGS_String (gBuildOption_emit_5F_issue_5F_json_5F_file.invocationString ()) ;
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_buildOptionInvocationString::class_func_outputKeywordList (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_outputKeywordList.invocationString ()) ;
+GGS_String GGS_buildOptionInvocationString::class_func_outputKeywordList (UNUSED_LOCATION_ARGS) {
+  return GGS_String (gBuildOption_outputKeywordList.invocationString ()) ;
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_buildOptionInvocationString::class_func_mode (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_mode.invocationString ()) ;
+GGS_String GGS_buildOptionInvocationString::class_func_mode (UNUSED_LOCATION_ARGS) {
+  return GGS_String (gBuildOption_mode.invocationString ()) ;
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_buildOptionInvocationString::class_func_create_5F_project (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_create_5F_project.invocationString ()) ;
+GGS_String GGS_buildOptionInvocationString::class_func_create_5F_project (UNUSED_LOCATION_ARGS) {
+  return GGS_String (gBuildOption_create_5F_project.invocationString ()) ;
 }
 
 
@@ -3585,14 +3585,14 @@ ComparisonResult GGS_BigInt_3F_::objectCompare (const GGS_BigInt_3F_ & inOperand
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_BigInt_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
+GGS_String GGS_BigInt_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
-    result = GGS_string ("<not built>") ;
+    result = GGS_String ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    result = GGS_string ("<nil>") ;
+    result = GGS_String ("<nil>") ;
     break ;
   case OptionalState::valuated :
     result = mValue.getter_description (HERE) ;
@@ -3603,21 +3603,21 @@ GGS_string GGS_BigInt_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringString::GGS_stringString (void) :
+GGS_StringString::GGS_StringString (void) :
 mProperty_left (),
 mProperty_right () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringString::GGS_stringString (const GGS_stringString & inSource) :
+GGS_StringString::GGS_StringString (const GGS_StringString & inSource) :
 mProperty_left (inSource.mProperty_left),
 mProperty_right (inSource.mProperty_right) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringString & GGS_stringString::operator = (const GGS_stringString & inSource) {
+GGS_StringString & GGS_StringString::operator = (const GGS_StringString & inSource) {
   mProperty_left = inSource.mProperty_left ;
   mProperty_right = inSource.mProperty_right ;
   return *this ;
@@ -3625,11 +3625,11 @@ GGS_stringString & GGS_stringString::operator = (const GGS_stringString & inSour
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_stringString GGS_stringString::init_21__21_ (const GGS_string & in_left,
-                                                 const GGS_string & in_right,
+GGS_StringString GGS_StringString::init_21__21_ (const GGS_String & in_left,
+                                                 const GGS_String & in_right,
                                                  Compiler * inCompiler
                                                  COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_stringString result ;
+  GGS_StringString result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_left = in_left ;
   result.mProperty_right = in_right ;
@@ -3638,20 +3638,20 @@ GGS_stringString GGS_stringString::init_21__21_ (const GGS_string & in_left,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_stringString::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_StringString::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringString::GGS_stringString (const GGS_string & inOperand0,
-                                    const GGS_string & inOperand1) :
+GGS_StringString::GGS_StringString (const GGS_String & inOperand0,
+                                    const GGS_String & inOperand1) :
 mProperty_left (inOperand0),
 mProperty_right (inOperand1) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_stringString::objectCompare (const GGS_stringString & inOperand) const {
+ComparisonResult GGS_StringString::objectCompare (const GGS_StringString & inOperand) const {
    ComparisonResult result = ComparisonResult::operandEqual ;
   if (result == ComparisonResult::operandEqual) {
     result = mProperty_left.objectCompare (inOperand.mProperty_left) ;
@@ -3664,27 +3664,27 @@ ComparisonResult GGS_stringString::objectCompare (const GGS_stringString & inOpe
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_stringString::isValid (void) const {
+bool GGS_StringString::isValid (void) const {
   return mProperty_left.isValid () && mProperty_right.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_stringString::drop (void) {
+void GGS_StringString::drop (void) {
   mProperty_left.drop () ;
   mProperty_right.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_stringString::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_StringString::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@stringString" ;
+    s = "@StringString" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--- START OF USER ZONE 2

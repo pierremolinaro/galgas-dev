@@ -74,7 +74,7 @@ override proc @selfAssignmentInstructionAST.enterInstructionInSemanticContext (?
 //--------------------------------------------------------------------------------------------------
 
 override proc @selfAssignmentInstructionAST.analyzeSemanticInstruction (
-                        let @lstring inUsefulnessCallerEntityName,
+                        let @lString inUsefulnessCallerEntityName,
                         ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                         let @analysisContext inAnalysisContext,
                         ?!@unifiedTypeMap ioTypeMap,
@@ -99,7 +99,7 @@ override proc @selfAssignmentInstructionAST.analyzeSemanticInstruction (
       end
     case subcript (subcriptArgs, errorLocation) :
       let writeSubcriptMap = targetType.definition.writeSubscriptMap
-      let lkey = @lstring (subcriptArgs.subcriptSignature, errorLocation)
+      let lkey = @lString (subcriptArgs.subcriptSignature, errorLocation)
       writeSubcriptMap.searchKey (lkey, ?let formalArgs, ?targetType)
       var [@collectionValueElementForGeneration] expressionListForGeneration
       if subcriptArgs.count != formalArgs.count then

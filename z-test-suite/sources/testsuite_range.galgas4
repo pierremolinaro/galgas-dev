@@ -2,7 +2,7 @@
 
 proc testsuite_range() {
   println ("*************************************** begin of range test")
-  var @string s = "Range [4, 3] enumeration:"
+  var @String s = "Range [4, 3] enumeration:"
   for i in @range (4, 3) do
     s+= " " + i
   end

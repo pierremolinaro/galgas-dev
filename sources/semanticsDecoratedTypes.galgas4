@@ -30,7 +30,7 @@ proc generateInstructionList
   ?!@u32 ioTemporaryVariableIndex,
   ?!@StringSet ioUnusedVariableCppNameSet,
   let @Bool inGenerateSyntaxDirectedTranslationString,
-  ?!@string ioGeneratedCode
+  ?!@String ioGeneratedCode
 ) {
   !?ioGeneratedCode.incIndentation (2)
   for instruction in inInstructionList do
@@ -51,11 +51,11 @@ abstract class @semanticExpressionForGeneration {
   public let @unifiedTypeMapEntry mResultType
   public let @Location mLocation
   
-  abstract proc generateExpression (?!@string ioGeneratedCode,
+  abstract proc generateExpression (?!@String ioGeneratedCode,
                                     ?!@StringSet ioInclusionSet,
                                     ?!@u32 ioTemporaryVariableIndex,
                                     ?!@StringSet ioUnusedVariableCppNameSet,
-                                    !@string outCppExpression)
+                                    !@String outCppExpression)
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -65,11 +65,11 @@ abstract class @semanticExpressionForGeneration {
 //--------------------------------------------------------------------------------------------------
 
 struct @formalParameterForGeneration {
-  public let @lstring mFormalSelector
+  public let @lString mFormalSelector
   public let @formalArgumentPassingModeAST mFormalArgumentPassingMode
   public let @unifiedTypeMapEntry mFormalArgumentType
-  public let @lstring mFormalArgumentName
-  public let @string mFormalArgumentCppName
+  public let @lString mFormalArgumentName
+  public let @String mFormalArgumentCppName
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -79,10 +79,10 @@ struct @formalParameterForGeneration {
 //--------------------------------------------------------------------------------------------------
 
 struct @formalInputParameterForGeneration {
-  public let @lstring mFormalSelector
+  public let @lString mFormalSelector
   public let @unifiedTypeMapEntry mFormalArgumentType
-  public let @string mFormalArgumentCppName
-  public let @lstring mFormalArgumentName
+  public let @String mFormalArgumentCppName
+  public let @lString mFormalArgumentName
   public let @Bool mIsConstant
 }
 
@@ -97,13 +97,13 @@ abstract class @actualParameterForGeneration {
   
   abstract proc generateActualParameter (?!@StringSet ioInclusionSet,
                                          ?!@u32 ioTemporaryVariableIndex,
-                                         ?!@string ioImplementation,
-                                         ?![@string] ioJokerParametersToReleaseList,
-                                         ?![@string] ioOutputVariableList,
+                                         ?!@String ioImplementation,
+                                         ?![@String] ioJokerParametersToReleaseList,
+                                         ?![@String] ioOutputVariableList,
                                          ?!@StringSet _ioUnusedVariableCppNameSet,
-                                         !@string outCppName)
+                                         !@String outCppName)
 
-  abstract proc generatePoisonedVariables (?!@string ioImplementation,
+  abstract proc generatePoisonedVariables (?!@String ioImplementation,
                                            ?!@StringSet ioUnusedVariableCppNameSet)
 }
 
@@ -116,22 +116,22 @@ final class @outputActualParameterForGeneration : @actualParameterForGeneration 
 //--------------------------------------------------------------------------------------------------
 
 final class @outputInputActualParameterForGeneration : @actualParameterForGeneration {
-  public let @string mOutputInputVariableCppName
-  public let [@lstring] mStructAttributeList
+  public let @String mOutputInputVariableCppName
+  public let [@lString] mStructAttributeList
   public let [@unifiedTypeMapEntry] mTypeList
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class @inputActualParameterForGeneration : @actualParameterForGeneration {
-  public let @string mInputActualCppName
+  public let @String mInputActualCppName
   public let [@StringString] mPoisonedVarNameList
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class @inputJokerParameterForGeneration : @actualParameterForGeneration {
-  public let @string mInputActualCppName
+  public let @String mInputActualCppName
   public let [@StringString] mPoisonedVarNameList
 }
 
@@ -143,7 +143,7 @@ abstract class @semanticInstructionForGeneration {
                                      ?!@u32 ioTemporaryVariableIndex,
                                      ?!@StringSet ioUnusedVariableCppNameSet,
                                      let @Bool inGenerateSyntaxDirectedTranslationString,
-                                     ?!@string ioGeneratedCode)
+                                     ?!@String ioGeneratedCode)
 
 }
 
@@ -163,9 +163,9 @@ struct @semanticInstructionListForGeneration {
 //--------------------------------------------------------------------------------------------------
 
 abstract class @semanticDeclarationForGeneration {
-  public let @string infoMessage #initArgLabel
+  public let @String infoMessage #initArgLabel
 
-  abstract func getImplementationCppFileName () -> @string
+  abstract func getImplementationCppFileName () -> @String
 
   abstract func hasCppHeaderFile () -> @Bool
 
@@ -175,28 +175,28 @@ abstract class @semanticDeclarationForGeneration {
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func appendPrimitiveTypeDeclaration () -> @string {
+  func appendPrimitiveTypeDeclaration () -> @String {
     result = ""
   }
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   proc appendDeclaration1 (?!@StringSet _ioInclusionSet,
-                           !@string outHeader) {
+                           !@String outHeader) {
     outHeader = ""
   }
   
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  proc appendDeclaration2 (let @string _inOutputDirectory,
+  proc appendDeclaration2 (let @String _inOutputDirectory,
                            ?!@StringSet _ioInclusionSet,
-                           !@string outHeader) {
+                           !@String outHeader) {
     outHeader = ""
   }
   
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  func appendTypeGenericImplementation () ->@string {
+  func appendTypeGenericImplementation () ->@String {
     result = ""
   }
   
@@ -204,15 +204,15 @@ abstract class @semanticDeclarationForGeneration {
   
   proc appendSpecificImplementation (let @unifiedTypeMap _inUnifiedTypeMap,
                                      ?!@StringSet _ioInclusionSet,
-                                     !@string outImplementation) {
+                                     !@String outImplementation) {
     outImplementation = ""
   }
   
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  proc appendSpecificFiles (let @string _inProductDirectory,
+  proc appendSpecificFiles (let @String _inProductDirectory,
                             ?!@StringSet _ioAllProductFileSet,
-                            ?!swift: [@string] _ioSwiftAppProductFileList) {
+                            ?!swift: [@String] _ioSwiftAppProductFileList) {
   }
 }
 
@@ -228,7 +228,7 @@ abstract class @semanticTypeForGeneration : @semanticDeclarationForGeneration {
 
 //--------------------------------------------------------------------------------------------------
 
-override func @semanticTypeForGeneration.getImplementationCppFileName () -> @string {
+override func @semanticTypeForGeneration.getImplementationCppFileName () -> @String {
   result = self.mSelfTypeEntry.definition.headerFileName
 }
 
@@ -258,12 +258,12 @@ override func @semanticTypeForGeneration.headerKind () -> @headerKind {
 
 abstract class @semanticDeclarationWithHeaderForGeneration : @semanticDeclarationForGeneration {
   public let @Bool generateHeader #initArgLabel
-  public let @string implementationCppFileName #initArgLabel
+  public let @String implementationCppFileName #initArgLabel
 }
 
 //--------------------------------------------------------------------------------------------------
 
-override func @semanticDeclarationWithHeaderForGeneration.getImplementationCppFileName () -> @string {
+override func @semanticDeclarationWithHeaderForGeneration.getImplementationCppFileName () -> @String {
   result = self.implementationCppFileName
 }
 
@@ -293,7 +293,7 @@ override func @semanticDeclarationWithHeaderForGeneration.isPredefined () -> @Bo
 
 struct @signatureElementForGrammarAnalysis {
   let @formalArgumentPassingModeAST mFormalArgumentPassingModeForGrammarAnalysis
-  let @lstring mGalgasTypeNameForGrammarAnalysis
+  let @lString mGalgasTypeNameForGrammarAnalysis
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -326,7 +326,7 @@ map @nonTerminalSymbolMapForGrammarAnalysis {
 //--------------------------------------------------------------------------------------------------
 
 struct @nonTerminalToAdd {
-  public let @string mSyntaxComponentName
+  public let @String mSyntaxComponentName
   public let @u32 mNonTerminalToAddCount
 }
 
@@ -348,7 +348,7 @@ abstract class @syntaxInstructionForGeneration : @semanticInstructionForGenerati
 
 final class @programComponentForGeneration : @semanticDeclarationWithHeaderForGeneration {
   public let @StringSet mInclusionSet
-  public let @string mImplementationString
+  public let @String mImplementationString
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -360,7 +360,7 @@ final class @programComponentForGeneration : @semanticDeclarationWithHeaderForGe
 
   override proc appendSpecificImplementation (@unifiedTypeMap _inTypeMap,
                                               ?!@StringSet ioInclusionSet,
-                                              !@string outImplementation) {
+                                              !@String outImplementation) {
     ioInclusionSet += self.mInclusionSet
     outImplementation = self.mImplementationString
   }

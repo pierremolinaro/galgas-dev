@@ -15,7 +15,7 @@
 
 //--------------------------------------------------------------------------------------------------
 
-void routine_println_3F_ (const GGS_string inString,
+void routine_println_3F_ (const GGS_String inString,
                           Compiler * inCompiler
                           COMMA_LOCATION_ARGS) {
   if (inString.isValid ()) {
@@ -25,7 +25,7 @@ void routine_println_3F_ (const GGS_string inString,
 
 //--------------------------------------------------------------------------------------------------
 
-void routine_print_3F_ (const GGS_string inString,
+void routine_print_3F_ (const GGS_String inString,
                         Compiler * inCompiler
                         COMMA_LOCATION_ARGS) {
   if (inString.isValid ()) {

@@ -27,9 +27,9 @@ let @Bool gGenerateFewHeaderFiles = true
 //--------------------------------------------------------------------------------------------------
 
 struct @functionSignatureElement {
-  public let @lstring mFormalSelector
+  public let @lString mFormalSelector
   public let @unifiedTypeMapEntry mFormalArgumentType
-  public let @string mFormalArgumentName
+  public let @String mFormalArgumentName
   public let @Bool isConstant
 }
 
@@ -39,19 +39,19 @@ extension [@functionSignatureElement] {
 
    // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func initializerSignature () -> @string {
+  func initializerSignature () -> @String {
     result = "init"
     for parameter in self do
-      result += "!" + parameter.mFormalSelector
+      result += "!" + parameter.mFormalSelector.string
     end
   }
 
    // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func subcriptSignature () -> @string {
+  func subcriptSignature () -> @String {
     result = ""
     for parameter in self do
-      result += "?" + parameter.mFormalSelector
+      result += "?" + parameter.mFormalSelector.string
     end
   }
 
@@ -128,9 +128,9 @@ enum @methodKind #equatable {
 
 struct @optionalMethodSignatureElement {
   public let @Bool mInputArgument // true -> input, false -> output
-  public let @lstring mFormalSelector
+  public let @lString mFormalSelector
   public let @unifiedTypeMapEntry mFormalArgumentType
-  public let @string mFormalArgumentName
+  public let @String mFormalArgumentName
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -160,10 +160,10 @@ map @getterMap {
 //--------------------------------------------------------------------------------------------------
 
 struct @formalParameterSignatureElement {
-  public let @lstring mFormalSelector
+  public let @lString mFormalSelector
   public let @unifiedTypeMapEntry mFormalArgumentType
   public let @formalArgumentPassingModeAST mFormalArgumentPassingMode
-  public let @string mFormalArgumentName
+  public let @String mFormalArgumentName
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -219,7 +219,7 @@ map @classMethodMap {
 
 struct @enumerationDescriptor {
   public let @unifiedTypeMapEntry mEnumeratedType
-  public let @string mEnumerationName
+  public let @String mEnumerationName
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -230,13 +230,13 @@ struct @enumerationDescriptor {
 
 struct @typedProperty {
   public let @unifiedTypeMapEntry typeEntry
-  public let @lstring name
+  public let @lString name
   public let @propertyInCollectionInitializationAST initialization
   public let @Bool hasSetter #initArgLabel
   public let @Bool hasSelector #initArgLabel
 }
 
-func [@typedProperty].initializerSignature () -> @string {
+func [@typedProperty].initializerSignature () -> @String {
   result = "init"
   for property in self do
     if property.initialization == .none then
@@ -270,7 +270,7 @@ enum @headerKind {
 
 struct @associatedValueDescriptor #equatable {
   let @unifiedTypeMapEntry type
-  let @string name
+  let @String name
 }
 
 extension [@associatedValueDescriptor] : #equatable {

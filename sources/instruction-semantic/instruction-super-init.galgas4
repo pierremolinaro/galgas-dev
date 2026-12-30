@@ -56,7 +56,7 @@ final class @superInitInstructionAST : @semanticInstructionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticInstruction  (
-                        let @lstring inUsefulnessCallerEntityName,
+                        let @lString inUsefulnessCallerEntityName,
                         ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                         let @analysisContext inAnalysisContext,
                         ?!@unifiedTypeMap ioTypeMap,
@@ -71,7 +71,7 @@ final class @superInitInstructionAST : @semanticInstructionAST {
         let superTypeDefinition = superType.definition
       //--- Check super initializer is defined
         let superClassInitializerMap = superTypeDefinition.initializerMap
-        let signature = @lstring (self.mActualParameterList.initializerSignature, self.mInstructionLocation)
+        let signature = @lString (self.mActualParameterList.initializerSignature, self.mInstructionLocation)
         superClassInitializerMap.searchKey (signature, ?let formalSignature, ?hasCompilerArgument: *)
       //--- Mark all super properties are defined
         for superProperty in superTypeDefinition.allTypedPropertyList do
@@ -104,7 +104,7 @@ final class @superInitInstructionAST : @semanticInstructionAST {
             !?expression
           )
           if formalArg.mFormalSelector.string != actualArg.mActualSelector.string then
-            let @string s = "!" + if formalArg.mFormalSelector.string != ""
+            let @String s = "!" + if formalArg.mFormalSelector.string != ""
               then formalArg.mFormalSelector.string + ":"
               else ""
             end
@@ -139,9 +139,9 @@ final class @superInitInstructionAST : @semanticInstructionAST {
 
 final class @superInitInstructionForGeneration : @semanticInstructionForGeneration {
   private let @Location mInstructionLocation
-  private let @string mSuperInitializerSignature
+  private let @String mSuperInitializerSignature
   private let [@semanticExpressionForGeneration] mActualParameterList
-  private let @string mSuperTypeName
+  private let @String mSuperTypeName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -149,8 +149,8 @@ final class @superInitInstructionForGeneration : @semanticInstructionForGenerati
                                        ?!@u32 ioTemporaryVariableIndex,
                                        ?!@StringSet ioUnusedVariableCppNameSet,
                                        let @Bool _inGenerateSyntaxDirectedTranslationString,
-                                       ?!@string ioGeneratedCode) {
-    var [@string] getterArgumentCppNameList = @()
+                                       ?!@String ioGeneratedCode) {
+    var [@String] getterArgumentCppNameList = @()
     for expression in self.mActualParameterList do
       expression.generateExpression
         (!?ioGeneratedCode,

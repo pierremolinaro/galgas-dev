@@ -27,12 +27,12 @@
 //----------------------------------------------------------------------------------------------
 
 struct @genericExtensionMethodListMap {
-  private(set) var [@string : [@lstring]] dictionary = @()
+  private(set) var [@String : [@lString]] dictionary = @()
 
   //·····························································································
 
-  mutating proc insertKey (let @string inKey,
-                           let @lstring inValue ) {
+  mutating proc insertKey (let @String inKey,
+                           let @lString inValue ) {
     var aList = self.dictionary [inKey, !default: []]
     aList ++= inValue
     self.dictionary [inKey] = aList
@@ -40,7 +40,7 @@ struct @genericExtensionMethodListMap {
 
   //·····························································································
 
-  func listForKey (?let @string inKey ) -> [@lstring] {
+  func listForKey (?let @String inKey ) -> [@lString] {
     result = self.dictionary [inKey, !default: []]
   }
 
@@ -76,11 +76,11 @@ proc @semanticDeclarationAST.buildExtensionListMaps
 //----------------------------------------------------------------------------------------------
 
 struct @descendantClassListMap {
-  private(set) var [@string : [@unifiedTypeMapEntry]] dictionary = @()
+  private(set) var [@String : [@unifiedTypeMapEntry]] dictionary = @()
 
   //·····························································································
 
-  mutating proc insertKey  (let @string inKey,
+  mutating proc insertKey  (let @String inKey,
                     let @unifiedTypeMapEntry inType ) {
 //    if self.dictionary.contains (inKey) then
 //      self.dictionary.searchKey (inKey, ?var aList)
@@ -96,7 +96,7 @@ struct @descendantClassListMap {
 
   //·····························································································
 
-  func listForKey (?let @string inKey) -> [@unifiedTypeMapEntry] {
+  func listForKey (?let @String inKey) -> [@unifiedTypeMapEntry] {
 //    if self.dictionary.contains (inKey) then
 //      self.dictionary.searchKey (inKey, ?result)
 //   else
@@ -145,17 +145,17 @@ map @extensionGetterMapForGlobalCheckings {
 //--------------------------------------------------------------------------------------------------
 
 proc checkextensionSetterDefinitionForClass
-  (let @string inClassNameForErrorSignaling,
-  let @string inClassName,
-  let @lstring inAbstractExtensionSetterName,
+  (let @String inClassNameForErrorSignaling,
+  let @String inClassName,
+  let @lString inAbstractExtensionSetterName,
   let @descendantClassListMap inDescendantClassListMap,
   let @genericExtensionMethodListMap inOverridingExtensionMethodListMap,
   let @unifiedTypeMap inUnifiedTypeMap
 ) {
   let [@unifiedTypeMapEntry] descendantClasses = inDescendantClassListMap.listForKey (inClassName)
   for entry in descendantClasses do
-    let @lstring descendantClassName = entry.definition.typeName
-    let [@lstring] overridingMethods = inOverridingExtensionMethodListMap.listForKey (descendantClassName.string)
+    let @lString descendantClassName = entry.definition.typeName
+    let [@lString] overridingMethods = inOverridingExtensionMethodListMap.listForKey (descendantClassName.string)
     var @Bool found = false
     for value in overridingMethods while not found do
       found = inAbstractExtensionSetterName.string == value.string
@@ -182,17 +182,17 @@ proc checkextensionSetterDefinitionForClass
 //--------------------------------------------------------------------------------------------------
 
 proc checkExtensionMethodDefinitionForClass
-  (let @string inClassNameForErrorSignaling,
-  let @string inClassName,
-  let @lstring inAbstractExtensionMethodName,
+  (let @String inClassNameForErrorSignaling,
+  let @String inClassName,
+  let @lString inAbstractExtensionMethodName,
   let @descendantClassListMap inDescendantClassListMap,
   let @genericExtensionMethodListMap inOverridingExtensionMethodListMap,
   let @unifiedTypeMap inUnifiedTypeMap
 ) {
   let [@unifiedTypeMapEntry] descendantClasses = inDescendantClassListMap.listForKey (inClassName)
   for entry in descendantClasses do
-    let @lstring descendantClassName = entry.definition.typeName
-    let [@lstring] overridingMethods = inOverridingExtensionMethodListMap.listForKey (descendantClassName.string)
+    let @lString descendantClassName = entry.definition.typeName
+    let [@lString] overridingMethods = inOverridingExtensionMethodListMap.listForKey (descendantClassName.string)
     var @Bool found = false
     for aMethod in overridingMethods while not found do
       found = inAbstractExtensionMethodName.string == aMethod.string
@@ -219,17 +219,17 @@ proc checkExtensionMethodDefinitionForClass
 //--------------------------------------------------------------------------------------------------
 
 proc checkExtensionGetterDefinitionForClass
-  (let @string inClassNameForErrorSignaling,
-  let @string inClassName,
-  let @lstring inAbstractExtensionGetterName,
+  (let @String inClassNameForErrorSignaling,
+  let @String inClassName,
+  let @lString inAbstractExtensionGetterName,
   let @descendantClassListMap inDescendantClassListMap,
   let @genericExtensionMethodListMap inOverridingExtensionGetterListMap,
   let @unifiedTypeMap inUnifiedTypeMap
 ) {
   let [@unifiedTypeMapEntry] descendantClasses = inDescendantClassListMap.listForKey (inClassName)
   for classType in descendantClasses do
-    let @lstring descendantClassName = classType.definition.typeName
-    let [@lstring] overridingReaders = inOverridingExtensionGetterListMap.listForKey (descendantClassName.string)
+    let @lString descendantClassName = classType.definition.typeName
+    let [@lString] overridingReaders = inOverridingExtensionGetterListMap.listForKey (descendantClassName.string)
     var @Bool found = false
     for readerName in overridingReaders while not found do
       found = inAbstractExtensionGetterName.string == readerName.string

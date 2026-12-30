@@ -17,11 +17,11 @@ proc testsuite_map() {
   var mm = @aMap (!overridenMap: m)
   println (mm.description)
   var @u32 v
-  mm.searchKey (@lstring ("g", .here), ?v)
+  mm.searchKey (@lString ("g", .here), ?v)
   println (v.description) // Displays 56
   !?mm.insertKey (@("g", .here), 11)
   println (mm.description)
-  mm.searchKey (@lstring ("g", .here), ?v)
+  mm.searchKey (@lString ("g", .here), ?v)
   println (v.description) // Displays 11
   m = mm.overriddenMap
   println (m.description)

@@ -53,38 +53,38 @@ ComparisonResult GGS_Char::objectCompare (const GGS_Char & inOperand) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_Char::getter_string (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
+GGS_String GGS_Char::getter_string (UNUSED_LOCATION_ARGS) const {
+  GGS_String result ;
   if (isValid ()) {
     String s ;
     s.appendChar (mCharValue) ;
-    result = GGS_string (s) ;
+    result = GGS_String (s) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_Char::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_Char::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (isValid ()) {
     s.appendChar (mCharValue) ;
   }else{
     s.appendCString ("<not built>") ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_Char::getter_utf_33__32_CharConstantRepresentation (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
+GGS_String GGS_Char::getter_utf_33__32_CharConstantRepresentation (UNUSED_LOCATION_ARGS) const {
+  GGS_String result ;
   if (isValid ()) {
     String s ;
     s.appendCString ("utf32 (") ;
     s.appendStringAsCLiteralCharConstant (mCharValue) ;
     s.appendCString (")") ;
-    result = GGS_string (s) ;
+    result = GGS_String (s) ;
   }
   return result ;
 
@@ -251,10 +251,10 @@ GGS_Bool GGS_Char::getter_isUnicodeNumber (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_Char::getter_unicodeName (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
+GGS_String GGS_Char::getter_unicodeName (UNUSED_LOCATION_ARGS) const {
+  GGS_String result ;
   if (isValid ()) {
-    result = GGS_string (mCharValue.unicodeName ()) ;
+    result = GGS_String (mCharValue.unicodeName ()) ;
   }
   return result ;
 }

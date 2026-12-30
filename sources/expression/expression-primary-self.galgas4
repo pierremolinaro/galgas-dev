@@ -51,7 +51,7 @@ override proc @selfInExpressionAST.enterExpressionInSemanticContext
 //································································································
 
 override proc @selfInExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let @lstring _inUsefulnessCallerEntityName,
+  (?usefulnessCallerEntityName: let @lString _inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
   ?inferenceType: let @unifiedTypeMapEntry _inType,
   let @analysisContext inAnalysisContext,
@@ -60,7 +60,7 @@ override proc @selfInExpressionAST.analyzeSemanticExpression
   !@semanticExpressionForGeneration outExpression
 ) {
   if let selfAvailable = inAnalysisContext.selfAvailability as? available then
-    let @string selfCppName = inAnalysisContext.selfObjectCppName
+    let @String selfCppName = inAnalysisContext.selfObjectCppName
     outExpression = @selfInExpressionForGeneration (selfAvailable.type, self.mSelfLocation, selfCppName)
   else
     error self.mSelfLocation : "'self' not available in this context" spoil outExpression
@@ -72,17 +72,17 @@ override proc @selfInExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 final class @selfInExpressionForGeneration : @semanticExpressionForGeneration {
-  private let @string mSelfCppName
+  private let @String mSelfCppName
 }
 
 //································································································
 
 override proc @selfInExpressionForGeneration.generateExpression
-  (?!@string ioGeneratedCode,
+  (?!@String ioGeneratedCode,
   ?!@StringSet _ioInclusionSet,
   ?!@u32 ioTemporaryVariableIndex,
   ?!@StringSet ioUnusedVariableCppNameSet,
-  !@string outCppExpression ) {
+  !@String outCppExpression ) {
   outCppExpression = "temp_" + ioTemporaryVariableIndex.string
   ioTemporaryVariableIndex += 1
   ioGeneratedCode += "const GGS_" + self.mResultType.identifierRepresentation + " " + outCppExpression + " = " + self.mSelfCppName + " ;\n"

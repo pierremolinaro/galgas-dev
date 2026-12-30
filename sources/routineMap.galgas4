@@ -20,8 +20,8 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-func routineMangledName (?let @lstring inRoutineName,
-                        ?let [@formalParameterSignatureElement] inRoutineFormalParameters ) -> @lstring {
+func routineMangledName (?let @lString inRoutineName,
+                        ?let [@formalParameterSignatureElement] inRoutineFormalParameters ) -> @lString {
   var str = inRoutineName.string
   for parameter in inRoutineFormalParameters do
     switch parameter.mFormalArgumentPassingMode
@@ -39,7 +39,7 @@ func routineMangledName (?let @lstring inRoutineName,
 
 //--------------------------------------------------------------------------------------------------
 
-private func routineArgumentFromFormalParameters (?let [@formalParameterSignatureElement] inRoutineFormalParameters ) -> @string {
+private func routineArgumentFromFormalParameters (?let [@formalParameterSignatureElement] inRoutineFormalParameters ) -> @String {
   result = "("
   for parameter in inRoutineFormalParameters
   do
@@ -65,7 +65,7 @@ struct @routineMap {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  mutating proc insertKey (let @lstring inRoutineName,
+  mutating proc insertKey (let @lString inRoutineName,
                            let [@formalParameterSignatureElement] inRoutineSignature,
                            ?isFilePrivate: let @Bool inIsFilePrivate) {
     var @routineArgumentMap routineArgumentMap
@@ -89,11 +89,11 @@ struct @routineMap {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  proc searchKey (let @lstring inRoutineName,
+  proc searchKey (let @lString inRoutineName,
                   ?actualParameters: [@actualParameterAST] inActualParameterList,
                   ![@formalParameterSignatureElement] outRoutineSignature,
                   !isFilePrivate: @Bool outIsFilePrivate,
-                  !routineMangledName: @lstring outRoutineMangledName) {
+                  !routineMangledName: @lString outRoutineMangledName) {
     if let routine = self.mInternalRoutineMap [inRoutineName] then
       outIsFilePrivate = false
       outRoutineSignature = @()
@@ -141,11 +141,11 @@ struct @routineMap {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  proc searchForFormalParameters (let @lstring inRoutineName,
+  proc searchForFormalParameters (let @lString inRoutineName,
                                   ?formalParameters: [@formalParameterSignatureElement] inFormalParameterList,
                                   ![@formalParameterSignatureElement] outRoutineSignature,
                                   !isFilePrivate: @Bool outIsFilePrivate,
-                                  !routineMangledName: @lstring outRoutineMangledName) {
+                                  !routineMangledName: @lString outRoutineMangledName) {
     if let routine = self.mInternalRoutineMap [inRoutineName] then
       outIsFilePrivate = false
       outRoutineSignature = @()
@@ -192,7 +192,7 @@ struct @routineMap {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func locationForKey (?let @string inKey ) -> @Location {
+  func locationForKey (?let @String inKey ) -> @Location {
     result = self.mInternalRoutineMap.locationForKey (inKey)
   }
 

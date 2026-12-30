@@ -58,15 +58,15 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 class @externFunctionDeclarationAST : @semanticDeclarationAST {
-  public let @lstring mFunctionName
+  public let @lString mFunctionName
   public let [@formalInputParameterAST] mFormalArgumentList
-  public let @lstring mResultTypeName
+  public let @lString mResultTypeName
   public let @Bool usefullFunc #initArgLabel
   private let @Bool isPrivate #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func keyRepresentation () -> @string {
+  override func keyRepresentation () -> @String {
     result = "function " + self.mFunctionName
   }
   
@@ -112,9 +112,9 @@ class @externFunctionDeclarationAST : @semanticDeclarationAST {
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  override proc semanticAnalysis (?![@lstring] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  @string _inProductDirectory,
+                                  @String _inProductDirectory,
                                   @semanticContext _inSemanticContext,
                                   ?!@unifiedTypeMap ioTypeMap,
                                   @predefinedTypes _inPredefinedTypes,
@@ -154,7 +154,7 @@ class @externFunctionDeclarationAST : @semanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 class @functionPrototypeDeclarationForGeneration : @semanticDeclarationWithHeaderForGeneration {
-  protected let @string mFunctionName
+  protected let @String mFunctionName
   protected let [@formalInputParameterForGeneration] mFormalArgumentList
   protected let @unifiedTypeMapEntry mReturnType
 
@@ -167,7 +167,7 @@ class @functionPrototypeDeclarationForGeneration : @semanticDeclarationWithHeade
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc appendDeclaration1 (?!@StringSet _ioInclusionSet,
-                                    !@string outHeader) {
+                                    !@String outHeader) {
     outHeader = functionDeclarationGeneration (
       self.mFunctionName,
       self.mFormalArgumentList,
@@ -181,9 +181,9 @@ class @functionPrototypeDeclarationForGeneration : @semanticDeclarationWithHeade
 
 //--------------------------------------------------------------------------------------------------
 
-func functionDeclarationGeneration (@string function_name,
+func functionDeclarationGeneration (@String function_name,
                                     [@formalInputParameterForGeneration] formal_argument_list,
-                                    @string return_type_identifier) -> @string {
+                                    @String return_type_identifier) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //  Function #(!function_name)#

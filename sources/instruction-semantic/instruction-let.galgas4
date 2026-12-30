@@ -21,22 +21,22 @@
 
 final class @localVariableOrConstantDeclarationWithAssignmentAST : @semanticInstructionAST {
   private let @Bool mIsConstant
-  private let @lstring mOptionalTypeName
-  private let @lstring mVariableName
+  private let @lString mOptionalTypeName
+  private let @lString mVariableName
   private let @semanticExpressionAST mSourceExpression
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class @undefinedLocalConstantDeclarationAST : @semanticInstructionAST {
-  private let @lstring mConstantTypeName
-  private let @lstring mConstantName
+  private let @lString mConstantTypeName
+  private let @lString mConstantName
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class @localConstantDeclarationWithAssignmentAST : @semanticInstructionAST {
-  private let @lstring mVariableName
+  private let @lString mVariableName
   private let @semanticExpressionAST mSourceExpression
 }
 
@@ -116,7 +116,7 @@ override proc @localVariableOrConstantDeclarationWithAssignmentAST.enterInstruct
 //--------------------------------------------------------------------------------------------------
 
 override proc @undefinedLocalConstantDeclarationAST.analyzeSemanticInstruction (
-                        let @lstring _inUsefulnessCallerEntityName,
+                        let @lString _inUsefulnessCallerEntityName,
                         ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
                         let @analysisContext _inAnalysisContext,
                         ?!@unifiedTypeMap ioTypeMap,
@@ -141,7 +141,7 @@ override proc @undefinedLocalConstantDeclarationAST.analyzeSemanticInstruction (
 //·································································································
 
 override proc @localConstantDeclarationWithAssignmentAST.analyzeSemanticInstruction (
-                        let @lstring inUsefulnessCallerEntityName,
+                        let @lString inUsefulnessCallerEntityName,
                         ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                         let @analysisContext inAnalysisContext,
                         ?!@unifiedTypeMap ioTypeMap,
@@ -178,7 +178,7 @@ override proc @localConstantDeclarationWithAssignmentAST.analyzeSemanticInstruct
 //·································································································
 
 override proc @localVariableOrConstantDeclarationWithAssignmentAST.analyzeSemanticInstruction (
-                        let @lstring inUsefulnessCallerEntityName,
+                        let @lString inUsefulnessCallerEntityName,
                         ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                         let @analysisContext inAnalysisContext,
                         ?!@unifiedTypeMap ioTypeMap,
@@ -231,7 +231,7 @@ override proc @localVariableOrConstantDeclarationWithAssignmentAST.analyzeSemant
 
 final class @undefinedLocalConstantDeclarationForGeneration : @semanticInstructionForGeneration {
   private let @unifiedTypeMapEntry mTargetType
-  private let @string mCppVariableName
+  private let @String mCppVariableName
 }
 
 //·································································································
@@ -239,7 +239,7 @@ final class @undefinedLocalConstantDeclarationForGeneration : @semanticInstructi
 final class @localVariableOrConstantDeclarationWithSourceExpressionForGeneration : @semanticInstructionForGeneration {
   private let @unifiedTypeMapEntry mTargetType
   private let @Bool mIsConstant
-  private let @string mCppVariableName
+  private let @String mCppVariableName
   private let @semanticExpressionForGeneration mSourceExpression
 }
 
@@ -250,7 +250,7 @@ override proc @undefinedLocalConstantDeclarationForGeneration.generateInstructio
   ?!@u32 _ioTemporaryVariableIndex,
   ?!@StringSet _ioUnusedVariableCppNameSet,
   let @Bool _inGenerateSyntaxDirectedTranslationString,
-  ?!@string ioGeneratedCode) {
+  ?!@String ioGeneratedCode) {
   self.mTargetType.addHeaderFileName (!?ioInclusionSet)
   ioGeneratedCode += "GGS_" + self.mTargetType.identifierRepresentation + " " + self.mCppVariableName + " ;\n"
 }
@@ -262,14 +262,14 @@ override proc @localVariableOrConstantDeclarationWithSourceExpressionForGenerati
     								   ?!@u32 ioTemporaryVariableIndex,
                        			?!@StringSet ioUnusedVariableCppNameSet,
                                 let @Bool _inGenerateSyntaxDirectedTranslationString,
-                                ?!@string ioGeneratedCode) {
+                                ?!@String ioGeneratedCode) {
   self.mTargetType.addHeaderFileName (!?ioInclusionSet)
   self.mSourceExpression.generateExpression
      (!?ioGeneratedCode,
      !?ioInclusionSet,
      !?ioTemporaryVariableIndex,
      !?ioUnusedVariableCppNameSet,
-     ?let @string sourceVar
+     ?let @String sourceVar
   )
   ioGeneratedCode += "GGS_" + self.mTargetType.identifierRepresentation + " " + self.mCppVariableName + " = " + sourceVar + " ;\n"
 }

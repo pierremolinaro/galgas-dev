@@ -20,7 +20,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-private let @lstring big_int_type_name = "BigInt".nowhere
+private let @lString big_int_type_name = "BigInt".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
@@ -51,13 +51,13 @@ final class @BigIntTypeDeclarationAST : @semanticDeclarationAST {
     ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
     ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
     ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lstring ("@" + big_int_type_name.string, .nowhere)
+    let key = @lString ("@" + big_int_type_name.string, .nowhere)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func keyRepresentation () ->@string {
+  override func keyRepresentation () ->@String {
     result = "@" + big_int_type_name
   }
 
@@ -122,7 +122,7 @@ final class @BigIntTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"string",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
@@ -130,14 +130,14 @@ final class @BigIntTypeDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap,
       !getterName:"spacedString",
       "u32", "inSeparation",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"hexString",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWith2Arguments (
@@ -148,14 +148,14 @@ final class @BigIntTypeDeclarationAST : @semanticDeclarationAST {
       "inSeparator",
       "u32",
       "inGroupCount",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"xString",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
@@ -331,7 +331,7 @@ final class @BigIntTypeDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap
     )
     !?initializerMap.enter (
-      !args: [@("predicateString".nowhere, "string".nowhere, "inPredicateString".nowhere, false, true)],
+      !args: [@("predicateString".nowhere, "String".nowhere, "inPredicateString".nowhere, false, true)],
       !hasCompilerArg: true,
       !?ioTypeMap
     )
@@ -385,9 +385,9 @@ final class @BigIntTypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lstring] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  let @string _inProductDirectory,
+                                  let @String _inProductDirectory,
                                   let @semanticContext _inSemanticContext,
                                   ?!@unifiedTypeMap ioTypeMap,
                                   let @predefinedTypes _inPredefinedTypes,
@@ -422,7 +422,7 @@ final class @BigIntTypeDeclarationAST : @semanticDeclarationAST {
 
 //--------------------------------------------------------------------------------------------------
 
-private func bigintCppDeclarationString () -> @string {
+private func bigintCppDeclarationString () -> @String {
     result = """
 //--------------------------------------------------------------------------------------------------
 //   BigInt type

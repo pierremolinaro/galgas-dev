@@ -22,7 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-private let @lstring s32_type_name = "S32".nowhere
+private let @lString s32_type_name = "S32".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
@@ -53,13 +53,13 @@ final class @S32TypeDeclarationAST : @semanticDeclarationAST {
     ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
     ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
     ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lstring ("@" + s32_type_name.string, .nowhere)
+    let key = @lString ("@" + s32_type_name.string, .nowhere)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func keyRepresentation () ->@string {
+  override func keyRepresentation () ->@String {
     result = "@" + s32_type_name
   }
 
@@ -139,14 +139,14 @@ final class @S32TypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"string",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"hexString",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWith2Arguments (
@@ -157,14 +157,14 @@ final class @S32TypeDeclarationAST : @semanticDeclarationAST {
       "inSeparator",
       "u32",
       "inGroupCount",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"xString",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
 
@@ -254,9 +254,9 @@ final class @S32TypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lstring] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  let @string _inProductDirectory,
+                                  let @String _inProductDirectory,
                                   let @semanticContext _inSemanticContext,
                                   ?!@unifiedTypeMap ioTypeMap,
                                   let @predefinedTypes _inPredefinedTypes,
@@ -291,7 +291,7 @@ final class @S32TypeDeclarationAST : @semanticDeclarationAST {
 
 //--------------------------------------------------------------------------------------------------
 
-private func s32CppDeclarationString () -> @string {
+private func s32CppDeclarationString () -> @String {
     result = """
 //--------------------------------------------------------------------------------------------------
 //   S32 type

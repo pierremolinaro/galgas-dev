@@ -25,7 +25,7 @@ syntax extension galgas4Syntax {
 
   rule <primary> (?!@galgasDeclarationAST _ioDeclarations,
                  !@semanticExpressionAST outExpression ) {
-    $"""string"""$ (?let literalString)
+    $"""multi-line-string"""$ (?let literalString)
     outExpression = @multiLineLiteralStringExpressionAST (literalString)
   }
 
@@ -38,7 +38,7 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class @multiLineLiteralStringExpressionAST : @semanticExpressionAST {
-  private let @lstring mString
+  private let @lString mString
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -47,7 +47,7 @@ final class @multiLineLiteralStringExpressionAST : @semanticExpressionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @lstring _inUsefulnessCallerEntityName,
+  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @lString _inUsefulnessCallerEntityName,
                                            ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
                                            ?inferenceType: let @unifiedTypeMapEntry _inType,
                                            let @analysisContext inAnalysisContext,
@@ -63,9 +63,9 @@ final class @multiLineLiteralStringExpressionAST : @semanticExpressionAST {
       error self.mString : "last line of a multi-line literal string should contain only spaces" spoil outExpression
     else
       let lastLineCount = lines.last.count
-      let requiredPrefix = @string (!repeating: " ", !count: lastLineCount)
+      let requiredPrefix = @String (!repeating: " ", !count: lastLineCount)
       var lineLocation = self.mString.location.advancing (!by: lines [0].count + 1 + 4) // 4 : """ + LF
-      var [@string] resultingLineArray = []
+      var [@String] resultingLineArray = []
       for line in lines.removingLast (1).removingFirst (1) do
         resultingLineArray ++= line.removingFirst (lastLineCount)
         if not line.hasPrefix (requiredPrefix) then
@@ -91,24 +91,24 @@ final class @multiLineLiteralStringExpressionAST : @semanticExpressionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @multiLineLiteralStringExpressionForGeneration : @semanticExpressionForGeneration {
-  private let [@string] mStringArray
+  private let [@String] mStringArray
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateExpression (?!@string _ioGeneratedCode,
+  override proc generateExpression (?!@String _ioGeneratedCode,
                                     ?!@StringSet _ioInclusionSet,
                                     ?!@u32 _ioTemporaryVariableIndex,
                                     ?!@StringSet _ioUnusedVariableCppNameSet,
-                                    !@string outCppExpression) {
+                                    !@String outCppExpression) {
     if self.mStringArray.count == 0 then
-      outCppExpression = "GGS_string::makeEmptyString ()"
+      outCppExpression = "GGS_String::makeEmptyString ()"
     else
       var s = ""
       for str in self.mStringArray
       do s += str
       between s += "\n"
       end
-      outCppExpression = "GGS_string (" + s.utf8RepresentationEscapingQuestionMark + ")"
+      outCppExpression = "GGS_String (" + s.utf8RepresentationEscapingQuestionMark + ")"
     end
   }
 

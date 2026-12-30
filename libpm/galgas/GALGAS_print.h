@@ -14,13 +14,13 @@
 
 //--------------------------------------------------------------------------------------------------
 
-void routine_println_3F_ (const GGS_string inString,
+void routine_println_3F_ (const GGS_String inString,
                           class Compiler * inCompiler
                           COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 
-void routine_print_3F_ (const GGS_string inString,
+void routine_print_3F_ (const GGS_String inString,
                         Compiler * inCompiler
                         COMMA_LOCATION_ARGS) ;
 

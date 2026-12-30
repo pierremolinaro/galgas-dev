@@ -109,7 +109,7 @@ final class @ifInstructionAST : @semanticInstructionAST {
   //
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSemanticInstruction (let @lstring inUsefulnessCallerEntityName,
+  override proc analyzeSemanticInstruction (let @lString inUsefulnessCallerEntityName,
                             ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                             let @analysisContext inAnalysisContext,
                             ?!@unifiedTypeMap ioTypeMap,
@@ -201,14 +201,14 @@ final class @ifInstructionForGeneration : @semanticInstructionForGeneration {
                                       ?!@u32 ioTemporaryVariableIndex,
                                       ?!@StringSet ioUnusedVariableCppNameSet,
                                       let @Bool inGenerateSyntaxDirectedTranslationString,
-                                      ?!@string ioGeneratedCode ) {
+                                      ?!@String ioGeneratedCode ) {
   //--- Generate test expression
     self.mExpressions.generateInstruction (
       !?ioInclusionSet,
       !?ioTemporaryVariableIndex,
       !?ioUnusedVariableCppNameSet,
       !?ioGeneratedCode,
-      ?let @string testVar
+      ?let @String testVar
     )
   //--- Then branch
     ioGeneratedCode += "if (GalgasBool::boolTrue == " + testVar + ") {\n"

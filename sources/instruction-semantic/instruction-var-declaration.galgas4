@@ -20,15 +20,15 @@
 //--------------------------------------------------------------------------------------------------
 
 final class @localVariableDeclarationWithAssignmentAST : @semanticInstructionAST {
-  private let @lstring mVariableName
+  private let @lString mVariableName
   private let @semanticExpressionAST mSourceExpression
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class @localVariableDeclarationNoAssignmentAST : @semanticInstructionAST {
-  private let @lstring mTypeName
-  private let @lstring mVariableName
+  private let @lString mTypeName
+  private let @lString mVariableName
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -89,7 +89,7 @@ override proc @localVariableDeclarationWithAssignmentAST.enterInstructionInSeman
 //--------------------------------------------------------------------------------------------------
 
 override proc @localVariableDeclarationWithAssignmentAST.analyzeSemanticInstruction (
-                        let @lstring inUsefulnessCallerEntityName,
+                        let @lString inUsefulnessCallerEntityName,
                         ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                         let @analysisContext inAnalysisContext,
                         ?!@unifiedTypeMap ioTypeMap,
@@ -136,7 +136,7 @@ override proc @localVariableDeclarationNoAssignmentAST.enterInstructionInSemanti
 //--------------------------------------------------------------------------------------------------
 
 override proc @localVariableDeclarationNoAssignmentAST.analyzeSemanticInstruction (
-                        let @lstring _inUsefulnessCallerEntityName,
+                        let @lString _inUsefulnessCallerEntityName,
                         ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
                         let @analysisContext _inAnalysisContext,
                         ?!@unifiedTypeMap ioTypeMap,
@@ -163,7 +163,7 @@ override proc @localVariableDeclarationNoAssignmentAST.analyzeSemanticInstructio
 
 final class @localVariableDeclarationForGeneration : @semanticInstructionForGeneration {
   private let @unifiedTypeMapEntry mVariableType
-  private let @string mCppVariableName
+  private let @String mCppVariableName
 }
 
 //································································································
@@ -172,7 +172,7 @@ override proc @localVariableDeclarationForGeneration.generateInstruction (?!@Str
   ?!@u32 _ioTemporaryVariableIndex,
   ?!@StringSet _ioUnusedVariableCppNameSet,
   let @Bool _inGenerateSyntaxDirectedTranslationString,
-  ?!@string ioGeneratedCode) {
+  ?!@String ioGeneratedCode) {
   self.mVariableType.addHeaderFileName (!?ioInclusionSet)
   ioGeneratedCode += "GGS_" + self.mVariableType.identifierRepresentation + " " + self.mCppVariableName + " ;\n"
 }

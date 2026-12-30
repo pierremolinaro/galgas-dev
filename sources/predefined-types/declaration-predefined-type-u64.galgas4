@@ -20,7 +20,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-private let @lstring u64_type_name = "U64".nowhere
+private let @lString u64_type_name = "U64".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
@@ -51,13 +51,13 @@ final class @U64TypeDeclarationAST : @semanticDeclarationAST {
     ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
     ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
     ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lstring ("@" + u64_type_name.string, .nowhere)
+    let key = @lString ("@" + u64_type_name.string, .nowhere)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func keyRepresentation () ->@string {
+  override func keyRepresentation () ->@String {
     result = "@" + u64_type_name
   }
 
@@ -83,7 +83,7 @@ final class @U64TypeDeclarationAST : @semanticDeclarationAST {
       !?classFunctionMap,
       !?ioTypeMap,
       !name:"uint64MaskWithCompressedBitString",
-      !argTypeName:"string",
+      !argTypeName:"String",
       !argName:"inBitString",
       !resultTypeName:"U64",
       !hasLexiqueArg:true
@@ -92,7 +92,7 @@ final class @U64TypeDeclarationAST : @semanticDeclarationAST {
       !?classFunctionMap,
       !?ioTypeMap,
       !name:"uint64BaseValueWithCompressedBitString",
-      !argTypeName:"string",
+      !argTypeName:"String",
       !argName:"inBitString",
       !resultTypeName:"U64",
       !hasLexiqueArg:true
@@ -101,7 +101,7 @@ final class @U64TypeDeclarationAST : @semanticDeclarationAST {
       !?classFunctionMap,
       !?ioTypeMap,
       !name:"uint64WithBitString",
-      !argTypeName:"string",
+      !argTypeName:"String",
       !argName:"inBitString",
       !resultTypeName:"U64",
       !hasLexiqueArg:true
@@ -164,14 +164,14 @@ final class @U64TypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"string",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"hexString",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWith2Arguments (
@@ -182,14 +182,14 @@ final class @U64TypeDeclarationAST : @semanticDeclarationAST {
       "inSeparator",
       "u32",
       "inGroupCount",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"xString",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
@@ -278,9 +278,9 @@ final class @U64TypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lstring] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  let @string _inProductDirectory,
+                                  let @String _inProductDirectory,
                                   let @semanticContext _inSemanticContext,
                                   ?!@unifiedTypeMap ioTypeMap,
                                   let @predefinedTypes _inPredefinedTypes,
@@ -315,7 +315,7 @@ final class @U64TypeDeclarationAST : @semanticDeclarationAST {
 
 //--------------------------------------------------------------------------------------------------
 
-private func u64CppDeclarationString () -> @string {
+private func u64CppDeclarationString () -> @String {
     result = """
 //--------------------------------------------------------------------------------------------------
 //  U64 type

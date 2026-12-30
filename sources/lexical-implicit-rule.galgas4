@@ -24,12 +24,12 @@
 //--------------------------------------------------------------------------------------------------
 
 final class @lexicalImplicitRuleAST : @abstractLexicalRuleAST {
-  private let @lstring mListName
+  private let @lString mListName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func generateLexicalRuleCode (?let @string inScannerClassName,
-                                         ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @string {
+  override func generateLexicalRuleCode (?let @String inScannerClassName,
+                                         ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
     inLexiqueAnalysisContext.mLexicalTokenListMap.searchKey (self.mListName, ?*, ?let tokenSortedList, ?*)
     result = ""
     for > token in tokenSortedList do
@@ -50,8 +50,8 @@ final class @lexicalImplicitRuleAST : @abstractLexicalRuleAST {
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  override func generateSwiftCocoaCode (?let @string inScannerClassName,
-                                        ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @string {
+  override func generateSwiftCocoaCode (?let @String inScannerClassName,
+                                        ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
     inLexiqueAnalysisContext.mLexicalTokenListMap.searchKey (self.mListName, ?*, ?let tokenSortedList, ?*)
     result = ""
     for > token in tokenSortedList do

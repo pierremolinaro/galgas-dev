@@ -28,9 +28,9 @@ syntax extension galgas4Syntax {
     var [@lexicalSendSearchAST] lexicalSendSearchList = @()
     $#searchString$
     repeat
-      $identifier$ (?let @lstring attributeName)
+      $identifier$ (?let @lString attributeName)
       $in$
-      $identifier$ (?let @lstring searchListName)
+      $identifier$ (?let @lString searchListName)
       lexicalSendSearchList ++= @(attributeName, searchListName)
       $default$
     while
@@ -38,11 +38,11 @@ syntax extension galgas4Syntax {
     end
     let @lexicalSendDefaultActionAST lexicalSendDefaultAction
     select
-      $\$terminal\$$ (?let @lstring defaultSentTerminal)
+      $\$terminal\$$ (?let @lString defaultSentTerminal)
       lexicalSendDefaultAction = @lexicalSendTerminalByDefaultAST (defaultSentTerminal)
     or
       $error$
-      $identifier$ (?let @lstring defaultErrorMessageName)
+      $identifier$ (?let @lString defaultErrorMessageName)
       lexicalSendDefaultAction = @lexicalErrorByDefaultAST (defaultErrorMessageName)
     end
     outInstruction = @lexicalStructuredSendInstructionAST (
@@ -76,8 +76,8 @@ final class @lexicalStructuredSendInstructionAST : @lexicalInstructionAST {
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  override func generateSwiftInstructionCode (?let @string inScannerClassName,
-                                              ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
+  override func generateSwiftInstructionCode (?let @String inScannerClassName,
+                                              ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
     result = ""
     for lexicalSendSearch in self.mLexicalSendSearchList do
       result += "if (tokenCode == 0) {\n"
@@ -99,8 +99,8 @@ final class @lexicalStructuredSendInstructionAST : @lexicalInstructionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   
-  override func generateLexicalInstructionCode (?let @string inScannerClassName,
-                               ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
+  override func generateLexicalInstructionCode (?let @String inScannerClassName,
+                               ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
     result = ""
     for lexicalSendSearch in self.mLexicalSendSearchList do
       result += "if (token.mTokenCode == -1) {\n"

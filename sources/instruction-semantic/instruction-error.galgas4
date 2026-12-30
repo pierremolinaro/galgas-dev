@@ -31,7 +31,7 @@ enum @fixitElementAST {
 final class @errorInstructionAST : @semanticInstructionAST {
   private let @semanticExpressionAST mLocationExpression
   private let @semanticExpressionAST mMessageExpression
-  private let [@lstring] mBuiltVariableList
+  private let [@lString] mBuiltVariableList
   private let [@fixitElementAST] mFixitListAST
 }
 
@@ -90,7 +90,7 @@ syntax extension galgas4Syntax {
     <expression> (!?ioDeclarations, ?let @semanticExpressionAST mReceiverExpression)
     $:$
     <expression> (!?ioDeclarations, ?let @semanticExpressionAST mErrorExpression)
-    var builtVariableList = [@lstring] ()
+    var builtVariableList = [@lString] ()
     select
     or
       $spoil$
@@ -154,7 +154,7 @@ enum @fixitElementForGeneration {
 
 //--------------------------------------------------------------------------------------------------
 
-proc analyzeErrorOrWarningInstruction (let @lstring inUsefulnessCallerEntityName,
+proc analyzeErrorOrWarningInstruction (let @lString inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   let @analysisContext inAnalysisContext,
   ?!@unifiedTypeMap ioTypeMap,
@@ -162,7 +162,7 @@ proc analyzeErrorOrWarningInstruction (let @lstring inUsefulnessCallerEntityName
   let @semanticExpressionAST inMessageExpression,
   let [@fixitElementAST] inFixitListAST,
   let @Location inErrorLocation,
-  let @string inErrorOrWarningString,
+  let @String inErrorOrWarningString,
   ?!@localVarManager ioVariableMap,
   !@semanticExpressionForGeneration outLocationExpression,
   !@semanticExpressionForGeneration outMessageExpression,
@@ -215,7 +215,7 @@ proc analyzeErrorOrWarningInstruction (let @lstring inUsefulnessCallerEntityName
        && (expression.mResultType != inAnalysisContext.predefinedTypes.mStringSetType)
        && (expression.mResultType != inAnalysisContext.predefinedTypes.mStringType) then
         error errorLocation : "expression type is @" + expression.mResultType.definition.typeName.string
-         + ", it should be an @string, @StringSet, [@string] or [@lstring]"
+         + ", it should be an @String, @StringSet, [@String] or [@lString]"
         
       end
       outFixitListForGeneration ++= .fixItReplace (!exp:expression)
@@ -234,7 +234,7 @@ proc analyzeErrorOrWarningInstruction (let @lstring inUsefulnessCallerEntityName
        && (expression.mResultType != inAnalysisContext.predefinedTypes.mStringSetType)
        && (expression.mResultType != inAnalysisContext.predefinedTypes.mStringType) then
         error errorLocation : "expression type is @" + expression.mResultType.definition.typeName.string
-         + ", it should be an @string, @StringSet, [@string] or [@lstring]"
+         + ", it should be an @String, @StringSet, [@String] or [@lString]"
         
       end
       outFixitListForGeneration ++= .fixItInsertBefore (!exp:expression)
@@ -253,17 +253,17 @@ proc analyzeErrorOrWarningInstruction (let @lstring inUsefulnessCallerEntityName
        && (expression.mResultType != inAnalysisContext.predefinedTypes.mStringSetType)
        && (expression.mResultType != inAnalysisContext.predefinedTypes.mStringType) then
         error errorLocation : "expression type is @" + expression.mResultType.definition.typeName.string
-         + ", it should be an @string, @StringSet, [@string] or [@lstring]"
+         + ", it should be an @String, @StringSet, [@String] or [@lString]"
         
       end
       outFixitListForGeneration ++= .fixItInsertAfter (!exp:expression)
     end
   end
-//--- Check message expression type is @string
+//--- Check message expression type is @String
   if outMessageExpression.mResultType != inAnalysisContext.predefinedTypes.mStringType then
     error inErrorLocation
     :"the " + inErrorOrWarningString + " message expression type is '@" + outMessageExpression.mResultType.definition.typeName.string
-     + "'; it should be of the '@string' type"
+     + "'; it should be of the '@String' type"
     
   end
 }
@@ -271,7 +271,7 @@ proc analyzeErrorOrWarningInstruction (let @lstring inUsefulnessCallerEntityName
 //·································································································
 
 override proc @errorInstructionAST.analyzeSemanticInstruction (
-                        let @lstring inUsefulnessCallerEntityName,
+                        let @lString inUsefulnessCallerEntityName,
                         ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                         let @analysisContext inAnalysisContext,
                         ?!@unifiedTypeMap ioTypeMap,
@@ -294,7 +294,7 @@ override proc @errorInstructionAST.analyzeSemanticInstruction (
     ?let fixitListForGeneration
   )
 //--- Handle dropped variables
-  var builtVariableCppNameList = [@string] ()
+  var builtVariableCppNameList = [@String] ()
   for entry in self.mBuiltVariableList do
     !?ioVariableMap.searchForWriteAccess (entry, ?*, ?let varCppName, ?*)
     builtVariableCppNameList ++= varCppName
@@ -317,8 +317,8 @@ proc [@fixitElementForGeneration].generateFixIt (?!@StringSet ioInclusionSet,
   ?!@u32 ioTemporaryVariableIndex,
   ?!@StringSet ioUnusedVariableCppNameSet,
   let @Bool _inGenerateSyntaxDirectedTranslationString,
-  ?!@string ioGeneratedCode,
-  !@string outFixItArrayCppName) {
+  ?!@String ioGeneratedCode,
+  !@String outFixItArrayCppName) {
   outFixItArrayCppName = "fixItArray" + ioTemporaryVariableIndex
   ioTemporaryVariableIndex += 1
   ioGeneratedCode += "GenericArray <FixItDescription> " + outFixItArrayCppName + " ;\n"
@@ -363,7 +363,7 @@ final class @errorInstructionForGeneration : @semanticInstructionForGeneration {
   private let @Location mInstructionLocation
   private let @semanticExpressionForGeneration mReceiverExpression
   private let @semanticExpressionForGeneration mErrorExpression
-  private let [@string] mBuiltVariableCppNameList
+  private let [@String] mBuiltVariableCppNameList
   private let [@fixitElementForGeneration] mFixitListForGeneration
 }
 
@@ -373,7 +373,7 @@ override proc @errorInstructionForGeneration.generateInstruction (?!@StringSet i
   ?!@u32 ioTemporaryVariableIndex,
   ?!@StringSet ioUnusedVariableCppNameSet,
   let @Bool inGenerateSyntaxDirectedTranslationString,
-  ?!@string ioGeneratedCode) {
+  ?!@String ioGeneratedCode) {
 //--- Receiver expression
   self.mReceiverExpression.generateExpression
     (!?ioGeneratedCode,
@@ -397,7 +397,7 @@ override proc @errorInstructionForGeneration.generateInstruction (?!@StringSet i
     !?ioUnusedVariableCppNameSet,
     inGenerateSyntaxDirectedTranslationString,
     !?ioGeneratedCode,
-    ?let @string fixItArrayCppName
+    ?let @String fixItArrayCppName
   )
 //--- Generate error instruction
   !?ioUnusedVariableCppNameSet.removeKey (gCompilerCppName)

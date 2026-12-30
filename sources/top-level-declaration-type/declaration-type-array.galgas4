@@ -19,21 +19,21 @@
 //   ARRAY TYPE NAME UTILITIES
 //--------------------------------------------------------------------------------------------------
 
-func makeArrayTypeName (?let @string inTypeName) -> @string {
+func makeArrayTypeName (?let @String inTypeName) -> @String {
   result = "[" + inTypeName + "]"
 }
 
 //--------------------------------------------------------------------------------------------------
 
-func makeArrayTypeLName (?let @lstring inTypeName) -> @lstring {
+func makeArrayTypeLName (?let @lString inTypeName) -> @lString {
   result = @(makeArrayTypeName (inTypeName), inTypeName)
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class @arrayTypeDeclarationAST : @semanticDeclarationAST {
-  private let @lstring arrayTypeName #initArgLabel
-  private let @lstring elementTypeName #initArgLabel
+  private let @lString arrayTypeName #initArgLabel
+  private let @lString elementTypeName #initArgLabel
   private let @Bool isUsefull #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -53,7 +53,7 @@ final class @arrayTypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func keyRepresentation () ->@string {
+  override func keyRepresentation () ->@String {
     result = "array [@" + self.arrayTypeName + "]"
   }
 
@@ -67,9 +67,9 @@ final class @arrayTypeDeclarationAST : @semanticDeclarationAST {
                     ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
                     ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
                     ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lstring ("@" + self.arrayTypeName, self.arrayTypeName.location)
+    let key = @lString ("@" + self.arrayTypeName, self.arrayTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
-    !?ioSemanticTypePrecedenceGraph.noteNode (@lstring ("@" + self.elementTypeName, self.elementTypeName))
+    !?ioSemanticTypePrecedenceGraph.noteNode (@lString ("@" + self.elementTypeName, self.elementTypeName))
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -273,9 +273,9 @@ final class @arrayTypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lstring] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  let @string _inProductDirectory,
+                                  let @String _inProductDirectory,
                                   let @semanticContext _inSemanticContext,
                                   ?!@unifiedTypeMap ioTypeMap,
                                   let @predefinedTypes _inPredefinedTypes,
@@ -323,7 +323,7 @@ final class @arrayTypeForGeneration : @semanticTypeForGeneration {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc appendDeclaration1 (?!@StringSet _ioInclusionSet,
-                                     !@string outHeader) {
+                                     !@String outHeader) {
     let selfTypeDefinition = self.mSelfTypeEntry.definition
     outHeader = arrayTypeHeader1 (
       selfTypeDefinition.typeName.string,
@@ -351,7 +351,7 @@ final class @arrayTypeForGeneration : @semanticTypeForGeneration {
 
   override proc appendSpecificImplementation  (let @unifiedTypeMap _inTypeMap,
                                           ?!@StringSet ioInclusionSet,
-                                          !@string outImplementation) {
+                                          !@String outImplementation) {
     self.elementType.addHeaderFileName (!?ioInclusionSet)
     self.mSelfTypeEntry.addHeaderFileName (!?ioInclusionSet)
     let selfTypeDefinition = self.mSelfTypeEntry.definition
@@ -368,9 +368,9 @@ final class @arrayTypeForGeneration : @semanticTypeForGeneration {
 
 //--------------------------------------------------------------------------------------------------
 
-private func arrayTypeHeader1 (@string type_name,
-                               @string type_identifier,
-                               @string element_type_identifier) -> @string {
+private func arrayTypeHeader1 (@String type_name,
+                               @String type_identifier,
+                               @String element_type_identifier) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //#(!" Phase 1: " + type_name + " array")#
@@ -459,9 +459,9 @@ class GGS_#(!type_identifier)# final {
 
 //--------------------------------------------------------------------------------------------------
 
-private func arrayTypeSpecificImplementation (@string type_identifier,
-                                              @string element_type_identifier,
-                                              @Bool generate_comparison) -> @string {
+private func arrayTypeSpecificImplementation (@String type_identifier,
+                                              @String element_type_identifier,
+                                              @Bool generate_comparison) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //#(!"Class for element of '@" + type_identifier + "' array")#
@@ -520,7 +520,7 @@ void GGS_#(!type_identifier)#::plusPlusAssignOperation (#(?^)#const GGS_#(!eleme
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_#(!type_identifier)#::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_#(!type_identifier)#::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -532,7 +532,7 @@ GGS_string GGS_#(!type_identifier)#::getter_description (UNUSED_LOCATION_ARGS) c
       s.appendCString ("s") ;
     }
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------

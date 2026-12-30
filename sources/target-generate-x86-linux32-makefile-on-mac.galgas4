@@ -21,10 +21,10 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-proc generateMakefileLinux32OnMacOSXTarget (@string inProjectDirectory,
-                                            ?buildDirName: let @string inBuildDirectoryName,
-                                            @string inProjectName) {
-  let @string dir = inProjectDirectory + "/makefile-x86linux32-on-macosx"
+proc generateMakefileLinux32OnMacOSXTarget (@String inProjectDirectory,
+                                            ?buildDirName: let @String inBuildDirectoryName,
+                                            @String inProjectName) {
+  let @String dir = inProjectDirectory + "/makefile-x86linux32-on-macosx"
   dir.makeDirectory ()
   let s1 = build_x86linux32_on_mac (inProjectName, inBuildDirectoryName)
   s1.writeToExecutableFileWhenDifferentContents (dir +"/build.py", ?*)
@@ -38,12 +38,12 @@ proc generateMakefileLinux32OnMacOSXTarget (@string inProjectDirectory,
   s5.writeToExecutableFileWhenDifferentContents (dir +"/verbose-build.py", ?*)
   let s6 = clean_x86linux32_on_mac ()
   s6.writeToExecutableFileWhenDifferentContents (dir +"/clean.py", ?*)
-  @string.deleteFileIfExists (dir + "/makefile")
+  @String.deleteFileIfExists (dir + "/makefile")
 }
 
 //--------------------------------------------------------------------------------------------------
 
-private func clean_x86linux32_on_mac () -> @string {
+private func clean_x86linux32_on_mac () -> @String {
   result = """
 #! /usr/bin/python3
 # -*- coding: UTF-8 -*-
@@ -78,7 +78,7 @@ if childProcess.returncode != 0 :
 
 //--------------------------------------------------------------------------------------------------
 
-private func build_x86linux32_on_mac (?@string project_name, ?@string build_dir_name) -> @string {
+private func build_x86linux32_on_mac (?@String project_name, ?@String build_dir_name) -> @String {
   result = """
 #! /usr/bin/python3
 # -*- coding: UTF-8 -*-
@@ -117,7 +117,7 @@ buildForLinux32OnMacOSX (dictionary, jsonFilePath, "#(!project_name)#", "#(!buil
 
 //--------------------------------------------------------------------------------------------------
 
-private func build_verbose_x86linux32_on_mac () -> @string {
+private func build_verbose_x86linux32_on_mac () -> @String {
   result = """
 #! /usr/bin/python3
 # -*- coding: UTF-8 -*-
@@ -152,7 +152,7 @@ if childProcess.returncode != 0 :
 
 //--------------------------------------------------------------------------------------------------
 
-private func build_debug_x86linux32_on_mac () -> @string {
+private func build_debug_x86linux32_on_mac () -> @String {
   result = """
 #! /usr/bin/python3
 # -*- coding: UTF-8 -*-
@@ -187,7 +187,7 @@ if childProcess.returncode != 0 :
 
 //--------------------------------------------------------------------------------------------------
 
-private func build_release_x86linux32_on_mac () -> @string {
+private func build_release_x86linux32_on_mac () -> @String {
   result = """
 #! /usr/bin/python3
 # -*- coding: UTF-8 -*-
@@ -222,7 +222,7 @@ if childProcess.returncode != 0 :
 
 //--------------------------------------------------------------------------------------------------
 
-private func build_lto_x86linux32_on_mac () -> @string {
+private func build_lto_x86linux32_on_mac () -> @String {
   result = """
 #! /usr/bin/python3
 # -*- coding: UTF-8 -*-

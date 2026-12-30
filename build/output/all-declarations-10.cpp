@@ -28,7 +28,7 @@ GGS_lexicalRoutineFormalArgumentAST & GGS_lexicalRoutineFormalArgumentAST::opera
 
 GGS_lexicalRoutineFormalArgumentAST GGS_lexicalRoutineFormalArgumentAST::init_21__21__21_ (const GGS_lexicalArgumentModeAST & in_mLexicalFormalArgumentMode,
                                                                                            const GGS_lexicalTypeEnum & in_mLexicalFormalArgumentType,
-                                                                                           const GGS_string & in_mArgumentNameForComment,
+                                                                                           const GGS_String & in_mArgumentNameForComment,
                                                                                            Compiler * inCompiler
                                                                                            COMMA_UNUSED_LOCATION_ARGS) {
   GGS_lexicalRoutineFormalArgumentAST result ;
@@ -48,7 +48,7 @@ void GGS_lexicalRoutineFormalArgumentAST::setInitializedProperties (Compiler * /
 
 GGS_lexicalRoutineFormalArgumentAST::GGS_lexicalRoutineFormalArgumentAST (const GGS_lexicalArgumentModeAST & inOperand0,
                                                                           const GGS_lexicalTypeEnum & inOperand1,
-                                                                          const GGS_string & inOperand2) :
+                                                                          const GGS_String & inOperand2) :
 mProperty_mLexicalFormalArgumentMode (inOperand0),
 mProperty_mLexicalFormalArgumentType (inOperand1),
 mProperty_mArgumentNameForComment (inOperand2) {
@@ -70,14 +70,14 @@ void GGS_lexicalRoutineFormalArgumentAST::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_lexicalRoutineFormalArgumentAST::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_lexicalRoutineFormalArgumentAST::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@lexicalRoutineFormalArgumentAST" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -128,7 +128,7 @@ GGS_lexiqueAnalysisContext & GGS_lexiqueAnalysisContext::operator = (const GGS_l
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_lexiqueAnalysisContext GGS_lexiqueAnalysisContext::init_21__21__21__21__21__21__21__21__21__21_ (const GGS_string & in_mLexiqueName,
+GGS_lexiqueAnalysisContext GGS_lexiqueAnalysisContext::init_21__21__21__21__21__21__21__21__21__21_ (const GGS_String & in_mLexiqueName,
                                                                                                      const GGS_lexicalRoutineMap & in_mLexicalRoutineMap,
                                                                                                      const GGS_lexicalFunctionMap & in_mLexicalFunctionMap,
                                                                                                      const GGS_lexicalMessageMap & in_mLexicalMessageMap,
@@ -162,7 +162,7 @@ void GGS_lexiqueAnalysisContext::setInitializedProperties (Compiler * /* inCompi
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lexiqueAnalysisContext::GGS_lexiqueAnalysisContext (const GGS_string & inOperand0,
+GGS_lexiqueAnalysisContext::GGS_lexiqueAnalysisContext (const GGS_String & inOperand0,
                                                         const GGS_lexicalRoutineMap & inOperand1,
                                                         const GGS_lexicalFunctionMap & inOperand2,
                                                         const GGS_lexicalMessageMap & inOperand3,
@@ -207,14 +207,14 @@ void GGS_lexiqueAnalysisContext::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_lexiqueAnalysisContext::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_lexiqueAnalysisContext::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@lexiqueAnalysisContext" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -312,9 +312,9 @@ GGS_XcodeProjectDescriptor GGS_XcodeProjectDescriptor::init (Compiler * inCompil
 
 void GGS_XcodeProjectDescriptor::setInitializedProperties (Compiler * /* inCompiler */) {
   mProperty_mSequenceNumber = GGS_u_33__32_ (uint32_t (0U)) ;
-  mProperty_mMainGroupReference = GGS_string::makeEmptyString () ;
-  mProperty_mMainGroupChildrenRefs = GGS__5B_string_5D_::init (HERE) ;
-  mProperty_mProjectObjectReference = GGS_string::makeEmptyString () ;
+  mProperty_mMainGroupReference = GGS_String::makeEmptyString () ;
+  mProperty_mMainGroupChildrenRefs = GGS__5B_String_5D_::init (HERE) ;
+  mProperty_mProjectObjectReference = GGS_String::makeEmptyString () ;
   mProperty_mGroupList = GGS__5B_XCodeGroup_5D_::init (HERE) ;
   mProperty_mToolTargetList = GGS__5B_XCodeToolTarget_5D_::init (HERE) ;
   mProperty_mAppTargetList = GGS__5B_XCodeAppTarget_5D_::init (HERE) ;
@@ -324,23 +324,23 @@ void GGS_XcodeProjectDescriptor::setInitializedProperties (Compiler * /* inCompi
   mProperty_mFrameworkFileList = GGS__5B_StringString_5D_::init (HERE) ;
   mProperty_mHeaderFileList = GGS__5B_StringString_5D_::init (HERE) ;
   mProperty_mBuildFileList = GGS__5B_BuildFile_5D_::init (HERE) ;
-  mProperty_mDefaultConfigurationRef = GGS_string::makeEmptyString () ;
-  mProperty_mDefaultConfigurationSettingList = GGS__5B_string_5D_::init (HERE) ;
-  mProperty_mProjectBuildConfigurationRef = GGS_string::makeEmptyString () ;
+  mProperty_mDefaultConfigurationRef = GGS_String::makeEmptyString () ;
+  mProperty_mDefaultConfigurationSettingList = GGS__5B_String_5D_::init (HERE) ;
+  mProperty_mProjectBuildConfigurationRef = GGS_String::makeEmptyString () ;
   mProperty_mInfoPlistFileList = GGS__5B_StringString_5D_::init (HERE) ;
   mProperty_mXIB_5F_fileList = GGS__5B_StringString_5D_::init (HERE) ;
   mProperty_mTIFF_5F_fileList = GGS__5B_StringString_5D_::init (HERE) ;
   mProperty_mICNS_5F_fileList = GGS__5B_StringString_5D_::init (HERE) ;
-  mProperty_mApplicationBundleName = GGS_string::makeEmptyString () ;
-  mProperty_mProjectName = GGS_string::makeEmptyString () ;
+  mProperty_mApplicationBundleName = GGS_String::makeEmptyString () ;
+  mProperty_mProjectName = GGS_String::makeEmptyString () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_XcodeProjectDescriptor::GGS_XcodeProjectDescriptor (const GGS_u_33__32_ & inOperand0,
-                                                        const GGS_string & inOperand1,
-                                                        const GGS__5B_string_5D_ & inOperand2,
-                                                        const GGS_string & inOperand3,
+                                                        const GGS_String & inOperand1,
+                                                        const GGS__5B_String_5D_ & inOperand2,
+                                                        const GGS_String & inOperand3,
                                                         const GGS__5B_XCodeGroup_5D_ & inOperand4,
                                                         const GGS__5B_XCodeToolTarget_5D_ & inOperand5,
                                                         const GGS__5B_XCodeAppTarget_5D_ & inOperand6,
@@ -350,15 +350,15 @@ GGS_XcodeProjectDescriptor::GGS_XcodeProjectDescriptor (const GGS_u_33__32_ & in
                                                         const GGS__5B_StringString_5D_ & inOperand10,
                                                         const GGS__5B_StringString_5D_ & inOperand11,
                                                         const GGS__5B_BuildFile_5D_ & inOperand12,
-                                                        const GGS_string & inOperand13,
-                                                        const GGS__5B_string_5D_ & inOperand14,
-                                                        const GGS_string & inOperand15,
+                                                        const GGS_String & inOperand13,
+                                                        const GGS__5B_String_5D_ & inOperand14,
+                                                        const GGS_String & inOperand15,
                                                         const GGS__5B_StringString_5D_ & inOperand16,
                                                         const GGS__5B_StringString_5D_ & inOperand17,
                                                         const GGS__5B_StringString_5D_ & inOperand18,
                                                         const GGS__5B_StringString_5D_ & inOperand19,
-                                                        const GGS_string & inOperand20,
-                                                        const GGS_string & inOperand21) :
+                                                        const GGS_String & inOperand20,
+                                                        const GGS_String & inOperand21) :
 mProperty_mSequenceNumber (inOperand0),
 mProperty_mMainGroupReference (inOperand1),
 mProperty_mMainGroupChildrenRefs (inOperand2),
@@ -418,14 +418,14 @@ void GGS_XcodeProjectDescriptor::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_XcodeProjectDescriptor::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_XcodeProjectDescriptor::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@XcodeProjectDescriptor" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -433,8 +433,8 @@ GGS_string GGS_XcodeProjectDescriptor::getter_description (UNUSED_LOCATION_ARGS)
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addTIFF_5F_file (GGS_XcodeProjectDescriptor & ioObject,
-                                      const GGS_string constinArgument_inFileName,
-                                      GGS_string & outArgument_outFileRef,
+                                      const GGS_String constinArgument_inFileName,
+                                      GGS_String & outArgument_outFileRef,
                                       Compiler * inCompiler
                                       COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outFileRef.drop () ; // Release 'out' argument
@@ -450,8 +450,8 @@ void extensionSetter_addTIFF_5F_file (GGS_XcodeProjectDescriptor & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addInfoPlistFile (GGS_XcodeProjectDescriptor & ioObject,
-                                       const GGS_string constinArgument_inFileName,
-                                       GGS_string & outArgument_outFileRef,
+                                       const GGS_String constinArgument_inFileName,
+                                       GGS_String & outArgument_outFileRef,
                                        Compiler * inCompiler
                                        COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outFileRef.drop () ; // Release 'out' argument
@@ -467,8 +467,8 @@ void extensionSetter_addInfoPlistFile (GGS_XcodeProjectDescriptor & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addXIBFile (GGS_XcodeProjectDescriptor & ioObject,
-                                 const GGS_string constinArgument_inFileName,
-                                 GGS_string & outArgument_outFileRef,
+                                 const GGS_String constinArgument_inFileName,
+                                 GGS_String & outArgument_outFileRef,
                                  Compiler * inCompiler
                                  COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outFileRef.drop () ; // Release 'out' argument
@@ -484,8 +484,8 @@ void extensionSetter_addXIBFile (GGS_XcodeProjectDescriptor & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addFrameworkFile (GGS_XcodeProjectDescriptor & ioObject,
-                                       const GGS_string constinArgument_inFileName,
-                                       GGS_string & outArgument_outFileRef,
+                                       const GGS_String constinArgument_inFileName,
+                                       GGS_String & outArgument_outFileRef,
                                        Compiler * inCompiler
                                        COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outFileRef.drop () ; // Release 'out' argument
@@ -501,8 +501,8 @@ void extensionSetter_addFrameworkFile (GGS_XcodeProjectDescriptor & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addSwiftFile (GGS_XcodeProjectDescriptor & ioObject,
-                                   const GGS_string constinArgument_inFileName,
-                                   GGS_string & outArgument_outFileRef,
+                                   const GGS_String constinArgument_inFileName,
+                                   GGS_String & outArgument_outFileRef,
                                    Compiler * inCompiler
                                    COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outFileRef.drop () ; // Release 'out' argument
@@ -518,8 +518,8 @@ void extensionSetter_addSwiftFile (GGS_XcodeProjectDescriptor & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addCppFile (GGS_XcodeProjectDescriptor & ioObject,
-                                 const GGS_string constinArgument_inFileName,
-                                 GGS_string & outArgument_outFileRef,
+                                 const GGS_String constinArgument_inFileName,
+                                 GGS_String & outArgument_outFileRef,
                                  Compiler * inCompiler
                                  COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outFileRef.drop () ; // Release 'out' argument
@@ -535,8 +535,8 @@ void extensionSetter_addCppFile (GGS_XcodeProjectDescriptor & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addCFile (GGS_XcodeProjectDescriptor & ioObject,
-                               const GGS_string constinArgument_inFileName,
-                               GGS_string & outArgument_outFileRef,
+                               const GGS_String constinArgument_inFileName,
+                               GGS_String & outArgument_outFileRef,
                                Compiler * inCompiler
                                COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outFileRef.drop () ; // Release 'out' argument
@@ -552,8 +552,8 @@ void extensionSetter_addCFile (GGS_XcodeProjectDescriptor & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addHeaderFile (GGS_XcodeProjectDescriptor & ioObject,
-                                    const GGS_string constinArgument_inFileName,
-                                    GGS_string & outArgument_outFileRef,
+                                    const GGS_String constinArgument_inFileName,
+                                    GGS_String & outArgument_outFileRef,
                                     Compiler * inCompiler
                                     COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outFileRef.drop () ; // Release 'out' argument
@@ -569,9 +569,9 @@ void extensionSetter_addHeaderFile (GGS_XcodeProjectDescriptor & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addBuildFile (GGS_XcodeProjectDescriptor & ioObject,
-                                   const GGS_string constinArgument_inFileReference,
-                                   const GGS_string constinArgument_inFileName,
-                                   GGS_string & outArgument_outBuildRef,
+                                   const GGS_String constinArgument_inFileReference,
+                                   const GGS_String constinArgument_inFileName,
+                                   GGS_String & outArgument_outBuildRef,
                                    Compiler * inCompiler
                                    COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outBuildRef.drop () ; // Release 'out' argument
@@ -587,13 +587,13 @@ void extensionSetter_addBuildFile (GGS_XcodeProjectDescriptor & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addToolTarget (GGS_XcodeProjectDescriptor & ioObject,
-                                    const GGS_string constinArgument_inTargetName,
-                                    const GGS_string constinArgument_inProductFileName,
-                                    const GGS__5B_string_5D_ constinArgument_inSourceList,
-                                    const GGS__5B_string_5D_ constinArgument_inToolFrameworksFileRefList,
-                                    const GGS__5B_string_5D_ constinArgument_inBuildConfigurationSettingList,
-                                    GGS_string & outArgument_outTargetRef,
-                                    GGS_string & outArgument_outProductFileRef,
+                                    const GGS_String constinArgument_inTargetName,
+                                    const GGS_String constinArgument_inProductFileName,
+                                    const GGS__5B_String_5D_ constinArgument_inSourceList,
+                                    const GGS__5B_String_5D_ constinArgument_inToolFrameworksFileRefList,
+                                    const GGS__5B_String_5D_ constinArgument_inBuildConfigurationSettingList,
+                                    GGS_String & outArgument_outTargetRef,
+                                    GGS_String & outArgument_outProductFileRef,
                                     Compiler * inCompiler
                                     COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outTargetRef.drop () ; // Release 'out' argument
@@ -601,22 +601,22 @@ void extensionSetter_addToolTarget (GGS_XcodeProjectDescriptor & ioObject,
   {
   extensionSetter_getReferenceKey (ioObject, outArgument_outProductFileRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 138)) ;
   }
-  GGS_string var_buildPhaseRef_5613 ;
+  GGS_String var_buildPhaseRef_5613 ;
   {
   extensionSetter_getReferenceKey (ioObject, var_buildPhaseRef_5613, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 139)) ;
   }
   {
   extensionSetter_getReferenceKey (ioObject, outArgument_outTargetRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 140)) ;
   }
-  GGS_string var_buildConfigurationListRef_5710 ;
+  GGS_String var_buildConfigurationListRef_5710 ;
   {
   extensionSetter_getReferenceKey (ioObject, var_buildConfigurationListRef_5710, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 141)) ;
   }
-  GGS_string var_buildConfigurationRef_5773 ;
+  GGS_String var_buildConfigurationRef_5773 ;
   {
   extensionSetter_getReferenceKey (ioObject, var_buildConfigurationRef_5773, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 142)) ;
   }
-  GGS_string var_frameworkBuildRef_5832 ;
+  GGS_String var_frameworkBuildRef_5832 ;
   {
   extensionSetter_getReferenceKey (ioObject, var_frameworkBuildRef_5832, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 143)) ;
   }
@@ -629,63 +629,63 @@ void extensionSetter_addToolTarget (GGS_XcodeProjectDescriptor & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addAppTarget (GGS_XcodeProjectDescriptor & ioObject,
-                                   const GGS_string constinArgument_inTargetName,
-                                   const GGS_string constinArgument_inProductFileName,
-                                   const GGS__5B_string_5D_ constinArgument_inSourceList,
-                                   const GGS__5B_string_5D_ constinArgument_inFrameworksFileRefList,
-                                   const GGS__5B_string_5D_ constinArgument_inResourceFileBuildRefs,
-                                   const GGS__5B_string_5D_ constinArgument_inBuildConfigurationSettingList,
-                                   const GGS__5B_string_5D_ constinArgument_inDependentTargetRefList,
+                                   const GGS_String constinArgument_inTargetName,
+                                   const GGS_String constinArgument_inProductFileName,
+                                   const GGS__5B_String_5D_ constinArgument_inSourceList,
+                                   const GGS__5B_String_5D_ constinArgument_inFrameworksFileRefList,
+                                   const GGS__5B_String_5D_ constinArgument_inResourceFileBuildRefs,
+                                   const GGS__5B_String_5D_ constinArgument_inBuildConfigurationSettingList,
+                                   const GGS__5B_String_5D_ constinArgument_inDependentTargetRefList,
                                    const GGS__5B_StringString_5D_ constinArgument_inProductCopyList,
-                                   GGS_string & outArgument_outProductFileRef,
+                                   GGS_String & outArgument_outProductFileRef,
                                    Compiler * inCompiler
                                    COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outProductFileRef.drop () ; // Release 'out' argument
   {
   extensionSetter_getReferenceKey (ioObject, outArgument_outProductFileRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 170)) ;
   }
-  GGS_string var_buildPhaseRef_6891 ;
+  GGS_String var_buildPhaseRef_6891 ;
   {
   extensionSetter_getReferenceKey (ioObject, var_buildPhaseRef_6891, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 171)) ;
   }
-  GGS_string var_targetRef_6942 ;
+  GGS_String var_targetRef_6942 ;
   {
   extensionSetter_getReferenceKey (ioObject, var_targetRef_6942, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 172)) ;
   }
-  GGS_string var_buildConfigurationListRef_6989 ;
+  GGS_String var_buildConfigurationListRef_6989 ;
   {
   extensionSetter_getReferenceKey (ioObject, var_buildConfigurationListRef_6989, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 173)) ;
   }
-  GGS_string var_buildConfigurationRef_7052 ;
+  GGS_String var_buildConfigurationRef_7052 ;
   {
   extensionSetter_getReferenceKey (ioObject, var_buildConfigurationRef_7052, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 174)) ;
   }
-  GGS_string var_frameworkBuildRef_7111 ;
+  GGS_String var_frameworkBuildRef_7111 ;
   {
   extensionSetter_getReferenceKey (ioObject, var_frameworkBuildRef_7111, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 175)) ;
   }
-  GGS_string var_resourceBuildRef_7166 ;
+  GGS_String var_resourceBuildRef_7166 ;
   {
   extensionSetter_getReferenceKey (ioObject, var_resourceBuildRef_7166, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 176)) ;
   }
   GGS__5B_StringString_5D_ var_dependentTargets_7206 = GGS__5B_StringString_5D_::init (HERE) ;
-  UpEnumerator__5B_string_5D_ enumerator_7244 (constinArgument_inDependentTargetRefList) ;
+  UpEnumerator__5B_String_5D_ enumerator_7244 (constinArgument_inDependentTargetRefList) ;
   while (enumerator_7244.hasCurrentObject ()) {
-    GGS_string var_dependencyBuildRef_7310 ;
+    GGS_String var_dependencyBuildRef_7310 ;
     {
     extensionSetter_getReferenceKey (ioObject, var_dependencyBuildRef_7310, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 179)) ;
     }
     var_dependentTargets_7206.plusPlusAssignOperation (GGS_StringString::init_21__21_ (var_dependencyBuildRef_7310, enumerator_7244.current (HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 180)) ;
     enumerator_7244.gotoNextObject () ;
   }
-  GGS__5B_string_5D_ var_resourceFileBuildRefs_7406 = constinArgument_inResourceFileBuildRefs ;
+  GGS__5B_String_5D_ var_resourceFileBuildRefs_7406 = constinArgument_inResourceFileBuildRefs ;
   UpEnumerator__5B_StringString_5D_ enumerator_7469 (constinArgument_inProductCopyList) ;
   while (enumerator_7469.hasCurrentObject ()) {
-    GGS_string var_buildRef_7588 ;
+    GGS_String var_buildRef_7583 ;
     {
-    extensionSetter_addBuildFile (ioObject, enumerator_7469.current (HERE).readProperty_mValue_30_ (), enumerator_7469.current (HERE).readProperty_mValue_31_ (), var_buildRef_7588, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 184)) ;
+    extensionSetter_addBuildFile (ioObject, enumerator_7469.current (HERE).readProperty_left (), enumerator_7469.current (HERE).readProperty_right (), var_buildRef_7583, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 184)) ;
     }
-    var_resourceFileBuildRefs_7406.plusPlusAssignOperation (var_buildRef_7588  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 185)) ;
+    var_resourceFileBuildRefs_7406.plusPlusAssignOperation (var_buildRef_7583  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 185)) ;
     enumerator_7469.gotoNextObject () ;
   }
   ioObject.mProperty_mAppTargetList.plusPlusAssignOperation (GGS_XCodeAppTarget::init_21__21__21__21__21__21__21__21__21__21__21__21__21__21_ (var_targetRef_6942, constinArgument_inTargetName, outArgument_outProductFileRef, constinArgument_inProductFileName, constinArgument_inSourceList, var_buildPhaseRef_6891, var_buildConfigurationListRef_6989, constinArgument_inBuildConfigurationSettingList, var_buildConfigurationRef_7052, constinArgument_inFrameworksFileRefList, var_frameworkBuildRef_7111, var_dependentTargets_7206, var_resourceBuildRef_7166, var_resourceFileBuildRefs_7406, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 187)) ;
@@ -697,17 +697,17 @@ void extensionSetter_addAppTarget (GGS_XcodeProjectDescriptor & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addGroup (GGS_XcodeProjectDescriptor & ioObject,
-                               const GGS_string constinArgument_inGroupName,
-                               const GGS_string constinArgument_inGroupPath,
-                               const GGS__5B_string_5D_ constinArgument_inChildrenRefs,
-                               GGS_string & outArgument_outGroupRef,
+                               const GGS_String constinArgument_inGroupName,
+                               const GGS_String constinArgument_inGroupPath,
+                               const GGS__5B_String_5D_ constinArgument_inChildrenRefs,
+                               GGS_String & outArgument_outGroupRef,
                                Compiler * inCompiler
                                COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outGroupRef.drop () ; // Release 'out' argument
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
     const GGS_XcodeProjectDescriptor temp_1 = ioObject ;
-    test_0 = GGS_Bool (ComparisonKind::equal, temp_1.readProperty_mDefaultConfigurationRef ().objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
+    test_0 = GGS_Bool (ComparisonKind::equal, temp_1.readProperty_mDefaultConfigurationRef ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
       {
       extensionSetter_getReferenceKey (ioObject, ioObject.mProperty_mDefaultConfigurationRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 213)) ;
@@ -717,7 +717,7 @@ void extensionSetter_addGroup (GGS_XcodeProjectDescriptor & ioObject,
   GalgasBool test_2 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_2) {
     const GGS_XcodeProjectDescriptor temp_3 = ioObject ;
-    test_2 = GGS_Bool (ComparisonKind::equal, temp_3.readProperty_mProjectBuildConfigurationRef ().objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
+    test_2 = GGS_Bool (ComparisonKind::equal, temp_3.readProperty_mProjectBuildConfigurationRef ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
     if (GalgasBool::boolTrue == test_2) {
       {
       extensionSetter_getReferenceKey (ioObject, ioObject.mProperty_mProjectBuildConfigurationRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 216)) ;
@@ -727,7 +727,7 @@ void extensionSetter_addGroup (GGS_XcodeProjectDescriptor & ioObject,
   GalgasBool test_4 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_4) {
     const GGS_XcodeProjectDescriptor temp_5 = ioObject ;
-    test_4 = GGS_Bool (ComparisonKind::equal, temp_5.readProperty_mMainGroupReference ().objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
+    test_4 = GGS_Bool (ComparisonKind::equal, temp_5.readProperty_mMainGroupReference ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
     if (GalgasBool::boolTrue == test_4) {
       {
       extensionSetter_getReferenceKey (ioObject, ioObject.mProperty_mMainGroupReference, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 219)) ;
@@ -746,22 +746,22 @@ void extensionSetter_addGroup (GGS_XcodeProjectDescriptor & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addGroupWithFiles (GGS_XcodeProjectDescriptor & ioObject,
-                                        const GGS_string constinArgument_inGroupName,
-                                        const GGS_string constinArgument_inGroupPath,
+                                        const GGS_String constinArgument_inGroupName,
+                                        const GGS_String constinArgument_inGroupPath,
                                         const GGS_StringSet constinArgument_inFileNames,
-                                        GGS__5B_string_5D_ & ioArgument_ioCFileBuildRefs,
-                                        GGS__5B_string_5D_ & ioArgument_ioCppFileBuildRefs,
-                                        GGS__5B_string_5D_ & ioArgument_ioSwiftFileBuildRefs,
-                                        GGS__5B_string_5D_ & ioArgument_ioFrameWorkFileBuildRefs,
-                                        GGS__5B_string_5D_ & ioArgument_ioResourceFileBuildRefs,
-                                        GGS_string & outArgument_outGroupRef,
+                                        GGS__5B_String_5D_ & ioArgument_ioCFileBuildRefs,
+                                        GGS__5B_String_5D_ & ioArgument_ioCppFileBuildRefs,
+                                        GGS__5B_String_5D_ & ioArgument_ioSwiftFileBuildRefs,
+                                        GGS__5B_String_5D_ & ioArgument_ioFrameWorkFileBuildRefs,
+                                        GGS__5B_String_5D_ & ioArgument_ioResourceFileBuildRefs,
+                                        GGS_String & outArgument_outGroupRef,
                                         Compiler * inCompiler
                                         COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outGroupRef.drop () ; // Release 'out' argument
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
     const GGS_XcodeProjectDescriptor temp_1 = ioObject ;
-    test_0 = GGS_Bool (ComparisonKind::equal, temp_1.readProperty_mDefaultConfigurationRef ().objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
+    test_0 = GGS_Bool (ComparisonKind::equal, temp_1.readProperty_mDefaultConfigurationRef ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
       {
       extensionSetter_getReferenceKey (ioObject, ioObject.mProperty_mDefaultConfigurationRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 238)) ;
@@ -771,7 +771,7 @@ void extensionSetter_addGroupWithFiles (GGS_XcodeProjectDescriptor & ioObject,
   GalgasBool test_2 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_2) {
     const GGS_XcodeProjectDescriptor temp_3 = ioObject ;
-    test_2 = GGS_Bool (ComparisonKind::equal, temp_3.readProperty_mProjectBuildConfigurationRef ().objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
+    test_2 = GGS_Bool (ComparisonKind::equal, temp_3.readProperty_mProjectBuildConfigurationRef ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
     if (GalgasBool::boolTrue == test_2) {
       {
       extensionSetter_getReferenceKey (ioObject, ioObject.mProperty_mProjectBuildConfigurationRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 241)) ;
@@ -781,7 +781,7 @@ void extensionSetter_addGroupWithFiles (GGS_XcodeProjectDescriptor & ioObject,
   GalgasBool test_4 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_4) {
     const GGS_XcodeProjectDescriptor temp_5 = ioObject ;
-    test_4 = GGS_Bool (ComparisonKind::equal, temp_5.readProperty_mMainGroupReference ().objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
+    test_4 = GGS_Bool (ComparisonKind::equal, temp_5.readProperty_mMainGroupReference ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
     if (GalgasBool::boolTrue == test_4) {
       {
       extensionSetter_getReferenceKey (ioObject, ioObject.mProperty_mMainGroupReference, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 244)) ;
@@ -791,154 +791,154 @@ void extensionSetter_addGroupWithFiles (GGS_XcodeProjectDescriptor & ioObject,
   {
   extensionSetter_getReferenceKey (ioObject, outArgument_outGroupRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 246)) ;
   }
-  GGS__5B_string_5D_ var_childrenRefs_9777 = GGS__5B_string_5D_::init (HERE) ;
-  UpEnumerator_StringSet enumerator_9809 (constinArgument_inFileNames) ;
-  while (enumerator_9809.hasCurrentObject ()) {
+  GGS__5B_String_5D_ var_childrenRefs_9772 = GGS__5B_String_5D_::init (HERE) ;
+  UpEnumerator_StringSet enumerator_9804 (constinArgument_inFileNames) ;
+  while (enumerator_9804.hasCurrentObject ()) {
     GalgasBool test_6 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_6) {
-      test_6 = GGS_Bool (ComparisonKind::equal, enumerator_9809.current (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 250)).objectCompare (GGS_string ("c"))).boolEnum () ;
+      test_6 = GGS_Bool (ComparisonKind::equal, enumerator_9804.current (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 250)).objectCompare (GGS_String ("c"))).boolEnum () ;
       if (GalgasBool::boolTrue == test_6) {
-        GGS_string var_cFileRef_9921 ;
+        GGS_String var_cFileRef_9916 ;
         {
-        extensionSetter_addCFile (ioObject, enumerator_9809.current (HERE), var_cFileRef_9921, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 251)) ;
+        extensionSetter_addCFile (ioObject, enumerator_9804.current (HERE), var_cFileRef_9916, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 251)) ;
         }
-        var_childrenRefs_9777.plusPlusAssignOperation (var_cFileRef_9921  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 252)) ;
-        GGS_string var_buildRef_10047 ;
+        var_childrenRefs_9772.plusPlusAssignOperation (var_cFileRef_9916  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 252)) ;
+        GGS_String var_buildRef_10042 ;
         {
-        extensionSetter_addBuildFile (ioObject, var_cFileRef_9921, enumerator_9809.current (HERE), var_buildRef_10047, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 253)) ;
+        extensionSetter_addBuildFile (ioObject, var_cFileRef_9916, enumerator_9804.current (HERE), var_buildRef_10042, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 253)) ;
         }
-        ioArgument_ioCFileBuildRefs.plusPlusAssignOperation (var_buildRef_10047  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 254)) ;
+        ioArgument_ioCFileBuildRefs.plusPlusAssignOperation (var_buildRef_10042  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 254)) ;
       }
     }
     if (GalgasBool::boolFalse == test_6) {
       GalgasBool test_7 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_7) {
-        test_7 = GGS_Bool (ComparisonKind::equal, enumerator_9809.current (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 255)).objectCompare (GGS_string ("cpp"))).boolEnum () ;
+        test_7 = GGS_Bool (ComparisonKind::equal, enumerator_9804.current (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 255)).objectCompare (GGS_String ("cpp"))).boolEnum () ;
         if (GalgasBool::boolTrue == test_7) {
-          GGS_string var_cppFileRef_10197 ;
+          GGS_String var_cppFileRef_10192 ;
           {
-          extensionSetter_addCppFile (ioObject, enumerator_9809.current (HERE), var_cppFileRef_10197, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 256)) ;
+          extensionSetter_addCppFile (ioObject, enumerator_9804.current (HERE), var_cppFileRef_10192, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 256)) ;
           }
-          var_childrenRefs_9777.plusPlusAssignOperation (var_cppFileRef_10197  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 257)) ;
-          GGS_string var_buildRef_10329 ;
+          var_childrenRefs_9772.plusPlusAssignOperation (var_cppFileRef_10192  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 257)) ;
+          GGS_String var_buildRef_10324 ;
           {
-          extensionSetter_addBuildFile (ioObject, var_cppFileRef_10197, enumerator_9809.current (HERE), var_buildRef_10329, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 258)) ;
+          extensionSetter_addBuildFile (ioObject, var_cppFileRef_10192, enumerator_9804.current (HERE), var_buildRef_10324, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 258)) ;
           }
-          ioArgument_ioCppFileBuildRefs.plusPlusAssignOperation (var_buildRef_10329  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 259)) ;
+          ioArgument_ioCppFileBuildRefs.plusPlusAssignOperation (var_buildRef_10324  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 259)) ;
         }
       }
       if (GalgasBool::boolFalse == test_7) {
         GalgasBool test_8 = GalgasBool::boolTrue ;
         if (GalgasBool::boolTrue == test_8) {
-          test_8 = GGS_Bool (ComparisonKind::equal, enumerator_9809.current (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 260)).objectCompare (GGS_string ("h"))).boolEnum () ;
+          test_8 = GGS_Bool (ComparisonKind::equal, enumerator_9804.current (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 260)).objectCompare (GGS_String ("h"))).boolEnum () ;
           if (GalgasBool::boolTrue == test_8) {
-            GGS_string var_headerFileRef_10482 ;
+            GGS_String var_headerFileRef_10477 ;
             {
-            extensionSetter_addHeaderFile (ioObject, enumerator_9809.current (HERE), var_headerFileRef_10482, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 261)) ;
+            extensionSetter_addHeaderFile (ioObject, enumerator_9804.current (HERE), var_headerFileRef_10477, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 261)) ;
             }
-            var_childrenRefs_9777.plusPlusAssignOperation (var_headerFileRef_10482  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 262)) ;
+            var_childrenRefs_9772.plusPlusAssignOperation (var_headerFileRef_10477  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 262)) ;
           }
         }
         if (GalgasBool::boolFalse == test_8) {
           GalgasBool test_9 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_9) {
-            test_9 = GGS_Bool (ComparisonKind::equal, enumerator_9809.current (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 263)).objectCompare (GGS_string ("framework"))).boolEnum () ;
+            test_9 = GGS_Bool (ComparisonKind::equal, enumerator_9804.current (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 263)).objectCompare (GGS_String ("framework"))).boolEnum () ;
             if (GalgasBool::boolTrue == test_9) {
-              GGS_string var_framework_5F_FileRef_10650 ;
+              GGS_String var_framework_5F_FileRef_10645 ;
               {
-              extensionSetter_addFrameworkFile (ioObject, enumerator_9809.current (HERE), var_framework_5F_FileRef_10650, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 264)) ;
+              extensionSetter_addFrameworkFile (ioObject, enumerator_9804.current (HERE), var_framework_5F_FileRef_10645, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 264)) ;
               }
-              GGS_string var_buildRef_10762 ;
+              GGS_String var_buildRef_10757 ;
               {
-              extensionSetter_addBuildFile (ioObject, var_framework_5F_FileRef_10650, enumerator_9809.current (HERE), var_buildRef_10762, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 265)) ;
+              extensionSetter_addBuildFile (ioObject, var_framework_5F_FileRef_10645, enumerator_9804.current (HERE), var_buildRef_10757, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 265)) ;
               }
-              var_childrenRefs_9777.plusPlusAssignOperation (var_framework_5F_FileRef_10650  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 266)) ;
-              ioArgument_ioFrameWorkFileBuildRefs.plusPlusAssignOperation (var_buildRef_10762  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 267)) ;
+              var_childrenRefs_9772.plusPlusAssignOperation (var_framework_5F_FileRef_10645  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 266)) ;
+              ioArgument_ioFrameWorkFileBuildRefs.plusPlusAssignOperation (var_buildRef_10757  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 267)) ;
             }
           }
           if (GalgasBool::boolFalse == test_9) {
             GalgasBool test_10 = GalgasBool::boolTrue ;
             if (GalgasBool::boolTrue == test_10) {
-              test_10 = GGS_Bool (ComparisonKind::equal, enumerator_9809.current (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 268)).objectCompare (GGS_string ("plist"))).boolEnum () ;
+              test_10 = GGS_Bool (ComparisonKind::equal, enumerator_9804.current (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 268)).objectCompare (GGS_String ("plist"))).boolEnum () ;
               if (GalgasBool::boolTrue == test_10) {
-                GGS_string var_resource_5F_FileRef_10969 ;
+                GGS_String var_resource_5F_FileRef_10964 ;
                 {
-                extensionSetter_addInfoPlistFile (ioObject, enumerator_9809.current (HERE), var_resource_5F_FileRef_10969, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 269)) ;
+                extensionSetter_addInfoPlistFile (ioObject, enumerator_9804.current (HERE), var_resource_5F_FileRef_10964, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 269)) ;
                 }
-                var_childrenRefs_9777.plusPlusAssignOperation (var_resource_5F_FileRef_10969  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 270)) ;
+                var_childrenRefs_9772.plusPlusAssignOperation (var_resource_5F_FileRef_10964  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 270)) ;
               }
             }
             if (GalgasBool::boolFalse == test_10) {
               GalgasBool test_11 = GalgasBool::boolTrue ;
               if (GalgasBool::boolTrue == test_11) {
-                test_11 = GGS_Bool (ComparisonKind::equal, enumerator_9809.current (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 271)).objectCompare (GGS_string ("xib"))).boolEnum () ;
+                test_11 = GGS_Bool (ComparisonKind::equal, enumerator_9804.current (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 271)).objectCompare (GGS_String ("xib"))).boolEnum () ;
                 if (GalgasBool::boolTrue == test_11) {
-                  GGS_string var_resource_5F_FileRef_11131 ;
+                  GGS_String var_resource_5F_FileRef_11126 ;
                   {
-                  extensionSetter_addXIBFile (ioObject, enumerator_9809.current (HERE), var_resource_5F_FileRef_11131, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 272)) ;
+                  extensionSetter_addXIBFile (ioObject, enumerator_9804.current (HERE), var_resource_5F_FileRef_11126, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 272)) ;
                   }
-                  var_childrenRefs_9777.plusPlusAssignOperation (var_resource_5F_FileRef_11131  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 273)) ;
-                  GGS_string var_buildRef_11281 ;
+                  var_childrenRefs_9772.plusPlusAssignOperation (var_resource_5F_FileRef_11126  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 273)) ;
+                  GGS_String var_buildRef_11276 ;
                   {
-                  extensionSetter_addBuildFile (ioObject, var_resource_5F_FileRef_11131, enumerator_9809.current (HERE), var_buildRef_11281, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 274)) ;
+                  extensionSetter_addBuildFile (ioObject, var_resource_5F_FileRef_11126, enumerator_9804.current (HERE), var_buildRef_11276, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 274)) ;
                   }
-                  ioArgument_ioResourceFileBuildRefs.plusPlusAssignOperation (var_buildRef_11281  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 275)) ;
+                  ioArgument_ioResourceFileBuildRefs.plusPlusAssignOperation (var_buildRef_11276  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 275)) ;
                 }
               }
               if (GalgasBool::boolFalse == test_11) {
                 GalgasBool test_12 = GalgasBool::boolTrue ;
                 if (GalgasBool::boolTrue == test_12) {
-                  test_12 = GGS_Bool (ComparisonKind::equal, enumerator_9809.current (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 276)).objectCompare (GGS_string ("tiff"))).boolEnum () ;
+                  test_12 = GGS_Bool (ComparisonKind::equal, enumerator_9804.current (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 276)).objectCompare (GGS_String ("tiff"))).boolEnum () ;
                   if (GalgasBool::boolTrue == test_12) {
-                    GGS_string var_resource_5F_FileRef_11441 ;
+                    GGS_String var_resource_5F_FileRef_11436 ;
                     {
-                    extensionSetter_addTIFF_5F_file (ioObject, enumerator_9809.current (HERE), var_resource_5F_FileRef_11441, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 277)) ;
+                    extensionSetter_addTIFF_5F_file (ioObject, enumerator_9804.current (HERE), var_resource_5F_FileRef_11436, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 277)) ;
                     }
-                    var_childrenRefs_9777.plusPlusAssignOperation (var_resource_5F_FileRef_11441  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 278)) ;
-                    GGS_string var_buildRef_11591 ;
+                    var_childrenRefs_9772.plusPlusAssignOperation (var_resource_5F_FileRef_11436  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 278)) ;
+                    GGS_String var_buildRef_11586 ;
                     {
-                    extensionSetter_addBuildFile (ioObject, var_resource_5F_FileRef_11441, enumerator_9809.current (HERE), var_buildRef_11591, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 279)) ;
+                    extensionSetter_addBuildFile (ioObject, var_resource_5F_FileRef_11436, enumerator_9804.current (HERE), var_buildRef_11586, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 279)) ;
                     }
-                    ioArgument_ioResourceFileBuildRefs.plusPlusAssignOperation (var_buildRef_11591  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 280)) ;
+                    ioArgument_ioResourceFileBuildRefs.plusPlusAssignOperation (var_buildRef_11586  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 280)) ;
                   }
                 }
                 if (GalgasBool::boolFalse == test_12) {
                   GalgasBool test_13 = GalgasBool::boolTrue ;
                   if (GalgasBool::boolTrue == test_13) {
-                    test_13 = GGS_Bool (ComparisonKind::equal, enumerator_9809.current (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 281)).objectCompare (GGS_string ("icns"))).boolEnum () ;
+                    test_13 = GGS_Bool (ComparisonKind::equal, enumerator_9804.current (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 281)).objectCompare (GGS_String ("icns"))).boolEnum () ;
                     if (GalgasBool::boolTrue == test_13) {
-                      GGS_string var_resource_5F_FileRef_11751 ;
+                      GGS_String var_resource_5F_FileRef_11746 ;
                       {
-                      extensionSetter_addICNS_5F_file (ioObject, enumerator_9809.current (HERE), var_resource_5F_FileRef_11751, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 282)) ;
+                      extensionSetter_addICNS_5F_file (ioObject, enumerator_9804.current (HERE), var_resource_5F_FileRef_11746, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 282)) ;
                       }
-                      var_childrenRefs_9777.plusPlusAssignOperation (var_resource_5F_FileRef_11751  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 283)) ;
-                      GGS_string var_buildRef_11901 ;
+                      var_childrenRefs_9772.plusPlusAssignOperation (var_resource_5F_FileRef_11746  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 283)) ;
+                      GGS_String var_buildRef_11896 ;
                       {
-                      extensionSetter_addBuildFile (ioObject, var_resource_5F_FileRef_11751, enumerator_9809.current (HERE), var_buildRef_11901, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 284)) ;
+                      extensionSetter_addBuildFile (ioObject, var_resource_5F_FileRef_11746, enumerator_9804.current (HERE), var_buildRef_11896, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 284)) ;
                       }
-                      ioArgument_ioResourceFileBuildRefs.plusPlusAssignOperation (var_buildRef_11901  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 285)) ;
+                      ioArgument_ioResourceFileBuildRefs.plusPlusAssignOperation (var_buildRef_11896  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 285)) ;
                     }
                   }
                   if (GalgasBool::boolFalse == test_13) {
                     GalgasBool test_14 = GalgasBool::boolTrue ;
                     if (GalgasBool::boolTrue == test_14) {
-                      test_14 = GGS_Bool (ComparisonKind::equal, enumerator_9809.current (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 286)).objectCompare (GGS_string ("swift"))).boolEnum () ;
+                      test_14 = GGS_Bool (ComparisonKind::equal, enumerator_9804.current (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 286)).objectCompare (GGS_String ("swift"))).boolEnum () ;
                       if (GalgasBool::boolTrue == test_14) {
-                        GGS_string var_swiftFileRef_12062 ;
+                        GGS_String var_swiftFileRef_12057 ;
                         {
-                        extensionSetter_addSwiftFile (ioObject, enumerator_9809.current (HERE), var_swiftFileRef_12062, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 287)) ;
+                        extensionSetter_addSwiftFile (ioObject, enumerator_9804.current (HERE), var_swiftFileRef_12057, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 287)) ;
                         }
-                        GGS_string var_buildRef_12164 ;
+                        GGS_String var_buildRef_12159 ;
                         {
-                        extensionSetter_addBuildFile (ioObject, var_swiftFileRef_12062, enumerator_9809.current (HERE), var_buildRef_12164, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 288)) ;
+                        extensionSetter_addBuildFile (ioObject, var_swiftFileRef_12057, enumerator_9804.current (HERE), var_buildRef_12159, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 288)) ;
                         }
-                        var_childrenRefs_9777.plusPlusAssignOperation (var_swiftFileRef_12062  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 289)) ;
-                        ioArgument_ioSwiftFileBuildRefs.plusPlusAssignOperation (var_buildRef_12164  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 290)) ;
+                        var_childrenRefs_9772.plusPlusAssignOperation (var_swiftFileRef_12057  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 289)) ;
+                        ioArgument_ioSwiftFileBuildRefs.plusPlusAssignOperation (var_buildRef_12159  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 290)) ;
                       }
                     }
                     if (GalgasBool::boolFalse == test_14) {
                       GenericArray <FixItDescription> fixItArray15 ;
-                      inCompiler->emitSemanticError (GGS_Location::class_func_nowhere (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 292)), GGS_string ("unhandled extension for file '").add_operation (enumerator_9809.current (HERE), inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 292)).add_operation (GGS_string ("'"), inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 292)), fixItArray15  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 292)) ;
+                      inCompiler->emitSemanticError (GGS_Location::class_func_nowhere (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 292)), GGS_String ("unhandled extension for file '").add_operation (enumerator_9804.current (HERE), inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 292)).add_operation (GGS_String ("'"), inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 292)), fixItArray15  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 292)) ;
                     }
                   }
                 }
@@ -948,9 +948,9 @@ void extensionSetter_addGroupWithFiles (GGS_XcodeProjectDescriptor & ioObject,
         }
       }
     }
-    enumerator_9809.gotoNextObject () ;
+    enumerator_9804.gotoNextObject () ;
   }
-  ioObject.mProperty_mGroupList.plusPlusAssignOperation (GGS_XCodeGroup::init_21__21__21__21_ (outArgument_outGroupRef, constinArgument_inGroupName, constinArgument_inGroupPath, var_childrenRefs_9777, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 295)) ;
+  ioObject.mProperty_mGroupList.plusPlusAssignOperation (GGS_XCodeGroup::init_21__21__21__21_ (outArgument_outGroupRef, constinArgument_inGroupName, constinArgument_inGroupPath, var_childrenRefs_9772, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 295)) ;
 }
 
 
@@ -959,7 +959,7 @@ void extensionSetter_addGroupWithFiles (GGS_XcodeProjectDescriptor & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_placeGroupAsMainGroup (GGS_XcodeProjectDescriptor & ioObject,
-                                            const GGS_string constinArgument_inGroupRef,
+                                            const GGS_String constinArgument_inGroupRef,
                                             Compiler * /* inCompiler */
                                             COMMA_UNUSED_LOCATION_ARGS) {
   ioObject.mProperty_mMainGroupChildrenRefs.plusPlusAssignOperation (constinArgument_inGroupRef  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 302)) ;
@@ -971,7 +971,7 @@ void extensionSetter_placeGroupAsMainGroup (GGS_XcodeProjectDescriptor & ioObjec
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addSettingsToDefaultConfiguration (GGS_XcodeProjectDescriptor & ioObject,
-                                                        const GGS__5B_string_5D_ constinArgument_inSettingList,
+                                                        const GGS__5B_String_5D_ constinArgument_inSettingList,
                                                         Compiler * inCompiler
                                                         COMMA_UNUSED_LOCATION_ARGS) {
   ioObject.mProperty_mDefaultConfigurationSettingList.plusAssignOperation(constinArgument_inSettingList, inCompiler  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 309)) ;
@@ -983,14 +983,14 @@ void extensionSetter_addSettingsToDefaultConfiguration (GGS_XcodeProjectDescript
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_getReferenceKey (GGS_XcodeProjectDescriptor & ioObject,
-                                      GGS_string & outArgument_outRef,
+                                      GGS_String & outArgument_outRef,
                                       Compiler * inCompiler
                                       COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outRef.drop () ; // Release 'out' argument
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
     const GGS_XcodeProjectDescriptor temp_1 = ioObject ;
-    test_0 = GGS_Bool (ComparisonKind::equal, temp_1.readProperty_mProjectObjectReference ().objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
+    test_0 = GGS_Bool (ComparisonKind::equal, temp_1.readProperty_mProjectObjectReference ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
       const GGS_XcodeProjectDescriptor temp_2 = ioObject ;
       ioObject.mProperty_mProjectObjectReference = temp_2.readProperty_mSequenceNumber ().getter_string (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 369)).getter_md_35_ (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 369)).getter_rightSubString (GGS_u_33__32_ (uint32_t (24U)) COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 369)) ;
@@ -1008,8 +1008,8 @@ void extensionSetter_getReferenceKey (GGS_XcodeProjectDescriptor & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_generateAtPath (const GGS_XcodeProjectDescriptor inObject,
-                                     const GGS_string constinArgument_inPath,
-                                     const GGS_string constinArgument_inCacheFilePath,
+                                     const GGS_String constinArgument_inPath,
+                                     const GGS_String constinArgument_inCacheFilePath,
                                      Compiler * inCompiler
                                      COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_XcodeProjectDescriptor temp_0 = inObject ;
@@ -1033,23 +1033,23 @@ void extensionMethod_generateAtPath (const GGS_XcodeProjectDescriptor inObject,
   const GGS_XcodeProjectDescriptor temp_18 = inObject ;
   const GGS_XcodeProjectDescriptor temp_19 = inObject ;
   const GGS_XcodeProjectDescriptor temp_20 = inObject ;
-  GGS_string var_contents_16859 = function_xcodeproj (temp_0.readProperty_mProjectObjectReference (), temp_1.readProperty_mMainGroupReference (), temp_2.readProperty_mGroupList (), temp_3.readProperty_mMainGroupChildrenRefs (), temp_4.readProperty_mToolTargetList (), temp_5.readProperty_mAppTargetList (), temp_6.readProperty_mCFileList (), temp_7.readProperty_mCppFileList (), temp_8.readProperty_m_5F_Swift_5F_FileList (), temp_9.readProperty_mFrameworkFileList (), temp_10.readProperty_mHeaderFileList (), temp_11.readProperty_mInfoPlistFileList (), temp_12.readProperty_mTIFF_5F_fileList (), temp_13.readProperty_mICNS_5F_fileList (), temp_14.readProperty_mXIB_5F_fileList (), temp_15.readProperty_mBuildFileList (), temp_16.readProperty_mDefaultConfigurationRef (), temp_17.readProperty_mDefaultConfigurationSettingList (), temp_18.readProperty_mProjectBuildConfigurationRef (), temp_19.readProperty_mApplicationBundleName (), temp_20.readProperty_mProjectName (), inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 413)) ;
-  GGS_string var_projectCoreFile_17539 = constinArgument_inPath.add_operation (GGS_string ("/project.pbxproj"), inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 438)) ;
+  GGS_String var_contents_16753 = function_xcodeproj (temp_0.readProperty_mProjectObjectReference (), temp_1.readProperty_mMainGroupReference (), temp_2.readProperty_mGroupList (), temp_3.readProperty_mMainGroupChildrenRefs (), temp_4.readProperty_mToolTargetList (), temp_5.readProperty_mAppTargetList (), temp_6.readProperty_mCFileList (), temp_7.readProperty_mCppFileList (), temp_8.readProperty_m_5F_Swift_5F_FileList (), temp_9.readProperty_mFrameworkFileList (), temp_10.readProperty_mHeaderFileList (), temp_11.readProperty_mInfoPlistFileList (), temp_12.readProperty_mTIFF_5F_fileList (), temp_13.readProperty_mICNS_5F_fileList (), temp_14.readProperty_mXIB_5F_fileList (), temp_15.readProperty_mBuildFileList (), temp_16.readProperty_mDefaultConfigurationRef (), temp_17.readProperty_mDefaultConfigurationSettingList (), temp_18.readProperty_mProjectBuildConfigurationRef (), temp_19.readProperty_mApplicationBundleName (), temp_20.readProperty_mProjectName (), inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 411)) ;
+  GGS_String var_projectCoreFile_17433 = constinArgument_inPath.add_operation (GGS_String ("/project.pbxproj"), inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 436)) ;
   GalgasBool test_21 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_21) {
-    GGS_Bool test_22 = var_projectCoreFile_17539.getter_fileExists (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 439)).operator_not (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 439)) ;
+    GGS_Bool test_22 = var_projectCoreFile_17433.getter_fileExists (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 437)).operator_not (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 437)) ;
     if (GalgasBool::boolTrue != test_22.boolEnum ()) {
-      test_22 = constinArgument_inCacheFilePath.getter_fileExists (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 439)).operator_not (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 439)) ;
+      test_22 = constinArgument_inCacheFilePath.getter_fileExists (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 437)).operator_not (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 437)) ;
     }
     GGS_Bool test_23 = test_22 ;
     if (GalgasBool::boolTrue != test_23.boolEnum ()) {
-      test_23 = GGS_Bool (ComparisonKind::notEqual, GGS_string::class_func_stringWithContentsOfFile (constinArgument_inCacheFilePath, inCompiler  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 439)).objectCompare (var_contents_16859)) ;
+      test_23 = GGS_Bool (ComparisonKind::notEqual, GGS_String::class_func_stringWithContentsOfFile (constinArgument_inCacheFilePath, inCompiler  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 437)).objectCompare (var_contents_16753)) ;
     }
     test_21 = test_23.boolEnum () ;
     if (GalgasBool::boolTrue == test_21) {
-      GGS_Bool joker_17797 ; // Joker input parameter
-      var_contents_16859.method_writeToFileWhenDifferentContents (constinArgument_inCacheFilePath, joker_17797, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 440)) ;
-      var_contents_16859.method_makeDirectoryAndWriteToFile (var_projectCoreFile_17539, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 441)) ;
+      GGS_Bool joker_17691 ; // Joker input parameter
+      var_contents_16753.method_writeToFileWhenDifferentContents (constinArgument_inCacheFilePath, joker_17691, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 438)) ;
+      var_contents_16753.method_makeDirectoryAndWriteToFile (var_projectCoreFile_17433, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 439)) ;
     }
   }
 }
@@ -1066,7 +1066,7 @@ void extensionMethod_checkLexicalRule (const GGS_lexicalRoutineAST inObject,
   {
   const GGS_lexicalRoutineAST temp_0 = inObject ;
   GGS__5B_lexicalRoutineFormalArgumentAST_5D_ temp_1 = GGS__5B_lexicalRoutineFormalArgumentAST_5D_::init (SOURCE_FILE ("lexical-routine.galgas4", 34)) ;
-  GGS__5B_string_5D_ temp_2 = GGS__5B_string_5D_::init (SOURCE_FILE ("lexical-routine.galgas4", 35)) ;
+  GGS__5B_String_5D_ temp_2 = GGS__5B_String_5D_::init (SOURCE_FILE ("lexical-routine.galgas4", 35)) ;
   ioArgument_ioLexiqueAnalysisContext.mProperty_mLexicalRoutineMap.setter_insertKey (temp_0.readProperty_mLexicalRoutineName (), temp_1, temp_2, GGS_Bool (true), inCompiler COMMA_SOURCE_FILE ("lexical-routine.galgas4", 32)) ;
   }
   GGS_lexicalTagMap var_tagMap_1809 = GGS_lexicalTagMap::init (HERE) ;
@@ -1083,13 +1083,13 @@ void extensionMethod_checkLexicalRule (const GGS_lexicalRoutineAST inObject,
 //  Extension Getter @lexicalRoutineAST.generateSwiftCocoaCode
 //--------------------------------------------------------------------------------------------------
 
-GGS_string extensionGetter_generateSwiftCocoaCode (const GGS_lexicalRoutineAST & inObject,
-                                                   const GGS_string & constinArgument_inScannerClassName,
+GGS_String extensionGetter_generateSwiftCocoaCode (const GGS_lexicalRoutineAST & inObject,
+                                                   const GGS_String & constinArgument_inScannerClassName,
                                                    const GGS_lexiqueAnalysisContext & constinArgument_inLexiqueAnalysisContext,
                                                    Compiler * inCompiler
                                                    COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_string result ; // Returned variable
-  result = GGS_string::makeEmptyString () ;
+  GGS_String result ; // Returned variable
+  result = GGS_String::makeEmptyString () ;
   {
   result.setter_incIndentation (GGS_u_33__32_ (uint32_t (4U)), inCompiler COMMA_SOURCE_FILE ("lexical-routine.galgas4", 49)) ;
   }
@@ -1098,7 +1098,7 @@ GGS_string extensionGetter_generateSwiftCocoaCode (const GGS_lexicalRoutineAST &
     const GGS_lexicalRoutineAST temp_1 = inObject ;
     test_0 = extensionGetter_lexicalRuleUsesLoopLocalVar (temp_1, inCompiler COMMA_SOURCE_FILE ("lexical-routine.galgas4", 50)).boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
-      result.plusAssignOperation(GGS_string ("var loop = true\n"), inCompiler  COMMA_SOURCE_FILE ("lexical-routine.galgas4", 51)) ;
+      result.plusAssignOperation(GGS_String ("var loop = true\n"), inCompiler  COMMA_SOURCE_FILE ("lexical-routine.galgas4", 51)) ;
     }
   }
   const GGS_lexicalRoutineAST temp_2 = inObject ;
@@ -1120,13 +1120,13 @@ GGS_string extensionGetter_generateSwiftCocoaCode (const GGS_lexicalRoutineAST &
 //  Extension Getter @lexicalRoutineAST.generateLexicalRuleCode
 //--------------------------------------------------------------------------------------------------
 
-GGS_string extensionGetter_generateLexicalRuleCode (const GGS_lexicalRoutineAST & inObject,
-                                                    const GGS_string & constinArgument_inScannerClassName,
+GGS_String extensionGetter_generateLexicalRuleCode (const GGS_lexicalRoutineAST & inObject,
+                                                    const GGS_String & constinArgument_inScannerClassName,
                                                     const GGS_lexiqueAnalysisContext & constinArgument_inLexiqueAnalysisContext,
                                                     Compiler * inCompiler
                                                     COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_string result ; // Returned variable
-  result = GGS_string::makeEmptyString () ;
+  GGS_String result ; // Returned variable
+  result = GGS_String::makeEmptyString () ;
   {
   result.setter_incIndentation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("lexical-routine.galgas4", 64)) ;
   }
@@ -1135,7 +1135,7 @@ GGS_string extensionGetter_generateLexicalRuleCode (const GGS_lexicalRoutineAST 
     const GGS_lexicalRoutineAST temp_1 = inObject ;
     test_0 = extensionGetter_lexicalRuleUsesLoopLocalVar (temp_1, inCompiler COMMA_SOURCE_FILE ("lexical-routine.galgas4", 65)).boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
-      result.plusAssignOperation(GGS_string ("bool loop = true ;\n"), inCompiler  COMMA_SOURCE_FILE ("lexical-routine.galgas4", 66)) ;
+      result.plusAssignOperation(GGS_String ("bool loop = true ;\n"), inCompiler  COMMA_SOURCE_FILE ("lexical-routine.galgas4", 66)) ;
     }
   }
   const GGS_lexicalRoutineAST temp_2 = inObject ;
@@ -1217,8 +1217,8 @@ GGS_propertyInCollectionAST & GGS_propertyInCollectionAST::operator = (const GGS
 //---Synthetized initializer -----------------------------------------------------------------------
 
 GGS_propertyInCollectionAST GGS_propertyInCollectionAST::init_21_mutability_21_typeName_21_name_21__21_hasSelector_21_initialization (const GGS_propertyMutability & in_mutability,
-                                                                                                                                      const GGS_lstring & in_typeName,
-                                                                                                                                      const GGS_lstring & in_name,
+                                                                                                                                      const GGS_lString & in_typeName,
+                                                                                                                                      const GGS_lString & in_name,
                                                                                                                                       const GGS_AccessControlAST & in_accessControl,
                                                                                                                                       const GGS_Bool & in_hasSelector,
                                                                                                                                       const GGS_propertyInCollectionInitializationAST & in_initialization,
@@ -1243,8 +1243,8 @@ void GGS_propertyInCollectionAST::setInitializedProperties (Compiler * /* inComp
 //--------------------------------------------------------------------------------------------------
 
 GGS_propertyInCollectionAST::GGS_propertyInCollectionAST (const GGS_propertyMutability & inOperand0,
-                                                          const GGS_lstring & inOperand1,
-                                                          const GGS_lstring & inOperand2,
+                                                          const GGS_lString & inOperand1,
+                                                          const GGS_lString & inOperand2,
                                                           const GGS_AccessControlAST & inOperand3,
                                                           const GGS_Bool & inOperand4,
                                                           const GGS_propertyInCollectionInitializationAST & inOperand5) :
@@ -1275,14 +1275,14 @@ void GGS_propertyInCollectionAST::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_propertyInCollectionAST::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_propertyInCollectionAST::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@propertyInCollectionAST" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1309,7 +1309,7 @@ GGS_syntaxRuleAST & GGS_syntaxRuleAST::operator = (const GGS_syntaxRuleAST & inS
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_syntaxRuleAST GGS_syntaxRuleAST::init_21__21_ (const GGS_lstring & in_mNonterminalName,
+GGS_syntaxRuleAST GGS_syntaxRuleAST::init_21__21_ (const GGS_lString & in_mNonterminalName,
                                                    const GGS__5B_syntaxRuleLabelAST_5D_ & in_mLabelList,
                                                    Compiler * inCompiler
                                                    COMMA_UNUSED_LOCATION_ARGS) {
@@ -1327,7 +1327,7 @@ void GGS_syntaxRuleAST::setInitializedProperties (Compiler * /* inCompiler */) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_syntaxRuleAST::GGS_syntaxRuleAST (const GGS_lstring & inOperand0,
+GGS_syntaxRuleAST::GGS_syntaxRuleAST (const GGS_lString & inOperand0,
                                       const GGS__5B_syntaxRuleLabelAST_5D_ & inOperand1) :
 mProperty_mNonterminalName (inOperand0),
 mProperty_mLabelList (inOperand1) {
@@ -1348,25 +1348,25 @@ void GGS_syntaxRuleAST::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_syntaxRuleAST::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_syntaxRuleAST::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@syntaxRuleAST" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 //  Abstract extension func @"lexicalSendDefaultActionAST.generateDefaultSendCode
 //--------------------------------------------------------------------------------------------------
 
-GGS_string callExtensionGetter_generateDefaultSendCode (const cPtr_lexicalSendDefaultActionAST * inObject,
-                                                        const GGS_string in_inScannerClassName,
+GGS_String callExtensionGetter_generateDefaultSendCode (const cPtr_lexicalSendDefaultActionAST * inObject,
+                                                        const GGS_String in_inScannerClassName,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) {
-  GGS_string result ;
+  GGS_String result ;
   if (nullptr != inObject) {
     result = inObject->getter_generateDefaultSendCode (in_inScannerClassName, inCompiler COMMA_THERE) ;
   }
@@ -1483,14 +1483,14 @@ void GGS_templateStringForInstructionEnumeratedObjectAST::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_templateStringForInstructionEnumeratedObjectAST::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_templateStringForInstructionEnumeratedObjectAST::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@templateStringForInstructionEnumeratedObjectAST" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1563,14 +1563,14 @@ void GGS_routineMap::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_routineMap::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_routineMap::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@routineMap" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1634,14 +1634,14 @@ void GGS_currentVarManager::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_currentVarManager::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_currentVarManager::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@currentVarManager" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1658,12 +1658,12 @@ void extensionMethod_checkSelfObjectIsFullyInitialized (const GGS_currentVarMana
   bool bool_1 = var_fullyInitialized_18880.isValidAndTrue () ;
   if (enumerator_18924.hasCurrentObject () && bool_1) {
     while (enumerator_18924.hasCurrentObject () && bool_1) {
-      GGS__5B_string_5D_ var_keyComponents_18971 = enumerator_18924.current (HERE).readProperty_lkey ().readProperty_string ().getter_componentsSeparatedByString (GGS_string (".") COMMA_SOURCE_FILE ("variable-manager.galgas4", 434)) ;
+      GGS__5B_String_5D_ var_keyComponents_18971 = enumerator_18924.current (HERE).readProperty_lkey ().readProperty_string ().getter_componentsSeparatedByString (GGS_String (".") COMMA_SOURCE_FILE ("variable-manager.galgas4", 434)) ;
       GalgasBool test_2 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_2) {
         GGS_Bool test_3 = GGS_Bool (ComparisonKind::equal, var_keyComponents_18971.getter_count (SOURCE_FILE ("variable-manager.galgas4", 435)).objectCompare (GGS_u_33__32_ (uint32_t (2U)))) ;
         if (GalgasBool::boolTrue == test_3.boolEnum ()) {
-          test_3 = GGS_Bool (ComparisonKind::equal, var_keyComponents_18971.getter_first (inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 435)).objectCompare (GGS_string ("self"))) ;
+          test_3 = GGS_Bool (ComparisonKind::equal, var_keyComponents_18971.getter_first (inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 435)).objectCompare (GGS_String ("self"))) ;
         }
         test_2 = test_3.boolEnum () ;
         if (GalgasBool::boolTrue == test_2) {
@@ -1681,7 +1681,7 @@ void extensionMethod_checkSelfObjectIsFullyInitialized (const GGS_currentVarMana
     test_4 = var_fullyInitialized_18880.operator_not (SOURCE_FILE ("variable-manager.galgas4", 439)).boolEnum () ;
     if (GalgasBool::boolTrue == test_4) {
       GenericArray <FixItDescription> fixItArray5 ;
-      inCompiler->emitSemanticError (constinArgument_inErrorLocation, GGS_string ("invalid call, self is not fully initialized"), fixItArray5  COMMA_SOURCE_FILE ("variable-manager.galgas4", 440)) ;
+      inCompiler->emitSemanticError (constinArgument_inErrorLocation, GGS_String ("invalid call, self is not fully initialized"), fixItArray5  COMMA_SOURCE_FILE ("variable-manager.galgas4", 440)) ;
     }
   }
 }
@@ -1692,10 +1692,10 @@ void extensionMethod_checkSelfObjectIsFullyInitialized (const GGS_currentVarMana
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_neutralAccess (GGS_currentVarManager & ioObject,
-                                    const GGS_lstring constinArgument_inVarName,
+                                    const GGS_lString constinArgument_inVarName,
                                     GGS_unifiedTypeMapEntry & outArgument_outType,
-                                    GGS_string & outArgument_outCppName,
-                                    GGS_string & outArgument_outNameForCheckingFormalParameterUsing,
+                                    GGS_String & outArgument_outCppName,
+                                    GGS_String & outArgument_outNameForCheckingFormalParameterUsing,
                                     Compiler * inCompiler
                                     COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outType.drop () ; // Release 'out' argument
@@ -1727,7 +1727,7 @@ void extensionSetter_neutralAccess (GGS_currentVarManager & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_searchForDropAccess (GGS_currentVarManager & ioObject,
-                                          const GGS_lstring constinArgument_inVarName,
+                                          const GGS_lString constinArgument_inVarName,
                                           Compiler * inCompiler
                                           COMMA_UNUSED_LOCATION_ARGS) {
   GalgasBool test_0 = GalgasBool::boolTrue ;
@@ -1741,8 +1741,8 @@ void extensionSetter_searchForDropAccess (GGS_currentVarManager & ioObject,
       extensionMethod_checkFinalState (var_varDescriptor_22343.readProperty_mState (), constinArgument_inVarName, var_varDescriptor_22343.readProperty_mAttributes (), inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 515)) ;
       {
       GGS_unifiedTypeMapEntry joker_22520_5 ; // Joker input parameter
-      GGS_string joker_22520_4 ; // Joker input parameter
-      GGS_string joker_22520_3 ; // Joker input parameter
+      GGS_String joker_22520_4 ; // Joker input parameter
+      GGS_String joker_22520_3 ; // Joker input parameter
       GGS_localVariableAttributes joker_22520_2 ; // Joker input parameter
       GGS_localVarValuation joker_22520_1 ; // Joker input parameter
       ioObject.mProperty_mLocalVarMap.setter_removeKey (constinArgument_inVarName, joker_22520_5, joker_22520_4, joker_22520_3, joker_22520_2, joker_22520_1, inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 516)) ;
@@ -1768,12 +1768,12 @@ void extensionSetter_searchForDropAccess (GGS_currentVarManager & ioObject,
       test_4 = var_found_22540.boolEnum () ;
       if (GalgasBool::boolTrue == test_4) {
         GenericArray <FixItDescription> fixItArray5 ;
-        inCompiler->emitSemanticError (constinArgument_inVarName.readProperty_location (), GGS_string ("variable '").add_operation (constinArgument_inVarName.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 523)).add_operation (GGS_string ("' is not declared in current scope, but in an overrided scope"), inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 523)), fixItArray5  COMMA_SOURCE_FILE ("variable-manager.galgas4", 523)) ;
+        inCompiler->emitSemanticError (constinArgument_inVarName.readProperty_location (), GGS_String ("variable '").add_operation (constinArgument_inVarName.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 523)).add_operation (GGS_String ("' is not declared in current scope, but in an overrided scope"), inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 523)), fixItArray5  COMMA_SOURCE_FILE ("variable-manager.galgas4", 523)) ;
       }
     }
     if (GalgasBool::boolFalse == test_4) {
       GenericArray <FixItDescription> fixItArray6 ;
-      inCompiler->emitSemanticError (constinArgument_inVarName.readProperty_location (), GGS_string ("variable '").add_operation (constinArgument_inVarName.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 525)).add_operation (GGS_string ("' is not declared"), inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 525)), fixItArray6  COMMA_SOURCE_FILE ("variable-manager.galgas4", 525)) ;
+      inCompiler->emitSemanticError (constinArgument_inVarName.readProperty_location (), GGS_String ("variable '").add_operation (constinArgument_inVarName.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 525)).add_operation (GGS_String ("' is not declared"), inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 525)), fixItArray6  COMMA_SOURCE_FILE ("variable-manager.galgas4", 525)) ;
     }
   }
 }
@@ -1784,10 +1784,10 @@ void extensionSetter_searchForDropAccess (GGS_currentVarManager & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_searchForWriteAccess (GGS_currentVarManager & ioObject,
-                                           const GGS_lstring constinArgument_inVarName,
+                                           const GGS_lString constinArgument_inVarName,
                                            GGS_unifiedTypeMapEntry & outArgument_outType,
-                                           GGS_string & outArgument_outCppName,
-                                           GGS_string & outArgument_outNameForCheckingFormalParameterUsing,
+                                           GGS_String & outArgument_outCppName,
+                                           GGS_String & outArgument_outNameForCheckingFormalParameterUsing,
                                            Compiler * inCompiler
                                            COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outType.drop () ; // Release 'out' argument
@@ -1832,10 +1832,10 @@ void extensionSetter_searchForWriteAccess (GGS_currentVarManager & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_searchForReadAccess (GGS_currentVarManager & ioObject,
-                                          const GGS_lstring constinArgument_inVarName,
+                                          const GGS_lString constinArgument_inVarName,
                                           GGS_unifiedTypeMapEntry & outArgument_outType,
-                                          GGS_string & outArgument_outCppName,
-                                          GGS_string & outArgument_outNameForCheckingFormalParameterUsing,
+                                          GGS_String & outArgument_outCppName,
+                                          GGS_String & outArgument_outNameForCheckingFormalParameterUsing,
                                           Compiler * inCompiler
                                           COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outType.drop () ; // Release 'out' argument
@@ -1844,24 +1844,24 @@ void extensionSetter_searchForReadAccess (GGS_currentVarManager & ioObject,
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
     const GGS_currentVarManager temp_1 = ioObject ;
-    const GGS_scopeLocalVarMap_2D_element var_varDescriptor_28541 = temp_1.readProperty_mLocalVarMap ().readSubscript__3F_ (constinArgument_inVarName.readProperty_string (), inCompiler COMMA_HERE).unwrappedValue () ;
+    const GGS_scopeLocalVarMap_2D_element var_varDescriptor_28548 = temp_1.readProperty_mLocalVarMap ().readSubscript__3F_ (constinArgument_inVarName.readProperty_string (), inCompiler COMMA_HERE).unwrappedValue () ;
     if (!temp_1.readProperty_mLocalVarMap ().readSubscript__3F_ (constinArgument_inVarName.readProperty_string (), inCompiler COMMA_HERE).isValuated ()) {
       test_0 = GalgasBool::boolFalse ;
     }
     if (GalgasBool::boolTrue == test_0) {
-      GGS_localVarValuation var_newValuation_28600 = var_varDescriptor_28541.readProperty_mState () ;
+      GGS_localVarValuation var_newValuation_28607 = var_varDescriptor_28548.readProperty_mState () ;
       {
-      extensionSetter_readTransition (var_newValuation_28600, constinArgument_inVarName, var_varDescriptor_28541.readProperty_mAttributes (), inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 646)) ;
+      extensionSetter_readTransition (var_newValuation_28607, constinArgument_inVarName, var_varDescriptor_28548.readProperty_mAttributes (), inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 646)) ;
       }
-      outArgument_outType = var_varDescriptor_28541.readProperty_mType () ;
-      outArgument_outCppName = var_varDescriptor_28541.readProperty_mCppName () ;
-      outArgument_outNameForCheckingFormalParameterUsing = var_varDescriptor_28541.readProperty_mNameForCheckingFormalParameterUsing () ;
+      outArgument_outType = var_varDescriptor_28548.readProperty_mType () ;
+      outArgument_outCppName = var_varDescriptor_28548.readProperty_mCppName () ;
+      outArgument_outNameForCheckingFormalParameterUsing = var_varDescriptor_28548.readProperty_mNameForCheckingFormalParameterUsing () ;
       GalgasBool test_2 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_2) {
-        test_2 = GGS_Bool (ComparisonKind::notEqual, var_newValuation_28600.objectCompare (var_varDescriptor_28541.readProperty_mState ())).boolEnum () ;
+        test_2 = GGS_Bool (ComparisonKind::notEqual, var_newValuation_28607.objectCompare (var_varDescriptor_28548.readProperty_mState ())).boolEnum () ;
         if (GalgasBool::boolTrue == test_2) {
           {
-          ioObject.mProperty_mLocalVarMap.setter_setMStateForKey (var_newValuation_28600, constinArgument_inVarName.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 651)) ;
+          ioObject.mProperty_mLocalVarMap.setter_setMStateForKey (var_newValuation_28607, constinArgument_inVarName.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 651)) ;
           }
         }
       }
@@ -1880,10 +1880,10 @@ void extensionSetter_searchForReadAccess (GGS_currentVarManager & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_searchForReadWriteAccess (GGS_currentVarManager & ioObject,
-                                               const GGS_lstring constinArgument_inVarName,
+                                               const GGS_lString constinArgument_inVarName,
                                                GGS_unifiedTypeMapEntry & outArgument_outType,
-                                               GGS_string & outArgument_outCppName,
-                                               GGS_string & outArgument_outNameForCheckingFormalParameterUsing,
+                                               GGS_String & outArgument_outCppName,
+                                               GGS_String & outArgument_outNameForCheckingFormalParameterUsing,
                                                Compiler * inCompiler
                                                COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outType.drop () ; // Release 'out' argument
@@ -1892,27 +1892,27 @@ void extensionSetter_searchForReadWriteAccess (GGS_currentVarManager & ioObject,
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
     const GGS_currentVarManager temp_1 = ioObject ;
-    const GGS_scopeLocalVarMap_2D_element var_varDescriptor_32624 = temp_1.readProperty_mLocalVarMap ().readSubscript__3F_ (constinArgument_inVarName.readProperty_string (), inCompiler COMMA_HERE).unwrappedValue () ;
+    const GGS_scopeLocalVarMap_2D_element var_varDescriptor_32631 = temp_1.readProperty_mLocalVarMap ().readSubscript__3F_ (constinArgument_inVarName.readProperty_string (), inCompiler COMMA_HERE).unwrappedValue () ;
     if (!temp_1.readProperty_mLocalVarMap ().readSubscript__3F_ (constinArgument_inVarName.readProperty_string (), inCompiler COMMA_HERE).isValuated ()) {
       test_0 = GalgasBool::boolFalse ;
     }
     if (GalgasBool::boolTrue == test_0) {
-      GGS_localVarValuation var_newValuation_32915 = var_varDescriptor_32624.readProperty_mState () ;
+      GGS_localVarValuation var_newValuation_32922 = var_varDescriptor_32631.readProperty_mState () ;
       {
-      extensionSetter_readWriteTransition (var_newValuation_32915, constinArgument_inVarName, GGS_Bool (false), var_varDescriptor_32624.readProperty_mAttributes (), inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 737)) ;
+      extensionSetter_readWriteTransition (var_newValuation_32922, constinArgument_inVarName, GGS_Bool (false), var_varDescriptor_32631.readProperty_mAttributes (), inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 737)) ;
       }
       GalgasBool test_2 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_2) {
-        test_2 = GGS_Bool (ComparisonKind::notEqual, var_newValuation_32915.objectCompare (var_varDescriptor_32624.readProperty_mState ())).boolEnum () ;
+        test_2 = GGS_Bool (ComparisonKind::notEqual, var_newValuation_32922.objectCompare (var_varDescriptor_32631.readProperty_mState ())).boolEnum () ;
         if (GalgasBool::boolTrue == test_2) {
           {
-          ioObject.mProperty_mLocalVarMap.setter_setMStateForKey (var_newValuation_32915, constinArgument_inVarName.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 739)) ;
+          ioObject.mProperty_mLocalVarMap.setter_setMStateForKey (var_newValuation_32922, constinArgument_inVarName.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 739)) ;
           }
         }
       }
-      outArgument_outType = var_varDescriptor_32624.readProperty_mType () ;
-      outArgument_outCppName = var_varDescriptor_32624.readProperty_mCppName () ;
-      outArgument_outNameForCheckingFormalParameterUsing = var_varDescriptor_32624.readProperty_mNameForCheckingFormalParameterUsing () ;
+      outArgument_outType = var_varDescriptor_32631.readProperty_mType () ;
+      outArgument_outCppName = var_varDescriptor_32631.readProperty_mCppName () ;
+      outArgument_outNameForCheckingFormalParameterUsing = var_varDescriptor_32631.readProperty_mNameForCheckingFormalParameterUsing () ;
     }
   }
   if (GalgasBool::boolFalse == test_0) {
@@ -1954,7 +1954,7 @@ void extensionSetter_closeScope (GGS_currentVarManager & ioObject,
     test_1 = GGS_Bool (ComparisonKind::equal, temp_2.readProperty_mSubMaps ().getter_count (SOURCE_FILE ("variable-manager.galgas4", 799)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_1) {
       GenericArray <FixItDescription> fixItArray3 ;
-      inCompiler->emitSemanticError (constinArgument_inErrorLocation, GGS_string ("EMPTY SUBMAPS"), fixItArray3  COMMA_SOURCE_FILE ("variable-manager.galgas4", 800)) ;
+      inCompiler->emitSemanticError (constinArgument_inErrorLocation, GGS_String ("EMPTY SUBMAPS"), fixItArray3  COMMA_SOURCE_FILE ("variable-manager.galgas4", 800)) ;
     }
   }
   GalgasBool test_4 = GalgasBool::boolTrue ;
@@ -1975,10 +1975,10 @@ void extensionSetter_closeScope (GGS_currentVarManager & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertKey (GGS_currentVarManager & ioObject,
-                                const GGS_lstring constinArgument_inVarName,
+                                const GGS_lString constinArgument_inVarName,
                                 const GGS_unifiedTypeMapEntry constinArgument_inType,
-                                const GGS_string constinArgument_inCppName,
-                                const GGS_string constinArgument_inNameForCheckingFormalParameterUsing,
+                                const GGS_String constinArgument_inCppName,
+                                const GGS_String constinArgument_inNameForCheckingFormalParameterUsing,
                                 const GGS_localVariableAttributes constinArgument_inAttributes,
                                 const GGS_localVarValuation constinArgument_inState,
                                 Compiler * inCompiler
@@ -2011,9 +2011,9 @@ void extensionSetter_combineManagerWith (GGS_currentVarManager & ioObject,
                                          const GGS_Location constinArgument_inErrorLocation,
                                          Compiler * inCompiler
                                          COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_string var_s_42233 = GGS_string::makeEmptyString () ;
+  GGS_String var_s_42240 = GGS_String::makeEmptyString () ;
   {
-  extensionSetter_combineMapWith (ioObject.mProperty_mLocalVarMap, constinArgument_inOtherManager.readProperty_mLocalVarMap (), var_s_42233, inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 959)) ;
+  extensionSetter_combineMapWith (ioObject.mProperty_mLocalVarMap, constinArgument_inOtherManager.readProperty_mLocalVarMap (), var_s_42240, inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 959)) ;
   }
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
@@ -2021,31 +2021,31 @@ void extensionSetter_combineManagerWith (GGS_currentVarManager & ioObject,
     test_0 = GGS_Bool (ComparisonKind::notEqual, temp_1.readProperty_mSubMaps ().getter_count (SOURCE_FILE ("variable-manager.galgas4", 963)).objectCompare (constinArgument_inOtherManager.readProperty_mSubMaps ().getter_count (SOURCE_FILE ("variable-manager.galgas4", 963)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
       const GGS_currentVarManager temp_2 = ioObject ;
-      var_s_42233.plusAssignOperation(GGS_string ("Scope deepth error, ").add_operation (temp_2.readProperty_mSubMaps ().getter_count (SOURCE_FILE ("variable-manager.galgas4", 964)).getter_string (SOURCE_FILE ("variable-manager.galgas4", 964)), inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 964)).add_operation (GGS_string (" != "), inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 964)).add_operation (constinArgument_inOtherManager.readProperty_mSubMaps ().getter_count (SOURCE_FILE ("variable-manager.galgas4", 964)).getter_string (SOURCE_FILE ("variable-manager.galgas4", 964)), inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 964)), inCompiler  COMMA_SOURCE_FILE ("variable-manager.galgas4", 964)) ;
+      var_s_42240.plusAssignOperation(GGS_String ("Scope deepth error, ").add_operation (temp_2.readProperty_mSubMaps ().getter_count (SOURCE_FILE ("variable-manager.galgas4", 964)).getter_string (SOURCE_FILE ("variable-manager.galgas4", 964)), inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 964)).add_operation (GGS_String (" != "), inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 964)).add_operation (constinArgument_inOtherManager.readProperty_mSubMaps ().getter_count (SOURCE_FILE ("variable-manager.galgas4", 964)).getter_string (SOURCE_FILE ("variable-manager.galgas4", 964)), inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 964)), inCompiler  COMMA_SOURCE_FILE ("variable-manager.galgas4", 964)) ;
     }
   }
   if (GalgasBool::boolFalse == test_0) {
-    GGS__5B_scopeLocalVarMap_5D_ var_newSubMapList_42528 = GGS__5B_scopeLocalVarMap_5D_::init (HERE) ;
+    GGS__5B_scopeLocalVarMap_5D_ var_newSubMapList_42535 = GGS__5B_scopeLocalVarMap_5D_::init (HERE) ;
     const GGS_currentVarManager temp_3 = ioObject ;
-    UpEnumerator__5B_scopeLocalVarMap_5D_ enumerator_42569 (temp_3.readProperty_mSubMaps ()) ;
-    UpEnumerator__5B_scopeLocalVarMap_5D_ enumerator_42609 (constinArgument_inOtherManager.readProperty_mSubMaps ()) ;
-    while (enumerator_42569.hasCurrentObject () && enumerator_42609.hasCurrentObject ()) {
-      GGS_scopeLocalVarMap var_mutableSubMap_42631 = enumerator_42569.current (HERE) ;
+    UpEnumerator__5B_scopeLocalVarMap_5D_ enumerator_42576 (temp_3.readProperty_mSubMaps ()) ;
+    UpEnumerator__5B_scopeLocalVarMap_5D_ enumerator_42616 (constinArgument_inOtherManager.readProperty_mSubMaps ()) ;
+    while (enumerator_42576.hasCurrentObject () && enumerator_42616.hasCurrentObject ()) {
+      GGS_scopeLocalVarMap var_mutableSubMap_42638 = enumerator_42576.current (HERE) ;
       {
-      extensionSetter_combineMapWith (var_mutableSubMap_42631, enumerator_42609.current (HERE), var_s_42233, inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 969)) ;
+      extensionSetter_combineMapWith (var_mutableSubMap_42638, enumerator_42616.current (HERE), var_s_42240, inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 969)) ;
       }
-      var_newSubMapList_42528.plusPlusAssignOperation (var_mutableSubMap_42631  COMMA_SOURCE_FILE ("variable-manager.galgas4", 973)) ;
-      enumerator_42569.gotoNextObject () ;
-      enumerator_42609.gotoNextObject () ;
+      var_newSubMapList_42535.plusPlusAssignOperation (var_mutableSubMap_42638  COMMA_SOURCE_FILE ("variable-manager.galgas4", 973)) ;
+      enumerator_42576.gotoNextObject () ;
+      enumerator_42616.gotoNextObject () ;
     }
-    ioObject.mProperty_mSubMaps = var_newSubMapList_42528 ;
+    ioObject.mProperty_mSubMaps = var_newSubMapList_42535 ;
   }
   GalgasBool test_4 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_4) {
-    test_4 = GGS_Bool (ComparisonKind::notEqual, var_s_42233.objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
+    test_4 = GGS_Bool (ComparisonKind::notEqual, var_s_42240.objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
     if (GalgasBool::boolTrue == test_4) {
       GenericArray <FixItDescription> fixItArray5 ;
-      inCompiler->emitSemanticError (constinArgument_inErrorLocation, GGS_string ("convergence error:").add_operation (var_s_42233, inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 979)), fixItArray5  COMMA_SOURCE_FILE ("variable-manager.galgas4", 979)) ;
+      inCompiler->emitSemanticError (constinArgument_inErrorLocation, GGS_String ("convergence error:").add_operation (var_s_42240, inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 979)), fixItArray5  COMMA_SOURCE_FILE ("variable-manager.galgas4", 979)) ;
     }
   }
 }
@@ -2112,25 +2112,25 @@ void GGS_unifiedTypeMap::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_unifiedTypeMap::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_unifiedTypeMap::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@unifiedTypeMap" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 //  Extension Getter @unifiedTypeMap.unsolvedEntryList
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_ extensionGetter_unsolvedEntryList (const GGS_unifiedTypeMap & inObject,
+GGS__5B_lString_5D_ extensionGetter_unsolvedEntryList (const GGS_unifiedTypeMap & inObject,
                                                        Compiler * /* inCompiler */
                                                        COMMA_UNUSED_LOCATION_ARGS) {
-  GGS__5B_lstring_5D_ result ; // Returned variable
-  result = GGS__5B_lstring_5D_::init (HERE) ;
+  GGS__5B_lString_5D_ result ; // Returned variable
+  result = GGS__5B_lString_5D_::init (HERE) ;
   const GGS_unifiedTypeMap temp_0 = inObject ;
   UpEnumerator_internalTypeMapEx enumerator_3331 (temp_0.readProperty_mMapEx ()) ;
   while (enumerator_3331.hasCurrentObject ()) {
@@ -2154,14 +2154,14 @@ GGS__5B_lstring_5D_ extensionGetter_unsolvedEntryList (const GGS_unifiedTypeMap 
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_makeEntry (GGS_unifiedTypeMap & ioObject,
-                                const GGS_lstring constinArgument_inLKey,
+                                const GGS_lString constinArgument_inLKey,
                                 GGS_unifiedTypeMapEntry & outArgument_outEntry,
                                 Compiler * inCompiler
                                 COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outEntry.drop () ; // Release 'out' argument
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
-    test_0 = GGS_Bool (ComparisonKind::equal, constinArgument_inLKey.readProperty_string ().objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
+    test_0 = GGS_Bool (ComparisonKind::equal, constinArgument_inLKey.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
       outArgument_outEntry = GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("unified-type-map.galgas4", 75)) ;
     }
@@ -2194,14 +2194,14 @@ void extensionSetter_makeEntry (GGS_unifiedTypeMap & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_makeEntryFromString (GGS_unifiedTypeMap & ioObject,
-                                          const GGS_string constinArgument_inKey,
+                                          const GGS_String constinArgument_inKey,
                                           GGS_unifiedTypeMapEntry & outArgument_outEntry,
                                           Compiler * inCompiler
                                           COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outEntry.drop () ; // Release 'out' argument
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
-    test_0 = GGS_Bool (ComparisonKind::equal, constinArgument_inKey.objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
+    test_0 = GGS_Bool (ComparisonKind::equal, constinArgument_inKey.objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
       outArgument_outEntry = GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("unified-type-map.galgas4", 89)) ;
     }
@@ -2221,7 +2221,7 @@ void extensionSetter_makeEntryFromString (GGS_unifiedTypeMap & ioObject,
     if (GalgasBool::boolFalse == test_1) {
       GGS_unifiedTypeMapElementClass var_newElement_4350 = GGS_unifiedTypeMapElementClass::init_21_ (GGS_typeDefinition::class_func_unsolved (SOURCE_FILE ("unified-type-map.galgas4", 93)), inCompiler COMMA_HERE) ;
       {
-      ioObject.mProperty_mMapEx.setter_internalInsertKey (GGS_lstring::init_21__21_ (constinArgument_inKey, GGS_Location::class_func_nowhere (SOURCE_FILE ("unified-type-map.galgas4", 94)), inCompiler COMMA_HERE), var_newElement_4350, inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 94)) ;
+      ioObject.mProperty_mMapEx.setter_internalInsertKey (GGS_lString::init_21__21_ (constinArgument_inKey, GGS_Location::class_func_nowhere (SOURCE_FILE ("unified-type-map.galgas4", 94)), inCompiler COMMA_HERE), var_newElement_4350, inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 94)) ;
       }
       outArgument_outEntry = GGS_unifiedTypeMapEntry::class_func_element (var_newElement_4350  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 95)) ;
     }
@@ -2234,13 +2234,13 @@ void extensionSetter_makeEntryFromString (GGS_unifiedTypeMap & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 GGS_unifiedTypeMapEntry extensionGetter_typeMapEntryForLKey (const GGS_unifiedTypeMap & inObject,
-                                                             const GGS_lstring & constinArgument_inLKey,
+                                                             const GGS_lString & constinArgument_inLKey,
                                                              Compiler * inCompiler
                                                              COMMA_UNUSED_LOCATION_ARGS) {
   GGS_unifiedTypeMapEntry result ; // Returned variable
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
-    test_0 = GGS_Bool (ComparisonKind::equal, constinArgument_inLKey.readProperty_string ().objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
+    test_0 = GGS_Bool (ComparisonKind::equal, constinArgument_inLKey.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
       result = GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("unified-type-map.galgas4", 103)) ;
     }
@@ -2259,10 +2259,10 @@ GGS_unifiedTypeMapEntry extensionGetter_typeMapEntryForLKey (const GGS_unifiedTy
     }
     if (GalgasBool::boolFalse == test_1) {
       GenericArray <FixItDescription> fixItArray3 ;
-      inCompiler->emitSemanticError (constinArgument_inLKey.readProperty_location (), GGS_string ("type is undefined"), fixItArray3  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 107)) ;
+      inCompiler->emitSemanticError (constinArgument_inLKey.readProperty_location (), GGS_String ("type is undefined"), fixItArray3  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 107)) ;
       result.drop () ; // Release error dropped variable
       GenericArray <FixItDescription> fixItArray4 ;
-      inCompiler->emitSemanticError (constinArgument_inLKey.readProperty_location (), GGS_string ("there is no '@").add_operation (constinArgument_inLKey.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 108)).add_operation (GGS_string ("' type"), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 108)), fixItArray4  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 108)) ;
+      inCompiler->emitSemanticError (constinArgument_inLKey.readProperty_location (), GGS_String ("there is no '@").add_operation (constinArgument_inLKey.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 108)).add_operation (GGS_String ("' type"), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 108)), fixItArray4  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 108)) ;
       result.drop () ; // Release error dropped variable
     }
   }
@@ -2277,7 +2277,7 @@ GGS_unifiedTypeMapEntry extensionGetter_typeMapEntryForLKey (const GGS_unifiedTy
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertType (GGS_unifiedTypeMap & ioObject,
-                                 const GGS_lstring constinArgument_inTypeName,
+                                 const GGS_lString constinArgument_inTypeName,
                                  const GGS_unifiedTypeDefinition constinArgument_inTypeDefinition,
                                  Compiler * inCompiler
                                  COMMA_UNUSED_LOCATION_ARGS) {
@@ -2297,7 +2297,7 @@ void extensionSetter_insertType (GGS_unifiedTypeMap & ioObject,
           GGS_unifiedTypeDefinition extractedValue_5325__0 ;
           var_node_5230.readProperty_mElement ().readProperty_mDefinition ().getAssociatedValuesFor_solved (extractedValue_5325__0) ;
           GenericArray <FixItDescription> fixItArray2 ;
-          inCompiler->emitSemanticError (constinArgument_inTypeName.readProperty_location (), GGS_string ("type already defined"), fixItArray2  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 118)) ;
+          inCompiler->emitSemanticError (constinArgument_inTypeName.readProperty_location (), GGS_String ("type already defined"), fixItArray2  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 118)) ;
         }
         break ;
       case GGS_typeDefinition::Enumeration::enum_unsolved:
@@ -2323,7 +2323,7 @@ void extensionSetter_insertType (GGS_unifiedTypeMap & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 GGS_unifiedTypeDefinition extensionGetter_typeDefinition (const GGS_unifiedTypeMap & inObject,
-                                                          const GGS_lstring & constinArgument_inLKey,
+                                                          const GGS_lString & constinArgument_inLKey,
                                                           Compiler * inCompiler
                                                           COMMA_UNUSED_LOCATION_ARGS) {
   GGS_unifiedTypeDefinition result ; // Returned variable
@@ -2348,7 +2348,7 @@ GGS_unifiedTypeDefinition extensionGetter_typeDefinition (const GGS_unifiedTypeM
       case GGS_typeDefinition::Enumeration::enum_unsolved:
         {
           GenericArray <FixItDescription> fixItArray2 ;
-          inCompiler->emitSemanticError (constinArgument_inLKey.readProperty_location (), GGS_string ("unsolved type"), fixItArray2  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 137)) ;
+          inCompiler->emitSemanticError (constinArgument_inLKey.readProperty_location (), GGS_String ("unsolved type"), fixItArray2  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 137)) ;
           result.drop () ; // Release error dropped variable
         }
         break ;
@@ -2357,7 +2357,7 @@ GGS_unifiedTypeDefinition extensionGetter_typeDefinition (const GGS_unifiedTypeM
   }
   if (GalgasBool::boolFalse == test_0) {
     GenericArray <FixItDescription> fixItArray3 ;
-    inCompiler->emitSemanticError (constinArgument_inLKey.readProperty_location (), GGS_string ("there is no '@").add_operation (constinArgument_inLKey.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 140)).add_operation (GGS_string ("' type"), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 140)), fixItArray3  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 140)) ;
+    inCompiler->emitSemanticError (constinArgument_inLKey.readProperty_location (), GGS_String ("there is no '@").add_operation (constinArgument_inLKey.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 140)).add_operation (GGS_String ("' type"), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 140)), fixItArray3  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 140)) ;
     result.drop () ; // Release error dropped variable
   }
 //---
@@ -2376,7 +2376,7 @@ void extensionSetter_removeAll (GGS_unifiedTypeMap & ioObject,
   {
   const GGS_unifiedTypeMap temp_0 = ioObject ;
   const GGS_unifiedTypeMap temp_1 = ioObject ;
-  routine_println_3F_ (GGS_string ("Types : ").add_operation (temp_0.readProperty_mMapEx ().getter_count (SOURCE_FILE ("unified-type-map.galgas4", 147)).getter_string (SOURCE_FILE ("unified-type-map.galgas4", 147)), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 147)).add_operation (GGS_string (" -- "), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 147)).add_operation (temp_1.readProperty_mMap ().getter_count (SOURCE_FILE ("unified-type-map.galgas4", 147)).getter_string (SOURCE_FILE ("unified-type-map.galgas4", 147)), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 147)), inCompiler  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 147)) ;
+  routine_println_3F_ (GGS_String ("Types : ").add_operation (temp_0.readProperty_mMapEx ().getter_count (SOURCE_FILE ("unified-type-map.galgas4", 147)).getter_string (SOURCE_FILE ("unified-type-map.galgas4", 147)), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 147)).add_operation (GGS_String (" -- "), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 147)).add_operation (temp_1.readProperty_mMap ().getter_count (SOURCE_FILE ("unified-type-map.galgas4", 147)).getter_string (SOURCE_FILE ("unified-type-map.galgas4", 147)), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 147)), inCompiler  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 147)) ;
   }
   const GGS_unifiedTypeMap temp_2 = ioObject ;
   UpEnumerator_internalTypeMapEx enumerator_6527 (temp_2.readProperty_mMapEx ()) ;
@@ -2524,7 +2524,7 @@ GGS_unifiedTypeDefinition cPtr_unifiedTypeMapElementClass::getter_definition (Co
   case GGS_typeDefinition::Enumeration::enum_unsolved:
     {
       GenericArray <FixItDescription> fixItArray1 ;
-      inCompiler->emitSemanticError (GGS_Location::class_func_nowhere (SOURCE_FILE ("unified-type-map.galgas4", 202)), GGS_string ("unsolved type"), fixItArray1  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 202)) ;
+      inCompiler->emitSemanticError (GGS_Location::class_func_nowhere (SOURCE_FILE ("unified-type-map.galgas4", 202)), GGS_String ("unsolved type"), fixItArray1  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 202)) ;
       result.drop () ; // Release error dropped variable
     }
     break ;
@@ -2559,7 +2559,7 @@ GGS_unifiedTypeDefinition callExtensionGetter_definition (const cPtr_unifiedType
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertKey (GGS_routineMap & ioObject,
-                                const GGS_lstring constinArgument_inRoutineName,
+                                const GGS_lString constinArgument_inRoutineName,
                                 const GGS__5B_formalParameterSignatureElement_5D_ constinArgument_inRoutineSignature,
                                 const GGS_Bool constinArgument_inIsFilePrivate,
                                 Compiler * inCompiler
@@ -2577,18 +2577,18 @@ void extensionSetter_insertKey (GGS_routineMap & ioObject,
   if (GalgasBool::boolFalse == test_0) {
     var_routineArgumentMap_2981 = GGS_routineArgumentMap::init (HERE) ;
   }
-  GGS_string var_routineArguments_3196 = function_routineArgumentFromFormalParameters (constinArgument_inRoutineSignature, inCompiler COMMA_SOURCE_FILE ("routineMap.galgas4", 77)) ;
+  GGS_String var_routineArguments_3196 = function_routineArgumentFromFormalParameters (constinArgument_inRoutineSignature, inCompiler COMMA_SOURCE_FILE ("routineMap.galgas4", 77)) ;
   GalgasBool test_3 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_3) {
     test_3 = var_routineArgumentMap_2981.getter_contains (var_routineArguments_3196 COMMA_SOURCE_FILE ("routineMap.galgas4", 78)).boolEnum () ;
     if (GalgasBool::boolTrue == test_3) {
       GenericArray <FixItDescription> fixItArray4 ;
-      inCompiler->emitSemanticError (constinArgument_inRoutineName.readProperty_location (), GGS_string ("duplicated declaration of the ").add_operation (constinArgument_inRoutineName.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("routineMap.galgas4", 79)).add_operation (var_routineArguments_3196, inCompiler COMMA_SOURCE_FILE ("routineMap.galgas4", 79)).add_operation (GGS_string (" routine"), inCompiler COMMA_SOURCE_FILE ("routineMap.galgas4", 79)), fixItArray4  COMMA_SOURCE_FILE ("routineMap.galgas4", 79)) ;
+      inCompiler->emitSemanticError (constinArgument_inRoutineName.readProperty_location (), GGS_String ("duplicated declaration of the ").add_operation (constinArgument_inRoutineName.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("routineMap.galgas4", 79)).add_operation (var_routineArguments_3196, inCompiler COMMA_SOURCE_FILE ("routineMap.galgas4", 79)).add_operation (GGS_String (" routine"), inCompiler COMMA_SOURCE_FILE ("routineMap.galgas4", 79)), fixItArray4  COMMA_SOURCE_FILE ("routineMap.galgas4", 79)) ;
     }
   }
   if (GalgasBool::boolFalse == test_3) {
     {
-    var_routineArgumentMap_2981.setter_insertKey (GGS_lstring::init_21__21_ (var_routineArguments_3196, constinArgument_inRoutineName.readProperty_location (), inCompiler COMMA_HERE), constinArgument_inRoutineSignature, constinArgument_inIsFilePrivate, inCompiler COMMA_SOURCE_FILE ("routineMap.galgas4", 81)) ;
+    var_routineArgumentMap_2981.setter_insertKey (GGS_lString::init_21__21_ (var_routineArguments_3196, constinArgument_inRoutineName.readProperty_location (), inCompiler COMMA_HERE), constinArgument_inRoutineSignature, constinArgument_inIsFilePrivate, inCompiler COMMA_SOURCE_FILE ("routineMap.galgas4", 81)) ;
     }
     {
     ioObject.mProperty_mInternalRoutineMap.setter_insertOrReplace (constinArgument_inRoutineName, var_routineArgumentMap_2981 COMMA_SOURCE_FILE ("routineMap.galgas4", 86)) ;
@@ -2602,11 +2602,11 @@ void extensionSetter_insertKey (GGS_routineMap & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_searchKey (const GGS_routineMap inObject,
-                                const GGS_lstring constinArgument_inRoutineName,
+                                const GGS_lString constinArgument_inRoutineName,
                                 const GGS__5B_actualParameterAST_5D_ constinArgument_inActualParameterList,
                                 GGS__5B_formalParameterSignatureElement_5D_ & outArgument_outRoutineSignature,
                                 GGS_Bool & outArgument_outIsFilePrivate,
-                                GGS_lstring & outArgument_outRoutineMangledName,
+                                GGS_lString & outArgument_outRoutineMangledName,
                                 Compiler * inCompiler
                                 COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outRoutineSignature.drop () ; // Release 'out' argument
@@ -2670,17 +2670,17 @@ void extensionMethod_searchKey (const GGS_routineMap inObject,
           test_5 = GGS_Bool (ComparisonKind::equal, var_acceptableParameterList_4447.getter_count (SOURCE_FILE ("routineMap.galgas4", 122)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
           if (GalgasBool::boolTrue == test_5) {
             GenericArray <FixItDescription> fixItArray6 ;
-            inCompiler->emitSemanticError (constinArgument_inRoutineName.readProperty_location (), GGS_string ("cannot find any procedure with compatible formal argument list"), fixItArray6  COMMA_SOURCE_FILE ("routineMap.galgas4", 123)) ;
+            inCompiler->emitSemanticError (constinArgument_inRoutineName.readProperty_location (), GGS_String ("cannot find any procedure with compatible formal argument list"), fixItArray6  COMMA_SOURCE_FILE ("routineMap.galgas4", 123)) ;
             outArgument_outRoutineSignature.drop () ; // Release error dropped variable
             outArgument_outIsFilePrivate.drop () ; // Release error dropped variable
             outArgument_outRoutineMangledName.drop () ; // Release error dropped variable
           }
         }
         if (GalgasBool::boolFalse == test_5) {
-          GGS_string var_s_5555 = GGS_string ("ambiguity, several procedures with compatible formal argument list:") ;
+          GGS_String var_s_5555 = GGS_String ("ambiguity, several procedures with compatible formal argument list:") ;
           UpEnumerator__5B_acceptableParameter_5D_ enumerator_5652 (var_acceptableParameterList_4447) ;
           while (enumerator_5652.hasCurrentObject ()) {
-            var_s_5555.plusAssignOperation(GGS_string ("\n  - ").add_operation (function_routineArgumentFromFormalParameters (enumerator_5652.current (HERE).readProperty_mRoutineSignature (), inCompiler COMMA_SOURCE_FILE ("routineMap.galgas4", 129)), inCompiler COMMA_SOURCE_FILE ("routineMap.galgas4", 129)), inCompiler  COMMA_SOURCE_FILE ("routineMap.galgas4", 129)) ;
+            var_s_5555.plusAssignOperation(GGS_String ("\n  - ").add_operation (function_routineArgumentFromFormalParameters (enumerator_5652.current (HERE).readProperty_mRoutineSignature (), inCompiler COMMA_SOURCE_FILE ("routineMap.galgas4", 129)), inCompiler COMMA_SOURCE_FILE ("routineMap.galgas4", 129)), inCompiler  COMMA_SOURCE_FILE ("routineMap.galgas4", 129)) ;
             enumerator_5652.gotoNextObject () ;
           }
           GenericArray <FixItDescription> fixItArray7 ;
@@ -2694,7 +2694,7 @@ void extensionMethod_searchKey (const GGS_routineMap inObject,
   }
   if (GalgasBool::boolFalse == test_0) {
     GenericArray <FixItDescription> fixItArray8 ;
-    inCompiler->emitSemanticError (constinArgument_inRoutineName.readProperty_location (), GGS_string ("the '").add_operation (constinArgument_inRoutineName.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("routineMap.galgas4", 137)).add_operation (GGS_string ("' routine is not declared"), inCompiler COMMA_SOURCE_FILE ("routineMap.galgas4", 137)), fixItArray8  COMMA_SOURCE_FILE ("routineMap.galgas4", 136)) ;
+    inCompiler->emitSemanticError (constinArgument_inRoutineName.readProperty_location (), GGS_String ("the '").add_operation (constinArgument_inRoutineName.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("routineMap.galgas4", 137)).add_operation (GGS_String ("' routine is not declared"), inCompiler COMMA_SOURCE_FILE ("routineMap.galgas4", 137)), fixItArray8  COMMA_SOURCE_FILE ("routineMap.galgas4", 136)) ;
     outArgument_outRoutineSignature.drop () ; // Release error dropped variable
     outArgument_outIsFilePrivate.drop () ; // Release error dropped variable
     outArgument_outRoutineMangledName.drop () ; // Release error dropped variable
@@ -2707,11 +2707,11 @@ void extensionMethod_searchKey (const GGS_routineMap inObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_searchForFormalParameters (const GGS_routineMap inObject,
-                                                const GGS_lstring constinArgument_inRoutineName,
+                                                const GGS_lString constinArgument_inRoutineName,
                                                 const GGS__5B_formalParameterSignatureElement_5D_ constinArgument_inFormalParameterList,
                                                 GGS__5B_formalParameterSignatureElement_5D_ & outArgument_outRoutineSignature,
                                                 GGS_Bool & outArgument_outIsFilePrivate,
-                                                GGS_lstring & outArgument_outRoutineMangledName,
+                                                GGS_lString & outArgument_outRoutineMangledName,
                                                 Compiler * inCompiler
                                                 COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outRoutineSignature.drop () ; // Release 'out' argument
@@ -2783,17 +2783,17 @@ void extensionMethod_searchForFormalParameters (const GGS_routineMap inObject,
           test_7 = GGS_Bool (ComparisonKind::equal, var_acceptableParameterList_6936.getter_count (SOURCE_FILE ("routineMap.galgas4", 173)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
           if (GalgasBool::boolTrue == test_7) {
             GenericArray <FixItDescription> fixItArray8 ;
-            inCompiler->emitSemanticError (constinArgument_inRoutineName.readProperty_location (), GGS_string ("cannot find any procedure with compatible formal argument list"), fixItArray8  COMMA_SOURCE_FILE ("routineMap.galgas4", 174)) ;
+            inCompiler->emitSemanticError (constinArgument_inRoutineName.readProperty_location (), GGS_String ("cannot find any procedure with compatible formal argument list"), fixItArray8  COMMA_SOURCE_FILE ("routineMap.galgas4", 174)) ;
             outArgument_outRoutineSignature.drop () ; // Release error dropped variable
             outArgument_outIsFilePrivate.drop () ; // Release error dropped variable
             outArgument_outRoutineMangledName.drop () ; // Release error dropped variable
           }
         }
         if (GalgasBool::boolFalse == test_7) {
-          GGS_string var_s_8190 = GGS_string ("ambiguity, several procedures with compatible formal argument list:") ;
+          GGS_String var_s_8190 = GGS_String ("ambiguity, several procedures with compatible formal argument list:") ;
           UpEnumerator__5B_acceptableParameter_5D_ enumerator_8287 (var_acceptableParameterList_6936) ;
           while (enumerator_8287.hasCurrentObject ()) {
-            var_s_8190.plusAssignOperation(GGS_string ("\n  - ").add_operation (function_routineArgumentFromFormalParameters (enumerator_8287.current (HERE).readProperty_mRoutineSignature (), inCompiler COMMA_SOURCE_FILE ("routineMap.galgas4", 180)), inCompiler COMMA_SOURCE_FILE ("routineMap.galgas4", 180)), inCompiler  COMMA_SOURCE_FILE ("routineMap.galgas4", 180)) ;
+            var_s_8190.plusAssignOperation(GGS_String ("\n  - ").add_operation (function_routineArgumentFromFormalParameters (enumerator_8287.current (HERE).readProperty_mRoutineSignature (), inCompiler COMMA_SOURCE_FILE ("routineMap.galgas4", 180)), inCompiler COMMA_SOURCE_FILE ("routineMap.galgas4", 180)), inCompiler  COMMA_SOURCE_FILE ("routineMap.galgas4", 180)) ;
             enumerator_8287.gotoNextObject () ;
           }
           GenericArray <FixItDescription> fixItArray9 ;
@@ -2807,7 +2807,7 @@ void extensionMethod_searchForFormalParameters (const GGS_routineMap inObject,
   }
   if (GalgasBool::boolFalse == test_0) {
     GenericArray <FixItDescription> fixItArray10 ;
-    inCompiler->emitSemanticError (constinArgument_inRoutineName.readProperty_location (), GGS_string ("the '").add_operation (constinArgument_inRoutineName.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("routineMap.galgas4", 188)).add_operation (GGS_string ("' routine is not declared"), inCompiler COMMA_SOURCE_FILE ("routineMap.galgas4", 188)), fixItArray10  COMMA_SOURCE_FILE ("routineMap.galgas4", 187)) ;
+    inCompiler->emitSemanticError (constinArgument_inRoutineName.readProperty_location (), GGS_String ("the '").add_operation (constinArgument_inRoutineName.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("routineMap.galgas4", 188)).add_operation (GGS_String ("' routine is not declared"), inCompiler COMMA_SOURCE_FILE ("routineMap.galgas4", 188)), fixItArray10  COMMA_SOURCE_FILE ("routineMap.galgas4", 187)) ;
     outArgument_outRoutineSignature.drop () ; // Release error dropped variable
     outArgument_outIsFilePrivate.drop () ; // Release error dropped variable
     outArgument_outRoutineMangledName.drop () ; // Release error dropped variable
@@ -2820,7 +2820,7 @@ void extensionMethod_searchForFormalParameters (const GGS_routineMap inObject,
 //--------------------------------------------------------------------------------------------------
 
 GGS_Location extensionGetter_locationForKey (const GGS_routineMap & inObject,
-                                             const GGS_string & constinArgument_inKey,
+                                             const GGS_String & constinArgument_inKey,
                                              Compiler * inCompiler
                                              COMMA_UNUSED_LOCATION_ARGS) {
   GGS_Location result ; // Returned variable
@@ -2837,8 +2837,8 @@ GGS_Location extensionGetter_locationForKey (const GGS_routineMap & inObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertKey (GGS_syntaxExtensions & ioObject,
-                                const GGS_string constinArgument_inKey,
-                                const GGS_lstring constinArgument_inSyntaxComponentName,
+                                const GGS_String constinArgument_inKey,
+                                const GGS_lString constinArgument_inSyntaxComponentName,
                                 const GGS__5B_nonterminalDeclarationAST_5D_ constinArgument_inNonterminalDeclarationList,
                                 const GGS__5B_syntaxRuleAST_5D_ constinArgument_inRuleList,
                                 Compiler * inCompiler
@@ -2859,7 +2859,7 @@ void callExtensionMethod_analyzeInputParameter (cPtr_abstractInputParameter * in
                                                 const GGS_analysisContext constin_inAnalysisContext,
                                                 GGS_unifiedTypeMap & io_ioTypeMap,
                                                 const GGS_lexicalTypeEnum constin_inRequiredLexicalType,
-                                                const GGS_string constin_inLexicalAttributeName,
+                                                const GGS_String constin_inLexicalAttributeName,
                                                 GGS__5B_terminalCheckAssignement_5D_ & io_ioTerminalCheckAssignementList,
                                                 GGS_localVarManager & io_ioVariableMap,
                                                 Compiler * inCompiler
@@ -2893,7 +2893,7 @@ void callExtensionMethod_enterInstructionInSemanticContext (cPtr_semanticInstruc
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_analyzeSemanticInstruction (cPtr_semanticInstructionAST * inObject,
-                                                     const GGS_lstring constin_inUsefulnessCallerEntityName,
+                                                     const GGS_lString constin_inUsefulnessCallerEntityName,
                                                      GGS_usefulEntitiesGraph & io_ioUsefulEntitiesGraph,
                                                      const GGS_analysisContext constin_inAnalysisContext,
                                                      GGS_unifiedTypeMap & io_ioTypeMap,
@@ -2914,8 +2914,8 @@ void callExtensionMethod_analyzeSemanticInstruction (cPtr_semanticInstructionAST
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_getOptionalTypeName (GGS_galgasDeclarationAST & ioObject,
-                                          GGS_lstring & outArgument_outOptionalTypeName,
-                                          const GGS_lstring constinArgument_inTypeName,
+                                          GGS_lString & outArgument_outOptionalTypeName,
+                                          const GGS_lString constinArgument_inTypeName,
                                           const GGS_Bool constinArgument_inPredefined,
                                           Compiler * inCompiler
                                           COMMA_UNUSED_LOCATION_ARGS) {
@@ -2962,17 +2962,17 @@ GGS_semanticDeclarationWithHeaderForGeneration () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_grammarForGeneration GGS_grammarForGeneration::
-init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21__21__21_ (const GGS_string & in_infoMessage,
+init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21__21__21_ (const GGS_String & in_infoMessage,
                                                                                                     const GGS_Bool & in_generateHeader,
-                                                                                                    const GGS_string & in_implementationCppFileName,
-                                                                                                    const GGS_string & in_mGrammarName,
-                                                                                                    const GGS_string & in_mLexiqueName,
+                                                                                                    const GGS_String & in_implementationCppFileName,
+                                                                                                    const GGS_String & in_mGrammarName,
+                                                                                                    const GGS_String & in_mLexiqueName,
                                                                                                     const GGS_nonTerminalSymbolMapForGrammarAnalysis & in_mNonTerminalMapForGrammarAnalysis,
                                                                                                     const GGS__5B_nonTerminalToAdd_5D_ & in_mNonTerminalToAddList,
-                                                                                                    const GGS__5B_lstring_5D_ & in_mSyntaxComponents,
-                                                                                                    const GGS_string & in_mStartSymbolName,
+                                                                                                    const GGS__5B_lString_5D_ & in_mSyntaxComponents,
+                                                                                                    const GGS_String & in_mStartSymbolName,
                                                                                                     const GGS_Bool & in_mHasTranslateFeature,
-                                                                                                    const GGS_string & in_mCppFileContents,
+                                                                                                    const GGS_String & in_mCppFileContents,
                                                                                                     Compiler * inCompiler
                                                                                                     COMMA_LOCATION_ARGS) {
   cPtr_grammarForGeneration * object = nullptr ;
@@ -2986,17 +2986,17 @@ init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__2
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_grammarForGeneration::
-grammarForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21__21__21_ (const GGS_string & in_infoMessage,
+grammarForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21__21__21_ (const GGS_String & in_infoMessage,
                                                                                                                          const GGS_Bool & in_generateHeader,
-                                                                                                                         const GGS_string & in_implementationCppFileName,
-                                                                                                                         const GGS_string & in_mGrammarName,
-                                                                                                                         const GGS_string & in_mLexiqueName,
+                                                                                                                         const GGS_String & in_implementationCppFileName,
+                                                                                                                         const GGS_String & in_mGrammarName,
+                                                                                                                         const GGS_String & in_mLexiqueName,
                                                                                                                          const GGS_nonTerminalSymbolMapForGrammarAnalysis & in_mNonTerminalMapForGrammarAnalysis,
                                                                                                                          const GGS__5B_nonTerminalToAdd_5D_ & in_mNonTerminalToAddList,
-                                                                                                                         const GGS__5B_lstring_5D_ & in_mSyntaxComponents,
-                                                                                                                         const GGS_string & in_mStartSymbolName,
+                                                                                                                         const GGS__5B_lString_5D_ & in_mSyntaxComponents,
+                                                                                                                         const GGS_String & in_mStartSymbolName,
                                                                                                                          const GGS_Bool & in_mHasTranslateFeature,
-                                                                                                                         const GGS_string & in_mCppFileContents,
+                                                                                                                         const GGS_String & in_mCppFileContents,
                                                                                                                          Compiler * /* inCompiler */) {
   mProperty_infoMessage = in_infoMessage ;
   mProperty_generateHeader = in_generateHeader ;
@@ -3019,9 +3019,9 @@ GGS_semanticDeclarationWithHeaderForGeneration (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_grammarForGeneration::readProperty_mGrammarName (void) const {
+GGS_String GGS_grammarForGeneration::readProperty_mGrammarName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_string () ;
+    return GGS_String () ;
   }else{
     cPtr_grammarForGeneration * p = (cPtr_grammarForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_grammarForGeneration) ;
@@ -3031,9 +3031,9 @@ GGS_string GGS_grammarForGeneration::readProperty_mGrammarName (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_grammarForGeneration::readProperty_mLexiqueName (void) const {
+GGS_String GGS_grammarForGeneration::readProperty_mLexiqueName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_string () ;
+    return GGS_String () ;
   }else{
     cPtr_grammarForGeneration * p = (cPtr_grammarForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_grammarForGeneration) ;
@@ -3067,9 +3067,9 @@ GGS__5B_nonTerminalToAdd_5D_ GGS_grammarForGeneration::readProperty_mNonTerminal
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_ GGS_grammarForGeneration::readProperty_mSyntaxComponents (void) const {
+GGS__5B_lString_5D_ GGS_grammarForGeneration::readProperty_mSyntaxComponents (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS__5B_lstring_5D_ () ;
+    return GGS__5B_lString_5D_ () ;
   }else{
     cPtr_grammarForGeneration * p = (cPtr_grammarForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_grammarForGeneration) ;
@@ -3079,9 +3079,9 @@ GGS__5B_lstring_5D_ GGS_grammarForGeneration::readProperty_mSyntaxComponents (vo
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_grammarForGeneration::readProperty_mStartSymbolName (void) const {
+GGS_String GGS_grammarForGeneration::readProperty_mStartSymbolName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_string () ;
+    return GGS_String () ;
   }else{
     cPtr_grammarForGeneration * p = (cPtr_grammarForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_grammarForGeneration) ;
@@ -3103,9 +3103,9 @@ GGS_Bool GGS_grammarForGeneration::readProperty_mHasTranslateFeature (void) cons
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_grammarForGeneration::readProperty_mCppFileContents (void) const {
+GGS_String GGS_grammarForGeneration::readProperty_mCppFileContents (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_string () ;
+    return GGS_String () ;
   }else{
     cPtr_grammarForGeneration * p = (cPtr_grammarForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_grammarForGeneration) ;
@@ -3131,17 +3131,17 @@ mProperty_mCppFileContents () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_grammarForGeneration::cPtr_grammarForGeneration (const GGS_string & in_infoMessage,
+cPtr_grammarForGeneration::cPtr_grammarForGeneration (const GGS_String & in_infoMessage,
                                                       const GGS_Bool & in_generateHeader,
-                                                      const GGS_string & in_implementationCppFileName,
-                                                      const GGS_string & in_mGrammarName,
-                                                      const GGS_string & in_mLexiqueName,
+                                                      const GGS_String & in_implementationCppFileName,
+                                                      const GGS_String & in_mGrammarName,
+                                                      const GGS_String & in_mLexiqueName,
                                                       const GGS_nonTerminalSymbolMapForGrammarAnalysis & in_mNonTerminalMapForGrammarAnalysis,
                                                       const GGS__5B_nonTerminalToAdd_5D_ & in_mNonTerminalToAddList,
-                                                      const GGS__5B_lstring_5D_ & in_mSyntaxComponents,
-                                                      const GGS_string & in_mStartSymbolName,
+                                                      const GGS__5B_lString_5D_ & in_mSyntaxComponents,
+                                                      const GGS_String & in_mStartSymbolName,
                                                       const GGS_Bool & in_mHasTranslateFeature,
-                                                      const GGS_string & in_mCppFileContents,
+                                                      const GGS_String & in_mCppFileContents,
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) :
 cPtr_semanticDeclarationWithHeaderForGeneration (in_infoMessage, in_generateHeader, in_implementationCppFileName, inCompiler COMMA_THERE),
@@ -3201,7 +3201,7 @@ GGS_sortedNonTerminalSymbolForGrammarAnalysis & GGS_sortedNonTerminalSymbolForGr
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_sortedNonTerminalSymbolForGrammarAnalysis GGS_sortedNonTerminalSymbolForGrammarAnalysis::init_21__21__21_ (const GGS_lstring & in_mNonTerminalSymbol,
+GGS_sortedNonTerminalSymbolForGrammarAnalysis GGS_sortedNonTerminalSymbolForGrammarAnalysis::init_21__21__21_ (const GGS_lString & in_mNonTerminalSymbol,
                                                                                                                const GGS_u_33__32_ & in_mNonTerminalIndex,
                                                                                                                const GGS_nonterminalSymbolLabelMapForGrammarAnalysis & in_mNonterminalSymbolParametersMap,
                                                                                                                Compiler * inCompiler
@@ -3221,7 +3221,7 @@ void GGS_sortedNonTerminalSymbolForGrammarAnalysis::setInitializedProperties (Co
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_sortedNonTerminalSymbolForGrammarAnalysis::GGS_sortedNonTerminalSymbolForGrammarAnalysis (const GGS_lstring & inOperand0,
+GGS_sortedNonTerminalSymbolForGrammarAnalysis::GGS_sortedNonTerminalSymbolForGrammarAnalysis (const GGS_lString & inOperand0,
                                                                                               const GGS_u_33__32_ & inOperand1,
                                                                                               const GGS_nonterminalSymbolLabelMapForGrammarAnalysis & inOperand2) :
 mProperty_mNonTerminalSymbol (inOperand0),
@@ -3245,14 +3245,14 @@ void GGS_sortedNonTerminalSymbolForGrammarAnalysis::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_sortedNonTerminalSymbolForGrammarAnalysis::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_sortedNonTerminalSymbolForGrammarAnalysis::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@sortedNonTerminalSymbolForGrammarAnalysis" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3314,7 +3314,7 @@ void GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis::removeAll (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -3326,7 +3326,7 @@ GGS_string GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis::getter_descriptio
       s.appendCString ("s") ;
     }
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3622,7 +3622,7 @@ void extensionMethod_checkCompatibilityWithLet (const GGS_AccessControlAST inObj
   case GGS_AccessControlAST::Enumeration::enum_protectedSetAccess:
     {
       GenericArray <FixItDescription> fixItArray1 ;
-      inCompiler->emitSemanticError (constinArgument_inLocation, GGS_string ("'protected(set)' and 'let' are incompatible"), fixItArray1  COMMA_SOURCE_FILE ("accessControl.galgas4", 97)) ;
+      inCompiler->emitSemanticError (constinArgument_inLocation, GGS_String ("'protected(set)' and 'let' are incompatible"), fixItArray1  COMMA_SOURCE_FILE ("accessControl.galgas4", 97)) ;
     }
     break ;
   case GGS_AccessControlAST::Enumeration::enum_privateAccess:
@@ -3630,7 +3630,7 @@ void extensionMethod_checkCompatibilityWithLet (const GGS_AccessControlAST inObj
   case GGS_AccessControlAST::Enumeration::enum_privateSetAccess:
     {
       GenericArray <FixItDescription> fixItArray2 ;
-      inCompiler->emitSemanticError (constinArgument_inLocation, GGS_string ("'private(set)' and 'let' are incompatible"), fixItArray2  COMMA_SOURCE_FILE ("accessControl.galgas4", 100)) ;
+      inCompiler->emitSemanticError (constinArgument_inLocation, GGS_String ("'private(set)' and 'let' are incompatible"), fixItArray2  COMMA_SOURCE_FILE ("accessControl.galgas4", 100)) ;
     }
     break ;
   case GGS_AccessControlAST::Enumeration::enum_fileprivateAccess:
@@ -3640,7 +3640,7 @@ void extensionMethod_checkCompatibilityWithLet (const GGS_AccessControlAST inObj
       GGS_Location extractedValue_3664__0 ;
       temp_0.getAssociatedValuesFor_fileprivateSetAccess (extractedValue_3664__0) ;
       GenericArray <FixItDescription> fixItArray3 ;
-      inCompiler->emitSemanticError (constinArgument_inLocation, GGS_string ("'private(set)' and 'let' are incompatible"), fixItArray3  COMMA_SOURCE_FILE ("accessControl.galgas4", 103)) ;
+      inCompiler->emitSemanticError (constinArgument_inLocation, GGS_String ("'private(set)' and 'let' are incompatible"), fixItArray3  COMMA_SOURCE_FILE ("accessControl.galgas4", 103)) ;
     }
     break ;
   }
@@ -3671,7 +3671,7 @@ GGS_enumConstant & GGS_enumConstant::operator = (const GGS_enumConstant & inSour
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_enumConstant GGS_enumConstant::init_21__21_ (const GGS_lstring & in_name,
+GGS_enumConstant GGS_enumConstant::init_21__21_ (const GGS_lString & in_name,
                                                  const GGS__5B_associatedValue_5D_ & in_associatedValueTypeList,
                                                  Compiler * inCompiler
                                                  COMMA_UNUSED_LOCATION_ARGS) {
@@ -3689,7 +3689,7 @@ void GGS_enumConstant::setInitializedProperties (Compiler * /* inCompiler */) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_enumConstant::GGS_enumConstant (const GGS_lstring & inOperand0,
+GGS_enumConstant::GGS_enumConstant (const GGS_lString & inOperand0,
                                     const GGS__5B_associatedValue_5D_ & inOperand1) :
 mProperty_name (inOperand0),
 mProperty_associatedValueTypeList (inOperand1) {
@@ -3710,14 +3710,14 @@ void GGS_enumConstant::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_enumConstant::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_enumConstant::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@enumConstant" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3725,13 +3725,13 @@ GGS_string GGS_enumConstant::getter_description (UNUSED_LOCATION_ARGS) const {
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertKey (GGS_genericExtensionMethodListMap & ioObject,
-                                const GGS_string constinArgument_inKey,
-                                const GGS_lstring constinArgument_inValue,
+                                const GGS_String constinArgument_inKey,
+                                const GGS_lString constinArgument_inValue,
                                 Compiler * inCompiler
                                 COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_genericExtensionMethodListMap temp_0 = ioObject ;
-  GGS__5B_lstring_5D_ temp_1 = GGS__5B_lstring_5D_::init (SOURCE_FILE ("projectGlobalCheckings.galgas4", 36)) ;
-  GGS__5B_lstring_5D_ var_aList_1818 = temp_0.readProperty_dictionary ().readSubscript__3F__3F_default (constinArgument_inKey, temp_1, inCompiler COMMA_HERE) ;
+  GGS__5B_lString_5D_ temp_1 = GGS__5B_lString_5D_::init (SOURCE_FILE ("projectGlobalCheckings.galgas4", 36)) ;
+  GGS__5B_lString_5D_ var_aList_1818 = temp_0.readProperty_dictionary ().readSubscript__3F__3F_default (constinArgument_inKey, temp_1, inCompiler COMMA_HERE) ;
   var_aList_1818.plusPlusAssignOperation (constinArgument_inValue  COMMA_SOURCE_FILE ("projectGlobalCheckings.galgas4", 37)) ;
   ioObject.mProperty_dictionary.writeSubscript__3F_ (constinArgument_inKey, var_aList_1818, inCompiler COMMA_HERE) ; 
 }
@@ -3742,7 +3742,7 @@ void extensionSetter_insertKey (GGS_genericExtensionMethodListMap & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertKey (GGS_descendantClassListMap & ioObject,
-                                const GGS_string constinArgument_inKey,
+                                const GGS_String constinArgument_inKey,
                                 const GGS_unifiedTypeMapEntry constinArgument_inType,
                                 Compiler * inCompiler
                                 COMMA_UNUSED_LOCATION_ARGS) {
@@ -3760,11 +3760,11 @@ void extensionSetter_insertKey (GGS_descendantClassListMap & ioObject,
 void callExtensionMethod_generateActualParameter (cPtr_actualParameterForGeneration * inObject,
                                                   GGS_StringSet & io_ioInclusionSet,
                                                   GGS_u_33__32_ & io_ioTemporaryVariableIndex,
-                                                  GGS_string & io_ioImplementation,
-                                                  GGS__5B_string_5D_ & io_ioJokerParametersToReleaseList,
-                                                  GGS__5B_string_5D_ & io_ioOutputVariableList,
+                                                  GGS_String & io_ioImplementation,
+                                                  GGS__5B_String_5D_ & io_ioJokerParametersToReleaseList,
+                                                  GGS__5B_String_5D_ & io_ioOutputVariableList,
                                                   GGS_StringSet & io__5F_ioUnusedVariableCppNameSet,
-                                                  GGS_string & out_outCppName,
+                                                  GGS_String & out_outCppName,
                                                   Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) {
 //--- Drop output arguments
@@ -3781,7 +3781,7 @@ void callExtensionMethod_generateActualParameter (cPtr_actualParameterForGenerat
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_generatePoisonedVariables (cPtr_actualParameterForGeneration * inObject,
-                                                    GGS_string & io_ioImplementation,
+                                                    GGS_String & io_ioImplementation,
                                                     GGS_StringSet & io_ioUnusedVariableCppNameSet,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) {
@@ -3921,8 +3921,8 @@ GGS_actualParameterForGeneration () {
 
 GGS_outputInputActualParameterForGeneration GGS_outputInputActualParameterForGeneration::
 init_21__21__21__21_ (const GGS_unifiedTypeMapEntry & in_mFormalArgumentType,
-                      const GGS_string & in_mOutputInputVariableCppName,
-                      const GGS__5B_lstring_5D_ & in_mStructAttributeList,
+                      const GGS_String & in_mOutputInputVariableCppName,
+                      const GGS__5B_lString_5D_ & in_mStructAttributeList,
                       const GGS__5B_unifiedTypeMapEntry_5D_ & in_mTypeList,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
@@ -3938,8 +3938,8 @@ init_21__21__21__21_ (const GGS_unifiedTypeMapEntry & in_mFormalArgumentType,
 
 void cPtr_outputInputActualParameterForGeneration::
 outputInputActualParameterForGeneration_init_21__21__21__21_ (const GGS_unifiedTypeMapEntry & in_mFormalArgumentType,
-                                                              const GGS_string & in_mOutputInputVariableCppName,
-                                                              const GGS__5B_lstring_5D_ & in_mStructAttributeList,
+                                                              const GGS_String & in_mOutputInputVariableCppName,
+                                                              const GGS__5B_lString_5D_ & in_mStructAttributeList,
                                                               const GGS__5B_unifiedTypeMapEntry_5D_ & in_mTypeList,
                                                               Compiler * /* inCompiler */) {
   mProperty_mFormalArgumentType = in_mFormalArgumentType ;
@@ -3956,9 +3956,9 @@ GGS_actualParameterForGeneration (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_outputInputActualParameterForGeneration::readProperty_mOutputInputVariableCppName (void) const {
+GGS_String GGS_outputInputActualParameterForGeneration::readProperty_mOutputInputVariableCppName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_string () ;
+    return GGS_String () ;
   }else{
     cPtr_outputInputActualParameterForGeneration * p = (cPtr_outputInputActualParameterForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_outputInputActualParameterForGeneration) ;
@@ -3968,9 +3968,9 @@ GGS_string GGS_outputInputActualParameterForGeneration::readProperty_mOutputInpu
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_ GGS_outputInputActualParameterForGeneration::readProperty_mStructAttributeList (void) const {
+GGS__5B_lString_5D_ GGS_outputInputActualParameterForGeneration::readProperty_mStructAttributeList (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS__5B_lstring_5D_ () ;
+    return GGS__5B_lString_5D_ () ;
   }else{
     cPtr_outputInputActualParameterForGeneration * p = (cPtr_outputInputActualParameterForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_outputInputActualParameterForGeneration) ;
@@ -4004,8 +4004,8 @@ mProperty_mTypeList () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_outputInputActualParameterForGeneration::cPtr_outputInputActualParameterForGeneration (const GGS_unifiedTypeMapEntry & in_mFormalArgumentType,
-                                                                                            const GGS_string & in_mOutputInputVariableCppName,
-                                                                                            const GGS__5B_lstring_5D_ & in_mStructAttributeList,
+                                                                                            const GGS_String & in_mOutputInputVariableCppName,
+                                                                                            const GGS__5B_lString_5D_ & in_mStructAttributeList,
                                                                                             const GGS__5B_unifiedTypeMapEntry_5D_ & in_mTypeList,
                                                                                             Compiler * inCompiler
                                                                                             COMMA_LOCATION_ARGS) :
@@ -4057,7 +4057,7 @@ GGS_actualParameterForGeneration () {
 
 GGS_inputActualParameterForGeneration GGS_inputActualParameterForGeneration::
 init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mFormalArgumentType,
-                  const GGS_string & in_mInputActualCppName,
+                  const GGS_String & in_mInputActualCppName,
                   const GGS__5B_StringString_5D_ & in_mPoisonedVarNameList,
                   Compiler * inCompiler
                   COMMA_LOCATION_ARGS) {
@@ -4073,7 +4073,7 @@ init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mFormalArgumentType,
 
 void cPtr_inputActualParameterForGeneration::
 inputActualParameterForGeneration_init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mFormalArgumentType,
-                                                    const GGS_string & in_mInputActualCppName,
+                                                    const GGS_String & in_mInputActualCppName,
                                                     const GGS__5B_StringString_5D_ & in_mPoisonedVarNameList,
                                                     Compiler * /* inCompiler */) {
   mProperty_mFormalArgumentType = in_mFormalArgumentType ;
@@ -4089,9 +4089,9 @@ GGS_actualParameterForGeneration (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_inputActualParameterForGeneration::readProperty_mInputActualCppName (void) const {
+GGS_String GGS_inputActualParameterForGeneration::readProperty_mInputActualCppName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_string () ;
+    return GGS_String () ;
   }else{
     cPtr_inputActualParameterForGeneration * p = (cPtr_inputActualParameterForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_inputActualParameterForGeneration) ;
@@ -4124,7 +4124,7 @@ mProperty_mPoisonedVarNameList () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_inputActualParameterForGeneration::cPtr_inputActualParameterForGeneration (const GGS_unifiedTypeMapEntry & in_mFormalArgumentType,
-                                                                                const GGS_string & in_mInputActualCppName,
+                                                                                const GGS_String & in_mInputActualCppName,
                                                                                 const GGS__5B_StringString_5D_ & in_mPoisonedVarNameList,
                                                                                 Compiler * inCompiler
                                                                                 COMMA_LOCATION_ARGS) :
@@ -4174,7 +4174,7 @@ GGS_actualParameterForGeneration () {
 
 GGS_inputJokerParameterForGeneration GGS_inputJokerParameterForGeneration::
 init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mFormalArgumentType,
-                  const GGS_string & in_mInputActualCppName,
+                  const GGS_String & in_mInputActualCppName,
                   const GGS__5B_StringString_5D_ & in_mPoisonedVarNameList,
                   Compiler * inCompiler
                   COMMA_LOCATION_ARGS) {
@@ -4190,7 +4190,7 @@ init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mFormalArgumentType,
 
 void cPtr_inputJokerParameterForGeneration::
 inputJokerParameterForGeneration_init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mFormalArgumentType,
-                                                   const GGS_string & in_mInputActualCppName,
+                                                   const GGS_String & in_mInputActualCppName,
                                                    const GGS__5B_StringString_5D_ & in_mPoisonedVarNameList,
                                                    Compiler * /* inCompiler */) {
   mProperty_mFormalArgumentType = in_mFormalArgumentType ;
@@ -4206,9 +4206,9 @@ GGS_actualParameterForGeneration (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_inputJokerParameterForGeneration::readProperty_mInputActualCppName (void) const {
+GGS_String GGS_inputJokerParameterForGeneration::readProperty_mInputActualCppName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_string () ;
+    return GGS_String () ;
   }else{
     cPtr_inputJokerParameterForGeneration * p = (cPtr_inputJokerParameterForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_inputJokerParameterForGeneration) ;
@@ -4241,7 +4241,7 @@ mProperty_mPoisonedVarNameList () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_inputJokerParameterForGeneration::cPtr_inputJokerParameterForGeneration (const GGS_unifiedTypeMapEntry & in_mFormalArgumentType,
-                                                                              const GGS_string & in_mInputActualCppName,
+                                                                              const GGS_String & in_mInputActualCppName,
                                                                               const GGS__5B_StringString_5D_ & in_mPoisonedVarNameList,
                                                                               Compiler * inCompiler
                                                                               COMMA_LOCATION_ARGS) :
@@ -4316,14 +4316,14 @@ void GGS_overrideKind_2D_selectOverrideFirstBranch::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_overrideKind_2D_selectOverrideFirstBranch::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_overrideKind_2D_selectOverrideFirstBranch::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@overrideKind-selectOverrideFirstBranch" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -4382,14 +4382,14 @@ void GGS_overrideKind_2D_selectOverrideFirstBranch_3F_::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_overrideKind_2D_selectOverrideFirstBranch_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
+GGS_String GGS_overrideKind_2D_selectOverrideFirstBranch_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
-    result = GGS_string ("<not built>") ;
+    result = GGS_String ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    result = GGS_string ("<nil>") ;
+    result = GGS_String ("<nil>") ;
     break ;
   case OptionalState::valuated :
     result = mValue.getter_description (HERE) ;
@@ -4461,14 +4461,14 @@ void GGS_overrideKind_2D_selectOverrideNextBranches::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_overrideKind_2D_selectOverrideNextBranches::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_overrideKind_2D_selectOverrideNextBranches::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@overrideKind-selectOverrideNextBranches" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -4527,14 +4527,14 @@ void GGS_overrideKind_2D_selectOverrideNextBranches_3F_::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_overrideKind_2D_selectOverrideNextBranches_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
+GGS_String GGS_overrideKind_2D_selectOverrideNextBranches_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
-    result = GGS_string ("<not built>") ;
+    result = GGS_String ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    result = GGS_string ("<nil>") ;
+    result = GGS_String ("<nil>") ;
     break ;
   case OptionalState::valuated :
     result = mValue.getter_description (HERE) ;
@@ -4567,7 +4567,7 @@ GGS_internalTypeMapEx_2D_element & GGS_internalTypeMapEx_2D_element::operator = 
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_internalTypeMapEx_2D_element GGS_internalTypeMapEx_2D_element::init_21__21_ (const GGS_lstring & in_lkey,
+GGS_internalTypeMapEx_2D_element GGS_internalTypeMapEx_2D_element::init_21__21_ (const GGS_lString & in_lkey,
                                                                                  const GGS_unifiedTypeMapElementClass & in_mElement,
                                                                                  Compiler * inCompiler
                                                                                  COMMA_UNUSED_LOCATION_ARGS) {
@@ -4585,7 +4585,7 @@ void GGS_internalTypeMapEx_2D_element::setInitializedProperties (Compiler * /* i
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_internalTypeMapEx_2D_element::GGS_internalTypeMapEx_2D_element (const GGS_lstring & inOperand0,
+GGS_internalTypeMapEx_2D_element::GGS_internalTypeMapEx_2D_element (const GGS_lString & inOperand0,
                                                                     const GGS_unifiedTypeMapElementClass & inOperand1) :
 mProperty_lkey (inOperand0),
 mProperty_mElement (inOperand1) {
@@ -4606,14 +4606,14 @@ void GGS_internalTypeMapEx_2D_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_internalTypeMapEx_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_internalTypeMapEx_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@internalTypeMapEx-element" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -4672,14 +4672,14 @@ void GGS_internalTypeMapEx_2D_element_3F_::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_internalTypeMapEx_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
+GGS_String GGS_internalTypeMapEx_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
-    result = GGS_string ("<not built>") ;
+    result = GGS_String ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    result = GGS_string ("<nil>") ;
+    result = GGS_String ("<nil>") ;
     break ;
   case OptionalState::valuated :
     result = mValue.getter_description (HERE) ;
@@ -4712,7 +4712,7 @@ GGS_internalTypeMap_2D_element & GGS_internalTypeMap_2D_element::operator = (con
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_internalTypeMap_2D_element GGS_internalTypeMap_2D_element::init_21__21_ (const GGS_lstring & in_lkey,
+GGS_internalTypeMap_2D_element GGS_internalTypeMap_2D_element::init_21__21_ (const GGS_lString & in_lkey,
                                                                              const GGS_type & in_mType,
                                                                              Compiler * inCompiler
                                                                              COMMA_UNUSED_LOCATION_ARGS) {
@@ -4730,7 +4730,7 @@ void GGS_internalTypeMap_2D_element::setInitializedProperties (Compiler * /* inC
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_internalTypeMap_2D_element::GGS_internalTypeMap_2D_element (const GGS_lstring & inOperand0,
+GGS_internalTypeMap_2D_element::GGS_internalTypeMap_2D_element (const GGS_lString & inOperand0,
                                                                 const GGS_type & inOperand1) :
 mProperty_lkey (inOperand0),
 mProperty_mType (inOperand1) {
@@ -4751,14 +4751,14 @@ void GGS_internalTypeMap_2D_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_internalTypeMap_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_internalTypeMap_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@internalTypeMap-element" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -4817,14 +4817,14 @@ void GGS_internalTypeMap_2D_element_3F_::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_internalTypeMap_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
+GGS_String GGS_internalTypeMap_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
-    result = GGS_string ("<not built>") ;
+    result = GGS_String ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    result = GGS_string ("<nil>") ;
+    result = GGS_String ("<nil>") ;
     break ;
   case OptionalState::valuated :
     result = mValue.getter_description (HERE) ;
@@ -4898,14 +4898,14 @@ void GGS_unifiedTypeMapEntry_2D_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_unifiedTypeMapEntry_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_unifiedTypeMapEntry_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@unifiedTypeMapEntry-element" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -4981,14 +4981,14 @@ ComparisonResult GGS_unifiedTypeMapEntry_2D_element_3F_::objectCompare (const GG
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_unifiedTypeMapEntry_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
+GGS_String GGS_unifiedTypeMapEntry_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
-    result = GGS_string ("<not built>") ;
+    result = GGS_String ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    result = GGS_string ("<nil>") ;
+    result = GGS_String ("<nil>") ;
     break ;
   case OptionalState::valuated :
     result = mValue.getter_description (HERE) ;
@@ -5027,7 +5027,7 @@ GGS_semanticInstructionAST () {
 
 GGS_superMethodCallInstructionAST GGS_superMethodCallInstructionAST::
 init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
-                  const GGS_lstring & in_mMethodName,
+                  const GGS_lString & in_mMethodName,
                   const GGS__5B_actualParameterAST_5D_ & in_mActualParameterList,
                   Compiler * inCompiler
                   COMMA_LOCATION_ARGS) {
@@ -5043,7 +5043,7 @@ init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
 
 void cPtr_superMethodCallInstructionAST::
 superMethodCallInstructionAST_init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
-                                                const GGS_lstring & in_mMethodName,
+                                                const GGS_lString & in_mMethodName,
                                                 const GGS__5B_actualParameterAST_5D_ & in_mActualParameterList,
                                                 Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
@@ -5059,9 +5059,9 @@ GGS_semanticInstructionAST (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_superMethodCallInstructionAST::readProperty_mMethodName (void) const {
+GGS_lString GGS_superMethodCallInstructionAST::readProperty_mMethodName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_lString () ;
   }else{
     cPtr_superMethodCallInstructionAST * p = (cPtr_superMethodCallInstructionAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_superMethodCallInstructionAST) ;
@@ -5094,7 +5094,7 @@ mProperty_mActualParameterList () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_superMethodCallInstructionAST::cPtr_superMethodCallInstructionAST (const GGS_Location & in_mInstructionLocation,
-                                                                        const GGS_lstring & in_mMethodName,
+                                                                        const GGS_lString & in_mMethodName,
                                                                         const GGS__5B_actualParameterAST_5D_ & in_mActualParameterList,
                                                                         Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) :
@@ -5187,14 +5187,14 @@ ComparisonResult GGS_type_3F_::objectCompare (const GGS_type_3F_ & inOperand) co
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_type_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
+GGS_String GGS_type_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
-    result = GGS_string ("<not built>") ;
+    result = GGS_String ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    result = GGS_string ("<nil>") ;
+    result = GGS_String ("<nil>") ;
     break ;
   case OptionalState::valuated :
     result = mValue.getter_description (HERE) ;
@@ -6034,12 +6034,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -6069,12 +6069,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -6099,12 +6099,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (184)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -6159,12 +6159,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -6383,11 +6383,11 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__7B_, BOTTOM_UP_SHIFT (244)
 , BOTTOM_UP_END
 // State S100 (index = 1360)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (245)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (245)
 , BOTTOM_UP_END
 // State S101 (index = 1363)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (760)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (246)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (246)
 , BOTTOM_UP_END
 // State S102 (index = 1368)
 , Lexique_galgasScanner_34_::kToken__7B_, BOTTOM_UP_SHIFT (248)
@@ -6534,7 +6534,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (280)
 , BOTTOM_UP_END
 // State S135 (index = 1557)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (281)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (281)
 , BOTTOM_UP_END
 // State S136 (index = 1560)
 , Lexique_galgasScanner_34_::kToken__3A_, BOTTOM_UP_SHIFT (282)
@@ -6557,13 +6557,13 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (579)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_REDUCE (579)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__21_selector_3A_, BOTTOM_UP_SHIFT (287)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_REDUCE (579)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_REDUCE (579)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_REDUCE (579)
@@ -6598,12 +6598,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -6851,12 +6851,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -6989,12 +6989,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (562)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -7047,7 +7047,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (580)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (311)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (311)
 , Lexique_galgasScanner_34_::kToken_proc, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken__21_, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken__7C_, BOTTOM_UP_REDUCE (580)
@@ -7239,12 +7239,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -7264,12 +7264,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -7410,12 +7410,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -7435,12 +7435,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -7464,13 +7464,13 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (575)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_REDUCE (575)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__21_selector_3A_, BOTTOM_UP_SHIFT (326)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_REDUCE (575)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_REDUCE (575)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_REDUCE (575)
@@ -7714,12 +7714,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -8664,12 +8664,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -8689,12 +8689,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -8714,12 +8714,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -8739,12 +8739,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -8764,12 +8764,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -8789,13 +8789,13 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (579)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_REDUCE (579)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__21_selector_3A_, BOTTOM_UP_SHIFT (287)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_REDUCE (579)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_REDUCE (579)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_REDUCE (579)
@@ -9005,12 +9005,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (184)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -9058,12 +9058,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
 , Lexique_galgasScanner_34_::kToken__7B_, BOTTOM_UP_SHIFT (416)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -9251,7 +9251,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S221 (index = 6731)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (426)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (427)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (427)
 , Lexique_galgasScanner_34_::kToken_list, BOTTOM_UP_SHIFT (428)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (429)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (430)
@@ -9371,7 +9371,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__3A_, BOTTOM_UP_SHIFT (457)
 , BOTTOM_UP_END
 // State S238 (index = 6922)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (458)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (458)
 , BOTTOM_UP_END
 // State S239 (index = 6925)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_SHIFT (459)
@@ -9404,14 +9404,14 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S246 (index = 6962)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (760)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (246)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (246)
 , BOTTOM_UP_END
 // State S247 (index = 6967)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_SHIFT (471)
 , BOTTOM_UP_END
 // State S248 (index = 6970)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (762)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (472)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (472)
 , BOTTOM_UP_END
 // State S249 (index = 6975)
 , Lexique_galgasScanner_34_::kToken__7B_, BOTTOM_UP_SHIFT (474)
@@ -9596,12 +9596,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_REDUCE (578)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (578)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (578)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_REDUCE (578)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_REDUCE (578)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_REDUCE (578)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (578)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_REDUCE (578)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_REDUCE (578)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_REDUCE (578)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_REDUCE (578)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_REDUCE (578)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_REDUCE (578)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_REDUCE (578)
@@ -9624,12 +9624,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -9651,7 +9651,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (532)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (421)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (421)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_REDUCE (421)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_REDUCE (421)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_REDUCE (421)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (421)
 , Lexique_galgasScanner_34_::kToken__21_selector_3A_, BOTTOM_UP_SHIFT (533)
@@ -9660,7 +9660,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_selector_3A_, BOTTOM_UP_SHIFT (536)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_REDUCE (421)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_REDUCE (421)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_REDUCE (421)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_REDUCE (421)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_REDUCE (421)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_REDUCE (421)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_REDUCE (421)
@@ -9680,12 +9680,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -9705,12 +9705,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -9730,12 +9730,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -9755,12 +9755,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -9780,12 +9780,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -9805,12 +9805,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -9830,12 +9830,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -9855,12 +9855,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -9948,12 +9948,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -10371,13 +10371,13 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (575)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_REDUCE (575)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__21_selector_3A_, BOTTOM_UP_SHIFT (326)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_REDUCE (575)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_REDUCE (575)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_REDUCE (575)
@@ -10440,7 +10440,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (580)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (311)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (311)
 , Lexique_galgasScanner_34_::kToken_proc, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken__21_, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken__7C_, BOTTOM_UP_REDUCE (580)
@@ -10854,12 +10854,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (184)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -10887,12 +10887,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -10912,12 +10912,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -10937,12 +10937,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -11239,12 +11239,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_REDUCE (574)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (574)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (574)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_REDUCE (574)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_REDUCE (574)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_REDUCE (574)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (574)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_REDUCE (574)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_REDUCE (574)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_REDUCE (574)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_REDUCE (574)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_REDUCE (574)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_REDUCE (574)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_REDUCE (574)
@@ -11270,12 +11270,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -11406,13 +11406,13 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (575)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_REDUCE (575)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__21_selector_3A_, BOTTOM_UP_SHIFT (326)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_REDUCE (575)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_REDUCE (575)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_REDUCE (575)
@@ -11439,12 +11439,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (566)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -11688,12 +11688,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -11716,13 +11716,13 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (579)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_REDUCE (579)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__21_selector_3A_, BOTTOM_UP_SHIFT (287)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_REDUCE (579)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_REDUCE (579)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_REDUCE (579)
@@ -11852,12 +11852,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -11877,12 +11877,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -11902,12 +11902,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -11927,12 +11927,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -11952,12 +11952,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -12082,12 +12082,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -12107,12 +12107,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -12132,12 +12132,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -12157,12 +12157,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -12182,12 +12182,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -12207,12 +12207,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -12331,12 +12331,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -12356,12 +12356,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -12381,12 +12381,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -12406,12 +12406,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -12431,12 +12431,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -12456,12 +12456,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -12481,12 +12481,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -12506,12 +12506,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -12711,12 +12711,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -12736,12 +12736,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -12850,12 +12850,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -12875,12 +12875,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -12900,12 +12900,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -12925,12 +12925,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -12950,12 +12950,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -13280,12 +13280,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -13305,12 +13305,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -13411,12 +13411,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (184)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -13441,12 +13441,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -13468,12 +13468,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (184)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -13524,12 +13524,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -13621,12 +13621,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -14164,7 +14164,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_guard, BOTTOM_UP_REDUCE (348)
 , BOTTOM_UP_END
 // State S457 (index = 15851)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (679)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (679)
 , BOTTOM_UP_END
 // State S458 (index = 15854)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_SHIFT (680)
@@ -14239,7 +14239,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S472 (index = 15954)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (762)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (472)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (472)
 , BOTTOM_UP_END
 // State S473 (index = 15959)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_SHIFT (692)
@@ -14354,12 +14354,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
 , Lexique_galgasScanner_34_::kToken__7B_, BOTTOM_UP_SHIFT (718)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -14598,13 +14598,13 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (575)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_REDUCE (575)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__21_selector_3A_, BOTTOM_UP_SHIFT (326)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_REDUCE (575)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_REDUCE (575)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_REDUCE (575)
@@ -14650,12 +14650,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_REDUCE (420)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (420)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (420)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_REDUCE (420)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_REDUCE (420)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_REDUCE (420)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (420)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_REDUCE (420)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_REDUCE (420)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_REDUCE (420)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_REDUCE (420)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_REDUCE (420)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_REDUCE (420)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_REDUCE (420)
@@ -14725,12 +14725,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -15175,13 +15175,13 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (575)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_REDUCE (575)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__21_selector_3A_, BOTTOM_UP_SHIFT (326)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_REDUCE (575)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_REDUCE (575)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_REDUCE (575)
@@ -15316,12 +15316,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -15341,12 +15341,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -15679,7 +15679,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__29__23_string_22__22__22_, BOTTOM_UP_REDUCE (98)
 , BOTTOM_UP_END
 // State S572 (index = 18536)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (813)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (813)
 , BOTTOM_UP_END
 // State S573 (index = 18539)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (133)
@@ -19161,13 +19161,13 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (579)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_REDUCE (579)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__21_selector_3A_, BOTTOM_UP_SHIFT (287)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_REDUCE (579)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_REDUCE (579)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_REDUCE (579)
@@ -19439,12 +19439,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -19567,12 +19567,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -19777,10 +19777,10 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_proc, BOTTOM_UP_REDUCE (57)
 , BOTTOM_UP_END
 // State S658 (index = 26474)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (899)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (899)
 , BOTTOM_UP_END
 // State S659 (index = 26477)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (900)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (900)
 , BOTTOM_UP_END
 // State S660 (index = 26480)
 , Lexique_galgasScanner_34_::kToken_case, BOTTOM_UP_REDUCE (41)
@@ -19801,7 +19801,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__7C_, BOTTOM_UP_REDUCE (53)
 , BOTTOM_UP_END
 // State S663 (index = 26507)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (902)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (902)
 , BOTTOM_UP_END
 // State S664 (index = 26510)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (903)
@@ -19817,7 +19817,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S665 (index = 26531)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (426)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (427)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (427)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (429)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (430)
 , BOTTOM_UP_END
@@ -19921,7 +19921,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 // State S679 (index = 26695)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (451)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (451)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (924)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (924)
 , Lexique_galgasScanner_34_::kToken_project, BOTTOM_UP_REDUCE (451)
 , Lexique_galgasScanner_34_::kToken_with, BOTTOM_UP_REDUCE (451)
 , BOTTOM_UP_END
@@ -19976,10 +19976,10 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_, BOTTOM_UP_REDUCE (210)
 , BOTTOM_UP_END
 // State S688 (index = 26782)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (933)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (933)
 , BOTTOM_UP_END
 // State S689 (index = 26785)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (934)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (934)
 , BOTTOM_UP_END
 // State S690 (index = 26788)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_SHIFT (935)
@@ -20700,13 +20700,13 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (579)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_REDUCE (579)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__21_selector_3A_, BOTTOM_UP_SHIFT (287)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_REDUCE (579)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_REDUCE (579)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_REDUCE (579)
@@ -20730,7 +20730,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (532)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (421)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (421)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_REDUCE (421)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_REDUCE (421)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_REDUCE (421)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (421)
 , Lexique_galgasScanner_34_::kToken__21_selector_3A_, BOTTOM_UP_SHIFT (533)
@@ -20739,7 +20739,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_selector_3A_, BOTTOM_UP_SHIFT (536)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_REDUCE (421)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_REDUCE (421)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_REDUCE (421)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_REDUCE (421)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_REDUCE (421)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_REDUCE (421)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_REDUCE (421)
@@ -20846,12 +20846,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -21274,13 +21274,13 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (575)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_REDUCE (575)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__21_selector_3A_, BOTTOM_UP_SHIFT (326)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_REDUCE (575)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_REDUCE (575)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_REDUCE (575)
@@ -21416,13 +21416,13 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (575)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_REDUCE (575)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__21_selector_3A_, BOTTOM_UP_SHIFT (326)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_REDUCE (575)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_REDUCE (575)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_REDUCE (575)
@@ -21896,12 +21896,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -22075,13 +22075,13 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (575)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_REDUCE (575)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__21_selector_3A_, BOTTOM_UP_SHIFT (326)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_REDUCE (575)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_REDUCE (575)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_REDUCE (575)
@@ -24868,12 +24868,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -24967,12 +24967,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -24992,12 +24992,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -25080,12 +25080,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (184)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -25178,12 +25178,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -25207,12 +25207,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -25656,7 +25656,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 // State S924 (index = 37430)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (451)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (451)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (924)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (924)
 , Lexique_galgasScanner_34_::kToken_project, BOTTOM_UP_REDUCE (451)
 , Lexique_galgasScanner_34_::kToken_with, BOTTOM_UP_REDUCE (451)
 , BOTTOM_UP_END
@@ -25667,7 +25667,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_with, BOTTOM_UP_REDUCE (73)
 , BOTTOM_UP_END
 // State S926 (index = 37450)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (1114)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (1114)
 , BOTTOM_UP_END
 // State S927 (index = 37453)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (1115)
@@ -26192,12 +26192,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -26389,12 +26389,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -26599,12 +26599,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -27333,12 +27333,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -27358,12 +27358,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -27383,12 +27383,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -27619,10 +27619,10 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__23_errorMessage, BOTTOM_UP_REDUCE (345)
 , BOTTOM_UP_END
 // State S1086 (index = 40874)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (1241)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (1241)
 , BOTTOM_UP_END
 // State S1087 (index = 40877)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (1242)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (1242)
 , BOTTOM_UP_END
 // State S1088 (index = 40880)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_SHIFT (1243)
@@ -27718,7 +27718,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S1096 (index = 41040)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (426)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (427)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (427)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (429)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (430)
 , BOTTOM_UP_END
@@ -27785,7 +27785,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__23_errorMessage, BOTTOM_UP_REDUCE (332)
 , BOTTOM_UP_END
 // State S1107 (index = 41143)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (1253)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (1253)
 , BOTTOM_UP_END
 // State S1108 (index = 41146)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (314)
@@ -27832,7 +27832,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S1115 (index = 41211)
 , Lexique_galgasScanner_34_::kToken__3A_, BOTTOM_UP_SHIFT (1257)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (1258)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (1258)
 , BOTTOM_UP_END
 // State S1116 (index = 41216)
 , Lexique_galgasScanner_34_::kToken__2A_, BOTTOM_UP_SHIFT (1259)
@@ -28263,22 +28263,22 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (698)
 , BOTTOM_UP_END
 // State S1166 (index = 41922)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (1306)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (1306)
 , BOTTOM_UP_END
 // State S1167 (index = 41925)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (1307)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (1307)
 , BOTTOM_UP_END
 // State S1168 (index = 41928)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (1308)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (1308)
 , BOTTOM_UP_END
 // State S1169 (index = 41931)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (1309)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (1309)
 , BOTTOM_UP_END
 // State S1170 (index = 41934)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (1310)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (1310)
 , BOTTOM_UP_END
 // State S1171 (index = 41937)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (1311)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (1311)
 , BOTTOM_UP_END
 // State S1172 (index = 41940)
 , Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_SHIFT (999)
@@ -28425,12 +28425,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (184)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -28482,12 +28482,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -28511,12 +28511,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -29142,12 +29142,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -29222,12 +29222,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -29389,7 +29389,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S1250 (index = 43920)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (426)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (427)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (427)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (429)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (430)
 , BOTTOM_UP_END
@@ -29440,7 +29440,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (435)
 , BOTTOM_UP_END
 // State S1257 (index = 44003)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (1373)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (1373)
 , BOTTOM_UP_END
 // State S1258 (index = 44006)
 , Lexique_galgasScanner_34_::kToken__3A_, BOTTOM_UP_SHIFT (1374)
@@ -29469,12 +29469,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -30622,7 +30622,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_rewind, BOTTOM_UP_REDUCE (108)
 , BOTTOM_UP_END
 // State S1371 (index = 46025)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (1468)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (1468)
 , BOTTOM_UP_END
 // State S1372 (index = 46028)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (1470)
@@ -30633,7 +30633,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (438)
 , BOTTOM_UP_END
 // State S1374 (index = 46038)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (1472)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (1472)
 , BOTTOM_UP_END
 // State S1375 (index = 46041)
 , Lexique_galgasScanner_34_::kToken__28_, BOTTOM_UP_SHIFT (1473)
@@ -31127,12 +31127,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -31176,7 +31176,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (710)
 , BOTTOM_UP_END
 // State S1419 (index = 46989)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (1504)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (1504)
 , BOTTOM_UP_END
 // State S1420 (index = 46992)
 , Lexique_galgasScanner_34_::kToken_let, BOTTOM_UP_REDUCE (195)
@@ -31260,12 +31260,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (147)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (148)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (149)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (149)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (152)
 , Lexique_galgasScanner_34_::kToken__22__22__22_string_23__28_, BOTTOM_UP_SHIFT (153)
-, Lexique_galgasScanner_34_::kToken__22__22__22_string_22__22__22_, BOTTOM_UP_SHIFT (154)
+, Lexique_galgasScanner_34_::kToken__22__22__22_multi_2D_line_2D_string_22__22__22_, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (156)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (157)
@@ -31598,7 +31598,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (449)
 , Lexique_galgasScanner_34_::kToken_label, BOTTOM_UP_REDUCE (449)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (449)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (1554)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (1554)
 , BOTTOM_UP_END
 // State S1473 (index = 47677)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (1556)
@@ -32310,7 +32310,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S1545 (index = 48877)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (426)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (427)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (427)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (429)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (430)
 , BOTTOM_UP_END
@@ -32346,7 +32346,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__2D__3E_, BOTTOM_UP_SHIFT (1614)
 , BOTTOM_UP_END
 // State S1551 (index = 48933)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (1468)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (1468)
 , BOTTOM_UP_END
 // State S1552 (index = 48936)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_SHIFT (1617)
@@ -32358,7 +32358,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (449)
 , Lexique_galgasScanner_34_::kToken_label, BOTTOM_UP_REDUCE (449)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (449)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (1554)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (1554)
 , BOTTOM_UP_END
 // State S1555 (index = 48951)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (1115)
@@ -32828,7 +32828,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 // State S1633 (index = 49647)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (461)
 , Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_REDUCE (461)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (1672)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (1672)
 , BOTTOM_UP_END
 // State S1634 (index = 49654)
 , Lexique_galgasScanner_34_::kToken__28_, BOTTOM_UP_SHIFT (1341)
@@ -33362,7 +33362,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 // State S1698 (index = 50520)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (461)
 , Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_REDUCE (461)
-, Lexique_galgasScanner_34_::kToken__22_string_22_, BOTTOM_UP_SHIFT (1672)
+, Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (1672)
 , BOTTOM_UP_END
 // State S1699 (index = 50527)
 , Lexique_galgasScanner_34_::kToken_super, BOTTOM_UP_REDUCE (458)
@@ -38996,7 +38996,7 @@ void cGrammar_galgas_34_Grammar::nt_type_5F_definition_indexing (Lexique_galgasS
 }
 
 void cGrammar_galgas_34_Grammar::nt_type_5F_definition_ (GGS_galgasDeclarationAST &  parameter_1,
-                                GGS_lstring &  parameter_2,
+                                GGS_lString &  parameter_2,
                                 Lexique_galgasScanner_34_ * inLexique) {
   if (inLexique->nextProductionIndex () == 185) {
   rule_galgas_34_Syntax_type_5F_definition_i185_(parameter_1, parameter_2, inLexique) ;
@@ -39029,7 +39029,7 @@ void cGrammar_galgas_34_Grammar::nt_simple_5F_type_5F_definition_indexing (Lexiq
 }
 
 void cGrammar_galgas_34_Grammar::nt_simple_5F_type_5F_definition_ (GGS_galgasDeclarationAST &  parameter_1,
-                                GGS_lstring &  parameter_2,
+                                GGS_lString &  parameter_2,
                                 Lexique_galgasScanner_34_ * inLexique) {
   switch (inLexique->nextProductionIndex ()) {
   case 186 :
@@ -39665,8 +39665,8 @@ void cGrammar_galgas_34_Grammar::nt_grammar_5F_instruction_5F_core_indexing (Lex
 void cGrammar_galgas_34_Grammar::nt_grammar_5F_instruction_5F_core_ (GGS_galgasDeclarationAST &  parameter_1,
                                 const GGS_Location  parameter_2,
                                 const GGS__5B_actualParameterAST_5D_  parameter_3,
-                                const GGS_lstring  parameter_4,
-                                const GGS_lstring  parameter_5,
+                                const GGS_lString  parameter_4,
+                                const GGS_lString  parameter_5,
                                 GGS_semanticInstructionAST &  parameter_6,
                                 Lexique_galgasScanner_34_ * inLexique) {
   switch (inLexique->nextProductionIndex ()) {
@@ -39781,7 +39781,7 @@ void cGrammar_galgas_34_Grammar::nt_switch_5F_case_indexing (Lexique_galgasScann
 }
 
 void cGrammar_galgas_34_Grammar::nt_switch_5F_case_ (GGS_galgasDeclarationAST &  parameter_1,
-                                GGS__5B_lstring_5D_ &  parameter_2,
+                                GGS__5B_lString_5D_ &  parameter_2,
                                 GGS__5B_switchExtractedValuesAST_5D_ &  parameter_3,
                                 Lexique_galgasScanner_34_ * inLexique) {
   if (inLexique->nextProductionIndex () == 25) {
@@ -40524,11 +40524,11 @@ void cGrammar_galgas_34_Grammar::performOnlySyntaxAnalysis (Compiler * inCompile
 //--------------------------------------------------------------------------------------------------
 
 void cGrammar_galgas_34_Grammar::performSourceFileParsing_ (Compiler * inCompiler,
-                                GGS_lstring inFilePath,
+                                GGS_lString inFilePath,
                                 GGS_galgasDeclarationAST &  parameter_1
                                 COMMA_LOCATION_ARGS) {
   if (inFilePath.isValid ()) {
-    const GGS_string filePathAsString = inFilePath.readProperty_string () ;
+    const GGS_String filePathAsString = inFilePath.readProperty_string () ;
     String filePath = filePathAsString.stringValue () ;
     if (! FileManager::isAbsolutePath (filePath)) {
       filePath = inCompiler->sourceFilePath ().deletingLastPathComponent ().appendingPathComponent (filePath) ;
@@ -40567,8 +40567,8 @@ void cGrammar_galgas_34_Grammar::performSourceFileParsing_ (Compiler * inCompile
 //--------------------------------------------------------------------------------------------------
 
 void cGrammar_galgas_34_Grammar::_performSourceStringParsing_ (Compiler * inCompiler,
-                                GGS_string inSourceString,
-                                GGS_string inNameString,
+                                GGS_String inSourceString,
+                                GGS_String inNameString,
                                 GGS_galgasDeclarationAST &  parameter_1
                                 COMMA_UNUSED_LOCATION_ARGS) {
   if (inSourceString.isValid () && inNameString.isValid ()) {
@@ -40651,7 +40651,7 @@ void cGrammar_galgas_34_Grammar::nt_poisoned_5F_var_5F_list_indexing (Lexique_ga
   }
 }
 
-void cGrammar_galgas_34_Grammar::nt_poisoned_5F_var_5F_list_ (GGS__5B_lstring_5D_ &  parameter_1,
+void cGrammar_galgas_34_Grammar::nt_poisoned_5F_var_5F_list_ (GGS__5B_lString_5D_ &  parameter_1,
                                 Lexique_galgasScanner_34_ * inLexique) {
   switch (inLexique->nextProductionIndex ()) {
   case 69 :
@@ -40750,7 +40750,7 @@ void cGrammar_galgas_34_Grammar::nt_grammar_5F_start_5F_symbol_5F_label_indexing
 }
 
 void cGrammar_galgas_34_Grammar::nt_grammar_5F_start_5F_symbol_5F_label_ (GGS_galgasDeclarationAST &  parameter_1,
-                                const GGS_lstring  parameter_2,
+                                const GGS_lString  parameter_2,
                                 GGS__5B_nonTerminalLabelAST_5D_ &  parameter_3,
                                 Lexique_galgasScanner_34_ * inLexique) {
   if (inLexique->nextProductionIndex () == 80) {
@@ -40799,7 +40799,7 @@ void cGrammar_galgas_34_Grammar::nt_label_5F_formal_5F_parameter_indexing (Lexiq
 }
 
 void cGrammar_galgas_34_Grammar::nt_label_5F_formal_5F_parameter_ (GGS_galgasDeclarationAST &  parameter_1,
-                                GGS_lstring &  parameter_2,
+                                GGS_lString &  parameter_2,
                                 GGS__5B_formalParameterAST_5D_ &  parameter_3,
                                 Lexique_galgasScanner_34_ * inLexique) {
   switch (inLexique->nextProductionIndex ()) {
@@ -40973,7 +40973,7 @@ void cGrammar_galgas_34_Grammar::nt_template_5F_switch_5F_case_indexing (Lexique
   }
 }
 
-void cGrammar_galgas_34_Grammar::nt_template_5F_switch_5F_case_ (GGS__5B_lstring_5D_ &  parameter_1,
+void cGrammar_galgas_34_Grammar::nt_template_5F_switch_5F_case_ (GGS__5B_lString_5D_ &  parameter_1,
                                 GGS__5B_switchExtractedValuesAST_5D_ &  parameter_2,
                                 Lexique_galgasScanner_34_ * inLexique) {
   if (inLexique->nextProductionIndex () == 95) {
@@ -41151,8 +41151,8 @@ void cGrammar_galgas_34_Grammar::nt_primary_5F_beginning_5F_by_5F_type_5F_dot_5F
   }
 }
 
-void cGrammar_galgas_34_Grammar::nt_primary_5F_beginning_5F_by_5F_type_5F_dot_5F_name_ (const GGS_lstring  parameter_1,
-                                const GGS_lstring  parameter_2,
+void cGrammar_galgas_34_Grammar::nt_primary_5F_beginning_5F_by_5F_type_5F_dot_5F_name_ (const GGS_lString  parameter_1,
+                                const GGS_lString  parameter_2,
                                 GGS_galgasDeclarationAST &  parameter_3,
                                 GGS_semanticExpressionAST &  parameter_4,
                                 Lexique_galgasScanner_34_ * inLexique) {
@@ -41183,7 +41183,7 @@ void cGrammar_galgas_34_Grammar::nt_primary_5F_beginning_5F_by_5F_type_indexing 
   }
 }
 
-void cGrammar_galgas_34_Grammar::nt_primary_5F_beginning_5F_by_5F_type_ (const GGS_lstring  parameter_1,
+void cGrammar_galgas_34_Grammar::nt_primary_5F_beginning_5F_by_5F_type_ (const GGS_lString  parameter_1,
                                 GGS_galgasDeclarationAST &  parameter_2,
                                 GGS_semanticExpressionAST &  parameter_3,
                                 Lexique_galgasScanner_34_ * inLexique) {
@@ -41322,7 +41322,7 @@ void cGrammar_galgas_34_Grammar::nt_simple_5F_type_5F_followed_5F_by_5F_dot_5F_t
   }
 }
 
-void cGrammar_galgas_34_Grammar::nt_simple_5F_type_5F_followed_5F_by_5F_dot_5F_type_ (const GGS_lstring  parameter_1,
+void cGrammar_galgas_34_Grammar::nt_simple_5F_type_5F_followed_5F_by_5F_dot_5F_type_ (const GGS_lString  parameter_1,
                                 GGS_galgasDeclarationAST &  parameter_2,
                                 GGS_semanticExpressionAST &  parameter_3,
                                 Lexique_galgasScanner_34_ * inLexique) {
@@ -41497,7 +41497,7 @@ void cGrammar_galgas_34_Grammar::nt_method_5F_declaration_indexing (Lexique_galg
   }
 }
 
-void cGrammar_galgas_34_Grammar::nt_method_5F_declaration_ (const GGS_lstring  parameter_1,
+void cGrammar_galgas_34_Grammar::nt_method_5F_declaration_ (const GGS_lString  parameter_1,
                                 GGS_galgasDeclarationAST &  parameter_2,
                                 Lexique_galgasScanner_34_ * inLexique) {
   switch (inLexique->nextProductionIndex ()) {
@@ -41783,7 +41783,7 @@ void cGrammar_galgas_34_Grammar::nt_externtype_5F_cpp_5F_predeclaration_indexing
   }
 }
 
-void cGrammar_galgas_34_Grammar::nt_externtype_5F_cpp_5F_predeclaration_ (GGS_string &  parameter_1,
+void cGrammar_galgas_34_Grammar::nt_externtype_5F_cpp_5F_predeclaration_ (GGS_String &  parameter_1,
                                 Lexique_galgasScanner_34_ * inLexique) {
   if (inLexique->nextProductionIndex () == 203) {
   rule_galgas_34_Syntax_externtype_5F_cpp_5F_predeclaration_i203_(parameter_1, inLexique) ;
@@ -41806,7 +41806,7 @@ void cGrammar_galgas_34_Grammar::nt_externtype_5F_cpp_5F_classdeclaration_indexi
   }
 }
 
-void cGrammar_galgas_34_Grammar::nt_externtype_5F_cpp_5F_classdeclaration_ (GGS_string &  parameter_1,
+void cGrammar_galgas_34_Grammar::nt_externtype_5F_cpp_5F_classdeclaration_ (GGS_String &  parameter_1,
                                 Lexique_galgasScanner_34_ * inLexique) {
   if (inLexique->nextProductionIndex () == 204) {
   rule_galgas_34_Syntax_externtype_5F_cpp_5F_classdeclaration_i204_(parameter_1, inLexique) ;
@@ -41950,7 +41950,7 @@ void cGrammar_galgas_34_Grammar::nt_syntax_5F_rule_5F_label_indexing (Lexique_ga
 }
 
 void cGrammar_galgas_34_Grammar::nt_syntax_5F_rule_5F_label_ (GGS_galgasDeclarationAST &  parameter_1,
-                                const GGS_lstring  parameter_2,
+                                const GGS_lString  parameter_2,
                                 GGS__5B_syntaxRuleLabelAST_5D_ &  parameter_3,
                                 Lexique_galgasScanner_34_ * inLexique) {
   if (inLexique->nextProductionIndex () == 212) {

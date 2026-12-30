@@ -332,53 +332,53 @@ GGS__5B_U_36__34__5D_ GGS_BigInt::getter_extract_36__34_ForSignedRepresentation 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_BigInt::getter_string (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
+GGS_String GGS_BigInt::getter_string (UNUSED_LOCATION_ARGS) const {
+  GGS_String result ;
   if (isValid ()) {
-    result = GGS_string (mValue.decimalString ()) ;
+    result = GGS_String (mValue.decimalString ()) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_BigInt::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_BigInt::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (isValid ()) {
     s = mValue.decimalString () ;
   }else{
     s.appendCString ("<not built>") ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_BigInt::getter_spacedString (const GGS_u_33__32_ & inSeparation COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
+GGS_String GGS_BigInt::getter_spacedString (const GGS_u_33__32_ & inSeparation COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_String result ;
   if (isValid () && inSeparation.isValid ()) {
-    result = GGS_string (mValue.spacedDecimalString (inSeparation.u32 ())) ;
+    result = GGS_String (mValue.spacedDecimalString (inSeparation.u32 ())) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_BigInt::getter_hexString (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
+GGS_String GGS_BigInt::getter_hexString (UNUSED_LOCATION_ARGS) const {
+  GGS_String result ;
   if (isValid ()) {
-    result = GGS_string (mValue.hexString ()) ;
+    result = GGS_String (mValue.hexString ()) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_BigInt::getter_hexStringSeparatedBy (const GGS_Char & inSeparator,
+GGS_String GGS_BigInt::getter_hexStringSeparatedBy (const GGS_Char & inSeparator,
                                                           const GGS_u_33__32_ & inGroup,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) const {
-  GGS_string result ;
+  GGS_String result ;
   if (isValid () && inSeparator.isValid () && inGroup.isValid ()) {
     const int group = (int) inGroup.u32 () ;
     if (group <= 0) {
@@ -389,7 +389,7 @@ GGS_string GGS_BigInt::getter_hexStringSeparatedBy (const GGS_Char & inSeparator
       for (int i = (int) (s.length () - group) ; i > 0 ; i -= group) {
         s.insertCharacterAtIndex (separator, i COMMA_HERE) ;
       }
-      result = GGS_string (String ("0x") + s) ;
+      result = GGS_String (String ("0x") + s) ;
     }
   }
   return result ;
@@ -397,10 +397,10 @@ GGS_string GGS_BigInt::getter_hexStringSeparatedBy (const GGS_Char & inSeparator
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_BigInt::getter_xString (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
+GGS_String GGS_BigInt::getter_xString (UNUSED_LOCATION_ARGS) const {
+  GGS_String result ;
   if (isValid ()) {
-    result = GGS_string (mValue.xString ()) ;
+    result = GGS_String (mValue.xString ()) ;
   }
   return result ;
 }

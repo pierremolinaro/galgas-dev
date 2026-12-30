@@ -22,7 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-private let @lstring string_set_type_name = "StringSet".nowhere
+private let @lString string_set_type_name = "StringSet".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
@@ -53,13 +53,13 @@ final class @StringSetTypeDeclarationAST : @semanticDeclarationAST {
     ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
     ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
     ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lstring ("@" + string_set_type_name.string, .nowhere)
+    let key = @lString ("@" + string_set_type_name.string, .nowhere)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func keyRepresentation () ->@string {
+  override func keyRepresentation () ->@String {
     result = "@" + string_set_type_name
   }
 
@@ -85,7 +85,7 @@ final class @StringSetTypeDeclarationAST : @semanticDeclarationAST {
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
-      !getterName:"contains", "string", "inString",
+      !getterName:"contains", "String", "inString",
       !returnedTypeName:"Bool",
       !hasCompilerArgument:false
     )
@@ -100,21 +100,21 @@ final class @StringSetTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "any",
-      !returnedTypeName: "string",
+      !returnedTypeName: "String",
       !hasCompilerArgument: true
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName: "array",
-      !returnedTypeName: "[string]",
+      !returnedTypeName: "[String]",
       !hasCompilerArgument: false
     )
   //--- Class Method map
     let @classMethodMap classMethodMap = @()
   //--- Setter Map
     var @setterMap setterMap = @()
-    !?ioTypeMap.makeEntryFromString ("string", ?let stringType)
+    !?ioTypeMap.makeEntryFromString ("String", ?let stringType)
     !?setterMap.insertKey (
       "removeKey".nowhere,
       .definedAsMember,
@@ -125,7 +125,7 @@ final class @StringSetTypeDeclarationAST : @semanticDeclarationAST {
     enterModifierWithInputArgument (
       !?setterMap,
       !?ioTypeMap,
-      !argTypeName: "string",
+      !argTypeName: "String",
       !argName: "inValue",
       !setterName: "insert",
       !compilerArg: true
@@ -141,14 +141,14 @@ final class @StringSetTypeDeclarationAST : @semanticDeclarationAST {
     )
     !?initializerMap.enter (
       !args: [
-        @("string".nowhere, "string".nowhere, "inString".nowhere, false, true)
+        @("string".nowhere, "String".nowhere, "inString".nowhere, false, true)
       ],
       !hasCompilerArg: false,
       !?ioTypeMap
     )
     !?initializerMap.enter (
       !args: [
-        @("array".nowhere, makeArrayTypeLName ("string".nowhere), "inArray".nowhere, false, true)
+        @("array".nowhere, makeArrayTypeLName ("String".nowhere), "inArray".nowhere, false, true)
       ],
       !hasCompilerArg: false,
       !?ioTypeMap
@@ -203,9 +203,9 @@ final class @StringSetTypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lstring] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  let @string _inProductDirectory,
+                                  let @String _inProductDirectory,
                                   let @semanticContext _inSemanticContext,
                                   ?!@unifiedTypeMap ioTypeMap,
                                   let @predefinedTypes _inPredefinedTypes,
@@ -240,7 +240,7 @@ final class @StringSetTypeDeclarationAST : @semanticDeclarationAST {
 
 //--------------------------------------------------------------------------------------------------
 
-private func stringsetCppDeclarationString () -> @string {
+private func stringsetCppDeclarationString () -> @String {
     result = """
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @StringSet
@@ -352,8 +352,8 @@ class UpEnumerator_StringSet final {
   public: void gotoNextObject (void) { mIndex += 1 ; }
 
 //--- Current element access
-  public: class GGS_string current_key (LOCATION_ARGS) const ;
-  public: class GGS_string current (LOCATION_ARGS) const ;
+  public: class GGS_String current_key (LOCATION_ARGS) const ;
+  public: class GGS_String current (LOCATION_ARGS) const ;
 
 //--- Private properties
   private: const GenericArray <String> mStringArray ;
@@ -375,8 +375,8 @@ class DownEnumerator_StringSet final {
   public: void gotoNextObject (void) { mIndex -= 1 ; }
 
 //--- Current element access
-  public: class GGS_string current_key (LOCATION_ARGS) const ;
-  public: class GGS_string current (LOCATION_ARGS) const ;
+  public: class GGS_String current_key (LOCATION_ARGS) const ;
+  public: class GGS_String current (LOCATION_ARGS) const ;
 
 //--- Private properties
   private: const GenericArray <String> mStringArray ;

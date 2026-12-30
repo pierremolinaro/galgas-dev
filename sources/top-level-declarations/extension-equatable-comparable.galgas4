@@ -58,7 +58,7 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 proc handleEquatableComparableExtension (?!@equatableExtensionMap ioEquatableExtensionMap,
-                                         let @lstring inTypeName,
+                                         let @lString inTypeName,
                                          ?!@typeFeatures ioFeatures,
                                          ?acceptEquatable: let @Bool inAcceptEquatable,
                                          ?acceptComparable: let @Bool inAcceptComparable) {
@@ -110,12 +110,12 @@ map @equatableExtensionMap {
 //--------------------------------------------------------------------------------------------------
 
 final class @equatableExtensionAST : @semanticDeclarationAST {
-  private let @lstring mTypeName
+  private let @lString mTypeName
   private let @equatableComparableExtension mExtension
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func keyRepresentation () -> @string {
+  override func keyRepresentation () -> @String {
     result = equatableNameForUsefulEntitiesGraph (self.mTypeName)
   }
 
@@ -129,7 +129,7 @@ final class @equatableExtensionAST : @semanticDeclarationAST {
           ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
           ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
           ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lstring (self.keyRepresentation, self.mTypeName.location)
+    let key = @lString (self.keyRepresentation, self.mTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
     !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: @("@" + self.mTypeName, self.mTypeName))
   //---
@@ -174,9 +174,9 @@ final class @equatableExtensionAST : @semanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc semanticAnalysis (
-                ?![@lstring] _ioUsefulnessRootEntities,
+                ?![@lString] _ioUsefulnessRootEntities,
                 ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
-                let @string _inProductDirectory,
+                let @String _inProductDirectory,
                 let @semanticContext _inSemanticContext,
                 ?!@unifiedTypeMap _ioTypeMap,
                 let @predefinedTypes _inPredefinedTypes,

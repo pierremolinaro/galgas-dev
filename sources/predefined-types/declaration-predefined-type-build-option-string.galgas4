@@ -21,12 +21,12 @@
 //--------------------------------------------------------------------------------------------------
 
 final class @buildOptionInvocationStringDeclarationAST : @semanticDeclarationAST {
-  private let @lstring buildOptionStringName #initArgLabel
-  private let @string buildOptionValueName #initArgLabel
+  private let @lString buildOptionStringName #initArgLabel
+  private let @String buildOptionValueName #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func keyRepresentation () -> @string {
+  override func keyRepresentation () -> @String {
     result = "build option @" + self.buildOptionStringName
   }
 
@@ -40,9 +40,9 @@ final class @buildOptionInvocationStringDeclarationAST : @semanticDeclarationAST
         ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
         ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
         ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList ) {
-    let key = @lstring ("@" + self.buildOptionStringName, self.buildOptionStringName.location)
+    let key = @lString ("@" + self.buildOptionStringName, self.buildOptionStringName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
-    let dep = @lstring ("@" + self.buildOptionValueName, self.buildOptionStringName.location)
+    let dep = @lString ("@" + self.buildOptionValueName, self.buildOptionStringName.location)
     !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: dep)
   }
 
@@ -57,7 +57,7 @@ final class @buildOptionInvocationStringDeclarationAST : @semanticDeclarationAST
         ?!@unifiedTypeMap ioTypeMap,
         ?!@semanticContext ioSemanticContext) {
   //---
-    !?ioTypeMap.makeEntry ("string".nowhere, ?let stringType)
+    !?ioTypeMap.makeEntry ("String".nowhere, ?let stringType)
     var @classFunctionMap classFunctionMap = @()
     for boolOption in ioSemanticContext.projectSettings.boolBuildOptionArray do
       !?classFunctionMap.insertKey (
@@ -123,9 +123,9 @@ final class @buildOptionInvocationStringDeclarationAST : @semanticDeclarationAST
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lstring] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  let @string _inProductDirectory,
+                                  let @String _inProductDirectory,
                                   let @semanticContext inSemanticContext,
                                   ?!@unifiedTypeMap ioTypeMap,
                                   let @predefinedTypes _inPredefinedTypes,
@@ -163,7 +163,7 @@ final class @buildOptionStringTypeForGeneration : @semanticTypeForGeneration {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc appendDeclaration1 (?!@StringSet _ioInclusionSet,
-                                    !@string outHeader) {
+                                    !@String outHeader) {
     let selfTypeDefinition = self.mSelfTypeEntry.definition
     outHeader = buildOptionTypeHeader1 (
       selfTypeDefinition.typeName.string,
@@ -179,7 +179,7 @@ final class @buildOptionStringTypeForGeneration : @semanticTypeForGeneration {
 
   override proc appendSpecificImplementation (let @unifiedTypeMap _inTypeMap,
                                               ?!@StringSet ioInclusionSet,
-                                              !@string outImplementation) {
+                                              !@String outImplementation) {
     self.mSelfTypeEntry.addHeaderFileName (!?ioInclusionSet)
     let selfTypeDefinition = self.mSelfTypeEntry.definition
     outImplementation = buildOptionTypeSpecificImplementation (
@@ -196,8 +196,8 @@ final class @buildOptionStringTypeForGeneration : @semanticTypeForGeneration {
 
 //--------------------------------------------------------------------------------------------------
 
-private func buildOptionTypeHeader1 (@string type_name,
-                                     @string type_identifier) -> @string {
+private func buildOptionTypeHeader1 (@String type_name,
+                                     @String type_identifier) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //   Package #(!type_name)#
@@ -210,18 +210,18 @@ class GGS_#(!type_identifier)#  {
 
 //--------------------------------------------------------------------------------------------------
 
-private func buildOptionTypeSpecificImplementation (@string type_identifier,
+private func buildOptionTypeSpecificImplementation (@String type_identifier,
                                                     ?[@projectBuildOption] bool_option_array,
                                                     ?[@projectBuildOption] uint_option_array,
-                                                    ?[@projectBuildOption] string_option_array) -> @string {
+                                                    ?[@projectBuildOption] string_option_array) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //                               Bool options
 #(for sortedOption in bool_option_array do
 )#//--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_#(!type_identifier)#::class_func_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)#.invocationString ()) ;
+GGS_String GGS_#(!type_identifier)#::class_func_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
+  return GGS_String (gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)#.invocationString ()) ;
 }
 
 #(end
@@ -230,8 +230,8 @@ GGS_string GGS_#(!type_identifier)#::class_func_#(!sortedOption.mIdentifier.stri
 #(for sortedOption in uint_option_array do
 )#//--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_#(!type_identifier)#::class_func_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)#.invocationString ()) ;
+GGS_String GGS_#(!type_identifier)#::class_func_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
+  return GGS_String (gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)#.invocationString ()) ;
 }
 
 #(end
@@ -240,8 +240,8 @@ GGS_string GGS_#(!type_identifier)#::class_func_#(!sortedOption.mIdentifier.stri
 #(for sortedOption in string_option_array do
 )#//--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_#(!type_identifier)#::class_func_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)#.invocationString ()) ;
+GGS_String GGS_#(!type_identifier)#::class_func_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
+  return GGS_String (gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)#.invocationString ()) ;
 }
 #(end)#
 

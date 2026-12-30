@@ -17,7 +17,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-private let @string gSwiftLexicalStyleFileName = "LexicalStyles.swift"
+private let @String gSwiftLexicalStyleFileName = "LexicalStyles.swift"
 
 //--------------------------------------------------------------------------------------------------
 
@@ -28,16 +28,16 @@ enum @xcodeProject #comparable {
 
 //--------------------------------------------------------------------------------------------------
 
-proc updateGalgasTargets (?absoluteBuildDir: let @string inAbsoluteBuildDirectory,
-                          ?buildDirName: let @string inBuildDirectoryName,
-                          let @string inProjectSourceFilePath,
+proc updateGalgasTargets (?absoluteBuildDir: let @String inAbsoluteBuildDirectory,
+                          ?buildDirName: let @String inBuildDirectoryName,
+                          let @String inProjectSourceFilePath,
                           let @projectSettings inProjectSettings,
-                          let [@string] inToolCppFileList,
-                          let [@string] inToolHeaderFileList,
-                          ?appProductFileList: let [@string] inAppProductFileList,
-                          ?swiftAppProductFileList: let [@string] inSwiftAppProductFileList,
-                          let [@string] inHandCodedSourceToolFileList,
-                          let @string inHandCodedSourceDirectory,
+                          let [@String] inToolCppFileList,
+                          let [@String] inToolHeaderFileList,
+                          ?appProductFileList: let [@String] inAppProductFileList,
+                          ?swiftAppProductFileList: let [@String] inSwiftAppProductFileList,
+                          let [@String] inHandCodedSourceToolFileList,
+                          let @String inHandCodedSourceDirectory,
                           let @StringSet inHandledExtensionSet,
                           ?!@StringSet ioAllProductFileSet) {
   let versionString = inProjectSettings.majorVersion.bigint.string
@@ -53,7 +53,7 @@ proc updateGalgasTargets (?absoluteBuildDir: let @string inAbsoluteBuildDirector
   )
   ioAllProductFileSet ++= "project_header.h"
 //---------------------------------------------------------- macCodeSign
-  let @lstring macCodeSign
+  let @lString macCodeSign
   if inProjectSettings.macAppCodeSign.string != "" then
     macCodeSign = inProjectSettings.macAppCodeSign
   else
@@ -62,7 +62,7 @@ proc updateGalgasTargets (?absoluteBuildDir: let @string inAbsoluteBuildDirector
 //---------------------------------------------------------- MacOSDeployment
   let macosx_deployment_target = "27.0"
 //---------------------------------------------------------- LIBPM path
-  let @string libpmPath
+  let @String libpmPath
   if inProjectSettings.libpmCustomPath.string != "" then
     libpmPath = inProjectSettings.libpmCustomPath
   else
@@ -137,7 +137,7 @@ proc updateGalgasTargets (?absoluteBuildDir: let @string inAbsoluteBuildDirector
     )
   end
 //--- Update json file list
-  var [@string] handCodedSourceToolFileList = @()
+  var [@String] handCodedSourceToolFileList = @()
   for value in inHandCodedSourceToolFileList do
     if value.pathExtension != "h" then
       handCodedSourceToolFileList ++= value.lastPathComponent
@@ -179,7 +179,7 @@ proc updateGalgasTargets (?absoluteBuildDir: let @string inAbsoluteBuildDirector
     let dir = projectDirectory + "/xcode-project"
     dir.makeDirectory ()
   //--- Info.plist
-    let @string applicationBundleBase
+    let @String applicationBundleBase
     if inProjectSettings.macAppBundleBaseName.string != "" then
       applicationBundleBase = inProjectSettings.macAppBundleBaseName.string
     else
@@ -237,7 +237,7 @@ proc updateGalgasTargets (?absoluteBuildDir: let @string inAbsoluteBuildDirector
     headerSearchPaths += ", \"" + inHandCodedSourceDirectory + "\""
     headerSearchPaths += ")"
   //--- Default build configuration
-    var [@string] xcodeSettingList = [
+    var [@String] xcodeSettingList = [
       "ALWAYS_SEARCH_USER_PATHS = NO",
       "CLANG_CXX_LANGUAGE_STANDARD = \"c++17\"",
       "CLANG_ENABLE_OBJC_ARC = YES",
@@ -318,11 +318,11 @@ proc updateGalgasTargets (?absoluteBuildDir: let @string inAbsoluteBuildDirector
     end
     !?xcodeProject.addSettingsToDefaultConfiguration (!settingList: xcodeSettingList)
   //--- Mach O target
-    var [@string] buildCFileRefListForTool = @()
-    var [@string] buildCppFileRefListForTool = @()
-    var [@string] swift_FileRefList = @()
-    var [@string] frameworksFileRefList = @()
-    var [@string] resourceFileBuildRefs = @()
+    var [@String] buildCFileRefListForTool = @()
+    var [@String] buildCppFileRefListForTool = @()
+    var [@String] swift_FileRefList = @()
+    var [@String] frameworksFileRefList = @()
+    var [@String] resourceFileBuildRefs = @()
   //--- Add "Hand coded sources (Tool)" group
     if inHandCodedSourceToolFileList.count > 0 then
       !?xcodeProject.addGroupWithFiles (
@@ -334,7 +334,7 @@ proc updateGalgasTargets (?absoluteBuildDir: let @string inAbsoluteBuildDirector
         !?swiftFileRefs: swift_FileRefList,
         !?frameworkFileRefs:frameworksFileRefList,
         !?resourceFileRefs:resourceFileBuildRefs,
-        ?groupRef:let @string groupRef
+        ?groupRef:let @String groupRef
       )
       !?xcodeProject.placeGroupAsMainGroup (!groupRef:groupRef)
     end
@@ -350,10 +350,10 @@ proc updateGalgasTargets (?absoluteBuildDir: let @string inAbsoluteBuildDirector
       !?swiftFileRefs: swift_FileRefList,
       !?frameworkFileRefs:frameworksFileRefList,
       !?resourceFileRefs:resourceFileBuildRefs,
-      ?groupRef:var @string groupRef
+      ?groupRef:var @String groupRef
     )
     !?xcodeProject.placeGroupAsMainGroup (!groupRef:groupRef)
-    var [@string] libpmReferenceGroupList = @()
+    var [@String] libpmReferenceGroupList = @()
   //--- Add "BDD" group
     !?xcodeProject.addGroupWithFiles (
       !groupName: "Binary Decision Diagrams",
@@ -584,25 +584,25 @@ proc updateGalgasTargets (?absoluteBuildDir: let @string inAbsoluteBuildDirector
         "IssueDescriptor.h",
         "LexiqueIntrospection.cpp",
         "LexiqueIntrospection.h",
-        "GGS_application.cpp",
-        "GGS_binaryset.cpp",
+        "GGS_Application.cpp",
+        "GGS_BinarySet.cpp",
         "GGS_BigInt.cpp",
         "GGS_Bool.cpp",
         "GGS_Char.cpp",
-        "GGS_data.cpp",
-        "GGS_f64.cpp",
+        "GGS_Data.cpp",
+        "GGS_F64.cpp",
         "GGS_AnyFilewrapper.cpp",
         "GGS_Location.cpp",
-        "GGS_s32.cpp",
-        "GGS_s64.cpp",
-        "GGS_string.cpp",
-        "GGS_string-getters.cpp",
+        "GGS_S32.cpp",
+        "GGS_S64.cpp",
+        "GGS_String.cpp",
+        "GGS_String-getters.cpp",
         "GGS_StringSet.cpp",
-        "GGS_timer.cpp",
-        "GGS_u8.cpp",
-        "GGS_u16.cpp",
-        "GGS_u32.cpp",
-        "GGS_u64.cpp",
+        "GGS_Timer.cpp",
+        "GGS_U8.cpp",
+        "GGS_U16.cpp",
+        "GGS_U32.cpp",
+        "GGS_U64.cpp",
         "ComparisonResult.h",
         "ComparisonKind.h",
         "GenericDictionary.h",
@@ -722,7 +722,7 @@ proc updateGalgasTargets (?absoluteBuildDir: let @string inAbsoluteBuildDirector
     )
     libpmReferenceGroupList ++= groupRef
   //--- Add "LIBPM" group
-    !?xcodeProject.addGroup (!groupName:"libpm", !groupPath:"../" + inBuildDirectoryName + "/libpm", !childrenRefs:libpmReferenceGroupList, ?groupRef:let @string libpmGroupRef)
+    !?xcodeProject.addGroup (!groupName:"libpm", !groupPath:"../" + inBuildDirectoryName + "/libpm", !childrenRefs:libpmReferenceGroupList, ?groupRef:let @String libpmGroupRef)
     !?xcodeProject.placeGroupAsMainGroup (!groupRef:libpmGroupRef)
   //--- Add "Resources" group
     !?xcodeProject.addGroupWithFiles (
@@ -734,7 +734,7 @@ proc updateGalgasTargets (?absoluteBuildDir: let @string inAbsoluteBuildDirector
       !?swiftFileRefs: swift_FileRefList,
       !?frameworkFileRefs:frameworksFileRefList,
       !?resourceFileRefs:resourceFileBuildRefs,
-      ?groupRef:let @string resourcesGroupRef
+      ?groupRef:let @String resourcesGroupRef
     )
     !?xcodeProject.placeGroupAsMainGroup (!groupRef:resourcesGroupRef)
   //--- Add "User Resources" group
@@ -747,7 +747,7 @@ proc updateGalgasTargets (?absoluteBuildDir: let @string inAbsoluteBuildDirector
       !?swiftFileRefs: swift_FileRefList,
       !?frameworkFileRefs: frameworksFileRefList,
       !?resourceFileRefs: resourceFileBuildRefs,
-      ?groupRef:let @string userResourcesGroupRef
+      ?groupRef:let @String userResourcesGroupRef
     )
     !?xcodeProject.placeGroupAsMainGroup (!groupRef:userResourcesGroupRef)
   //--- Add "Frameworks for App" group
@@ -763,11 +763,11 @@ proc updateGalgasTargets (?absoluteBuildDir: let @string inAbsoluteBuildDirector
       !?swiftFileRefs: swift_FileRefList,
       !?frameworkFileRefs: frameworksFileRefList,
       !?resourceFileRefs: resourceFileBuildRefs,
-      ?groupRef:let @string frameworkGroupRef
+      ?groupRef:let @String frameworkGroupRef
     )
     !?xcodeProject.placeGroupAsMainGroup (!groupRef:frameworkGroupRef)
   //--- Code signing identity
-    let [@string] codeSigningSettingList
+    let [@String] codeSigningSettingList
     if macCodeSign.string == "" then
       codeSigningSettingList = ["CODE_SIGN_IDENTITY = \"-\""]
     else
@@ -786,7 +786,7 @@ proc updateGalgasTargets (?absoluteBuildDir: let @string inAbsoluteBuildDirector
       end
     end
   //--- Add Mach O release target
-    var [@string] settingList = [
+    var [@String] settingList = [
       "GCC_OPTIMIZATION_LEVEL = 2",
       "GCC_PREPROCESSOR_DEFINITIONS = (DO_NOT_GENERATE_CHECKINGS)",
       "GCC_WARN_UNUSED_PARAMETER = YES",
@@ -819,7 +819,7 @@ proc updateGalgasTargets (?absoluteBuildDir: let @string inAbsoluteBuildDirector
       ?productFileRef:let debugProductFileRef
     )
   //--- Add Cocoa target
-    let [@string] cocoaConfigurationSettingList = [
+    let [@String] cocoaConfigurationSettingList = [
       "GCC_OPTIMIZATION_LEVEL = 0",
       "GCC_PREPROCESSOR_DEFINITIONS = ()"
     ] + codeSigningSettingList
@@ -845,8 +845,8 @@ proc updateGalgasTargets (?absoluteBuildDir: let @string inAbsoluteBuildDirector
 //--------------------------------------------------------------------------------------------------
 
 struct @sortedLexicalStyle {
-  let @string name
-  let @string comment
+  let @String name
+  let @String comment
   let @u32 index
 }
 
@@ -854,7 +854,7 @@ sortedarray @sortedLexicalStyleArray : @sortedLexicalStyle { index < }
 
 //--------------------------------------------------------------------------------------------------
 
-private func swiftUILexicalStyles (@sortedLexicalStyleArray lexical_style_sorted_array) -> @string {
+private func swiftUILexicalStyles (@sortedLexicalStyleArray lexical_style_sorted_array) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //   EDITOR SETTING VIEW
@@ -1160,7 +1160,7 @@ struct LexicalStyleSnapShot {
 
 //--------------------------------------------------------------------------------------------------
 
-private func project_header (?@string version_string) -> @string {
+private func project_header (?@String version_string) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //     Project common header file
@@ -1179,11 +1179,11 @@ private func project_header (?@string version_string) -> @string {
 
 //--------------------------------------------------------------------------------------------------
 
-private func makefile_info_plist (@string project_name,
-                                  @string application_bundle_base,
-                                  @string version_string,
+private func makefile_info_plist (@String project_name,
+                                  @String application_bundle_base,
+                                  @String version_string,
                                   @StringSet handled_extension_set,
-                                  @string macosx_deployment_target) -> @string {
+                                  @String macosx_deployment_target) -> @String {
   result = """
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -1267,11 +1267,11 @@ private func makefile_info_plist (@string project_name,
 //--------------------------------------------------------------------------------------------------
 
 private func json_file_list (@StringSet hand_coded_source_dir_set,
-                             [@string] hand_coded_source_file_list,
-                             [@string] makefile_file_list,
-                             [@string] tool_link_list,
-                             @string libpm_directory_path,
-                             @string relative_build_dir) -> @string {
+                             [@String] hand_coded_source_file_list,
+                             [@String] makefile_file_list,
+                             [@String] tool_link_list,
+                             @String libpm_directory_path,
+                             @String relative_build_dir) -> @String {
   result = """
 { "LIBPM_DIRECTORY_PATH" : "#(!libpm_directory_path)#",
   "SOURCES_DIR" : [
@@ -1382,25 +1382,25 @@ end
     "LexiqueIntrospection.cpp",
     "AC_GALGAS_reference_class.cpp",
     "AbstractStrongPtrClass.cpp",
-    "GGS_application.cpp",
+    "GGS_Application.cpp",
     "GGS_BigInt.cpp",
-    "GGS_binaryset.cpp",
+    "GGS_BinarySet.cpp",
     "GGS_Bool.cpp",
     "GGS_Char.cpp",
-    "GGS_data.cpp",
+    "GGS_Data.cpp",
     "GGS_f64.cpp",
     "GGS_AnyFilewrapper.cpp",
     "GGS_Location.cpp",
-    "GGS_s32.cpp",
-    "GGS_s64.cpp",
-    "GGS_string.cpp",
-    "GGS_string-getters.cpp",
+    "GGS_S32.cpp",
+    "GGS_S64.cpp",
+    "GGS_String.cpp",
+    "GGS_String-getters.cpp",
     "GGS_StringSet.cpp",
-    "GGS_timer.cpp",
-    "GGS_u8.cpp",
-    "GGS_u16.cpp",
-    "GGS_u32.cpp",
-    "GGS_u64.cpp"
+    "GGS_Timer.cpp",
+    "GGS_U8.cpp",
+    "GGS_U16.cpp",
+    "GGS_U32.cpp",
+    "GGS_U64.cpp"
   ],
   "USER_LINK_OPTIONS" : [#(
 for mValue in tool_link_list

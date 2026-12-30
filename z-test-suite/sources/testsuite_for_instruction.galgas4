@@ -2,7 +2,7 @@
 
 proc testsuite_for_instruction() {
   println ("*************************************** begin of for instruction test 1")
-  var strList = [@string] []
+  var strList = [@String] []
   !?strList.append ("a")
   !?strList.append ("b")
   !?strList.append ("c")

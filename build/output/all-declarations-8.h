@@ -23,7 +23,7 @@ class GGS_superMethodCallInstructionForGeneration : public GGS_semanticInstructi
 //--------------------------------- Property access
   public: class GGS_Location readProperty_mInstructionLocation (void) const ;
 
-  public: class GGS_string readProperty_mMethodName (void) const ;
+  public: class GGS_String readProperty_mMethodName (void) const ;
 
   public: class GGS__5B_actualParameterForGeneration_5D_ readProperty_mActualParameterList (void) const ;
 
@@ -37,7 +37,7 @@ class GGS_superMethodCallInstructionForGeneration : public GGS_semanticInstructi
 
 //--------------------------------- Initializers
   public: static GGS_superMethodCallInstructionForGeneration init_21__21__21__21__21_ (const class GGS_Location & inOperand0,
-                                                                                       const class GGS_string & inOperand1,
+                                                                                       const class GGS_String & inOperand1,
                                                                                        const class GGS__5B_actualParameterForGeneration_5D_ & inOperand2,
                                                                                        const class GGS_Bool & inOperand3,
                                                                                        const class GGS_unifiedTypeMapEntry & inOperand4,
@@ -69,7 +69,7 @@ class cPtr_superMethodCallInstructionForGeneration : public cPtr_semanticInstruc
 
 //--------------------------------- Initializers
   public: void superMethodCallInstructionForGeneration_init_21__21__21__21__21_ (const class GGS_Location & inOperand0,
-                                                                                 const class GGS_string & inOperand1,
+                                                                                 const class GGS_String & inOperand1,
                                                                                  const class GGS__5B_actualParameterForGeneration_5D_ & inOperand2,
                                                                                  const class GGS_Bool & inOperand3,
                                                                                  const class GGS_unifiedTypeMapEntry & inOperand4,
@@ -81,13 +81,13 @@ class cPtr_superMethodCallInstructionForGeneration : public cPtr_semanticInstruc
            class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
            class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            const class GGS_Bool arg_inGenerateSyntaxDirectedTranslationString,
-           class GGS_string & arg_ioGeneratedCode,
+           class GGS_String & arg_ioGeneratedCode,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
 //--- Properties
   public: GGS_Location mProperty_mInstructionLocation ;
-  public: GGS_string mProperty_mMethodName ;
+  public: GGS_String mProperty_mMethodName ;
   public: GGS__5B_actualParameterForGeneration_5D_ mProperty_mActualParameterList ;
   public: GGS_Bool mProperty_mHasCompilerArgument ;
   public: GGS_unifiedTypeMapEntry mProperty_mBaseType ;
@@ -98,7 +98,7 @@ class cPtr_superMethodCallInstructionForGeneration : public cPtr_semanticInstruc
 
 //--- Constructor
   public: cPtr_superMethodCallInstructionForGeneration (const GGS_Location & in_mInstructionLocation,
-                                                        const GGS_string & in_mMethodName,
+                                                        const GGS_String & in_mMethodName,
                                                         const GGS__5B_actualParameterForGeneration_5D_ & in_mActualParameterList,
                                                         const GGS_Bool & in_mHasCompilerArgument,
                                                         const GGS_unifiedTypeMapEntry & in_mBaseType,
@@ -170,15 +170,15 @@ class cPtr_syntaxSendInstructionAST : public cPtr_syntaxInstructionAST {
 
 
 //--- Extension proc analyzeSyntaxInstruction
-  public: virtual void method_analyzeSyntaxInstruction (const class GGS_lstring arg_inUsefulnessCallerEntityName,
+  public: virtual void method_analyzeSyntaxInstruction (const class GGS_lString arg_inUsefulnessCallerEntityName,
            class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
            const class GGS_analysisContext arg_inAnalysisContext,
            class GGS_unifiedTypeMap & arg_ioTypeMap,
            const class GGS_Bool arg_inHasTranslateFeature,
            const class GGS_terminalMap arg_inTerminalMap,
-           const class GGS_string arg_inLexiqueName,
+           const class GGS_String arg_inLexiqueName,
            const class GGS_nonterminalMap arg_inNonterminalMap,
-           const class GGS_string arg_inComponentName,
+           const class GGS_String arg_inComponentName,
            const class GGS_StringSet arg_inIndexNameSet,
            class GGS__5B_semanticInstructionForGeneration_5D_ & arg_ioInstructionListForGeneration,
            class GGS_localVarManager & arg_ioVariableMap,
@@ -275,7 +275,7 @@ class cPtr_syntaxSendInstructionForGeneration : public cPtr_syntaxInstructionFor
            class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
            class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            const class GGS_Bool arg_inGenerateSyntaxDirectedTranslationString,
-           class GGS_string & arg_ioGeneratedCode,
+           class GGS_String & arg_ioGeneratedCode,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
@@ -319,7 +319,7 @@ class GGS_errorInstructionAST : public GGS_semanticInstructionAST {
 
   public: class GGS_semanticExpressionAST readProperty_mMessageExpression (void) const ;
 
-  public: class GGS__5B_lstring_5D_ readProperty_mBuiltVariableList (void) const ;
+  public: class GGS__5B_lString_5D_ readProperty_mBuiltVariableList (void) const ;
 
   public: class GGS__5B_fixitElementAST_5D_ readProperty_mFixitListAST (void) const ;
 
@@ -331,7 +331,7 @@ class GGS_errorInstructionAST : public GGS_semanticInstructionAST {
   public: static GGS_errorInstructionAST init_21__21__21__21__21_ (const class GGS_Location & inOperand0,
                                                                    const class GGS_semanticExpressionAST & inOperand1,
                                                                    const class GGS_semanticExpressionAST & inOperand2,
-                                                                   const class GGS__5B_lstring_5D_ & inOperand3,
+                                                                   const class GGS__5B_lString_5D_ & inOperand3,
                                                                    const class GGS__5B_fixitElementAST_5D_ & inOperand4,
                                                                    Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) ;
@@ -363,13 +363,13 @@ class cPtr_errorInstructionAST : public cPtr_semanticInstructionAST {
   public: void errorInstructionAST_init_21__21__21__21__21_ (const class GGS_Location & inOperand0,
                                                              const class GGS_semanticExpressionAST & inOperand1,
                                                              const class GGS_semanticExpressionAST & inOperand2,
-                                                             const class GGS__5B_lstring_5D_ & inOperand3,
+                                                             const class GGS__5B_lString_5D_ & inOperand3,
                                                              const class GGS__5B_fixitElementAST_5D_ & inOperand4,
                                                              Compiler * inCompiler) ;
 
 
 //--- Extension proc analyzeSemanticInstruction
-  public: virtual void method_analyzeSemanticInstruction (const class GGS_lstring arg_inUsefulnessCallerEntityName,
+  public: virtual void method_analyzeSemanticInstruction (const class GGS_lString arg_inUsefulnessCallerEntityName,
            class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
            const class GGS_analysisContext arg_inAnalysisContext,
            class GGS_unifiedTypeMap & arg_ioTypeMap,
@@ -385,7 +385,7 @@ class cPtr_errorInstructionAST : public cPtr_semanticInstructionAST {
 //--- Properties
   public: GGS_semanticExpressionAST mProperty_mLocationExpression ;
   public: GGS_semanticExpressionAST mProperty_mMessageExpression ;
-  public: GGS__5B_lstring_5D_ mProperty_mBuiltVariableList ;
+  public: GGS__5B_lString_5D_ mProperty_mBuiltVariableList ;
   public: GGS__5B_fixitElementAST_5D_ mProperty_mFixitListAST ;
 
 
@@ -396,7 +396,7 @@ class cPtr_errorInstructionAST : public cPtr_semanticInstructionAST {
   public: cPtr_errorInstructionAST (const GGS_Location & in_mInstructionLocation,
                                     const GGS_semanticExpressionAST & in_mLocationExpression,
                                     const GGS_semanticExpressionAST & in_mMessageExpression,
-                                    const GGS__5B_lstring_5D_ & in_mBuiltVariableList,
+                                    const GGS__5B_lString_5D_ & in_mBuiltVariableList,
                                     const GGS__5B_fixitElementAST_5D_ & in_mFixitListAST,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
@@ -424,7 +424,7 @@ class GGS_procCallInstructionAST : public GGS_semanticInstructionAST {
   public: GGS_procCallInstructionAST (const class cPtr_procCallInstructionAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-  public: class GGS_lstring readProperty_mRoutineName (void) const ;
+  public: class GGS_lString readProperty_mRoutineName (void) const ;
 
   public: class GGS__5B_actualParameterAST_5D_ readProperty_mActualParameterList (void) const ;
 
@@ -434,7 +434,7 @@ class GGS_procCallInstructionAST : public GGS_semanticInstructionAST {
 
 //--------------------------------- Initializers
   public: static GGS_procCallInstructionAST init_21__21__21_ (const class GGS_Location & inOperand0,
-                                                              const class GGS_lstring & inOperand1,
+                                                              const class GGS_lString & inOperand1,
                                                               const class GGS__5B_actualParameterAST_5D_ & inOperand2,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) ;
@@ -464,13 +464,13 @@ class cPtr_procCallInstructionAST : public cPtr_semanticInstructionAST {
 
 //--------------------------------- Initializers
   public: void procCallInstructionAST_init_21__21__21_ (const class GGS_Location & inOperand0,
-                                                        const class GGS_lstring & inOperand1,
+                                                        const class GGS_lString & inOperand1,
                                                         const class GGS__5B_actualParameterAST_5D_ & inOperand2,
                                                         Compiler * inCompiler) ;
 
 
 //--- Extension proc analyzeSemanticInstruction
-  public: virtual void method_analyzeSemanticInstruction (const class GGS_lstring arg_inUsefulnessCallerEntityName,
+  public: virtual void method_analyzeSemanticInstruction (const class GGS_lString arg_inUsefulnessCallerEntityName,
            class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
            const class GGS_analysisContext arg_inAnalysisContext,
            class GGS_unifiedTypeMap & arg_ioTypeMap,
@@ -484,7 +484,7 @@ class cPtr_procCallInstructionAST : public cPtr_semanticInstructionAST {
 
 
 //--- Properties
-  public: GGS_lstring mProperty_mRoutineName ;
+  public: GGS_lString mProperty_mRoutineName ;
   public: GGS__5B_actualParameterAST_5D_ mProperty_mActualParameterList ;
 
 
@@ -493,7 +493,7 @@ class cPtr_procCallInstructionAST : public cPtr_semanticInstructionAST {
 
 //--- Constructor
   public: cPtr_procCallInstructionAST (const GGS_Location & in_mInstructionLocation,
-                                       const GGS_lstring & in_mRoutineName,
+                                       const GGS_lString & in_mRoutineName,
                                        const GGS__5B_actualParameterAST_5D_ & in_mActualParameterList,
                                        Compiler * inCompiler
                                        COMMA_LOCATION_ARGS) ;
@@ -563,7 +563,7 @@ class cPtr_selfDivEqualExpressionInstructionAST : public cPtr_semanticInstructio
 
 
 //--- Extension proc analyzeSemanticInstruction
-  public: virtual void method_analyzeSemanticInstruction (const class GGS_lstring arg_inUsefulnessCallerEntityName,
+  public: virtual void method_analyzeSemanticInstruction (const class GGS_lString arg_inUsefulnessCallerEntityName,
            class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
            const class GGS_analysisContext arg_inAnalysisContext,
            class GGS_unifiedTypeMap & arg_ioTypeMap,
@@ -654,7 +654,7 @@ class cPtr_selfPlusEqualExpressionInstructionAST : public cPtr_semanticInstructi
 
 
 //--- Extension proc analyzeSemanticInstruction
-  public: virtual void method_analyzeSemanticInstruction (const class GGS_lstring arg_inUsefulnessCallerEntityName,
+  public: virtual void method_analyzeSemanticInstruction (const class GGS_lString arg_inUsefulnessCallerEntityName,
            class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
            const class GGS_analysisContext arg_inAnalysisContext,
            class GGS_unifiedTypeMap & arg_ioTypeMap,
@@ -745,7 +745,7 @@ class cPtr_selfPlusPlusEqualExpressionInstructionAST : public cPtr_semanticInstr
 
 
 //--- Extension proc analyzeSemanticInstruction
-  public: virtual void method_analyzeSemanticInstruction (const class GGS_lstring arg_inUsefulnessCallerEntityName,
+  public: virtual void method_analyzeSemanticInstruction (const class GGS_lString arg_inUsefulnessCallerEntityName,
            class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
            const class GGS_analysisContext arg_inAnalysisContext,
            class GGS_unifiedTypeMap & arg_ioTypeMap,
@@ -836,7 +836,7 @@ class cPtr_selfMinusEqualExpressionInstructionAST : public cPtr_semanticInstruct
 
 
 //--- Extension proc analyzeSemanticInstruction
-  public: virtual void method_analyzeSemanticInstruction (const class GGS_lstring arg_inUsefulnessCallerEntityName,
+  public: virtual void method_analyzeSemanticInstruction (const class GGS_lString arg_inUsefulnessCallerEntityName,
            class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
            const class GGS_analysisContext arg_inAnalysisContext,
            class GGS_unifiedTypeMap & arg_ioTypeMap,
@@ -927,7 +927,7 @@ class cPtr_selfMulEqualExpressionInstructionAST : public cPtr_semanticInstructio
 
 
 //--- Extension proc analyzeSemanticInstruction
-  public: virtual void method_analyzeSemanticInstruction (const class GGS_lstring arg_inUsefulnessCallerEntityName,
+  public: virtual void method_analyzeSemanticInstruction (const class GGS_lString arg_inUsefulnessCallerEntityName,
            class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
            const class GGS_analysisContext arg_inAnalysisContext,
            class GGS_unifiedTypeMap & arg_ioTypeMap,
@@ -986,9 +986,9 @@ class GGS_opAssignExpressionInstructionAST : public GGS_semanticInstructionAST {
 //--------------------------------- Property access
   public: class GGS_Bool readProperty_mPrefixedBySelf (void) const ;
 
-  public: class GGS_lstring readProperty_mReceiverName (void) const ;
+  public: class GGS_lString readProperty_mReceiverName (void) const ;
 
-  public: class GGS__5B_lstring_5D_ readProperty_mStructAttributeList (void) const ;
+  public: class GGS__5B_lString_5D_ readProperty_mStructAttributeList (void) const ;
 
   public: class GGS_opAssignmentOperator readProperty_mOperator (void) const ;
 
@@ -1001,8 +1001,8 @@ class GGS_opAssignExpressionInstructionAST : public GGS_semanticInstructionAST {
 //--------------------------------- Initializers
   public: static GGS_opAssignExpressionInstructionAST init_21__21__21__21__21__21_ (const class GGS_Location & inOperand0,
                                                                                     const class GGS_Bool & inOperand1,
-                                                                                    const class GGS_lstring & inOperand2,
-                                                                                    const class GGS__5B_lstring_5D_ & inOperand3,
+                                                                                    const class GGS_lString & inOperand2,
+                                                                                    const class GGS__5B_lString_5D_ & inOperand3,
                                                                                     const class GGS_opAssignmentOperator & inOperand4,
                                                                                     const class GGS_semanticExpressionAST & inOperand5,
                                                                                     Compiler * inCompiler
@@ -1034,15 +1034,15 @@ class cPtr_opAssignExpressionInstructionAST : public cPtr_semanticInstructionAST
 //--------------------------------- Initializers
   public: void opAssignExpressionInstructionAST_init_21__21__21__21__21__21_ (const class GGS_Location & inOperand0,
                                                                               const class GGS_Bool & inOperand1,
-                                                                              const class GGS_lstring & inOperand2,
-                                                                              const class GGS__5B_lstring_5D_ & inOperand3,
+                                                                              const class GGS_lString & inOperand2,
+                                                                              const class GGS__5B_lString_5D_ & inOperand3,
                                                                               const class GGS_opAssignmentOperator & inOperand4,
                                                                               const class GGS_semanticExpressionAST & inOperand5,
                                                                               Compiler * inCompiler) ;
 
 
 //--- Extension proc analyzeSemanticInstruction
-  public: virtual void method_analyzeSemanticInstruction (const class GGS_lstring arg_inUsefulnessCallerEntityName,
+  public: virtual void method_analyzeSemanticInstruction (const class GGS_lString arg_inUsefulnessCallerEntityName,
            class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
            const class GGS_analysisContext arg_inAnalysisContext,
            class GGS_unifiedTypeMap & arg_ioTypeMap,
@@ -1057,8 +1057,8 @@ class cPtr_opAssignExpressionInstructionAST : public cPtr_semanticInstructionAST
 
 //--- Properties
   public: GGS_Bool mProperty_mPrefixedBySelf ;
-  public: GGS_lstring mProperty_mReceiverName ;
-  public: GGS__5B_lstring_5D_ mProperty_mStructAttributeList ;
+  public: GGS_lString mProperty_mReceiverName ;
+  public: GGS__5B_lString_5D_ mProperty_mStructAttributeList ;
   public: GGS_opAssignmentOperator mProperty_mOperator ;
   public: GGS_semanticExpressionAST mProperty_mExpression ;
 
@@ -1069,8 +1069,8 @@ class cPtr_opAssignExpressionInstructionAST : public cPtr_semanticInstructionAST
 //--- Constructor
   public: cPtr_opAssignExpressionInstructionAST (const GGS_Location & in_mInstructionLocation,
                                                  const GGS_Bool & in_mPrefixedBySelf,
-                                                 const GGS_lstring & in_mReceiverName,
-                                                 const GGS__5B_lstring_5D_ & in_mStructAttributeList,
+                                                 const GGS_lString & in_mReceiverName,
+                                                 const GGS__5B_lString_5D_ & in_mStructAttributeList,
                                                  const GGS_opAssignmentOperator & in_mOperator,
                                                  const GGS_semanticExpressionAST & in_mExpression,
                                                  Compiler * inCompiler
@@ -1101,9 +1101,9 @@ class GGS_plusPlusEqualElementInstructionAST : public GGS_semanticInstructionAST
 //--------------------------------- Property access
   public: class GGS_Bool readProperty_mPrefixedBySelf (void) const ;
 
-  public: class GGS_lstring readProperty_mReceiverName (void) const ;
+  public: class GGS_lString readProperty_mReceiverName (void) const ;
 
-  public: class GGS__5B_lstring_5D_ readProperty_mStructAttributeList (void) const ;
+  public: class GGS__5B_lString_5D_ readProperty_mStructAttributeList (void) const ;
 
   public: class GGS_semanticExpressionAST readProperty_mExpression (void) const ;
 
@@ -1114,8 +1114,8 @@ class GGS_plusPlusEqualElementInstructionAST : public GGS_semanticInstructionAST
 //--------------------------------- Initializers
   public: static GGS_plusPlusEqualElementInstructionAST init_21__21__21__21__21_ (const class GGS_Location & inOperand0,
                                                                                   const class GGS_Bool & inOperand1,
-                                                                                  const class GGS_lstring & inOperand2,
-                                                                                  const class GGS__5B_lstring_5D_ & inOperand3,
+                                                                                  const class GGS_lString & inOperand2,
+                                                                                  const class GGS__5B_lString_5D_ & inOperand3,
                                                                                   const class GGS_semanticExpressionAST & inOperand4,
                                                                                   Compiler * inCompiler
                                                                                   COMMA_LOCATION_ARGS) ;
@@ -1146,14 +1146,14 @@ class cPtr_plusPlusEqualElementInstructionAST : public cPtr_semanticInstructionA
 //--------------------------------- Initializers
   public: void plusPlusEqualElementInstructionAST_init_21__21__21__21__21_ (const class GGS_Location & inOperand0,
                                                                             const class GGS_Bool & inOperand1,
-                                                                            const class GGS_lstring & inOperand2,
-                                                                            const class GGS__5B_lstring_5D_ & inOperand3,
+                                                                            const class GGS_lString & inOperand2,
+                                                                            const class GGS__5B_lString_5D_ & inOperand3,
                                                                             const class GGS_semanticExpressionAST & inOperand4,
                                                                             Compiler * inCompiler) ;
 
 
 //--- Extension proc analyzeSemanticInstruction
-  public: virtual void method_analyzeSemanticInstruction (const class GGS_lstring arg_inUsefulnessCallerEntityName,
+  public: virtual void method_analyzeSemanticInstruction (const class GGS_lString arg_inUsefulnessCallerEntityName,
            class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
            const class GGS_analysisContext arg_inAnalysisContext,
            class GGS_unifiedTypeMap & arg_ioTypeMap,
@@ -1168,8 +1168,8 @@ class cPtr_plusPlusEqualElementInstructionAST : public cPtr_semanticInstructionA
 
 //--- Properties
   public: GGS_Bool mProperty_mPrefixedBySelf ;
-  public: GGS_lstring mProperty_mReceiverName ;
-  public: GGS__5B_lstring_5D_ mProperty_mStructAttributeList ;
+  public: GGS_lString mProperty_mReceiverName ;
+  public: GGS__5B_lString_5D_ mProperty_mStructAttributeList ;
   public: GGS_semanticExpressionAST mProperty_mExpression ;
 
 
@@ -1179,8 +1179,8 @@ class cPtr_plusPlusEqualElementInstructionAST : public cPtr_semanticInstructionA
 //--- Constructor
   public: cPtr_plusPlusEqualElementInstructionAST (const GGS_Location & in_mInstructionLocation,
                                                    const GGS_Bool & in_mPrefixedBySelf,
-                                                   const GGS_lstring & in_mReceiverName,
-                                                   const GGS__5B_lstring_5D_ & in_mStructAttributeList,
+                                                   const GGS_lString & in_mReceiverName,
+                                                   const GGS__5B_lString_5D_ & in_mStructAttributeList,
                                                    const GGS_semanticExpressionAST & in_mExpression,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) ;
@@ -1258,7 +1258,7 @@ class cPtr_warningInstructionAST : public cPtr_semanticInstructionAST {
 
 
 //--- Extension proc analyzeSemanticInstruction
-  public: virtual void method_analyzeSemanticInstruction (const class GGS_lstring arg_inUsefulnessCallerEntityName,
+  public: virtual void method_analyzeSemanticInstruction (const class GGS_lString arg_inUsefulnessCallerEntityName,
            class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
            const class GGS_analysisContext arg_inAnalysisContext,
            class GGS_unifiedTypeMap & arg_ioTypeMap,
@@ -1305,9 +1305,9 @@ class cPtr_warningInstructionAST : public cPtr_semanticInstructionAST {
 
 void callExtensionMethod_generateCode (class cPtr_abstractGrammarInstructionSyntaxDirectedTranslationResult * inObject,
                                        const class GGS_Bool constin_inGenerateSyntaxDirectedTranslationString,
-                                       const class GGS_string constin_inAccessMethodName,
+                                       const class GGS_String constin_inAccessMethodName,
                                        class GGS_StringSet & io_ioUnusedVariableCppNameSet,
-                                       class GGS_string & io_ioGeneratedCode,
+                                       class GGS_String & io_ioGeneratedCode,
                                        Compiler * inCompiler
                                        COMMA_LOCATION_ARGS) ;
 
@@ -1323,9 +1323,9 @@ class GGS_grammarInFileInstructionAST : public GGS_semanticInstructionAST {
   public: GGS_grammarInFileInstructionAST (const class cPtr_grammarInFileInstructionAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-  public: class GGS_lstring readProperty_mGrammarComponentName (void) const ;
+  public: class GGS_lString readProperty_mGrammarComponentName (void) const ;
 
-  public: class GGS_lstring readProperty_mLabelName (void) const ;
+  public: class GGS_lString readProperty_mLabelName (void) const ;
 
   public: class GGS_semanticExpressionAST readProperty_mSourceExpression (void) const ;
 
@@ -1341,8 +1341,8 @@ class GGS_grammarInFileInstructionAST : public GGS_semanticInstructionAST {
 
 //--------------------------------- Initializers
   public: static GGS_grammarInFileInstructionAST init_21__21__21__21__21__21__21_ (const class GGS_Location & inOperand0,
-                                                                                   const class GGS_lstring & inOperand1,
-                                                                                   const class GGS_lstring & inOperand2,
+                                                                                   const class GGS_lString & inOperand1,
+                                                                                   const class GGS_lString & inOperand2,
                                                                                    const class GGS_semanticExpressionAST & inOperand3,
                                                                                    const class GGS_Location & inOperand4,
                                                                                    const class GGS__5B_actualParameterAST_5D_ & inOperand5,
@@ -1375,8 +1375,8 @@ class cPtr_grammarInFileInstructionAST : public cPtr_semanticInstructionAST {
 
 //--------------------------------- Initializers
   public: void grammarInFileInstructionAST_init_21__21__21__21__21__21__21_ (const class GGS_Location & inOperand0,
-                                                                             const class GGS_lstring & inOperand1,
-                                                                             const class GGS_lstring & inOperand2,
+                                                                             const class GGS_lString & inOperand1,
+                                                                             const class GGS_lString & inOperand2,
                                                                              const class GGS_semanticExpressionAST & inOperand3,
                                                                              const class GGS_Location & inOperand4,
                                                                              const class GGS__5B_actualParameterAST_5D_ & inOperand5,
@@ -1385,7 +1385,7 @@ class cPtr_grammarInFileInstructionAST : public cPtr_semanticInstructionAST {
 
 
 //--- Extension proc analyzeSemanticInstruction
-  public: virtual void method_analyzeSemanticInstruction (const class GGS_lstring arg_inUsefulnessCallerEntityName,
+  public: virtual void method_analyzeSemanticInstruction (const class GGS_lString arg_inUsefulnessCallerEntityName,
            class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
            const class GGS_analysisContext arg_inAnalysisContext,
            class GGS_unifiedTypeMap & arg_ioTypeMap,
@@ -1399,8 +1399,8 @@ class cPtr_grammarInFileInstructionAST : public cPtr_semanticInstructionAST {
 
 
 //--- Properties
-  public: GGS_lstring mProperty_mGrammarComponentName ;
-  public: GGS_lstring mProperty_mLabelName ;
+  public: GGS_lString mProperty_mGrammarComponentName ;
+  public: GGS_lString mProperty_mLabelName ;
   public: GGS_semanticExpressionAST mProperty_mSourceExpression ;
   public: GGS_Location mProperty_mEndOfSourceExpression ;
   public: GGS__5B_actualParameterAST_5D_ mProperty_mActualParameterList ;
@@ -1412,8 +1412,8 @@ class cPtr_grammarInFileInstructionAST : public cPtr_semanticInstructionAST {
 
 //--- Constructor
   public: cPtr_grammarInFileInstructionAST (const GGS_Location & in_mInstructionLocation,
-                                            const GGS_lstring & in_mGrammarComponentName,
-                                            const GGS_lstring & in_mLabelName,
+                                            const GGS_lString & in_mGrammarComponentName,
+                                            const GGS_lString & in_mLabelName,
                                             const GGS_semanticExpressionAST & in_mSourceExpression,
                                             const GGS_Location & in_mEndOfSourceExpression,
                                             const GGS__5B_actualParameterAST_5D_ & in_mActualParameterList,
@@ -1444,9 +1444,9 @@ class GGS_grammarInStringInstructionAST : public GGS_semanticInstructionAST {
   public: GGS_grammarInStringInstructionAST (const class cPtr_grammarInStringInstructionAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-  public: class GGS_lstring readProperty_mGrammarComponentName (void) const ;
+  public: class GGS_lString readProperty_mGrammarComponentName (void) const ;
 
-  public: class GGS_lstring readProperty_mLabelName (void) const ;
+  public: class GGS_lString readProperty_mLabelName (void) const ;
 
   public: class GGS_semanticExpressionAST readProperty_mSourceExpression (void) const ;
 
@@ -1466,8 +1466,8 @@ class GGS_grammarInStringInstructionAST : public GGS_semanticInstructionAST {
 
 //--------------------------------- Initializers
   public: static GGS_grammarInStringInstructionAST init_21__21__21__21__21__21__21__21__21_ (const class GGS_Location & inOperand0,
-                                                                                             const class GGS_lstring & inOperand1,
-                                                                                             const class GGS_lstring & inOperand2,
+                                                                                             const class GGS_lString & inOperand1,
+                                                                                             const class GGS_lString & inOperand2,
                                                                                              const class GGS_semanticExpressionAST & inOperand3,
                                                                                              const class GGS_Location & inOperand4,
                                                                                              const class GGS_semanticExpressionAST & inOperand5,
@@ -1502,8 +1502,8 @@ class cPtr_grammarInStringInstructionAST : public cPtr_semanticInstructionAST {
 
 //--------------------------------- Initializers
   public: void grammarInStringInstructionAST_init_21__21__21__21__21__21__21__21__21_ (const class GGS_Location & inOperand0,
-                                                                                       const class GGS_lstring & inOperand1,
-                                                                                       const class GGS_lstring & inOperand2,
+                                                                                       const class GGS_lString & inOperand1,
+                                                                                       const class GGS_lString & inOperand2,
                                                                                        const class GGS_semanticExpressionAST & inOperand3,
                                                                                        const class GGS_Location & inOperand4,
                                                                                        const class GGS_semanticExpressionAST & inOperand5,
@@ -1514,7 +1514,7 @@ class cPtr_grammarInStringInstructionAST : public cPtr_semanticInstructionAST {
 
 
 //--- Extension proc analyzeSemanticInstruction
-  public: virtual void method_analyzeSemanticInstruction (const class GGS_lstring arg_inUsefulnessCallerEntityName,
+  public: virtual void method_analyzeSemanticInstruction (const class GGS_lString arg_inUsefulnessCallerEntityName,
            class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
            const class GGS_analysisContext arg_inAnalysisContext,
            class GGS_unifiedTypeMap & arg_ioTypeMap,
@@ -1528,8 +1528,8 @@ class cPtr_grammarInStringInstructionAST : public cPtr_semanticInstructionAST {
 
 
 //--- Properties
-  public: GGS_lstring mProperty_mGrammarComponentName ;
-  public: GGS_lstring mProperty_mLabelName ;
+  public: GGS_lString mProperty_mGrammarComponentName ;
+  public: GGS_lString mProperty_mLabelName ;
   public: GGS_semanticExpressionAST mProperty_mSourceExpression ;
   public: GGS_Location mProperty_mEndOfSourceExpression ;
   public: GGS_semanticExpressionAST mProperty_mNameExpression ;
@@ -1543,8 +1543,8 @@ class cPtr_grammarInStringInstructionAST : public cPtr_semanticInstructionAST {
 
 //--- Constructor
   public: cPtr_grammarInStringInstructionAST (const GGS_Location & in_mInstructionLocation,
-                                              const GGS_lstring & in_mGrammarComponentName,
-                                              const GGS_lstring & in_mLabelName,
+                                              const GGS_lString & in_mGrammarComponentName,
+                                              const GGS_lString & in_mLabelName,
                                               const GGS_semanticExpressionAST & in_mSourceExpression,
                                               const GGS_Location & in_mEndOfSourceExpression,
                                               const GGS_semanticExpressionAST & in_mNameExpression,
@@ -1579,7 +1579,7 @@ class GGS_methodCallInstructionAST : public GGS_semanticInstructionAST {
 //--------------------------------- Property access
   public: class GGS_semanticExpressionAST readProperty_mReceiverExpression (void) const ;
 
-  public: class GGS_lstring readProperty_mMethodName (void) const ;
+  public: class GGS_lString readProperty_mMethodName (void) const ;
 
   public: class GGS__5B_actualParameterAST_5D_ readProperty_mActualParameterList (void) const ;
 
@@ -1590,7 +1590,7 @@ class GGS_methodCallInstructionAST : public GGS_semanticInstructionAST {
 //--------------------------------- Initializers
   public: static GGS_methodCallInstructionAST init_21__21__21__21_ (const class GGS_Location & inOperand0,
                                                                     const class GGS_semanticExpressionAST & inOperand1,
-                                                                    const class GGS_lstring & inOperand2,
+                                                                    const class GGS_lString & inOperand2,
                                                                     const class GGS__5B_actualParameterAST_5D_ & inOperand3,
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) ;
@@ -1621,13 +1621,13 @@ class cPtr_methodCallInstructionAST : public cPtr_semanticInstructionAST {
 //--------------------------------- Initializers
   public: void methodCallInstructionAST_init_21__21__21__21_ (const class GGS_Location & inOperand0,
                                                               const class GGS_semanticExpressionAST & inOperand1,
-                                                              const class GGS_lstring & inOperand2,
+                                                              const class GGS_lString & inOperand2,
                                                               const class GGS__5B_actualParameterAST_5D_ & inOperand3,
                                                               Compiler * inCompiler) ;
 
 
 //--- Extension proc analyzeSemanticInstruction
-  public: virtual void method_analyzeSemanticInstruction (const class GGS_lstring arg_inUsefulnessCallerEntityName,
+  public: virtual void method_analyzeSemanticInstruction (const class GGS_lString arg_inUsefulnessCallerEntityName,
            class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
            const class GGS_analysisContext arg_inAnalysisContext,
            class GGS_unifiedTypeMap & arg_ioTypeMap,
@@ -1642,7 +1642,7 @@ class cPtr_methodCallInstructionAST : public cPtr_semanticInstructionAST {
 
 //--- Properties
   public: GGS_semanticExpressionAST mProperty_mReceiverExpression ;
-  public: GGS_lstring mProperty_mMethodName ;
+  public: GGS_lString mProperty_mMethodName ;
   public: GGS__5B_actualParameterAST_5D_ mProperty_mActualParameterList ;
 
 
@@ -1652,7 +1652,7 @@ class cPtr_methodCallInstructionAST : public cPtr_semanticInstructionAST {
 //--- Constructor
   public: cPtr_methodCallInstructionAST (const GGS_Location & in_mInstructionLocation,
                                          const GGS_semanticExpressionAST & in_mReceiverExpression,
-                                         const GGS_lstring & in_mMethodName,
+                                         const GGS_lString & in_mMethodName,
                                          const GGS__5B_actualParameterAST_5D_ & in_mActualParameterList,
                                          Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) ;
@@ -1686,7 +1686,7 @@ class GGS_methodCallInstructionForGeneration : public GGS_semanticInstructionFor
 
   public: class GGS_semanticExpressionForGeneration readProperty_mReceiverExpression (void) const ;
 
-  public: class GGS_string readProperty_mMethodName (void) const ;
+  public: class GGS_String readProperty_mMethodName (void) const ;
 
   public: class GGS_methodKind readProperty_mKind (void) const ;
 
@@ -1704,7 +1704,7 @@ class GGS_methodCallInstructionForGeneration : public GGS_semanticInstructionFor
   public: static GGS_methodCallInstructionForGeneration init_21__21__21__21__21__21__21__21_ (const class GGS_Location & inOperand0,
                                                                                               const class GGS_unifiedTypeMapEntry & inOperand1,
                                                                                               const class GGS_semanticExpressionForGeneration & inOperand2,
-                                                                                              const class GGS_string & inOperand3,
+                                                                                              const class GGS_String & inOperand3,
                                                                                               const class GGS_methodKind & inOperand4,
                                                                                               const class GGS__5B_actualParameterForGeneration_5D_ & inOperand5,
                                                                                               const class GGS_Bool & inOperand6,
@@ -1739,7 +1739,7 @@ class cPtr_methodCallInstructionForGeneration : public cPtr_semanticInstructionF
   public: void methodCallInstructionForGeneration_init_21__21__21__21__21__21__21__21_ (const class GGS_Location & inOperand0,
                                                                                         const class GGS_unifiedTypeMapEntry & inOperand1,
                                                                                         const class GGS_semanticExpressionForGeneration & inOperand2,
-                                                                                        const class GGS_string & inOperand3,
+                                                                                        const class GGS_String & inOperand3,
                                                                                         const class GGS_methodKind & inOperand4,
                                                                                         const class GGS__5B_actualParameterForGeneration_5D_ & inOperand5,
                                                                                         const class GGS_Bool & inOperand6,
@@ -1752,7 +1752,7 @@ class cPtr_methodCallInstructionForGeneration : public cPtr_semanticInstructionF
            class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
            class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            const class GGS_Bool arg_inGenerateSyntaxDirectedTranslationString,
-           class GGS_string & arg_ioGeneratedCode,
+           class GGS_String & arg_ioGeneratedCode,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
@@ -1760,7 +1760,7 @@ class cPtr_methodCallInstructionForGeneration : public cPtr_semanticInstructionF
   public: GGS_Location mProperty_mInstructionLocation ;
   public: GGS_unifiedTypeMapEntry mProperty_mReceiverType ;
   public: GGS_semanticExpressionForGeneration mProperty_mReceiverExpression ;
-  public: GGS_string mProperty_mMethodName ;
+  public: GGS_String mProperty_mMethodName ;
   public: GGS_methodKind mProperty_mKind ;
   public: GGS__5B_actualParameterForGeneration_5D_ mProperty_mActualParameterList ;
   public: GGS_Bool mProperty_mHasCompilerArgument ;
@@ -1774,7 +1774,7 @@ class cPtr_methodCallInstructionForGeneration : public cPtr_semanticInstructionF
   public: cPtr_methodCallInstructionForGeneration (const GGS_Location & in_mInstructionLocation,
                                                    const GGS_unifiedTypeMapEntry & in_mReceiverType,
                                                    const GGS_semanticExpressionForGeneration & in_mReceiverExpression,
-                                                   const GGS_string & in_mMethodName,
+                                                   const GGS_String & in_mMethodName,
                                                    const GGS_methodKind & in_mKind,
                                                    const GGS__5B_actualParameterForGeneration_5D_ & in_mActualParameterList,
                                                    const GGS_Bool & in_mHasCompilerArgument,
@@ -1863,7 +1863,7 @@ class cPtr_ifInstructionAST : public cPtr_semanticInstructionAST {
 
 
 //--- Extension proc analyzeSemanticInstruction
-  public: virtual void method_analyzeSemanticInstruction (const class GGS_lstring arg_inUsefulnessCallerEntityName,
+  public: virtual void method_analyzeSemanticInstruction (const class GGS_lString arg_inUsefulnessCallerEntityName,
            class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
            const class GGS_analysisContext arg_inAnalysisContext,
            class GGS_unifiedTypeMap & arg_ioTypeMap,
@@ -1986,7 +1986,7 @@ class cPtr_loopInstructionWithoutVariantAST : public cPtr_semanticInstructionAST
 
 
 //--- Extension proc analyzeSemanticInstruction
-  public: virtual void method_analyzeSemanticInstruction (const class GGS_lstring arg_inUsefulnessCallerEntityName,
+  public: virtual void method_analyzeSemanticInstruction (const class GGS_lString arg_inUsefulnessCallerEntityName,
            class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
            const class GGS_analysisContext arg_inAnalysisContext,
            class GGS_unifiedTypeMap & arg_ioTypeMap,
@@ -2058,7 +2058,7 @@ class GGS_forInstructionAST : public GGS_semanticInstructionAST {
 //--------------------------------- Property access
   public: class GGS__5B_forInstructionEnumeratedObjectAST_5D_ readProperty_mEnumeratedObjectList (void) const ;
 
-  public: class GGS_lstring readProperty_mIndexVariableName (void) const ;
+  public: class GGS_lString readProperty_mIndexVariableName (void) const ;
 
   public: class GGS_semanticExpressionAST readProperty_mWhileExpression (void) const ;
 
@@ -2089,7 +2089,7 @@ class GGS_forInstructionAST : public GGS_semanticInstructionAST {
 //--------------------------------- Initializers
   public: static GGS_forInstructionAST init_21__21__21__21__21__21__21__21__21__21__21__21__21__21_ (const class GGS_Location & inOperand0,
                                                                                                      const class GGS__5B_forInstructionEnumeratedObjectAST_5D_ & inOperand1,
-                                                                                                     const class GGS_lstring & inOperand2,
+                                                                                                     const class GGS_lString & inOperand2,
                                                                                                      const class GGS_semanticExpressionAST & inOperand3,
                                                                                                      const class GGS_Location & inOperand4,
                                                                                                      const class GGS__5B_semanticInstructionAST_5D_ & inOperand5,
@@ -2130,7 +2130,7 @@ class cPtr_forInstructionAST : public cPtr_semanticInstructionAST {
 //--------------------------------- Initializers
   public: void forInstructionAST_init_21__21__21__21__21__21__21__21__21__21__21__21__21__21_ (const class GGS_Location & inOperand0,
                                                                                                const class GGS__5B_forInstructionEnumeratedObjectAST_5D_ & inOperand1,
-                                                                                               const class GGS_lstring & inOperand2,
+                                                                                               const class GGS_lString & inOperand2,
                                                                                                const class GGS_semanticExpressionAST & inOperand3,
                                                                                                const class GGS_Location & inOperand4,
                                                                                                const class GGS__5B_semanticInstructionAST_5D_ & inOperand5,
@@ -2146,7 +2146,7 @@ class cPtr_forInstructionAST : public cPtr_semanticInstructionAST {
 
 
 //--- Extension proc analyzeSemanticInstruction
-  public: virtual void method_analyzeSemanticInstruction (const class GGS_lstring arg_inUsefulnessCallerEntityName,
+  public: virtual void method_analyzeSemanticInstruction (const class GGS_lString arg_inUsefulnessCallerEntityName,
            class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
            const class GGS_analysisContext arg_inAnalysisContext,
            class GGS_unifiedTypeMap & arg_ioTypeMap,
@@ -2161,7 +2161,7 @@ class cPtr_forInstructionAST : public cPtr_semanticInstructionAST {
 
 //--- Properties
   public: GGS__5B_forInstructionEnumeratedObjectAST_5D_ mProperty_mEnumeratedObjectList ;
-  public: GGS_lstring mProperty_mIndexVariableName ;
+  public: GGS_lString mProperty_mIndexVariableName ;
   public: GGS_semanticExpressionAST mProperty_mWhileExpression ;
   public: GGS_Location mProperty_mEndOf_5F_while_5F_expression ;
   public: GGS__5B_semanticInstructionAST_5D_ mProperty_mBeforeInstructionList ;
@@ -2181,7 +2181,7 @@ class cPtr_forInstructionAST : public cPtr_semanticInstructionAST {
 //--- Constructor
   public: cPtr_forInstructionAST (const GGS_Location & in_mInstructionLocation,
                                   const GGS__5B_forInstructionEnumeratedObjectAST_5D_ & in_mEnumeratedObjectList,
-                                  const GGS_lstring & in_mIndexVariableName,
+                                  const GGS_lString & in_mIndexVariableName,
                                   const GGS_semanticExpressionAST & in_mWhileExpression,
                                   const GGS_Location & in_mEndOf_5F_while_5F_expression,
                                   const GGS__5B_semanticInstructionAST_5D_ & in_mBeforeInstructionList,
@@ -2273,7 +2273,7 @@ class cPtr_switchInstructionAST : public cPtr_semanticInstructionAST {
 
 
 //--- Extension proc analyzeSemanticInstruction
-  public: virtual void method_analyzeSemanticInstruction (const class GGS_lstring arg_inUsefulnessCallerEntityName,
+  public: virtual void method_analyzeSemanticInstruction (const class GGS_lString arg_inUsefulnessCallerEntityName,
            class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
            const class GGS_analysisContext arg_inAnalysisContext,
            class GGS_unifiedTypeMap & arg_ioTypeMap,
@@ -2330,11 +2330,11 @@ class GGS_setterCallInstructionAST : public GGS_semanticInstructionAST {
 //--------------------------------- Property access
   public: class GGS_Bool readProperty_mPrefixedBySelf (void) const ;
 
-  public: class GGS_lstring readProperty_mReceiverName (void) const ;
+  public: class GGS_lString readProperty_mReceiverName (void) const ;
 
-  public: class GGS__5B_lstring_5D_ readProperty_mReceiverStructProperties (void) const ;
+  public: class GGS__5B_lString_5D_ readProperty_mReceiverStructProperties (void) const ;
 
-  public: class GGS_lstring readProperty_mSetterName (void) const ;
+  public: class GGS_lString readProperty_mSetterName (void) const ;
 
   public: class GGS__5B_actualParameterAST_5D_ readProperty_mActualParameterList (void) const ;
 
@@ -2345,9 +2345,9 @@ class GGS_setterCallInstructionAST : public GGS_semanticInstructionAST {
 //--------------------------------- Initializers
   public: static GGS_setterCallInstructionAST init_21__21__21__21__21__21_ (const class GGS_Location & inOperand0,
                                                                             const class GGS_Bool & inOperand1,
-                                                                            const class GGS_lstring & inOperand2,
-                                                                            const class GGS__5B_lstring_5D_ & inOperand3,
-                                                                            const class GGS_lstring & inOperand4,
+                                                                            const class GGS_lString & inOperand2,
+                                                                            const class GGS__5B_lString_5D_ & inOperand3,
+                                                                            const class GGS_lString & inOperand4,
                                                                             const class GGS__5B_actualParameterAST_5D_ & inOperand5,
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) ;
@@ -2378,15 +2378,15 @@ class cPtr_setterCallInstructionAST : public cPtr_semanticInstructionAST {
 //--------------------------------- Initializers
   public: void setterCallInstructionAST_init_21__21__21__21__21__21_ (const class GGS_Location & inOperand0,
                                                                       const class GGS_Bool & inOperand1,
-                                                                      const class GGS_lstring & inOperand2,
-                                                                      const class GGS__5B_lstring_5D_ & inOperand3,
-                                                                      const class GGS_lstring & inOperand4,
+                                                                      const class GGS_lString & inOperand2,
+                                                                      const class GGS__5B_lString_5D_ & inOperand3,
+                                                                      const class GGS_lString & inOperand4,
                                                                       const class GGS__5B_actualParameterAST_5D_ & inOperand5,
                                                                       Compiler * inCompiler) ;
 
 
 //--- Extension proc analyzeSemanticInstruction
-  public: virtual void method_analyzeSemanticInstruction (const class GGS_lstring arg_inUsefulnessCallerEntityName,
+  public: virtual void method_analyzeSemanticInstruction (const class GGS_lString arg_inUsefulnessCallerEntityName,
            class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
            const class GGS_analysisContext arg_inAnalysisContext,
            class GGS_unifiedTypeMap & arg_ioTypeMap,
@@ -2401,9 +2401,9 @@ class cPtr_setterCallInstructionAST : public cPtr_semanticInstructionAST {
 
 //--- Properties
   public: GGS_Bool mProperty_mPrefixedBySelf ;
-  public: GGS_lstring mProperty_mReceiverName ;
-  public: GGS__5B_lstring_5D_ mProperty_mReceiverStructProperties ;
-  public: GGS_lstring mProperty_mSetterName ;
+  public: GGS_lString mProperty_mReceiverName ;
+  public: GGS__5B_lString_5D_ mProperty_mReceiverStructProperties ;
+  public: GGS_lString mProperty_mSetterName ;
   public: GGS__5B_actualParameterAST_5D_ mProperty_mActualParameterList ;
 
 
@@ -2413,9 +2413,9 @@ class cPtr_setterCallInstructionAST : public cPtr_semanticInstructionAST {
 //--- Constructor
   public: cPtr_setterCallInstructionAST (const GGS_Location & in_mInstructionLocation,
                                          const GGS_Bool & in_mPrefixedBySelf,
-                                         const GGS_lstring & in_mReceiverName,
-                                         const GGS__5B_lstring_5D_ & in_mReceiverStructProperties,
-                                         const GGS_lstring & in_mSetterName,
+                                         const GGS_lString & in_mReceiverName,
+                                         const GGS__5B_lString_5D_ & in_mReceiverStructProperties,
+                                         const GGS_lString & in_mSetterName,
                                          const GGS__5B_actualParameterAST_5D_ & in_mActualParameterList,
                                          Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) ;
@@ -2443,7 +2443,7 @@ class GGS_selfSetterCallInstructionAST : public GGS_semanticInstructionAST {
   public: GGS_selfSetterCallInstructionAST (const class cPtr_selfSetterCallInstructionAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-  public: class GGS_lstring readProperty_mSetterName (void) const ;
+  public: class GGS_lString readProperty_mSetterName (void) const ;
 
   public: class GGS__5B_actualParameterAST_5D_ readProperty_mActualParameterList (void) const ;
 
@@ -2453,7 +2453,7 @@ class GGS_selfSetterCallInstructionAST : public GGS_semanticInstructionAST {
 
 //--------------------------------- Initializers
   public: static GGS_selfSetterCallInstructionAST init_21__21__21_ (const class GGS_Location & inOperand0,
-                                                                    const class GGS_lstring & inOperand1,
+                                                                    const class GGS_lString & inOperand1,
                                                                     const class GGS__5B_actualParameterAST_5D_ & inOperand2,
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) ;
@@ -2483,13 +2483,13 @@ class cPtr_selfSetterCallInstructionAST : public cPtr_semanticInstructionAST {
 
 //--------------------------------- Initializers
   public: void selfSetterCallInstructionAST_init_21__21__21_ (const class GGS_Location & inOperand0,
-                                                              const class GGS_lstring & inOperand1,
+                                                              const class GGS_lString & inOperand1,
                                                               const class GGS__5B_actualParameterAST_5D_ & inOperand2,
                                                               Compiler * inCompiler) ;
 
 
 //--- Extension proc analyzeSemanticInstruction
-  public: virtual void method_analyzeSemanticInstruction (const class GGS_lstring arg_inUsefulnessCallerEntityName,
+  public: virtual void method_analyzeSemanticInstruction (const class GGS_lString arg_inUsefulnessCallerEntityName,
            class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
            const class GGS_analysisContext arg_inAnalysisContext,
            class GGS_unifiedTypeMap & arg_ioTypeMap,
@@ -2503,7 +2503,7 @@ class cPtr_selfSetterCallInstructionAST : public cPtr_semanticInstructionAST {
 
 
 //--- Properties
-  public: GGS_lstring mProperty_mSetterName ;
+  public: GGS_lString mProperty_mSetterName ;
   public: GGS__5B_actualParameterAST_5D_ mProperty_mActualParameterList ;
 
 
@@ -2512,7 +2512,7 @@ class cPtr_selfSetterCallInstructionAST : public cPtr_semanticInstructionAST {
 
 //--- Constructor
   public: cPtr_selfSetterCallInstructionAST (const GGS_Location & in_mInstructionLocation,
-                                             const GGS_lstring & in_mSetterName,
+                                             const GGS_lString & in_mSetterName,
                                              const GGS__5B_actualParameterAST_5D_ & in_mActualParameterList,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) ;
@@ -2542,9 +2542,9 @@ class GGS_localVariableOrConstantDeclarationWithAssignmentAST : public GGS_seman
 //--------------------------------- Property access
   public: class GGS_Bool readProperty_mIsConstant (void) const ;
 
-  public: class GGS_lstring readProperty_mOptionalTypeName (void) const ;
+  public: class GGS_lString readProperty_mOptionalTypeName (void) const ;
 
-  public: class GGS_lstring readProperty_mVariableName (void) const ;
+  public: class GGS_lString readProperty_mVariableName (void) const ;
 
   public: class GGS_semanticExpressionAST readProperty_mSourceExpression (void) const ;
 
@@ -2555,8 +2555,8 @@ class GGS_localVariableOrConstantDeclarationWithAssignmentAST : public GGS_seman
 //--------------------------------- Initializers
   public: static GGS_localVariableOrConstantDeclarationWithAssignmentAST init_21__21__21__21__21_ (const class GGS_Location & inOperand0,
                                                                                                    const class GGS_Bool & inOperand1,
-                                                                                                   const class GGS_lstring & inOperand2,
-                                                                                                   const class GGS_lstring & inOperand3,
+                                                                                                   const class GGS_lString & inOperand2,
+                                                                                                   const class GGS_lString & inOperand3,
                                                                                                    const class GGS_semanticExpressionAST & inOperand4,
                                                                                                    Compiler * inCompiler
                                                                                                    COMMA_LOCATION_ARGS) ;
@@ -2587,14 +2587,14 @@ class cPtr_localVariableOrConstantDeclarationWithAssignmentAST : public cPtr_sem
 //--------------------------------- Initializers
   public: void localVariableOrConstantDeclarationWithAssignmentAST_init_21__21__21__21__21_ (const class GGS_Location & inOperand0,
                                                                                              const class GGS_Bool & inOperand1,
-                                                                                             const class GGS_lstring & inOperand2,
-                                                                                             const class GGS_lstring & inOperand3,
+                                                                                             const class GGS_lString & inOperand2,
+                                                                                             const class GGS_lString & inOperand3,
                                                                                              const class GGS_semanticExpressionAST & inOperand4,
                                                                                              Compiler * inCompiler) ;
 
 
 //--- Extension proc analyzeSemanticInstruction
-  public: virtual void method_analyzeSemanticInstruction (const class GGS_lstring arg_inUsefulnessCallerEntityName,
+  public: virtual void method_analyzeSemanticInstruction (const class GGS_lString arg_inUsefulnessCallerEntityName,
            class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
            const class GGS_analysisContext arg_inAnalysisContext,
            class GGS_unifiedTypeMap & arg_ioTypeMap,
@@ -2609,8 +2609,8 @@ class cPtr_localVariableOrConstantDeclarationWithAssignmentAST : public cPtr_sem
 
 //--- Properties
   public: GGS_Bool mProperty_mIsConstant ;
-  public: GGS_lstring mProperty_mOptionalTypeName ;
-  public: GGS_lstring mProperty_mVariableName ;
+  public: GGS_lString mProperty_mOptionalTypeName ;
+  public: GGS_lString mProperty_mVariableName ;
   public: GGS_semanticExpressionAST mProperty_mSourceExpression ;
 
 
@@ -2620,8 +2620,8 @@ class cPtr_localVariableOrConstantDeclarationWithAssignmentAST : public cPtr_sem
 //--- Constructor
   public: cPtr_localVariableOrConstantDeclarationWithAssignmentAST (const GGS_Location & in_mInstructionLocation,
                                                                     const GGS_Bool & in_mIsConstant,
-                                                                    const GGS_lstring & in_mOptionalTypeName,
-                                                                    const GGS_lstring & in_mVariableName,
+                                                                    const GGS_lString & in_mOptionalTypeName,
+                                                                    const GGS_lString & in_mVariableName,
                                                                     const GGS_semanticExpressionAST & in_mSourceExpression,
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) ;
@@ -2649,9 +2649,9 @@ class GGS_undefinedLocalConstantDeclarationAST : public GGS_semanticInstructionA
   public: GGS_undefinedLocalConstantDeclarationAST (const class cPtr_undefinedLocalConstantDeclarationAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-  public: class GGS_lstring readProperty_mConstantTypeName (void) const ;
+  public: class GGS_lString readProperty_mConstantTypeName (void) const ;
 
-  public: class GGS_lstring readProperty_mConstantName (void) const ;
+  public: class GGS_lString readProperty_mConstantName (void) const ;
 
 
 
@@ -2659,8 +2659,8 @@ class GGS_undefinedLocalConstantDeclarationAST : public GGS_semanticInstructionA
 
 //--------------------------------- Initializers
   public: static GGS_undefinedLocalConstantDeclarationAST init_21__21__21_ (const class GGS_Location & inOperand0,
-                                                                            const class GGS_lstring & inOperand1,
-                                                                            const class GGS_lstring & inOperand2,
+                                                                            const class GGS_lString & inOperand1,
+                                                                            const class GGS_lString & inOperand2,
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) ;
 
@@ -2689,13 +2689,13 @@ class cPtr_undefinedLocalConstantDeclarationAST : public cPtr_semanticInstructio
 
 //--------------------------------- Initializers
   public: void undefinedLocalConstantDeclarationAST_init_21__21__21_ (const class GGS_Location & inOperand0,
-                                                                      const class GGS_lstring & inOperand1,
-                                                                      const class GGS_lstring & inOperand2,
+                                                                      const class GGS_lString & inOperand1,
+                                                                      const class GGS_lString & inOperand2,
                                                                       Compiler * inCompiler) ;
 
 
 //--- Extension proc analyzeSemanticInstruction
-  public: virtual void method_analyzeSemanticInstruction (const class GGS_lstring arg_inUsefulnessCallerEntityName,
+  public: virtual void method_analyzeSemanticInstruction (const class GGS_lString arg_inUsefulnessCallerEntityName,
            class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
            const class GGS_analysisContext arg_inAnalysisContext,
            class GGS_unifiedTypeMap & arg_ioTypeMap,
@@ -2709,8 +2709,8 @@ class cPtr_undefinedLocalConstantDeclarationAST : public cPtr_semanticInstructio
 
 
 //--- Properties
-  public: GGS_lstring mProperty_mConstantTypeName ;
-  public: GGS_lstring mProperty_mConstantName ;
+  public: GGS_lString mProperty_mConstantTypeName ;
+  public: GGS_lString mProperty_mConstantName ;
 
 
 //--- Default constructor
@@ -2718,8 +2718,8 @@ class cPtr_undefinedLocalConstantDeclarationAST : public cPtr_semanticInstructio
 
 //--- Constructor
   public: cPtr_undefinedLocalConstantDeclarationAST (const GGS_Location & in_mInstructionLocation,
-                                                     const GGS_lstring & in_mConstantTypeName,
-                                                     const GGS_lstring & in_mConstantName,
+                                                     const GGS_lString & in_mConstantTypeName,
+                                                     const GGS_lString & in_mConstantName,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
 

@@ -102,9 +102,9 @@ final class @functionDeclarationAST : @externFunctionDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lstring] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  let @string _inProductDirectory,
+                                  let @String _inProductDirectory,
                                   let @semanticContext inSemanticContext,
                                   ?!@unifiedTypeMap ioTypeMap,
                                   let @predefinedTypes inPredefinedTypes,
@@ -159,14 +159,14 @@ final class @functionDeclarationAST : @externFunctionDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @functionImplementationForGeneration : @functionPrototypeDeclarationForGeneration {
-  public let @string mResultVariableCppName
+  public let @String mResultVariableCppName
   public let [@semanticInstructionForGeneration] mFunctionInstructionList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc appendSpecificImplementation (let @unifiedTypeMap _inTypeMap,
                                               ?!@StringSet ioInclusionSet,
-                                              !@string outImplementation) {
+                                              !@String outImplementation) {
     ioInclusionSet ++= "func-" + self.mFunctionName.fileNameRepresentation
     generateFunction (
       "function_" + self.mFunctionName.identifierRepresentation,
@@ -178,7 +178,7 @@ final class @functionImplementationForGeneration : @functionPrototypeDeclaration
       self.mResultVariableCppName,
       !static: false,
       !const: false,
-      ?let @string implementationCode
+      ?let @String implementationCode
     )
 //    outImplementation = @semanticComponentGenerationTemplate.functionImplementation (
 //      self.mFunctionName,

@@ -24,15 +24,15 @@
 
 struct @localConstant {
   public let @unifiedTypeMapEntry mType
-  public let @lstring mName
+  public let @lString mName
   public let @Bool mNoWarningIfUnused
-  public let @string mCppName
+  public let @String mCppName
 }
 
 //--------------------------------------------------------------------------------------------------
 
 proc analyzeSemanticInstructionList
-  (let @lstring inUsefulnessCallerEntityName,
+  (let @lString inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   let @analysisContext inAnalysisContext,
                                 ?!@unifiedTypeMap ioTypeMap,
@@ -61,7 +61,7 @@ proc analyzeSemanticInstructionList
 
 //--------------------------------------------------------------------------------------------------
 
-proc analyzeSemanticInstructionListWithoutBranch (let @lstring inUsefulnessCallerEntityName,
+proc analyzeSemanticInstructionListWithoutBranch (let @lString inUsefulnessCallerEntityName,
                                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                                   let @analysisContext inAnalysisContext,
                                                   ?!@unifiedTypeMap ioTypeMap,
@@ -93,7 +93,7 @@ proc analyzeSemanticInstructionListWithoutBranch (let @lstring inUsefulnessCalle
 
 //--------------------------------------------------------------------------------------------------
 
-func @formalArgumentPassingModeAST.correspondingEffectiveParameterString () -> @string {
+func @formalArgumentPassingModeAST.correspondingEffectiveParameterString () -> @String {
   switch self
     case argumentConstantIn : result = "!"
     case argumentVarIn : result = "!"
@@ -180,8 +180,8 @@ override proc @grammarInstructionSyntaxDirectedTranslationResultNone.analyzeGram
   (let @analysisContext _inAnalysisContext,
                                 ?!@unifiedTypeMap _ioTypeMap,
   let @Bool _inHasTranslateFeature,
-  let @string _inSyntaxDirectedTranslationResultVarName,
-  ?![@string] _ioAssignementList,
+  let @String _inSyntaxDirectedTranslationResultVarName,
+  ?![@String] _ioAssignementList,
   ?!@localVarManager _ioVariableMap ) {
 }
 
@@ -191,8 +191,8 @@ override proc @grammarInstructionSyntaxDirectedTranslationDropResult.analyzeGram
   (let @analysisContext _inAnalysisContext,
                                 ?!@unifiedTypeMap _ioTypeMap,
   let @Bool inHasTranslateFeature,
-  let @string _inSyntaxDirectedTranslationResultVarName,
-  ?![@string] _ioAssignementList,
+  let @String _inSyntaxDirectedTranslationResultVarName,
+  ?![@String] _ioAssignementList,
   ?!@localVarManager _ioVariableMap ) {
   if not inHasTranslateFeature then
     error self.mLocation : "the ':>' construct requires the grammar to be declared with 'translate' feature"
@@ -205,20 +205,20 @@ override proc @grammarInstructionSyntaxDirectedTranslationResultInVar.analyzeGra
   (let @analysisContext inAnalysisContext,
                                 ?!@unifiedTypeMap _ioTypeMap,
   let @Bool inHasTranslateFeature,
-  let @string inSyntaxDirectedTranslationResultVarName,
-  ?![@string] ioAssignementList,
+  let @String inSyntaxDirectedTranslationResultVarName,
+  ?![@String] ioAssignementList,
   ?!@localVarManager ioVariableMap ) {
   if not inHasTranslateFeature then
     error self.mActualParameterName : "the ':>' construct requires the grammar to be declared with 'translate' feature"
   end
-  !?ioVariableMap.searchForWriteAccess (self.mActualParameterName, ?let @unifiedTypeMapEntry type, ?let @string cppName, ?*)
+  !?ioVariableMap.searchForWriteAccess (self.mActualParameterName, ?let @unifiedTypeMapEntry type, ?let @String cppName, ?*)
   let expectedType = inAnalysisContext.predefinedTypes.mStringType
   if expectedType != type then
     error self.mActualParameterName
     : "the '" + self.mActualParameterName + "' parameter has the '@" + type.identifierRepresentation
     + ", bit an '@" + expectedType.identifierRepresentation + "' parameter is required here"
   end
-  ioAssignementList ++= cppName + " = GGS_string (" + inSyntaxDirectedTranslationResultVarName + ") ;"
+  ioAssignementList ++= cppName + " = GGS_String (" + inSyntaxDirectedTranslationResultVarName + ") ;"
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -227,8 +227,8 @@ override proc @grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar.an
   (let @analysisContext inAnalysisContext,
   ?!@unifiedTypeMap ioTypeMap,
   let @Bool inHasTranslateFeature,
-  let @string inSyntaxDirectedTranslationResultVarName,
-  ?![@string] ioAssignementList,
+  let @String inSyntaxDirectedTranslationResultVarName,
+  ?![@String] ioAssignementList,
   ?!@localVarManager ioVariableMap ) {
   if not inHasTranslateFeature then
     error self.mActualParameterName : "the ':>' construct requires the grammar to be declared with 'translate' feature"
@@ -242,7 +242,7 @@ override proc @grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar.an
     : "the '" + self.mActualParameterName + "' parameter has the '@" + type.identifierRepresentation
     + ", bit an '@" + expectedType.identifierRepresentation + "' parameter is required here"
   end
-  ioAssignementList ++= "GGS_string " + cppName + " (" + inSyntaxDirectedTranslationResultVarName + ") ;"
+  ioAssignementList ++= "GGS_String " + cppName + " (" + inSyntaxDirectedTranslationResultVarName + ") ;"
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -251,8 +251,8 @@ override proc @grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst.
   (let @analysisContext inAnalysisContext,
                                 ?!@unifiedTypeMap ioTypeMap,
   let @Bool inHasTranslateFeature,
-  let @string inSyntaxDirectedTranslationResultVarName,
-  ?![@string] ioAssignementList,
+  let @String inSyntaxDirectedTranslationResultVarName,
+  ?![@String] ioAssignementList,
   ?!@localVarManager ioVariableMap ) {
   if not inHasTranslateFeature then
     error self.mActualParameterName : "the ':>' construct requires the grammar to be declared with 'translate' feature"
@@ -266,7 +266,7 @@ override proc @grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst.
     : "the '" + self.mActualParameterName + "' parameter has the '@" + type.identifierRepresentation
     + ", bit an '@" + expectedType.identifierRepresentation + "' parameter is required here"
   end
-  ioAssignementList ++= "const GGS_string " + cppName + " (" + inSyntaxDirectedTranslationResultVarName + ") ;"
+  ioAssignementList ++= "const GGS_String " + cppName + " (" + inSyntaxDirectedTranslationResultVarName + ") ;"
 }
 
 //--------------------------------------------------------------------------------------------------

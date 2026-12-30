@@ -10,7 +10,7 @@ rule list keyWordList
 //--- Identifiers
   case $id$ #errorMessage "an identifier"
 
-  var @string identifierString
+  var @String identifierString
 
 rule 'a'->'z' | 'A'->'Z' {
   enterCharacterIntoString (!?identifierString !toLower (!*) )

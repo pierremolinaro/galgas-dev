@@ -44,7 +44,7 @@ abstract class @lexicalRoutineOrFunctionFormalInputArgumentAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @lexicalAttributeInputArgumentAST : @lexicalRoutineOrFunctionFormalInputArgumentAST {
-  private let @lstring mAttributeName
+  private let @lString mAttributeName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -213,7 +213,7 @@ final class @lexicalCurrentCharacterInputArgumentAST : @lexicalRoutineOrFunction
 //--------------------------------------------------------------------------------------------------
 
 final class @lexicalFunctionInputArgumentAST : @lexicalRoutineOrFunctionFormalInputArgumentAST {
-  private let @lstring mFunctionName
+  private let @lString mFunctionName
   private let [@lexicalRoutineOrFunctionFormalInputArgumentAST] mFunctionActualArgumentList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

@@ -60,13 +60,13 @@ before {
 //--------------------------------------------------------------------------------------------------
 
 proc buildProject (let @projectSettings _inProjectSettings,
-                   ?sourceFilePath: @string inProjectFilePath) {
+                   ?sourceFilePath: @String inProjectFilePath) {
   parseAndAnalyzeProject (inProjectFilePath.nowhere, "")
 }
 
 //--------------------------------------------------------------------------------------------------
 
-proc buildFromGalgas4Source (?sourceFilePath: @string inSourceFilePath) {
+proc buildFromGalgas4Source (?sourceFilePath: @String inSourceFilePath) {
   let parentDirectory = inSourceFilePath.deletingLastPathComponent.deletingLastPathComponent
   let candidateProjectFiles = parentDirectory.regularFilesWithExtensions (!recursive: false, ["galgas4project"])
   if candidateProjectFiles.count == 0 then
@@ -89,8 +89,8 @@ proc buildFromGalgas4Source (?sourceFilePath: @string inSourceFilePath) {
 //
 //--------------------------------------------------------------------------------------------------
 
-private proc parseAndAnalyzeProject (let @lstring inProjectSourceFilePath,
-                                     let @string inSourceToAnalyze) {
+private proc parseAndAnalyzeProject (let @lString inProjectSourceFilePath,
+                                     let @String inSourceToAnalyze) {
   if not @buildOptionValue.quiet then
     println ("*** Parsing project files")
   end
@@ -119,8 +119,8 @@ private proc parseAndAnalyzeProject (let @lstring inProjectSourceFilePath,
 
 //--------------------------------------------------------------------------------------------------
 
-private proc compileProject (let @lstring inProjectSourceFilePath,
-                             let @string inSourceToAnalyze,
+private proc compileProject (let @lString inProjectSourceFilePath,
+                             let @String inSourceToAnalyze,
                              let @projectSettings inProjectSettings) {
   var @galgasDeclarationAST declarationAST = @()
   appendPredefinedTypesASTs (!?declarationAST)
@@ -132,8 +132,8 @@ private proc compileProject (let @lstring inProjectSourceFilePath,
   )
 //--- Parse predefined type definitions
   let predefinedTypeDefinitions = """
-extern proc #usefull println (let @string inString)
-extern proc #usefull print (let @string inString)
+extern proc #usefull println (let @String inString)
+extern proc #usefull print (let @String inString)
 
 """
   grammar galgas4Grammar (!?declarationAST) on
@@ -144,11 +144,11 @@ extern proc #usefull print (let @string inString)
   let projectSourceList = sourceDirectory.regularFilesWithExtensions (!recursive: true, ["galgas4"])
   for partialPath in projectSourceList do
     let absoluteSourcePath = partialPath.absolutePathFromPath (sourceDirectory)
-    grammar galgas4Grammar (!?declarationAST) in @lstring (absoluteSourcePath, .nowhere)
+    grammar galgas4Grammar (!?declarationAST) in @lString (absoluteSourcePath, .nowhere)
   end
 //--- Enumerate hand coded source files
   let toolCppDirectory = sourceDirectory + "/tool-sources"
-  let [@string] handCodedSourceToolFileList = toolCppDirectory.regularFilesWithExtensions (!recursive: true, ["cpp", "h"])
+  let [@String] handCodedSourceToolFileList = toolCppDirectory.regularFilesWithExtensions (!recursive: true, ["cpp", "h"])
 //--------------------------------- Display result
   if @Application.errorCount == 0 then
     println ("  Declarations: " + declarationAST.mDeclarationList.count)
@@ -164,11 +164,11 @@ extern proc #usefull print (let @string inString)
   )
 //--------------------------------- Compile semantic declarations
   var usefulEntitiesGraph = @usefulEntitiesGraph ()
-  let @string buildDirectoryName = "build"
+  let @String buildDirectoryName = "build"
   let absoluteBuildDirectory = inProjectSourceFilePath.string.deletingLastPathComponent + "/" + buildDirectoryName
   let productDirectory = absoluteBuildDirectory + "/output"
-  let [@string] appProductFileList = @()
-  var [@lstring] usefulnessRootEntities = @()
+  let [@String] appProductFileList = @()
+  var [@lString] usefulnessRootEntities = @()
   var @semanticContext semanticContext
   var @unifiedTypeMap typeMap
   var [@semanticDeclarationForGeneration] semanticDeclarationSortedListForGeneration
@@ -227,7 +227,7 @@ extern proc #usefull print (let @string inString)
     for entry in typeMap.mMapEx do
       firstLetterSet ++= entry.lkey.string.characterAtIndex(0).string
     end
-    var @string tableOfTypeString = ""
+    var @String tableOfTypeString = ""
     var @Char currentFirstLetter = ' '
     for entry in typeMap.mMapEx do
       if currentFirstLetter != entry.lkey.string.characterAtIndex (0) then
@@ -245,7 +245,7 @@ extern proc #usefull print (let @string inString)
     )
     typeDumpString.writeToFileWhenDifferentContents (typeDumpFilePath, ?*)
   else
-    @string.deleteFileIfExists (typeDumpFilePath)
+    @String.deleteFileIfExists (typeDumpFilePath)
   end
 //--------------------------------- Perform global checkings
   if (0 == @Application.errorCount) & (inSourceToAnalyze == "") then
@@ -278,15 +278,15 @@ extern proc #usefull print (let @string inString)
 //--------------------------------------------------------------------------------------------------
 
 private proc projectGeneration (let @unifiedTypeMap inTypeMap,
-                                ?absoluteBuildDir: let @string inAbsoluteBuildDirectory,
-                                ?buildDirName: let @string inBuildDirectoryName,
+                                ?absoluteBuildDir: let @String inAbsoluteBuildDirectory,
+                                ?buildDirName: let @String inBuildDirectoryName,
                                 let @optionComponentMapForGeneration inOptionComponentMapForGeneration,
-                                let [@string] inAppProductFileList,
+                                let [@String] inAppProductFileList,
                                 let [@semanticDeclarationForGeneration] inSemanticDeclarationSortedListForGeneration,
                                 let @projectSettings inProjectSettings,
-                                let @string inProjectSourceFilePath,
-                                let @string inHandCodedSourceDirectory,
-                                let [@string] inHandCodedSourceToolFileList) {
+                                let @String inProjectSourceFilePath,
+                                let @String inHandCodedSourceDirectory,
+                                let [@String] inHandCodedSourceToolFileList) {
   let appProductFileList = inAppProductFileList
 //--------------------------------- File generation
   if not @buildOptionValue.quiet then
@@ -298,7 +298,7 @@ private proc projectGeneration (let @unifiedTypeMap inTypeMap,
   userHeadersDir.makeDirectory ()
 //--------------------------------- Generate GUI components
   let productDirectory = inAbsoluteBuildDirectory + "/output"
-  var [@string] swiftAppProductFileList = @()
+  var [@String] swiftAppProductFileList = @()
   if @Application.errorCount == 0 then
     generateAllGuiComponentsGalgas3 (
       inOptionComponentMapForGeneration,
@@ -326,8 +326,8 @@ private proc projectGeneration (let @unifiedTypeMap inTypeMap,
 //  println (inSemanticDeclarationSortedListForGeneration.count)
 //--------------------------------- Generate semantic files
 //  message "*** Generate semantic\n" ;
-  var [@string] toolCppFileList = @()
-  var [@string] toolHeaderFileList = @()
+  var [@String] toolCppFileList = @()
+  var [@String] toolHeaderFileList = @()
   generatePredefinedTypeFiles (
     productDirectory,
     inSemanticDeclarationSortedListForGeneration,
@@ -375,23 +375,23 @@ private proc projectGeneration (let @unifiedTypeMap inTypeMap,
     end
     let uselessFileSet = allActualFileSet - allProductFileSet
     for key in uselessFileSet do
-      @string.deleteFile (productDirectory + "/" + key)
+      @String.deleteFile (productDirectory + "/" + key)
     end
   end
 }
 
 //--------------------------------------------------------------------------------------------------
 
-func linkForType (?let @string inTypeName ) -> @string {
+func linkForType (?let @String inTypeName ) -> @String {
   result = "<a class=\"header_link\" href=\"#" + inTypeName + "\">@" + inTypeName + "</a>"
 }
 
 //--------------------------------------------------------------------------------------------------
 
-private func typeDump (@string project_name,
+private func typeDump (@String project_name,
                        ?@unifiedTypeMap unified_type_map,
                        ?@StringSet first_letter_set,
-                       ?@string table_of_types_string) -> @string {
+                       ?@String table_of_types_string) -> @String {
   result = """
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
 <html>

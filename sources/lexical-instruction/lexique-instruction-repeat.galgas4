@@ -91,8 +91,8 @@ final class @lexicalRepeatInstructionAST : @lexicalInstructionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func generateSwiftInstructionCode (?let @string inScannerClassName,
-                                              ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @string {
+  override func generateSwiftInstructionCode (?let @String inScannerClassName,
+                                              ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
     result = "while (loop && scanningOk) {\n"
     !?result.incIndentation (2)
   //--- Repeated instruction
@@ -129,8 +129,8 @@ final class @lexicalRepeatInstructionAST : @lexicalInstructionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func generateLexicalInstructionCode (?let @string inScannerClassName,
-                                ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @string {
+  override func generateLexicalInstructionCode (?let @String inScannerClassName,
+                                ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
     result = "do {\n"
     !?result.incIndentation (2)
   //--- Repeated instruction

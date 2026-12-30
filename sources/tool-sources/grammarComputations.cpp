@@ -299,8 +299,8 @@ static void
 analyzeGrammar (Compiler * inCompiler,
                 const String & inHTMLFilePath,
                 const GGS_unusedNonTerminalSymbolMapForGrammarAnalysis & inUnusedNonTerminalSymbolsForGrammar,
-                const GGS_lstring & inTargetFileName,
-                const GGS_lstring & inGrammarClass,
+                const GGS_lString & inTargetFileName,
+                const GGS_lString & inGrammarClass,
                 const GGS_u_33__32_ & inOriginalGrammarStartSymbol,
                 const String & inLexiqueName,
                 const GGS_Location & inErrorLocation,
@@ -644,37 +644,37 @@ analyzeGrammar (Compiler * inCompiler,
 
 //--------------------------------------------------------------------------------------------------
 
-void routine_grammarAnalysisAndGeneration_3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__21__21__21_ (const class GGS_lstring constinArgument0,
-                                                                                                   const class GGS_lstring constinArgument1,
+void routine_grammarAnalysisAndGeneration_3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__21__21__21_ (const class GGS_lString constinArgument0,
+                                                                                                   const class GGS_lString constinArgument1,
                                                                                                    const class GGS_u_33__32_ constinArgument2,
-                                                                                                   const class GGS_string constinArgument3,
+                                                                                                   const class GGS_String constinArgument3,
                                                                                                    const class GGS_terminalSymbolsMapForGrammarAnalysis constinArgument4,
                                                                                                    const class GGS__5B_syntaxComponentForGrammarAnalysis_5D_ constinArgument5,
                                                                                                    const class GGS_unusedNonTerminalSymbolMapForGrammarAnalysis constinArgument6,
-                                                                                                   const class GGS_string constinArgument7,
+                                                                                                   const class GGS_String constinArgument7,
                                                                                                    const class GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis constinArgument8,
-                                                                                                   const class GGS_string constinArgument9,
-                                                                                                   const class GGS_string constinArgument10,
-                                                                                                   class GGS_string & outArgument11,
-                                                                                                   class GGS_string & outArgument12,
-                                                                                                   class GGS_string & outArgument13,
+                                                                                                   const class GGS_String constinArgument9,
+                                                                                                   const class GGS_String constinArgument10,
+                                                                                                   class GGS_String & outArgument11,
+                                                                                                   class GGS_String & outArgument12,
+                                                                                                   class GGS_String & outArgument13,
                                                                                                    Compiler * inCompiler
                                                                                                    COMMA_LOCATION_ARGS) ;
 
 void
-routine_grammarAnalysisAndGeneration_3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__21__21__21_ (const GGS_lstring inTargetFileName,
-                                      const GGS_lstring inGrammarClass,
+routine_grammarAnalysisAndGeneration_3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__21__21__21_ (const GGS_lString inTargetFileName,
+                                      const GGS_lString inGrammarClass,
                                       const GGS_u_33__32_ inOriginalGrammarStartSymbol,
-                                      const GGS_string inLexiqueName,
+                                      const GGS_String inLexiqueName,
                                       const GGS_terminalSymbolsMapForGrammarAnalysis inTerminalSymbolMap,
                                       const GGS__5B_syntaxComponentForGrammarAnalysis_5D_ inSyntaxComponentsList,
                                       const GGS_unusedNonTerminalSymbolMapForGrammarAnalysis inUnusedNonTerminalSymbolsForGrammar,
-                                      const GGS_string inHTMLFilePath,
+                                      const GGS_String inHTMLFilePath,
                                       const GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis inNonTerminalSymbolSortedListForGrammarAnalysis,
-                                      const GGS_string inSyntaxDirectedTranslationVarName,
-                                      GGS_string & outCppFileContents,
-                                      GGS_string & outHTMLHelperFileContents,
-                                      GGS_string & outSwiftGrammarDescription,
+                                      const GGS_String inSyntaxDirectedTranslationVarName,
+                                      GGS_String & outCppFileContents,
+                                      GGS_String & outHTMLHelperFileContents,
+                                      GGS_String & outSwiftGrammarDescription,
                                       Compiler * inCompiler
                                       COMMA_UNUSED_LOCATION_ARGS) {
   if (totalErrorCount () == 0) {
@@ -747,7 +747,7 @@ routine_grammarAnalysisAndGeneration_3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__21_
 //    swiftDescription.appendString (grammarName) ;
 //    swiftDescription.appendString ("_startSymbol : ") ;
 //    swiftDescription.appendString (grammarName) ;
-//    const GGS_lstring startSymbol = inNonTerminalSymbolSortedListForGrammarAnalysis.sortedElementArray () (int32_t (inOriginalGrammarStartSymbol.u32()) COMMA_HERE).mProperty_mNonTerminalSymbol ;
+//    const GGS_lString startSymbol = inNonTerminalSymbolSortedListForGrammarAnalysis.sortedElementArray () (int32_t (inOriginalGrammarStartSymbol.u32()) COMMA_HERE).mProperty_mNonTerminalSymbol ;
 //    swiftDescription.appendString ("_terminal = .`") ;
 //    swiftDescription.appendString (startSymbol.mProperty_string.stringValue ()) ;
 //    swiftDescription.appendString ("` \n\n") ;
@@ -776,9 +776,9 @@ routine_grammarAnalysisAndGeneration_3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__21_
       HTMLHelperFileContents,
       populateHTMLHelperString
     ) ;
-    outHTMLHelperFileContents = GGS_string (HTMLHelperFileContents) ;
-    outCppFileContents = GGS_string (CppFileContents) ;
-    outSwiftGrammarDescription = GGS_string (swiftDescription) ;
+    outHTMLHelperFileContents = GGS_String (HTMLHelperFileContents) ;
+    outCppFileContents = GGS_String (CppFileContents) ;
+    outSwiftGrammarDescription = GGS_String (swiftDescription) ;
   }
 }
 

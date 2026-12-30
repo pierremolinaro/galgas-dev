@@ -52,7 +52,7 @@ final class @templateStringInstructionAcquireColumnAST : @templateStringAbstract
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc templateInstructionAnalysis (let @lstring _inUsefulnessCallerEntityName,
+  override proc templateInstructionAnalysis (let @lString _inUsefulnessCallerEntityName,
                                              ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
                                              let @analysisContext _inAnalysisContext,
                                              ?!@unifiedTypeMap _ioTypeMap,
@@ -73,9 +73,9 @@ final class @templateStringInstructionAcquireColumnForGeneration : @templateStri
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc templateCodeGeneration (@string inTargetVarCppName,
-                                        @string inColumnVarCppName,
-                                        ?!@string ioGeneratedCode,
+  override proc templateCodeGeneration (@String inTargetVarCppName,
+                                        @String inColumnVarCppName,
+                                        ?!@String ioGeneratedCode,
                                         ?!@StringSet _ioInclusionSet,
                                         ?!@u32 _ioTemporaryVariableIndex,
                                         ?!@StringSet _ioUnusedVariableCppNameSet,

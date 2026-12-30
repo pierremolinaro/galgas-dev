@@ -25,7 +25,7 @@ syntax extension galgas4Syntax {
 
   rule <declaration> (?!@galgasDeclarationAST ioDeclarations) {
     $func$
-    <simple_type_definition> (!?ioDeclarations, ?var @lstring typeName)
+    <simple_type_definition> (!?ioDeclarations, ?var @lString typeName)
     $.$
     repeat
     while
@@ -33,7 +33,7 @@ syntax extension galgas4Syntax {
       typeName = makeEmbeddedTypeLName (!outer: typeName, !inner: t)
       $.$
     end
-    $identifier$ (?let @lstring getterName) indexing (extensionGetterDefinition)
+    $identifier$ (?let @lString getterName) indexing (extensionGetterDefinition)
     <formal_input_parameter_list> (!?ioDeclarations, ?let formalInputParameterList)
     $->$
     <type_definition> (!?ioDeclarations, ?let returnedTypeName)
@@ -54,7 +54,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <method_declaration> (let @lstring inTypeName,
+  rule <method_declaration> (let @lString inTypeName,
                              ?!@galgasDeclarationAST ioDeclarations) {
     $func$
     var typeName = inTypeName
@@ -64,7 +64,7 @@ syntax extension galgas4Syntax {
       typeName = makeEmbeddedTypeLName (!outer: typeName, !inner: t)
       $.$
     end
-    $identifier$ (?let @lstring getterName) indexing (extensionGetterDefinition)
+    $identifier$ (?let @lString getterName) indexing (extensionGetterDefinition)
     <formal_input_parameter_list> (!?ioDeclarations, ?let formalInputParameterList)
     $->$
     <type_definition> (!?ioDeclarations, ?let returnedTypeName)
@@ -92,16 +92,16 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class @extensionGetterAST : @semanticDeclarationAST {
-  private let @lstring mTypeName
-  private let @lstring mExtensionGetterName
+  private let @lString mTypeName
+  private let @lString mExtensionGetterName
   private let [@formalInputParameterAST] mExtensionGetterFormalInputParameterList
-  private let @lstring mExtensionGetterReturnedTypeName
+  private let @lString mExtensionGetterReturnedTypeName
   private let [@semanticInstructionAST] mExtensionGetterInstructionList
   private let @Location mEndOfReaderLocation
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func keyRepresentation () -> @string {
+  override func keyRepresentation () -> @String {
     result = "extension func @" + self.mTypeName + " " + self.mExtensionGetterName
   }
 
@@ -115,7 +115,7 @@ final class @extensionGetterAST : @semanticDeclarationAST {
         ?!@extensionGetterMapForBuildingContext ioExtensionGetterMapForBuildingContext,
         ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
         ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lstring ("extension func @" + self.mTypeName + " " + self.mExtensionGetterName, self.mExtensionGetterName.location)
+    let key = @lString ("extension func @" + self.mTypeName + " " + self.mExtensionGetterName, self.mExtensionGetterName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
     !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: @("@" + self.mTypeName, self.mTypeName.location))
   //---
@@ -156,9 +156,9 @@ final class @extensionGetterAST : @semanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 override proc @extensionGetterAST.semanticAnalysis (
-  ?![@lstring] _ioUsefulnessRootEntities,
+  ?![@lString] _ioUsefulnessRootEntities,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-  let @string _inProductDirectory,
+  let @String _inProductDirectory,
   let @semanticContext inSemanticContext,
                                 ?!@unifiedTypeMap ioTypeMap,
   let @predefinedTypes inPredefinedTypes,
@@ -171,8 +171,8 @@ override proc @extensionGetterAST.semanticAnalysis (
 //--- Self type
   let @unifiedTypeMapEntry selfType = ioTypeMap.typeMapEntryForLKey (self.mTypeName)
 //--- Check self type is a class (new)
-  let @string selfObjectNameNew
-  let @string selfObjectAccessorNew
+  let @String selfObjectNameNew
+  let @String selfObjectAccessorNew
   let @Bool implementedAsFunctionNew
   if selfType.definition.typeKind is classType then
     selfObjectNameNew = "this"
@@ -247,10 +247,10 @@ override proc @extensionGetterAST.buildExtensionListMaps (
 
 final class @extensionGetterForGeneration : @semanticDeclarationWithHeaderForGeneration {
   private let @unifiedTypeMapEntry mReceiverType
-  private let @string mExtensionGetterName
+  private let @String mExtensionGetterName
   private let @Bool mImplementedAsFunction
   private let @unifiedTypeMapEntry mResultType
-  private let @string mResultVarCppName
+  private let @String mResultVarCppName
   private let [@formalInputParameterForGeneration] mExtensionGetterFormalParameterList
   private let [@typedProperty] mTypedAttributeList
   private let [@semanticInstructionForGeneration] mSemanticInstructionListForGeneration
@@ -264,7 +264,7 @@ final class @extensionGetterForGeneration : @semanticDeclarationWithHeaderForGen
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc appendDeclaration1 (?!@StringSet _ioInclusionSet,
-                                      !@string outHeader) {
+                                      !@String outHeader) {
     if self.mImplementedAsFunction then
       outHeader = extensionGetterAsFunctionDeclaration (
         self.mReceiverType.definition.typeName.string,
@@ -286,7 +286,7 @@ final class @extensionGetterForGeneration : @semanticDeclarationWithHeaderForGen
 
   override proc appendSpecificImplementation (let @unifiedTypeMap _inTypeMap,
                                               ?!@StringSet ioInclusionSet,
-                                              !@string outImplementation) {
+                                              !@String outImplementation) {
     for entry in self.mExtensionGetterFormalParameterList do
       entry.mFormalArgumentType.addHeaderFileName (!?ioInclusionSet)
     end
@@ -310,7 +310,7 @@ final class @extensionGetterForGeneration : @semanticDeclarationWithHeaderForGen
         self.mResultVarCppName,
         !static: false,
         !const: false,
-        ?let @string code
+        ?let @String code
       )
       outImplementation = extensionGetterAsFunctionImplementation (
         self.mReceiverType.definition.typeName.string,
@@ -343,7 +343,7 @@ final class @extensionGetterForGeneration : @semanticDeclarationWithHeaderForGen
         "Compiler",
         self.mResultType,
         self.mResultVarCppName,
-        ?let @string extensionGetterCode
+        ?let @String extensionGetterCode
       )
       outImplementation = extensionGetterImplementation (
         self.mReceiverType.definition.typeName.string,
@@ -361,10 +361,10 @@ final class @extensionGetterForGeneration : @semanticDeclarationWithHeaderForGen
 
 //--------------------------------------------------------------------------------------------------
 
-private func extensionGetterAsFunctionDeclaration (@string type_name,
-                                                   @string getter_name,
+private func extensionGetterAsFunctionDeclaration (@String type_name,
+                                                   @String getter_name,
                                                    [@formalInputParameterForGeneration] formal_argument_list,
-                                                   @string return_type_identifier) -> @string {
+                                                   @String return_type_identifier) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //  Extension func @#(!type_name)#.#(!getter_name)# (as function)
@@ -388,10 +388,10 @@ class GGS_#(!return_type_identifier)# extensionGetter_#(!getter_name.identifierR
 
 //--------------------------------------------------------------------------------------------------
 
-private func extensionGetterDeclaration (@string class_name,
-                                         @string getter_name,
+private func extensionGetterDeclaration (@String class_name,
+                                         @String getter_name,
                                          [@formalInputParameterForGeneration] formal_argument_list,
-                                         @unifiedTypeMapEntry return_type) -> @string {
+                                         @unifiedTypeMapEntry return_type) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //   Extension func @#(!class_name)#.#(!getter_name)#
@@ -414,11 +414,11 @@ class GGS_#(!return_type.identifierRepresentation)# callExtensionGetter_#(!gette
 
 //--------------------------------------------------------------------------------------------------
 
-private func extensionGetterImplementation (@string class_name,
-                                            @string getter_name,
+private func extensionGetterImplementation (@String class_name,
+                                            @String getter_name,
                                             [@formalInputParameterForGeneration] formal_argument_list,
-                                            @string getter_implementation,
-                                            @unifiedTypeMapEntry return_type) -> @string {
+                                            @String getter_implementation,
+                                            @unifiedTypeMapEntry return_type) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //   Extension func @#(!class_name)#.#(!getter_name)#
@@ -455,9 +455,9 @@ GGS_#(!return_type.identifierRepresentation)# callExtensionGetter_#(!getter_name
 
 //--------------------------------------------------------------------------------------------------
 
-private func extensionGetterAsFunctionImplementation (@string type_name,
-                                                      @string getter_name,
-                                                      @string function_implementation) -> @string {
+private func extensionGetterAsFunctionImplementation (@String type_name,
+                                                      @String getter_name,
+                                                      @String function_implementation) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //  Extension Getter @#(!type_name)#.#(!getter_name)#

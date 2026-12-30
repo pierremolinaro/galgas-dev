@@ -13,8 +13,8 @@
 //   Routine recursivelyEnumerateDirectories????!!&&
 //--------------------------------------------------------------------------------------------------
 
-void routine_recursivelyEnumerateDirectories_3F__3F__3F__3F__21__21__26__26_ (const class GGS_string constinArgument0,
-                                                                              const class GGS_string constinArgument1,
+void routine_recursivelyEnumerateDirectories_3F__3F__3F__3F__21__21__26__26_ (const class GGS_String constinArgument0,
+                                                                              const class GGS_String constinArgument1,
                                                                               const class GGS_wrapperExtensionMap constinArgument2,
                                                                               const class GGS_wrapperExtensionMap constinArgument3,
                                                                               class GGS_wrapperFileMap & outArgument4,
@@ -30,10 +30,10 @@ void routine_recursivelyEnumerateDirectories_3F__3F__3F__3F__21__21__26__26_ (co
 
 void routine_recursivlyEnumerateRegularFile_3F__3F__26__26__26__26_ (const class GGS_wrapperFileMap constinArgument0,
                                                                      const class GGS_wrapperDirectoryMap constinArgument1,
-                                                                     class GGS__5B_string_5D_ & ioArgument2,
-                                                                     class GGS__5B_string_5D_ & ioArgument3,
-                                                                     class GGS__5B_string_5D_ & ioArgument4,
-                                                                     class GGS__5B_string_5D_ & ioArgument5,
+                                                                     class GGS__5B_String_5D_ & ioArgument2,
+                                                                     class GGS__5B_String_5D_ & ioArgument3,
+                                                                     class GGS__5B_String_5D_ & ioArgument4,
+                                                                     class GGS__5B_String_5D_ & ioArgument5,
                                                                      Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) ;
 
@@ -41,12 +41,12 @@ void routine_recursivlyEnumerateRegularFile_3F__3F__26__26__26__26_ (const class
 //   Routine generateWrapperContents?????&
 //--------------------------------------------------------------------------------------------------
 
-void routine_generateWrapperContents_3F__3F__3F__3F__3F__26_ (const class GGS_string constinArgument0,
-                                                              const class GGS_string constinArgument1,
+void routine_generateWrapperContents_3F__3F__3F__3F__3F__26_ (const class GGS_String constinArgument0,
+                                                              const class GGS_String constinArgument1,
                                                               const class GGS_u_33__32_ constinArgument2,
                                                               const class GGS_wrapperFileMap constinArgument3,
                                                               const class GGS_wrapperDirectoryMap constinArgument4,
-                                                              class GGS_string & ioArgument5,
+                                                              class GGS_String & ioArgument5,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) ;
 
@@ -54,9 +54,9 @@ void routine_generateWrapperContents_3F__3F__3F__3F__3F__26_ (const class GGS_st
 //  Function sortedArrayTypeHeader1
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_sortedArrayTypeHeader_31_ (const class GGS_string & constinArgument0,
-                                                     const class GGS_string & constinArgument1,
-                                                     const class GGS_string & constinArgument2,
+class GGS_String function_sortedArrayTypeHeader_31_ (const class GGS_String & constinArgument0,
+                                                     const class GGS_String & constinArgument1,
+                                                     const class GGS_String & constinArgument2,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
 
@@ -64,9 +64,9 @@ class GGS_string function_sortedArrayTypeHeader_31_ (const class GGS_string & co
 //  Function sortedArrayTypeSpecificImplementation
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_sortedArrayTypeSpecificImplementation (const class GGS_string & constinArgument0,
-                                                                 const class GGS_string & constinArgument1,
-                                                                 const class GGS_string & constinArgument2,
+class GGS_String function_sortedArrayTypeSpecificImplementation (const class GGS_String & constinArgument0,
+                                                                 const class GGS_String & constinArgument1,
+                                                                 const class GGS_String & constinArgument2,
                                                                  const class GGS_Bool & constinArgument3,
                                                                  const class GGS__5B_sortedArraySortProperty_5D_ & constinArgument4,
                                                                  Compiler * inCompiler
@@ -76,8 +76,8 @@ class GGS_string function_sortedArrayTypeSpecificImplementation (const class GGS
 //  Function referenceClassTypeHeader1
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_referenceClassTypeHeader_31_ (const class GGS_string & constinArgument0,
-                                                        const class GGS_string & constinArgument1,
+class GGS_String function_referenceClassTypeHeader_31_ (const class GGS_String & constinArgument0,
+                                                        const class GGS_String & constinArgument1,
                                                         const class GGS__5B_typedProperty_5D_ & constinArgument2,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) ;
@@ -86,9 +86,9 @@ class GGS_string function_referenceClassTypeHeader_31_ (const class GGS_string &
 //  Function referenceClassTypeHeader2part1
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_referenceClassTypeHeader_32_part_31_ (const class GGS_string & constinArgument0,
-                                                                const class GGS_string & constinArgument1,
-                                                                const class GGS_string & constinArgument2,
+class GGS_String function_referenceClassTypeHeader_32_part_31_ (const class GGS_String & constinArgument0,
+                                                                const class GGS_String & constinArgument1,
+                                                                const class GGS_String & constinArgument2,
                                                                 const class GGS_getterMap & constinArgument3,
                                                                 const class GGS_instanceMethodMap & constinArgument4,
                                                                 const class GGS_initializerMap & constinArgument5,
@@ -99,8 +99,8 @@ class GGS_string function_referenceClassTypeHeader_32_part_31_ (const class GGS_
 //  Function referenceClassTypeHeader2part2
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_referenceClassTypeHeader_32_part_32_ (const class GGS_string & constinArgument0,
-                                                                const class GGS_string & constinArgument1,
+class GGS_String function_referenceClassTypeHeader_32_part_32_ (const class GGS_String & constinArgument0,
+                                                                const class GGS_String & constinArgument1,
                                                                 const class GGS__5B_typedProperty_5D_ & constinArgument2,
                                                                 const class GGS_Bool & constinArgument3,
                                                                 const class GGS__5B_typedProperty_5D_ & constinArgument4,
@@ -111,13 +111,13 @@ class GGS_string function_referenceClassTypeHeader_32_part_32_ (const class GGS_
 //  Function referenceClassTypeSpecificImplementation
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_referenceClassTypeSpecificImplementation (const class GGS_string & constinArgument0,
-                                                                    const class GGS_string & constinArgument1,
-                                                                    const class GGS_string & constinArgument2,
+class GGS_String function_referenceClassTypeSpecificImplementation (const class GGS_String & constinArgument0,
+                                                                    const class GGS_String & constinArgument1,
+                                                                    const class GGS_String & constinArgument2,
                                                                     const class GGS__5B_typedProperty_5D_ & constinArgument3,
                                                                     const class GGS__5B_typedProperty_5D_ & constinArgument4,
                                                                     const class GGS_Bool & constinArgument5,
-                                                                    const class GGS_string & constinArgument6,
+                                                                    const class GGS_String & constinArgument6,
                                                                     const class GGS_Bool & constinArgument7,
                                                                     const class GGS__5B_typedProperty_5D_ & constinArgument8,
                                                                     const class GGS__5B_typedProperty_5D_ & constinArgument9,
@@ -129,7 +129,7 @@ class GGS_string function_referenceClassTypeSpecificImplementation (const class 
 //  Function generateClassGetterDeclaration
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_generateClassGetterDeclaration (const class GGS_lstring & constinArgument0,
+class GGS_String function_generateClassGetterDeclaration (const class GGS_lString & constinArgument0,
                                                           const class GGS__5B_functionSignatureElement_5D_ & constinArgument1,
                                                           const class GGS_Bool & constinArgument2,
                                                           const class GGS_unifiedTypeMapEntry & constinArgument3,
@@ -141,7 +141,7 @@ class GGS_string function_generateClassGetterDeclaration (const class GGS_lstrin
 //  Function generateClassInstanceMethodDeclaration
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_generateClassInstanceMethodDeclaration (const class GGS_lstring & constinArgument0,
+class GGS_String function_generateClassInstanceMethodDeclaration (const class GGS_lString & constinArgument0,
                                                                   const class GGS__5B_formalParameterSignatureElement_5D_ & constinArgument1,
                                                                   const class GGS_Bool & constinArgument2,
                                                                   const class GGS_methodQualifier & constinArgument3,
@@ -152,10 +152,10 @@ class GGS_string function_generateClassInstanceMethodDeclaration (const class GG
 //  Function externTypeHeader1
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_externTypeHeader_31_ (const class GGS_string & constinArgument0,
-                                                const class GGS_string & constinArgument1,
-                                                const class GGS_string & constinArgument2,
-                                                const class GGS_string & constinArgument3,
+class GGS_String function_externTypeHeader_31_ (const class GGS_String & constinArgument0,
+                                                const class GGS_String & constinArgument1,
+                                                const class GGS_String & constinArgument2,
+                                                const class GGS_String & constinArgument3,
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) ;
 
@@ -163,9 +163,9 @@ class GGS_string function_externTypeHeader_31_ (const class GGS_string & constin
 //   Routine checkextensionSetterDefinitionForClass??????
 //--------------------------------------------------------------------------------------------------
 
-void routine_checkextensionSetterDefinitionForClass_3F__3F__3F__3F__3F__3F_ (const class GGS_string constinArgument0,
-                                                                             const class GGS_string constinArgument1,
-                                                                             const class GGS_lstring constinArgument2,
+void routine_checkextensionSetterDefinitionForClass_3F__3F__3F__3F__3F__3F_ (const class GGS_String constinArgument0,
+                                                                             const class GGS_String constinArgument1,
+                                                                             const class GGS_lString constinArgument2,
                                                                              const class GGS_descendantClassListMap constinArgument3,
                                                                              const class GGS_genericExtensionMethodListMap constinArgument4,
                                                                              const class GGS_unifiedTypeMap constinArgument5,
@@ -176,9 +176,9 @@ void routine_checkextensionSetterDefinitionForClass_3F__3F__3F__3F__3F__3F_ (con
 //   Routine checkExtensionMethodDefinitionForClass??????
 //--------------------------------------------------------------------------------------------------
 
-void routine_checkExtensionMethodDefinitionForClass_3F__3F__3F__3F__3F__3F_ (const class GGS_string constinArgument0,
-                                                                             const class GGS_string constinArgument1,
-                                                                             const class GGS_lstring constinArgument2,
+void routine_checkExtensionMethodDefinitionForClass_3F__3F__3F__3F__3F__3F_ (const class GGS_String constinArgument0,
+                                                                             const class GGS_String constinArgument1,
+                                                                             const class GGS_lString constinArgument2,
                                                                              const class GGS_descendantClassListMap constinArgument3,
                                                                              const class GGS_genericExtensionMethodListMap constinArgument4,
                                                                              const class GGS_unifiedTypeMap constinArgument5,
@@ -189,9 +189,9 @@ void routine_checkExtensionMethodDefinitionForClass_3F__3F__3F__3F__3F__3F_ (con
 //   Routine checkExtensionGetterDefinitionForClass??????
 //--------------------------------------------------------------------------------------------------
 
-void routine_checkExtensionGetterDefinitionForClass_3F__3F__3F__3F__3F__3F_ (const class GGS_string constinArgument0,
-                                                                             const class GGS_string constinArgument1,
-                                                                             const class GGS_lstring constinArgument2,
+void routine_checkExtensionGetterDefinitionForClass_3F__3F__3F__3F__3F__3F_ (const class GGS_String constinArgument0,
+                                                                             const class GGS_String constinArgument1,
+                                                                             const class GGS_lString constinArgument2,
                                                                              const class GGS_descendantClassListMap constinArgument3,
                                                                              const class GGS_genericExtensionMethodListMap constinArgument4,
                                                                              const class GGS_unifiedTypeMap constinArgument5,

@@ -41,8 +41,8 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class @lexicalRewindInstructionAST : @lexicalInstructionAST {
-  private let @lstring mLexicalTagName
-  private let @lstring mTerminalName
+  private let @lString mLexicalTagName
+  private let @lString mTerminalName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -54,8 +54,8 @@ final class @lexicalRewindInstructionAST : @lexicalInstructionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func generateSwiftInstructionCode (?let @string inScannerClassName,
-                                              ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext)-> @string {
+  override func generateSwiftInstructionCode (?let @String inScannerClassName,
+                                              ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext)-> @String {
     result = "self.restoreScanningPoint (locationForTag_" + self.mLexicalTagName + ")\n"
     result += "tokenCode = " + inScannerClassName + "_1_" + self.mTerminalName.string.identifierRepresentation + "\n"
   }
@@ -68,8 +68,8 @@ final class @lexicalRewindInstructionAST : @lexicalInstructionAST {
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  override func generateLexicalInstructionCode (?let @string _inScannerClassName,
-                                ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
+  override func generateLexicalInstructionCode (?let @String _inScannerClassName,
+                                ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
     result  = "mCurrentLocation = currentLocationForTag_" + self.mLexicalTagName + " ;\n"
     result += "mTokenEndLocation = endLocationForTag_" + self.mLexicalTagName + " ;\n"
     result += "mCurrentChar = currentCharForTag_" + self.mLexicalTagName + " ;\n"

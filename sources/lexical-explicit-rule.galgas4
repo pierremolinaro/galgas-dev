@@ -40,8 +40,8 @@ final class @lexicalExplicitRuleAST : @abstractLexicalRuleAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func generateSwiftCocoaCode (?let @string inScannerClassName,
-                                        ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @string {
+  override func generateSwiftCocoaCode (?let @String inScannerClassName,
+                                        ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
     result = "if scanningOk && ("
     result += self.mLexicalRuleExpression.generateSwiftConditionCode (inLexiqueAnalysisContext)
     result += ") {\n"
@@ -55,8 +55,8 @@ final class @lexicalExplicitRuleAST : @abstractLexicalRuleAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func generateLexicalRuleCode (?let @string inScannerClassName,
-                                         ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @string {
+  override func generateLexicalRuleCode (?let @String inScannerClassName,
+                                         ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
     result = "if ("
     result += self.mLexicalRuleExpression.generateCppConditionCode (!context:inLexiqueAnalysisContext)
     result += ") {\n"

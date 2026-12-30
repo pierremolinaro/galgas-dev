@@ -1,8 +1,6 @@
 //--------------------------------------------------------------------------------------------------
 //
-//  Semantic Analysis of expression
-//
-//  Copyright (C) 2010, ..., 2024 Pierre Molinaro.
+//  Copyright (C) 2010, ..., 2026 Pierre Molinaro.
 //
 //  MIT License
 //
@@ -66,9 +64,9 @@ enum @selfAvailability #equatable {
 struct @analysisContext {
   public let @semanticContext semanticContext
   public let @predefinedTypes predefinedTypes
-  public let @string selfObjectCppName #initArgLabel
+  public let @String selfObjectCppName #initArgLabel
   public let @selfAvailability selfAvailability #initArgLabel
-  public let @string selfObjectCppPrefixForAccessingProperty #initArgLabel // i.e. "ioObject->", ...
+  public let @String selfObjectCppPrefixForAccessingProperty #initArgLabel // i.e. "ioObject->", ...
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -141,7 +139,7 @@ proc checkAssignmentTypeWithImplicitGetterCall (?targetType: @unifiedTypeMapEntr
         kind,
         ioExpression,
         @(),
-        targetTypeDef.typeName.string,
+        targetTypeDef.typeName.string.lowercased,
         @(),
         hasCompilerArgument
       )
@@ -163,7 +161,7 @@ proc checkAssignmentTypeWithImplicitGetterCall (?targetType: @unifiedTypeMapEntr
 //--------------------------------------------------------------------------------------------------
 
 proc checkDiadicOperator (?operatorIsHandled: let @Bool inOperandIsHandled,
-                          let @string inOperatorNameForErrorMessage,
+                          let @String inOperatorNameForErrorMessage,
                           let @Location inErrorLocation,
                           ?!@semanticExpressionForGeneration ioLeftExpression,
                           ?!@semanticExpressionForGeneration ioRightExpression) {
@@ -186,13 +184,13 @@ proc checkDiadicOperator (?operatorIsHandled: let @Bool inOperandIsHandled,
   //--- convert left bigint ?
     convertBigInt (!?ok, !?ioLeftExpression, !fromType: rightType) 
   //--- Check for a direct property access or for a conversion func
-    if not ok, let prop = rightType.definition.propertyMap [leftResultType.definition.typeName] then
+    if not ok, let prop = rightType.definition.propertyMap [leftResultType.definition.typeName.string.lowercased] then
       prop.mAccessControl.checkSetAccess (.none, inErrorLocation)
       let conversionExpression = @propertyAccessExpressionForGeneration (
         prop.mPropertyType,
         inErrorLocation,
         ioRightExpression,
-        leftResultType.definition.typeName.string
+        leftResultType.definition.typeName.string.lowercased
       )
       ioRightExpression = conversionExpression
       ok = prop.mPropertyType == leftResultType
@@ -214,7 +212,7 @@ proc checkDiadicOperator (?operatorIsHandled: let @Bool inOperandIsHandled,
         kind,
         ioRightExpression,
         @(),
-        leftResultType.definition.typeName.string,
+        leftResultType.definition.typeName.string.lowercased,
         @(),
         hasCompilerArgument
       )

@@ -120,7 +120,7 @@ override proc @comparisonExpressionAST.enterExpressionInSemanticContext
 //································································································
 
 override proc @comparisonExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let @lstring inUsefulnessCallerEntityName,
+  (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   ?inferenceType: let @unifiedTypeMapEntry inInferenceType,
   let @analysisContext inAnalysisContext,
@@ -153,7 +153,7 @@ override proc @comparisonExpressionAST.analyzeSemanticExpression
   let isComparable = leftExpression.mResultType.definition.features.contains (.comparable)
   let isReferenceEquatable = leftExpression.mResultType.definition.features.contains (.referenceEquatable)
   let @Bool operatorIsAvailable
-  let @string operatorName
+  let @String operatorName
   switch self.mComparison
   case equal :
     operatorName = "=="
@@ -211,11 +211,11 @@ final class @comparisonExpressionForGeneration : @semanticExpressionForGeneratio
 //································································································
 
 override proc @comparisonExpressionForGeneration.generateExpression
-  (?!@string ioGeneratedCode,
+  (?!@String ioGeneratedCode,
   ?!@StringSet ioInclusionSet,
   ?!@u32 ioTemporaryVariableIndex,
   ?!@StringSet ioUnusedVariableCppNameSet,
-  !@string outCppExpression
+  !@String outCppExpression
 ) {
   self.mLeftExpression.mResultType.addHeaderFileName (!?ioInclusionSet)
 //--- Left operand
@@ -235,7 +235,7 @@ override proc @comparisonExpressionForGeneration.generateExpression
     ?let rightTemporaryOperand
   )
 //--- Operator name
-  let @string operatorName
+  let @String operatorName
   switch self.mComparison
   case equal, sameInstance : operatorName = "ComparisonKind::equal"
   case notEqual, differentInstances : operatorName = "ComparisonKind::notEqual"

@@ -38,7 +38,7 @@ syntax extension galgas4Syntax {
         select
           $;$
         or
-          let separator = @string.separatorString
+          let separator = @String.separatorString
           if not separator.containsCharacter ('\n') then
             error .separator : "instructions on same line should be separated by ';'"
           end
@@ -85,12 +85,12 @@ syntax extension galgas4Syntax {
       $*$
       result = @grammarInstructionSyntaxDirectedTranslationDropResult (@Location.here)
     or
-      <type_definition> (!?ioDeclarations, ?let @lstring actualParameterTypeName)
+      <type_definition> (!?ioDeclarations, ?let @lString actualParameterTypeName)
       $identifier$ (?let actualParameterName)
       result = @grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar (actualParameterTypeName, actualParameterName)
     or
       $let$
-      <type_definition> (!?ioDeclarations, ?let @lstring actualParameterTypeName)
+      <type_definition> (!?ioDeclarations, ?let @lString actualParameterTypeName)
       $identifier$ (?let actualParameterName)
       result = @grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst (actualParameterTypeName, actualParameterName)
     or
@@ -121,7 +121,7 @@ syntax extension galgas4Syntax {
         or
           $?selector:$ (?let selector)
           $var$
-          let @lstring actualParameterTypeName
+          let @lString actualParameterTypeName
           select
             actualParameterTypeName = "".nowhere
           or
@@ -135,7 +135,7 @@ syntax extension galgas4Syntax {
           $?$
           let selector = "".here
           $var$
-          let @lstring actualParameterTypeName
+          let @lString actualParameterTypeName
           select
             actualParameterTypeName = "".nowhere
           or
@@ -148,7 +148,7 @@ syntax extension galgas4Syntax {
         or
           $?selector:$ (?let selector)
           $let$
-          let @lstring actualParameterTypeName
+          let @lString actualParameterTypeName
           select
             actualParameterTypeName = "".nowhere
           or
@@ -162,7 +162,7 @@ syntax extension galgas4Syntax {
           $?$
           let selector = "".here
           $let$
-          let @lstring actualParameterTypeName
+          let @lString actualParameterTypeName
           select
             actualParameterTypeName = "".nowhere
           or

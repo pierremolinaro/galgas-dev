@@ -19,13 +19,13 @@
 //   DICTIONARY TYPE NAME UTILITIES
 //--------------------------------------------------------------------------------------------------
 
-func makeDictionaryTypeName (?let @string inKeyTypeName, ?let @string inValueTypeName) -> @string {
+func makeDictionaryTypeName (?let @String inKeyTypeName, ?let @String inValueTypeName) -> @String {
   result = "[" + inKeyTypeName + ":" + inValueTypeName + "]"
 }
 
 //--------------------------------------------------------------------------------------------------
 
-func makeDictionaryTypeLName (?let @lstring inKeyTypeName, ?let @lstring inValueTypeName) -> @lstring {
+func makeDictionaryTypeLName (?let @lString inKeyTypeName, ?let @lString inValueTypeName) -> @lString {
   result = @(
     makeDictionaryTypeName (inKeyTypeName, inValueTypeName),
     inKeyTypeName.location.union (inValueTypeName)
@@ -37,9 +37,9 @@ func makeDictionaryTypeLName (?let @lstring inKeyTypeName, ?let @lstring inValue
 //--------------------------------------------------------------------------------------------------
 
 final class @dictionaryDeclarationAST : @semanticDeclarationAST {
-  private let @lstring dictionaryTypeName #initArgLabel
-  private let @lstring keyTypeName #initArgLabel
-  private let @lstring valueTypeName #initArgLabel
+  private let @lString dictionaryTypeName #initArgLabel
+  private let @lString keyTypeName #initArgLabel
+  private let @lString valueTypeName #initArgLabel
   private let @Bool equatable #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -59,7 +59,7 @@ final class @dictionaryDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func keyRepresentation () ->@string {
+  override func keyRepresentation () ->@String {
     result = "dictionary " + self.dictionaryTypeName
   }
 
@@ -81,10 +81,10 @@ final class @dictionaryDeclarationAST : @semanticDeclarationAST {
     ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
     ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList
    ) {
-    let key = @lstring ("@" + self.dictionaryTypeName, self.dictionaryTypeName.location)
+    let key = @lString ("@" + self.dictionaryTypeName, self.dictionaryTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
-    !?ioSemanticTypePrecedenceGraph.noteNode (@lstring ("@" + self.keyTypeName, self.keyTypeName))
-    !?ioSemanticTypePrecedenceGraph.noteNode (@lstring ("@" + self.valueTypeName, self.valueTypeName))
+    !?ioSemanticTypePrecedenceGraph.noteNode (@lString ("@" + self.keyTypeName, self.keyTypeName))
+    !?ioSemanticTypePrecedenceGraph.noteNode (@lString ("@" + self.valueTypeName, self.valueTypeName))
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -244,9 +244,9 @@ final class @dictionaryDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lstring] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  @string _inProductDirectory,
+                                  @String _inProductDirectory,
                                   @semanticContext _inSemanticContext,
                                   ?!@unifiedTypeMap ioTypeMap,
                                   @predefinedTypes _inPredefinedTypes,
@@ -310,7 +310,7 @@ final class @dictionaryTypeForGeneration : @semanticTypeForGeneration {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc appendDeclaration1 (?!@StringSet ioInclusionSet,
-                                     !@string outHeader ) {
+                                     !@String outHeader ) {
     self.valueType.addHeaderFileName1 (!?ioInclusionSet)
     self.optionalValueType.addHeaderFileName1 (!?ioInclusionSet)
     let selfTypeDefinition = self.mSelfTypeEntry.definition
@@ -341,7 +341,7 @@ final class @dictionaryTypeForGeneration : @semanticTypeForGeneration {
 
   override proc appendSpecificImplementation (let @unifiedTypeMap _inTypeMap,
                                               ?!@StringSet ioInclusionSet,
-                                              !@string outImplementation ) {
+                                              !@String outImplementation ) {
     self.mSelfTypeEntry.addHeaderFileName (!?ioInclusionSet)
     let selfTypeDefinition = self.mSelfTypeEntry.definition
     outImplementation = dictTypeSpecificImplementation (
@@ -359,10 +359,10 @@ final class @dictionaryTypeForGeneration : @semanticTypeForGeneration {
 
 //--------------------------------------------------------------------------------------------------
 
-private func dictTypeHeader1 (@string type_identifier,
+private func dictTypeHeader1 (@String type_identifier,
                               ?[@enumerationDescriptor] enumeration_descriptor_list,
-                              ?@string key_type_identifier,
-                              ?@string element_type_identifier) -> @string {
+                              ?@String key_type_identifier,
+                              ?@String element_type_identifier) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //#(!" Phase 1: @" + type_identifier + " dictionary")#
@@ -459,11 +459,11 @@ class GGS_#(!type_identifier)# final : public GenericDictionary <GGS_#(!key_type
 
 //--------------------------------------------------------------------------------------------------
 
-private func dictTypeSpecificImplementation (@string type_identifier,
+private func dictTypeSpecificImplementation (@String type_identifier,
                                              ?[@enumerationDescriptor] enumeration_descriptor_list,
-                                             ?@string key_type_identifier,
-                                             ?@string element_type_identifier,
-                                             ?@string optional_element_type_identifier) -> @string {
+                                             ?@String key_type_identifier,
+                                             ?@String element_type_identifier,
+                                             ?@String optional_element_type_identifier) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 
@@ -481,7 +481,7 @@ GGS_#(!type_identifier)# GGS_#(!type_identifier)#::init (Compiler * COMMA_LOCATI
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_#(!type_identifier)#::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_#(!type_identifier)#::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -493,7 +493,7 @@ GGS_string GGS_#(!type_identifier)#::getter_description (UNUSED_LOCATION_ARGS) c
       s.appendCString ("s") ;
     }
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------

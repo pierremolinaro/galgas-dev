@@ -100,8 +100,8 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class @globalConstantDeclarationAST : @semanticDeclarationAST {
-  private let @lstring mGlobalConstanteName
-  private let @lstring mResultTypeName
+  private let @lString mGlobalConstanteName
+  private let @lString mResultTypeName
   private let [@semanticInstructionAST] mFunctionInstructionList
   private let @Location mEndOfFunctionInstructionList
   private let @Bool isPrivate #initArgLabel
@@ -109,7 +109,7 @@ final class @globalConstantDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func keyRepresentation () -> @string {
+  override func keyRepresentation () -> @String {
     result = "global constant " + self.mGlobalConstanteName
   }
   
@@ -143,9 +143,9 @@ final class @globalConstantDeclarationAST : @semanticDeclarationAST {
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  override proc semanticAnalysis (?![@lstring] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-    let @string _inProductDirectory,
+    let @String _inProductDirectory,
     let @semanticContext inSemanticContext,
                                   ?!@unifiedTypeMap ioTypeMap,
     let @predefinedTypes inPredefinedTypes,
@@ -200,9 +200,9 @@ final class @globalConstantDeclarationAST : @semanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @globalConstantDeclarationForGeneration : @semanticDeclarationWithHeaderForGeneration {
-  private let @string mFunctionName
+  private let @String mFunctionName
   private let @unifiedTypeMapEntry mReturnType
-  private let @string mResultVariableCppName
+  private let @String mResultVariableCppName
   private let [@semanticInstructionForGeneration] mFunctionInstructionList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -214,7 +214,7 @@ final class @globalConstantDeclarationForGeneration : @semanticDeclarationWithHe
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc appendDeclaration1 (?!@StringSet _ioInclusionSet,
-                                   !@string outHeader) {
+                                   !@String outHeader) {
     outHeader = functionDeclarationGeneration (
       self.mFunctionName,
       [@formalInputParameterForGeneration] (),
@@ -226,7 +226,7 @@ final class @globalConstantDeclarationForGeneration : @semanticDeclarationWithHe
 
   override proc appendSpecificImplementation (let @unifiedTypeMap _inTypeMap,
                                               ?!@StringSet ioInclusionSet,
-                                              !@string outImplementation) {
+                                              !@String outImplementation) {
     ioInclusionSet ++= "func-" + self.mFunctionName.fileNameRepresentation
     generateFunction (
       "onceFunction_" + self.mFunctionName.identifierRepresentation,
@@ -238,7 +238,7 @@ final class @globalConstantDeclarationForGeneration : @semanticDeclarationWithHe
       self.mResultVariableCppName,
       !static: true,
       !const: false,
-      ?let @string code
+      ?let @String code
     )
     outImplementation = onceFunctionImplementation (
       self.mFunctionName,
@@ -253,9 +253,9 @@ final class @globalConstantDeclarationForGeneration : @semanticDeclarationWithHe
 
 //--------------------------------------------------------------------------------------------------
 
-private func onceFunctionImplementation (?@string function_name,
-                                         ?@string function_implementation,
-                                         ?@string return_type_identifier) -> @string {
+private func onceFunctionImplementation (?@String function_name,
+                                         ?@String function_implementation,
+                                         ?@String return_type_identifier) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //

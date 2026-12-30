@@ -42,14 +42,14 @@ GGS_AnyFilewrapper & GGS_AnyFilewrapper::operator = (const GGS_AnyFilewrapper & 
 static void internalEnumerateFiles (const DirectoryWrapper & inDirectory,
                                     const String & inWrapperPath,
                                     const bool inEnumerateTextFile,
-                                    GGS__5B_string_5D_ & ioList) {
+                                    GGS__5B_String_5D_ & ioList) {
 //--- Enumerate regular files
   const RegularFileWrapper * * mFiles = inDirectory.mFiles ;
   while ((* mFiles) != nullptr) {
     String path = inWrapperPath ;
     path.appendString ((* mFiles)->mName) ;
     if ((* mFiles)->mIsTextFile == inEnumerateTextFile) {
-      ioList.plusPlusAssignOperation (GGS_string (path) COMMA_HERE) ;
+      ioList.plusPlusAssignOperation (GGS_String (path) COMMA_HERE) ;
     }
     mFiles += 1 ;
   }
@@ -66,10 +66,10 @@ static void internalEnumerateFiles (const DirectoryWrapper & inDirectory,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_string_5D_ GGS_AnyFilewrapper::getter_allTextFilePaths (LOCATION_ARGS) const {
-  GGS__5B_string_5D_ result ;
+GGS__5B_String_5D_ GGS_AnyFilewrapper::getter_allTextFilePaths (LOCATION_ARGS) const {
+  GGS__5B_String_5D_ result ;
   if (mRootDirectoryPtr != nullptr) {
-    result = GGS__5B_string_5D_::init (THERE) ;
+    result = GGS__5B_String_5D_::init (THERE) ;
     internalEnumerateFiles (* mRootDirectoryPtr, "/", true, result) ;
   }
   return result ;
@@ -77,10 +77,10 @@ GGS__5B_string_5D_ GGS_AnyFilewrapper::getter_allTextFilePaths (LOCATION_ARGS) c
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_string_5D_ GGS_AnyFilewrapper::getter_allBinaryFilePaths (LOCATION_ARGS) const {
-  GGS__5B_string_5D_ result ;
+GGS__5B_String_5D_ GGS_AnyFilewrapper::getter_allBinaryFilePaths (LOCATION_ARGS) const {
+  GGS__5B_String_5D_ result ;
   if (mRootDirectoryPtr != nullptr) {
-    result = GGS__5B_string_5D_::init (THERE) ;
+    result = GGS__5B_String_5D_::init (THERE) ;
     internalEnumerateFiles (* mRootDirectoryPtr, "/", false, result) ;
   }
   return result ;
@@ -90,9 +90,9 @@ GGS__5B_string_5D_ GGS_AnyFilewrapper::getter_allBinaryFilePaths (LOCATION_ARGS)
 
 static void internalEnumerateDirectories (const DirectoryWrapper & inDirectory,
                                           const String & inWrapperPath,
-                                          GGS__5B_string_5D_ & ioList) {
+                                          GGS__5B_String_5D_ & ioList) {
 //--- Enumerate regular files
-  ioList.plusPlusAssignOperation (GGS_string (inWrapperPath) COMMA_HERE) ;
+  ioList.plusPlusAssignOperation (GGS_String (inWrapperPath) COMMA_HERE) ;
 //--- Walk throught directories
   const DirectoryWrapper * * mDirs = inDirectory.mDirectories ;
   while ((* mDirs) != nullptr) {
@@ -106,10 +106,10 @@ static void internalEnumerateDirectories (const DirectoryWrapper & inDirectory,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_string_5D_ GGS_AnyFilewrapper::getter_allDirectoryPaths (LOCATION_ARGS) const {
-  GGS__5B_string_5D_ result ;
+GGS__5B_String_5D_ GGS_AnyFilewrapper::getter_allDirectoryPaths (LOCATION_ARGS) const {
+  GGS__5B_String_5D_ result ;
   if (mRootDirectoryPtr != nullptr) {
-    result = GGS__5B_string_5D_::init (THERE) ;
+    result = GGS__5B_String_5D_::init (THERE) ;
     internalEnumerateDirectories (* mRootDirectoryPtr, "/", result) ;
   }
   return result ;
@@ -119,7 +119,7 @@ GGS__5B_string_5D_ GGS_AnyFilewrapper::getter_allDirectoryPaths (LOCATION_ARGS) 
 
 static void internalEnumerateFilesWithExtension (const DirectoryWrapper & inDirectory,
                                                  const String & inWrapperPath,
-                                                 GGS__5B_string_5D_ & ioList,
+                                                 GGS__5B_String_5D_ & ioList,
                                                  const String & inExtension) {
 //--- Enumerate regular files
   const RegularFileWrapper * * mFiles = inDirectory.mFiles ;
@@ -127,7 +127,7 @@ static void internalEnumerateFilesWithExtension (const DirectoryWrapper & inDire
     String path = inWrapperPath ;
     if (inExtension.compare ((* mFiles)->mExtension) == 0) {
       path.appendString ((* mFiles)->mName) ;
-      ioList.plusPlusAssignOperation (GGS_string (path) COMMA_HERE) ;
+      ioList.plusPlusAssignOperation (GGS_String (path) COMMA_HERE) ;
     }
     mFiles += 1 ;
   }
@@ -144,11 +144,11 @@ static void internalEnumerateFilesWithExtension (const DirectoryWrapper & inDire
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_string_5D_ GGS_AnyFilewrapper::getter_allFilePathsWithExtension (const GGS_string & inExtension
+GGS__5B_String_5D_ GGS_AnyFilewrapper::getter_allFilePathsWithExtension (const GGS_String & inExtension
                                                                          COMMA_LOCATION_ARGS) const {
-  GGS__5B_string_5D_ result ;
+  GGS__5B_String_5D_ result ;
   if ((mRootDirectoryPtr != nullptr) && inExtension.isValid ()) {
-    result = GGS__5B_string_5D_::init (THERE) ;
+    result = GGS__5B_String_5D_::init (THERE) ;
     internalEnumerateFilesWithExtension (* mRootDirectoryPtr, "/", result, inExtension.stringValue ()) ;
   }
   return result ;
@@ -156,10 +156,10 @@ GGS__5B_string_5D_ GGS_AnyFilewrapper::getter_allFilePathsWithExtension (const G
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_AnyFilewrapper::getter_currentDirectory (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
+GGS_String GGS_AnyFilewrapper::getter_currentDirectory (UNUSED_LOCATION_ARGS) const {
+  GGS_String result ;
   if (mRootDirectoryPtr != nullptr) {
-    result = GGS_string (mCurrentDirectory) ;
+    result = GGS_String (mCurrentDirectory) ;
   }
   return result ;
 }
@@ -229,12 +229,12 @@ static const DirectoryWrapper * getDirectory (const String & inDirectory,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Bool GGS_AnyFilewrapper::getter_directoryExistsAtPath (const GGS_string & inPath,
+GGS_Bool GGS_AnyFilewrapper::getter_directoryExistsAtPath (const GGS_String & inPath,
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) const {
   GGS_Bool result ;
   if (isValid () && inPath.isValid ()) {
-    const GGS_string dir = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;
+    const GGS_String dir = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;
     if (dir.isValid ()) {
       result = GGS_Bool (getDirectory (dir.stringValue (), mRootDirectoryPtr)) ;
     }
@@ -244,12 +244,12 @@ GGS_Bool GGS_AnyFilewrapper::getter_directoryExistsAtPath (const GGS_string & in
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Bool GGS_AnyFilewrapper::getter_fileExistsAtPath (const GGS_string & inPath,
+GGS_Bool GGS_AnyFilewrapper::getter_fileExistsAtPath (const GGS_String & inPath,
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) const {
   GGS_Bool result ;
   if (isValid () && inPath.isValid ()) {
-    const GGS_string path = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;
+    const GGS_String path = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;
     if (path.isValid ()) {
       const String directoryPath = path.stringValue ().deletingLastPathComponent () ;
       const DirectoryWrapper * dir = getDirectory (directoryPath, mRootDirectoryPtr) ;
@@ -262,12 +262,12 @@ GGS_Bool GGS_AnyFilewrapper::getter_fileExistsAtPath (const GGS_string & inPath,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_AnyFilewrapper::getter_textFileContentsAtPath (const GGS_string & inPath,
+GGS_String GGS_AnyFilewrapper::getter_textFileContentsAtPath (const GGS_String & inPath,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) const {
-  GGS_string result ;
+  GGS_String result ;
   if (isValid () && inPath.isValid ()) {
-    const GGS_string path = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;
+    const GGS_String path = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;
     if (path.isValid ()) {
       const String directoryPath = path.stringValue ().deletingLastPathComponent () ;
       const DirectoryWrapper * dir = getDirectory (directoryPath, mRootDirectoryPtr) ;
@@ -285,7 +285,7 @@ GGS_string GGS_AnyFilewrapper::getter_textFileContentsAtPath (const GGS_string &
         errorMessage.appendCString ("' path points on a binary file") ;
         inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
       }else{
-        result = GGS_string (file->mContents) ;
+        result = GGS_String (file->mContents) ;
       }
     }
   }
@@ -294,12 +294,12 @@ GGS_string GGS_AnyFilewrapper::getter_textFileContentsAtPath (const GGS_string &
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Data GGS_AnyFilewrapper::getter_binaryFileContentsAtPath (const GGS_string & inPath,
+GGS_Data GGS_AnyFilewrapper::getter_binaryFileContentsAtPath (const GGS_String & inPath,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) const {
   GGS_Data result ;
   if (isValid () && inPath.isValid ()) {
-    const GGS_string path = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;
+    const GGS_String path = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;
     if (path.isValid ()) {
       const String directoryPath = path.stringValue ().deletingLastPathComponent () ;
       const DirectoryWrapper * dir = getDirectory (directoryPath, mRootDirectoryPtr) ;
@@ -323,11 +323,11 @@ GGS_Data GGS_AnyFilewrapper::getter_binaryFileContentsAtPath (const GGS_string &
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_AnyFilewrapper::setter_setCurrentDirectory (const GGS_string inNewDirectory,
+void GGS_AnyFilewrapper::setter_setCurrentDirectory (const GGS_String inNewDirectory,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) {
   if ((mRootDirectoryPtr != nullptr) && inNewDirectory.isValid ()) {
-    GGS_string absolutePath = getter_absolutePathForPath (inNewDirectory, inCompiler COMMA_THERE) ;
+    GGS_String absolutePath = getter_absolutePathForPath (inNewDirectory, inCompiler COMMA_THERE) ;
     if (absolutePath.isValid ()) {
       const String absolutePathString = absolutePath.stringValue () ;
       if (getDirectory (absolutePath.stringValue (), mRootDirectoryPtr) != nullptr) {
@@ -344,10 +344,10 @@ void GGS_AnyFilewrapper::setter_setCurrentDirectory (const GGS_string inNewDirec
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_AnyFilewrapper::getter_absolutePathForPath (const GGS_string & inPath,
+GGS_String GGS_AnyFilewrapper::getter_absolutePathForPath (const GGS_String & inPath,
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) const {
-  GGS_string result ;
+  GGS_String result ;
   if (isValid () && inPath.isValid ()) {
     const String path = inPath.stringValue () ;
   //--- Build absolute path
@@ -397,7 +397,7 @@ GGS_string GGS_AnyFilewrapper::getter_absolutePathForPath (const GGS_string & in
       errorMessage.appendCString ("' path is mal-formed") ;
       inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
     }else{ //--- Recompose path
-      result = GGS_string (String::componentsJoinedByString (componentArray, "/")) ;
+      result = GGS_String (String::componentsJoinedByString (componentArray, "/")) ;
     }
   }
   return result ;
@@ -405,19 +405,19 @@ GGS_string GGS_AnyFilewrapper::getter_absolutePathForPath (const GGS_string & in
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_string_5D_ GGS_AnyFilewrapper::getter_directoriesAtPath (const GGS_string & inPath,
+GGS__5B_String_5D_ GGS_AnyFilewrapper::getter_directoriesAtPath (const GGS_String & inPath,
                                                                  Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) const {
-  GGS__5B_string_5D_ result ;
+  GGS__5B_String_5D_ result ;
   if ((mRootDirectoryPtr != nullptr) && inPath.isValid ()) {
-    const GGS_string path = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;
+    const GGS_String path = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;
     if (path.isValid ()) {
       const DirectoryWrapper * dir = getDirectory (path.stringValue (), mRootDirectoryPtr) ;
       if (nullptr != dir) {
-        result = GGS__5B_string_5D_::init (THERE) ;
+        result = GGS__5B_String_5D_::init (THERE) ;
         const DirectoryWrapper * * dirs = dir->mDirectories ;
         while ((*dirs) != nullptr) {
-          result.plusPlusAssignOperation (GGS_string ((*dirs)->mDirectoryName) COMMA_HERE) ;
+          result.plusPlusAssignOperation (GGS_String ((*dirs)->mDirectoryName) COMMA_HERE) ;
           dirs += 1 ;
         }
       }
@@ -428,20 +428,20 @@ GGS__5B_string_5D_ GGS_AnyFilewrapper::getter_directoriesAtPath (const GGS_strin
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_string_5D_ GGS_AnyFilewrapper::getter_textFilesAtPath (const GGS_string & inPath,
+GGS__5B_String_5D_ GGS_AnyFilewrapper::getter_textFilesAtPath (const GGS_String & inPath,
                                                                Compiler * inCompiler
                                                                COMMA_LOCATION_ARGS) const {
-  GGS__5B_string_5D_ result ;
+  GGS__5B_String_5D_ result ;
   if ((mRootDirectoryPtr != nullptr) && inPath.isValid ()) {
-    const GGS_string path = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;
+    const GGS_String path = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;
     if (path.isValid ()) {
       const DirectoryWrapper * dir = getDirectory (path.stringValue (), mRootDirectoryPtr) ;
       if (nullptr != dir) {
-        result = GGS__5B_string_5D_::init (THERE) ;
+        result = GGS__5B_String_5D_::init (THERE) ;
         const RegularFileWrapper * * files = dir->mFiles ;
         while ((*files) != nullptr) {
           if ((*files)->mIsTextFile) {
-            result.plusPlusAssignOperation (GGS_string ((*files)->mName) COMMA_HERE) ;
+            result.plusPlusAssignOperation (GGS_String ((*files)->mName) COMMA_HERE) ;
           }
           files += 1 ;
         }
@@ -453,20 +453,20 @@ GGS__5B_string_5D_ GGS_AnyFilewrapper::getter_textFilesAtPath (const GGS_string 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_string_5D_ GGS_AnyFilewrapper::getter_binaryFilesAtPath (const GGS_string & inPath,
+GGS__5B_String_5D_ GGS_AnyFilewrapper::getter_binaryFilesAtPath (const GGS_String & inPath,
                                                                  Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) const {
-  GGS__5B_string_5D_ result ;
+  GGS__5B_String_5D_ result ;
   if ((mRootDirectoryPtr != nullptr) && inPath.isValid ()) {
-    const GGS_string path = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;
+    const GGS_String path = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;
     if (path.isValid ()) {
       const DirectoryWrapper * dir = getDirectory (path.stringValue (), mRootDirectoryPtr) ;
       if (nullptr != dir) {
-        result = GGS__5B_string_5D_::init (THERE) ;
+        result = GGS__5B_String_5D_::init (THERE) ;
         const RegularFileWrapper * * files = dir->mFiles ;
         while ((*files) != nullptr) {
           if (! (*files)->mIsTextFile) {
-            result.plusPlusAssignOperation (GGS_string ((*files)->mName) COMMA_HERE) ;
+            result.plusPlusAssignOperation (GGS_String ((*files)->mName) COMMA_HERE) ;
           }
           files += 1 ;
         }

@@ -90,7 +90,7 @@ lexique galgasScanner4 {
 
   var @u32 uint32value
   var @Char charValue
-  var @string tokenString
+  var @String tokenString
   var @F64 floatValue
   var @BigInt bigintValue
 
@@ -469,7 +469,7 @@ lexique galgasScanner4 {
   //   MULTI-LINE CHARACTER STRING
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  case $"""string"""$ ! tokenString style stringStyle #nonAtomicSelection #errorMessage "a multi-line character string constant \"\"\" ... \"\"\""
+  case $"""multi-line-string"""$ ! tokenString style stringStyle #nonAtomicSelection #errorMessage "a multi-line character string constant \"\"\" ... \"\"\""
   case $"""string#($ ! tokenString style stringStyle #nonAtomicSelection #errorMessage "a multi-line character string constant \"\"\" ... #("
   case $)#string#($ ! tokenString style stringStyle #nonAtomicSelection #errorMessage "a multi-line character string constant )# ... #("
   case $)#string"""$ ! tokenString style stringStyle #nonAtomicSelection #errorMessage "a multi-line character string constant )# ... \"\"\""
@@ -486,7 +486,7 @@ lexique galgasScanner4 {
     end
     select
     case "\"\"\"" :
-      send $"""string"""$
+      send $"""multi-line-string"""$
     case "#(" :
       send $"""string#($
     default
@@ -688,7 +688,7 @@ lexique galgasScanner4 {
   //   CHARACTER STRING
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  case $"string"$ ! tokenString style stringStyle #nonAtomicSelection #errorMessage "a character string constant \"...\""
+  case $literal-string$ ! tokenString style stringStyle #nonAtomicSelection #errorMessage "a character string constant \"...\""
 
   #errorMessage incorrectStringEnd : "string does not end with '\"'"
 
@@ -702,7 +702,7 @@ lexique galgasScanner4 {
     end
     select
     case '"' :
-      send $"string"$
+      send $literal-string$
     default
       error incorrectStringEnd
     end

@@ -19,9 +19,9 @@
 //--------------------------------------------------------------------------------------------------
 
 struct @terminalAST {
-  public let @lstring mTerminalName
+  public let @lString mTerminalName
   public let [@lexicalSentValue] mSentAttributeList
-  public let @string mSyntaxErrorMessage
+  public let @String mSyntaxErrorMessage
   public let @Bool atomicSelection #initArgLabel // True if atomic selection in source editor
   public let @u32 mStyleIndex // 0 if default style
 }
@@ -29,7 +29,7 @@ struct @terminalAST {
 //--------------------------------------------------------------------------------------------------
 
 map @lexicalExplicitTokenListMap {
-  public let @lstring mTerminal
+  public let @lString mTerminal
   public let @Bool atomicSelection #initArgLabel // True if atomic selection in source editor
   #insertSetter insertKey #errorMessage "the '%K' terminal has been already declared in the list"
   #searchMethod searchKey #errorMessage "the '%K' terminal is not declared"
@@ -39,8 +39,8 @@ map @lexicalExplicitTokenListMap {
 
 struct @sortedToken {
   let @u32 mLength
-  let @string mName
-  let @string mTerminalName
+  let @String mName
+  let @String mTerminalName
 }
 
 sortedarray @sortedTokenArray : @sortedToken {
@@ -60,7 +60,7 @@ map @lexicalExplicitTokenListMapMap {
 //--------------------------------------------------------------------------------------------------
 
 map @lexicalMessageMap {
-  public let @lstring mLexicalMessage
+  public let @lString mLexicalMessage
   public let @Bool mMessageIsUsed
   #insertSetter insertKey #errorMessage "the '%K' message has been already declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' message is not declared"
@@ -73,14 +73,14 @@ map @lexicalMessageMap {
 struct @lexicalRoutineFormalArgumentAST {
   public let @lexicalArgumentModeAST mLexicalFormalArgumentMode
   public let @lexicalTypeEnum mLexicalFormalArgumentType
-  public let @string mArgumentNameForComment
+  public let @String mArgumentNameForComment
  }
 
 //--------------------------------------------------------------------------------------------------
 
 struct @lexicalFunctionFormalArgumentAST {
   public let @lexicalTypeEnum mLexicalType
-  public let @string mArgumentNameForComment
+  public let @String mArgumentNameForComment
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -104,7 +104,7 @@ map @lexicalTagMap #overridable {
 //--------------------------------------------------------------------------------------------------
 
 struct @lexiqueAnalysisContext {
-  public let @string mLexiqueName
+  public let @String mLexiqueName
   public var @lexicalRoutineMap mLexicalRoutineMap
   public let @lexicalFunctionMap mLexicalFunctionMap
   public var @lexicalMessageMap mLexicalMessageMap

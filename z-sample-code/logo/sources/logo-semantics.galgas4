@@ -1,7 +1,7 @@
 //--------------------------------------------------------------------------------------------------
 
-func svgGeneration (@string title,
-                    @string drawings) -> @string {
+func svgGeneration (@String title,
+                    @String drawings) -> @String {
   result = """
 <?xml version="1.0" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
@@ -30,7 +30,7 @@ abstract class @instruction {
                              ?!@F64 _ioX,
                              ?!@F64 _ioY,
                              ?!@F64 _ioAngle,
-                             ?!@string _SVG)
+                             ?!@String _SVG)
 
 }
 
@@ -46,7 +46,7 @@ override proc @penUp.codeDisplay
   ?!@F64 _ioX,
   ?!@F64 _ioY,
   ?!@F64 _ioAngle,
-  ?!@string _SVG
+  ?!@String _SVG
 ) {
   ioPenDown = false
 }
@@ -63,7 +63,7 @@ override proc @penDown.codeDisplay
   ?!@F64 _ioX,
   ?!@F64 _ioY,
   ?!@F64 _ioAngle,
-  ?!@string _SVG
+  ?!@String _SVG
 ) {
   ioPenDown = true
 }
@@ -81,7 +81,7 @@ override proc @rotate.codeDisplay
   ?!@F64 _ioX,
   ?!@F64 _ioY,
   ?!@F64 ioAngle,
-  ?!@string _SVG
+  ?!@String _SVG
 ) {
   ioAngle = ioAngle + self.mAngle.u32.f64
 }
@@ -99,7 +99,7 @@ override proc @forward.codeDisplay
   ?!@F64 ioX,
   ?!@F64 ioY,
   ?!@F64 ioAngle,
-  ?!@string svg
+  ?!@String svg
 ) {
   let @F64 x = ioX + self.mLength.f64 () * ioAngle.cosDegree
   let @F64 y = ioY + self.mLength.f64 () * ioAngle.sinDegree

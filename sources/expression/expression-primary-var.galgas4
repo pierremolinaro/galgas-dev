@@ -36,7 +36,7 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class @varInExpressionAST : @semanticExpressionAST {
-  private let @lstring mVarName
+  private let @lString mVarName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -46,7 +46,7 @@ final class @varInExpressionAST : @semanticExpressionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticExpression (
-        ?usefulnessCallerEntityName: let @lstring inUsefulnessCallerEntityName,
+        ?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
         ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
         ?inferenceType: let @unifiedTypeMapEntry _inType,
         let @analysisContext _inAnalysisContext,
@@ -56,8 +56,8 @@ final class @varInExpressionAST : @semanticExpressionAST {
     !?ioVariableMap.searchForReadAccess (
       self.mVarName,
       ?let @unifiedTypeMapEntry type,
-      ?let @string sourceVariableCppName,
-      ?let @string nameForCheckingFormalParameterUsing
+      ?let @String sourceVariableCppName,
+      ?let @String nameForCheckingFormalParameterUsing
     )
     outExpression = @varInExpressionForGeneration (
       type,
@@ -81,16 +81,16 @@ final class @varInExpressionAST : @semanticExpressionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @varInExpressionForGeneration : @semanticExpressionForGeneration {
-  public let @string mCppVarName
-  public let @string mNameForCheckingFormalParameterUsing
+  public let @String mCppVarName
+  public let @String mNameForCheckingFormalParameterUsing
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateExpression (?!@string _ioGeneratedCode,
+  override proc generateExpression (?!@String _ioGeneratedCode,
                                     ?!@StringSet ioInclusionSet,
                                     ?!@u32 _ioTemporaryVariableIndex,
                                     ?!@StringSet ioUnusedVariableCppNameSet,
-                                    !@string outCppExpression) {
+                                    !@String outCppExpression) {
     self.mResultType.addHeaderFileName (!?ioInclusionSet)
     !?ioUnusedVariableCppNameSet.removeKey (self.mNameForCheckingFormalParameterUsing)
   //--- Global constant ?

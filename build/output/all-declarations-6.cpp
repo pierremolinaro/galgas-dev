@@ -1,1351 +1,5 @@
 #include "all-declarations-6.h"
 //--------------------------------------------------------------------------------------------------
-// @initializerCallForGeneration reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_initializerCallForGeneration::objectCompare (const GGS_initializerCallForGeneration & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_initializerCallForGeneration::GGS_initializerCallForGeneration (void) :
-GGS_semanticExpressionForGeneration () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_initializerCallForGeneration GGS_initializerCallForGeneration::
-init_21__21__21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
-                          const GGS_Location & in_mLocation,
-                          const GGS_string & in_initializerName,
-                          const GGS__5B_semanticExpressionForGeneration_5D_ & in_mEffectiveParameterList,
-                          const GGS_Bool & in_mHasCompilerArgument,
-                          Compiler * inCompiler
-                          COMMA_LOCATION_ARGS) {
-  cPtr_initializerCallForGeneration * object = nullptr ;
-  macroMyNew (object, cPtr_initializerCallForGeneration (inCompiler COMMA_THERE)) ;
-  object->initializerCallForGeneration_init_21__21__21__21__21_ (in_mResultType, in_mLocation, in_initializerName, in_mEffectiveParameterList, in_mHasCompilerArgument, inCompiler) ;
-  const GGS_initializerCallForGeneration result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_initializerCallForGeneration::
-initializerCallForGeneration_init_21__21__21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                       const GGS_Location & in_mLocation,
-                                                       const GGS_string & in_initializerName,
-                                                       const GGS__5B_semanticExpressionForGeneration_5D_ & in_mEffectiveParameterList,
-                                                       const GGS_Bool & in_mHasCompilerArgument,
-                                                       Compiler * /* inCompiler */) {
-  mProperty_mResultType = in_mResultType ;
-  mProperty_mLocation = in_mLocation ;
-  mProperty_initializerName = in_initializerName ;
-  mProperty_mEffectiveParameterList = in_mEffectiveParameterList ;
-  mProperty_mHasCompilerArgument = in_mHasCompilerArgument ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_initializerCallForGeneration::GGS_initializerCallForGeneration (const cPtr_initializerCallForGeneration * inSourcePtr) :
-GGS_semanticExpressionForGeneration (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_initializerCallForGeneration) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_initializerCallForGeneration::readProperty_initializerName (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_string () ;
-  }else{
-    cPtr_initializerCallForGeneration * p = (cPtr_initializerCallForGeneration *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_initializerCallForGeneration) ;
-    return p->mProperty_initializerName ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_semanticExpressionForGeneration_5D_ GGS_initializerCallForGeneration::readProperty_mEffectiveParameterList (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS__5B_semanticExpressionForGeneration_5D_ () ;
-  }else{
-    cPtr_initializerCallForGeneration * p = (cPtr_initializerCallForGeneration *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_initializerCallForGeneration) ;
-    return p->mProperty_mEffectiveParameterList ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_Bool GGS_initializerCallForGeneration::readProperty_mHasCompilerArgument (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_Bool () ;
-  }else{
-    cPtr_initializerCallForGeneration * p = (cPtr_initializerCallForGeneration *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_initializerCallForGeneration) ;
-    return p->mProperty_mHasCompilerArgument ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @initializerCallForGeneration class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_initializerCallForGeneration::cPtr_initializerCallForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionForGeneration (inCompiler COMMA_THERE),
-mProperty_initializerName (),
-mProperty_mEffectiveParameterList (),
-mProperty_mHasCompilerArgument () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_initializerCallForGeneration::cPtr_initializerCallForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                                      const GGS_Location & in_mLocation,
-                                                                      const GGS_string & in_initializerName,
-                                                                      const GGS__5B_semanticExpressionForGeneration_5D_ & in_mEffectiveParameterList,
-                                                                      const GGS_Bool & in_mHasCompilerArgument,
-                                                                      Compiler * inCompiler
-                                                                      COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionForGeneration (in_mResultType, in_mLocation, inCompiler COMMA_THERE),
-mProperty_initializerName (),
-mProperty_mEffectiveParameterList (),
-mProperty_mHasCompilerArgument () {
-  mProperty_mResultType = in_mResultType ;
-  mProperty_mLocation = in_mLocation ;
-  mProperty_initializerName = in_initializerName ;
-  mProperty_mEffectiveParameterList = in_mEffectiveParameterList ;
-  mProperty_mHasCompilerArgument = in_mHasCompilerArgument ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractStrongPtrClass * cPtr_initializerCallForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractStrongPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_initializerCallForGeneration (mProperty_mResultType, mProperty_mLocation, mProperty_initializerName, mProperty_mEffectiveParameterList, mProperty_mHasCompilerArgument, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @multiplicationExpressionAST reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_multiplicationExpressionAST::objectCompare (const GGS_multiplicationExpressionAST & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_multiplicationExpressionAST::GGS_multiplicationExpressionAST (void) :
-GGS_semanticExpressionAST () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_multiplicationExpressionAST GGS_multiplicationExpressionAST::
-init_21__21__21_ (const GGS_Location & in_mOperatorLocation,
-                  const GGS_semanticExpressionAST & in_mLeftExpression,
-                  const GGS_semanticExpressionAST & in_mRightExpression,
-                  Compiler * inCompiler
-                  COMMA_LOCATION_ARGS) {
-  cPtr_multiplicationExpressionAST * object = nullptr ;
-  macroMyNew (object, cPtr_multiplicationExpressionAST (inCompiler COMMA_THERE)) ;
-  object->multiplicationExpressionAST_init_21__21__21_ (in_mOperatorLocation, in_mLeftExpression, in_mRightExpression, inCompiler) ;
-  const GGS_multiplicationExpressionAST result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_multiplicationExpressionAST::
-multiplicationExpressionAST_init_21__21__21_ (const GGS_Location & in_mOperatorLocation,
-                                              const GGS_semanticExpressionAST & in_mLeftExpression,
-                                              const GGS_semanticExpressionAST & in_mRightExpression,
-                                              Compiler * /* inCompiler */) {
-  mProperty_mOperatorLocation = in_mOperatorLocation ;
-  mProperty_mLeftExpression = in_mLeftExpression ;
-  mProperty_mRightExpression = in_mRightExpression ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_multiplicationExpressionAST::GGS_multiplicationExpressionAST (const cPtr_multiplicationExpressionAST * inSourcePtr) :
-GGS_semanticExpressionAST (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_multiplicationExpressionAST) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_Location GGS_multiplicationExpressionAST::readProperty_mOperatorLocation (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_Location () ;
-  }else{
-    cPtr_multiplicationExpressionAST * p = (cPtr_multiplicationExpressionAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_multiplicationExpressionAST) ;
-    return p->mProperty_mOperatorLocation ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_semanticExpressionAST GGS_multiplicationExpressionAST::readProperty_mLeftExpression (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_semanticExpressionAST () ;
-  }else{
-    cPtr_multiplicationExpressionAST * p = (cPtr_multiplicationExpressionAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_multiplicationExpressionAST) ;
-    return p->mProperty_mLeftExpression ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_semanticExpressionAST GGS_multiplicationExpressionAST::readProperty_mRightExpression (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_semanticExpressionAST () ;
-  }else{
-    cPtr_multiplicationExpressionAST * p = (cPtr_multiplicationExpressionAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_multiplicationExpressionAST) ;
-    return p->mProperty_mRightExpression ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @multiplicationExpressionAST class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_multiplicationExpressionAST::cPtr_multiplicationExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
-mProperty_mOperatorLocation (),
-mProperty_mLeftExpression (),
-mProperty_mRightExpression () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_multiplicationExpressionAST::cPtr_multiplicationExpressionAST (const GGS_Location & in_mOperatorLocation,
-                                                                    const GGS_semanticExpressionAST & in_mLeftExpression,
-                                                                    const GGS_semanticExpressionAST & in_mRightExpression,
-                                                                    Compiler * inCompiler
-                                                                    COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
-mProperty_mOperatorLocation (),
-mProperty_mLeftExpression (),
-mProperty_mRightExpression () {
-  mProperty_mOperatorLocation = in_mOperatorLocation ;
-  mProperty_mLeftExpression = in_mLeftExpression ;
-  mProperty_mRightExpression = in_mRightExpression ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractStrongPtrClass * cPtr_multiplicationExpressionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractStrongPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_multiplicationExpressionAST (mProperty_mOperatorLocation, mProperty_mLeftExpression, mProperty_mRightExpression, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @multiplicationExpressionNoOverflowAST reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_multiplicationExpressionNoOverflowAST::objectCompare (const GGS_multiplicationExpressionNoOverflowAST & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_multiplicationExpressionNoOverflowAST::GGS_multiplicationExpressionNoOverflowAST (void) :
-GGS_semanticExpressionAST () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_multiplicationExpressionNoOverflowAST GGS_multiplicationExpressionNoOverflowAST::
-init_21__21__21_ (const GGS_Location & in_mOperatorLocation,
-                  const GGS_semanticExpressionAST & in_mLeftExpression,
-                  const GGS_semanticExpressionAST & in_mRightExpression,
-                  Compiler * inCompiler
-                  COMMA_LOCATION_ARGS) {
-  cPtr_multiplicationExpressionNoOverflowAST * object = nullptr ;
-  macroMyNew (object, cPtr_multiplicationExpressionNoOverflowAST (inCompiler COMMA_THERE)) ;
-  object->multiplicationExpressionNoOverflowAST_init_21__21__21_ (in_mOperatorLocation, in_mLeftExpression, in_mRightExpression, inCompiler) ;
-  const GGS_multiplicationExpressionNoOverflowAST result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_multiplicationExpressionNoOverflowAST::
-multiplicationExpressionNoOverflowAST_init_21__21__21_ (const GGS_Location & in_mOperatorLocation,
-                                                        const GGS_semanticExpressionAST & in_mLeftExpression,
-                                                        const GGS_semanticExpressionAST & in_mRightExpression,
-                                                        Compiler * /* inCompiler */) {
-  mProperty_mOperatorLocation = in_mOperatorLocation ;
-  mProperty_mLeftExpression = in_mLeftExpression ;
-  mProperty_mRightExpression = in_mRightExpression ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_multiplicationExpressionNoOverflowAST::GGS_multiplicationExpressionNoOverflowAST (const cPtr_multiplicationExpressionNoOverflowAST * inSourcePtr) :
-GGS_semanticExpressionAST (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_multiplicationExpressionNoOverflowAST) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_Location GGS_multiplicationExpressionNoOverflowAST::readProperty_mOperatorLocation (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_Location () ;
-  }else{
-    cPtr_multiplicationExpressionNoOverflowAST * p = (cPtr_multiplicationExpressionNoOverflowAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_multiplicationExpressionNoOverflowAST) ;
-    return p->mProperty_mOperatorLocation ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_semanticExpressionAST GGS_multiplicationExpressionNoOverflowAST::readProperty_mLeftExpression (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_semanticExpressionAST () ;
-  }else{
-    cPtr_multiplicationExpressionNoOverflowAST * p = (cPtr_multiplicationExpressionNoOverflowAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_multiplicationExpressionNoOverflowAST) ;
-    return p->mProperty_mLeftExpression ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_semanticExpressionAST GGS_multiplicationExpressionNoOverflowAST::readProperty_mRightExpression (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_semanticExpressionAST () ;
-  }else{
-    cPtr_multiplicationExpressionNoOverflowAST * p = (cPtr_multiplicationExpressionNoOverflowAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_multiplicationExpressionNoOverflowAST) ;
-    return p->mProperty_mRightExpression ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @multiplicationExpressionNoOverflowAST class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_multiplicationExpressionNoOverflowAST::cPtr_multiplicationExpressionNoOverflowAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
-mProperty_mOperatorLocation (),
-mProperty_mLeftExpression (),
-mProperty_mRightExpression () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_multiplicationExpressionNoOverflowAST::cPtr_multiplicationExpressionNoOverflowAST (const GGS_Location & in_mOperatorLocation,
-                                                                                        const GGS_semanticExpressionAST & in_mLeftExpression,
-                                                                                        const GGS_semanticExpressionAST & in_mRightExpression,
-                                                                                        Compiler * inCompiler
-                                                                                        COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
-mProperty_mOperatorLocation (),
-mProperty_mLeftExpression (),
-mProperty_mRightExpression () {
-  mProperty_mOperatorLocation = in_mOperatorLocation ;
-  mProperty_mLeftExpression = in_mLeftExpression ;
-  mProperty_mRightExpression = in_mRightExpression ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractStrongPtrClass * cPtr_multiplicationExpressionNoOverflowAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractStrongPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_multiplicationExpressionNoOverflowAST (mProperty_mOperatorLocation, mProperty_mLeftExpression, mProperty_mRightExpression, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @divisionExpressionAST reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_divisionExpressionAST::objectCompare (const GGS_divisionExpressionAST & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_divisionExpressionAST::GGS_divisionExpressionAST (void) :
-GGS_semanticExpressionAST () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_divisionExpressionAST GGS_divisionExpressionAST::
-init_21__21__21_ (const GGS_Location & in_mOperatorLocation,
-                  const GGS_semanticExpressionAST & in_mLeftExpression,
-                  const GGS_semanticExpressionAST & in_mRightExpression,
-                  Compiler * inCompiler
-                  COMMA_LOCATION_ARGS) {
-  cPtr_divisionExpressionAST * object = nullptr ;
-  macroMyNew (object, cPtr_divisionExpressionAST (inCompiler COMMA_THERE)) ;
-  object->divisionExpressionAST_init_21__21__21_ (in_mOperatorLocation, in_mLeftExpression, in_mRightExpression, inCompiler) ;
-  const GGS_divisionExpressionAST result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_divisionExpressionAST::
-divisionExpressionAST_init_21__21__21_ (const GGS_Location & in_mOperatorLocation,
-                                        const GGS_semanticExpressionAST & in_mLeftExpression,
-                                        const GGS_semanticExpressionAST & in_mRightExpression,
-                                        Compiler * /* inCompiler */) {
-  mProperty_mOperatorLocation = in_mOperatorLocation ;
-  mProperty_mLeftExpression = in_mLeftExpression ;
-  mProperty_mRightExpression = in_mRightExpression ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_divisionExpressionAST::GGS_divisionExpressionAST (const cPtr_divisionExpressionAST * inSourcePtr) :
-GGS_semanticExpressionAST (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_divisionExpressionAST) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_Location GGS_divisionExpressionAST::readProperty_mOperatorLocation (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_Location () ;
-  }else{
-    cPtr_divisionExpressionAST * p = (cPtr_divisionExpressionAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_divisionExpressionAST) ;
-    return p->mProperty_mOperatorLocation ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_semanticExpressionAST GGS_divisionExpressionAST::readProperty_mLeftExpression (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_semanticExpressionAST () ;
-  }else{
-    cPtr_divisionExpressionAST * p = (cPtr_divisionExpressionAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_divisionExpressionAST) ;
-    return p->mProperty_mLeftExpression ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_semanticExpressionAST GGS_divisionExpressionAST::readProperty_mRightExpression (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_semanticExpressionAST () ;
-  }else{
-    cPtr_divisionExpressionAST * p = (cPtr_divisionExpressionAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_divisionExpressionAST) ;
-    return p->mProperty_mRightExpression ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @divisionExpressionAST class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_divisionExpressionAST::cPtr_divisionExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
-mProperty_mOperatorLocation (),
-mProperty_mLeftExpression (),
-mProperty_mRightExpression () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_divisionExpressionAST::cPtr_divisionExpressionAST (const GGS_Location & in_mOperatorLocation,
-                                                        const GGS_semanticExpressionAST & in_mLeftExpression,
-                                                        const GGS_semanticExpressionAST & in_mRightExpression,
-                                                        Compiler * inCompiler
-                                                        COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
-mProperty_mOperatorLocation (),
-mProperty_mLeftExpression (),
-mProperty_mRightExpression () {
-  mProperty_mOperatorLocation = in_mOperatorLocation ;
-  mProperty_mLeftExpression = in_mLeftExpression ;
-  mProperty_mRightExpression = in_mRightExpression ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractStrongPtrClass * cPtr_divisionExpressionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractStrongPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_divisionExpressionAST (mProperty_mOperatorLocation, mProperty_mLeftExpression, mProperty_mRightExpression, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @divisionExpressionNoOverflowAST reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_divisionExpressionNoOverflowAST::objectCompare (const GGS_divisionExpressionNoOverflowAST & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_divisionExpressionNoOverflowAST::GGS_divisionExpressionNoOverflowAST (void) :
-GGS_semanticExpressionAST () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_divisionExpressionNoOverflowAST GGS_divisionExpressionNoOverflowAST::
-init_21__21__21_ (const GGS_Location & in_mOperatorLocation,
-                  const GGS_semanticExpressionAST & in_mLeftExpression,
-                  const GGS_semanticExpressionAST & in_mRightExpression,
-                  Compiler * inCompiler
-                  COMMA_LOCATION_ARGS) {
-  cPtr_divisionExpressionNoOverflowAST * object = nullptr ;
-  macroMyNew (object, cPtr_divisionExpressionNoOverflowAST (inCompiler COMMA_THERE)) ;
-  object->divisionExpressionNoOverflowAST_init_21__21__21_ (in_mOperatorLocation, in_mLeftExpression, in_mRightExpression, inCompiler) ;
-  const GGS_divisionExpressionNoOverflowAST result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_divisionExpressionNoOverflowAST::
-divisionExpressionNoOverflowAST_init_21__21__21_ (const GGS_Location & in_mOperatorLocation,
-                                                  const GGS_semanticExpressionAST & in_mLeftExpression,
-                                                  const GGS_semanticExpressionAST & in_mRightExpression,
-                                                  Compiler * /* inCompiler */) {
-  mProperty_mOperatorLocation = in_mOperatorLocation ;
-  mProperty_mLeftExpression = in_mLeftExpression ;
-  mProperty_mRightExpression = in_mRightExpression ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_divisionExpressionNoOverflowAST::GGS_divisionExpressionNoOverflowAST (const cPtr_divisionExpressionNoOverflowAST * inSourcePtr) :
-GGS_semanticExpressionAST (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_divisionExpressionNoOverflowAST) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_Location GGS_divisionExpressionNoOverflowAST::readProperty_mOperatorLocation (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_Location () ;
-  }else{
-    cPtr_divisionExpressionNoOverflowAST * p = (cPtr_divisionExpressionNoOverflowAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_divisionExpressionNoOverflowAST) ;
-    return p->mProperty_mOperatorLocation ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_semanticExpressionAST GGS_divisionExpressionNoOverflowAST::readProperty_mLeftExpression (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_semanticExpressionAST () ;
-  }else{
-    cPtr_divisionExpressionNoOverflowAST * p = (cPtr_divisionExpressionNoOverflowAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_divisionExpressionNoOverflowAST) ;
-    return p->mProperty_mLeftExpression ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_semanticExpressionAST GGS_divisionExpressionNoOverflowAST::readProperty_mRightExpression (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_semanticExpressionAST () ;
-  }else{
-    cPtr_divisionExpressionNoOverflowAST * p = (cPtr_divisionExpressionNoOverflowAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_divisionExpressionNoOverflowAST) ;
-    return p->mProperty_mRightExpression ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @divisionExpressionNoOverflowAST class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_divisionExpressionNoOverflowAST::cPtr_divisionExpressionNoOverflowAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
-mProperty_mOperatorLocation (),
-mProperty_mLeftExpression (),
-mProperty_mRightExpression () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_divisionExpressionNoOverflowAST::cPtr_divisionExpressionNoOverflowAST (const GGS_Location & in_mOperatorLocation,
-                                                                            const GGS_semanticExpressionAST & in_mLeftExpression,
-                                                                            const GGS_semanticExpressionAST & in_mRightExpression,
-                                                                            Compiler * inCompiler
-                                                                            COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
-mProperty_mOperatorLocation (),
-mProperty_mLeftExpression (),
-mProperty_mRightExpression () {
-  mProperty_mOperatorLocation = in_mOperatorLocation ;
-  mProperty_mLeftExpression = in_mLeftExpression ;
-  mProperty_mRightExpression = in_mRightExpression ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractStrongPtrClass * cPtr_divisionExpressionNoOverflowAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractStrongPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_divisionExpressionNoOverflowAST (mProperty_mOperatorLocation, mProperty_mLeftExpression, mProperty_mRightExpression, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @moduloExpressionAST reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_moduloExpressionAST::objectCompare (const GGS_moduloExpressionAST & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_moduloExpressionAST::GGS_moduloExpressionAST (void) :
-GGS_semanticExpressionAST () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_moduloExpressionAST GGS_moduloExpressionAST::
-init_21__21__21_ (const GGS_Location & in_mOperatorLocation,
-                  const GGS_semanticExpressionAST & in_mLeftExpression,
-                  const GGS_semanticExpressionAST & in_mRightExpression,
-                  Compiler * inCompiler
-                  COMMA_LOCATION_ARGS) {
-  cPtr_moduloExpressionAST * object = nullptr ;
-  macroMyNew (object, cPtr_moduloExpressionAST (inCompiler COMMA_THERE)) ;
-  object->moduloExpressionAST_init_21__21__21_ (in_mOperatorLocation, in_mLeftExpression, in_mRightExpression, inCompiler) ;
-  const GGS_moduloExpressionAST result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_moduloExpressionAST::
-moduloExpressionAST_init_21__21__21_ (const GGS_Location & in_mOperatorLocation,
-                                      const GGS_semanticExpressionAST & in_mLeftExpression,
-                                      const GGS_semanticExpressionAST & in_mRightExpression,
-                                      Compiler * /* inCompiler */) {
-  mProperty_mOperatorLocation = in_mOperatorLocation ;
-  mProperty_mLeftExpression = in_mLeftExpression ;
-  mProperty_mRightExpression = in_mRightExpression ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_moduloExpressionAST::GGS_moduloExpressionAST (const cPtr_moduloExpressionAST * inSourcePtr) :
-GGS_semanticExpressionAST (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_moduloExpressionAST) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_Location GGS_moduloExpressionAST::readProperty_mOperatorLocation (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_Location () ;
-  }else{
-    cPtr_moduloExpressionAST * p = (cPtr_moduloExpressionAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_moduloExpressionAST) ;
-    return p->mProperty_mOperatorLocation ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_semanticExpressionAST GGS_moduloExpressionAST::readProperty_mLeftExpression (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_semanticExpressionAST () ;
-  }else{
-    cPtr_moduloExpressionAST * p = (cPtr_moduloExpressionAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_moduloExpressionAST) ;
-    return p->mProperty_mLeftExpression ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_semanticExpressionAST GGS_moduloExpressionAST::readProperty_mRightExpression (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_semanticExpressionAST () ;
-  }else{
-    cPtr_moduloExpressionAST * p = (cPtr_moduloExpressionAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_moduloExpressionAST) ;
-    return p->mProperty_mRightExpression ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @moduloExpressionAST class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_moduloExpressionAST::cPtr_moduloExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
-mProperty_mOperatorLocation (),
-mProperty_mLeftExpression (),
-mProperty_mRightExpression () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_moduloExpressionAST::cPtr_moduloExpressionAST (const GGS_Location & in_mOperatorLocation,
-                                                    const GGS_semanticExpressionAST & in_mLeftExpression,
-                                                    const GGS_semanticExpressionAST & in_mRightExpression,
-                                                    Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
-mProperty_mOperatorLocation (),
-mProperty_mLeftExpression (),
-mProperty_mRightExpression () {
-  mProperty_mOperatorLocation = in_mOperatorLocation ;
-  mProperty_mLeftExpression = in_mLeftExpression ;
-  mProperty_mRightExpression = in_mRightExpression ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractStrongPtrClass * cPtr_moduloExpressionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractStrongPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_moduloExpressionAST (mProperty_mOperatorLocation, mProperty_mLeftExpression, mProperty_mRightExpression, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @selfInExpressionAST reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_selfInExpressionAST::objectCompare (const GGS_selfInExpressionAST & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_selfInExpressionAST::GGS_selfInExpressionAST (void) :
-GGS_semanticExpressionAST () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_selfInExpressionAST GGS_selfInExpressionAST::
-init_21_ (const GGS_Location & in_mSelfLocation,
-          Compiler * inCompiler
-          COMMA_LOCATION_ARGS) {
-  cPtr_selfInExpressionAST * object = nullptr ;
-  macroMyNew (object, cPtr_selfInExpressionAST (inCompiler COMMA_THERE)) ;
-  object->selfInExpressionAST_init_21_ (in_mSelfLocation, inCompiler) ;
-  const GGS_selfInExpressionAST result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_selfInExpressionAST::
-selfInExpressionAST_init_21_ (const GGS_Location & in_mSelfLocation,
-                              Compiler * /* inCompiler */) {
-  mProperty_mSelfLocation = in_mSelfLocation ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_selfInExpressionAST::GGS_selfInExpressionAST (const cPtr_selfInExpressionAST * inSourcePtr) :
-GGS_semanticExpressionAST (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_selfInExpressionAST) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_Location GGS_selfInExpressionAST::readProperty_mSelfLocation (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_Location () ;
-  }else{
-    cPtr_selfInExpressionAST * p = (cPtr_selfInExpressionAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_selfInExpressionAST) ;
-    return p->mProperty_mSelfLocation ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @selfInExpressionAST class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_selfInExpressionAST::cPtr_selfInExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
-mProperty_mSelfLocation () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_selfInExpressionAST::cPtr_selfInExpressionAST (const GGS_Location & in_mSelfLocation,
-                                                    Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
-mProperty_mSelfLocation () {
-  mProperty_mSelfLocation = in_mSelfLocation ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractStrongPtrClass * cPtr_selfInExpressionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractStrongPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_selfInExpressionAST (mProperty_mSelfLocation, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @selfInExpressionForGeneration reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_selfInExpressionForGeneration::objectCompare (const GGS_selfInExpressionForGeneration & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_selfInExpressionForGeneration::GGS_selfInExpressionForGeneration (void) :
-GGS_semanticExpressionForGeneration () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_selfInExpressionForGeneration GGS_selfInExpressionForGeneration::
-init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
-                  const GGS_Location & in_mLocation,
-                  const GGS_string & in_mSelfCppName,
-                  Compiler * inCompiler
-                  COMMA_LOCATION_ARGS) {
-  cPtr_selfInExpressionForGeneration * object = nullptr ;
-  macroMyNew (object, cPtr_selfInExpressionForGeneration (inCompiler COMMA_THERE)) ;
-  object->selfInExpressionForGeneration_init_21__21__21_ (in_mResultType, in_mLocation, in_mSelfCppName, inCompiler) ;
-  const GGS_selfInExpressionForGeneration result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_selfInExpressionForGeneration::
-selfInExpressionForGeneration_init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                const GGS_Location & in_mLocation,
-                                                const GGS_string & in_mSelfCppName,
-                                                Compiler * /* inCompiler */) {
-  mProperty_mResultType = in_mResultType ;
-  mProperty_mLocation = in_mLocation ;
-  mProperty_mSelfCppName = in_mSelfCppName ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_selfInExpressionForGeneration::GGS_selfInExpressionForGeneration (const cPtr_selfInExpressionForGeneration * inSourcePtr) :
-GGS_semanticExpressionForGeneration (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_selfInExpressionForGeneration) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_selfInExpressionForGeneration::readProperty_mSelfCppName (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_string () ;
-  }else{
-    cPtr_selfInExpressionForGeneration * p = (cPtr_selfInExpressionForGeneration *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_selfInExpressionForGeneration) ;
-    return p->mProperty_mSelfCppName ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @selfInExpressionForGeneration class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_selfInExpressionForGeneration::cPtr_selfInExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionForGeneration (inCompiler COMMA_THERE),
-mProperty_mSelfCppName () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_selfInExpressionForGeneration::cPtr_selfInExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                                        const GGS_Location & in_mLocation,
-                                                                        const GGS_string & in_mSelfCppName,
-                                                                        Compiler * inCompiler
-                                                                        COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionForGeneration (in_mResultType, in_mLocation, inCompiler COMMA_THERE),
-mProperty_mSelfCppName () {
-  mProperty_mResultType = in_mResultType ;
-  mProperty_mLocation = in_mLocation ;
-  mProperty_mSelfCppName = in_mSelfCppName ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractStrongPtrClass * cPtr_selfInExpressionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractStrongPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_selfInExpressionForGeneration (mProperty_mResultType, mProperty_mLocation, mProperty_mSelfCppName, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @trueExpressionAST reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_trueExpressionAST::objectCompare (const GGS_trueExpressionAST & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_trueExpressionAST::GGS_trueExpressionAST (void) :
-GGS_semanticExpressionAST () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_trueExpressionAST GGS_trueExpressionAST::
-init_21_ (const GGS_Location & in_mLocation,
-          Compiler * inCompiler
-          COMMA_LOCATION_ARGS) {
-  cPtr_trueExpressionAST * object = nullptr ;
-  macroMyNew (object, cPtr_trueExpressionAST (inCompiler COMMA_THERE)) ;
-  object->trueExpressionAST_init_21_ (in_mLocation, inCompiler) ;
-  const GGS_trueExpressionAST result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_trueExpressionAST::
-trueExpressionAST_init_21_ (const GGS_Location & in_mLocation,
-                            Compiler * /* inCompiler */) {
-  mProperty_mLocation = in_mLocation ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_trueExpressionAST::GGS_trueExpressionAST (const cPtr_trueExpressionAST * inSourcePtr) :
-GGS_semanticExpressionAST (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_trueExpressionAST) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_Location GGS_trueExpressionAST::readProperty_mLocation (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_Location () ;
-  }else{
-    cPtr_trueExpressionAST * p = (cPtr_trueExpressionAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_trueExpressionAST) ;
-    return p->mProperty_mLocation ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @trueExpressionAST class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_trueExpressionAST::cPtr_trueExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
-mProperty_mLocation () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_trueExpressionAST::cPtr_trueExpressionAST (const GGS_Location & in_mLocation,
-                                                Compiler * inCompiler
-                                                COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
-mProperty_mLocation () {
-  mProperty_mLocation = in_mLocation ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractStrongPtrClass * cPtr_trueExpressionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractStrongPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_trueExpressionAST (mProperty_mLocation, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @falseExpressionAST reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_falseExpressionAST::objectCompare (const GGS_falseExpressionAST & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_falseExpressionAST::GGS_falseExpressionAST (void) :
-GGS_semanticExpressionAST () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_falseExpressionAST GGS_falseExpressionAST::
-init_21_ (const GGS_Location & in_mLocation,
-          Compiler * inCompiler
-          COMMA_LOCATION_ARGS) {
-  cPtr_falseExpressionAST * object = nullptr ;
-  macroMyNew (object, cPtr_falseExpressionAST (inCompiler COMMA_THERE)) ;
-  object->falseExpressionAST_init_21_ (in_mLocation, inCompiler) ;
-  const GGS_falseExpressionAST result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_falseExpressionAST::
-falseExpressionAST_init_21_ (const GGS_Location & in_mLocation,
-                             Compiler * /* inCompiler */) {
-  mProperty_mLocation = in_mLocation ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_falseExpressionAST::GGS_falseExpressionAST (const cPtr_falseExpressionAST * inSourcePtr) :
-GGS_semanticExpressionAST (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_falseExpressionAST) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_Location GGS_falseExpressionAST::readProperty_mLocation (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_Location () ;
-  }else{
-    cPtr_falseExpressionAST * p = (cPtr_falseExpressionAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_falseExpressionAST) ;
-    return p->mProperty_mLocation ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @falseExpressionAST class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_falseExpressionAST::cPtr_falseExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
-mProperty_mLocation () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_falseExpressionAST::cPtr_falseExpressionAST (const GGS_Location & in_mLocation,
-                                                  Compiler * inCompiler
-                                                  COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
-mProperty_mLocation () {
-  mProperty_mLocation = in_mLocation ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractStrongPtrClass * cPtr_falseExpressionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractStrongPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_falseExpressionAST (mProperty_mLocation, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @trueExpressionForGeneration reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_trueExpressionForGeneration::objectCompare (const GGS_trueExpressionForGeneration & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_trueExpressionForGeneration::GGS_trueExpressionForGeneration (void) :
-GGS_semanticExpressionForGeneration () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_trueExpressionForGeneration GGS_trueExpressionForGeneration::
-init_21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
-              const GGS_Location & in_mLocation,
-              Compiler * inCompiler
-              COMMA_LOCATION_ARGS) {
-  cPtr_trueExpressionForGeneration * object = nullptr ;
-  macroMyNew (object, cPtr_trueExpressionForGeneration (inCompiler COMMA_THERE)) ;
-  object->trueExpressionForGeneration_init_21__21_ (in_mResultType, in_mLocation, inCompiler) ;
-  const GGS_trueExpressionForGeneration result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_trueExpressionForGeneration::
-trueExpressionForGeneration_init_21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                          const GGS_Location & in_mLocation,
-                                          Compiler * /* inCompiler */) {
-  mProperty_mResultType = in_mResultType ;
-  mProperty_mLocation = in_mLocation ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_trueExpressionForGeneration::GGS_trueExpressionForGeneration (const cPtr_trueExpressionForGeneration * inSourcePtr) :
-GGS_semanticExpressionForGeneration (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_trueExpressionForGeneration) ;
-}
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @trueExpressionForGeneration class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_trueExpressionForGeneration::cPtr_trueExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionForGeneration (inCompiler COMMA_THERE) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_trueExpressionForGeneration::cPtr_trueExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                                    const GGS_Location & in_mLocation,
-                                                                    Compiler * inCompiler
-                                                                    COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionForGeneration (in_mResultType, in_mLocation, inCompiler COMMA_THERE) {
-  mProperty_mResultType = in_mResultType ;
-  mProperty_mLocation = in_mLocation ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractStrongPtrClass * cPtr_trueExpressionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractStrongPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_trueExpressionForGeneration (mProperty_mResultType, mProperty_mLocation, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @falseExpressionForGeneration reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_falseExpressionForGeneration::objectCompare (const GGS_falseExpressionForGeneration & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_falseExpressionForGeneration::GGS_falseExpressionForGeneration (void) :
-GGS_semanticExpressionForGeneration () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_falseExpressionForGeneration GGS_falseExpressionForGeneration::
-init_21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
-              const GGS_Location & in_mLocation,
-              Compiler * inCompiler
-              COMMA_LOCATION_ARGS) {
-  cPtr_falseExpressionForGeneration * object = nullptr ;
-  macroMyNew (object, cPtr_falseExpressionForGeneration (inCompiler COMMA_THERE)) ;
-  object->falseExpressionForGeneration_init_21__21_ (in_mResultType, in_mLocation, inCompiler) ;
-  const GGS_falseExpressionForGeneration result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_falseExpressionForGeneration::
-falseExpressionForGeneration_init_21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                           const GGS_Location & in_mLocation,
-                                           Compiler * /* inCompiler */) {
-  mProperty_mResultType = in_mResultType ;
-  mProperty_mLocation = in_mLocation ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_falseExpressionForGeneration::GGS_falseExpressionForGeneration (const cPtr_falseExpressionForGeneration * inSourcePtr) :
-GGS_semanticExpressionForGeneration (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_falseExpressionForGeneration) ;
-}
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @falseExpressionForGeneration class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_falseExpressionForGeneration::cPtr_falseExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionForGeneration (inCompiler COMMA_THERE) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_falseExpressionForGeneration::cPtr_falseExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                                      const GGS_Location & in_mLocation,
-                                                                      Compiler * inCompiler
-                                                                      COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionForGeneration (in_mResultType, in_mLocation, inCompiler COMMA_THERE) {
-  mProperty_mResultType = in_mResultType ;
-  mProperty_mLocation = in_mLocation ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractStrongPtrClass * cPtr_falseExpressionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractStrongPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_falseExpressionForGeneration (mProperty_mResultType, mProperty_mLocation, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-//--------------------------------------------------------------------------------------------------
 //   Extension func @semanticExpressionForGeneration.isTrueExpression
 //--------------------------------------------------------------------------------------------------
 
@@ -1514,7 +168,7 @@ GGS_semanticExpressionAST () {
 GGS_asClassCastingInExpressionAST GGS_asClassCastingInExpressionAST::
 init_21__21__21_ (const GGS_semanticExpressionAST & in_mReceiverExpression,
                   const GGS_Location & in_mEndOfReceiverExpression,
-                  const GGS_lstring & in_mTypeName,
+                  const GGS_lString & in_mTypeName,
                   Compiler * inCompiler
                   COMMA_LOCATION_ARGS) {
   cPtr_asClassCastingInExpressionAST * object = nullptr ;
@@ -1530,7 +184,7 @@ init_21__21__21_ (const GGS_semanticExpressionAST & in_mReceiverExpression,
 void cPtr_asClassCastingInExpressionAST::
 asClassCastingInExpressionAST_init_21__21__21_ (const GGS_semanticExpressionAST & in_mReceiverExpression,
                                                 const GGS_Location & in_mEndOfReceiverExpression,
-                                                const GGS_lstring & in_mTypeName,
+                                                const GGS_lString & in_mTypeName,
                                                 Compiler * /* inCompiler */) {
   mProperty_mReceiverExpression = in_mReceiverExpression ;
   mProperty_mEndOfReceiverExpression = in_mEndOfReceiverExpression ;
@@ -1569,9 +223,9 @@ GGS_Location GGS_asClassCastingInExpressionAST::readProperty_mEndOfReceiverExpre
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_asClassCastingInExpressionAST::readProperty_mTypeName (void) const {
+GGS_lString GGS_asClassCastingInExpressionAST::readProperty_mTypeName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_lString () ;
   }else{
     cPtr_asClassCastingInExpressionAST * p = (cPtr_asClassCastingInExpressionAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_asClassCastingInExpressionAST) ;
@@ -1594,7 +248,7 @@ mProperty_mTypeName () {
 
 cPtr_asClassCastingInExpressionAST::cPtr_asClassCastingInExpressionAST (const GGS_semanticExpressionAST & in_mReceiverExpression,
                                                                         const GGS_Location & in_mEndOfReceiverExpression,
-                                                                        const GGS_lstring & in_mTypeName,
+                                                                        const GGS_lString & in_mTypeName,
                                                                         Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) :
 cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
@@ -1645,7 +299,7 @@ GGS_semanticExpressionAST () {
 GGS_isInstanceOfClassInExpressionAST GGS_isInstanceOfClassInExpressionAST::
 init_21__21__21_ (const GGS_semanticExpressionAST & in_mReceiverExpression,
                   const GGS_Location & in_mEndOfReceiverExpression,
-                  const GGS_lstring & in_mTypeName,
+                  const GGS_lString & in_mTypeName,
                   Compiler * inCompiler
                   COMMA_LOCATION_ARGS) {
   cPtr_isInstanceOfClassInExpressionAST * object = nullptr ;
@@ -1661,7 +315,7 @@ init_21__21__21_ (const GGS_semanticExpressionAST & in_mReceiverExpression,
 void cPtr_isInstanceOfClassInExpressionAST::
 isInstanceOfClassInExpressionAST_init_21__21__21_ (const GGS_semanticExpressionAST & in_mReceiverExpression,
                                                    const GGS_Location & in_mEndOfReceiverExpression,
-                                                   const GGS_lstring & in_mTypeName,
+                                                   const GGS_lString & in_mTypeName,
                                                    Compiler * /* inCompiler */) {
   mProperty_mReceiverExpression = in_mReceiverExpression ;
   mProperty_mEndOfReceiverExpression = in_mEndOfReceiverExpression ;
@@ -1700,9 +354,9 @@ GGS_Location GGS_isInstanceOfClassInExpressionAST::readProperty_mEndOfReceiverEx
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_isInstanceOfClassInExpressionAST::readProperty_mTypeName (void) const {
+GGS_lString GGS_isInstanceOfClassInExpressionAST::readProperty_mTypeName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_lString () ;
   }else{
     cPtr_isInstanceOfClassInExpressionAST * p = (cPtr_isInstanceOfClassInExpressionAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_isInstanceOfClassInExpressionAST) ;
@@ -1725,7 +379,7 @@ mProperty_mTypeName () {
 
 cPtr_isInstanceOfClassInExpressionAST::cPtr_isInstanceOfClassInExpressionAST (const GGS_semanticExpressionAST & in_mReceiverExpression,
                                                                               const GGS_Location & in_mEndOfReceiverExpression,
-                                                                              const GGS_lstring & in_mTypeName,
+                                                                              const GGS_lString & in_mTypeName,
                                                                               Compiler * inCompiler
                                                                               COMMA_LOCATION_ARGS) :
 cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
@@ -1776,7 +430,7 @@ GGS_semanticExpressionAST () {
 GGS_isInstanceOfEnumInExpressionAST GGS_isInstanceOfEnumInExpressionAST::
 init_21__21__21_ (const GGS_semanticExpressionAST & in_mReceiverExpression,
                   const GGS_Location & in_mEndOfReceiverExpression,
-                  const GGS_lstring & in_mEnumConstantName,
+                  const GGS_lString & in_mEnumConstantName,
                   Compiler * inCompiler
                   COMMA_LOCATION_ARGS) {
   cPtr_isInstanceOfEnumInExpressionAST * object = nullptr ;
@@ -1792,7 +446,7 @@ init_21__21__21_ (const GGS_semanticExpressionAST & in_mReceiverExpression,
 void cPtr_isInstanceOfEnumInExpressionAST::
 isInstanceOfEnumInExpressionAST_init_21__21__21_ (const GGS_semanticExpressionAST & in_mReceiverExpression,
                                                   const GGS_Location & in_mEndOfReceiverExpression,
-                                                  const GGS_lstring & in_mEnumConstantName,
+                                                  const GGS_lString & in_mEnumConstantName,
                                                   Compiler * /* inCompiler */) {
   mProperty_mReceiverExpression = in_mReceiverExpression ;
   mProperty_mEndOfReceiverExpression = in_mEndOfReceiverExpression ;
@@ -1831,9 +485,9 @@ GGS_Location GGS_isInstanceOfEnumInExpressionAST::readProperty_mEndOfReceiverExp
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_isInstanceOfEnumInExpressionAST::readProperty_mEnumConstantName (void) const {
+GGS_lString GGS_isInstanceOfEnumInExpressionAST::readProperty_mEnumConstantName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_lString () ;
   }else{
     cPtr_isInstanceOfEnumInExpressionAST * p = (cPtr_isInstanceOfEnumInExpressionAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_isInstanceOfEnumInExpressionAST) ;
@@ -1856,7 +510,7 @@ mProperty_mEnumConstantName () {
 
 cPtr_isInstanceOfEnumInExpressionAST::cPtr_isInstanceOfEnumInExpressionAST (const GGS_semanticExpressionAST & in_mReceiverExpression,
                                                                             const GGS_Location & in_mEndOfReceiverExpression,
-                                                                            const GGS_lstring & in_mEnumConstantName,
+                                                                            const GGS_lString & in_mEnumConstantName,
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) :
 cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
@@ -2030,8 +684,8 @@ GGS_isInstanceOfEnumInExpressionForGeneration GGS_isInstanceOfEnumInExpressionFo
 init_21__21__21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
                           const GGS_Location & in_mLocation,
                           const GGS_semanticExpressionForGeneration & in_mReceiverExpression,
-                          const GGS_string & in_mEnumTypeIdentifierRepresentation,
-                          const GGS_string & in_mEnumConstantName,
+                          const GGS_String & in_mEnumTypeIdentifierRepresentation,
+                          const GGS_String & in_mEnumConstantName,
                           Compiler * inCompiler
                           COMMA_LOCATION_ARGS) {
   cPtr_isInstanceOfEnumInExpressionForGeneration * object = nullptr ;
@@ -2048,8 +702,8 @@ void cPtr_isInstanceOfEnumInExpressionForGeneration::
 isInstanceOfEnumInExpressionForGeneration_init_21__21__21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
                                                                     const GGS_Location & in_mLocation,
                                                                     const GGS_semanticExpressionForGeneration & in_mReceiverExpression,
-                                                                    const GGS_string & in_mEnumTypeIdentifierRepresentation,
-                                                                    const GGS_string & in_mEnumConstantName,
+                                                                    const GGS_String & in_mEnumTypeIdentifierRepresentation,
+                                                                    const GGS_String & in_mEnumConstantName,
                                                                     Compiler * /* inCompiler */) {
   mProperty_mResultType = in_mResultType ;
   mProperty_mLocation = in_mLocation ;
@@ -2078,9 +732,9 @@ GGS_semanticExpressionForGeneration GGS_isInstanceOfEnumInExpressionForGeneratio
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_isInstanceOfEnumInExpressionForGeneration::readProperty_mEnumTypeIdentifierRepresentation (void) const {
+GGS_String GGS_isInstanceOfEnumInExpressionForGeneration::readProperty_mEnumTypeIdentifierRepresentation (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_string () ;
+    return GGS_String () ;
   }else{
     cPtr_isInstanceOfEnumInExpressionForGeneration * p = (cPtr_isInstanceOfEnumInExpressionForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_isInstanceOfEnumInExpressionForGeneration) ;
@@ -2090,9 +744,9 @@ GGS_string GGS_isInstanceOfEnumInExpressionForGeneration::readProperty_mEnumType
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_isInstanceOfEnumInExpressionForGeneration::readProperty_mEnumConstantName (void) const {
+GGS_String GGS_isInstanceOfEnumInExpressionForGeneration::readProperty_mEnumConstantName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_string () ;
+    return GGS_String () ;
   }else{
     cPtr_isInstanceOfEnumInExpressionForGeneration * p = (cPtr_isInstanceOfEnumInExpressionForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_isInstanceOfEnumInExpressionForGeneration) ;
@@ -2116,8 +770,8 @@ mProperty_mEnumConstantName () {
 cPtr_isInstanceOfEnumInExpressionForGeneration::cPtr_isInstanceOfEnumInExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
                                                                                                 const GGS_Location & in_mLocation,
                                                                                                 const GGS_semanticExpressionForGeneration & in_mReceiverExpression,
-                                                                                                const GGS_string & in_mEnumTypeIdentifierRepresentation,
-                                                                                                const GGS_string & in_mEnumConstantName,
+                                                                                                const GGS_String & in_mEnumTypeIdentifierRepresentation,
+                                                                                                const GGS_String & in_mEnumConstantName,
                                                                                                 Compiler * inCompiler
                                                                                                 COMMA_LOCATION_ARGS) :
 cPtr_semanticExpressionForGeneration (in_mResultType, in_mLocation, inCompiler COMMA_THERE),
@@ -2171,7 +825,7 @@ GGS_asClassCastingInExpressionForGeneration GGS_asClassCastingInExpressionForGen
 init_21__21__21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
                           const GGS_Location & in_mLocation,
                           const GGS_semanticExpressionForGeneration & in_mReceiverExpression,
-                          const GGS_string & in_mTypeName,
+                          const GGS_String & in_mTypeName,
                           const GGS_unifiedTypeMapEntry & in_mCastType,
                           Compiler * inCompiler
                           COMMA_LOCATION_ARGS) {
@@ -2189,7 +843,7 @@ void cPtr_asClassCastingInExpressionForGeneration::
 asClassCastingInExpressionForGeneration_init_21__21__21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
                                                                   const GGS_Location & in_mLocation,
                                                                   const GGS_semanticExpressionForGeneration & in_mReceiverExpression,
-                                                                  const GGS_string & in_mTypeName,
+                                                                  const GGS_String & in_mTypeName,
                                                                   const GGS_unifiedTypeMapEntry & in_mCastType,
                                                                   Compiler * /* inCompiler */) {
   mProperty_mResultType = in_mResultType ;
@@ -2219,9 +873,9 @@ GGS_semanticExpressionForGeneration GGS_asClassCastingInExpressionForGeneration:
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_asClassCastingInExpressionForGeneration::readProperty_mTypeName (void) const {
+GGS_String GGS_asClassCastingInExpressionForGeneration::readProperty_mTypeName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_string () ;
+    return GGS_String () ;
   }else{
     cPtr_asClassCastingInExpressionForGeneration * p = (cPtr_asClassCastingInExpressionForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_asClassCastingInExpressionForGeneration) ;
@@ -2257,7 +911,7 @@ mProperty_mCastType () {
 cPtr_asClassCastingInExpressionForGeneration::cPtr_asClassCastingInExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
                                                                                             const GGS_Location & in_mLocation,
                                                                                             const GGS_semanticExpressionForGeneration & in_mReceiverExpression,
-                                                                                            const GGS_string & in_mTypeName,
+                                                                                            const GGS_String & in_mTypeName,
                                                                                             const GGS_unifiedTypeMapEntry & in_mCastType,
                                                                                             Compiler * inCompiler
                                                                                             COMMA_LOCATION_ARGS) :
@@ -3214,14 +1868,14 @@ GGS_Bool GGS_binaryOperator::is (const Enumeration inTestedValue) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_binaryOperator::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_binaryOperator::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = gEnumNameArrayFor_binaryOperator [size_t (mEnumerationValue)] ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 
@@ -4419,7 +3073,7 @@ GGS_semanticExpressionAST () {
 GGS_structPropertyAccessExpressionAST GGS_structPropertyAccessExpressionAST::
 init_21__21__21_ (const GGS_Location & in_operatorLocation,
                   const GGS_semanticExpressionAST & in_mExpression,
-                  const GGS_lstring & in_propertyName,
+                  const GGS_lString & in_propertyName,
                   Compiler * inCompiler
                   COMMA_LOCATION_ARGS) {
   cPtr_structPropertyAccessExpressionAST * object = nullptr ;
@@ -4435,7 +3089,7 @@ init_21__21__21_ (const GGS_Location & in_operatorLocation,
 void cPtr_structPropertyAccessExpressionAST::
 structPropertyAccessExpressionAST_init_21__21__21_ (const GGS_Location & in_operatorLocation,
                                                     const GGS_semanticExpressionAST & in_mExpression,
-                                                    const GGS_lstring & in_propertyName,
+                                                    const GGS_lString & in_propertyName,
                                                     Compiler * /* inCompiler */) {
   mProperty_operatorLocation = in_operatorLocation ;
   mProperty_mExpression = in_mExpression ;
@@ -4474,9 +3128,9 @@ GGS_semanticExpressionAST GGS_structPropertyAccessExpressionAST::readProperty_mE
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_structPropertyAccessExpressionAST::readProperty_propertyName (void) const {
+GGS_lString GGS_structPropertyAccessExpressionAST::readProperty_propertyName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_lString () ;
   }else{
     cPtr_structPropertyAccessExpressionAST * p = (cPtr_structPropertyAccessExpressionAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_structPropertyAccessExpressionAST) ;
@@ -4499,7 +3153,7 @@ mProperty_propertyName () {
 
 cPtr_structPropertyAccessExpressionAST::cPtr_structPropertyAccessExpressionAST (const GGS_Location & in_operatorLocation,
                                                                                 const GGS_semanticExpressionAST & in_mExpression,
-                                                                                const GGS_lstring & in_propertyName,
+                                                                                const GGS_lString & in_propertyName,
                                                                                 Compiler * inCompiler
                                                                                 COMMA_LOCATION_ARGS) :
 cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
@@ -4551,7 +3205,7 @@ GGS_propertyAccessExpressionForGeneration GGS_propertyAccessExpressionForGenerat
 init_21__21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
                       const GGS_Location & in_mLocation,
                       const GGS_semanticExpressionForGeneration & in_expression,
-                      const GGS_string & in_structFieldName,
+                      const GGS_String & in_structFieldName,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
   cPtr_propertyAccessExpressionForGeneration * object = nullptr ;
@@ -4568,7 +3222,7 @@ void cPtr_propertyAccessExpressionForGeneration::
 propertyAccessExpressionForGeneration_init_21__21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
                                                             const GGS_Location & in_mLocation,
                                                             const GGS_semanticExpressionForGeneration & in_expression,
-                                                            const GGS_string & in_structFieldName,
+                                                            const GGS_String & in_structFieldName,
                                                             Compiler * /* inCompiler */) {
   mProperty_mResultType = in_mResultType ;
   mProperty_mLocation = in_mLocation ;
@@ -4596,9 +3250,9 @@ GGS_semanticExpressionForGeneration GGS_propertyAccessExpressionForGeneration::r
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_propertyAccessExpressionForGeneration::readProperty_structFieldName (void) const {
+GGS_String GGS_propertyAccessExpressionForGeneration::readProperty_structFieldName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_string () ;
+    return GGS_String () ;
   }else{
     cPtr_propertyAccessExpressionForGeneration * p = (cPtr_propertyAccessExpressionForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_propertyAccessExpressionForGeneration) ;
@@ -4621,7 +3275,7 @@ mProperty_structFieldName () {
 cPtr_propertyAccessExpressionForGeneration::cPtr_propertyAccessExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
                                                                                         const GGS_Location & in_mLocation,
                                                                                         const GGS_semanticExpressionForGeneration & in_expression,
-                                                                                        const GGS_string & in_structFieldName,
+                                                                                        const GGS_String & in_structFieldName,
                                                                                         Compiler * inCompiler
                                                                                         COMMA_LOCATION_ARGS) :
 cPtr_semanticExpressionForGeneration (in_mResultType, in_mLocation, inCompiler COMMA_THERE),
@@ -4804,7 +3458,7 @@ GGS_subcriptReadAccessExpressionForGeneration GGS_subcriptReadAccessExpressionFo
 init_21__21__21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
                           const GGS_Location & in_mLocation,
                           const GGS_semanticExpressionForGeneration & in_expression,
-                          const GGS_string & in_subcriptInvocationName,
+                          const GGS_String & in_subcriptInvocationName,
                           const GGS__5B_semanticExpressionForGeneration_5D_ & in_actualExpressionList,
                           Compiler * inCompiler
                           COMMA_LOCATION_ARGS) {
@@ -4822,7 +3476,7 @@ void cPtr_subcriptReadAccessExpressionForGeneration::
 subcriptReadAccessExpressionForGeneration_init_21__21__21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
                                                                     const GGS_Location & in_mLocation,
                                                                     const GGS_semanticExpressionForGeneration & in_expression,
-                                                                    const GGS_string & in_subcriptInvocationName,
+                                                                    const GGS_String & in_subcriptInvocationName,
                                                                     const GGS__5B_semanticExpressionForGeneration_5D_ & in_actualExpressionList,
                                                                     Compiler * /* inCompiler */) {
   mProperty_mResultType = in_mResultType ;
@@ -4852,9 +3506,9 @@ GGS_semanticExpressionForGeneration GGS_subcriptReadAccessExpressionForGeneratio
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_subcriptReadAccessExpressionForGeneration::readProperty_subcriptInvocationName (void) const {
+GGS_String GGS_subcriptReadAccessExpressionForGeneration::readProperty_subcriptInvocationName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_string () ;
+    return GGS_String () ;
   }else{
     cPtr_subcriptReadAccessExpressionForGeneration * p = (cPtr_subcriptReadAccessExpressionForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_subcriptReadAccessExpressionForGeneration) ;
@@ -4890,7 +3544,7 @@ mProperty_actualExpressionList () {
 cPtr_subcriptReadAccessExpressionForGeneration::cPtr_subcriptReadAccessExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
                                                                                                 const GGS_Location & in_mLocation,
                                                                                                 const GGS_semanticExpressionForGeneration & in_expression,
-                                                                                                const GGS_string & in_subcriptInvocationName,
+                                                                                                const GGS_String & in_subcriptInvocationName,
                                                                                                 const GGS__5B_semanticExpressionForGeneration_5D_ & in_actualExpressionList,
                                                                                                 Compiler * inCompiler
                                                                                                 COMMA_LOCATION_ARGS) :
@@ -5222,14 +3876,14 @@ GGS_Bool GGS_comparison::is (const Enumeration inTestedValue) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_comparison::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_comparison::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = gEnumNameArrayFor_comparison [size_t (mEnumerationValue)] ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 
@@ -5750,7 +4404,7 @@ GGS_semanticExpressionAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_functionCallExpressionAST GGS_functionCallExpressionAST::
-init_21__21_ (const GGS_lstring & in_mFunctionName,
+init_21__21_ (const GGS_lString & in_mFunctionName,
               const GGS__5B_actualOutputArgumentAST_5D_ & in_mExpressionList,
               Compiler * inCompiler
               COMMA_LOCATION_ARGS) {
@@ -5765,7 +4419,7 @@ init_21__21_ (const GGS_lstring & in_mFunctionName,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_functionCallExpressionAST::
-functionCallExpressionAST_init_21__21_ (const GGS_lstring & in_mFunctionName,
+functionCallExpressionAST_init_21__21_ (const GGS_lString & in_mFunctionName,
                                         const GGS__5B_actualOutputArgumentAST_5D_ & in_mExpressionList,
                                         Compiler * /* inCompiler */) {
   mProperty_mFunctionName = in_mFunctionName ;
@@ -5780,9 +4434,9 @@ GGS_semanticExpressionAST (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_functionCallExpressionAST::readProperty_mFunctionName (void) const {
+GGS_lString GGS_functionCallExpressionAST::readProperty_mFunctionName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_lString () ;
   }else{
     cPtr_functionCallExpressionAST * p = (cPtr_functionCallExpressionAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_functionCallExpressionAST) ;
@@ -5814,7 +4468,7 @@ mProperty_mExpressionList () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_functionCallExpressionAST::cPtr_functionCallExpressionAST (const GGS_lstring & in_mFunctionName,
+cPtr_functionCallExpressionAST::cPtr_functionCallExpressionAST (const GGS_lString & in_mFunctionName,
                                                                 const GGS__5B_actualOutputArgumentAST_5D_ & in_mExpressionList,
                                                                 Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) :
@@ -5864,7 +4518,7 @@ GGS_semanticExpressionForGeneration () {
 GGS_functionCallExpressionForGeneration GGS_functionCallExpressionForGeneration::
 init_21__21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
                       const GGS_Location & in_mLocation,
-                      const GGS_string & in_mFunctionName,
+                      const GGS_String & in_mFunctionName,
                       const GGS__5B_semanticExpressionForGeneration_5D_ & in_mExpressions,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
@@ -5881,7 +4535,7 @@ init_21__21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
 void cPtr_functionCallExpressionForGeneration::
 functionCallExpressionForGeneration_init_21__21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
                                                           const GGS_Location & in_mLocation,
-                                                          const GGS_string & in_mFunctionName,
+                                                          const GGS_String & in_mFunctionName,
                                                           const GGS__5B_semanticExpressionForGeneration_5D_ & in_mExpressions,
                                                           Compiler * /* inCompiler */) {
   mProperty_mResultType = in_mResultType ;
@@ -5898,9 +4552,9 @@ GGS_semanticExpressionForGeneration (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_functionCallExpressionForGeneration::readProperty_mFunctionName (void) const {
+GGS_String GGS_functionCallExpressionForGeneration::readProperty_mFunctionName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_string () ;
+    return GGS_String () ;
   }else{
     cPtr_functionCallExpressionForGeneration * p = (cPtr_functionCallExpressionForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_functionCallExpressionForGeneration) ;
@@ -5934,7 +4588,7 @@ mProperty_mExpressions () {
 
 cPtr_functionCallExpressionForGeneration::cPtr_functionCallExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
                                                                                     const GGS_Location & in_mLocation,
-                                                                                    const GGS_string & in_mFunctionName,
+                                                                                    const GGS_String & in_mFunctionName,
                                                                                     const GGS__5B_semanticExpressionForGeneration_5D_ & in_mExpressions,
                                                                                     Compiler * inCompiler
                                                                                     COMMA_LOCATION_ARGS) :
@@ -6837,7 +5491,7 @@ GGS_semanticExpressionAST () {
 
 GGS_getterCallExpressionAST GGS_getterCallExpressionAST::
 init_21__21__21__21_ (const GGS_semanticExpressionAST & in_mReceiver,
-                      const GGS_lstring & in_mGetterName,
+                      const GGS_lString & in_mGetterName,
                       const GGS__5B_actualOutputArgumentAST_5D_ & in_mActualArgumentList,
                       const GGS_Location & in_mExpressionLocation,
                       Compiler * inCompiler
@@ -6854,7 +5508,7 @@ init_21__21__21__21_ (const GGS_semanticExpressionAST & in_mReceiver,
 
 void cPtr_getterCallExpressionAST::
 getterCallExpressionAST_init_21__21__21__21_ (const GGS_semanticExpressionAST & in_mReceiver,
-                                              const GGS_lstring & in_mGetterName,
+                                              const GGS_lString & in_mGetterName,
                                               const GGS__5B_actualOutputArgumentAST_5D_ & in_mActualArgumentList,
                                               const GGS_Location & in_mExpressionLocation,
                                               Compiler * /* inCompiler */) {
@@ -6884,9 +5538,9 @@ GGS_semanticExpressionAST GGS_getterCallExpressionAST::readProperty_mReceiver (v
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_getterCallExpressionAST::readProperty_mGetterName (void) const {
+GGS_lString GGS_getterCallExpressionAST::readProperty_mGetterName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_lString () ;
   }else{
     cPtr_getterCallExpressionAST * p = (cPtr_getterCallExpressionAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_getterCallExpressionAST) ;
@@ -6933,7 +5587,7 @@ mProperty_mExpressionLocation () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_getterCallExpressionAST::cPtr_getterCallExpressionAST (const GGS_semanticExpressionAST & in_mReceiver,
-                                                            const GGS_lstring & in_mGetterName,
+                                                            const GGS_lString & in_mGetterName,
                                                             const GGS__5B_actualOutputArgumentAST_5D_ & in_mActualArgumentList,
                                                             const GGS_Location & in_mExpressionLocation,
                                                             Compiler * inCompiler
@@ -6990,8 +5644,8 @@ init_21__21__21__21__21__21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResult
                                       const GGS_Location & in_mLocation,
                                       const GGS_methodKind & in_mKind,
                                       const GGS_semanticExpressionForGeneration & in_mReceiverExpression,
-                                      const GGS__5B_string_5D_ & in_mFieldList,
-                                      const GGS_string & in_mGetterName,
+                                      const GGS__5B_String_5D_ & in_mFieldList,
+                                      const GGS_String & in_mGetterName,
                                       const GGS__5B_semanticExpressionForGeneration_5D_ & in_mActualArgumentList,
                                       const GGS_Bool & in_mHasCompilerArgument,
                                       Compiler * inCompiler
@@ -7011,8 +5665,8 @@ getterCallExpressionForGeneration_init_21__21__21__21__21__21__21__21_ (const GG
                                                                         const GGS_Location & in_mLocation,
                                                                         const GGS_methodKind & in_mKind,
                                                                         const GGS_semanticExpressionForGeneration & in_mReceiverExpression,
-                                                                        const GGS__5B_string_5D_ & in_mFieldList,
-                                                                        const GGS_string & in_mGetterName,
+                                                                        const GGS__5B_String_5D_ & in_mFieldList,
+                                                                        const GGS_String & in_mGetterName,
                                                                         const GGS__5B_semanticExpressionForGeneration_5D_ & in_mActualArgumentList,
                                                                         const GGS_Bool & in_mHasCompilerArgument,
                                                                         Compiler * /* inCompiler */) {
@@ -7058,9 +5712,9 @@ GGS_semanticExpressionForGeneration GGS_getterCallExpressionForGeneration::readP
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_string_5D_ GGS_getterCallExpressionForGeneration::readProperty_mFieldList (void) const {
+GGS__5B_String_5D_ GGS_getterCallExpressionForGeneration::readProperty_mFieldList (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS__5B_string_5D_ () ;
+    return GGS__5B_String_5D_ () ;
   }else{
     cPtr_getterCallExpressionForGeneration * p = (cPtr_getterCallExpressionForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_getterCallExpressionForGeneration) ;
@@ -7070,9 +5724,9 @@ GGS__5B_string_5D_ GGS_getterCallExpressionForGeneration::readProperty_mFieldLis
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_getterCallExpressionForGeneration::readProperty_mGetterName (void) const {
+GGS_String GGS_getterCallExpressionForGeneration::readProperty_mGetterName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_string () ;
+    return GGS_String () ;
   }else{
     cPtr_getterCallExpressionForGeneration * p = (cPtr_getterCallExpressionForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_getterCallExpressionForGeneration) ;
@@ -7124,8 +5778,8 @@ cPtr_getterCallExpressionForGeneration::cPtr_getterCallExpressionForGeneration (
                                                                                 const GGS_Location & in_mLocation,
                                                                                 const GGS_methodKind & in_mKind,
                                                                                 const GGS_semanticExpressionForGeneration & in_mReceiverExpression,
-                                                                                const GGS__5B_string_5D_ & in_mFieldList,
-                                                                                const GGS_string & in_mGetterName,
+                                                                                const GGS__5B_String_5D_ & in_mFieldList,
+                                                                                const GGS_String & in_mGetterName,
                                                                                 const GGS__5B_semanticExpressionForGeneration_5D_ & in_mActualArgumentList,
                                                                                 const GGS_Bool & in_mHasCompilerArgument,
                                                                                 Compiler * inCompiler
@@ -7185,9 +5839,9 @@ GGS_semanticDeclarationAST () {
 
 GGS_externFunctionDeclarationAST GGS_externFunctionDeclarationAST::
 init_21_isPredefined_21__21__21__21_usefullFunc_21_isPrivate (const GGS_Bool & in_isPredefined,
-                                                              const GGS_lstring & in_mFunctionName,
+                                                              const GGS_lString & in_mFunctionName,
                                                               const GGS__5B_formalInputParameterAST_5D_ & in_mFormalArgumentList,
-                                                              const GGS_lstring & in_mResultTypeName,
+                                                              const GGS_lString & in_mResultTypeName,
                                                               const GGS_Bool & in_usefullFunc,
                                                               const GGS_Bool & in_isPrivate,
                                                               Compiler * inCompiler
@@ -7204,9 +5858,9 @@ init_21_isPredefined_21__21__21__21_usefullFunc_21_isPrivate (const GGS_Bool & i
 
 void cPtr_externFunctionDeclarationAST::
 externFunctionDeclarationAST_init_21_isPredefined_21__21__21__21_usefullFunc_21_isPrivate (const GGS_Bool & in_isPredefined,
-                                                                                           const GGS_lstring & in_mFunctionName,
+                                                                                           const GGS_lString & in_mFunctionName,
                                                                                            const GGS__5B_formalInputParameterAST_5D_ & in_mFormalArgumentList,
-                                                                                           const GGS_lstring & in_mResultTypeName,
+                                                                                           const GGS_lString & in_mResultTypeName,
                                                                                            const GGS_Bool & in_usefullFunc,
                                                                                            const GGS_Bool & in_isPrivate,
                                                                                            Compiler * /* inCompiler */) {
@@ -7226,9 +5880,9 @@ GGS_semanticDeclarationAST (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_externFunctionDeclarationAST::readProperty_mFunctionName (void) const {
+GGS_lString GGS_externFunctionDeclarationAST::readProperty_mFunctionName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_lString () ;
   }else{
     cPtr_externFunctionDeclarationAST * p = (cPtr_externFunctionDeclarationAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_externFunctionDeclarationAST) ;
@@ -7250,9 +5904,9 @@ GGS__5B_formalInputParameterAST_5D_ GGS_externFunctionDeclarationAST::readProper
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_externFunctionDeclarationAST::readProperty_mResultTypeName (void) const {
+GGS_lString GGS_externFunctionDeclarationAST::readProperty_mResultTypeName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_lString () ;
   }else{
     cPtr_externFunctionDeclarationAST * p = (cPtr_externFunctionDeclarationAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_externFunctionDeclarationAST) ;
@@ -7300,9 +5954,9 @@ mProperty_isPrivate () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_externFunctionDeclarationAST::cPtr_externFunctionDeclarationAST (const GGS_Bool & in_isPredefined,
-                                                                      const GGS_lstring & in_mFunctionName,
+                                                                      const GGS_lString & in_mFunctionName,
                                                                       const GGS__5B_formalInputParameterAST_5D_ & in_mFormalArgumentList,
-                                                                      const GGS_lstring & in_mResultTypeName,
+                                                                      const GGS_lString & in_mResultTypeName,
                                                                       const GGS_Bool & in_usefullFunc,
                                                                       const GGS_Bool & in_isPrivate,
                                                                       Compiler * inCompiler
@@ -7358,10 +6012,10 @@ GGS_semanticDeclarationWithHeaderForGeneration () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_functionPrototypeDeclarationForGeneration GGS_functionPrototypeDeclarationForGeneration::
-init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21_ (const GGS_string & in_infoMessage,
+init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21_ (const GGS_String & in_infoMessage,
                                                                                 const GGS_Bool & in_generateHeader,
-                                                                                const GGS_string & in_implementationCppFileName,
-                                                                                const GGS_string & in_mFunctionName,
+                                                                                const GGS_String & in_implementationCppFileName,
+                                                                                const GGS_String & in_mFunctionName,
                                                                                 const GGS__5B_formalInputParameterForGeneration_5D_ & in_mFormalArgumentList,
                                                                                 const GGS_unifiedTypeMapEntry & in_mReturnType,
                                                                                 Compiler * inCompiler
@@ -7377,10 +6031,10 @@ init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21_ (
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_functionPrototypeDeclarationForGeneration::
-functionPrototypeDeclarationForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21_ (const GGS_string & in_infoMessage,
+functionPrototypeDeclarationForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21_ (const GGS_String & in_infoMessage,
                                                                                                                           const GGS_Bool & in_generateHeader,
-                                                                                                                          const GGS_string & in_implementationCppFileName,
-                                                                                                                          const GGS_string & in_mFunctionName,
+                                                                                                                          const GGS_String & in_implementationCppFileName,
+                                                                                                                          const GGS_String & in_mFunctionName,
                                                                                                                           const GGS__5B_formalInputParameterForGeneration_5D_ & in_mFormalArgumentList,
                                                                                                                           const GGS_unifiedTypeMapEntry & in_mReturnType,
                                                                                                                           Compiler * /* inCompiler */) {
@@ -7400,9 +6054,9 @@ GGS_semanticDeclarationWithHeaderForGeneration (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_functionPrototypeDeclarationForGeneration::readProperty_mFunctionName (void) const {
+GGS_String GGS_functionPrototypeDeclarationForGeneration::readProperty_mFunctionName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_string () ;
+    return GGS_String () ;
   }else{
     cPtr_functionPrototypeDeclarationForGeneration * p = (cPtr_functionPrototypeDeclarationForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_functionPrototypeDeclarationForGeneration) ;
@@ -7447,10 +6101,10 @@ mProperty_mReturnType () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_functionPrototypeDeclarationForGeneration::cPtr_functionPrototypeDeclarationForGeneration (const GGS_string & in_infoMessage,
+cPtr_functionPrototypeDeclarationForGeneration::cPtr_functionPrototypeDeclarationForGeneration (const GGS_String & in_infoMessage,
                                                                                                 const GGS_Bool & in_generateHeader,
-                                                                                                const GGS_string & in_implementationCppFileName,
-                                                                                                const GGS_string & in_mFunctionName,
+                                                                                                const GGS_String & in_implementationCppFileName,
+                                                                                                const GGS_String & in_mFunctionName,
                                                                                                 const GGS__5B_formalInputParameterForGeneration_5D_ & in_mFormalArgumentList,
                                                                                                 const GGS_unifiedTypeMapEntry & in_mReturnType,
                                                                                                 Compiler * inCompiler
@@ -7505,10 +6159,10 @@ GGS_semanticDeclarationAST () {
 
 GGS_overridingExtensionGetterAST GGS_overridingExtensionGetterAST::
 init_21_isPredefined_21__21__21__21__21__21_ (const GGS_Bool & in_isPredefined,
-                                              const GGS_lstring & in_mTypeName,
-                                              const GGS_lstring & in_mOverridingExtensionGetterName,
+                                              const GGS_lString & in_mTypeName,
+                                              const GGS_lString & in_mOverridingExtensionGetterName,
                                               const GGS__5B_formalInputParameterAST_5D_ & in_mOverridingExtensionGetterFormalInputParameterList,
-                                              const GGS_lstring & in_mOverridingExtensionGetterReturnedTypeName,
+                                              const GGS_lString & in_mOverridingExtensionGetterReturnedTypeName,
                                               const GGS__5B_semanticInstructionAST_5D_ & in_mOverridingExtensionGetterInstructionList,
                                               const GGS_Location & in_mEndOfReaderLocation,
                                               Compiler * inCompiler
@@ -7525,10 +6179,10 @@ init_21_isPredefined_21__21__21__21__21__21_ (const GGS_Bool & in_isPredefined,
 
 void cPtr_overridingExtensionGetterAST::
 overridingExtensionGetterAST_init_21_isPredefined_21__21__21__21__21__21_ (const GGS_Bool & in_isPredefined,
-                                                                           const GGS_lstring & in_mTypeName,
-                                                                           const GGS_lstring & in_mOverridingExtensionGetterName,
+                                                                           const GGS_lString & in_mTypeName,
+                                                                           const GGS_lString & in_mOverridingExtensionGetterName,
                                                                            const GGS__5B_formalInputParameterAST_5D_ & in_mOverridingExtensionGetterFormalInputParameterList,
-                                                                           const GGS_lstring & in_mOverridingExtensionGetterReturnedTypeName,
+                                                                           const GGS_lString & in_mOverridingExtensionGetterReturnedTypeName,
                                                                            const GGS__5B_semanticInstructionAST_5D_ & in_mOverridingExtensionGetterInstructionList,
                                                                            const GGS_Location & in_mEndOfReaderLocation,
                                                                            Compiler * /* inCompiler */) {
@@ -7549,9 +6203,9 @@ GGS_semanticDeclarationAST (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_overridingExtensionGetterAST::readProperty_mTypeName (void) const {
+GGS_lString GGS_overridingExtensionGetterAST::readProperty_mTypeName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_lString () ;
   }else{
     cPtr_overridingExtensionGetterAST * p = (cPtr_overridingExtensionGetterAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_overridingExtensionGetterAST) ;
@@ -7561,9 +6215,9 @@ GGS_lstring GGS_overridingExtensionGetterAST::readProperty_mTypeName (void) cons
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_overridingExtensionGetterAST::readProperty_mOverridingExtensionGetterName (void) const {
+GGS_lString GGS_overridingExtensionGetterAST::readProperty_mOverridingExtensionGetterName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_lString () ;
   }else{
     cPtr_overridingExtensionGetterAST * p = (cPtr_overridingExtensionGetterAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_overridingExtensionGetterAST) ;
@@ -7585,9 +6239,9 @@ GGS__5B_formalInputParameterAST_5D_ GGS_overridingExtensionGetterAST::readProper
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_overridingExtensionGetterAST::readProperty_mOverridingExtensionGetterReturnedTypeName (void) const {
+GGS_lString GGS_overridingExtensionGetterAST::readProperty_mOverridingExtensionGetterReturnedTypeName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_lString () ;
   }else{
     cPtr_overridingExtensionGetterAST * p = (cPtr_overridingExtensionGetterAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_overridingExtensionGetterAST) ;
@@ -7636,10 +6290,10 @@ mProperty_mEndOfReaderLocation () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_overridingExtensionGetterAST::cPtr_overridingExtensionGetterAST (const GGS_Bool & in_isPredefined,
-                                                                      const GGS_lstring & in_mTypeName,
-                                                                      const GGS_lstring & in_mOverridingExtensionGetterName,
+                                                                      const GGS_lString & in_mTypeName,
+                                                                      const GGS_lString & in_mOverridingExtensionGetterName,
                                                                       const GGS__5B_formalInputParameterAST_5D_ & in_mOverridingExtensionGetterFormalInputParameterList,
-                                                                      const GGS_lstring & in_mOverridingExtensionGetterReturnedTypeName,
+                                                                      const GGS_lString & in_mOverridingExtensionGetterReturnedTypeName,
                                                                       const GGS__5B_semanticInstructionAST_5D_ & in_mOverridingExtensionGetterInstructionList,
                                                                       const GGS_Location & in_mEndOfReaderLocation,
                                                                       Compiler * inCompiler
@@ -7697,14 +6351,14 @@ GGS_semanticDeclarationWithHeaderForGeneration () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_overrideExtensionGetterForGeneration GGS_overrideExtensionGetterForGeneration::
-init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21__21__21_ (const GGS_string & in_infoMessage,
+init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21__21__21_ (const GGS_String & in_infoMessage,
                                                                                                     const GGS_Bool & in_generateHeader,
-                                                                                                    const GGS_string & in_implementationCppFileName,
+                                                                                                    const GGS_String & in_implementationCppFileName,
                                                                                                     const GGS_unifiedTypeMapEntry & in_mReceiverType,
-                                                                                                    const GGS_string & in_mBaseTypeName,
-                                                                                                    const GGS_string & in_mOverridingExtensionGetterName,
+                                                                                                    const GGS_String & in_mBaseTypeName,
+                                                                                                    const GGS_String & in_mOverridingExtensionGetterName,
                                                                                                     const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                                                                    const GGS_string & in_mResultVarCppName,
+                                                                                                    const GGS_String & in_mResultVarCppName,
                                                                                                     const GGS__5B_formalInputParameterForGeneration_5D_ & in_mOverridingExtensionGetterFormalParameterList,
                                                                                                     const GGS__5B_typedProperty_5D_ & in_mTypedAttributeList,
                                                                                                     const GGS__5B_semanticInstructionForGeneration_5D_ & in_mSemanticInstructionListForGeneration,
@@ -7721,14 +6375,14 @@ init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__2
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_overrideExtensionGetterForGeneration::
-overrideExtensionGetterForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21__21__21_ (const GGS_string & in_infoMessage,
+overrideExtensionGetterForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21__21__21_ (const GGS_String & in_infoMessage,
                                                                                                                                          const GGS_Bool & in_generateHeader,
-                                                                                                                                         const GGS_string & in_implementationCppFileName,
+                                                                                                                                         const GGS_String & in_implementationCppFileName,
                                                                                                                                          const GGS_unifiedTypeMapEntry & in_mReceiverType,
-                                                                                                                                         const GGS_string & in_mBaseTypeName,
-                                                                                                                                         const GGS_string & in_mOverridingExtensionGetterName,
+                                                                                                                                         const GGS_String & in_mBaseTypeName,
+                                                                                                                                         const GGS_String & in_mOverridingExtensionGetterName,
                                                                                                                                          const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                                                                                                         const GGS_string & in_mResultVarCppName,
+                                                                                                                                         const GGS_String & in_mResultVarCppName,
                                                                                                                                          const GGS__5B_formalInputParameterForGeneration_5D_ & in_mOverridingExtensionGetterFormalParameterList,
                                                                                                                                          const GGS__5B_typedProperty_5D_ & in_mTypedAttributeList,
                                                                                                                                          const GGS__5B_semanticInstructionForGeneration_5D_ & in_mSemanticInstructionListForGeneration,
@@ -7766,9 +6420,9 @@ GGS_unifiedTypeMapEntry GGS_overrideExtensionGetterForGeneration::readProperty_m
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_overrideExtensionGetterForGeneration::readProperty_mBaseTypeName (void) const {
+GGS_String GGS_overrideExtensionGetterForGeneration::readProperty_mBaseTypeName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_string () ;
+    return GGS_String () ;
   }else{
     cPtr_overrideExtensionGetterForGeneration * p = (cPtr_overrideExtensionGetterForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_overrideExtensionGetterForGeneration) ;
@@ -7778,9 +6432,9 @@ GGS_string GGS_overrideExtensionGetterForGeneration::readProperty_mBaseTypeName 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_overrideExtensionGetterForGeneration::readProperty_mOverridingExtensionGetterName (void) const {
+GGS_String GGS_overrideExtensionGetterForGeneration::readProperty_mOverridingExtensionGetterName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_string () ;
+    return GGS_String () ;
   }else{
     cPtr_overrideExtensionGetterForGeneration * p = (cPtr_overrideExtensionGetterForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_overrideExtensionGetterForGeneration) ;
@@ -7802,9 +6456,9 @@ GGS_unifiedTypeMapEntry GGS_overrideExtensionGetterForGeneration::readProperty_m
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_overrideExtensionGetterForGeneration::readProperty_mResultVarCppName (void) const {
+GGS_String GGS_overrideExtensionGetterForGeneration::readProperty_mResultVarCppName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_string () ;
+    return GGS_String () ;
   }else{
     cPtr_overrideExtensionGetterForGeneration * p = (cPtr_overrideExtensionGetterForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_overrideExtensionGetterForGeneration) ;
@@ -7866,14 +6520,14 @@ mProperty_mSemanticInstructionListForGeneration () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_overrideExtensionGetterForGeneration::cPtr_overrideExtensionGetterForGeneration (const GGS_string & in_infoMessage,
+cPtr_overrideExtensionGetterForGeneration::cPtr_overrideExtensionGetterForGeneration (const GGS_String & in_infoMessage,
                                                                                       const GGS_Bool & in_generateHeader,
-                                                                                      const GGS_string & in_implementationCppFileName,
+                                                                                      const GGS_String & in_implementationCppFileName,
                                                                                       const GGS_unifiedTypeMapEntry & in_mReceiverType,
-                                                                                      const GGS_string & in_mBaseTypeName,
-                                                                                      const GGS_string & in_mOverridingExtensionGetterName,
+                                                                                      const GGS_String & in_mBaseTypeName,
+                                                                                      const GGS_String & in_mOverridingExtensionGetterName,
                                                                                       const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                                                      const GGS_string & in_mResultVarCppName,
+                                                                                      const GGS_String & in_mResultVarCppName,
                                                                                       const GGS__5B_formalInputParameterForGeneration_5D_ & in_mOverridingExtensionGetterFormalParameterList,
                                                                                       const GGS__5B_typedProperty_5D_ & in_mTypedAttributeList,
                                                                                       const GGS__5B_semanticInstructionForGeneration_5D_ & in_mSemanticInstructionListForGeneration,
@@ -7939,8 +6593,8 @@ GGS_semanticDeclarationAST () {
 
 GGS_globalConstantDeclarationAST GGS_globalConstantDeclarationAST::
 init_21_isPredefined_21__21__21__21__21_isPrivate_21_ (const GGS_Bool & in_isPredefined,
-                                                       const GGS_lstring & in_mGlobalConstanteName,
-                                                       const GGS_lstring & in_mResultTypeName,
+                                                       const GGS_lString & in_mGlobalConstanteName,
+                                                       const GGS_lString & in_mResultTypeName,
                                                        const GGS__5B_semanticInstructionAST_5D_ & in_mFunctionInstructionList,
                                                        const GGS_Location & in_mEndOfFunctionInstructionList,
                                                        const GGS_Bool & in_isPrivate,
@@ -7959,8 +6613,8 @@ init_21_isPredefined_21__21__21__21__21_isPrivate_21_ (const GGS_Bool & in_isPre
 
 void cPtr_globalConstantDeclarationAST::
 globalConstantDeclarationAST_init_21_isPredefined_21__21__21__21__21_isPrivate_21_ (const GGS_Bool & in_isPredefined,
-                                                                                    const GGS_lstring & in_mGlobalConstanteName,
-                                                                                    const GGS_lstring & in_mResultTypeName,
+                                                                                    const GGS_lString & in_mGlobalConstanteName,
+                                                                                    const GGS_lString & in_mResultTypeName,
                                                                                     const GGS__5B_semanticInstructionAST_5D_ & in_mFunctionInstructionList,
                                                                                     const GGS_Location & in_mEndOfFunctionInstructionList,
                                                                                     const GGS_Bool & in_isPrivate,
@@ -7983,9 +6637,9 @@ GGS_semanticDeclarationAST (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_globalConstantDeclarationAST::readProperty_mGlobalConstanteName (void) const {
+GGS_lString GGS_globalConstantDeclarationAST::readProperty_mGlobalConstanteName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_lString () ;
   }else{
     cPtr_globalConstantDeclarationAST * p = (cPtr_globalConstantDeclarationAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_globalConstantDeclarationAST) ;
@@ -7995,9 +6649,9 @@ GGS_lstring GGS_globalConstantDeclarationAST::readProperty_mGlobalConstanteName 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_globalConstantDeclarationAST::readProperty_mResultTypeName (void) const {
+GGS_lString GGS_globalConstantDeclarationAST::readProperty_mResultTypeName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_lString () ;
   }else{
     cPtr_globalConstantDeclarationAST * p = (cPtr_globalConstantDeclarationAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_globalConstantDeclarationAST) ;
@@ -8070,8 +6724,8 @@ mProperty_mIsUsefull () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_globalConstantDeclarationAST::cPtr_globalConstantDeclarationAST (const GGS_Bool & in_isPredefined,
-                                                                      const GGS_lstring & in_mGlobalConstanteName,
-                                                                      const GGS_lstring & in_mResultTypeName,
+                                                                      const GGS_lString & in_mGlobalConstanteName,
+                                                                      const GGS_lString & in_mResultTypeName,
                                                                       const GGS__5B_semanticInstructionAST_5D_ & in_mFunctionInstructionList,
                                                                       const GGS_Location & in_mEndOfFunctionInstructionList,
                                                                       const GGS_Bool & in_isPrivate,
@@ -8131,12 +6785,12 @@ GGS_semanticDeclarationWithHeaderForGeneration () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_globalConstantDeclarationForGeneration GGS_globalConstantDeclarationForGeneration::
-init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21_ (const GGS_string & in_infoMessage,
+init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21_ (const GGS_String & in_infoMessage,
                                                                                     const GGS_Bool & in_generateHeader,
-                                                                                    const GGS_string & in_implementationCppFileName,
-                                                                                    const GGS_string & in_mFunctionName,
+                                                                                    const GGS_String & in_implementationCppFileName,
+                                                                                    const GGS_String & in_mFunctionName,
                                                                                     const GGS_unifiedTypeMapEntry & in_mReturnType,
-                                                                                    const GGS_string & in_mResultVariableCppName,
+                                                                                    const GGS_String & in_mResultVariableCppName,
                                                                                     const GGS__5B_semanticInstructionForGeneration_5D_ & in_mFunctionInstructionList,
                                                                                     Compiler * inCompiler
                                                                                     COMMA_LOCATION_ARGS) {
@@ -8151,12 +6805,12 @@ init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__2
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_globalConstantDeclarationForGeneration::
-globalConstantDeclarationForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21_ (const GGS_string & in_infoMessage,
+globalConstantDeclarationForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21_ (const GGS_String & in_infoMessage,
                                                                                                                            const GGS_Bool & in_generateHeader,
-                                                                                                                           const GGS_string & in_implementationCppFileName,
-                                                                                                                           const GGS_string & in_mFunctionName,
+                                                                                                                           const GGS_String & in_implementationCppFileName,
+                                                                                                                           const GGS_String & in_mFunctionName,
                                                                                                                            const GGS_unifiedTypeMapEntry & in_mReturnType,
-                                                                                                                           const GGS_string & in_mResultVariableCppName,
+                                                                                                                           const GGS_String & in_mResultVariableCppName,
                                                                                                                            const GGS__5B_semanticInstructionForGeneration_5D_ & in_mFunctionInstructionList,
                                                                                                                            Compiler * /* inCompiler */) {
   mProperty_infoMessage = in_infoMessage ;
@@ -8176,9 +6830,9 @@ GGS_semanticDeclarationWithHeaderForGeneration (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_globalConstantDeclarationForGeneration::readProperty_mFunctionName (void) const {
+GGS_String GGS_globalConstantDeclarationForGeneration::readProperty_mFunctionName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_string () ;
+    return GGS_String () ;
   }else{
     cPtr_globalConstantDeclarationForGeneration * p = (cPtr_globalConstantDeclarationForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_globalConstantDeclarationForGeneration) ;
@@ -8200,9 +6854,9 @@ GGS_unifiedTypeMapEntry GGS_globalConstantDeclarationForGeneration::readProperty
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_globalConstantDeclarationForGeneration::readProperty_mResultVariableCppName (void) const {
+GGS_String GGS_globalConstantDeclarationForGeneration::readProperty_mResultVariableCppName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_string () ;
+    return GGS_String () ;
   }else{
     cPtr_globalConstantDeclarationForGeneration * p = (cPtr_globalConstantDeclarationForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_globalConstantDeclarationForGeneration) ;
@@ -8236,12 +6890,12 @@ mProperty_mFunctionInstructionList () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_globalConstantDeclarationForGeneration::cPtr_globalConstantDeclarationForGeneration (const GGS_string & in_infoMessage,
+cPtr_globalConstantDeclarationForGeneration::cPtr_globalConstantDeclarationForGeneration (const GGS_String & in_infoMessage,
                                                                                           const GGS_Bool & in_generateHeader,
-                                                                                          const GGS_string & in_implementationCppFileName,
-                                                                                          const GGS_string & in_mFunctionName,
+                                                                                          const GGS_String & in_implementationCppFileName,
+                                                                                          const GGS_String & in_mFunctionName,
                                                                                           const GGS_unifiedTypeMapEntry & in_mReturnType,
-                                                                                          const GGS_string & in_mResultVariableCppName,
+                                                                                          const GGS_String & in_mResultVariableCppName,
                                                                                           const GGS__5B_semanticInstructionForGeneration_5D_ & in_mFunctionInstructionList,
                                                                                           Compiler * inCompiler
                                                                                           COMMA_LOCATION_ARGS) :
@@ -8297,8 +6951,8 @@ GGS_semanticDeclarationAST () {
 
 GGS_abstractExtensionMethodAST GGS_abstractExtensionMethodAST::
 init_21_isPredefined_21__21__21_ (const GGS_Bool & in_isPredefined,
-                                  const GGS_lstring & in_mTypeName,
-                                  const GGS_lstring & in_mAbstractExtensionMethodName,
+                                  const GGS_lString & in_mTypeName,
+                                  const GGS_lString & in_mAbstractExtensionMethodName,
                                   const GGS__5B_formalParameterAST_5D_ & in_mAbstractExtensionMethodFormalParameterList,
                                   Compiler * inCompiler
                                   COMMA_LOCATION_ARGS) {
@@ -8314,8 +6968,8 @@ init_21_isPredefined_21__21__21_ (const GGS_Bool & in_isPredefined,
 
 void cPtr_abstractExtensionMethodAST::
 abstractExtensionMethodAST_init_21_isPredefined_21__21__21_ (const GGS_Bool & in_isPredefined,
-                                                             const GGS_lstring & in_mTypeName,
-                                                             const GGS_lstring & in_mAbstractExtensionMethodName,
+                                                             const GGS_lString & in_mTypeName,
+                                                             const GGS_lString & in_mAbstractExtensionMethodName,
                                                              const GGS__5B_formalParameterAST_5D_ & in_mAbstractExtensionMethodFormalParameterList,
                                                              Compiler * /* inCompiler */) {
   mProperty_isPredefined = in_isPredefined ;
@@ -8332,9 +6986,9 @@ GGS_semanticDeclarationAST (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_abstractExtensionMethodAST::readProperty_mTypeName (void) const {
+GGS_lString GGS_abstractExtensionMethodAST::readProperty_mTypeName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_lString () ;
   }else{
     cPtr_abstractExtensionMethodAST * p = (cPtr_abstractExtensionMethodAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_abstractExtensionMethodAST) ;
@@ -8344,9 +6998,9 @@ GGS_lstring GGS_abstractExtensionMethodAST::readProperty_mTypeName (void) const 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_abstractExtensionMethodAST::readProperty_mAbstractExtensionMethodName (void) const {
+GGS_lString GGS_abstractExtensionMethodAST::readProperty_mAbstractExtensionMethodName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_lString () ;
   }else{
     cPtr_abstractExtensionMethodAST * p = (cPtr_abstractExtensionMethodAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_abstractExtensionMethodAST) ;
@@ -8380,8 +7034,8 @@ mProperty_mAbstractExtensionMethodFormalParameterList () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_abstractExtensionMethodAST::cPtr_abstractExtensionMethodAST (const GGS_Bool & in_isPredefined,
-                                                                  const GGS_lstring & in_mTypeName,
-                                                                  const GGS_lstring & in_mAbstractExtensionMethodName,
+                                                                  const GGS_lString & in_mTypeName,
+                                                                  const GGS_lString & in_mAbstractExtensionMethodName,
                                                                   const GGS__5B_formalParameterAST_5D_ & in_mAbstractExtensionMethodFormalParameterList,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) :
@@ -8432,11 +7086,11 @@ GGS_semanticDeclarationWithHeaderForGeneration () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_abstractExtensionMethodForGeneration GGS_abstractExtensionMethodForGeneration::
-init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21_ (const GGS_string & in_infoMessage,
+init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21_ (const GGS_String & in_infoMessage,
                                                                                 const GGS_Bool & in_generateHeader,
-                                                                                const GGS_string & in_implementationCppFileName,
+                                                                                const GGS_String & in_implementationCppFileName,
                                                                                 const GGS_unifiedTypeMapEntry & in_mReceiverType,
-                                                                                const GGS_string & in_mAbstractExtensionMethodName,
+                                                                                const GGS_String & in_mAbstractExtensionMethodName,
                                                                                 const GGS__5B_formalParameterForGeneration_5D_ & in_mAbstractExtensionMethodFormalParameterList,
                                                                                 Compiler * inCompiler
                                                                                 COMMA_LOCATION_ARGS) {
@@ -8451,11 +7105,11 @@ init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21_ (
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_abstractExtensionMethodForGeneration::
-abstractExtensionMethodForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21_ (const GGS_string & in_infoMessage,
+abstractExtensionMethodForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21_ (const GGS_String & in_infoMessage,
                                                                                                                      const GGS_Bool & in_generateHeader,
-                                                                                                                     const GGS_string & in_implementationCppFileName,
+                                                                                                                     const GGS_String & in_implementationCppFileName,
                                                                                                                      const GGS_unifiedTypeMapEntry & in_mReceiverType,
-                                                                                                                     const GGS_string & in_mAbstractExtensionMethodName,
+                                                                                                                     const GGS_String & in_mAbstractExtensionMethodName,
                                                                                                                      const GGS__5B_formalParameterForGeneration_5D_ & in_mAbstractExtensionMethodFormalParameterList,
                                                                                                                      Compiler * /* inCompiler */) {
   mProperty_infoMessage = in_infoMessage ;
@@ -8486,9 +7140,9 @@ GGS_unifiedTypeMapEntry GGS_abstractExtensionMethodForGeneration::readProperty_m
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_abstractExtensionMethodForGeneration::readProperty_mAbstractExtensionMethodName (void) const {
+GGS_String GGS_abstractExtensionMethodForGeneration::readProperty_mAbstractExtensionMethodName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_string () ;
+    return GGS_String () ;
   }else{
     cPtr_abstractExtensionMethodForGeneration * p = (cPtr_abstractExtensionMethodForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_abstractExtensionMethodForGeneration) ;
@@ -8521,11 +7175,11 @@ mProperty_mAbstractExtensionMethodFormalParameterList () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_abstractExtensionMethodForGeneration::cPtr_abstractExtensionMethodForGeneration (const GGS_string & in_infoMessage,
+cPtr_abstractExtensionMethodForGeneration::cPtr_abstractExtensionMethodForGeneration (const GGS_String & in_infoMessage,
                                                                                       const GGS_Bool & in_generateHeader,
-                                                                                      const GGS_string & in_implementationCppFileName,
+                                                                                      const GGS_String & in_implementationCppFileName,
                                                                                       const GGS_unifiedTypeMapEntry & in_mReceiverType,
-                                                                                      const GGS_string & in_mAbstractExtensionMethodName,
+                                                                                      const GGS_String & in_mAbstractExtensionMethodName,
                                                                                       const GGS__5B_formalParameterForGeneration_5D_ & in_mAbstractExtensionMethodFormalParameterList,
                                                                                       Compiler * inCompiler
                                                                                       COMMA_LOCATION_ARGS) :
@@ -8579,8 +7233,8 @@ GGS_semanticDeclarationAST () {
 
 GGS_overridingAbstractExtensionMethodAST GGS_overridingAbstractExtensionMethodAST::
 init_21_isPredefined_21__21__21_ (const GGS_Bool & in_isPredefined,
-                                  const GGS_lstring & in_mTypeName,
-                                  const GGS_lstring & in_mOverridingExtensionMethodName,
+                                  const GGS_lString & in_mTypeName,
+                                  const GGS_lString & in_mOverridingExtensionMethodName,
                                   const GGS__5B_formalParameterAST_5D_ & in_mOverridingExtensionMethodFormalParameterList,
                                   Compiler * inCompiler
                                   COMMA_LOCATION_ARGS) {
@@ -8596,8 +7250,8 @@ init_21_isPredefined_21__21__21_ (const GGS_Bool & in_isPredefined,
 
 void cPtr_overridingAbstractExtensionMethodAST::
 overridingAbstractExtensionMethodAST_init_21_isPredefined_21__21__21_ (const GGS_Bool & in_isPredefined,
-                                                                       const GGS_lstring & in_mTypeName,
-                                                                       const GGS_lstring & in_mOverridingExtensionMethodName,
+                                                                       const GGS_lString & in_mTypeName,
+                                                                       const GGS_lString & in_mOverridingExtensionMethodName,
                                                                        const GGS__5B_formalParameterAST_5D_ & in_mOverridingExtensionMethodFormalParameterList,
                                                                        Compiler * /* inCompiler */) {
   mProperty_isPredefined = in_isPredefined ;
@@ -8614,9 +7268,9 @@ GGS_semanticDeclarationAST (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_overridingAbstractExtensionMethodAST::readProperty_mTypeName (void) const {
+GGS_lString GGS_overridingAbstractExtensionMethodAST::readProperty_mTypeName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_lString () ;
   }else{
     cPtr_overridingAbstractExtensionMethodAST * p = (cPtr_overridingAbstractExtensionMethodAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_overridingAbstractExtensionMethodAST) ;
@@ -8626,9 +7280,9 @@ GGS_lstring GGS_overridingAbstractExtensionMethodAST::readProperty_mTypeName (vo
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_overridingAbstractExtensionMethodAST::readProperty_mOverridingExtensionMethodName (void) const {
+GGS_lString GGS_overridingAbstractExtensionMethodAST::readProperty_mOverridingExtensionMethodName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_lString () ;
   }else{
     cPtr_overridingAbstractExtensionMethodAST * p = (cPtr_overridingAbstractExtensionMethodAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_overridingAbstractExtensionMethodAST) ;
@@ -8662,8 +7316,8 @@ mProperty_mOverridingExtensionMethodFormalParameterList () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_overridingAbstractExtensionMethodAST::cPtr_overridingAbstractExtensionMethodAST (const GGS_Bool & in_isPredefined,
-                                                                                      const GGS_lstring & in_mTypeName,
-                                                                                      const GGS_lstring & in_mOverridingExtensionMethodName,
+                                                                                      const GGS_lString & in_mTypeName,
+                                                                                      const GGS_lString & in_mOverridingExtensionMethodName,
                                                                                       const GGS__5B_formalParameterAST_5D_ & in_mOverridingExtensionMethodFormalParameterList,
                                                                                       Compiler * inCompiler
                                                                                       COMMA_LOCATION_ARGS) :
@@ -8715,8 +7369,8 @@ GGS_semanticDeclarationAST () {
 
 GGS_extensionSetterAST GGS_extensionSetterAST::
 init_21_isPredefined_21__21__21__21__21_ (const GGS_Bool & in_isPredefined,
-                                          const GGS_lstring & in_mTypeName,
-                                          const GGS_lstring & in_mExtensionSetterName,
+                                          const GGS_lString & in_mTypeName,
+                                          const GGS_lString & in_mExtensionSetterName,
                                           const GGS__5B_formalParameterAST_5D_ & in_mExtensionSetterFormalParameterList,
                                           const GGS__5B_semanticInstructionAST_5D_ & in_mExtensionSetterInstructionList,
                                           const GGS_Location & in_mEndOfSetterDeclarationLocation,
@@ -8734,8 +7388,8 @@ init_21_isPredefined_21__21__21__21__21_ (const GGS_Bool & in_isPredefined,
 
 void cPtr_extensionSetterAST::
 extensionSetterAST_init_21_isPredefined_21__21__21__21__21_ (const GGS_Bool & in_isPredefined,
-                                                             const GGS_lstring & in_mTypeName,
-                                                             const GGS_lstring & in_mExtensionSetterName,
+                                                             const GGS_lString & in_mTypeName,
+                                                             const GGS_lString & in_mExtensionSetterName,
                                                              const GGS__5B_formalParameterAST_5D_ & in_mExtensionSetterFormalParameterList,
                                                              const GGS__5B_semanticInstructionAST_5D_ & in_mExtensionSetterInstructionList,
                                                              const GGS_Location & in_mEndOfSetterDeclarationLocation,
@@ -8756,9 +7410,9 @@ GGS_semanticDeclarationAST (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_extensionSetterAST::readProperty_mTypeName (void) const {
+GGS_lString GGS_extensionSetterAST::readProperty_mTypeName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_lString () ;
   }else{
     cPtr_extensionSetterAST * p = (cPtr_extensionSetterAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_extensionSetterAST) ;
@@ -8768,9 +7422,9 @@ GGS_lstring GGS_extensionSetterAST::readProperty_mTypeName (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_extensionSetterAST::readProperty_mExtensionSetterName (void) const {
+GGS_lString GGS_extensionSetterAST::readProperty_mExtensionSetterName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_lString () ;
   }else{
     cPtr_extensionSetterAST * p = (cPtr_extensionSetterAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_extensionSetterAST) ;
@@ -8830,8 +7484,8 @@ mProperty_mEndOfSetterDeclarationLocation () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_extensionSetterAST::cPtr_extensionSetterAST (const GGS_Bool & in_isPredefined,
-                                                  const GGS_lstring & in_mTypeName,
-                                                  const GGS_lstring & in_mExtensionSetterName,
+                                                  const GGS_lString & in_mTypeName,
+                                                  const GGS_lString & in_mExtensionSetterName,
                                                   const GGS__5B_formalParameterAST_5D_ & in_mExtensionSetterFormalParameterList,
                                                   const GGS__5B_semanticInstructionAST_5D_ & in_mExtensionSetterInstructionList,
                                                   const GGS_Location & in_mEndOfSetterDeclarationLocation,
@@ -8888,11 +7542,11 @@ GGS_semanticDeclarationWithHeaderForGeneration () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_extensionSetterForGeneration GGS_extensionSetterForGeneration::
-init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21_ (const GGS_string & in_infoMessage,
+init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21_ (const GGS_String & in_infoMessage,
                                                                                         const GGS_Bool & in_generateHeader,
-                                                                                        const GGS_string & in_implementationCppFileName,
+                                                                                        const GGS_String & in_implementationCppFileName,
                                                                                         const GGS_unifiedTypeMapEntry & in_mReceiverType,
-                                                                                        const GGS_string & in_mExtensionSetterName,
+                                                                                        const GGS_String & in_mExtensionSetterName,
                                                                                         const GGS__5B_formalParameterForGeneration_5D_ & in_mExtensionSetterFormalParameterList,
                                                                                         const GGS__5B_typedProperty_5D_ & in_mTypedAttributeList,
                                                                                         const GGS__5B_semanticInstructionForGeneration_5D_ & in_mSemanticInstructionListForGeneration,
@@ -8909,11 +7563,11 @@ init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__2
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_extensionSetterForGeneration::
-extensionSetterForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21_ (const GGS_string & in_infoMessage,
+extensionSetterForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21_ (const GGS_String & in_infoMessage,
                                                                                                                      const GGS_Bool & in_generateHeader,
-                                                                                                                     const GGS_string & in_implementationCppFileName,
+                                                                                                                     const GGS_String & in_implementationCppFileName,
                                                                                                                      const GGS_unifiedTypeMapEntry & in_mReceiverType,
-                                                                                                                     const GGS_string & in_mExtensionSetterName,
+                                                                                                                     const GGS_String & in_mExtensionSetterName,
                                                                                                                      const GGS__5B_formalParameterForGeneration_5D_ & in_mExtensionSetterFormalParameterList,
                                                                                                                      const GGS__5B_typedProperty_5D_ & in_mTypedAttributeList,
                                                                                                                      const GGS__5B_semanticInstructionForGeneration_5D_ & in_mSemanticInstructionListForGeneration,
@@ -8948,9 +7602,9 @@ GGS_unifiedTypeMapEntry GGS_extensionSetterForGeneration::readProperty_mReceiver
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_extensionSetterForGeneration::readProperty_mExtensionSetterName (void) const {
+GGS_String GGS_extensionSetterForGeneration::readProperty_mExtensionSetterName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_string () ;
+    return GGS_String () ;
   }else{
     cPtr_extensionSetterForGeneration * p = (cPtr_extensionSetterForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_extensionSetterForGeneration) ;
@@ -9009,11 +7663,11 @@ mProperty_mSemanticInstructionListForGeneration () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_extensionSetterForGeneration::cPtr_extensionSetterForGeneration (const GGS_string & in_infoMessage,
+cPtr_extensionSetterForGeneration::cPtr_extensionSetterForGeneration (const GGS_String & in_infoMessage,
                                                                       const GGS_Bool & in_generateHeader,
-                                                                      const GGS_string & in_implementationCppFileName,
+                                                                      const GGS_String & in_implementationCppFileName,
                                                                       const GGS_unifiedTypeMapEntry & in_mReceiverType,
-                                                                      const GGS_string & in_mExtensionSetterName,
+                                                                      const GGS_String & in_mExtensionSetterName,
                                                                       const GGS__5B_formalParameterForGeneration_5D_ & in_mExtensionSetterFormalParameterList,
                                                                       const GGS__5B_typedProperty_5D_ & in_mTypedAttributeList,
                                                                       const GGS__5B_semanticInstructionForGeneration_5D_ & in_mSemanticInstructionListForGeneration,
@@ -9074,7 +7728,7 @@ GGS_semanticDeclarationAST () {
 GGS_externProcedureDeclarationAST GGS_externProcedureDeclarationAST::
 init_21_isPredefined_21_isFilePrivate_21__21__21_usefullProcedure (const GGS_Bool & in_isPredefined,
                                                                    const GGS_Bool & in_isFilePrivate,
-                                                                   const GGS_lstring & in_mRoutineName,
+                                                                   const GGS_lString & in_mRoutineName,
                                                                    const GGS__5B_formalParameterAST_5D_ & in_mFormalArgumentListAST,
                                                                    const GGS_Bool & in_usefullProcedure,
                                                                    Compiler * inCompiler
@@ -9092,7 +7746,7 @@ init_21_isPredefined_21_isFilePrivate_21__21__21_usefullProcedure (const GGS_Boo
 void cPtr_externProcedureDeclarationAST::
 externProcedureDeclarationAST_init_21_isPredefined_21_isFilePrivate_21__21__21_usefullProcedure (const GGS_Bool & in_isPredefined,
                                                                                                  const GGS_Bool & in_isFilePrivate,
-                                                                                                 const GGS_lstring & in_mRoutineName,
+                                                                                                 const GGS_lString & in_mRoutineName,
                                                                                                  const GGS__5B_formalParameterAST_5D_ & in_mFormalArgumentListAST,
                                                                                                  const GGS_Bool & in_usefullProcedure,
                                                                                                  Compiler * /* inCompiler */) {
@@ -9123,9 +7777,9 @@ GGS_Bool GGS_externProcedureDeclarationAST::readProperty_isFilePrivate (void) co
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_externProcedureDeclarationAST::readProperty_mRoutineName (void) const {
+GGS_lString GGS_externProcedureDeclarationAST::readProperty_mRoutineName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_lString () ;
   }else{
     cPtr_externProcedureDeclarationAST * p = (cPtr_externProcedureDeclarationAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_externProcedureDeclarationAST) ;
@@ -9173,7 +7827,7 @@ mProperty_usefullProcedure () {
 
 cPtr_externProcedureDeclarationAST::cPtr_externProcedureDeclarationAST (const GGS_Bool & in_isPredefined,
                                                                         const GGS_Bool & in_isFilePrivate,
-                                                                        const GGS_lstring & in_mRoutineName,
+                                                                        const GGS_lString & in_mRoutineName,
                                                                         const GGS__5B_formalParameterAST_5D_ & in_mFormalArgumentListAST,
                                                                         const GGS_Bool & in_usefullProcedure,
                                                                         Compiler * inCompiler
@@ -9227,10 +7881,10 @@ GGS_semanticDeclarationWithHeaderForGeneration () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_routinePrototypeDeclarationForGeneration GGS_routinePrototypeDeclarationForGeneration::
-init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21_routineMangledName_21_ (const GGS_string & in_infoMessage,
+init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21_routineMangledName_21_ (const GGS_String & in_infoMessage,
                                                                                               const GGS_Bool & in_generateHeader,
-                                                                                              const GGS_string & in_implementationCppFileName,
-                                                                                              const GGS_string & in_routineMangledName,
+                                                                                              const GGS_String & in_implementationCppFileName,
+                                                                                              const GGS_String & in_routineMangledName,
                                                                                               const GGS__5B_formalParameterForGeneration_5D_ & in_mFormalArgumentList,
                                                                                               Compiler * inCompiler
                                                                                               COMMA_LOCATION_ARGS) {
@@ -9245,10 +7899,10 @@ init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21_routineMan
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_routinePrototypeDeclarationForGeneration::
-routinePrototypeDeclarationForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21_routineMangledName_21_ (const GGS_string & in_infoMessage,
+routinePrototypeDeclarationForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21_routineMangledName_21_ (const GGS_String & in_infoMessage,
                                                                                                                                        const GGS_Bool & in_generateHeader,
-                                                                                                                                       const GGS_string & in_implementationCppFileName,
-                                                                                                                                       const GGS_string & in_routineMangledName,
+                                                                                                                                       const GGS_String & in_implementationCppFileName,
+                                                                                                                                       const GGS_String & in_routineMangledName,
                                                                                                                                        const GGS__5B_formalParameterForGeneration_5D_ & in_mFormalArgumentList,
                                                                                                                                        Compiler * /* inCompiler */) {
   mProperty_infoMessage = in_infoMessage ;
@@ -9266,9 +7920,9 @@ GGS_semanticDeclarationWithHeaderForGeneration (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_routinePrototypeDeclarationForGeneration::readProperty_routineMangledName (void) const {
+GGS_String GGS_routinePrototypeDeclarationForGeneration::readProperty_routineMangledName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_string () ;
+    return GGS_String () ;
   }else{
     cPtr_routinePrototypeDeclarationForGeneration * p = (cPtr_routinePrototypeDeclarationForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_routinePrototypeDeclarationForGeneration) ;
@@ -9300,10 +7954,10 @@ mProperty_mFormalArgumentList () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_routinePrototypeDeclarationForGeneration::cPtr_routinePrototypeDeclarationForGeneration (const GGS_string & in_infoMessage,
+cPtr_routinePrototypeDeclarationForGeneration::cPtr_routinePrototypeDeclarationForGeneration (const GGS_String & in_infoMessage,
                                                                                               const GGS_Bool & in_generateHeader,
-                                                                                              const GGS_string & in_implementationCppFileName,
-                                                                                              const GGS_string & in_routineMangledName,
+                                                                                              const GGS_String & in_implementationCppFileName,
+                                                                                              const GGS_String & in_routineMangledName,
                                                                                               const GGS__5B_formalParameterForGeneration_5D_ & in_mFormalArgumentList,
                                                                                               Compiler * inCompiler
                                                                                               COMMA_LOCATION_ARGS) :
@@ -9355,9 +8009,9 @@ GGS_externFunctionDeclarationAST () {
 
 GGS_functionDeclarationAST GGS_functionDeclarationAST::
 init_21_isPredefined_21__21__21__21_usefullFunc_21_isPrivate_21__21_ (const GGS_Bool & in_isPredefined,
-                                                                      const GGS_lstring & in_mFunctionName,
+                                                                      const GGS_lString & in_mFunctionName,
                                                                       const GGS__5B_formalInputParameterAST_5D_ & in_mFormalArgumentList,
-                                                                      const GGS_lstring & in_mResultTypeName,
+                                                                      const GGS_lString & in_mResultTypeName,
                                                                       const GGS_Bool & in_usefullFunc,
                                                                       const GGS_Bool & in_isPrivate,
                                                                       const GGS__5B_semanticInstructionAST_5D_ & in_mFunctionInstructionList,
@@ -9376,9 +8030,9 @@ init_21_isPredefined_21__21__21__21_usefullFunc_21_isPrivate_21__21_ (const GGS_
 
 void cPtr_functionDeclarationAST::
 functionDeclarationAST_init_21_isPredefined_21__21__21__21_usefullFunc_21_isPrivate_21__21_ (const GGS_Bool & in_isPredefined,
-                                                                                             const GGS_lstring & in_mFunctionName,
+                                                                                             const GGS_lString & in_mFunctionName,
                                                                                              const GGS__5B_formalInputParameterAST_5D_ & in_mFormalArgumentList,
-                                                                                             const GGS_lstring & in_mResultTypeName,
+                                                                                             const GGS_lString & in_mResultTypeName,
                                                                                              const GGS_Bool & in_usefullFunc,
                                                                                              const GGS_Bool & in_isPrivate,
                                                                                              const GGS__5B_semanticInstructionAST_5D_ & in_mFunctionInstructionList,
@@ -9437,9 +8091,9 @@ mProperty_mEndOfFunctionInstructionList () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_functionDeclarationAST::cPtr_functionDeclarationAST (const GGS_Bool & in_isPredefined,
-                                                          const GGS_lstring & in_mFunctionName,
+                                                          const GGS_lString & in_mFunctionName,
                                                           const GGS__5B_formalInputParameterAST_5D_ & in_mFormalArgumentList,
-                                                          const GGS_lstring & in_mResultTypeName,
+                                                          const GGS_lString & in_mResultTypeName,
                                                           const GGS_Bool & in_usefullFunc,
                                                           const GGS_Bool & in_isPrivate,
                                                           const GGS__5B_semanticInstructionAST_5D_ & in_mFunctionInstructionList,
@@ -9496,13 +8150,13 @@ GGS_functionPrototypeDeclarationForGeneration () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_functionImplementationForGeneration GGS_functionImplementationForGeneration::
-init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21_ (const GGS_string & in_infoMessage,
+init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21_ (const GGS_String & in_infoMessage,
                                                                                         const GGS_Bool & in_generateHeader,
-                                                                                        const GGS_string & in_implementationCppFileName,
-                                                                                        const GGS_string & in_mFunctionName,
+                                                                                        const GGS_String & in_implementationCppFileName,
+                                                                                        const GGS_String & in_mFunctionName,
                                                                                         const GGS__5B_formalInputParameterForGeneration_5D_ & in_mFormalArgumentList,
                                                                                         const GGS_unifiedTypeMapEntry & in_mReturnType,
-                                                                                        const GGS_string & in_mResultVariableCppName,
+                                                                                        const GGS_String & in_mResultVariableCppName,
                                                                                         const GGS__5B_semanticInstructionForGeneration_5D_ & in_mFunctionInstructionList,
                                                                                         Compiler * inCompiler
                                                                                         COMMA_LOCATION_ARGS) {
@@ -9517,13 +8171,13 @@ init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__2
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_functionImplementationForGeneration::
-functionImplementationForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21_ (const GGS_string & in_infoMessage,
+functionImplementationForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21_ (const GGS_String & in_infoMessage,
                                                                                                                             const GGS_Bool & in_generateHeader,
-                                                                                                                            const GGS_string & in_implementationCppFileName,
-                                                                                                                            const GGS_string & in_mFunctionName,
+                                                                                                                            const GGS_String & in_implementationCppFileName,
+                                                                                                                            const GGS_String & in_mFunctionName,
                                                                                                                             const GGS__5B_formalInputParameterForGeneration_5D_ & in_mFormalArgumentList,
                                                                                                                             const GGS_unifiedTypeMapEntry & in_mReturnType,
-                                                                                                                            const GGS_string & in_mResultVariableCppName,
+                                                                                                                            const GGS_String & in_mResultVariableCppName,
                                                                                                                             const GGS__5B_semanticInstructionForGeneration_5D_ & in_mFunctionInstructionList,
                                                                                                                             Compiler * /* inCompiler */) {
   mProperty_infoMessage = in_infoMessage ;
@@ -9544,9 +8198,9 @@ GGS_functionPrototypeDeclarationForGeneration (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_functionImplementationForGeneration::readProperty_mResultVariableCppName (void) const {
+GGS_String GGS_functionImplementationForGeneration::readProperty_mResultVariableCppName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_string () ;
+    return GGS_String () ;
   }else{
     cPtr_functionImplementationForGeneration * p = (cPtr_functionImplementationForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_functionImplementationForGeneration) ;
@@ -9578,13 +8232,13 @@ mProperty_mFunctionInstructionList () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_functionImplementationForGeneration::cPtr_functionImplementationForGeneration (const GGS_string & in_infoMessage,
+cPtr_functionImplementationForGeneration::cPtr_functionImplementationForGeneration (const GGS_String & in_infoMessage,
                                                                                     const GGS_Bool & in_generateHeader,
-                                                                                    const GGS_string & in_implementationCppFileName,
-                                                                                    const GGS_string & in_mFunctionName,
+                                                                                    const GGS_String & in_implementationCppFileName,
+                                                                                    const GGS_String & in_mFunctionName,
                                                                                     const GGS__5B_formalInputParameterForGeneration_5D_ & in_mFormalArgumentList,
                                                                                     const GGS_unifiedTypeMapEntry & in_mReturnType,
-                                                                                    const GGS_string & in_mResultVariableCppName,
+                                                                                    const GGS_String & in_mResultVariableCppName,
                                                                                     const GGS__5B_semanticInstructionForGeneration_5D_ & in_mFunctionInstructionList,
                                                                                     Compiler * inCompiler
                                                                                     COMMA_LOCATION_ARGS) :
@@ -9639,7 +8293,7 @@ GGS_semanticDeclarationAST () {
 
 GGS_initializerAST GGS_initializerAST::
 init_21_isPredefined_21__21__21__21_ (const GGS_Bool & in_isPredefined,
-                                      const GGS_lstring & in_mTypeName,
+                                      const GGS_lString & in_mTypeName,
                                       const GGS__5B_formalInputParameterAST_5D_ & in_mFormalParameterList,
                                       const GGS__5B_semanticInstructionAST_5D_ & in_mInstructionList,
                                       const GGS_Location & in_mEndOfInitializerLocation,
@@ -9657,7 +8311,7 @@ init_21_isPredefined_21__21__21__21_ (const GGS_Bool & in_isPredefined,
 
 void cPtr_initializerAST::
 initializerAST_init_21_isPredefined_21__21__21__21_ (const GGS_Bool & in_isPredefined,
-                                                     const GGS_lstring & in_mTypeName,
+                                                     const GGS_lString & in_mTypeName,
                                                      const GGS__5B_formalInputParameterAST_5D_ & in_mFormalParameterList,
                                                      const GGS__5B_semanticInstructionAST_5D_ & in_mInstructionList,
                                                      const GGS_Location & in_mEndOfInitializerLocation,
@@ -9677,9 +8331,9 @@ GGS_semanticDeclarationAST (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_initializerAST::readProperty_mTypeName (void) const {
+GGS_lString GGS_initializerAST::readProperty_mTypeName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_lString () ;
   }else{
     cPtr_initializerAST * p = (cPtr_initializerAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_initializerAST) ;
@@ -9738,7 +8392,7 @@ mProperty_mEndOfInitializerLocation () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_initializerAST::cPtr_initializerAST (const GGS_Bool & in_isPredefined,
-                                          const GGS_lstring & in_mTypeName,
+                                          const GGS_lString & in_mTypeName,
                                           const GGS__5B_formalInputParameterAST_5D_ & in_mFormalParameterList,
                                           const GGS__5B_semanticInstructionAST_5D_ & in_mInstructionList,
                                           const GGS_Location & in_mEndOfInitializerLocation,
@@ -9793,11 +8447,11 @@ GGS_semanticDeclarationWithHeaderForGeneration () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_extensionInitializerForGeneration GGS_extensionInitializerForGeneration::
-init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21_ (const GGS_string & in_infoMessage,
+init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21_ (const GGS_String & in_infoMessage,
                                                                                         const GGS_Bool & in_generateHeader,
-                                                                                        const GGS_string & in_implementationCppFileName,
+                                                                                        const GGS_String & in_implementationCppFileName,
                                                                                         const GGS_unifiedTypeMapEntry & in_mReceiverType,
-                                                                                        const GGS_string & in_initializerName,
+                                                                                        const GGS_String & in_initializerName,
                                                                                         const GGS__5B_formalInputParameterForGeneration_5D_ & in_formalParameterList,
                                                                                         const GGS__5B_typedProperty_5D_ & in_mTypedAttributeList,
                                                                                         const GGS__5B_semanticInstructionForGeneration_5D_ & in_semanticInstructionListForGeneration,
@@ -9814,11 +8468,11 @@ init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__2
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_extensionInitializerForGeneration::
-extensionInitializerForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21_ (const GGS_string & in_infoMessage,
+extensionInitializerForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21_ (const GGS_String & in_infoMessage,
                                                                                                                           const GGS_Bool & in_generateHeader,
-                                                                                                                          const GGS_string & in_implementationCppFileName,
+                                                                                                                          const GGS_String & in_implementationCppFileName,
                                                                                                                           const GGS_unifiedTypeMapEntry & in_mReceiverType,
-                                                                                                                          const GGS_string & in_initializerName,
+                                                                                                                          const GGS_String & in_initializerName,
                                                                                                                           const GGS__5B_formalInputParameterForGeneration_5D_ & in_formalParameterList,
                                                                                                                           const GGS__5B_typedProperty_5D_ & in_mTypedAttributeList,
                                                                                                                           const GGS__5B_semanticInstructionForGeneration_5D_ & in_semanticInstructionListForGeneration,
@@ -9853,9 +8507,9 @@ GGS_unifiedTypeMapEntry GGS_extensionInitializerForGeneration::readProperty_mRec
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_extensionInitializerForGeneration::readProperty_initializerName (void) const {
+GGS_String GGS_extensionInitializerForGeneration::readProperty_initializerName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_string () ;
+    return GGS_String () ;
   }else{
     cPtr_extensionInitializerForGeneration * p = (cPtr_extensionInitializerForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_extensionInitializerForGeneration) ;
@@ -9914,11 +8568,11 @@ mProperty_semanticInstructionListForGeneration () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_extensionInitializerForGeneration::cPtr_extensionInitializerForGeneration (const GGS_string & in_infoMessage,
+cPtr_extensionInitializerForGeneration::cPtr_extensionInitializerForGeneration (const GGS_String & in_infoMessage,
                                                                                 const GGS_Bool & in_generateHeader,
-                                                                                const GGS_string & in_implementationCppFileName,
+                                                                                const GGS_String & in_implementationCppFileName,
                                                                                 const GGS_unifiedTypeMapEntry & in_mReceiverType,
-                                                                                const GGS_string & in_initializerName,
+                                                                                const GGS_String & in_initializerName,
                                                                                 const GGS__5B_formalInputParameterForGeneration_5D_ & in_formalParameterList,
                                                                                 const GGS__5B_typedProperty_5D_ & in_mTypedAttributeList,
                                                                                 const GGS__5B_semanticInstructionForGeneration_5D_ & in_semanticInstructionListForGeneration,
@@ -9978,10 +8632,10 @@ GGS_semanticDeclarationAST () {
 
 GGS_extensionGetterAST GGS_extensionGetterAST::
 init_21_isPredefined_21__21__21__21__21__21_ (const GGS_Bool & in_isPredefined,
-                                              const GGS_lstring & in_mTypeName,
-                                              const GGS_lstring & in_mExtensionGetterName,
+                                              const GGS_lString & in_mTypeName,
+                                              const GGS_lString & in_mExtensionGetterName,
                                               const GGS__5B_formalInputParameterAST_5D_ & in_mExtensionGetterFormalInputParameterList,
-                                              const GGS_lstring & in_mExtensionGetterReturnedTypeName,
+                                              const GGS_lString & in_mExtensionGetterReturnedTypeName,
                                               const GGS__5B_semanticInstructionAST_5D_ & in_mExtensionGetterInstructionList,
                                               const GGS_Location & in_mEndOfReaderLocation,
                                               Compiler * inCompiler
@@ -9998,10 +8652,10 @@ init_21_isPredefined_21__21__21__21__21__21_ (const GGS_Bool & in_isPredefined,
 
 void cPtr_extensionGetterAST::
 extensionGetterAST_init_21_isPredefined_21__21__21__21__21__21_ (const GGS_Bool & in_isPredefined,
-                                                                 const GGS_lstring & in_mTypeName,
-                                                                 const GGS_lstring & in_mExtensionGetterName,
+                                                                 const GGS_lString & in_mTypeName,
+                                                                 const GGS_lString & in_mExtensionGetterName,
                                                                  const GGS__5B_formalInputParameterAST_5D_ & in_mExtensionGetterFormalInputParameterList,
-                                                                 const GGS_lstring & in_mExtensionGetterReturnedTypeName,
+                                                                 const GGS_lString & in_mExtensionGetterReturnedTypeName,
                                                                  const GGS__5B_semanticInstructionAST_5D_ & in_mExtensionGetterInstructionList,
                                                                  const GGS_Location & in_mEndOfReaderLocation,
                                                                  Compiler * /* inCompiler */) {
@@ -10022,9 +8676,9 @@ GGS_semanticDeclarationAST (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_extensionGetterAST::readProperty_mTypeName (void) const {
+GGS_lString GGS_extensionGetterAST::readProperty_mTypeName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_lString () ;
   }else{
     cPtr_extensionGetterAST * p = (cPtr_extensionGetterAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_extensionGetterAST) ;
@@ -10034,9 +8688,9 @@ GGS_lstring GGS_extensionGetterAST::readProperty_mTypeName (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_extensionGetterAST::readProperty_mExtensionGetterName (void) const {
+GGS_lString GGS_extensionGetterAST::readProperty_mExtensionGetterName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_lString () ;
   }else{
     cPtr_extensionGetterAST * p = (cPtr_extensionGetterAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_extensionGetterAST) ;
@@ -10058,9 +8712,9 @@ GGS__5B_formalInputParameterAST_5D_ GGS_extensionGetterAST::readProperty_mExtens
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_extensionGetterAST::readProperty_mExtensionGetterReturnedTypeName (void) const {
+GGS_lString GGS_extensionGetterAST::readProperty_mExtensionGetterReturnedTypeName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_lString () ;
   }else{
     cPtr_extensionGetterAST * p = (cPtr_extensionGetterAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_extensionGetterAST) ;
@@ -10109,10 +8763,10 @@ mProperty_mEndOfReaderLocation () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_extensionGetterAST::cPtr_extensionGetterAST (const GGS_Bool & in_isPredefined,
-                                                  const GGS_lstring & in_mTypeName,
-                                                  const GGS_lstring & in_mExtensionGetterName,
+                                                  const GGS_lString & in_mTypeName,
+                                                  const GGS_lString & in_mExtensionGetterName,
                                                   const GGS__5B_formalInputParameterAST_5D_ & in_mExtensionGetterFormalInputParameterList,
-                                                  const GGS_lstring & in_mExtensionGetterReturnedTypeName,
+                                                  const GGS_lString & in_mExtensionGetterReturnedTypeName,
                                                   const GGS__5B_semanticInstructionAST_5D_ & in_mExtensionGetterInstructionList,
                                                   const GGS_Location & in_mEndOfReaderLocation,
                                                   Compiler * inCompiler
@@ -10170,14 +8824,14 @@ GGS_semanticDeclarationWithHeaderForGeneration () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_extensionGetterForGeneration GGS_extensionGetterForGeneration::
-init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21__21__21_ (const GGS_string & in_infoMessage,
+init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21__21__21_ (const GGS_String & in_infoMessage,
                                                                                                     const GGS_Bool & in_generateHeader,
-                                                                                                    const GGS_string & in_implementationCppFileName,
+                                                                                                    const GGS_String & in_implementationCppFileName,
                                                                                                     const GGS_unifiedTypeMapEntry & in_mReceiverType,
-                                                                                                    const GGS_string & in_mExtensionGetterName,
+                                                                                                    const GGS_String & in_mExtensionGetterName,
                                                                                                     const GGS_Bool & in_mImplementedAsFunction,
                                                                                                     const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                                                                    const GGS_string & in_mResultVarCppName,
+                                                                                                    const GGS_String & in_mResultVarCppName,
                                                                                                     const GGS__5B_formalInputParameterForGeneration_5D_ & in_mExtensionGetterFormalParameterList,
                                                                                                     const GGS__5B_typedProperty_5D_ & in_mTypedAttributeList,
                                                                                                     const GGS__5B_semanticInstructionForGeneration_5D_ & in_mSemanticInstructionListForGeneration,
@@ -10194,14 +8848,14 @@ init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__2
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_extensionGetterForGeneration::
-extensionGetterForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21__21__21_ (const GGS_string & in_infoMessage,
+extensionGetterForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21__21__21_ (const GGS_String & in_infoMessage,
                                                                                                                                  const GGS_Bool & in_generateHeader,
-                                                                                                                                 const GGS_string & in_implementationCppFileName,
+                                                                                                                                 const GGS_String & in_implementationCppFileName,
                                                                                                                                  const GGS_unifiedTypeMapEntry & in_mReceiverType,
-                                                                                                                                 const GGS_string & in_mExtensionGetterName,
+                                                                                                                                 const GGS_String & in_mExtensionGetterName,
                                                                                                                                  const GGS_Bool & in_mImplementedAsFunction,
                                                                                                                                  const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                                                                                                 const GGS_string & in_mResultVarCppName,
+                                                                                                                                 const GGS_String & in_mResultVarCppName,
                                                                                                                                  const GGS__5B_formalInputParameterForGeneration_5D_ & in_mExtensionGetterFormalParameterList,
                                                                                                                                  const GGS__5B_typedProperty_5D_ & in_mTypedAttributeList,
                                                                                                                                  const GGS__5B_semanticInstructionForGeneration_5D_ & in_mSemanticInstructionListForGeneration,
@@ -10239,9 +8893,9 @@ GGS_unifiedTypeMapEntry GGS_extensionGetterForGeneration::readProperty_mReceiver
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_extensionGetterForGeneration::readProperty_mExtensionGetterName (void) const {
+GGS_String GGS_extensionGetterForGeneration::readProperty_mExtensionGetterName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_string () ;
+    return GGS_String () ;
   }else{
     cPtr_extensionGetterForGeneration * p = (cPtr_extensionGetterForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_extensionGetterForGeneration) ;
@@ -10275,9 +8929,9 @@ GGS_unifiedTypeMapEntry GGS_extensionGetterForGeneration::readProperty_mResultTy
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_extensionGetterForGeneration::readProperty_mResultVarCppName (void) const {
+GGS_String GGS_extensionGetterForGeneration::readProperty_mResultVarCppName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_string () ;
+    return GGS_String () ;
   }else{
     cPtr_extensionGetterForGeneration * p = (cPtr_extensionGetterForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_extensionGetterForGeneration) ;
@@ -10339,14 +8993,14 @@ mProperty_mSemanticInstructionListForGeneration () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_extensionGetterForGeneration::cPtr_extensionGetterForGeneration (const GGS_string & in_infoMessage,
+cPtr_extensionGetterForGeneration::cPtr_extensionGetterForGeneration (const GGS_String & in_infoMessage,
                                                                       const GGS_Bool & in_generateHeader,
-                                                                      const GGS_string & in_implementationCppFileName,
+                                                                      const GGS_String & in_implementationCppFileName,
                                                                       const GGS_unifiedTypeMapEntry & in_mReceiverType,
-                                                                      const GGS_string & in_mExtensionGetterName,
+                                                                      const GGS_String & in_mExtensionGetterName,
                                                                       const GGS_Bool & in_mImplementedAsFunction,
                                                                       const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                                      const GGS_string & in_mResultVarCppName,
+                                                                      const GGS_String & in_mResultVarCppName,
                                                                       const GGS__5B_formalInputParameterForGeneration_5D_ & in_mExtensionGetterFormalParameterList,
                                                                       const GGS__5B_typedProperty_5D_ & in_mTypedAttributeList,
                                                                       const GGS__5B_semanticInstructionForGeneration_5D_ & in_mSemanticInstructionListForGeneration,
@@ -10412,8 +9066,8 @@ GGS_semanticDeclarationAST () {
 
 GGS_overridingExtensionMethodAST GGS_overridingExtensionMethodAST::
 init_21_isPredefined_21__21__21__21__21_ (const GGS_Bool & in_isPredefined,
-                                          const GGS_lstring & in_mTypeName,
-                                          const GGS_lstring & in_mOverridingExtensionMethodName,
+                                          const GGS_lString & in_mTypeName,
+                                          const GGS_lString & in_mOverridingExtensionMethodName,
                                           const GGS__5B_formalParameterAST_5D_ & in_mOverridingExtensionMethodFormalParameterList,
                                           const GGS__5B_semanticInstructionAST_5D_ & in_mOverridingExtensionMethodInstructionList,
                                           const GGS_Location & in_mEndOfMethodLocation,
@@ -10431,8 +9085,8 @@ init_21_isPredefined_21__21__21__21__21_ (const GGS_Bool & in_isPredefined,
 
 void cPtr_overridingExtensionMethodAST::
 overridingExtensionMethodAST_init_21_isPredefined_21__21__21__21__21_ (const GGS_Bool & in_isPredefined,
-                                                                       const GGS_lstring & in_mTypeName,
-                                                                       const GGS_lstring & in_mOverridingExtensionMethodName,
+                                                                       const GGS_lString & in_mTypeName,
+                                                                       const GGS_lString & in_mOverridingExtensionMethodName,
                                                                        const GGS__5B_formalParameterAST_5D_ & in_mOverridingExtensionMethodFormalParameterList,
                                                                        const GGS__5B_semanticInstructionAST_5D_ & in_mOverridingExtensionMethodInstructionList,
                                                                        const GGS_Location & in_mEndOfMethodLocation,
@@ -10453,9 +9107,9 @@ GGS_semanticDeclarationAST (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_overridingExtensionMethodAST::readProperty_mTypeName (void) const {
+GGS_lString GGS_overridingExtensionMethodAST::readProperty_mTypeName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_lString () ;
   }else{
     cPtr_overridingExtensionMethodAST * p = (cPtr_overridingExtensionMethodAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_overridingExtensionMethodAST) ;
@@ -10465,9 +9119,9 @@ GGS_lstring GGS_overridingExtensionMethodAST::readProperty_mTypeName (void) cons
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_overridingExtensionMethodAST::readProperty_mOverridingExtensionMethodName (void) const {
+GGS_lString GGS_overridingExtensionMethodAST::readProperty_mOverridingExtensionMethodName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_lString () ;
   }else{
     cPtr_overridingExtensionMethodAST * p = (cPtr_overridingExtensionMethodAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_overridingExtensionMethodAST) ;
@@ -10527,8 +9181,8 @@ mProperty_mEndOfMethodLocation () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_overridingExtensionMethodAST::cPtr_overridingExtensionMethodAST (const GGS_Bool & in_isPredefined,
-                                                                      const GGS_lstring & in_mTypeName,
-                                                                      const GGS_lstring & in_mOverridingExtensionMethodName,
+                                                                      const GGS_lString & in_mTypeName,
+                                                                      const GGS_lString & in_mOverridingExtensionMethodName,
                                                                       const GGS__5B_formalParameterAST_5D_ & in_mOverridingExtensionMethodFormalParameterList,
                                                                       const GGS__5B_semanticInstructionAST_5D_ & in_mOverridingExtensionMethodInstructionList,
                                                                       const GGS_Location & in_mEndOfMethodLocation,
@@ -10585,12 +9239,12 @@ GGS_semanticDeclarationWithHeaderForGeneration () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_overridingExtensionMethodForGeneration GGS_overridingExtensionMethodForGeneration::
-init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21_ (const GGS_string & in_infoMessage,
+init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21_ (const GGS_String & in_infoMessage,
                                                                                             const GGS_Bool & in_generateHeader,
-                                                                                            const GGS_string & in_implementationCppFileName,
+                                                                                            const GGS_String & in_implementationCppFileName,
                                                                                             const GGS_unifiedTypeMapEntry & in_mReceiverType,
-                                                                                            const GGS_string & in_mBaseTypeName,
-                                                                                            const GGS_string & in_mExtensionMethodName,
+                                                                                            const GGS_String & in_mBaseTypeName,
+                                                                                            const GGS_String & in_mExtensionMethodName,
                                                                                             const GGS__5B_formalParameterForGeneration_5D_ & in_mExtensionMethodFormalParameterList,
                                                                                             const GGS__5B_typedProperty_5D_ & in_mTypedAttributeList,
                                                                                             const GGS__5B_semanticInstructionForGeneration_5D_ & in_mSemanticInstructionListForGeneration,
@@ -10607,12 +9261,12 @@ init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__2
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_overridingExtensionMethodForGeneration::
-overridingExtensionMethodForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21_ (const GGS_string & in_infoMessage,
+overridingExtensionMethodForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21_ (const GGS_String & in_infoMessage,
                                                                                                                                    const GGS_Bool & in_generateHeader,
-                                                                                                                                   const GGS_string & in_implementationCppFileName,
+                                                                                                                                   const GGS_String & in_implementationCppFileName,
                                                                                                                                    const GGS_unifiedTypeMapEntry & in_mReceiverType,
-                                                                                                                                   const GGS_string & in_mBaseTypeName,
-                                                                                                                                   const GGS_string & in_mExtensionMethodName,
+                                                                                                                                   const GGS_String & in_mBaseTypeName,
+                                                                                                                                   const GGS_String & in_mExtensionMethodName,
                                                                                                                                    const GGS__5B_formalParameterForGeneration_5D_ & in_mExtensionMethodFormalParameterList,
                                                                                                                                    const GGS__5B_typedProperty_5D_ & in_mTypedAttributeList,
                                                                                                                                    const GGS__5B_semanticInstructionForGeneration_5D_ & in_mSemanticInstructionListForGeneration,
@@ -10648,9 +9302,9 @@ GGS_unifiedTypeMapEntry GGS_overridingExtensionMethodForGeneration::readProperty
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_overridingExtensionMethodForGeneration::readProperty_mBaseTypeName (void) const {
+GGS_String GGS_overridingExtensionMethodForGeneration::readProperty_mBaseTypeName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_string () ;
+    return GGS_String () ;
   }else{
     cPtr_overridingExtensionMethodForGeneration * p = (cPtr_overridingExtensionMethodForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_overridingExtensionMethodForGeneration) ;
@@ -10660,9 +9314,9 @@ GGS_string GGS_overridingExtensionMethodForGeneration::readProperty_mBaseTypeNam
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_overridingExtensionMethodForGeneration::readProperty_mExtensionMethodName (void) const {
+GGS_String GGS_overridingExtensionMethodForGeneration::readProperty_mExtensionMethodName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_string () ;
+    return GGS_String () ;
   }else{
     cPtr_overridingExtensionMethodForGeneration * p = (cPtr_overridingExtensionMethodForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_overridingExtensionMethodForGeneration) ;
@@ -10722,12 +9376,12 @@ mProperty_mSemanticInstructionListForGeneration () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_overridingExtensionMethodForGeneration::cPtr_overridingExtensionMethodForGeneration (const GGS_string & in_infoMessage,
+cPtr_overridingExtensionMethodForGeneration::cPtr_overridingExtensionMethodForGeneration (const GGS_String & in_infoMessage,
                                                                                           const GGS_Bool & in_generateHeader,
-                                                                                          const GGS_string & in_implementationCppFileName,
+                                                                                          const GGS_String & in_implementationCppFileName,
                                                                                           const GGS_unifiedTypeMapEntry & in_mReceiverType,
-                                                                                          const GGS_string & in_mBaseTypeName,
-                                                                                          const GGS_string & in_mExtensionMethodName,
+                                                                                          const GGS_String & in_mBaseTypeName,
+                                                                                          const GGS_String & in_mExtensionMethodName,
                                                                                           const GGS__5B_formalParameterForGeneration_5D_ & in_mExtensionMethodFormalParameterList,
                                                                                           const GGS__5B_typedProperty_5D_ & in_mTypedAttributeList,
                                                                                           const GGS__5B_semanticInstructionForGeneration_5D_ & in_mSemanticInstructionListForGeneration,
@@ -10789,10 +9443,10 @@ GGS_semanticDeclarationAST () {
 
 GGS_abstractExtensionGetterAST GGS_abstractExtensionGetterAST::
 init_21_isPredefined_21__21__21__21_ (const GGS_Bool & in_isPredefined,
-                                      const GGS_lstring & in_mTypeName,
-                                      const GGS_lstring & in_mAbstractExtensionGetterName,
+                                      const GGS_lString & in_mTypeName,
+                                      const GGS_lString & in_mAbstractExtensionGetterName,
                                       const GGS__5B_formalInputParameterAST_5D_ & in_mAbstractExtensionGetterFormalInputParameterList,
-                                      const GGS_lstring & in_mAbstractExtensionGetterReturnedTypeName,
+                                      const GGS_lString & in_mAbstractExtensionGetterReturnedTypeName,
                                       Compiler * inCompiler
                                       COMMA_LOCATION_ARGS) {
   cPtr_abstractExtensionGetterAST * object = nullptr ;
@@ -10807,10 +9461,10 @@ init_21_isPredefined_21__21__21__21_ (const GGS_Bool & in_isPredefined,
 
 void cPtr_abstractExtensionGetterAST::
 abstractExtensionGetterAST_init_21_isPredefined_21__21__21__21_ (const GGS_Bool & in_isPredefined,
-                                                                 const GGS_lstring & in_mTypeName,
-                                                                 const GGS_lstring & in_mAbstractExtensionGetterName,
+                                                                 const GGS_lString & in_mTypeName,
+                                                                 const GGS_lString & in_mAbstractExtensionGetterName,
                                                                  const GGS__5B_formalInputParameterAST_5D_ & in_mAbstractExtensionGetterFormalInputParameterList,
-                                                                 const GGS_lstring & in_mAbstractExtensionGetterReturnedTypeName,
+                                                                 const GGS_lString & in_mAbstractExtensionGetterReturnedTypeName,
                                                                  Compiler * /* inCompiler */) {
   mProperty_isPredefined = in_isPredefined ;
   mProperty_mTypeName = in_mTypeName ;
@@ -10827,9 +9481,9 @@ GGS_semanticDeclarationAST (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_abstractExtensionGetterAST::readProperty_mTypeName (void) const {
+GGS_lString GGS_abstractExtensionGetterAST::readProperty_mTypeName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_lString () ;
   }else{
     cPtr_abstractExtensionGetterAST * p = (cPtr_abstractExtensionGetterAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_abstractExtensionGetterAST) ;
@@ -10839,9 +9493,9 @@ GGS_lstring GGS_abstractExtensionGetterAST::readProperty_mTypeName (void) const 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_abstractExtensionGetterAST::readProperty_mAbstractExtensionGetterName (void) const {
+GGS_lString GGS_abstractExtensionGetterAST::readProperty_mAbstractExtensionGetterName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_lString () ;
   }else{
     cPtr_abstractExtensionGetterAST * p = (cPtr_abstractExtensionGetterAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_abstractExtensionGetterAST) ;
@@ -10863,9 +9517,9 @@ GGS__5B_formalInputParameterAST_5D_ GGS_abstractExtensionGetterAST::readProperty
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_abstractExtensionGetterAST::readProperty_mAbstractExtensionGetterReturnedTypeName (void) const {
+GGS_lString GGS_abstractExtensionGetterAST::readProperty_mAbstractExtensionGetterReturnedTypeName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_lString () ;
   }else{
     cPtr_abstractExtensionGetterAST * p = (cPtr_abstractExtensionGetterAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_abstractExtensionGetterAST) ;
@@ -10888,10 +9542,10 @@ mProperty_mAbstractExtensionGetterReturnedTypeName () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_abstractExtensionGetterAST::cPtr_abstractExtensionGetterAST (const GGS_Bool & in_isPredefined,
-                                                                  const GGS_lstring & in_mTypeName,
-                                                                  const GGS_lstring & in_mAbstractExtensionGetterName,
+                                                                  const GGS_lString & in_mTypeName,
+                                                                  const GGS_lString & in_mAbstractExtensionGetterName,
                                                                   const GGS__5B_formalInputParameterAST_5D_ & in_mAbstractExtensionGetterFormalInputParameterList,
-                                                                  const GGS_lstring & in_mAbstractExtensionGetterReturnedTypeName,
+                                                                  const GGS_lString & in_mAbstractExtensionGetterReturnedTypeName,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) :
 cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE),
@@ -10943,11 +9597,11 @@ GGS_semanticDeclarationWithHeaderForGeneration () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_abstractExtensionGetterForGeneration GGS_abstractExtensionGetterForGeneration::
-init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21_ (const GGS_string & in_infoMessage,
+init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21_ (const GGS_String & in_infoMessage,
                                                                                     const GGS_Bool & in_generateHeader,
-                                                                                    const GGS_string & in_implementationCppFileName,
+                                                                                    const GGS_String & in_implementationCppFileName,
                                                                                     const GGS_unifiedTypeMapEntry & in_mReceiverType,
-                                                                                    const GGS_string & in_mAbstractExtensionGetterName,
+                                                                                    const GGS_String & in_mAbstractExtensionGetterName,
                                                                                     const GGS_unifiedTypeMapEntry & in_mResultType,
                                                                                     const GGS__5B_formalInputParameterForGeneration_5D_ & in_mAbstractExtensionGetterFormalParameterList,
                                                                                     Compiler * inCompiler
@@ -10963,11 +9617,11 @@ init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__2
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_abstractExtensionGetterForGeneration::
-abstractExtensionGetterForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21_ (const GGS_string & in_infoMessage,
+abstractExtensionGetterForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21_ (const GGS_String & in_infoMessage,
                                                                                                                          const GGS_Bool & in_generateHeader,
-                                                                                                                         const GGS_string & in_implementationCppFileName,
+                                                                                                                         const GGS_String & in_implementationCppFileName,
                                                                                                                          const GGS_unifiedTypeMapEntry & in_mReceiverType,
-                                                                                                                         const GGS_string & in_mAbstractExtensionGetterName,
+                                                                                                                         const GGS_String & in_mAbstractExtensionGetterName,
                                                                                                                          const GGS_unifiedTypeMapEntry & in_mResultType,
                                                                                                                          const GGS__5B_formalInputParameterForGeneration_5D_ & in_mAbstractExtensionGetterFormalParameterList,
                                                                                                                          Compiler * /* inCompiler */) {
@@ -11000,9 +9654,9 @@ GGS_unifiedTypeMapEntry GGS_abstractExtensionGetterForGeneration::readProperty_m
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_abstractExtensionGetterForGeneration::readProperty_mAbstractExtensionGetterName (void) const {
+GGS_String GGS_abstractExtensionGetterForGeneration::readProperty_mAbstractExtensionGetterName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_string () ;
+    return GGS_String () ;
   }else{
     cPtr_abstractExtensionGetterForGeneration * p = (cPtr_abstractExtensionGetterForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_abstractExtensionGetterForGeneration) ;
@@ -11048,11 +9702,11 @@ mProperty_mAbstractExtensionGetterFormalParameterList () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_abstractExtensionGetterForGeneration::cPtr_abstractExtensionGetterForGeneration (const GGS_string & in_infoMessage,
+cPtr_abstractExtensionGetterForGeneration::cPtr_abstractExtensionGetterForGeneration (const GGS_String & in_infoMessage,
                                                                                       const GGS_Bool & in_generateHeader,
-                                                                                      const GGS_string & in_implementationCppFileName,
+                                                                                      const GGS_String & in_implementationCppFileName,
                                                                                       const GGS_unifiedTypeMapEntry & in_mReceiverType,
-                                                                                      const GGS_string & in_mAbstractExtensionGetterName,
+                                                                                      const GGS_String & in_mAbstractExtensionGetterName,
                                                                                       const GGS_unifiedTypeMapEntry & in_mResultType,
                                                                                       const GGS__5B_formalInputParameterForGeneration_5D_ & in_mAbstractExtensionGetterFormalParameterList,
                                                                                       Compiler * inCompiler
@@ -11109,10 +9763,10 @@ GGS_semanticDeclarationAST () {
 
 GGS_overridingAbstractExtensionGetterAST GGS_overridingAbstractExtensionGetterAST::
 init_21_isPredefined_21__21__21__21_ (const GGS_Bool & in_isPredefined,
-                                      const GGS_lstring & in_mTypeName,
-                                      const GGS_lstring & in_mAbstractExtensionGetterName,
+                                      const GGS_lString & in_mTypeName,
+                                      const GGS_lString & in_mAbstractExtensionGetterName,
                                       const GGS__5B_formalInputParameterAST_5D_ & in_mAbstractExtensionGetterFormalInputParameterList,
-                                      const GGS_lstring & in_mAbstractExtensionGetterReturnedTypeName,
+                                      const GGS_lString & in_mAbstractExtensionGetterReturnedTypeName,
                                       Compiler * inCompiler
                                       COMMA_LOCATION_ARGS) {
   cPtr_overridingAbstractExtensionGetterAST * object = nullptr ;
@@ -11127,10 +9781,10 @@ init_21_isPredefined_21__21__21__21_ (const GGS_Bool & in_isPredefined,
 
 void cPtr_overridingAbstractExtensionGetterAST::
 overridingAbstractExtensionGetterAST_init_21_isPredefined_21__21__21__21_ (const GGS_Bool & in_isPredefined,
-                                                                           const GGS_lstring & in_mTypeName,
-                                                                           const GGS_lstring & in_mAbstractExtensionGetterName,
+                                                                           const GGS_lString & in_mTypeName,
+                                                                           const GGS_lString & in_mAbstractExtensionGetterName,
                                                                            const GGS__5B_formalInputParameterAST_5D_ & in_mAbstractExtensionGetterFormalInputParameterList,
-                                                                           const GGS_lstring & in_mAbstractExtensionGetterReturnedTypeName,
+                                                                           const GGS_lString & in_mAbstractExtensionGetterReturnedTypeName,
                                                                            Compiler * /* inCompiler */) {
   mProperty_isPredefined = in_isPredefined ;
   mProperty_mTypeName = in_mTypeName ;
@@ -11147,9 +9801,9 @@ GGS_semanticDeclarationAST (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_overridingAbstractExtensionGetterAST::readProperty_mTypeName (void) const {
+GGS_lString GGS_overridingAbstractExtensionGetterAST::readProperty_mTypeName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_lString () ;
   }else{
     cPtr_overridingAbstractExtensionGetterAST * p = (cPtr_overridingAbstractExtensionGetterAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_overridingAbstractExtensionGetterAST) ;
@@ -11159,9 +9813,9 @@ GGS_lstring GGS_overridingAbstractExtensionGetterAST::readProperty_mTypeName (vo
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_overridingAbstractExtensionGetterAST::readProperty_mAbstractExtensionGetterName (void) const {
+GGS_lString GGS_overridingAbstractExtensionGetterAST::readProperty_mAbstractExtensionGetterName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_lString () ;
   }else{
     cPtr_overridingAbstractExtensionGetterAST * p = (cPtr_overridingAbstractExtensionGetterAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_overridingAbstractExtensionGetterAST) ;
@@ -11183,9 +9837,9 @@ GGS__5B_formalInputParameterAST_5D_ GGS_overridingAbstractExtensionGetterAST::re
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_overridingAbstractExtensionGetterAST::readProperty_mAbstractExtensionGetterReturnedTypeName (void) const {
+GGS_lString GGS_overridingAbstractExtensionGetterAST::readProperty_mAbstractExtensionGetterReturnedTypeName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_lString () ;
   }else{
     cPtr_overridingAbstractExtensionGetterAST * p = (cPtr_overridingAbstractExtensionGetterAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_overridingAbstractExtensionGetterAST) ;
@@ -11208,10 +9862,10 @@ mProperty_mAbstractExtensionGetterReturnedTypeName () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_overridingAbstractExtensionGetterAST::cPtr_overridingAbstractExtensionGetterAST (const GGS_Bool & in_isPredefined,
-                                                                                      const GGS_lstring & in_mTypeName,
-                                                                                      const GGS_lstring & in_mAbstractExtensionGetterName,
+                                                                                      const GGS_lString & in_mTypeName,
+                                                                                      const GGS_lString & in_mAbstractExtensionGetterName,
                                                                                       const GGS__5B_formalInputParameterAST_5D_ & in_mAbstractExtensionGetterFormalInputParameterList,
-                                                                                      const GGS_lstring & in_mAbstractExtensionGetterReturnedTypeName,
+                                                                                      const GGS_lString & in_mAbstractExtensionGetterReturnedTypeName,
                                                                                       Compiler * inCompiler
                                                                                       COMMA_LOCATION_ARGS) :
 cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE),
@@ -11265,7 +9919,7 @@ GGS_externProcedureDeclarationAST () {
 GGS_procDeclarationAST GGS_procDeclarationAST::
 init_21_isPredefined_21_isFilePrivate_21__21__21_usefullProcedure_21__21_ (const GGS_Bool & in_isPredefined,
                                                                            const GGS_Bool & in_isFilePrivate,
-                                                                           const GGS_lstring & in_mRoutineName,
+                                                                           const GGS_lString & in_mRoutineName,
                                                                            const GGS__5B_formalParameterAST_5D_ & in_mFormalArgumentListAST,
                                                                            const GGS_Bool & in_usefullProcedure,
                                                                            const GGS__5B_semanticInstructionAST_5D_ & in_mRoutineInstructionList,
@@ -11285,7 +9939,7 @@ init_21_isPredefined_21_isFilePrivate_21__21__21_usefullProcedure_21__21_ (const
 void cPtr_procDeclarationAST::
 procDeclarationAST_init_21_isPredefined_21_isFilePrivate_21__21__21_usefullProcedure_21__21_ (const GGS_Bool & in_isPredefined,
                                                                                               const GGS_Bool & in_isFilePrivate,
-                                                                                              const GGS_lstring & in_mRoutineName,
+                                                                                              const GGS_lString & in_mRoutineName,
                                                                                               const GGS__5B_formalParameterAST_5D_ & in_mFormalArgumentListAST,
                                                                                               const GGS_Bool & in_usefullProcedure,
                                                                                               const GGS__5B_semanticInstructionAST_5D_ & in_mRoutineInstructionList,
@@ -11344,7 +9998,7 @@ mProperty_mEndOfRoutineInstructionList () {
 
 cPtr_procDeclarationAST::cPtr_procDeclarationAST (const GGS_Bool & in_isPredefined,
                                                   const GGS_Bool & in_isFilePrivate,
-                                                  const GGS_lstring & in_mRoutineName,
+                                                  const GGS_lString & in_mRoutineName,
                                                   const GGS__5B_formalParameterAST_5D_ & in_mFormalArgumentListAST,
                                                   const GGS_Bool & in_usefullProcedure,
                                                   const GGS__5B_semanticInstructionAST_5D_ & in_mRoutineInstructionList,
@@ -11400,10 +10054,10 @@ GGS_routinePrototypeDeclarationForGeneration () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_routineImplementationForGeneration GGS_routineImplementationForGeneration::
-init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21_routineMangledName_21__21__21_ (const GGS_string & in_infoMessage,
+init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21_routineMangledName_21__21__21_ (const GGS_String & in_infoMessage,
                                                                                                       const GGS_Bool & in_generateHeader,
-                                                                                                      const GGS_string & in_implementationCppFileName,
-                                                                                                      const GGS_string & in_routineMangledName,
+                                                                                                      const GGS_String & in_implementationCppFileName,
+                                                                                                      const GGS_String & in_routineMangledName,
                                                                                                       const GGS__5B_formalParameterForGeneration_5D_ & in_mFormalArgumentList,
                                                                                                       const GGS_Bool & in_mGenerateStatic,
                                                                                                       const GGS__5B_semanticInstructionForGeneration_5D_ & in_mRoutineInstructionList,
@@ -11420,10 +10074,10 @@ init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21_routineMan
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_routineImplementationForGeneration::
-routineImplementationForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21_routineMangledName_21__21__21_ (const GGS_string & in_infoMessage,
+routineImplementationForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21_routineMangledName_21__21__21_ (const GGS_String & in_infoMessage,
                                                                                                                                          const GGS_Bool & in_generateHeader,
-                                                                                                                                         const GGS_string & in_implementationCppFileName,
-                                                                                                                                         const GGS_string & in_routineMangledName,
+                                                                                                                                         const GGS_String & in_implementationCppFileName,
+                                                                                                                                         const GGS_String & in_routineMangledName,
                                                                                                                                          const GGS__5B_formalParameterForGeneration_5D_ & in_mFormalArgumentList,
                                                                                                                                          const GGS_Bool & in_mGenerateStatic,
                                                                                                                                          const GGS__5B_semanticInstructionForGeneration_5D_ & in_mRoutineInstructionList,
@@ -11479,10 +10133,10 @@ mProperty_mRoutineInstructionList () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_routineImplementationForGeneration::cPtr_routineImplementationForGeneration (const GGS_string & in_infoMessage,
+cPtr_routineImplementationForGeneration::cPtr_routineImplementationForGeneration (const GGS_String & in_infoMessage,
                                                                                   const GGS_Bool & in_generateHeader,
-                                                                                  const GGS_string & in_implementationCppFileName,
-                                                                                  const GGS_string & in_routineMangledName,
+                                                                                  const GGS_String & in_implementationCppFileName,
+                                                                                  const GGS_String & in_routineMangledName,
                                                                                   const GGS__5B_formalParameterForGeneration_5D_ & in_mFormalArgumentList,
                                                                                   const GGS_Bool & in_mGenerateStatic,
                                                                                   const GGS__5B_semanticInstructionForGeneration_5D_ & in_mRoutineInstructionList,
@@ -11548,14 +10202,14 @@ GGS_Bool GGS_equatableComparableExtension::is (const Enumeration inTestedValue) 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_equatableComparableExtension::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_equatableComparableExtension::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = gEnumNameArrayFor_equatableComparableExtension [size_t (mEnumerationValue)] ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 
@@ -11601,7 +10255,7 @@ GGS_equatableExtensionMap GGS_equatableExtensionMap::init (LOCATION_ARGS) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_equatableExtensionMap::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_equatableExtensionMap::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -11613,12 +10267,12 @@ GGS_string GGS_equatableExtensionMap::getter_description (UNUSED_LOCATION_ARGS) 
       s.appendCString ("s") ;
     }
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Bool GGS_equatableExtensionMap::getter_contains (const GGS_string & inKey
+GGS_Bool GGS_equatableExtensionMap::getter_contains (const GGS_String & inKey
                                                      COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_Bool result ;
   if (isValid () && inKey.isValid ()) {
@@ -11639,7 +10293,7 @@ GGS_u_33__32_ GGS_equatableExtensionMap::getter_count (UNUSED_LOCATION_ARGS) con
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Location GGS_equatableExtensionMap::getter_locationForKey (const GGS_string & inKey,
+GGS_Location GGS_equatableExtensionMap::getter_locationForKey (const GGS_String & inKey,
                                                                Compiler * inCompiler
                                                                COMMA_LOCATION_ARGS) const {
   GGS_Location result ;
@@ -11659,10 +10313,10 @@ GGS_Location GGS_equatableExtensionMap::getter_locationForKey (const GGS_string 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_ GGS_equatableExtensionMap::getter_keyList (LOCATION_ARGS) const {
-  GGS__5B_lstring_5D_ result ;
+GGS__5B_lString_5D_ GGS_equatableExtensionMap::getter_keyList (LOCATION_ARGS) const {
+  GGS__5B_lString_5D_ result ;
   if (isValid ()) {
-    result = GGS__5B_lstring_5D_::init (THERE) ;
+    result = GGS__5B_lString_5D_::init (THERE) ;
     mSharedRoot->populateKeyList (result) ;
   }
   return result ;
@@ -11703,7 +10357,7 @@ void GGS_equatableExtensionMap::performInsert (const GGS_equatableExtensionMap_2
       existingNode
       COMMA_THERE
     ) ;
-    const GGS_lstring lkey = inElement.mProperty_lkey ;
+    const GGS_lString lkey = inElement.mProperty_lkey ;
     if (existingNode.isNotNil ()) {
       const GGS_Location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
       inCompiler->semanticErrorWith_K_L_message (lkey, inInsertErrorMessage, lstring_existingKey_location COMMA_THERE) ;
@@ -11770,7 +10424,7 @@ void GGS_equatableExtensionMap::findNearestKey (const String & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_equatableExtensionMap_2D_element_3F_ GGS_equatableExtensionMap::readSubscript__3F_ (const class GGS_string & inKey,
+GGS_equatableExtensionMap_2D_element_3F_ GGS_equatableExtensionMap::readSubscript__3F_ (const class GGS_String & inKey,
                       Compiler * /* inCompiler */
                       COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_equatableExtensionMap_2D_element_3F_ result ;
@@ -11790,7 +10444,7 @@ GGS_equatableExtensionMap_2D_element_3F_ GGS_equatableExtensionMap::readSubscrip
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_equatableExtensionMap::setter_insertKey (GGS_lstring inLKey,
+void GGS_equatableExtensionMap::setter_insertKey (GGS_lString inLKey,
                                                   GGS_equatableComparableExtension inArgument0,
                                                   Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) {
@@ -11802,7 +10456,7 @@ void GGS_equatableExtensionMap::setter_insertKey (GGS_lstring inLKey,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_equatableExtensionMap::setter_removeKey (GGS_lstring inLKey,
+void GGS_equatableExtensionMap::setter_removeKey (GGS_lString inLKey,
                                                   GGS_equatableComparableExtension & outArgument0,
                                                   Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) {
@@ -11827,7 +10481,7 @@ void GGS_equatableExtensionMap::setter_removeKey (GGS_lstring inLKey,
 //--------------------------------------------------------------------------------------------------
 
 void GGS_equatableExtensionMap::setter_setMExtensionForKey (GGS_equatableComparableExtension inValue,
-                                                            GGS_string inKey,
+                                                            GGS_String inKey,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -11862,7 +10516,7 @@ GGS_equatableExtensionMap_2D_element DownEnumerator_equatableExtensionMap::curre
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring DownEnumerator_equatableExtensionMap::current_lkey (LOCATION_ARGS) const {
+GGS_lString DownEnumerator_equatableExtensionMap::current_lkey (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
 }
 
@@ -11889,7 +10543,7 @@ GGS_equatableExtensionMap_2D_element UpEnumerator_equatableExtensionMap::current
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring UpEnumerator_equatableExtensionMap::current_lkey (LOCATION_ARGS) const {
+GGS_lString UpEnumerator_equatableExtensionMap::current_lkey (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
 }
 
@@ -11931,7 +10585,7 @@ GGS_semanticDeclarationAST () {
 
 GGS_equatableExtensionAST GGS_equatableExtensionAST::
 init_21_isPredefined_21__21_ (const GGS_Bool & in_isPredefined,
-                              const GGS_lstring & in_mTypeName,
+                              const GGS_lString & in_mTypeName,
                               const GGS_equatableComparableExtension & in_mExtension,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) {
@@ -11947,7 +10601,7 @@ init_21_isPredefined_21__21_ (const GGS_Bool & in_isPredefined,
 
 void cPtr_equatableExtensionAST::
 equatableExtensionAST_init_21_isPredefined_21__21_ (const GGS_Bool & in_isPredefined,
-                                                    const GGS_lstring & in_mTypeName,
+                                                    const GGS_lString & in_mTypeName,
                                                     const GGS_equatableComparableExtension & in_mExtension,
                                                     Compiler * /* inCompiler */) {
   mProperty_isPredefined = in_isPredefined ;
@@ -11963,9 +10617,9 @@ GGS_semanticDeclarationAST (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_equatableExtensionAST::readProperty_mTypeName (void) const {
+GGS_lString GGS_equatableExtensionAST::readProperty_mTypeName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_lString () ;
   }else{
     cPtr_equatableExtensionAST * p = (cPtr_equatableExtensionAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_equatableExtensionAST) ;
@@ -11998,7 +10652,7 @@ mProperty_mExtension () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_equatableExtensionAST::cPtr_equatableExtensionAST (const GGS_Bool & in_isPredefined,
-                                                        const GGS_lstring & in_mTypeName,
+                                                        const GGS_lString & in_mTypeName,
                                                         const GGS_equatableComparableExtension & in_mExtension,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) :
@@ -12048,8 +10702,8 @@ GGS_semanticDeclarationAST () {
 
 GGS_extensionMethodAST GGS_extensionMethodAST::
 init_21_isPredefined_21__21__21__21__21_ (const GGS_Bool & in_isPredefined,
-                                          const GGS_lstring & in_mTypeName,
-                                          const GGS_lstring & in_mExtensionMethodName,
+                                          const GGS_lString & in_mTypeName,
+                                          const GGS_lString & in_mExtensionMethodName,
                                           const GGS__5B_formalParameterAST_5D_ & in_mExtensionMethodFormalParameterList,
                                           const GGS__5B_semanticInstructionAST_5D_ & in_mExtensionMethodInstructionList,
                                           const GGS_Location & in_mEndOfMethodLocation,
@@ -12067,8 +10721,8 @@ init_21_isPredefined_21__21__21__21__21_ (const GGS_Bool & in_isPredefined,
 
 void cPtr_extensionMethodAST::
 extensionMethodAST_init_21_isPredefined_21__21__21__21__21_ (const GGS_Bool & in_isPredefined,
-                                                             const GGS_lstring & in_mTypeName,
-                                                             const GGS_lstring & in_mExtensionMethodName,
+                                                             const GGS_lString & in_mTypeName,
+                                                             const GGS_lString & in_mExtensionMethodName,
                                                              const GGS__5B_formalParameterAST_5D_ & in_mExtensionMethodFormalParameterList,
                                                              const GGS__5B_semanticInstructionAST_5D_ & in_mExtensionMethodInstructionList,
                                                              const GGS_Location & in_mEndOfMethodLocation,
@@ -12089,9 +10743,9 @@ GGS_semanticDeclarationAST (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_extensionMethodAST::readProperty_mTypeName (void) const {
+GGS_lString GGS_extensionMethodAST::readProperty_mTypeName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_lString () ;
   }else{
     cPtr_extensionMethodAST * p = (cPtr_extensionMethodAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_extensionMethodAST) ;
@@ -12101,9 +10755,9 @@ GGS_lstring GGS_extensionMethodAST::readProperty_mTypeName (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_extensionMethodAST::readProperty_mExtensionMethodName (void) const {
+GGS_lString GGS_extensionMethodAST::readProperty_mExtensionMethodName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_lString () ;
   }else{
     cPtr_extensionMethodAST * p = (cPtr_extensionMethodAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_extensionMethodAST) ;
@@ -12163,8 +10817,8 @@ mProperty_mEndOfMethodLocation () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_extensionMethodAST::cPtr_extensionMethodAST (const GGS_Bool & in_isPredefined,
-                                                  const GGS_lstring & in_mTypeName,
-                                                  const GGS_lstring & in_mExtensionMethodName,
+                                                  const GGS_lString & in_mTypeName,
+                                                  const GGS_lString & in_mExtensionMethodName,
                                                   const GGS__5B_formalParameterAST_5D_ & in_mExtensionMethodFormalParameterList,
                                                   const GGS__5B_semanticInstructionAST_5D_ & in_mExtensionMethodInstructionList,
                                                   const GGS_Location & in_mEndOfMethodLocation,
@@ -12221,11 +10875,11 @@ GGS_semanticDeclarationWithHeaderForGeneration () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_extensionMethodForGeneration GGS_extensionMethodForGeneration::
-init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21_ (const GGS_string & in_infoMessage,
+init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21_ (const GGS_String & in_infoMessage,
                                                                                             const GGS_Bool & in_generateHeader,
-                                                                                            const GGS_string & in_implementationCppFileName,
+                                                                                            const GGS_String & in_implementationCppFileName,
                                                                                             const GGS_unifiedTypeMapEntry & in_mReceiverType,
-                                                                                            const GGS_string & in_mExtensionMethodName,
+                                                                                            const GGS_String & in_mExtensionMethodName,
                                                                                             const GGS_Bool & in_mImplementedAsFunction,
                                                                                             const GGS__5B_formalParameterForGeneration_5D_ & in_mExtensionMethodFormalParameterList,
                                                                                             const GGS__5B_typedProperty_5D_ & in_mTypedAttributeList,
@@ -12243,11 +10897,11 @@ init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__2
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_extensionMethodForGeneration::
-extensionMethodForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21_ (const GGS_string & in_infoMessage,
+extensionMethodForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21_ (const GGS_String & in_infoMessage,
                                                                                                                          const GGS_Bool & in_generateHeader,
-                                                                                                                         const GGS_string & in_implementationCppFileName,
+                                                                                                                         const GGS_String & in_implementationCppFileName,
                                                                                                                          const GGS_unifiedTypeMapEntry & in_mReceiverType,
-                                                                                                                         const GGS_string & in_mExtensionMethodName,
+                                                                                                                         const GGS_String & in_mExtensionMethodName,
                                                                                                                          const GGS_Bool & in_mImplementedAsFunction,
                                                                                                                          const GGS__5B_formalParameterForGeneration_5D_ & in_mExtensionMethodFormalParameterList,
                                                                                                                          const GGS__5B_typedProperty_5D_ & in_mTypedAttributeList,
@@ -12284,9 +10938,9 @@ GGS_unifiedTypeMapEntry GGS_extensionMethodForGeneration::readProperty_mReceiver
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_extensionMethodForGeneration::readProperty_mExtensionMethodName (void) const {
+GGS_String GGS_extensionMethodForGeneration::readProperty_mExtensionMethodName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_string () ;
+    return GGS_String () ;
   }else{
     cPtr_extensionMethodForGeneration * p = (cPtr_extensionMethodForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_extensionMethodForGeneration) ;
@@ -12358,11 +11012,11 @@ mProperty_mSemanticInstructionListForGeneration () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_extensionMethodForGeneration::cPtr_extensionMethodForGeneration (const GGS_string & in_infoMessage,
+cPtr_extensionMethodForGeneration::cPtr_extensionMethodForGeneration (const GGS_String & in_infoMessage,
                                                                       const GGS_Bool & in_generateHeader,
-                                                                      const GGS_string & in_implementationCppFileName,
+                                                                      const GGS_String & in_implementationCppFileName,
                                                                       const GGS_unifiedTypeMapEntry & in_mReceiverType,
-                                                                      const GGS_string & in_mExtensionMethodName,
+                                                                      const GGS_String & in_mExtensionMethodName,
                                                                       const GGS_Bool & in_mImplementedAsFunction,
                                                                       const GGS__5B_formalParameterForGeneration_5D_ & in_mExtensionMethodFormalParameterList,
                                                                       const GGS__5B_typedProperty_5D_ & in_mTypedAttributeList,
@@ -27231,14 +25885,14 @@ const char * gWrapperFileContent_111_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string AC_GALGAS_reference_class::getter_description (UNUSED_LOCATION_ARGS) const {\n"
+  "GGS_String AC_GALGAS_reference_class::getter_description (UNUSED_LOCATION_ARGS) const {\n"
   "  String s ;\n"
   "  if (isValid ()) {\n"
   "    s = mObjectPtr->internalDescription () ;\n"
   "  }else{\n"
   "    s = \"<not built>\" ;\n"
   "  }\n"
-  "  return GGS_string (s) ;\n"
+  "  return GGS_String (s) ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -27287,7 +25941,7 @@ const char * gWrapperFileContent_98_libpmFileWrapper =
   "  public: bool isValid (void) const { return nullptr != mObjectPtr ; }\n"
   "\n"
   "//--- Description\n"
-  " public: class GGS_string getter_description (UNUSED_LOCATION_ARGS) const ;\n"
+  " public: class GGS_String getter_description (UNUSED_LOCATION_ARGS) const ;\n"
   "\n"
   "//--- Drop\n"
   "  public: void drop (void) { macroDetachSharedObject (mObjectPtr) ; }\n"
@@ -27663,10 +26317,10 @@ const char * gWrapperFileContent_110_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string Compiler::sentString (void) const {\n"
-  "  GGS_string result ;\n"
+  "GGS_String Compiler::sentString (void) const {\n"
+  "  GGS_String result ;\n"
   "  if (mSentStringIsValid) {\n"
-  "   result = GGS_string (mSentString) ;\n"
+  "   result = GGS_String (mSentString) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -27726,7 +26380,7 @@ const char * gWrapperFileContent_110_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "void Compiler::printMessageNoLn (const GGS_string & inMessage\n"
+  "void Compiler::printMessageNoLn (const GGS_String & inMessage\n"
   "                                 COMMA_LOCATION_ARGS) {\n"
   "  if (inMessage.isValid ()) {\n"
   "    ggs_printMessageNoLn (inMessage.stringValue () COMMA_THERE) ;\n"
@@ -27742,7 +26396,7 @@ const char * gWrapperFileContent_110_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "void Compiler::printMessageLn (const GGS_string & inMessage\n"
+  "void Compiler::printMessageLn (const GGS_String & inMessage\n"
   "                             COMMA_LOCATION_ARGS) {\n"
   "  if (inMessage.isValid ()) {\n"
   "    ggs_printMessageLn (inMessage.stringValue () COMMA_THERE) ;\n"
@@ -27828,7 +26482,7 @@ const char * gWrapperFileContent_110_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "void Compiler::emitSemanticError (const GGS_Location & inErrorLocation,\n"
-  "                                  const GGS_string & inErrorMessage,\n"
+  "                                  const GGS_String & inErrorMessage,\n"
   "                                  const GenericArray <FixItDescription> & inFixItArray\n"
   "                                  COMMA_LOCATION_ARGS) {\n"
   "  if (inErrorLocation.isValid () && inErrorMessage.isValid ()) {\n"
@@ -27847,7 +26501,7 @@ const char * gWrapperFileContent_110_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "void Compiler::semanticErrorWith_K_message (const GGS_lstring & inKey,\n"
+  "void Compiler::semanticErrorWith_K_message (const GGS_lString & inKey,\n"
   "                                            GenericUniqueArray <String> & ioNearestKeyArray,\n"
   "                                            const char * in_K_ErrorMessage\n"
   "                                            COMMA_LOCATION_ARGS) {\n"
@@ -27882,7 +26536,7 @@ const char * gWrapperFileContent_110_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "void Compiler::semanticErrorWith_K_L_message (const GGS_lstring & inKey,\n"
+  "void Compiler::semanticErrorWith_K_L_message (const GGS_lString & inKey,\n"
   "                                              const char * in_K_L_ErrorMessage,\n"
   "                                              const GGS_Location & inExistingKeyLocation\n"
   "                                              COMMA_LOCATION_ARGS) {\n"
@@ -27920,7 +26574,7 @@ const char * gWrapperFileContent_110_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "void Compiler::semanticWarningWith_K_L_message (const GGS_lstring & inKey,\n"
+  "void Compiler::semanticWarningWith_K_L_message (const GGS_lString & inKey,\n"
   "                                                const char * in_K_L_ErrorMessage,\n"
   "                                                const GGS_Location & inExistingKeyLocation\n"
   "                                                COMMA_LOCATION_ARGS) {\n"
@@ -27977,7 +26631,7 @@ const char * gWrapperFileContent_110_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "void Compiler::emitSemanticWarning (const GGS_Location & inWarningLocation,\n"
-  "                                      const GGS_string & inWarningMessage,\n"
+  "                                      const GGS_String & inWarningMessage,\n"
   "                                      const GenericArray <FixItDescription> & inFixItArray\n"
   "                                      COMMA_LOCATION_ARGS) {\n"
   "  if (inWarningLocation.isValid () && inWarningMessage.isValid ()) {\n"
@@ -28310,8 +26964,8 @@ const char * gWrapperFileContent_108_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "class GGS_Location ;\n"
-  "class GGS_string ;\n"
-  "class GGS_lstring ;\n"
+  "class GGS_String ;\n"
+  "class GGS_lString ;\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "//                 Compiler class\n"
@@ -28339,7 +26993,7 @@ const char * gWrapperFileContent_108_libpmFileWrapper =
   "//--- Sent string\n"
   "  private: String mSentString ;\n"
   "  private: bool mSentStringIsValid ;\n"
-  "  public: GGS_string sentString (void) const ;\n"
+  "  public: GGS_String sentString (void) const ;\n"
   "\n"
   "//--- Handling current character and its location\n"
   "  private: SourceTextInString mSourceText ;\n"
@@ -28395,9 +27049,9 @@ const char * gWrapperFileContent_108_libpmFileWrapper =
   "  public: void resetAndLoadSourceFromText (const SourceTextInString & inSourceText) ;\n"
   "\n"
   "//--- Print a message\n"
-  "  public: void printMessageNoLn (const GGS_string & inMessage COMMA_LOCATION_ARGS) ;\n"
+  "  public: void printMessageNoLn (const GGS_String & inMessage COMMA_LOCATION_ARGS) ;\n"
   "  public: void printMessageNoLn (const String & inMessage COMMA_LOCATION_ARGS) ;\n"
-  "  public: void printMessageLn (const GGS_string & inMessage COMMA_LOCATION_ARGS) ;\n"
+  "  public: void printMessageLn (const GGS_String & inMessage COMMA_LOCATION_ARGS) ;\n"
   "  public: void printMessageLn (const String & inMessage COMMA_LOCATION_ARGS) ;\n"
   "\n"
   "//--- Print semantic error\n"
@@ -28422,30 +27076,30 @@ const char * gWrapperFileContent_108_libpmFileWrapper =
   "\n"
   "//--- Emit a warning\n"
   "  public: void emitSemanticWarning (const GGS_Location & inWarningLocation,\n"
-  "                                    const GGS_string & inWarningMessage,\n"
+  "                                    const GGS_String & inWarningMessage,\n"
   "                                    const GenericArray <FixItDescription> & inFixItArray\n"
   "                                    COMMA_LOCATION_ARGS) ;\n"
   "\n"
   "//--- Emit an error\n"
   "  public: void emitSemanticError (const GGS_Location & inErrorLocation,\n"
-  "                                  const GGS_string & inErrorMessage,\n"
+  "                                  const GGS_String & inErrorMessage,\n"
   "                                  const GenericArray <FixItDescription> & inFixItArray\n"
   "                                  COMMA_LOCATION_ARGS) ;\n"
   "\n"
   "//--- Emit an error message with an error message that contains %K espace sequence\n"
-  "  public: void semanticErrorWith_K_message (const GGS_lstring & inKey,\n"
+  "  public: void semanticErrorWith_K_message (const GGS_lString & inKey,\n"
   "                                            GenericUniqueArray <String> & ioNearestKeyArray,\n"
   "                                            const char * in_K_ErrorMessage\n"
   "                                            COMMA_LOCATION_ARGS) ;\n"
   "\n"
   "//--- Emit an error message with an error message that contains %K and %L espace sequences\n"
-  "  public: void semanticErrorWith_K_L_message (const GGS_lstring & inKey,\n"
+  "  public: void semanticErrorWith_K_L_message (const GGS_lString & inKey,\n"
   "                                              const char * in_K_L_ErrorMessage,\n"
   "                                              const GGS_Location & inExistingKeyLocation\n"
   "                                              COMMA_LOCATION_ARGS) ;\n"
   "\n"
   "//--- Emit an warning message with an error message that contains %K and %L espace sequences\n"
-  "  public: void semanticWarningWith_K_L_message (const GGS_lstring & inKey,\n"
+  "  public: void semanticWarningWith_K_L_message (const GGS_lString & inKey,\n"
   "                                                const char * in_K_L_ErrorMessage,\n"
   "                                                const GGS_Location & inExistingKeyLocation\n"
   "                                                COMMA_LOCATION_ARGS) ;\n"
@@ -28683,7 +27337,7 @@ const char * gWrapperFileContent_149_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "void routine_println_3F_ (const GGS_string inString,\n"
+  "void routine_println_3F_ (const GGS_String inString,\n"
   "                          Compiler * inCompiler\n"
   "                          COMMA_LOCATION_ARGS) {\n"
   "  if (inString.isValid ()) {\n"
@@ -28693,7 +27347,7 @@ const char * gWrapperFileContent_149_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "void routine_print_3F_ (const GGS_string inString,\n"
+  "void routine_print_3F_ (const GGS_String inString,\n"
   "                        Compiler * inCompiler\n"
   "                        COMMA_LOCATION_ARGS) {\n"
   "  if (inString.isValid ()) {\n"
@@ -28731,13 +27385,13 @@ const char * gWrapperFileContent_125_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "void routine_println_3F_ (const GGS_string inString,\n"
+  "void routine_println_3F_ (const GGS_String inString,\n"
   "                          class Compiler * inCompiler\n"
   "                          COMMA_LOCATION_ARGS) ;\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "void routine_print_3F_ (const GGS_string inString,\n"
+  "void routine_print_3F_ (const GGS_String inString,\n"
   "                        Compiler * inCompiler\n"
   "                        COMMA_LOCATION_ARGS) ;\n"
   "\n"
@@ -28799,14 +27453,14 @@ const char * gWrapperFileContent_113_libpmFileWrapper =
   "static void internalEnumerateFiles (const DirectoryWrapper & inDirectory,\n"
   "                                    const String & inWrapperPath,\n"
   "                                    const bool inEnumerateTextFile,\n"
-  "                                    GGS__5B_string_5D_ & ioList) {\n"
+  "                                    GGS__5B_String_5D_ & ioList) {\n"
   "//--- Enumerate regular files\n"
   "  const RegularFileWrapper * * mFiles = inDirectory.mFiles ;\n"
   "  while ((* mFiles) != nullptr) {\n"
   "    String path = inWrapperPath ;\n"
   "    path.appendString ((* mFiles)->mName) ;\n"
   "    if ((* mFiles)->mIsTextFile == inEnumerateTextFile) {\n"
-  "      ioList.plusPlusAssignOperation (GGS_string (path) COMMA_HERE) ;\n"
+  "      ioList.plusPlusAssignOperation (GGS_String (path) COMMA_HERE) ;\n"
   "    }\n"
   "    mFiles += 1 ;\n"
   "  }\n"
@@ -28823,10 +27477,10 @@ const char * gWrapperFileContent_113_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS__5B_string_5D_ GGS_AnyFilewrapper::getter_allTextFilePaths (LOCATION_ARGS) const {\n"
-  "  GGS__5B_string_5D_ result ;\n"
+  "GGS__5B_String_5D_ GGS_AnyFilewrapper::getter_allTextFilePaths (LOCATION_ARGS) const {\n"
+  "  GGS__5B_String_5D_ result ;\n"
   "  if (mRootDirectoryPtr != nullptr) {\n"
-  "    result = GGS__5B_string_5D_::init (THERE) ;\n"
+  "    result = GGS__5B_String_5D_::init (THERE) ;\n"
   "    internalEnumerateFiles (* mRootDirectoryPtr, \"/\", true, result) ;\n"
   "  }\n"
   "  return result ;\n"
@@ -28834,10 +27488,10 @@ const char * gWrapperFileContent_113_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS__5B_string_5D_ GGS_AnyFilewrapper::getter_allBinaryFilePaths (LOCATION_ARGS) const {\n"
-  "  GGS__5B_string_5D_ result ;\n"
+  "GGS__5B_String_5D_ GGS_AnyFilewrapper::getter_allBinaryFilePaths (LOCATION_ARGS) const {\n"
+  "  GGS__5B_String_5D_ result ;\n"
   "  if (mRootDirectoryPtr != nullptr) {\n"
-  "    result = GGS__5B_string_5D_::init (THERE) ;\n"
+  "    result = GGS__5B_String_5D_::init (THERE) ;\n"
   "    internalEnumerateFiles (* mRootDirectoryPtr, \"/\", false, result) ;\n"
   "  }\n"
   "  return result ;\n"
@@ -28847,9 +27501,9 @@ const char * gWrapperFileContent_113_libpmFileWrapper =
   "\n"
   "static void internalEnumerateDirectories (const DirectoryWrapper & inDirectory,\n"
   "                                          const String & inWrapperPath,\n"
-  "                                          GGS__5B_string_5D_ & ioList) {\n"
+  "                                          GGS__5B_String_5D_ & ioList) {\n"
   "//--- Enumerate regular files\n"
-  "  ioList.plusPlusAssignOperation (GGS_string (inWrapperPath) COMMA_HERE) ;\n"
+  "  ioList.plusPlusAssignOperation (GGS_String (inWrapperPath) COMMA_HERE) ;\n"
   "//--- Walk throught directories\n"
   "  const DirectoryWrapper * * mDirs = inDirectory.mDirectories ;\n"
   "  while ((* mDirs) != nullptr) {\n"
@@ -28863,10 +27517,10 @@ const char * gWrapperFileContent_113_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS__5B_string_5D_ GGS_AnyFilewrapper::getter_allDirectoryPaths (LOCATION_ARGS) const {\n"
-  "  GGS__5B_string_5D_ result ;\n"
+  "GGS__5B_String_5D_ GGS_AnyFilewrapper::getter_allDirectoryPaths (LOCATION_ARGS) const {\n"
+  "  GGS__5B_String_5D_ result ;\n"
   "  if (mRootDirectoryPtr != nullptr) {\n"
-  "    result = GGS__5B_string_5D_::init (THERE) ;\n"
+  "    result = GGS__5B_String_5D_::init (THERE) ;\n"
   "    internalEnumerateDirectories (* mRootDirectoryPtr, \"/\", result) ;\n"
   "  }\n"
   "  return result ;\n"
@@ -28876,7 +27530,7 @@ const char * gWrapperFileContent_113_libpmFileWrapper =
   "\n"
   "static void internalEnumerateFilesWithExtension (const DirectoryWrapper & inDirectory,\n"
   "                                                 const String & inWrapperPath,\n"
-  "                                                 GGS__5B_string_5D_ & ioList,\n"
+  "                                                 GGS__5B_String_5D_ & ioList,\n"
   "                                                 const String & inExtension) {\n"
   "//--- Enumerate regular files\n"
   "  const RegularFileWrapper * * mFiles = inDirectory.mFiles ;\n"
@@ -28884,7 +27538,7 @@ const char * gWrapperFileContent_113_libpmFileWrapper =
   "    String path = inWrapperPath ;\n"
   "    if (inExtension.compare ((* mFiles)->mExtension) == 0) {\n"
   "      path.appendString ((* mFiles)->mName) ;\n"
-  "      ioList.plusPlusAssignOperation (GGS_string (path) COMMA_HERE) ;\n"
+  "      ioList.plusPlusAssignOperation (GGS_String (path) COMMA_HERE) ;\n"
   "    }\n"
   "    mFiles += 1 ;\n"
   "  }\n"
@@ -28901,11 +27555,11 @@ const char * gWrapperFileContent_113_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS__5B_string_5D_ GGS_AnyFilewrapper::getter_allFilePathsWithExtension (const GGS_string & inExtension\n"
+  "GGS__5B_String_5D_ GGS_AnyFilewrapper::getter_allFilePathsWithExtension (const GGS_String & inExtension\n"
   "                                                                         COMMA_LOCATION_ARGS) const {\n"
-  "  GGS__5B_string_5D_ result ;\n"
+  "  GGS__5B_String_5D_ result ;\n"
   "  if ((mRootDirectoryPtr != nullptr) && inExtension.isValid ()) {\n"
-  "    result = GGS__5B_string_5D_::init (THERE) ;\n"
+  "    result = GGS__5B_String_5D_::init (THERE) ;\n"
   "    internalEnumerateFilesWithExtension (* mRootDirectoryPtr, \"/\", result, inExtension.stringValue ()) ;\n"
   "  }\n"
   "  return result ;\n"
@@ -28913,10 +27567,10 @@ const char * gWrapperFileContent_113_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_AnyFilewrapper::getter_currentDirectory (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
+  "GGS_String GGS_AnyFilewrapper::getter_currentDirectory (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
   "  if (mRootDirectoryPtr != nullptr) {\n"
-  "    result = GGS_string (mCurrentDirectory) ;\n"
+  "    result = GGS_String (mCurrentDirectory) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -28986,12 +27640,12 @@ const char * gWrapperFileContent_113_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_Bool GGS_AnyFilewrapper::getter_directoryExistsAtPath (const GGS_string & inPath,\n"
+  "GGS_Bool GGS_AnyFilewrapper::getter_directoryExistsAtPath (const GGS_String & inPath,\n"
   "                                                           Compiler * inCompiler\n"
   "                                                           COMMA_LOCATION_ARGS) const {\n"
   "  GGS_Bool result ;\n"
   "  if (isValid () && inPath.isValid ()) {\n"
-  "    const GGS_string dir = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;\n"
+  "    const GGS_String dir = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;\n"
   "    if (dir.isValid ()) {\n"
   "      result = GGS_Bool (getDirectory (dir.stringValue (), mRootDirectoryPtr)) ;\n"
   "    }\n"
@@ -29001,12 +27655,12 @@ const char * gWrapperFileContent_113_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_Bool GGS_AnyFilewrapper::getter_fileExistsAtPath (const GGS_string & inPath,\n"
+  "GGS_Bool GGS_AnyFilewrapper::getter_fileExistsAtPath (const GGS_String & inPath,\n"
   "                                                      Compiler * inCompiler\n"
   "                                                      COMMA_LOCATION_ARGS) const {\n"
   "  GGS_Bool result ;\n"
   "  if (isValid () && inPath.isValid ()) {\n"
-  "    const GGS_string path = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;\n"
+  "    const GGS_String path = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;\n"
   "    if (path.isValid ()) {\n"
   "      const String directoryPath = path.stringValue ().deletingLastPathComponent () ;\n"
   "      const DirectoryWrapper * dir = getDirectory (directoryPath, mRootDirectoryPtr) ;\n"
@@ -29019,12 +27673,12 @@ const char * gWrapperFileContent_113_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_AnyFilewrapper::getter_textFileContentsAtPath (const GGS_string & inPath,\n"
+  "GGS_String GGS_AnyFilewrapper::getter_textFileContentsAtPath (const GGS_String & inPath,\n"
   "                                                              Compiler * inCompiler\n"
   "                                                              COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
+  "  GGS_String result ;\n"
   "  if (isValid () && inPath.isValid ()) {\n"
-  "    const GGS_string path = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;\n"
+  "    const GGS_String path = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;\n"
   "    if (path.isValid ()) {\n"
   "      const String directoryPath = path.stringValue ().deletingLastPathComponent () ;\n"
   "      const DirectoryWrapper * dir = getDirectory (directoryPath, mRootDirectoryPtr) ;\n"
@@ -29042,7 +27696,7 @@ const char * gWrapperFileContent_113_libpmFileWrapper =
   "        errorMessage.appendCString (\"' path points on a binary file\") ;\n"
   "        inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;\n"
   "      }else{\n"
-  "        result = GGS_string (file->mContents) ;\n"
+  "        result = GGS_String (file->mContents) ;\n"
   "      }\n"
   "    }\n"
   "  }\n"
@@ -29051,12 +27705,12 @@ const char * gWrapperFileContent_113_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_Data GGS_AnyFilewrapper::getter_binaryFileContentsAtPath (const GGS_string & inPath,\n"
+  "GGS_Data GGS_AnyFilewrapper::getter_binaryFileContentsAtPath (const GGS_String & inPath,\n"
   "                                                              Compiler * inCompiler\n"
   "                                                              COMMA_LOCATION_ARGS) const {\n"
   "  GGS_Data result ;\n"
   "  if (isValid () && inPath.isValid ()) {\n"
-  "    const GGS_string path = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;\n"
+  "    const GGS_String path = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;\n"
   "    if (path.isValid ()) {\n"
   "      const String directoryPath = path.stringValue ().deletingLastPathComponent () ;\n"
   "      const DirectoryWrapper * dir = getDirectory (directoryPath, mRootDirectoryPtr) ;\n"
@@ -29080,11 +27734,11 @@ const char * gWrapperFileContent_113_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "void GGS_AnyFilewrapper::setter_setCurrentDirectory (const GGS_string inNewDirectory,\n"
+  "void GGS_AnyFilewrapper::setter_setCurrentDirectory (const GGS_String inNewDirectory,\n"
   "                                                     Compiler * inCompiler\n"
   "                                                     COMMA_LOCATION_ARGS) {\n"
   "  if ((mRootDirectoryPtr != nullptr) && inNewDirectory.isValid ()) {\n"
-  "    GGS_string absolutePath = getter_absolutePathForPath (inNewDirectory, inCompiler COMMA_THERE) ;\n"
+  "    GGS_String absolutePath = getter_absolutePathForPath (inNewDirectory, inCompiler COMMA_THERE) ;\n"
   "    if (absolutePath.isValid ()) {\n"
   "      const String absolutePathString = absolutePath.stringValue () ;\n"
   "      if (getDirectory (absolutePath.stringValue (), mRootDirectoryPtr) != nullptr) {\n"
@@ -29101,10 +27755,10 @@ const char * gWrapperFileContent_113_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_AnyFilewrapper::getter_absolutePathForPath (const GGS_string & inPath,\n"
+  "GGS_String GGS_AnyFilewrapper::getter_absolutePathForPath (const GGS_String & inPath,\n"
   "                                                           Compiler * inCompiler\n"
   "                                                           COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
+  "  GGS_String result ;\n"
   "  if (isValid () && inPath.isValid ()) {\n"
   "    const String path = inPath.stringValue () ;\n"
   "  //--- Build absolute path\n"
@@ -29154,7 +27808,7 @@ const char * gWrapperFileContent_113_libpmFileWrapper =
   "      errorMessage.appendCString (\"' path is mal-formed\") ;\n"
   "      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;\n"
   "    }else{ //--- Recompose path\n"
-  "      result = GGS_string (String::componentsJoinedByString (componentArray, \"/\")) ;\n"
+  "      result = GGS_String (String::componentsJoinedByString (componentArray, \"/\")) ;\n"
   "    }\n"
   "  }\n"
   "  return result ;\n"
@@ -29162,19 +27816,19 @@ const char * gWrapperFileContent_113_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS__5B_string_5D_ GGS_AnyFilewrapper::getter_directoriesAtPath (const GGS_string & inPath,\n"
+  "GGS__5B_String_5D_ GGS_AnyFilewrapper::getter_directoriesAtPath (const GGS_String & inPath,\n"
   "                                                                 Compiler * inCompiler\n"
   "                                                                 COMMA_LOCATION_ARGS) const {\n"
-  "  GGS__5B_string_5D_ result ;\n"
+  "  GGS__5B_String_5D_ result ;\n"
   "  if ((mRootDirectoryPtr != nullptr) && inPath.isValid ()) {\n"
-  "    const GGS_string path = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;\n"
+  "    const GGS_String path = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;\n"
   "    if (path.isValid ()) {\n"
   "      const DirectoryWrapper * dir = getDirectory (path.stringValue (), mRootDirectoryPtr) ;\n"
   "      if (nullptr != dir) {\n"
-  "        result = GGS__5B_string_5D_::init (THERE) ;\n"
+  "        result = GGS__5B_String_5D_::init (THERE) ;\n"
   "        const DirectoryWrapper * * dirs = dir->mDirectories ;\n"
   "        while ((*dirs) != nullptr) {\n"
-  "          result.plusPlusAssignOperation (GGS_string ((*dirs)->mDirectoryName) COMMA_HERE) ;\n"
+  "          result.plusPlusAssignOperation (GGS_String ((*dirs)->mDirectoryName) COMMA_HERE) ;\n"
   "          dirs += 1 ;\n"
   "        }\n"
   "      }\n"
@@ -29185,20 +27839,20 @@ const char * gWrapperFileContent_113_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS__5B_string_5D_ GGS_AnyFilewrapper::getter_textFilesAtPath (const GGS_string & inPath,\n"
+  "GGS__5B_String_5D_ GGS_AnyFilewrapper::getter_textFilesAtPath (const GGS_String & inPath,\n"
   "                                                               Compiler * inCompiler\n"
   "                                                               COMMA_LOCATION_ARGS) const {\n"
-  "  GGS__5B_string_5D_ result ;\n"
+  "  GGS__5B_String_5D_ result ;\n"
   "  if ((mRootDirectoryPtr != nullptr) && inPath.isValid ()) {\n"
-  "    const GGS_string path = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;\n"
+  "    const GGS_String path = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;\n"
   "    if (path.isValid ()) {\n"
   "      const DirectoryWrapper * dir = getDirectory (path.stringValue (), mRootDirectoryPtr) ;\n"
   "      if (nullptr != dir) {\n"
-  "        result = GGS__5B_string_5D_::init (THERE) ;\n"
+  "        result = GGS__5B_String_5D_::init (THERE) ;\n"
   "        const RegularFileWrapper * * files = dir->mFiles ;\n"
   "        while ((*files) != nullptr) {\n"
   "          if ((*files)->mIsTextFile) {\n"
-  "            result.plusPlusAssignOperation (GGS_string ((*files)->mName) COMMA_HERE) ;\n"
+  "            result.plusPlusAssignOperation (GGS_String ((*files)->mName) COMMA_HERE) ;\n"
   "          }\n"
   "          files += 1 ;\n"
   "        }\n"
@@ -29210,20 +27864,20 @@ const char * gWrapperFileContent_113_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS__5B_string_5D_ GGS_AnyFilewrapper::getter_binaryFilesAtPath (const GGS_string & inPath,\n"
+  "GGS__5B_String_5D_ GGS_AnyFilewrapper::getter_binaryFilesAtPath (const GGS_String & inPath,\n"
   "                                                                 Compiler * inCompiler\n"
   "                                                                 COMMA_LOCATION_ARGS) const {\n"
-  "  GGS__5B_string_5D_ result ;\n"
+  "  GGS__5B_String_5D_ result ;\n"
   "  if ((mRootDirectoryPtr != nullptr) && inPath.isValid ()) {\n"
-  "    const GGS_string path = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;\n"
+  "    const GGS_String path = getter_absolutePathForPath (inPath, inCompiler COMMA_THERE) ;\n"
   "    if (path.isValid ()) {\n"
   "      const DirectoryWrapper * dir = getDirectory (path.stringValue (), mRootDirectoryPtr) ;\n"
   "      if (nullptr != dir) {\n"
-  "        result = GGS__5B_string_5D_::init (THERE) ;\n"
+  "        result = GGS__5B_String_5D_::init (THERE) ;\n"
   "        const RegularFileWrapper * * files = dir->mFiles ;\n"
   "        while ((*files) != nullptr) {\n"
   "          if (! (*files)->mIsTextFile) {\n"
-  "            result.plusPlusAssignOperation (GGS_string ((*files)->mName) COMMA_HERE) ;\n"
+  "            result.plusPlusAssignOperation (GGS_String ((*files)->mName) COMMA_HERE) ;\n"
   "          }\n"
   "          files += 1 ;\n"
   "        }\n"
@@ -29242,6 +27896,391 @@ const RegularFileWrapper gWrapperFile_113_libpmFileWrapper (
   true, // Text file
  20039, // Text length
   gWrapperFileContent_113_libpmFileWrapper
+) ;
+
+//--- File 'galgas/GGS_Application.cpp'
+
+const char * gWrapperFileContent_137_libpmFileWrapper = 
+  "//--------------------------------------------------------------------------------------------------\n"
+  "//\n"
+  "//  Copyright (C) 2010, ..., 2023 Pierre Molinaro.\n"
+  "//\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "#include \"all-predefined-types.h\"\n"
+  "#include \"BoolCommandLineOption.h\"\n"
+  "#include \"UIntCommandLineOption.h\"\n"
+  "#include \"StringCommandLineOption.h\"\n"
+  "#include \"analyzeCommandLineOptions.h\"\n"
+  "#include \"LexiqueIntrospection.h\"\n"
+  "#include \"galgas-input-output.h\"\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "//                     'GGS_Application' class\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_Application::class_func_system (UNUSED_LOCATION_ARGS) {\n"
+  "  #if COMPILE_FOR_WINDOWS == 1\n"
+  "    return GGS_String (\"windows\") ;\n"
+  "  #else\n"
+  "    return GGS_String (\"unix\") ;\n"
+  "  #endif\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_u_33__32_ GGS_Application::class_func_errorCount (UNUSED_LOCATION_ARGS) {\n"
+  "  return GGS_u_33__32_ (totalErrorCount ()) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_u_33__32_ GGS_Application::class_func_warningCount (UNUSED_LOCATION_ARGS) {\n"
+  "  return GGS_u_33__32_ (totalWarningCount ()) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_u_33__32_ GGS_Application::class_func_compilationMode (UNUSED_LOCATION_ARGS) {\n"
+  "  #ifdef __LP64__\n"
+  "    return GGS_u_33__32_ (64) ;\n"
+  "  #else\n"
+  "    return GGS_u_33__32_ (32) ;\n"
+  "  #endif\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "//GGS__5B_StringString_5D_ GGS_Application::class_func_boolOptionNameList (LOCATION_ARGS) {\n"
+  "//  GGS__5B_StringString_5D_ result = GGS__5B_StringString_5D_::init (nullptr COMMA_THERE) ;\n"
+  "//  GenericUniqueArray <String> array ;\n"
+  "//  BoolCommandLineOption::getBoolOptionNameList (array) ;\n"
+  "//  for (int32_t i=0 ; i<array.count () ; i+=2) {\n"
+  "//    const GGS_StringString v = GGS_StringString (GGS_String (array (i COMMA_THERE)), GGS_String (array (i+1 COMMA_THERE))) ;\n"
+  "//    result.plusPlusAssignOperation (v COMMA_THERE) ;\n"
+  "//  }\n"
+  "//  return result ;\n"
+  "//}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "//GGS_Char GGS_Application::class_func_boolOptionInvocationCharacter (const GGS_String & inDomainName,\n"
+  "//                                                                    const GGS_String & inIdentifier\n"
+  "//                                                                    COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "//  GGS_Char result ;\n"
+  "//  if (inDomainName.isValid () && inIdentifier.isValid ()) {\n"
+  "//    const utf32 c = BoolCommandLineOption::getBoolOptionInvocationLetter (inDomainName.stringValue (), inIdentifier.stringValue ()) ;\n"
+  "//    result = GGS_Char (c) ;\n"
+  "//  }\n"
+  "//  return result ;\n"
+  "//}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "//GGS_String GGS_Application::class_func_boolOptionInvocationString (const GGS_String & inDomainName,\n"
+  "//                                                                   const GGS_String & inIdentifier\n"
+  "//                                                                   COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "//  GGS_String result ;\n"
+  "//  if (inDomainName.isValid () && inIdentifier.isValid ()) {\n"
+  "//    const String s = BoolCommandLineOption::getBoolOptionInvocationString (inDomainName.stringValue (), inIdentifier.stringValue ()) ;\n"
+  "//    result = GGS_String (s) ;\n"
+  "//  }\n"
+  "//  return result ;\n"
+  "//}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "//GGS_String GGS_Application::class_func_boolOptionCommentString (const GGS_String & inDomainName,\n"
+  "//                                                                const GGS_String & inIdentifier\n"
+  "//                                                                COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "//  GGS_String result ;\n"
+  "//  if (inDomainName.isValid () && inIdentifier.isValid ()) {\n"
+  "//    const String s = BoolCommandLineOption::getBoolOptionCommentString (inDomainName.stringValue (), inIdentifier.stringValue ()) ;\n"
+  "//    result = GGS_String (s) ;\n"
+  "//  }\n"
+  "//  return result ;\n"
+  "//}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "//GGS_Bool GGS_Application::class_func_boolOptionValue (const GGS_String & inDomainName,\n"
+  "//                                                      const GGS_String & inIdentifier\n"
+  "//                                                      COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "//  GGS_Bool result ;\n"
+  "//  if (inDomainName.isValid () && inIdentifier.isValid ()) {\n"
+  "//    const bool v = BoolCommandLineOption::getBoolOptionValue (inDomainName.stringValue (), inIdentifier.stringValue ()) ;\n"
+  "//    result = GGS_Bool (v) ;\n"
+  "//  }\n"
+  "//  return result ;\n"
+  "//}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "//void GGS_Application::class_method_setBoolOptionValue (GGS_String inDomainName,\n"
+  "//                                                       GGS_String inIdentifier,\n"
+  "//                                                       GGS_Bool inValue\n"
+  "//                                                       COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "//  if (inDomainName.isValid () && inIdentifier.isValid () && inValue.isValid ()) {\n"
+  "//    BoolCommandLineOption::setBoolOptionValue (inDomainName.stringValue (),\n"
+  "//                                                 inIdentifier.stringValue (),\n"
+  "//                                                 inValue.boolValue ()) ;\n"
+  "//  }\n"
+  "//}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "//   @u32 options                                                                               \n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "//GGS__5B_StringString_5D_ GGS_Application::class_func_uintOptionNameList (LOCATION_ARGS) {\n"
+  "//  GGS__5B_StringString_5D_ result = GGS__5B_StringString_5D_::init (nullptr COMMA_THERE) ;\n"
+  "//  GenericUniqueArray <String> array ;\n"
+  "//  UIntCommandLineOption::getUIntOptionNameList (array) ;\n"
+  "//  for (int32_t i=0 ; i<array.count () ; i+=2) {\n"
+  "//    const GGS_StringString v = GGS_StringString (GGS_String (array (i COMMA_THERE)), GGS_String (array (i+1 COMMA_THERE))) ;\n"
+  "//    result.plusPlusAssignOperation (v COMMA_THERE) ;\n"
+  "//  }\n"
+  "//  return result ;\n"
+  "//}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "\n"
+  "//GGS_Char GGS_Application::class_func_uintOptionInvocationCharacter (const GGS_String & inDomainName,\n"
+  "//                                                                    const GGS_String & inIdentifier\n"
+  "//                                                                    COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "//  GGS_Char result ;\n"
+  "//  if (inDomainName.isValid () && inIdentifier.isValid ()) {\n"
+  "//    const utf32 c = UIntCommandLineOption::getUIntOptionInvocationLetter (inDomainName.stringValue (), inIdentifier.stringValue ()) ;\n"
+  "//    result = GGS_Char (c) ;\n"
+  "//  }\n"
+  "//  return result ;\n"
+  "//}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "//GGS_String GGS_Application::class_func_uintOptionInvocationString (const GGS_String & inDomainName,\n"
+  "//                                                                   const GGS_String & inIdentifier\n"
+  "//                                                                   COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "//  GGS_String result ;\n"
+  "//  if (inDomainName.isValid () && inIdentifier.isValid ()) {\n"
+  "//    const String s = UIntCommandLineOption::getUIntOptionInvocationString (inDomainName.stringValue (), inIdentifier.stringValue ()) ;\n"
+  "//    result = GGS_String (s) ;\n"
+  "//  }\n"
+  "//  return result ;\n"
+  "//}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "//GGS_String GGS_Application::class_func_uintOptionCommentString (const GGS_String & inDomainName,\n"
+  "//                                                                const GGS_String & inIdentifier\n"
+  "//                                                                COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "//  GGS_String result ;\n"
+  "//  if (inDomainName.isValid () && inIdentifier.isValid ()) {\n"
+  "//    const String s = UIntCommandLineOption::getUIntOptionCommentString (inDomainName.stringValue (), inIdentifier.stringValue ()) ;\n"
+  "//    result = GGS_String (s) ;\n"
+  "//  }\n"
+  "//  return result ;\n"
+  "//}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "//GGS_u_33__32_ GGS_Application::class_func_uintOptionValue (const GGS_String & inDomainName,\n"
+  "//                                                      const GGS_String & inIdentifier\n"
+  "//                                                      COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "//  GGS_u_33__32_ result ;\n"
+  "//  if (inDomainName.isValid () && inIdentifier.isValid ()) {\n"
+  "//    const uint32_t v = UIntCommandLineOption::getUIntOptionValue (inDomainName.stringValue (), inIdentifier.stringValue ()) ;\n"
+  "//    result = GGS_u_33__32_ (v) ;\n"
+  "//  }\n"
+  "//  return result ;\n"
+  "//}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "//void GGS_Application::class_method_setUIntOptionValue (GGS_String inDomainName,\n"
+  "//                                                       GGS_String inIdentifier,\n"
+  "//                                                       GGS_u_33__32_ inValue\n"
+  "//                                                       COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "//  if (inDomainName.isValid () && inIdentifier.isValid () && inValue.isValid ()) {\n"
+  "//    UIntCommandLineOption::setUIntOptionValue (inDomainName.stringValue (),\n"
+  "//                                                 inIdentifier.stringValue (),\n"
+  "//                                                 inValue.u32 ()) ;\n"
+  "//  }\n"
+  "//}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "//void GGS_Application::class_method_exit (GGS_u_33__32_ inValue\n"
+  "//                                         COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "//  if (inValue.isValid ()) {\n"
+  "//    exit (int (inValue.u32 ())) ;\n"
+  "//  }else{\n"
+  "//    exit (1) ;\n"
+  "//  }\n"
+  "//}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "//   STRING OPTION                                                                               \n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "//GGS__5B_StringString_5D_ GGS_Application::class_func_stringOptionNameList (LOCATION_ARGS) {\n"
+  "//  GGS__5B_StringString_5D_ result = GGS__5B_StringString_5D_::init (nullptr COMMA_THERE) ;\n"
+  "//  GenericUniqueArray <String> array ;\n"
+  "//  StringCommandLineOption::getStringOptionNameList (array) ;\n"
+  "//  for (int32_t i=0 ; i<array.count () ; i+=2) {\n"
+  "//    const GGS_StringString v = GGS_StringString (GGS_String (array (i COMMA_THERE)), GGS_String (array (i+1 COMMA_THERE))) ;\n"
+  "//    result.plusPlusAssignOperation (v COMMA_THERE) ;\n"
+  "//  }\n"
+  "//  return result ;\n"
+  "//}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "//GGS_Char GGS_Application::class_func_stringOptionInvocationCharacter (const GGS_String & inDomainName,\n"
+  "//                                                                      const GGS_String & inIdentifier\n"
+  "//                                                                      COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "//  GGS_Char result ;\n"
+  "//  if (inDomainName.isValid () && inIdentifier.isValid ()) {\n"
+  "//    const utf32 c = StringCommandLineOption::getStringOptionInvocationLetter (inDomainName.stringValue (), inIdentifier.stringValue ()) ;\n"
+  "//    result = GGS_Char (c) ;\n"
+  "//  }\n"
+  "//  return result ;\n"
+  "//}\n"
+  "//\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "//GGS_String GGS_Application::class_func_stringOptionInvocationString (const GGS_String & inDomainName,\n"
+  "//                                                                     const GGS_String & inIdentifier\n"
+  "//                                                                     COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "//  GGS_String result ;\n"
+  "//  if (inDomainName.isValid () && inIdentifier.isValid ()) {\n"
+  "//    const String s = StringCommandLineOption::getStringOptionInvocationString (inDomainName.stringValue (), inIdentifier.stringValue ()) ;\n"
+  "//    result = GGS_String (s) ;\n"
+  "//  }\n"
+  "//  return result ;\n"
+  "//}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "//GGS_String GGS_Application::class_func_stringOptionCommentString (const GGS_String & inDomainName,\n"
+  "//                                                                  const GGS_String & inIdentifier\n"
+  "//                                                                  COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "//  GGS_String result ;\n"
+  "//  if (inDomainName.isValid () && inIdentifier.isValid ()) {\n"
+  "//    const String s = StringCommandLineOption::getStringOptionCommentString (inDomainName.stringValue (), inIdentifier.stringValue ()) ;\n"
+  "//    result = GGS_String (s) ;\n"
+  "//  }\n"
+  "//  return result ;\n"
+  "//}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "//GGS_String GGS_Application::class_func_stringOptionValue (const GGS_String & inDomainName,\n"
+  "//                                                          const GGS_String & inIdentifier\n"
+  "//                                                          COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "//  GGS_String result ;\n"
+  "//  if (inDomainName.isValid () && inIdentifier.isValid ()) {\n"
+  "//    const String v = StringCommandLineOption::getStringOptionValue (inDomainName.stringValue (), inIdentifier.stringValue ()) ;\n"
+  "//    result = GGS_String (v) ;\n"
+  "//  }\n"
+  "//  return result ;\n"
+  "//}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "//void GGS_Application::class_method_setStringOptionValue (GGS_String inDomainName,\n"
+  "//                                                         GGS_String inIdentifier,\n"
+  "//                                                         GGS_String inValue\n"
+  "//                                                         COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "//  if (inDomainName.isValid () && inIdentifier.isValid () && inValue.isValid ()) {\n"
+  "//    StringCommandLineOption::setStringOptionValue (inDomainName.stringValue (),\n"
+  "//                                                     inIdentifier.stringValue (),\n"
+  "//                                                     inValue.stringValue ()) ;\n"
+  "//  }\n"
+  "//}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "//  Version strings\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_Application::class_func_projectVersionString (UNUSED_LOCATION_ARGS) {\n"
+  "  return GGS_String (projectVersionString ()) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_Application::class_func_galgasVersionString (UNUSED_LOCATION_ARGS) {\n"
+  "  return GGS_String (galgasVersionString ()) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "//  Command line arguments\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "//GGS_u_33__32_ GGS_Application::class_func_commandLineArgumentCount (UNUSED_LOCATION_ARGS) {\n"
+  "//  return GGS_u_33__32_ (commandLineArgumentCount ()) ;\n"
+  "//}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "//GGS_String GGS_Application::class_func_commandLineArgumentAtIndex (const GGS_u_33__32_ & inIndex,\n"
+  "//                                                                   Compiler * inCompiler\n"
+  "//                                                                   COMMA_LOCATION_ARGS) {\n"
+  "//  GGS_String result ;\n"
+  "//  if (inIndex.isValid ()) {\n"
+  "//    const uint32_t idx = inIndex.u32 () ;\n"
+  "//    if (idx < commandLineArgumentCount ()) {\n"
+  "//      result = GGS_String (commandLineArgumentAtIndex (idx)) ;\n"
+  "//    }else{\n"
+  "//      String message ;\n"
+  "//      message.appendCString (\"@application.commandLineArgumentAtIndex: index \") ;\n"
+  "//      message.appendUnsigned (idx) ;\n"
+  "//      message.appendCString (\" >= argument count = \") ;\n"
+  "//      message.appendUnsigned (commandLineArgumentCount ()) ;\n"
+  "//      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;\n"
+  "//    }\n"
+  "//  }\n"
+  "//  return result ;\n"
+  "//}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------*\n"
+  "\n"
+  "GGS_StringSet GGS_Application::class_func_keywordIdentifierSet (LOCATION_ARGS) {\n"
+  "  GGS_StringSet result = GGS_StringSet::init (THERE) ;\n"
+  "  GenericUniqueArray <String> list ;\n"
+  "  LexiqueIntrospection::getKeywordListNames (list) ;\n"
+  "  for (int32_t i=0 ; i < list.count () ; i++) {\n"
+  "    result.plusPlusAssignOperation (GGS_String (list (i COMMA_HERE)) COMMA_HERE) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------*\n"
+  "\n"
+  "GGS__5B_String_5D_ GGS_Application::class_func_keywordListForIdentifier (const GGS_String & inIdentifier\n"
+  "                                                                         COMMA_LOCATION_ARGS) {\n"
+  "  GGS__5B_String_5D_ result ;\n"
+  "  if (inIdentifier.isValid ()) {\n"
+  "    result = GGS__5B_String_5D_::init (THERE) ;\n"
+  "    GenericUniqueArray <String> list ;\n"
+  "    bool found = false ;\n"
+  "    LexiqueIntrospection::getKeywordListForIdentifier (inIdentifier.stringValue(), found, list) ;\n"
+  "    for (int32_t i=0 ; i < list.count () ; i++) {\n"
+  "      result.plusPlusAssignOperation (GGS_String (list (i COMMA_HERE)) COMMA_HERE) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+   ;
+
+const RegularFileWrapper gWrapperFile_137_libpmFileWrapper (
+  "GGS_Application.cpp",
+  "cpp",
+  true, // Text file
+ 18117, // Text length
+  gWrapperFileContent_137_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/GGS_BigInt.cpp'
@@ -29581,53 +28620,53 @@ const char * gWrapperFileContent_99_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_BigInt::getter_string (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
+  "GGS_String GGS_BigInt::getter_string (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
   "  if (isValid ()) {\n"
-  "    result = GGS_string (mValue.decimalString ()) ;\n"
+  "    result = GGS_String (mValue.decimalString ()) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_BigInt::getter_description (UNUSED_LOCATION_ARGS) const {\n"
+  "GGS_String GGS_BigInt::getter_description (UNUSED_LOCATION_ARGS) const {\n"
   "  String s ;\n"
   "  if (isValid ()) {\n"
   "    s = mValue.decimalString () ;\n"
   "  }else{\n"
   "    s.appendCString (\"<not built>\") ;\n"
   "  }\n"
-  "  return GGS_string (s) ;\n"
+  "  return GGS_String (s) ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_BigInt::getter_spacedString (const GGS_u_33__32_ & inSeparation COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
+  "GGS_String GGS_BigInt::getter_spacedString (const GGS_u_33__32_ & inSeparation COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
   "  if (isValid () && inSeparation.isValid ()) {\n"
-  "    result = GGS_string (mValue.spacedDecimalString (inSeparation.u32 ())) ;\n"
+  "    result = GGS_String (mValue.spacedDecimalString (inSeparation.u32 ())) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_BigInt::getter_hexString (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
+  "GGS_String GGS_BigInt::getter_hexString (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
   "  if (isValid ()) {\n"
-  "    result = GGS_string (mValue.hexString ()) ;\n"
+  "    result = GGS_String (mValue.hexString ()) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_BigInt::getter_hexStringSeparatedBy (const GGS_Char & inSeparator,\n"
+  "GGS_String GGS_BigInt::getter_hexStringSeparatedBy (const GGS_Char & inSeparator,\n"
   "                                                          const GGS_u_33__32_ & inGroup,\n"
   "                                                          Compiler * inCompiler\n"
   "                                                          COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
+  "  GGS_String result ;\n"
   "  if (isValid () && inSeparator.isValid () && inGroup.isValid ()) {\n"
   "    const int group = (int) inGroup.u32 () ;\n"
   "    if (group <= 0) {\n"
@@ -29638,7 +28677,7 @@ const char * gWrapperFileContent_99_libpmFileWrapper =
   "      for (int i = (int) (s.length () - group) ; i > 0 ; i -= group) {\n"
   "        s.insertCharacterAtIndex (separator, i COMMA_HERE) ;\n"
   "      }\n"
-  "      result = GGS_string (String (\"0x\") + s) ;\n"
+  "      result = GGS_String (String (\"0x\") + s) ;\n"
   "    }\n"
   "  }\n"
   "  return result ;\n"
@@ -29646,10 +28685,10 @@ const char * gWrapperFileContent_99_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_BigInt::getter_xString (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
+  "GGS_String GGS_BigInt::getter_xString (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
   "  if (isValid ()) {\n"
-  "    result = GGS_string (mValue.xString ()) ;\n"
+  "    result = GGS_String (mValue.xString ()) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -30075,6 +29114,1108 @@ const RegularFileWrapper gWrapperFile_99_libpmFileWrapper (
   gWrapperFileContent_99_libpmFileWrapper
 ) ;
 
+//--- File 'galgas/GGS_BinarySet.cpp'
+
+const char * gWrapperFileContent_121_libpmFileWrapper = 
+  "//--------------------------------------------------------------------------------------------------\n"
+  "//\n"
+  "//  Created january 22, 2007.\n"
+  "//\n"
+  "//  Copyright (C) 2007, ..., 2024 Pierre Molinaro.\n"
+  "//\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "#include \"all-predefined-types.h\"\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet::GGS_BinarySet (void) :\n"
+  "mIsValid (false),\n"
+  "mBDD () {\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet::GGS_BinarySet (const BinaryDecisionDiagram & inOperand_mBDD) :\n"
+  "mIsValid (true),\n"
+  "mBDD (inOperand_mBDD) {\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::init (UNUSED_LOCATION_ARGS) {\n"
+  "  return GGS_BinarySet (BinaryDecisionDiagram ()) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::class_func_empty (UNUSED_LOCATION_ARGS) {\n"
+  "  return GGS_BinarySet (BinaryDecisionDiagram ()) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::class_func_full (UNUSED_LOCATION_ARGS) {\n"
+  "  BinaryDecisionDiagram bdd ;\n"
+  "  bdd.setToTrue () ;\n"
+  "  return GGS_BinarySet (bdd) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::init_21_bit (const GGS_u_33__32_ & inBitIndex\n"
+  "                                          COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "  GGS_BinarySet result ;\n"
+  "  if (inBitIndex.isValid ()) {\n"
+  "    const uint32_t bitIndex = inBitIndex.u32 () ;\n"
+  "    const BinaryDecisionDiagram bdd (bitIndex, true) ;\n"
+  "    result = GGS_BinarySet (bdd) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::init_21_predicateString (const GGS_String & inBitString,\n"
+  "                                                      Compiler * inCompiler\n"
+  "                                                      COMMA_LOCATION_ARGS) {\n"
+  "  GGS_BinarySet result ;\n"
+  "  if (inBitString.isValid ()) {\n"
+  "    const String bitString = inBitString.stringValue () ;\n"
+  "    const int32_t stringLength = bitString.length () ;\n"
+  "    int32_t stringIndex = 0 ;\n"
+  "    bool ok = true ;\n"
+  "    BinaryDecisionDiagram resultBDD ;\n"
+  "    while ((stringIndex < stringLength) && ok) {\n"
+  "      utf32 cc = bitString.charAtIndex (stringIndex COMMA_HERE) ;\n"
+  "      String s ;\n"
+  "      while ((stringIndex < stringLength) && ((cc.u32 () == '0') || (cc.u32 () == '1') || (cc.u32 () == 'X') || (cc.u32 () == ' '))) {\n"
+  "        s.appendChar (cc) ;\n"
+  "        stringIndex += 1 ;\n"
+  "        if (stringIndex < stringLength) {\n"
+  "          cc = bitString.charAtIndex (stringIndex COMMA_HERE) ;\n"
+  "        }\n"
+  "      }\n"
+  "      if (s.length () > 0) {\n"
+  "        BinaryDecisionDiagram v ; v.setToTrue () ;\n"
+  "        uint32_t bitIndex = 0 ;\n"
+  "        for (int32_t i=s.length () - 1 ; i>=0 ; i--) {\n"
+  "          const utf32 c = s.charAtIndex (i COMMA_HERE) ;\n"
+  "          if (c.u32 () == '0') {\n"
+  "            v &= BinaryDecisionDiagram (bitIndex, false) ;\n"
+  "            bitIndex += 1 ;\n"
+  "          }else if (c.u32 () == '1') {\n"
+  "            v &= BinaryDecisionDiagram (bitIndex, true) ;\n"
+  "            bitIndex += 1 ;\n"
+  "          }else if (c.u32 () == 'X') {\n"
+  "            bitIndex += 1 ;\n"
+  "          }\n"
+  "        }\n"
+  "        resultBDD |= v ;\n"
+  "      }\n"
+  "      if (stringIndex < stringLength) {\n"
+  "        ok = cc.u32 () == '|' ;\n"
+  "        stringIndex += 1 ;\n"
+  "      }\n"
+  "    }\n"
+  "    if (ok) {\n"
+  "      result = GGS_BinarySet (resultBDD) ;\n"
+  "    }else{\n"
+  "      String message (\"invalid query string near index \") ;\n"
+  "      message.appendSigned (stringIndex) ;\n"
+  "      inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "static GGS_BinarySet binarySetWithComparison (Compiler * inCompiler,\n"
+  "                                              const GGS_u_33__32_ & inLeftFirstIndex,\n"
+  "                                              const GGS_u_33__32_ & inBitCount,\n"
+  "                                              const BinaryDecisionDiagram::compareEnum inComparison,\n"
+  "                                              const GGS_u_33__32_ & inRightFirstIndex\n"
+  "                                              COMMA_LOCATION_ARGS) {\n"
+  "  GGS_BinarySet result ;\n"
+  "  if ((inLeftFirstIndex.isValid ()) && inBitCount.isValid () && (inRightFirstIndex.isValid ())) {\n"
+  "    const uint64_t maxLeft = ((uint64_t) inLeftFirstIndex.u32 ()) + inBitCount.u32 () ;\n"
+  "    const uint64_t maxRight = ((uint64_t) inRightFirstIndex.u32 ()) + inBitCount.u32 () ;\n"
+  "    if (maxLeft > UINT32_MAX) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"left operand upper bit is greater than 2**31-1\" COMMA_THERE) ;\n"
+  "    }else if (maxRight > UINT32_MAX) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"right operand upper bit is greater than 2**31-1\" COMMA_THERE) ;\n"
+  "    }else {\n"
+  "      result = GGS_BinarySet (BinaryDecisionDiagram::varCompareVar (inLeftFirstIndex.u32 (),\n"
+  "                                 inBitCount.u32 (),\n"
+  "                                 inComparison,\n"
+  "                                 inRightFirstIndex.u32 ())) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::class_func_setFromEqualComparison (const GGS_u_33__32_ & inLeftFirstIndex,\n"
+  "                                                                const GGS_u_33__32_ & inBitCount,\n"
+  "                                                                const GGS_u_33__32_ & inRightFirstIndex,\n"
+  "                                                                Compiler * inCompiler\n"
+  "                                                                COMMA_LOCATION_ARGS) {\n"
+  "  return binarySetWithComparison (inCompiler,\n"
+  "                                  inLeftFirstIndex,\n"
+  "                                  inBitCount,\n"
+  "                                  BinaryDecisionDiagram::kEqual,\n"
+  "                                  inRightFirstIndex\n"
+  "                                  COMMA_THERE) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::class_func_setFromNotEqualComparison (const GGS_u_33__32_ & inLeftFirstIndex,\n"
+  "                                                                   const GGS_u_33__32_ & inBitCount,\n"
+  "                                                                   const GGS_u_33__32_ & inRightFirstIndex,\n"
+  "                                                                   Compiler * inCompiler\n"
+  "                                                                   COMMA_LOCATION_ARGS) {\n"
+  "  return binarySetWithComparison (inCompiler,\n"
+  "                                  inLeftFirstIndex,\n"
+  "                                  inBitCount,\n"
+  "                                  BinaryDecisionDiagram::kNotEqual,\n"
+  "                                  inRightFirstIndex\n"
+  "                                  COMMA_THERE) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::class_func_setFromLowerOrEqualComparison (const GGS_u_33__32_ & inLeftFirstIndex,\n"
+  "                                                                       const GGS_u_33__32_ & inBitCount,\n"
+  "                                                                       const GGS_u_33__32_ & inRightFirstIndex,\n"
+  "                                                                       Compiler * inCompiler\n"
+  "                                                                       COMMA_LOCATION_ARGS) {\n"
+  "  return binarySetWithComparison (inCompiler,\n"
+  "                                  inLeftFirstIndex,\n"
+  "                                  inBitCount,\n"
+  "                                  BinaryDecisionDiagram::kLowerOrEqual,\n"
+  "                                  inRightFirstIndex\n"
+  "                                  COMMA_THERE) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::class_func_setFromGreaterOrEqualComparison (const GGS_u_33__32_ & inLeftFirstIndex,\n"
+  "                                                                         const GGS_u_33__32_ & inBitCount,\n"
+  "                                                                         const GGS_u_33__32_ & inRightFirstIndex,\n"
+  "                                                                         Compiler * inCompiler\n"
+  "                                                                         COMMA_LOCATION_ARGS) {\n"
+  "  return binarySetWithComparison (inCompiler,\n"
+  "                                  inLeftFirstIndex,\n"
+  "                                  inBitCount,\n"
+  "                                  BinaryDecisionDiagram::kGreaterOrEqual,\n"
+  "                                  inRightFirstIndex\n"
+  "                                  COMMA_THERE) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::class_func_setFromStrictLowerComparison (const GGS_u_33__32_ & inLeftFirstIndex,\n"
+  "                                                                      const GGS_u_33__32_ & inBitCount,\n"
+  "                                                                      const GGS_u_33__32_ & inRightFirstIndex,\n"
+  "                                                                      Compiler * inCompiler\n"
+  "                                                                      COMMA_LOCATION_ARGS) {\n"
+  "  return binarySetWithComparison (inCompiler,\n"
+  "                                  inLeftFirstIndex,\n"
+  "                                  inBitCount,\n"
+  "                                  BinaryDecisionDiagram::kStrictLower,\n"
+  "                                  inRightFirstIndex\n"
+  "                                  COMMA_THERE) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::class_func_setFromStrictGreaterComparison (const GGS_u_33__32_ & inLeftFirstIndex,\n"
+  "                                                                        const GGS_u_33__32_ & inBitCount,\n"
+  "                                                                        const GGS_u_33__32_ & inRightFirstIndex,\n"
+  "                                                                        Compiler * inCompiler\n"
+  "                                                                        COMMA_LOCATION_ARGS) {\n"
+  "  return binarySetWithComparison (inCompiler,\n"
+  "                                  inLeftFirstIndex,\n"
+  "                                  inBitCount,\n"
+  "                                  BinaryDecisionDiagram::kStrictGreater,\n"
+  "                                  inRightFirstIndex\n"
+  "                                  COMMA_THERE) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "static GGS_BinarySet binarySetWithComparisonWithConstant (Compiler * inCompiler,\n"
+  "                                                          const GGS_u_33__32_ & inBitIndex,\n"
+  "                                                          const GGS_u_33__32_ & inBitCount,\n"
+  "                                                          const BinaryDecisionDiagram::compareEnum inComparison,\n"
+  "                                                          const GGS_U_36__34_ & inConstant\n"
+  "                                                          COMMA_LOCATION_ARGS) {\n"
+  "  GGS_BinarySet result ;\n"
+  "  if ((inBitIndex.isValid ()) && inBitCount.isValid () && (inConstant.isValid ())) {\n"
+  "    const uint64_t maxLeft = ((uint64_t) inBitIndex.u32 ()) + inBitCount.u32 () ;\n"
+  "    if (maxLeft > UINT32_MAX) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"left operand upper bit is greater than 2**31-1\" COMMA_THERE) ;\n"
+  "    }else {\n"
+  "      result = GGS_BinarySet (BinaryDecisionDiagram::varCompareConst (inBitIndex.u32 (),\n"
+  "                                 inBitCount.u32 (),\n"
+  "                                 inComparison,\n"
+  "                                 inConstant.u64 ())) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::class_func_setFromEqualToConstant (const GGS_u_33__32_ & inBitIndex,\n"
+  "                                                                const GGS_u_33__32_ & inBitCount,\n"
+  "                                                                const GGS_U_36__34_ & inConstant,\n"
+  "                                                                Compiler * inCompiler\n"
+  "                                                                COMMA_LOCATION_ARGS) {\n"
+  "  return binarySetWithComparisonWithConstant (inCompiler,\n"
+  "                                              inBitIndex,\n"
+  "                                              inBitCount,\n"
+  "                                              BinaryDecisionDiagram::kEqual,\n"
+  "                                              inConstant\n"
+  "                                              COMMA_THERE) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::class_func_setFromNotEqualToConstant (const GGS_u_33__32_ & inBitIndex,\n"
+  "                                                                   const GGS_u_33__32_ & inBitCount,\n"
+  "                                                                   const GGS_U_36__34_ & inConstant,\n"
+  "                                                                   Compiler * inCompiler\n"
+  "                                                                   COMMA_LOCATION_ARGS) {\n"
+  "  return binarySetWithComparisonWithConstant (inCompiler,\n"
+  "                                              inBitIndex,\n"
+  "                                              inBitCount,\n"
+  "                                              BinaryDecisionDiagram::kNotEqual,\n"
+  "                                              inConstant\n"
+  "                                              COMMA_THERE) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::class_func_setFromLowerOrEqualToConstant (const GGS_u_33__32_ & inBitIndex,\n"
+  "                                                                       const GGS_u_33__32_ & inBitCount,\n"
+  "                                                                       const GGS_U_36__34_ & inConstant,\n"
+  "                                                                       Compiler * inCompiler\n"
+  "                                                                       COMMA_LOCATION_ARGS) {\n"
+  "  return binarySetWithComparisonWithConstant (inCompiler,\n"
+  "                                              inBitIndex,\n"
+  "                                              inBitCount,\n"
+  "                                              BinaryDecisionDiagram::kLowerOrEqual,\n"
+  "                                              inConstant\n"
+  "                                              COMMA_THERE) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::class_func_setFromStrictLowerThanConstant (const GGS_u_33__32_ & inBitIndex,\n"
+  "                                                                        const GGS_u_33__32_ & inBitCount,\n"
+  "                                                                        const GGS_U_36__34_ & inConstant,\n"
+  "                                                                        Compiler * inCompiler\n"
+  "                                                                        COMMA_LOCATION_ARGS) {\n"
+  "  return binarySetWithComparisonWithConstant (inCompiler,\n"
+  "                                              inBitIndex,\n"
+  "                                              inBitCount,\n"
+  "                                              BinaryDecisionDiagram::kStrictLower,\n"
+  "                                              inConstant\n"
+  "                                              COMMA_THERE) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::class_func_setFromGreaterOrEqualToConstant (const GGS_u_33__32_ & inBitIndex,\n"
+  "                                                                         const GGS_u_33__32_ & inBitCount,\n"
+  "                                                                         const GGS_U_36__34_ & inConstant,\n"
+  "                                                                         Compiler * inCompiler\n"
+  "                                                                         COMMA_LOCATION_ARGS) {\n"
+  "  return binarySetWithComparisonWithConstant (inCompiler,\n"
+  "                                              inBitIndex,\n"
+  "                                              inBitCount,\n"
+  "                                              BinaryDecisionDiagram::kGreaterOrEqual,\n"
+  "                                              inConstant\n"
+  "                                              COMMA_THERE) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::class_func_setFromStrictGreaterThanConstant (const GGS_u_33__32_ & inBitIndex,\n"
+  "                                                                          const GGS_u_33__32_ & inBitCount,\n"
+  "                                                                          const GGS_U_36__34_ & inConstant,\n"
+  "                                                                          Compiler * inCompiler\n"
+  "                                                                          COMMA_LOCATION_ARGS) {\n"
+  "  return binarySetWithComparisonWithConstant (inCompiler,\n"
+  "                                              inBitIndex,\n"
+  "                                              inBitCount,\n"
+  "                                              BinaryDecisionDiagram::kStrictGreater,\n"
+  "                                              inConstant\n"
+  "                                              COMMA_THERE) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "#ifdef PRAGMA_MARK_ALLOWED\n"
+  "  #pragma mark Operators\n"
+  "#endif\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::operator_xor (const GGS_BinarySet & inOperand2\n"
+  "                                           COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_BinarySet result ;\n"
+  "  if (isValid () && inOperand2.isValid ()) {\n"
+  "    result = GGS_BinarySet (mBDD.notEqualTo (inOperand2.mBDD)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::operator_and (const GGS_BinarySet & inOperand2\n"
+  "                                           COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_BinarySet result ;\n"
+  "  if (isValid () && inOperand2.isValid ()) {\n"
+  "    result = GGS_BinarySet (mBDD & inOperand2.mBDD) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::operator_or (const GGS_BinarySet & inOperand2\n"
+  "                                          COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_BinarySet result ;\n"
+  "  if (isValid () && inOperand2.isValid ()) {\n"
+  "    result = GGS_BinarySet (mBDD | inOperand2.mBDD) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::operator_tilde (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_BinarySet result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_BinarySet (~ mBDD) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_BinarySet::getter_description (UNUSED_LOCATION_ARGS) const {\n"
+  "  String s ;\n"
+  "  if (!isValid ()) {\n"
+  "    s.appendCString (\"<not built>\") ;\n"
+  "  }else if (mBDD.isFalse ()) {\n"
+  "    s = \"false\" ;\n"
+  "  }else if (mBDD.isTrue ()) {\n"
+  "    s = \"true\" ;\n"
+  "  }else{\n"
+  "    const uint32_t nodeCount = mBDD.getBDDnodesCount () ;\n"
+  "    s.appendUnsigned (nodeCount) ;\n"
+  "    s.appendCString (\" node\") ;\n"
+  "    if (nodeCount > 1) {\n"
+  "      s.appendCString (\"s\") ;\n"
+  "    }\n"
+  "  }\n"
+  "  return GGS_String (s) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Bool GGS_BinarySet::getter_containsValue (const GGS_U_36__34_ & inValue,\n"
+  "                                              const GGS_u_33__32_ & inFirstBit,\n"
+  "                                              const GGS_u_33__32_ & inBitCount\n"
+  "                                              COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
+  "  if (isValid () && inValue.isValid () && inFirstBit.isValid () && inBitCount.isValid ()) {\n"
+  "     const uint64_t value = inValue.u64 () ;\n"
+  "     const uint32_t firstBit = inFirstBit.u32 () ;\n"
+  "     const uint32_t bitCount = inBitCount.u32 () ;\n"
+  "     result = GGS_Bool (mBDD.containsValue64 (value, firstBit, bitCount)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::getter_ITE (const GGS_BinarySet & inTHENoperand,\n"
+  "                                         const GGS_BinarySet & inELSEoperand\n"
+  "                                         COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_BinarySet result ;\n"
+  "  if (isValid () && inTHENoperand.isValid () && inELSEoperand.isValid ()) {\n"
+  "    result = GGS_BinarySet (BinaryDecisionDiagram::ite (mBDD, inTHENoperand.mBDD, inELSEoperand.mBDD)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::getter_implies (const GGS_BinarySet & inOperand\n"
+  "                                             COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_BinarySet result ;\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    result = GGS_BinarySet ((~ mBDD) | inOperand.mBDD) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::getter_equalTo (const GGS_BinarySet & inOperand\n"
+  "                                             COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_BinarySet result ;\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    result = GGS_BinarySet (mBDD.equalTo (inOperand.mBDD)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::getter_notEqualTo (const GGS_BinarySet & inOperand\n"
+  "                                                COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_BinarySet result ;\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    result = GGS_BinarySet (mBDD.notEqualTo (inOperand.mBDD)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::getter_lowerOrEqualTo (const GGS_BinarySet & inOperand\n"
+  "                                                    COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_BinarySet result ;\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    result = GGS_BinarySet (mBDD.lowerOrEqual (inOperand.mBDD)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::getter_greaterOrEqualTo (const GGS_BinarySet & inOperand\n"
+  "                                                      COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_BinarySet result ;\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    result = GGS_BinarySet (mBDD.greaterOrEqual (inOperand.mBDD)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::getter_strictLowerThan (const GGS_BinarySet & inOperand\n"
+  "                                                     COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_BinarySet result ;\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    result = GGS_BinarySet (mBDD.lowerThan (inOperand.mBDD)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::getter_strictGreaterThan (const GGS_BinarySet & inOperand\n"
+  "                                                       COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_BinarySet result ;\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    result = GGS_BinarySet (mBDD.greaterThan (inOperand.mBDD)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Bool GGS_BinarySet::getter_isFull (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_Bool (mBDD.isTrue ()) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Bool GGS_BinarySet::getter_isEmpty (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_Bool (mBDD.isFalse ()) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_u_33__32_ GGS_BinarySet::getter_significantVariableCount (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_u_33__32_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_u_33__32_ (mBDD.significantVariableCount ()) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_U_36__34_ GGS_BinarySet::getter_valueCount (const GGS_u_33__32_ & inVariableCount,\n"
+  "                                                   Compiler * inCompiler\n"
+  "                                                   COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_U_36__34_ result ;\n"
+  "  if (isValid () && inVariableCount.isValid ()) {\n"
+  "    if (mBDD.significantVariableCount () > inVariableCount.u32 ()) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"needed variable count is greater than variable count argument\" COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      result = GGS_U_36__34_ (mBDD.valueCount64 (inVariableCount.u32 ())) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BigInt GGS_BinarySet::getter_bigValueCount (const GGS_u_33__32_ & inVariableCount,\n"
+  "                                                Compiler * inCompiler\n"
+  "                                                COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_BigInt result ;\n"
+  "  if (isValid () && inVariableCount.isValid ()) {\n"
+  "    if (mBDD.significantVariableCount () > inVariableCount.u32 ()) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"needed variable count is greater than variable count argument\" COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      const UInt128 r = mBDD.valueCount128 (inVariableCount.u32 ()) ;\n"
+  "      const uint64_t u64Array [2] = {r.high (), r.low ()} ;\n"
+  "      result = GGS_BigInt (BigSigned (true, 2, u64Array)) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_U_36__34_ GGS_BinarySet::getter_compressedValueCount (UNUSED_LOCATION_ARGS) const {\n"
+  "  GenericUniqueArray <String> valuesArray ;\n"
+  "  mBDD.buildCompressedLittleEndianStringValueArray (valuesArray COMMA_HERE) ;\n"
+  "  return GGS_U_36__34_ ((uint32_t) valuesArray.count ()) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS__5B_U_36__34__5D_ GGS_BinarySet::getter_uint_36__34_ValueList (const GGS_u_33__32_ & inVariableCount\n"
+  "                                                                   COMMA_LOCATION_ARGS) const {\n"
+  "  GGS__5B_U_36__34__5D_ result ;\n"
+  "  if (isValid () && inVariableCount.isValid ()) {\n"
+  "    GenericUniqueArray <uint64_t> valuesArray ;\n"
+  "    mBDD.buildValue64Array (valuesArray, inVariableCount.u32 ()) ;\n"
+  "    result = GGS__5B_U_36__34__5D_::init (THERE) ;\n"
+  "    for (int32_t i=0 ; i<valuesArray.count () ; i++) {\n"
+  "      const uint64_t v = valuesArray (i COMMA_HERE) ;\n"
+  "      result.plusPlusAssignOperation (GGS_U_36__34_ (v) COMMA_HERE) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS__5B_String_5D_ GGS_BinarySet::getter_stringValueListWithNameList (const GGS_u_33__32_ & inVariableCount,\n"
+  "                                                                      const GGS__5B_String_5D_ & inStringList,\n"
+  "                                                                      Compiler * inCompiler\n"
+  "                                                                      COMMA_LOCATION_ARGS) const {\n"
+  "  GGS__5B_String_5D_ result ;\n"
+  "  if (isValid () && inVariableCount.isValid () && inStringList.isValid ()) {\n"
+  "    GenericUniqueArray <uint64_t> valuesArray ;\n"
+  "    mBDD.buildValue64Array (valuesArray, inVariableCount.u32 ()) ;\n"
+  "    result = GGS__5B_String_5D_::init (THERE) ;\n"
+  "    for (int32_t i=0 ; i<valuesArray.count () ; i++) {\n"
+  "      const uint32_t v = (uint32_t) (valuesArray (i COMMA_HERE) & UINT32_MAX) ;\n"
+  "      GGS_u_33__32_ object = GGS_u_33__32_ (v) ;\n"
+  "      result.plusPlusAssignOperation (inStringList.readSubscript__3F_ (object, inCompiler COMMA_HERE) COMMA_HERE) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS__5B_String_5D_ GGS_BinarySet::getter_compressedStringValueList (const GGS_u_33__32_ & inVariableCount,\n"
+  "                                                                    Compiler * inCompiler\n"
+  "                                                                    COMMA_LOCATION_ARGS) const {\n"
+  "  GGS__5B_String_5D_ result ;\n"
+  "  if (isValid () && inVariableCount.isValid ()) {\n"
+  "    const uint32_t variableCount = inVariableCount.u32 () ;\n"
+  "    const uint32_t actualVariableCount = mBDD.significantVariableCount () ;\n"
+  "    if (actualVariableCount > variableCount) {\n"
+  "      String message ;\n"
+  "      message.appendCString (\"variable count argument (\") ;\n"
+  "      message.appendSigned (variableCount) ;\n"
+  "      message.appendCString (\") is lower than actual variable count (\") ;\n"
+  "      message.appendSigned (actualVariableCount) ;\n"
+  "      message.appendCString (\"); it should be greater or equal\") ;\n"
+  "      inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      GenericUniqueArray <String> valuesArray ;\n"
+  "      mBDD.buildCompressedBigEndianStringValueArray (valuesArray, variableCount COMMA_THERE) ;\n"
+  "      result = GGS__5B_String_5D_::init (THERE) ;\n"
+  "      for (int32_t i=0 ; i<valuesArray.count () ; i++) {\n"
+  "        const String v = valuesArray (i COMMA_HERE) ;\n"
+  "        result.plusPlusAssignOperation (GGS_String (v) COMMA_HERE) ;\n"
+  "      }\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS__5B_String_5D_ GGS_BinarySet::getter_stringValueList (const GGS_u_33__32_ & inVariableCount\n"
+  "                                                          COMMA_LOCATION_ARGS) const {\n"
+  "  GGS__5B_String_5D_ result ;\n"
+  "  if (isValid () && inVariableCount.isValid ()) {\n"
+  "    GenericUniqueArray <String> valuesArray ;\n"
+  "    mBDD.buildBigEndianStringValueArray (valuesArray, inVariableCount.u32 ()) ;\n"
+  "    result = GGS__5B_String_5D_::init (THERE) ;\n"
+  "    for (int32_t i=0 ; i<valuesArray.count () ; i++) {\n"
+  "      const String v = valuesArray (i COMMA_HERE) ;\n"
+  "      result.plusPlusAssignOperation (GGS_String (v) COMMA_HERE) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_BinarySet::getter_predicateStringValue (LOCATION_ARGS) const {\n"
+  "  return GGS_String (mBDD.queryStringValue (THERE)) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::getter_forAllOnBitIndex (const GGS_u_33__32_ & inVariableIndex\n"
+  "                                                      COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_BinarySet result ;\n"
+  "  if (isValid()) {\n"
+  "    result = GGS_BinarySet (mBDD.forallOnBitNumber (inVariableIndex.u32 ())) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::getter_forAllOnBitIndexAndBeyond (const GGS_u_33__32_ & inVariableIndex\n"
+  "                                                               COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_BinarySet result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_BinarySet (mBDD.forallOnBitsAfterNumber (inVariableIndex.u32 ())) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::getter_existOnBitIndex (const GGS_u_33__32_ & inVariableIndex\n"
+  "                                                     COMMA_UNUSED_LOCATION_ARGS)const  {\n"
+  "  GGS_BinarySet result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_BinarySet (mBDD.existsOnBitNumber (inVariableIndex.u32 ())) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::getter_existOnBitIndexAndBeyond (const GGS_u_33__32_ & inVariableIndex\n"
+  "                                                              COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_BinarySet result ;\n"
+  "  if (isValid () && inVariableIndex.isValid ()) {\n"
+  "    result = GGS_BinarySet (mBDD.existsOnBitsAfterNumber (inVariableIndex.u32 ())) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_BinarySet::getter_print (const GGS__5B_String_5D_ & inVariableList,\n"
+  "                                        const GGS__5B_u_33__32__5D_ & inBDDCount\n"
+  "                                        COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if (isValid () && inVariableList.isValid () && inBDDCount.isValid ()) {\n"
+  "    GenericUniqueArray <String> variablesNames ;\n"
+  "    GenericUniqueArray <int32_t> bitCounts ;\n"
+  "    UpEnumerator__5B_String_5D_ variableEnumerator (inVariableList) ;\n"
+  "    UpEnumerator__5B_u_33__32__5D_ bddCountEnumerator (inBDDCount) ;\n"
+  "    while (variableEnumerator.hasCurrentObject () && bddCountEnumerator.hasCurrentObject ()) {\n"
+  "      const String name = variableEnumerator.current (HERE).stringValue () ;\n"
+  "      variablesNames.appendObject (name) ;\n"
+  "      const uint32_t bddCount = bddCountEnumerator.current (HERE).u32 () ;\n"
+  "      bitCounts.appendObject ((int32_t) bddCount) ;\n"
+  "      variableEnumerator.gotoNextObject () ;\n"
+  "      bddCountEnumerator.gotoNextObject () ;\n"
+  "    }\n"
+  "    String s ;\n"
+  "    mBDD.print (s, variablesNames, bitCounts) ;\n"
+  "    result = GGS_String (s) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::getter_transformedBy (const GGS__5B_u_33__32__5D_ & inTransformationArray\n"
+  "                                                   COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_BinarySet result ;\n"
+  "  if (isValid () && inTransformationArray.isValid ()) {\n"
+  "    uint32_t * substitutionArray = nullptr ;\n"
+  "    macroMyNewPODArray (substitutionArray, uint32_t, inTransformationArray.count ()) ;\n"
+  "    UpEnumerator__5B_u_33__32__5D_ enumerator (inTransformationArray) ;\n"
+  "    uint32_t idx = 0 ;\n"
+  "    while (enumerator.hasCurrentObject ()) {\n"
+  "      const uint32_t value = enumerator.current (HERE).u32 () ;\n"
+  "      substitutionArray [idx] = value ;\n"
+  "      idx += 1 ;\n"
+  "      enumerator.gotoNextObject () ;\n"
+  "    }\n"
+  "    result = GGS_BinarySet (mBDD.substitution (substitutionArray, idx COMMA_THERE)) ;\n"
+  "    macroMyDeletePODArray (substitutionArray) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_U_36__34_ GGS_BinarySet::getter_nodeCount (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_U_36__34_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_U_36__34_ (mBDD.getBDDnodesCount ()) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_BinarySet::getter_graphviz (const GGS__5B_String_5D_ & inBitNameList\n"
+  "                                           COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if (isValid () && inBitNameList.isValid ()) {\n"
+  "    GenericUniqueArray <String> bitNameArray ;\n"
+  "    UpEnumerator__5B_String_5D_ variableEnumerator (inBitNameList) ;\n"
+  "    while (variableEnumerator.hasCurrentObject ()) {\n"
+  "      const String name = variableEnumerator.current (HERE).stringValue () ;\n"
+  "      bitNameArray.appendObject (name) ;\n"
+  "      variableEnumerator.gotoNextObject () ;\n"
+  "    }\n"
+  "    result = GGS_String (mBDD.graphvizRepresentationWithNames (bitNameArray)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_BinarySet::getter_graphvizDump (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_String (mBDD.graphvizRepresentation ()) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::getter_swap_31__30_ (const GGS_u_33__32_ & inBitCount1,\n"
+  "                                                  const GGS_u_33__32_ & inBitCount2\n"
+  "                                                  COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_BinarySet result ;\n"
+  "  if (isValid () && inBitCount1.isValid () && inBitCount2.isValid ()) {\n"
+  "    const uint32_t bitSize1 = inBitCount1.u32 () ;\n"
+  "    const uint32_t bitSize2 = inBitCount2.u32 () ;\n"
+  "    result = GGS_BinarySet (mBDD.swap10 (bitSize1, bitSize2)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::getter_swap_30__32__31_ (const GGS_u_33__32_ & inBitCount1,\n"
+  "                                                      const GGS_u_33__32_ & inBitCount2,\n"
+  "                                                      const GGS_u_33__32_ & inBitCount3\n"
+  "                                                      COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_BinarySet result ;\n"
+  "  if (isValid () && inBitCount1.isValid () && inBitCount2.isValid () && inBitCount3.isValid ()) {\n"
+  "    const uint32_t bitSize1 = inBitCount1.u32 () ;\n"
+  "    const uint32_t bitSize2 = inBitCount2.u32 () ;\n"
+  "    const uint32_t bitSize3 = inBitCount3.u32 () ;\n"
+  "    result = GGS_BinarySet (mBDD.swap021  (bitSize1, bitSize2, bitSize3)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::getter_swap_31__30__32_ (const GGS_u_33__32_ & inBitCount1,\n"
+  "                                                      const GGS_u_33__32_ & inBitCount2,\n"
+  "                                                      const GGS_u_33__32_ & inBitCount3\n"
+  "                                                      COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_BinarySet result ;\n"
+  "  if (isValid () && inBitCount1.isValid () && inBitCount2.isValid () && inBitCount3.isValid ()) {\n"
+  "    const uint32_t bitSize1 = inBitCount1.u32 () ;\n"
+  "    const uint32_t bitSize2 = inBitCount2.u32 () ;\n"
+  "    const uint32_t bitSize3 = inBitCount3.u32 () ;\n"
+  "    result = GGS_BinarySet (mBDD.swap102 (bitSize1, bitSize2, bitSize3)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::getter_swap_31__32__30_ (const GGS_u_33__32_ & inBitCount1,\n"
+  "                                                      const GGS_u_33__32_ & inBitCount2,\n"
+  "                                                      const GGS_u_33__32_ & inBitCount3\n"
+  "                                                      COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_BinarySet result ;\n"
+  "  if (isValid () && inBitCount1.isValid () && inBitCount2.isValid () && inBitCount3.isValid ()) {\n"
+  "    const uint32_t bitSize1 = inBitCount1.u32 () ;\n"
+  "    const uint32_t bitSize2 = inBitCount2.u32 () ;\n"
+  "    const uint32_t bitSize3 = inBitCount3.u32 () ;\n"
+  "    result = GGS_BinarySet (mBDD.swap120 (bitSize1, bitSize2, bitSize3)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::getter_swap_32__30__31_ (const GGS_u_33__32_ & inBitCount1,\n"
+  "                                                      const GGS_u_33__32_ & inBitCount2,\n"
+  "                                                      const GGS_u_33__32_ & inBitCount3\n"
+  "                                                      COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_BinarySet result ;\n"
+  "  if (isValid () && inBitCount1.isValid () && inBitCount2.isValid () && inBitCount3.isValid ()) {\n"
+  "    const uint32_t bitSize1 = inBitCount1.u32 () ;\n"
+  "    const uint32_t bitSize2 = inBitCount2.u32 () ;\n"
+  "    const uint32_t bitSize3 = inBitCount3.u32 () ;\n"
+  "    result = GGS_BinarySet (mBDD.swap210 (bitSize1, bitSize2, bitSize3)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::getter_swap_32__31__30_ (const GGS_u_33__32_ & inBitCount1,\n"
+  "                                                      const GGS_u_33__32_ & inBitCount2,\n"
+  "                                                      const GGS_u_33__32_ & inBitCount3\n"
+  "                                                      COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_BinarySet result ;\n"
+  "  if (isValid () && inBitCount1.isValid () && inBitCount2.isValid () && inBitCount3.isValid ()) {\n"
+  "    const uint32_t bitSize1 = inBitCount1.u32 () ;\n"
+  "    const uint32_t bitSize2 = inBitCount2.u32 () ;\n"
+  "    const uint32_t bitSize3 = inBitCount3.u32 () ;\n"
+  "    result = GGS_BinarySet (mBDD.swap210 (bitSize1, bitSize2, bitSize3)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::getter_transitiveClosure (const GGS_u_33__32_ & inBitCount\n"
+  "                                                       COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_BinarySet result ;\n"
+  "  if (isValid () && inBitCount.isValid ()) {\n"
+  "    const uint32_t bitCount = inBitCount.u32 () ;\n"
+  "    result = GGS_BinarySet (mBDD.transitiveClosure (bitCount, nullptr)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::getter_accessibleStates (const GGS_BinarySet & inInitialStateSet,\n"
+  "                                                      const GGS_u_33__32_ & inBitCount\n"
+  "                                                      COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "//--- Current object is edge [x, y].\n"
+  "//    Accessible states set is computed by:\n"
+  "// accessible [x] += initial [x] | exists y (accessible [y] & edge [y, x]) ;\n"
+  "  GGS_BinarySet result ;\n"
+  "  if (isValid () && inInitialStateSet.isValid () && inBitCount.isValid ()) {\n"
+  "    result = GGS_BinarySet (mBDD.accessibleStates (inInitialStateSet.mBDD,\n"
+  "                               inBitCount.u32 (),\n"
+  "                               nullptr)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::getter_binarySetByTranslatingFromIndex (const GGS_u_33__32_ & inFirstIndexToTranslate,\n"
+  "                                                                     const GGS_u_33__32_ & inTranslation\n"
+  "                                                                     COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_BinarySet result ;\n"
+  "  if (isValid () && inFirstIndexToTranslate.isValid () && (inTranslation.isValid ())) {\n"
+  "    const uint32_t varCount = mBDD.significantVariableCount () ;\n"
+  "    const uint32_t translation = inTranslation.u32 () ;\n"
+  "    if ((varCount == 0) || (translation == 0)) {\n"
+  "      result = *this ;\n"
+  "    }else{\n"
+  "      const uint32_t firstIndex = inFirstIndexToTranslate.u32 () ;\n"
+  "      uint32_t * substitionArray = nullptr ;\n"
+  "      macroMyNewArray (substitionArray, uint32_t, varCount) ;\n"
+  "      for (uint32_t i=0 ; i<varCount ; i++) {\n"
+  "        substitionArray [i] = i ;\n"
+  "      }\n"
+  "      for (uint32_t i=firstIndex ; i<varCount ; i++) {\n"
+  "        substitionArray [i] = (uint32_t) (substitionArray [i] + translation) ;\n"
+  "      }\n"
+  "      result = GGS_BinarySet (mBDD.substitution (substitionArray, varCount COMMA_THERE)) ;\n"
+  "      macroMyDeleteArray (substitionArray) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::getter_existsOnBitRange (const GGS_u_33__32_ & inFirstIndex,\n"
+  "                                                      const GGS_u_33__32_ & inCount\n"
+  "                                                      COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_BinarySet result ;\n"
+  "  if (isValid () && inFirstIndex.isValid () && inCount.isValid ()) {\n"
+  "    const uint32_t varCount = mBDD.significantVariableCount () ;\n"
+  "    const uint32_t count = inCount.u32 () ;\n"
+  "    if ((varCount == 0) || (count == 0)) {\n"
+  "      result = *this ;\n"
+  "    }else{\n"
+  "      const uint32_t firstIndex = inFirstIndex.u32 () ;\n"
+  "      result = GGS_BinarySet (mBDD.existsOnBitRange (firstIndex, count)) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::getter_transposedBy (const GGS__5B_u_33__32__5D_ & inVector,\n"
+  "                                                  Compiler * inCompiler\n"
+  "                                                  COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_BinarySet result ;\n"
+  "  if (isValid () && inVector.isValid ()) {\n"
+  "    const uint32_t varCount = inVector.count () ;\n"
+  "    uint32_t * substitionArray = nullptr ;\n"
+  "    macroMyNewArray (substitionArray, uint32_t, varCount) ;\n"
+  "    for (uint32_t i=0 ; i<varCount ; i++) {\n"
+  "      const GGS_u_33__32_ v = inVector.readSubscript__3F_ (GGS_u_33__32_ (i), inCompiler COMMA_THERE) ;\n"
+  "      substitionArray [i] = v.u32 () ;\n"
+  "    }\n"
+  "    result = GGS_BinarySet (mBDD.substitution (substitionArray, varCount COMMA_THERE)) ;\n"
+  "    macroMyDeleteArray (substitionArray) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::left_shift_operation (const GGS_u_33__32_ inLeftShiftCount,\n"
+  "                                                   class Compiler * /* inCompiler */\n"
+  "                                                   COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_BinarySet result ;\n"
+  "  if (isValid () && inLeftShiftCount.isValid ()) {\n"
+  "    result = GGS_BinarySet (mBDD.bddByLeftShifting (inLeftShiftCount.u32 ())) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::left_shift_operation (const GGS_BigInt inLeftShiftCount,\n"
+  "                                                   class Compiler * inCompiler\n"
+  "                                                   COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_BinarySet result ;\n"
+  "  if (isValid () && inLeftShiftCount.isValid ()) {\n"
+  "    if (inLeftShiftCount.bigintValue().isStrictlyNegative ()) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"@binaryset left shift by a negative amount\" COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      result = GGS_BinarySet (mBDD.bddByLeftShifting (inLeftShiftCount.bigintValue().u32 ())) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::right_shift_operation (const GGS_u_33__32_ inRightShiftCount,\n"
+  "                                                    class Compiler * /* inCompiler*/\n"
+  "                                                    COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_BinarySet result ;\n"
+  "  if (isValid () && inRightShiftCount.isValid ()) {\n"
+  "    result = GGS_BinarySet (mBDD.bddByRightShifting (inRightShiftCount.u32 ())) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BinarySet GGS_BinarySet::right_shift_operation (const GGS_BigInt inRightShiftCount,\n"
+  "                                                    class Compiler * inCompiler\n"
+  "                                                    COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_BinarySet result ;\n"
+  "  if (isValid () && inRightShiftCount.isValid ()) {\n"
+  "    if (inRightShiftCount.bigintValue().isStrictlyNegative ()) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"@binaryset right shift by a negative amount\" COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      result = GGS_BinarySet (mBDD.bddByRightShifting (inRightShiftCount.bigintValue ().u32 ())) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "ComparisonResult GGS_BinarySet::objectCompare (const GGS_BinarySet & inOperand) const {\n"
+  "  ComparisonResult result = ComparisonResult::invalid ;\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    if (mBDD.integerValue () < inOperand.mBDD.integerValue ()) {\n"
+  "      result = ComparisonResult::firstOperandLowerThanSecond ;\n"
+  "    }else if (mBDD.integerValue () > inOperand.mBDD.integerValue ()) {\n"
+  "      result = ComparisonResult::firstOperandGreaterThanSecond ;\n"
+  "    }else{\n"
+  "      result = ComparisonResult::operandEqual ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_BinarySet::class_method_setNodeTableSize (class GGS_u_33__32_ inTableSize\n"
+  "                                                   COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "  if (inTableSize.isValid ()) {\n"
+  "    BinaryDecisionDiagram::setHashMapMaxSize (inTableSize.u32 ()) ;\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_BinarySet::class_method_setAndTableSize (class GGS_u_33__32_ inTableSize\n"
+  "                                                  COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "  if (inTableSize.isValid ()) {\n"
+  "    BinaryDecisionDiagram::setANDOperationCacheMaxSize (inTableSize.u32 ()) ;\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+   ;
+
+const RegularFileWrapper gWrapperFile_121_libpmFileWrapper (
+  "GGS_BinarySet.cpp",
+  "cpp",
+  true, // Text file
+ 50406, // Text length
+  gWrapperFileContent_121_libpmFileWrapper
+) ;
+
 //--- File 'galgas/GGS_Bool.cpp'
 
 const char * gWrapperFileContent_104_libpmFileWrapper = 
@@ -30209,24 +30350,24 @@ const char * gWrapperFileContent_104_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_Bool::getter_string (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
+  "GGS_String GGS_Bool::getter_string (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
   "  if (isValid ()) {\n"
-  "    result = GGS_string (mBoolValue \? \"true\" : \"false\") ;\n"
+  "    result = GGS_String (mBoolValue \? \"true\" : \"false\") ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_Bool::getter_description (UNUSED_LOCATION_ARGS) const {\n"
+  "GGS_String GGS_Bool::getter_description (UNUSED_LOCATION_ARGS) const {\n"
   "  String s ;\n"
   "  if (isValid ()) {\n"
   "    s = mBoolValue \? \"true\" : \"false\" ;\n"
   "  }else{\n"
   "    s.appendCString (\"<not built>\") ;\n"
   "  }\n"
-  "  return GGS_string (s) ;\n"
+  "  return GGS_String (s) ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -30348,38 +30489,38 @@ const char * gWrapperFileContent_138_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_Char::getter_string (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
+  "GGS_String GGS_Char::getter_string (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
   "  if (isValid ()) {\n"
   "    String s ;\n"
   "    s.appendChar (mCharValue) ;\n"
-  "    result = GGS_string (s) ;\n"
+  "    result = GGS_String (s) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_Char::getter_description (UNUSED_LOCATION_ARGS) const {\n"
+  "GGS_String GGS_Char::getter_description (UNUSED_LOCATION_ARGS) const {\n"
   "  String s ;\n"
   "  if (isValid ()) {\n"
   "    s.appendChar (mCharValue) ;\n"
   "  }else{\n"
   "    s.appendCString (\"<not built>\") ;\n"
   "  }\n"
-  "  return GGS_string (s) ;\n"
+  "  return GGS_String (s) ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_Char::getter_utf_33__32_CharConstantRepresentation (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
+  "GGS_String GGS_Char::getter_utf_33__32_CharConstantRepresentation (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
   "  if (isValid ()) {\n"
   "    String s ;\n"
   "    s.appendCString (\"utf32 (\") ;\n"
   "    s.appendStringAsCLiteralCharConstant (mCharValue) ;\n"
   "    s.appendCString (\")\") ;\n"
-  "    result = GGS_string (s) ;\n"
+  "    result = GGS_String (s) ;\n"
   "  }\n"
   "  return result ;\n"
   "\n"
@@ -30546,10 +30687,10 @@ const char * gWrapperFileContent_138_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_Char::getter_unicodeName (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
+  "GGS_String GGS_Char::getter_unicodeName (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
   "  if (isValid ()) {\n"
-  "    result = GGS_string (mCharValue.unicodeName ()) ;\n"
+  "    result = GGS_String (mCharValue.unicodeName ()) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -30610,6 +30751,856 @@ const RegularFileWrapper gWrapperFile_138_libpmFileWrapper (
   true, // Text file
  9630, // Text length
   gWrapperFileContent_138_libpmFileWrapper
+) ;
+
+//--- File 'galgas/GGS_Data.cpp'
+
+const char * gWrapperFileContent_130_libpmFileWrapper = 
+  "//--------------------------------------------------------------------------------------------------\n"
+  "//\n"
+  "//  Copyright (C) 2009, ..., 2026 Pierre Molinaro.\n"
+  "//\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "#include \"all-predefined-types.h\"\n"
+  "#include \"galgas-input-output.h\"\n"
+  "#include \"BinaryFileWrite.h\"\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "//   GGS_Data\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Data::GGS_Data (void) :\n"
+  "mIsValid (false),\n"
+  "mData () {\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Data::GGS_Data (const U8Data & inData) :\n"
+  "mIsValid (true),\n"
+  "mData (inData) {\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Data GGS_Data::init (UNUSED_LOCATION_ARGS) {\n"
+  "  return GGS_Data (U8Data ()) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Data GGS_Data::init_21_contentsAtPath (const GGS_String & inFilePath,\n"
+  "                                           Compiler * inCompiler\n"
+  "                                           COMMA_LOCATION_ARGS) {\n"
+  "  GGS_Data result ;\n"
+  "  if (inFilePath.isValid ()) {\n"
+  "    U8Data binaryData ;\n"
+  "    const bool ok = FileManager::binaryDataWithContentOfFile (inFilePath.stringValue (), binaryData) ;\n"
+  "    if (ok) {\n"
+  "      result = GGS_Data (binaryData) ;\n"
+  "    }else{\n"
+  "      String s = \"cannot read binary file at path '\" ;\n"
+  "      s.appendString (inFilePath.stringValue ()) ;\n"
+  "      s.appendCString (\"'\") ;\n"
+  "      inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "ComparisonResult GGS_Data::objectCompare (const GGS_Data & inOperand) const {\n"
+  "  ComparisonResult result = ComparisonResult::invalid ;\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    const int32_t r = mData.compareWithData (inOperand.mData) ;\n"
+  "    if (r < 0) {\n"
+  "      result = ComparisonResult::firstOperandLowerThanSecond ;\n"
+  "    }else if (r > 0) {\n"
+  "      result = ComparisonResult::firstOperandGreaterThanSecond ;\n"
+  "    }else{\n"
+  "      result = ComparisonResult::operandEqual ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_Data::getter_description (UNUSED_LOCATION_ARGS) const {\n"
+  "  String s ;\n"
+  "  if (isValid ()) {\n"
+  "    s.appendSigned (mData.count ()) ;\n"
+  "    s.appendCString (\" element\") ;\n"
+  "    if (mData.count () > 1) {\n"
+  "      s.appendCString (\"s\") ;\n"
+  "    }\n"
+  "  }else{\n"
+  "    s.appendCString (\"<not built>\") ;\n"
+  "  }\n"
+  "  return GGS_String (s) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_u_33__32_ GGS_Data::getter_count (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_u_33__32_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_u_33__32_ (uint32_t (mData.count ())) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_Data::getter_cStringRepresentation (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if (isValid ()) {\n"
+  "    String s ;\n"
+  "    s.appendUnsigned (mData (0 COMMA_HERE)) ;\n"
+  "    for (int32_t i=1 ; i<mData.count () ; i++) {\n"
+  "      s.appendCString (\", \") ;\n"
+  "      s.appendUnsigned (mData (i COMMA_HERE)) ;\n"
+  "      if ((i % 16) == 0) {\n"
+  "        s.appendCString (\"\\n\") ;\n"
+  "      }\n"
+  "    }\n"
+  "    result = GGS_String (s) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_Data::setter_appendU_38_ (GGS_U_38_ inByte,\n"
+  "                                   Compiler *\n"
+  "                                   COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "  if (isValid () && inByte.isValid ()) {\n"
+  "    mData.appendByte (inByte.u8 ()) ;\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_Data::setter_appendU_31__36_BE (GGS_U_31__36_ inArgument0,\n"
+  "                                         Compiler *\n"
+  "                                         COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "  if (inArgument0.isValid ()) {\n"
+  "    const uint16_t value = inArgument0.u16 () ;\n"
+  "    mData.appendByte (uint8_t ((value >> 8) & UINT8_MAX)) ;\n"
+  "    mData.appendByte (uint8_t (value & 255)) ;\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_Data::setter_appendU_31__36_LE (GGS_U_31__36_ inArgument0,\n"
+  "                                         Compiler *\n"
+  "                                         COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "  if (inArgument0.isValid ()) {\n"
+  "    const uint16_t value = inArgument0.u16 () ;\n"
+  "    mData.appendByte (uint8_t (value & 255)) ;\n"
+  "    mData.appendByte (uint8_t ((value >> 8) & UINT8_MAX)) ;\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_Data::setter_appendUIntBE (GGS_u_33__32_ inArgument0\n"
+  "                                    COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "  if (inArgument0.isValid ()) {\n"
+  "    const uint32_t value = inArgument0.u32 () ;\n"
+  "    mData.appendByte (uint8_t (value >> 24)) ;\n"
+  "    mData.appendByte (uint8_t ((value >> 16) & 255)) ;\n"
+  "    mData.appendByte (uint8_t ((value >> 8) & 255)) ;\n"
+  "    mData.appendByte (uint8_t (value & 255)) ;\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_Data::setter_appendUIntLE (GGS_u_33__32_ inArgument0\n"
+  "                                    COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "  if (inArgument0.isValid ()) {\n"
+  "    const uint32_t value = inArgument0.u32 () ;\n"
+  "    mData.appendByte (uint8_t (value & 255)) ;\n"
+  "    mData.appendByte (uint8_t ((value >> 8) & 255)) ;\n"
+  "    mData.appendByte (uint8_t ((value >> 16) & 255)) ;\n"
+  "    mData.appendByte (uint8_t (value >> 24)) ;\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_Data::setter_appendUTF_38_String (GGS_String inString\n"
+  "                                           COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "  if (inString.isValid ()) {\n"
+  "    const String s = inString.stringValue () ;\n"
+  "    for (int32_t i=0 ; i<s.length () ; i++) {\n"
+  "      const utf32 c = s.charAtIndex (i COMMA_HERE) ;\n"
+  "      char sequence [5] ;\n"
+  "      const int32_t n = UTF8StringFromUTF32Character (c, sequence) ;\n"
+  "      for (int32_t j=0 ; j<n ; j++) {\n"
+  "        mData.appendByte ((uint8_t) sequence [j]) ;\n"
+  "      }\n"
+  "    }\n"
+  "    mData.appendByte (0) ;\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_Data::setter_appendData (GGS_Data inData\n"
+  "                                  COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "  if (inData.isValid ()) {\n"
+  "    mData.appendData (inData.mData) ;\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_Data::method_writeToFileWhenDifferentContents (GGS_String inFilePath,\n"
+  "                                                        GGS_Bool & outFileWritten,\n"
+  "                                                        Compiler * inCompiler\n"
+  "                                                        COMMA_LOCATION_ARGS) const {\n"
+  "  outFileWritten.drop () ;\n"
+  "  if (inFilePath.isValid ()) {\n"
+  "    bool needToWrite = true ;\n"
+  "    const bool fileAlreadyExists = FileManager::fileExistsAtPath (inFilePath.stringValue ()) ;\n"
+  "    if (fileAlreadyExists) {\n"
+  "      inCompiler->logFileRead (inFilePath.stringValue ()) ;\n"
+  "      U8Data binaryData ;\n"
+  "      FileManager::binaryDataWithContentOfFile (inFilePath.stringValue (), binaryData) ;\n"
+  "      needToWrite = mData != binaryData ;\n"
+  "    }\n"
+  "    outFileWritten = GGS_Bool (needToWrite) ;\n"
+  "    if (needToWrite) {\n"
+  "      if (Compiler::performGeneration ()) {\n"
+  "        const bool verboseOptionOn = !gBuildOption_quiet.mValue ;\n"
+  "        bool ok = FileManager::makeDirectoryIfDoesNotExist (inFilePath.stringValue ().deletingLastPathComponent ()) ;\n"
+  "        if (!ok) {\n"
+  "          String message ;\n"
+  "          message.appendCString (\"cannot create '\") ;\n"
+  "          message.appendString (inFilePath.stringValue ()) ;\n"
+  "          message.appendCString (\"' directory\") ;\n"
+  "          inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
+  "          outFileWritten.drop () ;\n"
+  "        }else{\n"
+  "          ok = FileManager::writeBinaryDataToFile (mData, inFilePath.stringValue ()) ;\n"
+  "          if (ok && verboseOptionOn && fileAlreadyExists) {\n"
+  "            ggs_printFileOperationSuccess (String (\"Replaced '\") + inFilePath.stringValue () + \"'.\\n\") ;\n"
+  "          }else if (ok && verboseOptionOn && ! fileAlreadyExists) {\n"
+  "            ggs_printFileCreationSuccess (String (\"Created '\") + inFilePath.stringValue () + \"'.\\n\") ;\n"
+  "          }else if (! ok) {\n"
+  "            String message ;\n"
+  "            message.appendCString (\"cannot write '\") ;\n"
+  "            message.appendString (inFilePath.stringValue ()) ;\n"
+  "            message.appendCString (\"' file\") ;\n"
+  "            inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
+  "            outFileWritten.drop () ;\n"
+  "          }\n"
+  "        }\n"
+  "      }else{\n"
+  "        ggs_printWarning (inCompiler, SourceTextInString (), IssueWithFixIt (), String (\"Need to write '\") + inFilePath.stringValue () + \"'.\" COMMA_HERE) ;\n"
+  "      }\n"
+  "    }\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_Data::method_writeToFile (GGS_String inFilePath,\n"
+  "                                   Compiler * inCompiler\n"
+  "                                   COMMA_LOCATION_ARGS) const {\n"
+  "  if (inFilePath.isValid ()) {\n"
+  "    const String filePath = inFilePath.stringValue () ;\n"
+  "    if (filePath.length () == 0) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"'@data writeToFile' modifier invoked with empty file path argument\" COMMA_THERE) ;\n"
+  "    }else if (! Compiler::performGeneration ()) {\n"
+  "      ggs_printWarning (inCompiler, SourceTextInString (), IssueWithFixIt (), String (\"Need to write '\") + filePath + \"'.\" COMMA_HERE) ;\n"
+  "    }else{\n"
+  "      const bool fileAlreadyExists = FileManager::fileExistsAtPath (filePath) ;\n"
+  "      const bool verboseOptionOn = true ;\n"
+  "      FileManager::makeDirectoryIfDoesNotExist (filePath.deletingLastPathComponent()) ;\n"
+  "      BinaryFileWrite binaryFile (filePath) ;\n"
+  "      if (! binaryFile.isOpened ()) {\n"
+  "        String s ;\n"
+  "        s.appendCString (\"'@data writeToFile': cannot open '\") ;\n"
+  "        s.appendString (filePath) ;\n"
+  "        s.appendCString (\"' file in write mode\") ;\n"
+  "        inCompiler->onTheFlyRunTimeError (s.cString () COMMA_THERE) ;\n"
+  "      }else{\n"
+  "        binaryFile.appendData (mData) ;\n"
+  "        const bool ok = binaryFile.close () ;\n"
+  "        if (ok && verboseOptionOn && fileAlreadyExists) {\n"
+  "          ggs_printFileOperationSuccess (String (\"Replaced '\") + filePath + \"'.\\n\") ;\n"
+  "        }else if (ok && verboseOptionOn && ! fileAlreadyExists) {\n"
+  "          ggs_printFileCreationSuccess (String (\"Created '\") + filePath + \"'.\\n\") ;\n"
+  "        }else if (! ok) {\n"
+  "          String message ;\n"
+  "          message.appendCString (\"cannot write '\") ;\n"
+  "          message.appendString (filePath) ;\n"
+  "          message.appendCString (\"' file\") ;\n"
+  "          inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
+  "        }\n"
+  "      }\n"
+  "    }\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_Data::method_writeToExecutableFile (GGS_String inFilePath,\n"
+  "                                             Compiler * inCompiler\n"
+  "                                             COMMA_LOCATION_ARGS) const {\n"
+  "  if (inFilePath.isValid ()) {\n"
+  "    const String filePath = inFilePath.stringValue () ;\n"
+  "    if (filePath.length () == 0) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"'@data writeToFile' modifier invoked with empty file path argument\" COMMA_THERE) ;\n"
+  "    }else if (! Compiler::performGeneration ()) {\n"
+  "      ggs_printWarning (inCompiler, SourceTextInString (), IssueWithFixIt (), String (\"Need to write '\") + filePath + \"'.\" COMMA_HERE) ;\n"
+  "    }else{\n"
+  "      const bool fileAlreadyExists = FileManager::fileExistsAtPath (filePath) ;\n"
+  "      const bool verboseOptionOn = true ;\n"
+  "      FileManager::makeDirectoryIfDoesNotExist (filePath.deletingLastPathComponent()) ;\n"
+  "      BinaryFileWrite binaryFile (filePath) ;\n"
+  "      if (! binaryFile.isOpened ()) {\n"
+  "        String s ;\n"
+  "        s.appendCString (\"'@data writeToExecutableFile': cannot open '\") ;\n"
+  "        s.appendString (filePath) ;\n"
+  "        s.appendCString (\"' file in write mode\") ;\n"
+  "        inCompiler->onTheFlyRunTimeError (s.cString () COMMA_THERE) ;\n"
+  "      }else{\n"
+  "        binaryFile.appendData (mData) ;\n"
+  "        const bool ok = binaryFile.close () ;\n"
+  "        FileManager::makeFileExecutable (filePath) ;\n"
+  "        if (ok && verboseOptionOn && fileAlreadyExists) {\n"
+  "          ggs_printFileOperationSuccess (String (\"Replaced '\") + filePath + \"'.\\n\") ;\n"
+  "        }else if (ok && verboseOptionOn && ! fileAlreadyExists) {\n"
+  "          ggs_printFileOperationSuccess (String (\"Created '\") + filePath + \"'.\\n\") ;\n"
+  "        }else if (! ok) {\n"
+  "          String message ;\n"
+  "          message.appendCString (\"cannot write '\") ;\n"
+  "          message.appendString (filePath) ;\n"
+  "          message.appendCString (\"' file\") ;\n"
+  "          inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
+  "        }\n"
+  "      }\n"
+  "    }\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "//\n"
+  "//     Enumerator_data class\n"
+  "//\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "#ifdef PRAGMA_MARK_ALLOWED\n"
+  "  #pragma mark Enumerator_data\n"
+  "#endif\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "UpEnumerator_Data::UpEnumerator_Data (const GGS_Data & inOperand) :\n"
+  "mArray (inOperand.isValid () \? inOperand.mData : U8Data ()),\n"
+  "mIndex (0) {\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_U_38_ UpEnumerator_Data::current (LOCATION_ARGS) const {\n"
+  "  return GGS_U_38_ (mArray (mIndex COMMA_THERE)) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "DownEnumerator_Data::DownEnumerator_Data (const GGS_Data & inOperand) :\n"
+  "mArray (inOperand.isValid () \? inOperand.mData : U8Data ()),\n"
+  "mIndex (inOperand.isValid () \? (inOperand.mData.count () - 1) : -1) {\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_U_38_ DownEnumerator_Data::current (LOCATION_ARGS) const {\n"
+  "  return GGS_U_38_ (mArray (mIndex COMMA_THERE)) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+   ;
+
+const RegularFileWrapper gWrapperFile_130_libpmFileWrapper (
+  "GGS_Data.cpp",
+  "cpp",
+  true, // Text file
+ 14776, // Text length
+  gWrapperFileContent_130_libpmFileWrapper
+) ;
+
+//--- File 'galgas/GGS_F64.cpp'
+
+const char * gWrapperFileContent_126_libpmFileWrapper = 
+  "//--------------------------------------------------------------------------------------------------\n"
+  "//\n"
+  "//  Copyright (C) 2002, ..., 2016 Pierre Molinaro.\n"
+  "//\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "#include \"all-predefined-types.h\"\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "#include <math.h>\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "static const double PI_CONSTANT = 3.14159265358979323846264338327950288 ;\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_F_36__34_::GGS_F_36__34_ (void) :\n"
+  "mIsValid (false),\n"
+  "mF64 (0.0) {\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_F_36__34_::GGS_F_36__34_ (const double inValue) :\n"
+  "mIsValid (true),\n"
+  "mF64 (inValue) {\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_F_36__34_ GGS_F_36__34_::class_func_pi (UNUSED_LOCATION_ARGS) {\n"
+  "  return GGS_F_36__34_ (PI_CONSTANT) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_F_36__34_ GGS_F_36__34_::class_func_doubleWithBinaryImage (const GGS_U_36__34_ & inImage\n"
+  "                                                         COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "  GGS_F_36__34_ result ;\n"
+  "  if (inImage.isValid ()) {\n"
+  "    union {\n"
+  "      uint64_t unsignedIntegerValue ;\n"
+  "      double   doubleValue ;\n"
+  "    } ;\n"
+  "    unsignedIntegerValue = inImage.u64 () ;\n"
+  "    result = GGS_F_36__34_ (doubleValue) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_U_36__34_ GGS_F_36__34_::getter_binaryImage (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_U_36__34_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    union {\n"
+  "      uint64_t unsignedIntegerValue ;\n"
+  "      double theDoubleValue ;\n"
+  "    } ;\n"
+  "    theDoubleValue = mF64 ;\n"
+  "    result = GGS_U_36__34_ (unsignedIntegerValue) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_F_36__34_ GGS_F_36__34_::getter_cos (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_F_36__34_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_F_36__34_ (cos (mF64)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_F_36__34_ GGS_F_36__34_::getter_sqrt (Compiler * inCompiler\n"
+  "                                          COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_F_36__34_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    if (mF64 < 0.0) {\n"
+  "      String s = \"Cannot compute square root of a negative @f64\" ;\n"
+  "      inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      result = GGS_F_36__34_ (sqrt (mF64)) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_F_36__34_ GGS_F_36__34_::getter_log_32_ (Compiler * inCompiler\n"
+  "                                             COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_F_36__34_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    if (mF64 <= 0.0) {\n"
+  "      String s ;\n"
+  "      s.appendCString (\"Cannot compute log2 of a null or negative @f64\") ;\n"
+  "      inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      result = GGS_F_36__34_ (log2 (mF64)) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_F_36__34_ GGS_F_36__34_::getter_log_31__30_ (Compiler * inCompiler\n"
+  "                                                 COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_F_36__34_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    if (mF64 <= 0.0) {\n"
+  "      String s = \"Cannot compute log10 of a null or negative @f64\" ;\n"
+  "      inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      result = GGS_F_36__34_ (log10 (mF64)) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_F_36__34_ GGS_F_36__34_::getter_logn (Compiler * inCompiler\n"
+  "                                          COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_F_36__34_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    if (mF64 <= 0.0) {\n"
+  "      String s = \"Cannot compute logn of a null or negative @f64\" ;\n"
+  "      inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      result = GGS_F_36__34_ (::log (mF64)) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_F_36__34_ GGS_F_36__34_::getter_exp (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_F_36__34_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_F_36__34_ (::exp (mF64)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_F_36__34_ GGS_F_36__34_::getter_cosDegree (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_F_36__34_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_F_36__34_ (cos (mF64 * PI_CONSTANT / 180.0)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_F_36__34_ GGS_F_36__34_::getter_sin (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_F_36__34_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_F_36__34_ (sin (mF64)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_F_36__34_ GGS_F_36__34_::getter_sinDegree (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_F_36__34_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_F_36__34_ (sin (mF64 * PI_CONSTANT / 180.0)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_F_36__34_ GGS_F_36__34_::getter_tan (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_F_36__34_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_F_36__34_ (tan (mF64)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_F_36__34_ GGS_F_36__34_::getter_tanDegree (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_F_36__34_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_F_36__34_ (tan (mF64 * PI_CONSTANT / 180.0)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_F_36__34_ GGS_F_36__34_::getter_power (const GGS_F_36__34_ & inExponant,\n"
+  "                                           Compiler * /* inCompiler */\n"
+  "                                           COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_F_36__34_ result ;\n"
+  "  if (isValid () && inExponant.isValid ()) {\n"
+  "    result = GGS_F_36__34_ (pow (mF64, inExponant.mF64)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_u_33__32_ GGS_F_36__34_::getter_u_33__32_ (Compiler * inCompiler\n"
+  "                                               COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_u_33__32_ result ;\n"
+  "  if ((mF64 > double (UINT32_MAX)) || (mF64 < 0.0)) {\n"
+  "    String s = \"Cannot convert @f64 (\" ;\n"
+  "    s.appendDouble (mF64) ;\n"
+  "    s.appendCString (\") to @u32\") ;\n"
+  "    inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;\n"
+  "  }else{\n"
+  "    result = GGS_u_33__32_ ((uint32_t) (lround (mF64) & INT32_MAX)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_U_36__34_ GGS_F_36__34_::getter_u_36__34_ (Compiler * inCompiler\n"
+  "                                               COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_U_36__34_ result ;\n"
+  "  if ((mF64 > double (UINT64_MAX)) || (mF64 < 0.0)) {\n"
+  "    String s = \"Cannot convert @f64 (\" ;\n"
+  "    s.appendDouble (mF64) ;\n"
+  "    s.appendCString (\") to @u64\") ;\n"
+  "    inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;\n"
+  "  }else{\n"
+  "    result = GGS_U_36__34_ ((uint64_t) lround (mF64)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_33__32_ GGS_F_36__34_::getter_s_33__32_ (Compiler * inCompiler\n"
+  "                                               COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_S_33__32_ result ;\n"
+  "  if ((mF64 > double (INT32_MAX)) || (mF64 < double (INT32_MIN))) {\n"
+  "    String s = \"Cannot convert @f64 (\" ;\n"
+  "    s.appendDouble (mF64) ;\n"
+  "    s.appendCString (\") to @sint\") ;\n"
+  "    inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;\n"
+  "  }else{\n"
+  "    result = GGS_S_33__32_ (int32_t (lround (mF64) & INT32_MAX)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_36__34_ GGS_F_36__34_::getter_s_36__34_ (Compiler * inCompiler\n"
+  "                                               COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_S_36__34_ result ;\n"
+  "  if ((mF64 > double (INT64_MAX)) || (mF64 < double (INT64_MIN))) {\n"
+  "    String s = \"Cannot convert @f64 (\" ;\n"
+  "    s.appendDouble (mF64) ;\n"
+  "    s.appendCString (\") to @sint64\") ;\n"
+  "    inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;\n"
+  "  }else{\n"
+  "    result = GGS_S_36__34_ (lround (mF64)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "ComparisonResult GGS_F_36__34_::objectCompare (const GGS_F_36__34_ & inOperand) const {\n"
+  "  ComparisonResult result = ComparisonResult::invalid ;\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    if (mF64 < inOperand.mF64) {\n"
+  "      result = ComparisonResult::firstOperandLowerThanSecond ;\n"
+  "    }else if (mF64 > inOperand.mF64) {\n"
+  "      result = ComparisonResult::firstOperandGreaterThanSecond ;\n"
+  "    }else{\n"
+  "      result = ComparisonResult::operandEqual ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_F_36__34_::getter_string (UNUSED_LOCATION_ARGS) const {\n"
+  "  String s ;\n"
+  "  s.appendDouble (mF64) ;\n"
+  "  return GGS_String (s) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_F_36__34_::getter_description (UNUSED_LOCATION_ARGS) const {\n"
+  "  String s ;\n"
+  "  if (isValid ()) {\n"
+  "    s.appendDouble (mF64) ;\n"
+  "  }else{\n"
+  "    s.appendCString (\"<not built>\") ;\n"
+  "  }\n"
+  "  return GGS_String (s) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_F_36__34_ GGS_F_36__34_::add_operation (const GGS_F_36__34_ & inOperand2,\n"
+  "                                            Compiler * /* inCompiler */\n"
+  "                                            COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_F_36__34_ result ;\n"
+  "  if (isValid () && inOperand2.isValid ()) {\n"
+  "    result = GGS_F_36__34_ (mF64 + inOperand2.mF64) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_F_36__34_ GGS_F_36__34_::subtract_operation (const GGS_F_36__34_ & inOperand2,\n"
+  "                                                 Compiler * /* inCompiler */\n"
+  "                                                 COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_F_36__34_ result ;\n"
+  "  if (isValid () && inOperand2.isValid ()) {\n"
+  "    result = GGS_F_36__34_ (mF64 - inOperand2.mF64) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_F_36__34_::plusAssignOperation (const GGS_F_36__34_ inOperand,\n"
+  "                                         Compiler *\n"
+  "                                         COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    mF64 += inOperand.mF64 ;\n"
+  "  }else{\n"
+  "    mIsValid = false ;\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_F_36__34_::minusAssignOperation (const GGS_F_36__34_ inOperand,\n"
+  "                                          Compiler *\n"
+  "                                          COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    mF64 -= inOperand.mF64 ;\n"
+  "  }else{\n"
+  "    mIsValid = false ;\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_F_36__34_::mulAssignOperation (const GGS_F_36__34_ inOperand,\n"
+  "                                        Compiler * /* inCompiler */\n"
+  "                                        COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    mF64 *= inOperand.mF64 ;\n"
+  "  }else{\n"
+  "    mIsValid = false ;\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_F_36__34_::divAssignOperation (const GGS_F_36__34_ inOperand,\n"
+  "                                        Compiler * inCompiler\n"
+  "                                        COMMA_LOCATION_ARGS) {\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    if (inOperand.mF64 == 0) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"@f64 /= divide by zero\" COMMA_THERE) ;\n"
+  "      mIsValid = false ;\n"
+  "    }else{\n"
+  "      mF64 /= inOperand.mF64 ;\n"
+  "    }\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_F_36__34_ GGS_F_36__34_::multiply_operation (const GGS_F_36__34_ & inOperand2,\n"
+  "                                                 Compiler * /* inCompiler */\n"
+  "                                                 COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_F_36__34_ result ;\n"
+  "  if (isValid () && inOperand2.isValid ()) {\n"
+  "    result = GGS_F_36__34_ (mF64 * inOperand2.mF64) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_F_36__34_ GGS_F_36__34_::divide_operation (const GGS_F_36__34_ & inOperand2,\n"
+  "                                               Compiler * inCompiler\n"
+  "                                               COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_F_36__34_ result ;\n"
+  "  if (isValid () && inOperand2.isValid ()) {\n"
+  "    if (inOperand2.mF64 == 0.0) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"divide by zero\" COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      result = GGS_F_36__34_ (mF64 / inOperand2.mF64) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_F_36__34_ GGS_F_36__34_::wrapping_divide_operation (const GGS_F_36__34_ & inOperand) const {\n"
+  "  GGS_F_36__34_ result ;\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    result = GGS_F_36__34_ ((inOperand.mF64 == 0.0) \? 0.0 : (mF64 / inOperand.mF64)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_F_36__34_ GGS_F_36__34_::operator_unary_minus (Compiler * /* inCompiler */\n"
+  "                                                   COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_F_36__34_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_F_36__34_ (- mF64) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_F_36__34_ GGS_F_36__34_::modulo_operation (const GGS_F_36__34_ & inOperand,\n"
+  "                                               Compiler * /* inCompiler */\n"
+  "                                               COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_F_36__34_ result ;\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    const uint64_t times = uint64_t (mF64 / inOperand.mF64) ;\n"
+  "    result = GGS_F_36__34_ (mF64 - double (times) * inOperand.mF64) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+   ;
+
+const RegularFileWrapper gWrapperFile_126_libpmFileWrapper (
+  "GGS_F64.cpp",
+  "cpp",
+  true, // Text file
+ 15567, // Text length
+  gWrapperFileContent_126_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/GGS_Location.cpp'
@@ -30786,7 +31777,7 @@ const char * gWrapperFileContent_112_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_Location::getter_description (UNUSED_LOCATION_ARGS) const {\n"
+  "GGS_String GGS_Location::getter_description (UNUSED_LOCATION_ARGS) const {\n"
   "  String s ;\n"
   "  if (!isValid ()) {\n"
   "    s.appendCString (\"<not built>\") ;\n"
@@ -30803,14 +31794,14 @@ const char * gWrapperFileContent_112_libpmFileWrapper =
   "    s.appendCString (\":\") ;\n"
   "    s.appendSigned (mInternalLocation->mStartLocation.columnNumber ()) ;\n"
   "  }\n"
-  "  return GGS_string (s) ;\n"
+  "  return GGS_String (s) ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_Location::getter_startLocationString (Compiler * inCompiler\n"
+  "GGS_String GGS_Location::getter_startLocationString (Compiler * inCompiler\n"
   "                                                     COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
+  "  GGS_String result ;\n"
   "  if (isValid ()) {\n"
   "    if (!mInternalLocation->mSourceText.isValid ()) {\n"
   "      inCompiler->onTheFlyRunTimeError (\"'startLocationString' reader cannot be called on a nowhere @location object\" COMMA_THERE) ;\n"
@@ -30822,7 +31813,7 @@ const char * gWrapperFileContent_112_libpmFileWrapper =
   "      s.appendSigned (mInternalLocation->mStartLocation.lineNumber ()) ;\n"
   "      s.appendCString (\":\") ;\n"
   "      s.appendSigned (mInternalLocation->mStartLocation.columnNumber ()) ;\n"
-  "      result = GGS_string (s) ;\n"
+  "      result = GGS_String (s) ;\n"
   "    }\n"
   "  }\n"
   "  return result ;\n"
@@ -30831,9 +31822,9 @@ const char * gWrapperFileContent_112_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_Location::getter_endLocationString (Compiler * inCompiler\n"
+  "GGS_String GGS_Location::getter_endLocationString (Compiler * inCompiler\n"
   "                                                   COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
+  "  GGS_String result ;\n"
   "  if (isValid ()) {\n"
   "    if (!mInternalLocation->mSourceText.isValid ()) {\n"
   "      inCompiler->onTheFlyRunTimeError (\"'endLocationString' reader cannot be called on a nowhere @location object\" COMMA_THERE) ;\n"
@@ -30844,7 +31835,7 @@ const char * gWrapperFileContent_112_libpmFileWrapper =
   "      s.appendSigned (mInternalLocation->mEndLocation.lineNumber ()) ;\n"
   "      s.appendCString (\":\") ;\n"
   "      s.appendSigned (mInternalLocation->mEndLocation.columnNumber ()) ;\n"
-  "      result = GGS_string (s) ;\n"
+  "      result = GGS_String (s) ;\n"
   "    }\n"
   "  }\n"
   "  return result ;\n"
@@ -30853,14 +31844,14 @@ const char * gWrapperFileContent_112_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_Location::getter_file (Compiler * inCompiler\n"
+  "GGS_String GGS_Location::getter_file (Compiler * inCompiler\n"
   "                                      COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
+  "  GGS_String result ;\n"
   "  if (isValid ()) {\n"
   "    if (!mInternalLocation->mSourceText.isValid ()) {\n"
   "      inCompiler->onTheFlyRunTimeError (\"'file' reader cannot be called on a nowhere @location object\" COMMA_THERE) ;\n"
   "    }else{\n"
-  "      result = GGS_string (mInternalLocation->mSourceText.sourceFilePath ()) ;\n"
+  "      result = GGS_String (mInternalLocation->mSourceText.sourceFilePath ()) ;\n"
   "    }\n"
   "  }\n"
   "  return result ;\n"
@@ -31019,6 +32010,3657 @@ const RegularFileWrapper gWrapperFile_112_libpmFileWrapper (
   gWrapperFileContent_112_libpmFileWrapper
 ) ;
 
+//--- File 'galgas/GGS_S32.cpp'
+
+const char * gWrapperFileContent_155_libpmFileWrapper = 
+  "//--------------------------------------------------------------------------------------------------\n"
+  "//\n"
+  "//  Copyright (C) 2004, ..., 2019 Pierre Molinaro.\n"
+  "//\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "#include \"all-predefined-types.h\"\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_33__32_::GGS_S_33__32_ (void) :\n"
+  "mIsValid (false),\n"
+  "mS32 (0) {\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_33__32_::GGS_S_33__32_ (const int32_t inValue) :\n"
+  "mIsValid (true),\n"
+  "mS32 (inValue) {\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "ComparisonResult GGS_S_33__32_::objectCompare (const GGS_S_33__32_ & inOperand) const {\n"
+  "  ComparisonResult result = ComparisonResult::invalid ;\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    if (mS32 < inOperand.mS32) {\n"
+  "      result = ComparisonResult::firstOperandLowerThanSecond ;\n"
+  "    }else if (mS32 > inOperand.mS32) {\n"
+  "      result = ComparisonResult::firstOperandGreaterThanSecond ;\n"
+  "    }else{\n"
+  "      result = ComparisonResult::operandEqual ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_33__32_ GGS_S_33__32_::class_func_max (UNUSED_LOCATION_ARGS) {\n"
+  "  return GGS_S_33__32_ (INT32_MAX) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_33__32_ GGS_S_33__32_::class_func_min (UNUSED_LOCATION_ARGS) {\n"
+  "  return GGS_S_33__32_ (INT32_MIN) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_u_33__32_ GGS_S_33__32_::getter_u_33__32_ (Compiler * inCompiler\n"
+  "                                               COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_u_33__32_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    if (mS32 < 0) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"cannot convert a negative @s32 into unsigned value\" COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      result = GGS_u_33__32_ (uint32_t (mS32)) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_U_36__34_ GGS_S_33__32_::getter_u_36__34_ (Compiler * inCompiler\n"
+  "                                               COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_U_36__34_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    if (mS32 < 0) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"cannot convert a negative @s32 into unsigned value\" COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      result = GGS_U_36__34_ ((uint64_t) mS32) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_36__34_ GGS_S_33__32_::getter_s_36__34_ (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_S_36__34_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_S_36__34_ (mS32) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_F_36__34_ GGS_S_33__32_::getter_f_36__34_ (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_F_36__34_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_F_36__34_ (double (mS32)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BigInt GGS_S_33__32_::getter_bigint (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_BigInt result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_BigInt (BigSigned (mS32)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_S_33__32_::getter_string (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if (isValid ()) {\n"
+  "    String s ; s.appendSigned (mS32) ;\n"
+  "    result = GGS_String (s) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_S_33__32_::getter_description (UNUSED_LOCATION_ARGS) const {\n"
+  "  String s ;\n"
+  "  if (isValid ()) {\n"
+  "    s.appendSigned (mS32) ;\n"
+  "  }else{\n"
+  "    s.appendCString (\"<not built>\") ;\n"
+  "  }\n"
+  "  return GGS_String (s) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_S_33__32_::getter_hexString (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if (isValid ()) {\n"
+  "    const uint32_t v = (uint32_t) mS32 ;\n"
+  "    String s = \"0x\" ;\n"
+  "    s.appendUnsignedHex8 (v) ;\n"
+  "    result = GGS_String (s) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_S_33__32_::getter_hexStringSeparatedBy (const GGS_Char & inSeparator,\n"
+  "                                                       const GGS_u_33__32_ & inGroup,\n"
+  "                                                       Compiler * inCompiler\n"
+  "                                                       COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if (isValid () && inSeparator.isValid () && inGroup.isValid ()) {\n"
+  "    const int group = (int) inGroup.u32 () ;\n"
+  "    if (group <= 0) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"last argument should be > 0\" COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      String s ;\n"
+  "      s.appendUnsignedHex ((uint32_t) mS32) ;\n"
+  "      const utf32 separator = inSeparator.charValue() ;\n"
+  "      for (int i = (int) (s.length () - group) ; i > 0 ; i -= group) {\n"
+  "        s.insertCharacterAtIndex (separator, i COMMA_HERE) ;\n"
+  "      }\n"
+  "      result = GGS_String (String (\"0x\") + s) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_S_33__32_::getter_xString (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if (isValid ()) {\n"
+  "    const uint32_t v = (uint32_t) mS32 ;\n"
+  "    String s ; s.appendUnsignedHex8 (v) ;\n"
+  "    result = GGS_String (s) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_S_33__32_::plusAssignOperation (const GGS_S_33__32_ inOperand,\n"
+  "                                         Compiler * inCompiler\n"
+  "                                         COMMA_LOCATION_ARGS) {\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    const int32_t r = mS32 + inOperand.mS32 ;\n"
+  "    const bool signA = mS32 >= 0 ;\n"
+  "    const bool signB = inOperand.mS32 >= 0 ;\n"
+  "    const bool signR = r >= 0 ;\n"
+  "    const bool ovf = (signA == signB) && (signA != signR) ;\n"
+  "    if (ovf) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"@s32 += operation overflow\" COMMA_THERE) ;\n"
+  "      mIsValid = false ;\n"
+  "    }else{\n"
+  "      mS32 = r ;\n"
+  "    }\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_S_33__32_::minusAssignOperation (const GGS_S_33__32_ inOperand,\n"
+  "                                          Compiler * inCompiler\n"
+  "                                          COMMA_LOCATION_ARGS) {\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    const int32_t r = mS32 - inOperand.mS32 ;\n"
+  "    const bool ovf = (mS32 >= inOperand.mS32) != (r >= 0) ;\n"
+  "    if (ovf) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"@s32 -= operation overflow\" COMMA_THERE) ;\n"
+  "      mIsValid = false ;\n"
+  "    }else{\n"
+  "      mS32 = r ;\n"
+  "    }\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_S_33__32_::mulAssignOperation (const GGS_S_33__32_ inOperand,\n"
+  "                                        Compiler * inCompiler\n"
+  "                                        COMMA_LOCATION_ARGS) {\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    const int32_t r = mS32 * inOperand.mS32 ;\n"
+  "    bool ovf = false ;\n"
+  "    if (inOperand.mS32 == -1) {\n"
+  "      ovf = mS32 == INT32_MIN ;\n"
+  "    }else if (inOperand.mS32 != 0) {\n"
+  "      ovf = (r / inOperand.mS32) != mS32 ;\n"
+  "    }\n"
+  "    if (ovf) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"@s32 *= operation overflow\" COMMA_THERE) ;\n"
+  "      mIsValid = false ;\n"
+  "    }else{\n"
+  "      mS32 = r ;\n"
+  "    }\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_S_33__32_::divAssignOperation (const GGS_S_33__32_ inOperand,\n"
+  "                                        Compiler * inCompiler\n"
+  "                                        COMMA_LOCATION_ARGS) {\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    if (inOperand.mS32 == 0) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"@s32 /= divide by zero\" COMMA_THERE) ;\n"
+  "      mIsValid = false ;\n"
+  "    }else{\n"
+  "      mS32 /= inOperand.mS32 ;\n"
+  "    }\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_33__32_ GGS_S_33__32_::wrapping_add_operation (const GGS_S_33__32_ & inOperand) const {\n"
+  "  GGS_S_33__32_ result ;\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    result = GGS_S_33__32_ (mS32 + inOperand.mS32) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_33__32_ GGS_S_33__32_::add_operation (const GGS_S_33__32_ & inOperand,\n"
+  "                                            Compiler * inCompiler\n"
+  "                                            COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_S_33__32_ result ;\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    const int32_t r = mS32 + inOperand.mS32 ;\n"
+  "    const bool signA = mS32 >= 0 ;\n"
+  "    const bool signB = inOperand.mS32 >= 0 ;\n"
+  "    const bool signR = r >= 0 ;\n"
+  "    const bool ovf = (signA == signB) && (signA != signR) ;\n"
+  "    if (ovf) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"@s32 + operation overflow\" COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      result = GGS_S_33__32_ (r) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Bool GGS_S_33__32_::getter_canAdd (const GGS_S_33__32_ & inOperand\n"
+  "                                       COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    const int32_t r = mS32 + inOperand.mS32 ;\n"
+  "    const bool signA = mS32 >= 0 ;\n"
+  "    const bool signB = inOperand.mS32 >= 0 ;\n"
+  "    const bool signR = r >= 0 ;\n"
+  "    const bool ovf = (signA == signB) && (signA != signR) ;\n"
+  "    result = GGS_Bool (!ovf) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_33__32_ GGS_S_33__32_::subtract_operation (const GGS_S_33__32_ & inOperand,\n"
+  "                                                 Compiler * inCompiler\n"
+  "                                                 COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_S_33__32_ result ;\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    const int32_t r = mS32 - inOperand.mS32 ;\n"
+  "    const bool ovf = (mS32 >= inOperand.mS32) != (r >= 0) ;\n"
+  "    if (ovf) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"@s32 - operation overflow\" COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      result = GGS_S_33__32_ (r) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Bool GGS_S_33__32_::getter_canSubstract (const GGS_S_33__32_ & inOperand\n"
+  "                                             COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    const int32_t r = mS32 - inOperand.mS32 ;\n"
+  "    const bool ovf = (mS32 >= inOperand.mS32) != (r >= 0) ;\n"
+  "    result = GGS_Bool (!ovf) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_33__32_ GGS_S_33__32_::wrapping_subtract_operation (const GGS_S_33__32_ & inOperand2) const {\n"
+  "  GGS_S_33__32_ result ;\n"
+  "  if (isValid () && inOperand2.isValid ()) {\n"
+  "    result = GGS_S_33__32_ (mS32 - inOperand2.mS32) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_33__32_ GGS_S_33__32_::wrapping_multiply_operation (const GGS_S_33__32_ & inOperand2) const {\n"
+  "  GGS_S_33__32_ result ;\n"
+  "  if (isValid () && inOperand2.isValid ()) {\n"
+  "    result = GGS_S_33__32_ (mS32 * inOperand2.mS32) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_33__32_ GGS_S_33__32_::multiply_operation (const GGS_S_33__32_ & inOperand,\n"
+  "                                                 Compiler * inCompiler\n"
+  "                                                 COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_S_33__32_ result ;\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    const int32_t r = mS32 * inOperand.mS32 ;\n"
+  "    bool ovf = false ;\n"
+  "    if (inOperand.mS32 == -1) {\n"
+  "      ovf = mS32 == INT32_MIN ;\n"
+  "    }else if (inOperand.mS32 != 0) {\n"
+  "      ovf = (r / inOperand.mS32) != mS32 ;\n"
+  "    }\n"
+  "    if (ovf) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"@s32 * operation overflow\" COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      result = GGS_S_33__32_ (r) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Bool GGS_S_33__32_::getter_canMultiply (const GGS_S_33__32_ & inOperand\n"
+  "                                            COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    const int32_t r = mS32 * inOperand.mS32 ;\n"
+  "    bool ovf = false ;\n"
+  "    if (inOperand.mS32 == -1) {\n"
+  "      ovf = mS32 == INT32_MIN ;\n"
+  "    }else if (inOperand.mS32 != 0) {\n"
+  "      ovf = (r / inOperand.mS32) != mS32 ;\n"
+  "    }\n"
+  "    result = GGS_Bool (!ovf) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_33__32_ GGS_S_33__32_::divide_operation (const GGS_S_33__32_ & inOperand,\n"
+  "                                               Compiler * inCompiler\n"
+  "                                               COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_S_33__32_ result ;\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    if (mS32 == 0) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"@s32 divide by zero\" COMMA_THERE) ;\n"
+  "    }else if ((mS32 == INT32_MIN) && (inOperand.mS32 == -1)) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"@s32 / operation overflow\" COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      result = GGS_S_33__32_ (mS32 / inOperand.mS32) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Bool GGS_S_33__32_::getter_canDivide (const GGS_S_33__32_ & inOperand\n"
+  "                                          COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    const bool ok = (mS32 != 0) && !((mS32 == INT32_MIN) && (inOperand.mS32 == -1)) ;\n"
+  "    result = GGS_Bool (ok) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_33__32_ GGS_S_33__32_::wrapping_divide_operation (const GGS_S_33__32_ & inOperand) const {\n"
+  "  GGS_S_33__32_ result ;\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    result = GGS_S_33__32_ ((inOperand.mS32 == 0) \? 0 : (mS32 / inOperand.mS32)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_33__32_ GGS_S_33__32_::modulo_operation (const GGS_S_33__32_ & inOperand2,\n"
+  "                                               Compiler * inCompiler\n"
+  "                                               COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_S_33__32_ result ;\n"
+  "  if (isValid () && inOperand2.isValid ()) {\n"
+  "    if (mS32 == 0) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"@s32 divide by zero in modulo operation\" COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      result = GGS_S_33__32_ (mS32 % inOperand2.mS32) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_33__32_ GGS_S_33__32_::operator_unary_minus (Compiler * inCompiler\n"
+  "                                                   COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_S_33__32_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    if (mS32 == INT32_MIN) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"@s32 unary '-' operation underflow\" COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      result = GGS_S_33__32_ (- mS32) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_33__32_ GGS_S_33__32_::operator_unary_minus_no_ovf (void) const {\n"
+  "  GGS_S_33__32_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_S_33__32_ (- mS32) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_33__32_ GGS_S_33__32_::left_shift_operation (const GGS_u_33__32_ inShiftOperand,\n"
+  "                                                   Compiler * /* inCompiler*/\n"
+  "                                                   COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_S_33__32_ result ;\n"
+  "  if (isValid () && inShiftOperand.isValid ()) {\n"
+  "    result = GGS_S_33__32_ (mS32 << (inShiftOperand.u32 () & 31)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_33__32_ GGS_S_33__32_::left_shift_operation (const GGS_BigInt inShiftOperand,\n"
+  "                                                   Compiler * inCompiler\n"
+  "                                                   COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_S_33__32_ result ;\n"
+  "  if (isValid () && inShiftOperand.isValid ()) {\n"
+  "    if (inShiftOperand.bigintValue().isStrictlyNegative ()) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"@s32 left shift by a negative amount\" COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      result = GGS_S_33__32_ (mS32 << (inShiftOperand.bigintValue ().u32 () & 31)) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_33__32_ GGS_S_33__32_::right_shift_operation (const GGS_u_33__32_ inShiftOperand,\n"
+  "                                                    Compiler * /* inCompiler*/\n"
+  "                                                    COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_S_33__32_ result ;\n"
+  "  if (isValid () && inShiftOperand.isValid ()) {\n"
+  "    result = GGS_S_33__32_ (mS32 >> (inShiftOperand.u32 () & 31)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_33__32_ GGS_S_33__32_::right_shift_operation (const GGS_BigInt inShiftOperand,\n"
+  "                                                    Compiler * inCompiler\n"
+  "                                                    COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_S_33__32_ result ;\n"
+  "  if (isValid () && inShiftOperand.isValid ()) {\n"
+  "    if (inShiftOperand.bigintValue().isStrictlyNegative ()) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"@s32 right shift by a negative amount\" COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      result = GGS_S_33__32_ (mS32 >> (inShiftOperand.bigintValue ().u32 () & 31)) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_33__32_ GGS_S_33__32_::operator_and (const GGS_S_33__32_ & inOperand2\n"
+  "                                           COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_S_33__32_ result ;\n"
+  "  if (isValid () && inOperand2.isValid ()) {\n"
+  "    result = GGS_S_33__32_ (mS32 & inOperand2.mS32) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_33__32_ GGS_S_33__32_::operator_or (const GGS_S_33__32_ & inOperand2\n"
+  "                                          COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_S_33__32_ result ;\n"
+  "  if (isValid () && inOperand2.isValid ()) {\n"
+  "    result = GGS_S_33__32_ (mS32 | inOperand2.mS32) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_33__32_ GGS_S_33__32_::operator_xor (const GGS_S_33__32_ & inOperand2\n"
+  "                                           COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_S_33__32_ result ;\n"
+  "  if (isValid () && inOperand2.isValid ()) {\n"
+  "    result = GGS_S_33__32_ (mS32 ^ inOperand2.mS32) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_33__32_ GGS_S_33__32_::operator_tilde (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_S_33__32_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_S_33__32_ (~ mS32) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+   ;
+
+const RegularFileWrapper gWrapperFile_155_libpmFileWrapper (
+  "GGS_S32.cpp",
+  "cpp",
+  true, // Text file
+ 20517, // Text length
+  gWrapperFileContent_155_libpmFileWrapper
+) ;
+
+//--- File 'galgas/GGS_S64.cpp'
+
+const char * gWrapperFileContent_120_libpmFileWrapper = 
+  "//--------------------------------------------------------------------------------------------------\n"
+  "//\n"
+  "//  Copyright (C) 2006, ..., 2019 Pierre Molinaro.\n"
+  "//\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "#include \"all-predefined-types.h\"\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "//\n"
+  "//               GGS_sint64                                                                   \n"
+  "//\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_36__34_::GGS_S_36__34_ (void) :\n"
+  "mIsValid (false),\n"
+  "mS64 (0) {\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_36__34_::GGS_S_36__34_ (const int64_t inValue) :\n"
+  "mIsValid (true),\n"
+  "mS64 (inValue) {\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "ComparisonResult GGS_S_36__34_::objectCompare (const GGS_S_36__34_ & inOperand) const {\n"
+  "  ComparisonResult result = ComparisonResult::invalid ;\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    if (mS64 < inOperand.mS64) {\n"
+  "      result = ComparisonResult::firstOperandLowerThanSecond ;\n"
+  "    }else if (mS64 > inOperand.mS64) {\n"
+  "      result = ComparisonResult::firstOperandGreaterThanSecond ;\n"
+  "    }else{\n"
+  "      result = ComparisonResult::operandEqual ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_36__34_ GGS_S_36__34_::class_func_max (UNUSED_LOCATION_ARGS) {\n"
+  "  return GGS_S_36__34_ (INT64_MAX) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_36__34_ GGS_S_36__34_::class_func_min (UNUSED_LOCATION_ARGS) {\n"
+  "  return GGS_S_36__34_ (INT64_MIN) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_U_36__34_ GGS_S_36__34_::getter_u_36__34_ (Compiler * inCompiler\n"
+  "                                               COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_U_36__34_ result ;\n"
+  "  if (mS64 < 0) {\n"
+  "    inCompiler->onTheFlyRunTimeError (\"cannot convert a negative @s64 into an @u64\" COMMA_THERE) ;\n"
+  "  }else{\n"
+  "    result = GGS_U_36__34_ ((uint64_t) mS64) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_u_33__32_ GGS_S_36__34_::getter_u_33__32_ (Compiler * inCompiler\n"
+  "                                               COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_u_33__32_ result ;\n"
+  "  if (mS64 < 0) {\n"
+  "    inCompiler->onTheFlyRunTimeError (\"cannot convert a negative @s64 into an uint\" COMMA_THERE) ;\n"
+  "  }else if (mS64 > ((int64_t) UINT32_MAX)) {\n"
+  "    inCompiler->onTheFlyRunTimeError (\"@s64 conversion to unsigned value overflow\" COMMA_THERE) ;\n"
+  "  }else{\n"
+  "    result = GGS_u_33__32_ ((uint32_t) (mS64 & UINT32_MAX)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_33__32_ GGS_S_36__34_::getter_s_33__32_ (Compiler * inCompiler\n"
+  "                                               COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_S_33__32_ result ;\n"
+  "  if (mS64 < INT32_MIN) {\n"
+  "    inCompiler->onTheFlyRunTimeError (\"conversion from 64-bit signed value to 32-bit signed value overflow\" COMMA_THERE) ;\n"
+  "  }else if (mS64 > INT32_MAX) {\n"
+  "    inCompiler->onTheFlyRunTimeError (\"conversion from 64-bit signed value to 32-bit signed value overflow\" COMMA_THERE) ;\n"
+  "  }else{\n"
+  "    result = GGS_S_33__32_ ((int32_t) (mS64 & UINT32_MAX)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BigInt GGS_S_36__34_::getter_bigint (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_BigInt result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_BigInt (BigSigned (mS64)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_F_36__34_ GGS_S_36__34_::getter_f_36__34_ (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_F_36__34_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_F_36__34_ ((double) mS64) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_S_36__34_::getter_string (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if (isValid ()) {\n"
+  "    String s ;\n"
+  "    s.appendSigned (mS64) ;\n"
+  "    result = GGS_String (s) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_S_36__34_::getter_description (UNUSED_LOCATION_ARGS) const {\n"
+  "  String s ;\n"
+  "  if (isValid ()) {\n"
+  "    s.appendSigned (mS64) ;\n"
+  "  }else{\n"
+  "    s.appendCString (\"<not built>\") ;\n"
+  "  }\n"
+  "  return GGS_String (s) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_S_36__34_::getter_hexString (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if (isValid ()) {\n"
+  "    const uint64_t v = (uint64_t) mS64 ;\n"
+  "    String s ;\n"
+  "    s.appendCString (\"0x\") ;\n"
+  "    s.appendUnsignedHex16 (v) ;\n"
+  "    result = GGS_String (s) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_S_36__34_::getter_hexStringSeparatedBy (const GGS_Char & inSeparator,\n"
+  "                                                       const GGS_u_33__32_ & inGroup,\n"
+  "                                                       Compiler * inCompiler\n"
+  "                                                       COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if (isValid () && inSeparator.isValid () && inGroup.isValid ()) {\n"
+  "    const int group = (int) inGroup.u32 () ;\n"
+  "    if (group <= 0) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"last argument should be > 0\" COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      String s ;\n"
+  "      s.appendUnsignedHex ((uint64_t) mS64) ;\n"
+  "      const utf32 separator = inSeparator.charValue() ;\n"
+  "      for (int i = (int) (s.length () - group) ; i > 0 ; i -= group) {\n"
+  "        s.insertCharacterAtIndex (separator, i COMMA_HERE) ;\n"
+  "      }\n"
+  "      result = GGS_String (String (\"0x\") + s) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_S_36__34_::getter_xString (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if (isValid ()) {\n"
+  "    const uint64_t v = (uint64_t) mS64 ;\n"
+  "    String s ; s.appendUnsignedHex16 (v) ;\n"
+  "    result = GGS_String (s) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_S_36__34_::plusAssignOperation (const GGS_S_36__34_ inOperand,\n"
+  "                                         Compiler * inCompiler\n"
+  "                                         COMMA_LOCATION_ARGS) {\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    const int64_t r = mS64 + inOperand.mS64 ;\n"
+  "    const bool signA = mS64 >= 0 ;\n"
+  "    const bool signB = inOperand.mS64 >= 0 ;\n"
+  "    const bool signR = r >= 0 ;\n"
+  "    const bool ovf = (signA == signB) && (signA != signR) ;\n"
+  "    if (ovf) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"@sint64 += operation overflow\" COMMA_THERE) ;\n"
+  "      mIsValid = false ;\n"
+  "    }else{\n"
+  "      mS64 = r ;\n"
+  "    }\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_S_36__34_::minusAssignOperation (const GGS_S_36__34_ inOperand,\n"
+  "                                          Compiler * inCompiler\n"
+  "                                          COMMA_LOCATION_ARGS) {\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    const int64_t r = mS64 - inOperand.mS64 ;\n"
+  "    const bool ovf = (mS64 >= inOperand.mS64) != (r >= 0) ;\n"
+  "    if (ovf) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"@sint64 -= operation overflow\" COMMA_THERE) ;\n"
+  "      mIsValid = false ;\n"
+  "    }else{\n"
+  "      mS64 = r ;\n"
+  "    }\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_S_36__34_::mulAssignOperation (const GGS_S_36__34_ inOperand,\n"
+  "                                        Compiler * inCompiler\n"
+  "                                        COMMA_LOCATION_ARGS) {\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    const int64_t r = mS64 * inOperand.mS64 ;\n"
+  "    bool ovf = false ;\n"
+  "    if (inOperand.mS64 == -1) {\n"
+  "      ovf = mS64 == INT64_MIN ;\n"
+  "    }else if (inOperand.mS64 != 0) {\n"
+  "      ovf = (r / inOperand.mS64) != mS64 ;\n"
+  "    }\n"
+  "    if (ovf) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"@sint64 *= operation overflow\" COMMA_THERE) ;\n"
+  "      mIsValid = false ;\n"
+  "    }else{\n"
+  "      mS64 = r ;\n"
+  "    }\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_S_36__34_::divAssignOperation (const GGS_S_36__34_ inOperand,\n"
+  "                                        Compiler * inCompiler\n"
+  "                                        COMMA_LOCATION_ARGS) {\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    if (inOperand.mS64 == 0) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"@sint64 /= divide by zero\" COMMA_THERE) ;\n"
+  "      mIsValid = false ;\n"
+  "    }else{\n"
+  "      mS64 /= inOperand.mS64 ;\n"
+  "    }\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_36__34_ GGS_S_36__34_::wrapping_add_operation (const GGS_S_36__34_ & inOperand) const {\n"
+  "  GGS_S_36__34_ result ;\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    result = GGS_S_36__34_ (mS64 + inOperand.mS64) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_36__34_ GGS_S_36__34_::add_operation (const GGS_S_36__34_ & inOperand,\n"
+  "                                            Compiler * inCompiler\n"
+  "                                            COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_S_36__34_ result ;\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    const int64_t r = mS64 + inOperand.mS64 ;\n"
+  "    const bool signA = mS64 >= 0 ;\n"
+  "    const bool signB = inOperand.mS64 >= 0 ;\n"
+  "    const bool signR = r >= 0 ;\n"
+  "    const bool ovf = (signA == signB) && (signA != signR) ;\n"
+  "    if (ovf) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"@sint64 + operation overflow\" COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      result = GGS_S_36__34_ (r) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Bool GGS_S_36__34_::getter_canAdd (const GGS_S_36__34_ & inOperand\n"
+  "                                       COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    const int64_t r = mS64 + inOperand.mS64 ;\n"
+  "    const bool signA = mS64 >= 0 ;\n"
+  "    const bool signB = inOperand.mS64 >= 0 ;\n"
+  "    const bool signR = r >= 0 ;\n"
+  "    const bool ovf = (signA == signB) && (signA != signR) ;\n"
+  "    result = GGS_Bool (!ovf) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "// http://stackoverflow.com/questions/199333/how-to-detect-integer-overflow-in-c-c\n"
+  "// For signed integers you can check the signs of the arguments and of the result. integers of different signs\n"
+  "// can't overflow, and integers of same sign overflow only is the result is of different sign\n"
+  "\n"
+  "GGS_S_36__34_ GGS_S_36__34_::subtract_operation (const GGS_S_36__34_ & inOperand,\n"
+  "                                                 Compiler * inCompiler\n"
+  "                                                 COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_S_36__34_ result ;\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    const int64_t r = mS64 - inOperand.mS64 ;\n"
+  "    const bool ovf = (mS64 >= inOperand.mS64) != (r >= 0) ;\n"
+  "    if (ovf) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"@sint64 - operation overflow\" COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      result = GGS_S_36__34_ (r) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Bool GGS_S_36__34_::getter_canSubstract (const GGS_S_36__34_ & inOperand\n"
+  "                                             COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    const int64_t r = mS64 - inOperand.mS64 ;\n"
+  "    const bool ovf = (mS64 >= inOperand.mS64) != (r >= 0) ;\n"
+  "    result = GGS_Bool (!ovf) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_36__34_ GGS_S_36__34_::wrapping_subtract_operation (const GGS_S_36__34_ & inOperand2) const {\n"
+  "  GGS_S_36__34_ result ;\n"
+  "  if (isValid () && inOperand2.isValid ()) {\n"
+  "    const int64_t r = mS64 - inOperand2.mS64 ;\n"
+  "    result = GGS_S_36__34_ (r) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_36__34_ GGS_S_36__34_::wrapping_multiply_operation (const GGS_S_36__34_ & inOperand2) const {\n"
+  "  GGS_S_36__34_ result ;\n"
+  "  if (isValid () && inOperand2.isValid ()) {\n"
+  "    result = GGS_S_36__34_ (mS64 * inOperand2.mS64) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_36__34_ GGS_S_36__34_::multiply_operation (const GGS_S_36__34_ & inOperand,\n"
+  "                                                 Compiler * inCompiler\n"
+  "                                                 COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_S_36__34_ result ;\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    const int64_t r = mS64 * inOperand.mS64 ;\n"
+  "    bool ovf = false ;\n"
+  "    if (inOperand.mS64 == -1) {\n"
+  "      ovf = mS64 == INT64_MIN ;\n"
+  "    }else if (inOperand.mS64 != 0) {\n"
+  "      ovf = (r / inOperand.mS64) != mS64 ;\n"
+  "    }\n"
+  "    if (ovf) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"@sint64 * operation overflow\" COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      result = GGS_S_36__34_ (r) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Bool GGS_S_36__34_::getter_canMultiply (const GGS_S_36__34_ & inOperand\n"
+  "                                            COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    const int64_t r = mS64 * inOperand.mS64 ;\n"
+  "    bool ovf = false ;\n"
+  "    if (inOperand.mS64 == -1) {\n"
+  "      ovf = mS64 == INT64_MIN ;\n"
+  "    }else if (inOperand.mS64 != 0) {\n"
+  "      ovf = (r / inOperand.mS64) != mS64 ;\n"
+  "    }\n"
+  "    result = GGS_Bool (!ovf) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_36__34_ GGS_S_36__34_::divide_operation (const GGS_S_36__34_ & inOperand2,\n"
+  "                                               Compiler * inCompiler\n"
+  "                                               COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_S_36__34_ result ;\n"
+  "  if (isValid () && inOperand2.isValid ()) {\n"
+  "    if (inOperand2.mS64 == 0) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"@sint64 divide by zero\" COMMA_THERE) ;\n"
+  "    }else if ((mS64 == INT32_MIN) && (inOperand2.mS64 == -1)) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"@sint64 / operation overflow\" COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      result = GGS_S_36__34_ (mS64 / inOperand2.mS64) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Bool GGS_S_36__34_::getter_canDivide (const GGS_S_36__34_ & inOperand\n"
+  "                                          COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    const bool ok = (mS64 != 0) && !((mS64 == INT64_MIN) && (inOperand.mS64 == -1)) ;\n"
+  "    result = GGS_Bool (ok) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_36__34_ GGS_S_36__34_::wrapping_divide_operation (const GGS_S_36__34_ & inOperand) const {\n"
+  "  GGS_S_36__34_ result ;\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    result = GGS_S_36__34_ ((inOperand.mS64 == 0) \? 0 : (mS64 / inOperand.mS64)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_36__34_ GGS_S_36__34_::modulo_operation (const GGS_S_36__34_ & inOperand2,\n"
+  "                                               Compiler * inCompiler\n"
+  "                                               COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_S_36__34_ result ;\n"
+  "  if (isValid () && inOperand2.isValid ()) {\n"
+  "    if (inOperand2.mS64 == 0) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"@sint64 divide by zero in modulo operation\" COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      result = GGS_S_36__34_ (mS64 % inOperand2.mS64) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_36__34_ GGS_S_36__34_::operator_unary_minus (Compiler * inCompiler \n"
+  "                                                   COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_S_36__34_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    if (mS64 == INT64_MIN) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"@sint64 unary '-' operation underflow\" COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      result = GGS_S_36__34_ (- mS64) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_36__34_ GGS_S_36__34_::operator_unary_minus_no_ovf (void) const {\n"
+  "  GGS_S_36__34_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_S_36__34_ (- mS64) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_36__34_ GGS_S_36__34_::left_shift_operation (const GGS_u_33__32_ inShiftOperand,\n"
+  "                                                   Compiler * /* inCompiler*/\n"
+  "                                                   COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_S_36__34_ result ;\n"
+  "  if (isValid () && inShiftOperand.isValid ()) {\n"
+  "    result = GGS_S_36__34_ (mS64 << (inShiftOperand.u32 () & 63)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_36__34_ GGS_S_36__34_::left_shift_operation (const GGS_BigInt inShiftOperand,\n"
+  "                                                   Compiler * inCompiler\n"
+  "                                                   COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_S_36__34_ result ;\n"
+  "  if (isValid () && inShiftOperand.isValid ()) {\n"
+  "    if (inShiftOperand.bigintValue().isStrictlyNegative ()) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"@sint64 left shift by a negative amount\" COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      result = GGS_S_36__34_ (mS64 << (inShiftOperand.bigintValue().u32() & 63)) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_36__34_ GGS_S_36__34_::right_shift_operation (const GGS_u_33__32_ inShiftOperand,\n"
+  "                                                    Compiler * /* inCompiler*/\n"
+  "                                                    COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_S_36__34_ result ;\n"
+  "  if (isValid () && inShiftOperand.isValid ()) {\n"
+  "    result = GGS_S_36__34_ (mS64 >> (inShiftOperand.u32 () & 63)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_36__34_ GGS_S_36__34_::right_shift_operation (const GGS_BigInt inShiftOperand,\n"
+  "                                                    Compiler * inCompiler\n"
+  "                                                    COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_S_36__34_ result ;\n"
+  "  if (isValid () && inShiftOperand.isValid ()) {\n"
+  "    if (inShiftOperand.bigintValue().isStrictlyNegative ()) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"@sint64 right shift by a negative amount\" COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      result = GGS_S_36__34_ (mS64 >> (inShiftOperand.bigintValue().u32() & 63)) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_36__34_ GGS_S_36__34_::operator_and (const GGS_S_36__34_ & inOperand2\n"
+  "                                           COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_S_36__34_ result ;\n"
+  "  if (isValid () && inOperand2.isValid ()) {\n"
+  "    result = GGS_S_36__34_ (mS64 & inOperand2.mS64) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_36__34_ GGS_S_36__34_::operator_or (const GGS_S_36__34_ & inOperand2\n"
+  "                                          COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_S_36__34_ result ;\n"
+  "  if (isValid () && inOperand2.isValid ()) {\n"
+  "    result = GGS_S_36__34_ (mS64 | inOperand2.mS64) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_36__34_ GGS_S_36__34_::operator_xor (const GGS_S_36__34_ & inOperand2\n"
+  "                                           COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_S_36__34_ result ;\n"
+  "  if (isValid () && inOperand2.isValid ()) {\n"
+  "    result = GGS_S_36__34_ (mS64 ^ inOperand2.mS64) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_36__34_ GGS_S_36__34_::operator_tilde (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_S_36__34_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_S_36__34_ (~ mS64) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+   ;
+
+const RegularFileWrapper gWrapperFile_120_libpmFileWrapper (
+  "GGS_S64.cpp",
+  "cpp",
+  true, // Text file
+ 21583, // Text length
+  gWrapperFileContent_120_libpmFileWrapper
+) ;
+
+//--- File 'galgas/GGS_String-getters.cpp'
+
+const char * gWrapperFileContent_148_libpmFileWrapper = 
+  "//--------------------------------------------------------------------------------------------------\n"
+  "//\n"
+  "//  Copyright (C) 1996, ..., 2026 Pierre Molinaro.\n"
+  "//\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "#include \"all-predefined-types.h\"\n"
+  "#include \"execution-mode.h\"\n"
+  "#include \"F_mainForLIBPM.h\"\n"
+  "#include \"analyzeCommandLineOptions.h\"\n"
+  "#include \"utf32.h\"\n"
+  "#include \"galgas-input-output.h\"\n"
+  "#include \"FileManager.h\"\n"
+  "#include \"BinaryFileWrite.h\"\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "#include <math.h>\n"
+  "#include <dirent.h>\n"
+  "#include <stdlib.h>\n"
+  "#include <string.h>\n"
+  "#include <unistd.h>\n"
+  "#include <iostream>\n"
+  "#include <sys/types.h>\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "#ifdef PRAGMA_MARK_ALLOWED\n"
+  "  #pragma mark Getters\n"
+  "#endif\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_description (UNUSED_LOCATION_ARGS) const {\n"
+  "  String s ;\n"
+  "  if (!isValid ()) {\n"
+  "    s.appendCString (\"<not built>\") ;\n"
+  "  }else{\n"
+  "    s = stringValue () ;\n"
+  "  }\n"
+  "  return GGS_String (s) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Bool GGS_String::getter_hasPrefix (const GGS_String & inPrefix\n"
+  "                                       COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
+  "  if (isValid () && inPrefix.isValid ()) {\n"
+  "    bool r = stringValue().length () >= inPrefix.stringValue ().length () ;\n"
+  "    int32_t idx = 0 ;\n"
+  "    while (r && (idx < inPrefix.stringValue ().length ())) {\n"
+  "      r = stringValue().charAtIndex (idx COMMA_HERE) == inPrefix.stringValue().charAtIndex (idx COMMA_HERE) ;\n"
+  "      idx += 1 ;\n"
+  "    }\n"
+  "    result = GGS_Bool (r) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Bool GGS_String::getter_hasSuffix (const GGS_String & inPrefix\n"
+  "                                       COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
+  "  if (isValid () && inPrefix.isValid ()) {\n"
+  "    bool r = stringValue().length () >= inPrefix.stringValue ().length () ;\n"
+  "    int32_t idx = 0 ;\n"
+  "    while (r && (idx < inPrefix.stringValue ().length ())) {\n"
+  "      const int32_t leftIdx = stringValue().length () - inPrefix.stringValue ().length () + idx ;\n"
+  "      r = stringValue().charAtIndex (leftIdx COMMA_HERE) == inPrefix.stringValue().charAtIndex (idx COMMA_HERE) ;\n"
+  "      idx += 1 ;\n"
+  "    }\n"
+  "    result = GGS_Bool (r) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BigInt_3F_ GGS_String::getter_bigint (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_BigInt_3F_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    bool extracted = true ;\n"
+  "    const BigSigned bigint (mString.cString (), BigUnsignedBase::ten, extracted) ;\n"
+  "    if (extracted) {\n"
+  "      result = GGS_BigInt (bigint) ;\n"
+  "    }else{\n"
+  "      result = GGS_BigInt_3F_::init_nil () ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_HTMLRepresentation (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_String (mString.HTMLRepresentation ()) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_lString GGS_String::getter_nowhere (LOCATION_ARGS) const {\n"
+  "  GGS_lString result ;\n"
+  "  if (isValid ()) {\n"
+  "    result.mProperty_string = * this ;\n"
+  "    result.mProperty_location = GGS_Location::class_func_nowhere (THERE) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_lString GGS_String::getter_here (Compiler * inCompiler COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_lString result ;\n"
+  "  if (isValid ()) {\n"
+  "    result.mProperty_string = * this ;\n"
+  "    result.mProperty_location = GGS_Location::class_func_here (inCompiler COMMA_THERE) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Bool GGS_String::getter_fileExists (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_Bool (FileManager::fileExistsAtPath (mString)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Bool GGS_String::getter_directoryExists (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_Bool (FileManager::directoryExists (mString)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_u_33__32_ GGS_String::getter_count (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_u_33__32_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_u_33__32_ (uint32_t (mString.length ())) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_md_35_ (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_String (mString.md5 ()) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_sha_32__35__36_ (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_String (mString.sha256 ()) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_utf_33__32_Representation (const GGS_Bool & inAppendZeroTerminator\n"
+  "                                                         COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if (isValid () && inAppendZeroTerminator.isValid ()) {\n"
+  "    String s ;\n"
+  "    s.appendUTF32LiteralStringConstant (mString, inAppendZeroTerminator.boolValue ()) ;\n"
+  "    result = GGS_String (s) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_utf_38_RepresentationEscapingQuestionMark (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if (isValid ()) {\n"
+  "    const bool escapeQuestionMark = true ;\n"
+  "    const String s = mString.utf8RepresentationEnclosedWithin ('\"', escapeQuestionMark) ;\n"
+  "    result = GGS_String (s) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_utf_38_Representation (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if (isValid ()) {\n"
+  "    const bool escapeQuestionMark = false ;\n"
+  "    const String s = mString.utf8RepresentationEnclosedWithin ('\"', escapeQuestionMark) ;\n"
+  "    result = GGS_String (s) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_cStringRepresentation (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if (isValid ()) {\n"
+  "    const bool escapeQuestionMark = true ;\n"
+  "    const String s = mString.utf8RepresentationEnclosedWithin ('\"', escapeQuestionMark) ;\n"
+  "    result = GGS_String (s) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_utf_38_RepresentationEnclosedWithin (const GGS_Char & inCharacter\n"
+  "                                                                   COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if (isValid () && inCharacter.isValid ()) {\n"
+  "    const bool escapeQuestionMark = true ;\n"
+  "    const String s = mString.utf8RepresentationEnclosedWithin (inCharacter.charValue (), escapeQuestionMark) ;\n"
+  "    result = GGS_String (s) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_u_33__32_ GGS_String::getter_utf_38_Length (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_u_33__32_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    U8Data data ;\n"
+  "    data.appendString (mString) ;\n"
+  "    result = GGS_u_33__32_ (uint32_t (data.count ())) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_utf_38_RepresentationWithoutDelimiters (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if (isValid ()) {\n"
+  "    String s ;\n"
+  "    s.appendStringAsCLiteralStringConstantWithoutDelimiters (mString) ;\n"
+  "    result = GGS_String (s) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_utf_38_RepresentationWithUnicodeEscaping (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_String (mString.utf8RepresentationWithUnicodeEscaping ()) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_identifierRepresentation (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_String (mString.identifierRepresentation ()) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_nameRepresentation (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_String (mString.nameRepresentation ()) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_fileNameRepresentation (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_String (mString.fileNameRepresentation ()) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_assemblerRepresentation (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_String (mString.assemblerRepresentation ()) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_decodedStringFromRepresentation (Compiler * inCompiler\n"
+  "                                                               COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if (isValid ()) {\n"
+  "    bool ok = true ;\n"
+  "    const String r = mString.decodedStringFromRepresentation (ok) ;\n"
+  "    if (ok) {\n"
+  "      result = GGS_String (r) ;\n"
+  "    }else{\n"
+  "      inCompiler->onTheFlyRunTimeError (\n"
+  "        \"@string decodedStringFromRepresentation getter called with a string that is not a valid string representation\"\n"
+  "        COMMA_THERE\n"
+  "      ) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_subStringFromIndex (const GGS_u_33__32_ & inStartIndex\n"
+  "                                                  COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if (inStartIndex.isValid ()) {\n"
+  "    result = GGS_String (mString.subStringFromIndex ((int32_t) inStartIndex.u32 ())) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_rightSubString (const GGS_u_33__32_ & inLength\n"
+  "                                              COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if (inLength.isValid ()) {\n"
+  "    result = GGS_String (mString.rightSubString ((int32_t) inLength.u32 ())) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_leftSubString (const GGS_u_33__32_ & inLength\n"
+  "                                             COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if (inLength.isValid ()) {\n"
+  "    result = GGS_String (mString.leftSubString ((int32_t) inLength.u32 ())) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_subString (const GGS_u_33__32_ & inStart,\n"
+  "                                         const GGS_u_33__32_ & inLength\n"
+  "                                         COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if ((inStart.isValid ()) && (inLength.isValid ())) {\n"
+  "    const int32_t start = (int32_t) inStart.u32 () ;\n"
+  "    const int32_t aLength = (int32_t) inLength.u32 () ;\n"
+  "    result = GGS_String (mString.subString (start, aLength)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_absolutePathFromPath (const GGS_String & inBasePath\n"
+  "                                                    COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if (inBasePath.isValid ()) {\n"
+  "    const String path = mString ;\n"
+  "    const int32_t stringLength = path.length () ;\n"
+  "    String r ;\n"
+  "    if ((stringLength > 0) && (path.charAtIndex (0 COMMA_HERE).u32 () == '/')) {\n"
+  "      r = path ;\n"
+  "    }else{\n"
+  "      r = inBasePath.mString ;\n"
+  "      r.appendChar (utf32 ('/')) ;\n"
+  "      r.appendString (path) ;\n"
+  "    }\n"
+  "    result = GGS_String (r.standardizedPath ()) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_relativePathFromPath (const GGS_String & inReferencePath\n"
+  "                                                    COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if (isValid () && inReferencePath.isValid ()) {\n"
+  "    result = GGS_String (FileManager::relativePathFromPath (mString, inReferencePath.mString)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Char GGS_String::getter_lastCharacter (Compiler * inCompiler\n"
+  "                                           COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_Char result ;\n"
+  "  if (isValid ()) {\n"
+  "    if (mString.length () == 0) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\n"
+  "        \"@string.lastCharacter getter called on empty string\"\n"
+  "        COMMA_THERE\n"
+  "      ) ;\n"
+  "    }else{\n"
+  "      result = GGS_Char (mString.lastChar (THERE)) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_removingFirst (const GGS_u_33__32_ & inCount,\n"
+  "                                             Compiler * inCompiler\n"
+  "                                             COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if (isValid () && inCount.isValid ()) {\n"
+  "    const int32_t stringLength = mString.length () ;\n"
+  "    const int32_t n = int32_t (inCount.u32 ()) ;\n"
+  "    if (n == 0) {\n"
+  "      result = *this ;\n"
+  "    }else if (n < stringLength) {\n"
+  "      result = GGS_String (mString.subString (n, stringLength - 1)) ;\n"
+  "    }else if (n == stringLength) {\n"
+  "      result = GGS_String (\"\") ;\n"
+  "    }else{\n"
+  "      String s = \"@string.removingFirst (\" ;\n"
+  "      s.appendSigned (n) ;\n"
+  "      s.appendString (\") called on string of length \") ;\n"
+  "      s.appendSigned (stringLength) ;\n"
+  "      inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_standardizedPath (UNUSED_LOCATION_ARGS) const {\n"
+  "  return GGS_String (mString.standardizedPath ()) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_pathExtension (UNUSED_LOCATION_ARGS) const {\n"
+  "  return GGS_String (mString.pathExtension ()) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Char GGS_String::getter_firstCharacterOrNul (UNUSED_LOCATION_ARGS) const {\n"
+  "  return GGS_Char (mString.readCharOrNul (0 COMMA_HERE)) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_deletingPathExtension (UNUSED_LOCATION_ARGS) const {\n"
+  "  return GGS_String (mString.deletingPathExtension ()) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_deletingLastPathComponent (UNUSED_LOCATION_ARGS) const {\n"
+  "  return GGS_String (mString.deletingLastPathComponent ()) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_capitalizingFirstCharacter (UNUSED_LOCATION_ARGS) const {\n"
+  "  return GGS_String (mString.capitalizingFirstCharacter ()) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_uppercased (UNUSED_LOCATION_ARGS) const {\n"
+  "  return GGS_String (mString.uppercasedString ()) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_lowercased (UNUSED_LOCATION_ARGS) const {\n"
+  "  return GGS_String (mString.lowercasedString ()) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_reversed (UNUSED_LOCATION_ARGS) const {\n"
+  "  return GGS_String (mString.reversed ()) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_trimmingSpaces (UNUSED_LOCATION_ARGS) const {\n"
+  "  return GGS_String (mString.trimmingSpaces ()) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_u_33__32_ GGS_String::getter_currentColumn (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_u_33__32_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_u_33__32_ (mString.currentColumn ()) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_leftPadding (const GGS_u_33__32_ & inPaddedStringLength,\n"
+  "                                           const GGS_Char & inPaddingChar\n"
+  "                                           COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if ((inPaddedStringLength.isValid ()) && (inPaddingChar.isValid ())) {\n"
+  "    const utf32 paddingChar = inPaddingChar.charValue () ;\n"
+  "    const int32_t paddedStringLength = (int32_t) inPaddedStringLength.u32 () ;\n"
+  "    const int32_t paddingLength = paddedStringLength - mString.length () ;\n"
+  "    String s ; s.setCapacity (paddedStringLength) ;\n"
+  "    for (int32_t i=0 ; i<paddingLength ; i++) {\n"
+  "      s.appendChar (paddingChar) ;\n"
+  "    }\n"
+  "    s.appendString (mString) ;\n"
+  "    result = GGS_String (s) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_rightPadding (const GGS_u_33__32_ & inPaddedStringLength,\n"
+  "                                            const GGS_Char & inPaddingChar\n"
+  "                                            COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if ((inPaddedStringLength.isValid ()) && (inPaddingChar.isValid ())) {\n"
+  "    const utf32 paddingChar = inPaddingChar.charValue () ;\n"
+  "    const int32_t paddedStringLength = (int32_t) inPaddedStringLength.u32 () ;\n"
+  "    const int32_t paddingLength = paddedStringLength - mString.length () ;\n"
+  "    String s ; s.setCapacity (paddedStringLength) ;\n"
+  "    s.appendString (mString) ;\n"
+  "    for (int32_t i=0 ; i<paddingLength ; i++) {\n"
+  "      s.appendChar (paddingChar) ;\n"
+  "    }\n"
+  "    result = GGS_String (s) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_leftAndRightPadding (const GGS_u_33__32_ & inPaddedStringLength,\n"
+  "                                                   const GGS_Char & inPaddingChar\n"
+  "                                                   COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if ((inPaddedStringLength.isValid ()) && (inPaddingChar.isValid ())) {\n"
+  "    const utf32 paddingChar = inPaddingChar.charValue () ;\n"
+  "    const int32_t paddedStringLength = (int32_t) inPaddedStringLength.u32 () ;\n"
+  "    const int32_t paddingLength = paddedStringLength - mString.length () ;\n"
+  "    String s ; s.setCapacity (paddedStringLength) ;\n"
+  "    for (int32_t i=0 ; i<(paddingLength / 2) ; i++) {\n"
+  "      s.appendChar (paddingChar) ;\n"
+  "    }\n"
+  "    s.appendString (mString) ;\n"
+  "    for (int32_t i=paddingLength / 2 ; i<paddingLength ; i++) {\n"
+  "      s.appendChar (paddingChar) ;\n"
+  "    }\n"
+  "    result = GGS_String (s) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_lastPathComponent (UNUSED_LOCATION_ARGS) const {\n"
+  "  return GGS_String (mString.lastPathComponent ()) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_replacing (const GGS_String & inSearchedString,\n"
+  "                                         const GGS_String & inReplacementString,\n"
+  "                                         Compiler * inCompiler\n"
+  "                                         COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if ((inSearchedString.isValid ()) && (inReplacementString.isValid ())) {\n"
+  "    if (inSearchedString.mString.length () == 0) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\n"
+  "        \"@string stringByReplacingStringByString getter called with empty searched string\"\n"
+  "        COMMA_THERE\n"
+  "      ) ;\n"
+  "    }else{\n"
+  "      uint32_t replacementCount = 0 ;\n"
+  "      const String s = mString.replacingStringByString (inSearchedString.mString, inReplacementString.mString, replacementCount) ;\n"
+  "      result = GGS_String (s) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_removingCharacterAtIndex (const GGS_u_33__32_ & inIndex,\n"
+  "                                                        Compiler * inCompiler\n"
+  "                                                        COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if (inIndex.isValid ()) {\n"
+  "    if (inIndex.u32 () < (uint32_t) mString.length ()) {\n"
+  "      String s = mString ;\n"
+  "      s.removeCountFromIndex (1, int32_t (inIndex.u32 ()) COMMA_THERE) ;\n"
+  "      result = GGS_String (s) ;\n"
+  "    }else{\n"
+  "      inCompiler->onTheFlyRunTimeError (\n"
+  "        \"@string stringByRemovingCharacterAtIndex getter called with index greater or equal to length\"\n"
+  "        COMMA_THERE\n"
+  "      ) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Char GGS_String::getter_characterAtIndex (const GGS_u_33__32_ & inIndex,\n"
+  "                                              Compiler * inCompiler\n"
+  "                                              COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_Char result ;\n"
+  "  if (isValid () && inIndex.isValid ()) {\n"
+  "    const int32_t idx = (int32_t) inIndex.u32 () ;\n"
+  "    const int32_t stringLength = mString.length () ;\n"
+  "    if (idx >= stringLength) {\n"
+  "      String message = \"string index (\" ;\n"
+  "      message.appendSigned (idx) ;\n"
+  "      message.appendCString (\") too large (string length: \") ;\n"
+  "      message.appendSigned (stringLength) ;\n"
+  "      message.appendCString (\")\") ;\n"
+  "      inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      result = GGS_Char (mString.charAtIndex (idx COMMA_HERE)) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Bool GGS_String::getter_containsCharacter (const GGS_Char & inCharacter\n"
+  "                                               COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
+  "  if (isValid () && inCharacter.isValid ()) {\n"
+  "    result = GGS_Bool (mString.containsChar (inCharacter.charValue ())) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Bool GGS_String::getter_containsCharacterInRange (const GGS_Char & inFirstCharacter,\n"
+  "                                                      const GGS_Char & inLastCharacter\n"
+  "                                                      COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
+  "  if (isValid () && inFirstCharacter.isValid () && inLastCharacter.isValid ()) {\n"
+  "    result = GGS_Bool (mString.containsCharInRange (inFirstCharacter.charValue (), inLastCharacter.charValue ())) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_unixPathWithNativePath (UNUSED_LOCATION_ARGS) const {\n"
+  "  return GGS_String (FileManager::unixPathWithNativePath (mString)) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_nativePathWithUnixPath (UNUSED_LOCATION_ARGS) const {\n"
+  "  return GGS_String (FileManager::nativePathWithUnixPath (mString)) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS__5B_String_5D_ GGS_String::getter_componentsSeparatedByString (const GGS_String & inSeparator\n"
+  "                                                                   COMMA_LOCATION_ARGS) const {\n"
+  "  GGS__5B_String_5D_ result ;\n"
+  "  if (inSeparator.isValid ()) {\n"
+  "    result = GGS__5B_String_5D_::init (THERE) ;\n"
+  "    GenericUniqueArray <String> components ;\n"
+  "    mString.componentsSeparatedByString (inSeparator.mString, components) ;\n"
+  "    for (int32_t i=0 ; i<components.count () ; i++) {\n"
+  "      result.plusPlusAssignOperation (GGS_String (components (i COMMA_HERE)) COMMA_HERE) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_33__32_ GGS_String::getter_system (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_S_33__32_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_S_33__32_ (::system (mString.cString ())) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_33__32_ GGS_String::getter_commandWithArguments (const GGS__5B_String_5D_ & inArguments,\n"
+  "                                                  Compiler * inCompiler\n"
+  "                                                  COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_S_33__32_ result ;\n"
+  "  if (isValid () && inArguments.isValid ()) {\n"
+  "    String command = String (\"'\") + mString + \"'\" ;\n"
+  "    for (uint32_t i=0 ; i<inArguments.count () ; i++) {\n"
+  "      command.appendCString (\" '\") ;\n"
+  "      command.appendString (inArguments.readSubscript__3F_ (GGS_u_33__32_ (i), inCompiler COMMA_THERE).stringValue ()) ;\n"
+  "      command.appendCString (\"'\") ;\n"
+  "    }\n"
+  "    result = GGS_S_33__32_ (::system (command.cString ())) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  " //--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::getter_hiddenCommandWithArguments (const GGS__5B_String_5D_ & inArguments,\n"
+  "                                                          Compiler * inCompiler\n"
+  "                                                          COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if (isValid () && inArguments.isValid ()) {\n"
+  "    String command = String (\"'\") + mString + \"'\" ;\n"
+  "    for (uint32_t i=0 ; i<inArguments.count () ; i++) {\n"
+  "      command.appendCString (\" '\") ;\n"
+  "      command.appendString (inArguments.readSubscript__3F_ (GGS_u_33__32_ (i), inCompiler COMMA_THERE).stringValue ()) ;\n"
+  "      command.appendCString (\"'\") ;\n"
+  "    }\n"
+  "    result = GGS_String (command).getter_popen (inCompiler COMMA_THERE) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "static void recursiveSearchForRegularFiles (const String & inUnixStartPath,\n"
+  "                                            const bool inRecursiveSearch,\n"
+  "                                            const String & inRelativePath,\n"
+  "                                            GGS__5B_String_5D_ & ioResult) {\n"
+  "  const String nativeStartPath = FileManager::nativePathWithUnixPath (inUnixStartPath) ;\n"
+  "  DIR * dir = ::opendir (nativeStartPath.cString ()) ;\n"
+  "  if (dir != nullptr) {\n"
+  "    struct dirent  * current = readdir (dir) ;\n"
+  "    while (current != nullptr) {\n"
+  "      if (current->d_name [0] != '.') {\n"
+  "        String name = nativeStartPath ;\n"
+  "        name.appendCString (\"/\") ;\n"
+  "        name.appendString (current->d_name) ;\n"
+  "        if (FileManager::directoryExistsWithNativePath (name)) {\n"
+  "          if (inRecursiveSearch) {\n"
+  "            recursiveSearchForRegularFiles (\n"
+  "              name,\n"
+  "              inRecursiveSearch,\n"
+  "              inRelativePath + current->d_name + \"/\",\n"
+  "              ioResult\n"
+  "            ) ;\n"
+  "          }\n"
+  "        }else if (FileManager::fileExistsAtPath (name)) {\n"
+  "          const String relativePath = inRelativePath + current->d_name ;\n"
+  "          ioResult.plusPlusAssignOperation (GGS_String (relativePath) COMMA_HERE) ;\n"
+  "        }\n"
+  "      }\n"
+  "      current = readdir (dir) ;\n"
+  "    }\n"
+  "    closedir (dir) ;\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS__5B_String_5D_ GGS_String::getter_regularFiles (const GGS_Bool & inRecursiveSearch\n"
+  "                                                    COMMA_LOCATION_ARGS) const {\n"
+  "  GGS__5B_String_5D_ result ;\n"
+  "  if (inRecursiveSearch.isValid ()) {\n"
+  "    result = GGS__5B_String_5D_::init (THERE) ;\n"
+  "    recursiveSearchForRegularFiles (\n"
+  "      mString,\n"
+  "      inRecursiveSearch.boolValue (),\n"
+  "      \"\",\n"
+  "      result\n"
+  "    ) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "static void recursiveSearchForHiddenFiles (const String & inUnixStartPath,\n"
+  "                                           const bool inRecursiveSearch,\n"
+  "                                           const String & inRelativePath,\n"
+  "                                           GGS__5B_String_5D_ & ioResult) {\n"
+  "  const String nativeStartPath = FileManager::nativePathWithUnixPath (inUnixStartPath) ;\n"
+  "  DIR * dir = ::opendir (nativeStartPath.cString ()) ;\n"
+  "  if (dir != nullptr) {\n"
+  "    struct dirent  * current = readdir (dir) ;\n"
+  "    while (current != nullptr) {\n"
+  "      if ((strlen (current->d_name) > 1) && (current->d_name [0] == '.') && (strcmp (current->d_name, \"..\") != 0)) {\n"
+  "        String name = nativeStartPath ;\n"
+  "        name.appendCString (\"/\") ;\n"
+  "        name.appendString (current->d_name) ;\n"
+  "        if (FileManager::directoryExistsWithNativePath (name)) {\n"
+  "          if (inRecursiveSearch) {\n"
+  "            recursiveSearchForHiddenFiles (\n"
+  "              name,\n"
+  "              inRecursiveSearch,\n"
+  "              inRelativePath + current->d_name + \"/\",\n"
+  "              ioResult\n"
+  "            ) ;\n"
+  "          }\n"
+  "        }else if (FileManager::fileExistsAtPath (name)) {\n"
+  "          const String relativePath = inRelativePath + current->d_name ;\n"
+  "          ioResult.plusPlusAssignOperation (GGS_String (relativePath) COMMA_HERE) ;\n"
+  "        }\n"
+  "      }\n"
+  "      current = readdir (dir) ;\n"
+  "    }\n"
+  "    closedir (dir) ;\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS__5B_String_5D_ GGS_String::getter_hiddenFiles (const GGS_Bool & inRecursiveSearch\n"
+  "                                               COMMA_LOCATION_ARGS) const {\n"
+  "  GGS__5B_String_5D_ result ;\n"
+  "  if (inRecursiveSearch.isValid ()) {\n"
+  "    result = GGS__5B_String_5D_::init (THERE) ;\n"
+  "    recursiveSearchForHiddenFiles (\n"
+  "      mString,\n"
+  "      inRecursiveSearch.boolValue (),\n"
+  "      \"\",\n"
+  "      result\n"
+  "    ) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "static void recursiveSearchForDirectories (const String & inUnixStartPath,\n"
+  "                                           const bool inRecursiveSearch,\n"
+  "                                           const String & inRelativePath,\n"
+  "                                           GGS__5B_String_5D_ & ioResult) {\n"
+  "  const String nativeStartPath = FileManager::nativePathWithUnixPath (inUnixStartPath) ;\n"
+  "  DIR * dir = ::opendir (nativeStartPath.cString ()) ;\n"
+  "  if (dir != nullptr) {\n"
+  "    struct dirent  * current = readdir (dir) ;\n"
+  "    while (current != nullptr) {\n"
+  "      if (current->d_name [0] != '.') {\n"
+  "        String name = nativeStartPath ;\n"
+  "        name.appendCString (\"/\") ;\n"
+  "        name.appendString (current->d_name) ;\n"
+  "        if (FileManager::directoryExistsWithNativePath (name)) {\n"
+  "          const String relativePath = inRelativePath + current->d_name ;\n"
+  "          ioResult.plusPlusAssignOperation (GGS_String (relativePath) COMMA_HERE) ;\n"
+  "          if (inRecursiveSearch) {\n"
+  "            recursiveSearchForDirectories (\n"
+  "              name,\n"
+  "              inRecursiveSearch,\n"
+  "              inRelativePath + current->d_name + \"/\",\n"
+  "              ioResult\n"
+  "            ) ;\n"
+  "          }\n"
+  "        }\n"
+  "      }\n"
+  "      current = readdir (dir) ;\n"
+  "    }\n"
+  "    closedir (dir) ;\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS__5B_String_5D_ GGS_String::getter_directories (const GGS_Bool & inRecursiveSearch\n"
+  "                                                   COMMA_LOCATION_ARGS) const {\n"
+  "  GGS__5B_String_5D_ result ;\n"
+  "  if (inRecursiveSearch.isValid ()) {\n"
+  "    result = GGS__5B_String_5D_::init (THERE) ;\n"
+  "    if (FileManager::directoryExists (mString)) {\n"
+  "      recursiveSearchForDirectories (\n"
+  "        mString,\n"
+  "        inRecursiveSearch.boolValue (),\n"
+  "        \"\",\n"
+  "        result\n"
+  "      ) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "static void recursiveSearchForRegularFiles (const String & inUnixStartPath,\n"
+  "                                            GGS__5B_String_5D_ inExtensionList,\n"
+  "                                            const bool inRecursiveSearch,\n"
+  "                                            const String & inRelativePath,\n"
+  "                                            GGS__5B_String_5D_ & ioResult) {\n"
+  "  const String nativeStartPath = FileManager::nativePathWithUnixPath (inUnixStartPath) ;\n"
+  "  DIR * dir = ::opendir (nativeStartPath.cString ()) ;\n"
+  "  if (dir != nullptr) {\n"
+  "    struct dirent  * current = readdir (dir) ;\n"
+  "    while (current != nullptr) {\n"
+  "      if (current->d_name [0] != '.') {\n"
+  "        String name = nativeStartPath ;\n"
+  "        name.appendCString (\"/\") ;\n"
+  "        name.appendString (current->d_name) ;\n"
+  "        if (FileManager::directoryExistsWithNativePath (name)) {\n"
+  "          if (inRecursiveSearch) {\n"
+  "            recursiveSearchForRegularFiles (\n"
+  "              name,\n"
+  "              inExtensionList,\n"
+  "              inRecursiveSearch,\n"
+  "              inRelativePath + current->d_name + \"/\",\n"
+  "              ioResult\n"
+  "            ) ;\n"
+  "          }\n"
+  "        }else if (FileManager::fileExistsAtPath (name)) {\n"
+  "          const String extension = name.pathExtension () ;\n"
+  "          bool extensionFound = false ;\n"
+  "          UpEnumerator__5B_String_5D_ currentExtension (inExtensionList) ;\n"
+  "          while (currentExtension.hasCurrentObject () && ! extensionFound) {\n"
+  "            extensionFound = currentExtension.current (HERE).stringValue () == extension ;\n"
+  "            currentExtension.gotoNextObject () ;\n"
+  "          }\n"
+  "          if (extensionFound) {\n"
+  "            const String relativePath = inRelativePath + current->d_name ;\n"
+  "            ioResult.plusPlusAssignOperation (GGS_String (relativePath) COMMA_HERE) ;\n"
+  "          }\n"
+  "        }\n"
+  "      }\n"
+  "      current = readdir (dir) ;\n"
+  "    }\n"
+  "    closedir (dir) ;\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS__5B_String_5D_ GGS_String::getter_regularFilesWithExtensions (const GGS_Bool & inRecursiveSearch,\n"
+  "                                                                  const GGS__5B_String_5D_ & inExtensionList\n"
+  "                                                                  COMMA_LOCATION_ARGS) const {\n"
+  "  GGS__5B_String_5D_ result ;\n"
+  "  if ((inRecursiveSearch.isValid ()) && (inExtensionList.isValid ())) {\n"
+  "    result = GGS__5B_String_5D_::init (THERE) ;\n"
+  "    if (FileManager::directoryExists (mString)) {\n"
+  "      recursiveSearchForRegularFiles (\n"
+  "        mString,\n"
+  "        inExtensionList,\n"
+  "        inRecursiveSearch.boolValue (),\n"
+  "        \"\",\n"
+  "        result\n"
+  "      ) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "static void recursiveSearchForDirectories (const String & inUnixStartPath,\n"
+  "                                           GGS__5B_String_5D_ inExtensionList,\n"
+  "                                           const bool inRecursiveSearch,\n"
+  "                                           const String & inRelativePath,\n"
+  "                                           GGS__5B_String_5D_ & ioResult) {\n"
+  "  const String nativeStartPath = FileManager::nativePathWithUnixPath (inUnixStartPath) ;\n"
+  "  DIR * dir = ::opendir (nativeStartPath.cString ()) ;\n"
+  "  if (dir != nullptr) {\n"
+  "    struct dirent  * current = readdir (dir) ;\n"
+  "    while (current != nullptr) {\n"
+  "      if (current->d_name [0] != '.') {\n"
+  "        String name = nativeStartPath ;\n"
+  "        name.appendCString (\"/\") ;\n"
+  "        name.appendString (current->d_name) ;\n"
+  "        if (FileManager::directoryExistsWithNativePath (name)) {\n"
+  "        //--- Look for extension\n"
+  "          const String extension = name.pathExtension () ;\n"
+  "          bool extensionFound = false ;\n"
+  "          UpEnumerator__5B_String_5D_ currentExtension (inExtensionList) ;\n"
+  "          while (currentExtension.hasCurrentObject () && ! extensionFound) {\n"
+  "            extensionFound = currentExtension.current (HERE).stringValue () == extension ;\n"
+  "            currentExtension.gotoNextObject () ;\n"
+  "          }\n"
+  "          if (extensionFound) {\n"
+  "            const String relativePath = inRelativePath + current->d_name ;\n"
+  "            ioResult.plusPlusAssignOperation (GGS_String (relativePath) COMMA_HERE) ;\n"
+  "          }\n"
+  "        //--- Recursive Search \?\n"
+  "          if (inRecursiveSearch) {\n"
+  "            recursiveSearchForDirectories (\n"
+  "              name,\n"
+  "              inExtensionList,\n"
+  "              inRecursiveSearch,\n"
+  "              inRelativePath + current->d_name + \"/\",\n"
+  "              ioResult\n"
+  "            ) ;\n"
+  "          }\n"
+  "        }\n"
+  "      }\n"
+  "      current = readdir (dir) ;\n"
+  "    }\n"
+  "    closedir (dir) ;\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS__5B_String_5D_ GGS_String::getter_directoriesWithExtensions (const GGS_Bool & inRecursiveSearch,\n"
+  "                                                                 const GGS__5B_String_5D_ & inExtensionList\n"
+  "                                                                 COMMA_LOCATION_ARGS) const {\n"
+  "  GGS__5B_String_5D_ result ;\n"
+  "  if (isValid () && inRecursiveSearch.isValid () && inExtensionList.isValid ()) {\n"
+  "    result = GGS__5B_String_5D_::init (THERE) ;\n"
+  "    if (FileManager::directoryExists (mString)) {\n"
+  "      recursiveSearchForDirectories (\n"
+  "        mString,\n"
+  "        inExtensionList,\n"
+  "        inRecursiveSearch.boolValue (),\n"
+  "        \"\",\n"
+  "        result\n"
+  "      ) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Bool GGS_String::getter_doesEnvironmentVariableExist (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_Bool (::getenv (mString.cString ()) != nullptr) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_u_33__32_ GGS_String::getter_capacity (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_u_33__32_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_u_33__32_ ((uint32_t) mString.capacity ())  ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Bool GGS_String::getter_isDecimalUnsignedNumber (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
+  "  if (isValid ()) {\n"
+  "    uint32_t r = 0 ;\n"
+  "    bool ok = false ;\n"
+  "    mString.convertToUInt32 (r, ok) ;\n"
+  "    result = GGS_Bool (ok) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_u_33__32_ GGS_String::getter_decimalUnsignedNumber (Compiler * inCompiler\n"
+  "                                                   COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_u_33__32_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    uint32_t r = 0 ;\n"
+  "    bool ok = false ;\n"
+  "    mString.convertToUInt32 (r, ok) ;\n"
+  "    if (ok) {\n"
+  "      result = GGS_u_33__32_ (r) ;\n"
+  "    }else{\n"
+  "      inCompiler->onTheFlyRunTimeError (\"cannot convert a string to a decimal @u32 number\" COMMA_THERE) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Bool GGS_String::getter_isDecimalUnsigned_36__34_Number (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
+  "  if (isValid ()) {\n"
+  "    uint64_t r = 0 ;\n"
+  "    bool ok = false ;\n"
+  "    mString.convertToUInt64 (r, ok) ;\n"
+  "    result = GGS_Bool (ok) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_U_36__34_ GGS_String::getter_decimalUnsigned_36__34_Number (Compiler * inCompiler\n"
+  "                                                                   COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_U_36__34_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    uint64_t r = 0 ;\n"
+  "    bool ok = false ;\n"
+  "    mString.convertToUInt64 (r, ok) ;\n"
+  "    if (ok) {\n"
+  "      result = GGS_U_36__34_ (r) ;\n"
+  "    }else{\n"
+  "      inCompiler->onTheFlyRunTimeError (\"cannot convert a string to a decimal @uint64 number\" COMMA_THERE) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Bool GGS_String::getter_isDecimalSignedNumber (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
+  "  if (isValid ()) {\n"
+  "    int32_t r = 0 ;\n"
+  "    bool ok = false ;\n"
+  "    mString.convertToSInt32 (r, ok) ;\n"
+  "    result = GGS_Bool (ok) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_33__32_ GGS_String::getter_decimalSignedNumber (Compiler * inCompiler\n"
+  "                                                 COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_S_33__32_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    int32_t r = 0 ;\n"
+  "    bool ok = false ;\n"
+  "    mString.convertToSInt32 (r, ok) ;\n"
+  "    if (ok) {\n"
+  "      result = GGS_S_33__32_ (r) ;\n"
+  "    }else{\n"
+  "      inCompiler->onTheFlyRunTimeError (\"cannot convert a string to a decimal @sint number\" COMMA_THERE) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Bool GGS_String::getter_isDecimalSigned_36__34_Number (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
+  "  if (isValid ()) {\n"
+  "    int64_t r = 0 ;\n"
+  "    bool ok = false ;\n"
+  "    mString.convertToSInt64 (r, ok) ;\n"
+  "    result = GGS_Bool (ok) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_S_36__34_ GGS_String::getter_decimalSigned_36__34_Number (Compiler * inCompiler\n"
+  "                                                                 COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_S_36__34_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    int64_t r = 0 ;\n"
+  "    bool ok = false ;\n"
+  "    mString.convertToSInt64 (r, ok) ;\n"
+  "    if (ok) {\n"
+  "      result = GGS_S_36__34_ (r) ;\n"
+  "    }else{\n"
+  "      inCompiler->onTheFlyRunTimeError (\"cannot convert a string to a decimal @sint64 number\" COMMA_THERE) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Bool GGS_String::getter_isDecimalSignedBigInt (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
+  "  if (isValid ()) {\n"
+  "    bool ok = mString.length () > 0 ;\n"
+  "  //--- Sign\n"
+  "    int32_t idx = 0 ;\n"
+  "    if (ok) {\n"
+  "      const utf32 c = mString.charAtIndex (0 COMMA_HERE) ;\n"
+  "      if ((c.u32 () == '+') || (c.u32 () == '-')) {\n"
+  "        idx = 1 ;\n"
+  "      }\n"
+  "    }\n"
+  "    while ((idx < mString.length ()) && ok) {\n"
+  "      const utf32 c = mString.charAtIndex (idx COMMA_HERE) ;\n"
+  "      idx += 1 ;\n"
+  "      ok = (c.u32 () >= '0') && (c.u32 () <= '9') ;\n"
+  "    }\n"
+  "    result = GGS_Bool (ok) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_BigInt GGS_String::getter_decimalSignedBigInt (Compiler * inCompiler\n"
+  "                                                   COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_BigInt result ;\n"
+  "  if (isValid ()) {\n"
+  "    bool ok = false ;\n"
+  "    BigSigned bigint (mString.cString (), BigUnsignedBase::ten, ok) ;\n"
+  "    if (ok) {\n"
+  "      result = GGS_BigInt (bigint) ;\n"
+  "    }else{\n"
+  "      inCompiler->onTheFlyRunTimeError (\"cannot convert a string to a decimal @bigint number\" COMMA_THERE) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_F_36__34_ GGS_String::getter_doubleNumber (Compiler * inCompiler\n"
+  "                                            COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_F_36__34_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    double doubleValue = 0.0 ;\n"
+  "    bool ok = true ;\n"
+  "    mString.convertToDouble (doubleValue, ok) ;\n"
+  "    if (ok) {\n"
+  "      result = GGS_F_36__34_ (doubleValue) ;\n"
+  "    }else{\n"
+  "      inCompiler->onTheFlyRunTimeError (\"cannot convert a string to a double number: it contains invalid character\" COMMA_THERE) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Bool GGS_String::getter_isDoubleNumber (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
+  "  if (isValid ()) {\n"
+  "    double doubleValue = 0.0 ;\n"
+  "    bool ok = true ;\n"
+  "    mString.convertToDouble (doubleValue, ok) ;\n"
+  "    result = GGS_Bool (ok) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_Bool GGS_String::getter_isSymbolicLink (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_Bool result ;\n"
+  "  if (isValid ()) {\n"
+  "    result = GGS_Bool (FileManager::isSymbolicLink (mString)) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "#ifdef PRAGMA_MARK_ALLOWED\n"
+  "  #pragma mark Getter popen\n"
+  "#endif\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "// http://msdn.microsoft.com/en-us/library/ms682499%28VS.85%29.aspx\n"
+  "\n"
+  "#if (COMPILE_FOR_WINDOWS == 1) || defined(__CYGWIN__)\n"
+  "  #include <windows.h>\n"
+  "  #include <iostream>\n"
+  "\n"
+  "  static bool CreateChildProcess (HANDLE g_hChildStd_OUT_Wr,\n"
+  "                                  HANDLE g_hChildStd_IN_Rd,\n"
+  "                                  const char * /* inCommandLine */) {\n"
+  "  //--- Create a child process that uses the previously created pipes for STDIN and STDOUT.\n"
+  "     TCHAR szCmdline [] = TEXT (\"dir\") ;\n"
+  "     TCHAR application [] = TEXT (\"c:\\\\windows\\\\system32\\\\command.com\") ;\n"
+  "  //--- Set up members of the PROCESS_INFORMATION structure.\n"
+  "     PROCESS_INFORMATION piProcInfo ;\n"
+  "     ZeroMemory (& piProcInfo, sizeof (PROCESS_INFORMATION)) ;\n"
+  "  //--- Set up members of the STARTUPINFO structure.\n"
+  "     STARTUPINFO siStartInfo ;\n"
+  "     ZeroMemory (& siStartInfo, sizeof (STARTUPINFO)) ;\n"
+  "     siStartInfo.cb = sizeof (STARTUPINFO) ;\n"
+  "     siStartInfo.hStdError = g_hChildStd_OUT_Wr ;\n"
+  "     siStartInfo.hStdOutput = g_hChildStd_OUT_Wr ;\n"
+  "     siStartInfo.hStdInput = g_hChildStd_IN_Rd ;\n"
+  "     siStartInfo.dwFlags |= STARTF_USESTDHANDLES ;\n"
+  "  //-- Create the child process.\n"
+  "     const bool bSuccess = 0 != CreateProcess (\n"
+  "       application,   // Application\n"
+  "       szCmdline,     // command line\n"
+  "       nullptr,          // process security attributes\n"
+  "       nullptr,          // primary thread security attributes\n"
+  "       TRUE,          // handles are inherited\n"
+  "       0,             // creation flags\n"
+  "       nullptr,          // use parent's environment\n"
+  "       nullptr,          // use parent's current directory\n"
+  "       & siStartInfo, // STARTUPINFO pointer\n"
+  "       & piProcInfo   // receives PROCESS_INFORMATION\n"
+  "     ) ;\n"
+  "     if (bSuccess) {\n"
+  "     // Close handles to the child process and its primary thread.\n"
+  "     // Some applications might keep these handles to monitor the status\n"
+  "     // of the child process, for example.\n"
+  "       CloseHandle (piProcInfo.hProcess) ;\n"
+  "       CloseHandle (piProcInfo.hThread) ;\n"
+  "     }else{ // CreateProcess Error\n"
+  "       DWORD error = GetLastError () ;\n"
+  "       std::cout << \"'CreateProcess' error: \" << error << std::endl ;\n"
+  "     }\n"
+  "   //---\n"
+  "     return bSuccess ;\n"
+  "  }\n"
+  "\n"
+  "  GGS_String GGS_String::getter_popen (Compiler * inCompiler\n"
+  "                                       COMMA_LOCATION_ARGS) const {\n"
+  "    GGS_String result ;\n"
+  "    if (isValid ()) {\n"
+  "    // Create a pipe for the child process's STDIN.\n"
+  "      HANDLE g_hChildStd_OUT_Wr = nullptr ;\n"
+  "      HANDLE g_hChildStd_OUT_Rd = nullptr ;\n"
+  "      HANDLE g_hChildStd_IN_Wr = nullptr ;\n"
+  "      HANDLE g_hChildStd_IN_Rd = nullptr ;\n"
+  "      SECURITY_ATTRIBUTES saAttr ;\n"
+  "      saAttr.nLength = sizeof (SECURITY_ATTRIBUTES) ;\n"
+  "      saAttr.bInheritHandle = TRUE ;\n"
+  "      saAttr.lpSecurityDescriptor = nullptr ;\n"
+  "      String errorMessage ;\n"
+  "      bool ok = 0 != CreatePipe (& g_hChildStd_OUT_Rd, & g_hChildStd_OUT_Wr, & saAttr, 0) ;\n"
+  "      if (! ok) {\n"
+  "        errorMessage.appendCString (\"@string popen: 'CreatePipe' error\") ;\n"
+  "      }else{\n"
+  "        ok = SetHandleInformation (g_hChildStd_OUT_Rd, HANDLE_FLAG_INHERIT, 0) ;\n"
+  "        if (! ok) {\n"
+  "          errorMessage.appendCString (\"@string popen: 'SetHandleInformation' error\") ;\n"
+  "        }\n"
+  "      }\n"
+  "      if (ok) {\n"
+  "        ok = CreatePipe (& g_hChildStd_IN_Rd, & g_hChildStd_IN_Wr, & saAttr, 0) ;\n"
+  "        if (! ok) {\n"
+  "          errorMessage.appendCString (\"@string popen: 'CreatePipe (2)' error\") ;\n"
+  "        }\n"
+  "      }\n"
+  "      if (ok) {\n"
+  "        ok = SetHandleInformation (g_hChildStd_IN_Wr, HANDLE_FLAG_INHERIT, 0) ;\n"
+  "        if (! ok) {\n"
+  "          errorMessage.appendCString (\"@string popen: 'SetHandleInformation (2)' error\") ;\n"
+  "        }\n"
+  "      }\n"
+  "      if (ok) {\n"
+  "        ok = CreateChildProcess (g_hChildStd_OUT_Wr, g_hChildStd_IN_Rd, mString.cString ()) ;\n"
+  "        if (! ok) {\n"
+  "          errorMessage.appendCString (\"@string popen: 'CreateChildProcess' error\") ;\n"
+  "        }\n"
+  "      }\n"
+  "      if (! ok) {\n"
+  "        inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;\n"
+  "      }else{\n"
+  "        U8Data response ;\n"
+  "        bool loop = true ;\n"
+  "        while (loop) {\n"
+  "          const size_t kBufferSize = 1000 ;\n"
+  "          uint8_t buffer [kBufferSize] ;\n"
+  "          DWORD readLength = 0 ;\n"
+  "          loop = ReadFile (g_hChildStd_OUT_Rd, buffer, kBufferSize, & readLength, nullptr) ;\n"
+  "          loop = readLength > 0 ;\n"
+  "          response.appendDataFromPointer (buffer, readLength) ;\n"
+  "        }\n"
+  "        String s ;\n"
+  "        String::parseUTF8 (response, 0, s) ;\n"
+  "        result = GGS_String (s) ;\n"
+  "      }\n"
+  "      CloseHandle (g_hChildStd_IN_Wr) ;\n"
+  "      CloseHandle (g_hChildStd_IN_Rd) ;\n"
+  "      CloseHandle (g_hChildStd_OUT_Wr) ;\n"
+  "      CloseHandle (g_hChildStd_OUT_Rd) ;\n"
+  "    }\n"
+  "    return result ;\n"
+  "  }\n"
+  "\n"
+  "#else\n"
+  "\n"
+  "  GGS_String GGS_String::getter_popen (Compiler * /* inCompiler */\n"
+  "                                       COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "    GGS_String result ;\n"
+  "    if (isValid ()) {\n"
+  "      FILE * f = popen (mString.cString (), \"r\") ;\n"
+  "      U8Data response ;\n"
+  "      bool loop = true ;\n"
+  "      while (loop) {\n"
+  "        const size_t kBufferSize = 1000 ;\n"
+  "        uint8_t buffer [kBufferSize] ;\n"
+  "        const size_t readLength = fread (buffer, 1, kBufferSize, f) ;\n"
+  "        loop = readLength > 0 ;\n"
+  "        response.appendDataFromPointer (buffer, (int32_t) readLength) ;\n"
+  "      }\n"
+  "      pclose (f) ;\n"
+  "      String s ;\n"
+  "      response.appendByte ('\\0') ;\n"
+  "      String::parseUTF8 (response, 0, s) ;\n"
+  "      result = GGS_String (s) ;\n"
+  "    }\n"
+  "    return result ;\n"
+  "  }\n"
+  "#endif\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+   ;
+
+const RegularFileWrapper gWrapperFile_148_libpmFileWrapper (
+  "GGS_String-getters.cpp",
+  "cpp",
+  true, // Text file
+ 52421, // Text length
+  gWrapperFileContent_148_libpmFileWrapper
+) ;
+
+//--- File 'galgas/GGS_String.cpp'
+
+const char * gWrapperFileContent_119_libpmFileWrapper = 
+  "//--------------------------------------------------------------------------------------------------\n"
+  "//\n"
+  "//  Copyright (C) 1996, ..., 2026 Pierre Molinaro.\n"
+  "//\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "#include \"all-predefined-types.h\"\n"
+  "#include \"galgas-input-output.h\"\n"
+  "#include \"FileManager.h\"\n"
+  "#include \"BinaryFileWrite.h\"\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "#include <math.h>\n"
+  "#include <dirent.h>\n"
+  "#include <stdlib.h>\n"
+  "#include <string.h>\n"
+  "#include <unistd.h>\n"
+  "#include <iostream>\n"
+  "#include <sys/types.h>\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "#ifndef COMPILE_FOR_WINDOWS\n"
+  "  #error COMPILE_FOR_WINDOWS is undefined\n"
+  "#endif\n"
+  "\n"
+  "#if COMPILE_FOR_WINDOWS == 0\n"
+  "  #include <pwd.h>\n"
+  "#endif\n"
+  "\n"
+  "#if COMPILE_FOR_WINDOWS == 1\n"
+  "//  #include <Windows.h>\n"
+  "//  #include <ShellApi.h>\n"
+  "//  #include <ComDef.h>\n"
+  "  #include <Shlobj.h>\n"
+  "#endif\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "//     C++ Management\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "#ifdef PRAGMA_MARK_ALLOWED\n"
+  "  #pragma mark C++ Management\n"
+  "#endif\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String::GGS_String (void) :\n"
+  "mIsValid (false),\n"
+  "mString () {\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String::GGS_String (const String & inString) :\n"
+  "mIsValid (true),\n"
+  "mString (inString) {\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_String::drop (void) {\n"
+  "  mIsValid = false ;\n"
+  "  mString.removeAll () ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::makeEmptyString (void) {\n"
+  "  GGS_String result ;\n"
+  "  result.mIsValid = true ;\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "ComparisonResult GGS_String::objectCompare (const GGS_String & inOperand) const {\n"
+  "  ComparisonResult result = ComparisonResult::invalid ;\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    const int32_t r = mString.compare (inOperand.mString) ;\n"
+  "    if (r < 0) {\n"
+  "      result = ComparisonResult::firstOperandLowerThanSecond ;\n"
+  "    }else if (r > 0) {\n"
+  "      result = ComparisonResult::firstOperandGreaterThanSecond ;\n"
+  "    }else{\n"
+  "      result = ComparisonResult::operandEqual ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_String::appendCString (const char * inCString) {\n"
+  "  mString.appendCString (inCString) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "uint32_t GGS_String::currentColumn (void) const {\n"
+  "  return mString.currentColumn () ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_String::appendSpacesUntilColumn (const uint32_t inColumn) {\n"
+  "  mString.appendSpacesUntilColumn (inColumn) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_String::incIndentation (const int32_t inIndendation) {\n"
+  "  mString.incIndentation (inIndendation) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "//     Initializers\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "#ifdef PRAGMA_MARK_ALLOWED\n"
+  "  #pragma mark Initializers\n"
+  "#endif\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::init_21_repeating_21_count (const GGS_String & inString,\n"
+  "                                                   const GGS_u_33__32_ & inCount\n"
+  "                                                   COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "  GGS_String result ;\n"
+  "  if (inString.isValid () && inCount.isValid ()) {\n"
+  "    String s ;\n"
+  "    for (uint32_t i=0 ; i<inCount.u32 () ; i++) {\n"
+  "      s.appendString (inString.stringValue ()) ;\n"
+  "    }\n"
+  "    result = GGS_String (s) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "//     Constructors\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "#ifdef PRAGMA_MARK_ALLOWED\n"
+  "  #pragma mark Constructors\n"
+  "#endif\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::class_func_newWithStdIn (UNUSED_LOCATION_ARGS) {\n"
+  "  return GGS_String (String::newWithStdIn ()) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::class_func_CppChar (const GGS_Char & inCharacter\n"
+  "                                                 COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "  GGS_String result ;\n"
+  "  if (inCharacter.isValid ()) {\n"
+  "    String s ;\n"
+  "    s.appendStringAsCLiteralCharConstant (inCharacter.charValue ()) ;\n"
+  "    result = GGS_String (s) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::class_func_CppLineComment (UNUSED_LOCATION_ARGS) {\n"
+  "  String s ; s.appendCppHyphenLineComment () ;\n"
+  "  return GGS_String (s) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::class_func_CppTitleComment (const GGS_String & inTitle\n"
+  "                                                         COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "  GGS_String result ;\n"
+  "  if (inTitle.isValid ()) {\n"
+  "    String s ;\n"
+  "    s.appendCppTitleComment (inTitle.mString) ;\n"
+  "    result = GGS_String (s) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::class_func_CppSpaceComment (UNUSED_LOCATION_ARGS) {\n"
+  "  String s ; s.appendCppSpaceLineComment () ;\n"
+  "  return GGS_String (s) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::class_func_CppString (const GGS_String & inString\n"
+  "                                             COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "  GGS_String result ;\n"
+  "  if (inString.isValid ()) {\n"
+  "    String s ;\n"
+  "    s.appendStringAsCLiteralStringConstant (inString.mString) ;\n"
+  "    result = GGS_String (s) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "#if COMPILE_FOR_WINDOWS == 0\n"
+  "  GGS_String GGS_String::class_func_homeDirectory (UNUSED_LOCATION_ARGS) {\n"
+  "    return GGS_String (getpwuid (getuid ())->pw_dir) ;\n"
+  "  }\n"
+  "#endif\n"
+  "\n"
+  "#if COMPILE_FOR_WINDOWS == 1\n"
+  "  GGS_String GGS_String::class_func_homeDirectory (UNUSED_LOCATION_ARGS) {\n"
+  "    char path [MAX_PATH] ;\n"
+  "    SHGetFolderPath (nullptr, CSIDL_PROFILE, nullptr, 0, path) ;\n"
+  "    return GGS_String (path).getter_unixPathWithNativePath (HERE) ;\n"
+  "  }\n"
+  "#endif\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::class_func_stringWithSequenceOfCharacters (const GGS_Char & inCharacter,\n"
+  "                                                                        const GGS_u_33__32_ & inCount\n"
+  "                                                                        COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "  GGS_String result ;\n"
+  "  if ((inCount.isValid ()) && (inCharacter.isValid ())) {\n"
+  "    const utf32 character = inCharacter.charValue () ;\n"
+  "    String s ;\n"
+  "    for (uint32_t i=0 ; i<inCount.u32 () ; i++) {\n"
+  "      s.appendChar (character) ;\n"
+  "    }\n"
+  "    result = GGS_String (s) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::class_func_stringWithSourceFilePath (Compiler * inCompiler\n"
+  "                                                                  COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "  return GGS_String (inCompiler->sourceFilePath ()) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::class_func_stringWithContentsOfFile (const GGS_String & inFilePath,\n"
+  "                                                                  Compiler * inCompiler\n"
+  "                                                                  COMMA_LOCATION_ARGS) {\n"
+  "  GGS_String result ;\n"
+  "  if (inFilePath.isValid ()) {\n"
+  "    inCompiler->logFileRead (inFilePath.mString) ;\n"
+  "    if (FileManager::fileExistsAtPath (inFilePath.mString)) {\n"
+  "      result = GGS_String (FileManager::stringWithContentOfFile (inFilePath.mString)) ;\n"
+  "    }else{\n"
+  "      String message = \"cannot read '\" ;\n"
+  "      message.appendString (inFilePath.mString) ;\n"
+  "      message.appendCString (\"' file (does not exist)\") ;\n"
+  "      inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::class_func_stringWithCurrentDirectory (UNUSED_LOCATION_ARGS) {\n"
+  "  return GGS_String (FileManager::currentDirectory ()) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::class_func_stringWithEnvironmentVariable (const GGS_String & inEnvironmentVariableName,\n"
+  "                                                                       Compiler * inCompiler\n"
+  "                                                                       COMMA_LOCATION_ARGS) {\n"
+  "  GGS_String result ;\n"
+  "  if (inEnvironmentVariableName.isValid ()) {\n"
+  "    const char * value = ::getenv (inEnvironmentVariableName.mString.cString ()) ;\n"
+  "    if (value == nullptr) {\n"
+  "      String message = \"the '\" ;\n"
+  "      message.appendString (inEnvironmentVariableName.mString) ;\n"
+  "      message.appendCString (\"' environment variable does not exist\") ;\n"
+  "      inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      result = GGS_String (value) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::class_func_stringWithEnvironmentVariableOrEmpty (const GGS_String & inEnvironmentVariableName\n"
+  "                                                                              COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "  GGS_String result ;\n"
+  "  if (inEnvironmentVariableName.isValid ()) {\n"
+  "    const char * value = ::getenv (inEnvironmentVariableName.mString.cString ()) ;\n"
+  "    result = GGS_String (value) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::class_func_componentsJoinedByString (const GGS__5B_String_5D_ & inComponents,\n"
+  "                                                            const GGS_String & inSeparator\n"
+  "                                                            COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "  GGS_String result ;\n"
+  "  if ((inComponents.isValid ()) && (inSeparator.isValid ())) {\n"
+  "    bool first = true ;\n"
+  "    String s ;\n"
+  "    UpEnumerator__5B_String_5D_ current (inComponents) ;\n"
+  "    while (current.hasCurrentObject ()) {\n"
+  "      if (first) {\n"
+  "        first = false ;\n"
+  "      }else{\n"
+  "        s.appendString (inSeparator.mString) ;\n"
+  "      }\n"
+  "      s.appendString (current.current (HERE).mString) ;\n"
+  "      current.gotoNextObject () ;\n"
+  "    }\n"
+  "    result = GGS_String (s) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::class_func_stringWithCurrentDateTime (UNUSED_LOCATION_ARGS) {\n"
+  "  time_t currentTime = ::time (nullptr) ;\n"
+  "  struct tm currentTimeTM ;\n"
+  "  #if COMPILE_FOR_WINDOWS == 0\n"
+  "   ::localtime_r (&currentTime, &currentTimeTM) ; // Mac, Linux\n"
+  "  #else\n"
+  "   ::localtime_s (&currentTimeTM, &currentTime) ; // Windows\n"
+  "  #endif\n"
+  "  char timeString [128] ;\n"
+  "  bool ok = currentTime >= 0 ;\n"
+  "  if (ok) {\n"
+  "    ::strftime (timeString, sizeof (timeString), \"Www Mmm dd hh:mm:ss yyyy\", & currentTimeTM) ;\n"
+  "  }\n"
+  "  return GGS_String (ok \? timeString : \"\") ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::class_func_separatorString (Compiler * inCompiler\n"
+  "                                                         COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "  return inCompiler->separatorString () ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::class_func_stringWithSymbolicLinkContents (const GGS_String & inSymbolicLink,\n"
+  "                                                                        Compiler * inCompiler\n"
+  "                                                                        COMMA_LOCATION_ARGS) {\n"
+  "  GGS_String result ;\n"
+  "  if (inSymbolicLink.isValid ()) {\n"
+  "    bool ok = false ;\n"
+  "    const String r = FileManager::stringWithSymbolicLinkContents (inSymbolicLink.mString, ok) ;\n"
+  "    if (ok) {\n"
+  "      result = GGS_String (r) ;\n"
+  "    }else{\n"
+  "      String s = \"'@string stringWithSymbolicLinkContents' error; receiver's value '\" ;\n"
+  "      s.appendString (inSymbolicLink.mString) ;\n"
+  "      s.appendCString (\"' is not a symbolic link\") ;\n"
+  "      inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "//     Operators\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "#ifdef PRAGMA_MARK_ALLOWED\n"
+  "  #pragma mark Operators\n"
+  "#endif\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_String GGS_String::add_operation (const GGS_String & inOperand,\n"
+  "                                            Compiler * /* inCompiler */\n"
+  "                                            COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    result = GGS_String (mString + inOperand.mString) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_String::plusAssignOperation (GGS_String inOperand,\n"
+  "                                      Compiler * /* inCompiler */\n"
+  "                                      COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "  if (isValid () && inOperand.isValid ()) {\n"
+  "    mString.appendString (inOperand.mString) ;\n"
+  "  }else{\n"
+  "    drop () ;\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "//     Methods\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "#ifdef PRAGMA_MARK_ALLOWED\n"
+  "  #pragma mark Methods\n"
+  "#endif\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_String::method_makeDirectory (Compiler * inCompiler\n"
+  "                                          COMMA_LOCATION_ARGS) const {\n"
+  "  const bool ok = FileManager::makeDirectoryIfDoesNotExist (mString) ;\n"
+  "  if (! ok) {\n"
+  "    String message = \"cannot create '\" ;\n"
+  "    message.appendString (mString) ;\n"
+  "    message.appendCString (\"' directory\") ;\n"
+  "    inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_String::method_makeDirectoryAndWriteToFile (GGS_String inFilePath,\n"
+  "                                                        Compiler * inCompiler\n"
+  "                                                        COMMA_LOCATION_ARGS) const {\n"
+  "  if (isValid () && inFilePath.isValid ()) {\n"
+  "  //--- Make directory\n"
+  "    const String directory = inFilePath.mString.deletingLastPathComponent () ;\n"
+  "    bool ok = FileManager::makeDirectoryIfDoesNotExist (directory) ;\n"
+  "    if (! ok) {\n"
+  "      String message = \"cannot create '\" ;\n"
+  "      message.appendString (directory) ;\n"
+  "      message.appendCString (\"' directory\") ;\n"
+  "      inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      method_writeToFile (inFilePath, inCompiler COMMA_THERE) ;\n"
+  "    }\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_String::method_makeDirectoryAndWriteToExecutableFile (GGS_String inFilePath,\n"
+  "                                                                  Compiler * inCompiler\n"
+  "                                                                  COMMA_LOCATION_ARGS) const {\n"
+  "  if (isValid () && inFilePath.isValid ()) {\n"
+  "  //--- Make directory\n"
+  "    const String directory = inFilePath.mString.deletingLastPathComponent () ;\n"
+  "    bool ok = FileManager::makeDirectoryIfDoesNotExist (directory) ;\n"
+  "    if (! ok) {\n"
+  "      String message = \"cannot create '\" ;\n"
+  "      message.appendString (directory) ;\n"
+  "      message.appendCString (\"' directory\") ;\n"
+  "      inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      method_writeToExecutableFile (inFilePath, inCompiler COMMA_THERE) ;\n"
+  "    }\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_String::method_writeToFile (GGS_String inFilePath,\n"
+  "                                        Compiler * inCompiler\n"
+  "                                        COMMA_LOCATION_ARGS) const {\n"
+  "  if (isValid () && inFilePath.isValid ()) {\n"
+  "    if (Compiler::performGeneration ()) {\n"
+  "      const bool fileAlreadyExists = FileManager::fileExistsAtPath (inFilePath.mString) ;\n"
+  "      const bool verboseOptionOn = !gBuildOption_quiet.mValue ;\n"
+  "      const bool ok = FileManager::writeStringToFile (mString, inFilePath.mString) ;\n"
+  "      if (ok && verboseOptionOn && fileAlreadyExists) {\n"
+  "        ggs_printFileOperationSuccess (String (\"Replaced '\") + inFilePath.mString + \"'.\\n\") ;\n"
+  "      }else if (ok && verboseOptionOn && ! fileAlreadyExists) {\n"
+  "        ggs_printFileCreationSuccess (String (\"Created '\") + inFilePath.mString + \"'.\\n\") ;\n"
+  "      }else if (! ok) {\n"
+  "        String message = \"cannot write '\" ;\n"
+  "        message.appendString (inFilePath.mString) ;\n"
+  "        message.appendCString (\"' file\") ;\n"
+  "        inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
+  "      }\n"
+  "    }else{\n"
+  "      ggs_printWarning (inCompiler, SourceTextInString (), IssueWithFixIt (), String (\"Need to write '\") + inFilePath.mString + \"'.\" COMMA_THERE) ;\n"
+  "    }\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_String::method_writeToFileWhenDifferentContents (GGS_String inFilePath,\n"
+  "                                                             GGS_Bool & outFileWritten,\n"
+  "                                                             Compiler * inCompiler\n"
+  "                                                             COMMA_LOCATION_ARGS) const {\n"
+  "  if (isValid () && inFilePath.isValid ()) {\n"
+  "    bool needToWrite = true ;\n"
+  "    const bool fileAlreadyExists = FileManager::fileExistsAtPath (inFilePath.mString) ;\n"
+  "    if (fileAlreadyExists) {\n"
+  "      inCompiler->logFileRead (inFilePath.mString) ;\n"
+  "      const String readContents = FileManager::stringWithContentOfFile (inFilePath.mString) ;\n"
+  "      needToWrite = mString.compare (readContents) != 0 ;\n"
+  "    }\n"
+  "    outFileWritten = GGS_Bool (needToWrite) ;\n"
+  "    if (needToWrite) {\n"
+  "      if (Compiler::performGeneration ()) {\n"
+  "        const bool verboseOptionOn = true ;\n"
+  "        bool ok = FileManager::makeDirectoryIfDoesNotExist (inFilePath.mString.deletingLastPathComponent ()) ;\n"
+  "        if (! ok) {\n"
+  "          String message = \"cannot create '\" ;\n"
+  "          message.appendString (inFilePath.mString) ;\n"
+  "          message.appendCString (\"' directory\") ;\n"
+  "          inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
+  "          outFileWritten.drop () ;\n"
+  "        }else{\n"
+  "          ok = FileManager::writeStringToFile (mString, inFilePath.mString) ;\n"
+  "          if (ok && verboseOptionOn && fileAlreadyExists) {\n"
+  "            ggs_printFileOperationSuccess (String (\"Replaced '\") + inFilePath.mString + \"'.\\n\") ;\n"
+  "          }else if (ok && verboseOptionOn && ! fileAlreadyExists) {\n"
+  "            ggs_printFileCreationSuccess (String (\"Created '\") + inFilePath.mString + \"'.\\n\") ;\n"
+  "          }else if (! ok) {\n"
+  "            String message = \"cannot write '\" ;\n"
+  "            message.appendString (inFilePath.mString) ;\n"
+  "            message.appendCString (\"' file\") ;\n"
+  "            inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
+  "            outFileWritten.drop () ;\n"
+  "          }\n"
+  "        }\n"
+  "      }else{\n"
+  "        ggs_printWarning (inCompiler, SourceTextInString (), IssueWithFixIt (), String (\"Need to write '\") + inFilePath.mString + \"'.\" COMMA_THERE) ;\n"
+  "      }\n"
+  "    }\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_String::method_writeToExecutableFile (GGS_String inFilePath,\n"
+  "                                                  Compiler * inCompiler\n"
+  "                                                  COMMA_LOCATION_ARGS) const {\n"
+  "  if (isValid () && inFilePath.isValid ()) {\n"
+  "    const bool fileAlreadyExists = FileManager::fileExistsAtPath (inFilePath.mString) ;\n"
+  "    if (Compiler::performGeneration ()) {\n"
+  "      const bool verboseOptionOn = true ;\n"
+  "      const bool ok = FileManager::writeStringToExecutableFile (mString, inFilePath.mString) ;\n"
+  "      if (ok && verboseOptionOn && fileAlreadyExists) {\n"
+  "        ggs_printFileOperationSuccess (String (\"Replaced '\") + inFilePath.mString + \"'.\\n\") ;\n"
+  "      }else if (ok && verboseOptionOn && ! fileAlreadyExists) {\n"
+  "        ggs_printFileCreationSuccess (String (\"Created '\") + inFilePath.mString + \"'.\\n\") ;\n"
+  "      }else if (! ok) {\n"
+  "        String message = \"cannot write '\" ;\n"
+  "        message.appendString (inFilePath.mString) ;\n"
+  "        message.appendCString (\"' file\") ;\n"
+  "        inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
+  "      }\n"
+  "    }else{\n"
+  "      ggs_printWarning (inCompiler, SourceTextInString (), IssueWithFixIt (), String (\"Need to write '\") + inFilePath.mString + \"'.\" COMMA_THERE) ;\n"
+  "    }\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_String::method_writeToExecutableFileWhenDifferentContents (GGS_String inFilePath,\n"
+  "                                                                       GGS_Bool & outFileWritten,\n"
+  "                                                                       Compiler * inCompiler\n"
+  "                                                                       COMMA_LOCATION_ARGS) const {\n"
+  "  if (isValid () && inFilePath.isValid ()) {\n"
+  "    bool needToWrite = true ;\n"
+  "    const bool fileAlreadyExists = FileManager::fileExistsAtPath (inFilePath.mString) ;\n"
+  "    if (fileAlreadyExists) {\n"
+  "      inCompiler->logFileRead (inFilePath.mString) ;\n"
+  "      const String readContents = FileManager::stringWithContentOfFile (inFilePath.mString) ;\n"
+  "      needToWrite = mString.compare (readContents) != 0 ;\n"
+  "    }\n"
+  "    outFileWritten = GGS_Bool (needToWrite) ;\n"
+  "    if (needToWrite) {\n"
+  "      if (Compiler::performGeneration ()) {\n"
+  "        const bool verboseOptionOn = true ;\n"
+  "        bool ok = FileManager::makeDirectoryIfDoesNotExist (inFilePath.mString.deletingLastPathComponent ()) ;\n"
+  "        if (! ok) {\n"
+  "          String message = \"cannot create '\" ;\n"
+  "          message.appendString (inFilePath.mString) ;\n"
+  "          message.appendCString (\"' directory\") ;\n"
+  "          inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
+  "          outFileWritten.drop () ;\n"
+  "        }else{\n"
+  "          ok = FileManager::writeStringToExecutableFile (mString, inFilePath.mString) ;\n"
+  "          if (ok && verboseOptionOn && fileAlreadyExists) {\n"
+  "            ggs_printFileOperationSuccess (String (\"Replaced '\") + inFilePath.mString + \"'.\\n\") ;\n"
+  "          }else if (ok && verboseOptionOn && ! fileAlreadyExists) {\n"
+  "            ggs_printFileCreationSuccess (String (\"Created '\") + inFilePath.mString + \"'.\\n\") ;\n"
+  "          }else if (! ok) {\n"
+  "            String message = \"cannot write '\" ;\n"
+  "            message.appendString (inFilePath.mString) ;\n"
+  "            message.appendCString (\"' file\") ;\n"
+  "            inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
+  "            outFileWritten.drop () ;\n"
+  "          }\n"
+  "        }\n"
+  "      }else{\n"
+  "        ggs_printWarning (inCompiler, SourceTextInString (), IssueWithFixIt (), String (\"Need to write '\") + inFilePath.mString + \"'.\" COMMA_THERE) ;\n"
+  "      }\n"
+  "    }\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_String::method_makeSymbolicLinkWithPath (GGS_String inPath,\n"
+  "                                                     Compiler * inCompiler\n"
+  "                                                     COMMA_LOCATION_ARGS) const {\n"
+  "  if (isValid () && inPath.isValid ()) {\n"
+  "    const bool ok = FileManager::makeSymbolicLinkWithPath (inPath.mString, mString) ;\n"
+  "    if (! ok) {\n"
+  "        String s = \"'@string makeSymbolicLinkWithPath' error; cannot make a symbolic link with receiver's value '\" ;\n"
+  "        s.appendString (mString) ;\n"
+  "        s.appendCString (\"' and path given '\") ;\n"
+  "        s.appendString (inPath.mString) ;\n"
+  "        s.appendCString (\"' by argument's value\") ;\n"
+  "        inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;\n"
+  "    }\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "//     Setters\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "#ifdef PRAGMA_MARK_ALLOWED\n"
+  "  #pragma mark Setters\n"
+  "#endif\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_String::setter_appendSpacesUntilColumn (GGS_u_33__32_ inColumnIndex,\n"
+  "                                                    Compiler * /* inCompiler */\n"
+  "                                                    COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "  if (isValid () && inColumnIndex.isValid ()) {\n"
+  "    mString.appendSpacesUntilColumn (inColumnIndex.u32 ()) ;\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_String::setter_setCapacity (GGS_u_33__32_ inNewCapacity,\n"
+  "                                        Compiler * inCompiler\n"
+  "                                        COMMA_LOCATION_ARGS) {\n"
+  "  if (isValid () && inNewCapacity.isValid ()) {\n"
+  "    if (inNewCapacity.u32 () <= ((uint32_t) INT32_MAX)) {\n"
+  "      mString.setCapacity (int32_t (inNewCapacity.u32 ())) ;\n"
+  "    }else{\n"
+  "      String message = \"setCapacity argument value (\" ;\n"
+  "      message.appendUnsigned (inNewCapacity.u32 ()) ;\n"
+  "      message.appendCString (\") too large (should be <= 2**31-1)\") ;\n"
+  "      inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
+  "    }\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_String::setter_incIndentation (GGS_u_33__32_ inIndentation,\n"
+  "                                           Compiler * /* inCompiler */\n"
+  "                                           COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "  if (isValid () && inIndentation.isValid ()) {\n"
+  "    mString.incIndentation ((int32_t) inIndentation.u32 ()) ;\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_String::setter_decIndentation (GGS_u_33__32_ inIndentation,\n"
+  "                                           Compiler * /* inCompiler */\n"
+  "                                           COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "  if (isValid () && inIndentation.isValid ()) {\n"
+  "    mString.incIndentation (- ((int32_t) inIndentation.u32 ())) ;\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_String::setter_setCharacterAtIndex (GGS_Char inCharacter,\n"
+  "                                                GGS_u_33__32_ inIndex,\n"
+  "                                                Compiler * inCompiler\n"
+  "                                                COMMA_LOCATION_ARGS) {\n"
+  "  if (isValid () && (inCharacter.isValid ()) && (inIndex.isValid ())) {\n"
+  "    const int32_t idx = (int32_t) inIndex.u32 () ;\n"
+  "    const int32_t stringLength = mString.length () ;\n"
+  "    if (idx >= stringLength) {\n"
+  "      String message = \"string index (\" ;\n"
+  "      message.appendSigned (idx) ;\n"
+  "      message.appendCString (\") too large (string length: \") ;\n"
+  "      message.appendSigned (stringLength) ;\n"
+  "      message.appendCString (\")\") ;\n"
+  "      inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      mString.setCharAtIndex (inCharacter.charValue (), idx COMMA_THERE) ;\n"
+  "    }\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_String::setter_insertCharacterAtIndex (GGS_Char inCharacter,\n"
+  "                                                   GGS_u_33__32_ inIndex,\n"
+  "                                                   Compiler * inCompiler\n"
+  "                                                   COMMA_LOCATION_ARGS) {\n"
+  "  if (isValid () && (inCharacter.isValid ()) && (inIndex.isValid ())) {\n"
+  "    const int32_t idx = int32_t (inIndex.u32 ()) ;\n"
+  "    const int32_t stringLength = mString.length () ;\n"
+  "    if (idx > stringLength) {\n"
+  "      String message = \"string index (\" ;\n"
+  "      message.appendSigned (idx) ;\n"
+  "      message.appendCString (\") too large (string length: \") ;\n"
+  "      message.appendSigned (stringLength) ;\n"
+  "      message.appendCString (\")\") ;\n"
+  "      inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      mString.insertCharacterAtIndex (inCharacter.charValue (), idx COMMA_THERE) ;\n"
+  "    }\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_String::setter_removeCharacterAtIndex (GGS_Char & outChar,\n"
+  "                                                   GGS_u_33__32_ inIndex,\n"
+  "                                                   Compiler * inCompiler\n"
+  "                                                   COMMA_LOCATION_ARGS) {\n"
+  "  outChar.drop () ;\n"
+  "  if (isValid () && (inIndex.isValid ())) {\n"
+  "    const int32_t idx = int32_t (inIndex.u32 ()) ;\n"
+  "    const int32_t stringLength = mString.length () ;\n"
+  "    if (idx >= stringLength) {\n"
+  "      String message = \"string index (\" ;\n"
+  "      message.appendSigned (idx) ;\n"
+  "      message.appendCString (\") too large (string length: \") ;\n"
+  "      message.appendSigned (stringLength) ;\n"
+  "      message.appendCString (\")\") ;\n"
+  "      inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      outChar = GGS_Char (mString.charAtIndex (idx COMMA_HERE)) ;\n"
+  "      mString.removeCountFromIndex (1, idx COMMA_THERE) ;\n"
+  "    }\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "//     Type methods\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "#ifdef PRAGMA_MARK_ALLOWED\n"
+  "  #pragma mark Type methods\n"
+  "#endif\n"
+  "\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_String::class_method_deleteFile (GGS_String inFilePath,\n"
+  "                                             Compiler * inCompiler\n"
+  "                                             COMMA_LOCATION_ARGS) {\n"
+  "  if (inFilePath.isValid ()) {\n"
+  "    if (! Compiler::performGeneration ()) {\n"
+  "      ggs_printWarning (inCompiler, SourceTextInString (), IssueWithFixIt (), String (\"Need to delete '\") + inFilePath.mString + \"'.\\n\" COMMA_THERE) ;\n"
+  "    }else if (inFilePath.mString.length () == 0) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"cannot perform file delete: file name is an empty string\" COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      const String errorMessage = FileManager::deleteFile (inFilePath.mString) ;\n"
+  "      if (errorMessage.length () == 0) {\n"
+  "        ggs_printFileDeletionSuccess (String (\"Deleted '\") + inFilePath.mString + \"'.\\n\") ;\n"
+  "      }else{\n"
+  "        String message = \"cannot perform delete '\" ;\n"
+  "        message.appendString (inFilePath.mString) ;\n"
+  "        message.appendCString (\"' file: \") ;\n"
+  "        message.appendString (errorMessage) ;\n"
+  "        inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
+  "      }\n"
+  "    }\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_String::class_method_deleteFileIfExists (GGS_String inFilePath,\n"
+  "                                                     Compiler * inCompiler\n"
+  "                                                     COMMA_LOCATION_ARGS) {\n"
+  "  if ((inFilePath.isValid ()) && FileManager::fileExistsAtPath (inFilePath.mString)) {\n"
+  "    class_method_deleteFile (inFilePath, inCompiler COMMA_THERE) ;\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_String::class_method_removeEmptyDirectory (GGS_String inDirectoryPath,\n"
+  "                                                       Compiler * inCompiler\n"
+  "                                                       COMMA_LOCATION_ARGS) {\n"
+  "  if (inDirectoryPath.isValid ()) {\n"
+  "    if (! Compiler::performGeneration ()) {\n"
+  "      ggs_printWarning (inCompiler, SourceTextInString (), IssueWithFixIt (), String (\"Need to remove directory '\") + inDirectoryPath.mString + \"'.\\n\" COMMA_THERE) ;\n"
+  "    }else if (inDirectoryPath.mString.length () == 0) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"cannot perform directory removing: directory path is an empty string\" COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      const String errorMessage = FileManager::removeDirectory (inDirectoryPath.mString) ;\n"
+  "      if (errorMessage.length () > 0) {\n"
+  "        String message = \"cannot perform directory removing: \" ;\n"
+  "        message.appendString (errorMessage) ;\n"
+  "        inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
+  "      }\n"
+  "    }\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "static String recursiveRemoveDirectory (const String & inUnixDirectoryPath) {\n"
+  "  String result ;\n"
+  "  const String nativeStartPath = FileManager::nativePathWithUnixPath (inUnixDirectoryPath) ;\n"
+  "  DIR * dir = ::opendir (nativeStartPath.cString ()) ;\n"
+  "  if (dir != nullptr) {\n"
+  "    struct dirent  * current = readdir (dir) ;\n"
+  "    while ((current != nullptr) && (result.length () == 0)) {\n"
+  "      if ((strcmp (current->d_name, \".\") != 0) && (strcmp (current->d_name, \"..\") != 0)) {\n"
+  "        String name = nativeStartPath ;\n"
+  "        name.appendCString (\"/\") ;\n"
+  "        name.appendString (current->d_name) ;\n"
+  "        if (FileManager::directoryExistsWithNativePath (name)) {\n"
+  "          recursiveRemoveDirectory (name) ;\n"
+  "        }else if (FileManager::fileExistsAtPath (name)) {\n"
+  "          result = FileManager::deleteFile (name) ;\n"
+  "        }\n"
+  "      }\n"
+  "      current = readdir (dir) ;\n"
+  "    }\n"
+  "    closedir (dir) ;\n"
+  "  }\n"
+  "  if (result.length () == 0) {\n"
+  "    result = FileManager::removeDirectory (inUnixDirectoryPath) ;\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_String::class_method_removeDirectoryRecursively (GGS_String inDirectoryPath,\n"
+  "                                                             Compiler * inCompiler\n"
+  "                                                             COMMA_LOCATION_ARGS) {\n"
+  "  if (inDirectoryPath.isValid ()) {\n"
+  "    if (! Compiler::performGeneration ()) {\n"
+  "      ggs_printWarning (inCompiler, SourceTextInString (), IssueWithFixIt (), String (\"Need to remove directory '\") + inDirectoryPath.mString + \"'.\\n\" COMMA_THERE) ;\n"
+  "    }else if (inDirectoryPath.mString.length () == 0) {\n"
+  "      inCompiler->onTheFlyRunTimeError (\"cannot perform directory removing: directory path is an empty string\" COMMA_THERE) ;\n"
+  "    }else{\n"
+  "      String errorMessage = recursiveRemoveDirectory (inDirectoryPath.mString) ;\n"
+  "      if (errorMessage.length () > 0) {\n"
+  "        String message = \"cannot perform directory removing: \" ;\n"
+  "        message.appendString (errorMessage) ;\n"
+  "        inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
+  "      }\n"
+  "    }\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "static bool writeFile (const String & inMessage,\n"
+  "                       const String & inFullPathName,\n"
+  "                       const U8Data & inCurrentData,\n"
+  "                       Compiler * inCompiler) {\n"
+  "  bool ok = true ;\n"
+  "  if (inCompiler->performGeneration ()) {\n"
+  "    const bool verboseOptionOn = true ;\n"
+  "    const String directory = inFullPathName.deletingLastPathComponent () ;\n"
+  "    FileManager::makeDirectoryIfDoesNotExist (directory) ;\n"
+  "    BinaryFileWrite binaryFile (inFullPathName) ;\n"
+  "    ok = binaryFile.isOpened () ;\n"
+  "    if (! ok) {\n"
+  "      String message = \"Cannot open '\" ;\n"
+  "      message.appendString (inFullPathName) ;\n"
+  "      message.appendCString (\"' file in write mode.\") ;\n"
+  "      inCompiler->onTheFlySemanticError (message COMMA_HERE) ;\n"
+  "    }\n"
+  "    binaryFile.appendData (inCurrentData) ;\n"
+  "  //--- Close file\n"
+  "    if (ok) {\n"
+  "      ok = binaryFile.close () ;\n"
+  "    }\n"
+  "    if (ok && verboseOptionOn) {\n"
+  "      ggs_printFileOperationSuccess (inMessage + \" '\" + inFullPathName + \"'.\\n\") ;\n"
+  "    }\n"
+  "  }else{\n"
+  "    ggs_printWarning (inCompiler, SourceTextInString(), IssueWithFixIt (), String (\"Need to write '\") + inFullPathName + \"'.\" COMMA_HERE) ;\n"
+  "  }\n"
+  "  return ok ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "static bool updateFile (const String & inFullPathName,\n"
+  "                        const String & inContents,\n"
+  "                        Compiler * inCompiler) {\n"
+  "  U8Data currentData ; currentData.appendString (inContents) ;\n"
+  "//--- Compare file length\n"
+  "  const uint64_t fileSize = FileManager::fileSize (inFullPathName) ;\n"
+  "  bool needsToWriteFile = fileSize != (uint64_t) currentData.count () ;\n"
+  "  bool ok = true ;\n"
+  "//--- Read file\n"
+  "  if (! needsToWriteFile) {\n"
+  "    U8Data fileData ;\n"
+  "    ok = FileManager::binaryDataWithContentOfFile (inFullPathName, fileData) ;\n"
+  "    if (ok) {\n"
+  "      needsToWriteFile = fileData != currentData ;\n"
+  "    }\n"
+  "  }\n"
+  "//--- File needs to be updated\n"
+  "  if (ok && needsToWriteFile) {\n"
+  "    ok = writeFile (\"Updated\", inFullPathName, currentData, inCompiler) ;\n"
+  "  }\n"
+  "  return ok ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "static void generateFile (const String & inStartPath,\n"
+  "                          const String & inFileName,\n"
+  "                          const String & inContents,\n"
+  "                          const bool inMakeExecutable,\n"
+  "                          Compiler * inCompiler) {\n"
+  "  bool ok = true ;\n"
+  "//--- File exists \?\n"
+  "  const GenericUniqueArray <String> directoriesToExclude ;\n"
+  "  const String fullPathName = FileManager::findFileInDirectory (inStartPath, inFileName, directoriesToExclude) ;\n"
+  "  if (fullPathName.length () == 0) { // No, does not exist\n"
+  "    U8Data currentData ; currentData.appendString (inContents) ;\n"
+  "    ok = writeFile (\"Created\", inStartPath + \"/\" + inFileName, currentData, inCompiler) ;\n"
+  "  }else{ //--- File exists: read it\n"
+  "    ok = updateFile (fullPathName, inContents, inCompiler) ;\n"
+  "  }\n"
+  "//--- Make file executable\n"
+  "  if (ok && inMakeExecutable) {\n"
+  "    #if COMPILE_FOR_WINDOWS == 0\n"
+  "      struct stat fileStat ;\n"
+  "      ::stat (fullPathName.cString (), & fileStat) ;\n"
+  "      ::chmod (fullPathName.cString (), fileStat.st_mode | S_IXUSR | S_IXGRP | S_IXOTH) ;\n"
+  "    #endif\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_String::class_method_generateFile (GGS_String inStartPath,\n"
+  "                                               GGS_String inFileName,\n"
+  "                                               GGS_String inContents,\n"
+  "                                               Compiler * inCompiler\n"
+  "                                               COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "  if (inStartPath.isValid () && inFileName.isValid () && inContents.isValid ()) {\n"
+  "    generateFile (inStartPath.mString, inFileName.mString, inContents.mString, false, inCompiler) ;\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "void GGS_String::class_method_generateFileWithPattern (GGS_String inStartPath,\n"
+  "                                                          GGS_String inFileName,\n"
+  "                                                          GGS_String inLineCommentPrefix,\n"
+  "                                                          GGS_String inHeader,\n"
+  "                                                          GGS_String inDefaultUserZone1,\n"
+  "                                                          GGS_String inGeneratedZone2,\n"
+  "                                                          GGS_String inDefaultUserZone2,\n"
+  "                                                          GGS_String inGeneratedZone3,\n"
+  "                                                          GGS_Bool inMakeExecutable,\n"
+  "                                                          Compiler * inCompiler\n"
+  "                                                          COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "  const bool built = (inStartPath.isValid ())\n"
+  "    && (inFileName.isValid ())\n"
+  "    && (inLineCommentPrefix.isValid ())\n"
+  "    && (inDefaultUserZone1.isValid ())\n"
+  "    && (inHeader.isValid ())\n"
+  "    && (inDefaultUserZone2.isValid ())\n"
+  "    && (inDefaultUserZone2.isValid ())\n"
+  "    && (inGeneratedZone3.isValid ())\n"
+  "    && (inMakeExecutable.isValid ())\n"
+  "  ;\n"
+  "  if (built) {\n"
+  "    GenericUniqueArray <String> directoriesToExclude ;\n"
+  "    inCompiler->generateFileWithPatternFromPathes (\n"
+  "      inStartPath.mString,\n"
+  "      directoriesToExclude,\n"
+  "      inLineCommentPrefix.mString,\n"
+  "      inFileName.mString,\n"
+  "      inHeader.mString,\n"
+  "      inDefaultUserZone1.mString,\n"
+  "      inGeneratedZone2.mString,\n"
+  "      inDefaultUserZone2.mString,\n"
+  "      inGeneratedZone3.mString,\n"
+  "      inMakeExecutable.boolValue ()\n"
+  "    ) ;\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+   ;
+
+const RegularFileWrapper gWrapperFile_119_libpmFileWrapper (
+  "GGS_String.cpp",
+  "cpp",
+  true, // Text file
+ 41916, // Text length
+  gWrapperFileContent_119_libpmFileWrapper
+) ;
+
 //--- File 'galgas/GGS_StringSet.cpp'
 
 const char * gWrapperFileContent_107_libpmFileWrapper = 
@@ -31054,7 +35696,7 @@ const char * gWrapperFileContent_107_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "void GGS_StringSet::setter_insert (const GGS_string inKey,\n"
+  "void GGS_StringSet::setter_insert (const GGS_String inKey,\n"
   "                                   Compiler * /* inCompiler */\n"
   "                                   COMMA_UNUSED_LOCATION_ARGS) {\n"
   "  if (isValid () && (inKey.isValid ())) {\n"
@@ -31065,7 +35707,7 @@ const char * gWrapperFileContent_107_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "void GGS_StringSet::setter_removeKey (GGS_string inKey\n"
+  "void GGS_StringSet::setter_removeKey (GGS_String inKey\n"
   "                                      COMMA_LOCATION_ARGS) {\n"
   "  if (isValid () && inKey.isValid ()) {\n"
   "    OptionalSharedRef <SharedStringMapNode> removedNode ;\n"
@@ -31093,7 +35735,7 @@ const char * gWrapperFileContent_107_libpmFileWrapper =
   "      }else if (comparaison > 0) {\n"
   "        idx2 += 1 ;\n"
   "      }else{\n"
-  "        result.plusPlusAssignOperation (GGS_string (array1 (idx1 COMMA_HERE)) COMMA_HERE) ;\n"
+  "        result.plusPlusAssignOperation (GGS_String (array1 (idx1 COMMA_HERE)) COMMA_HERE) ;\n"
   "        idx1 += 1 ;\n"
   "        idx2 += 1 ;\n"
   "      }\n"
@@ -31114,7 +35756,7 @@ const char * gWrapperFileContent_107_libpmFileWrapper =
   "    const GenericArray <String> array2 = inOperand.mSharedMap.sortedKeyArray () ;\n"
   "    int32_t idx2 = 0 ;\n"
   "    while (idx2 < array2.count ()) {\n"
-  "      result.plusPlusAssignOperation (GGS_string (array2 (idx2 COMMA_HERE)) COMMA_HERE) ;\n"
+  "      result.plusPlusAssignOperation (GGS_String (array2 (idx2 COMMA_HERE)) COMMA_HERE) ;\n"
   "      idx2 += 1 ;\n"
   "    }\n"
   "  }\n"
@@ -31130,7 +35772,7 @@ const char * gWrapperFileContent_107_libpmFileWrapper =
   "    const GenericArray <String> array2 = inOperand.mSharedMap.sortedKeyArray () ;\n"
   "    int32_t idx2 = 0 ;\n"
   "    while (idx2 < array2.count ()) {\n"
-  "      plusPlusAssignOperation (GGS_string (array2 (idx2 COMMA_HERE)) COMMA_HERE) ;\n"
+  "      plusPlusAssignOperation (GGS_String (array2 (idx2 COMMA_HERE)) COMMA_HERE) ;\n"
   "      idx2 += 1 ;\n"
   "    }\n"
   "  }\n"
@@ -31157,7 +35799,7 @@ const char * gWrapperFileContent_107_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_StringSet::getter_description (UNUSED_LOCATION_ARGS) const {\n"
+  "GGS_String GGS_StringSet::getter_description (UNUSED_LOCATION_ARGS) const {\n"
   "  String s ;\n"
   "  if (!isValid ()) {\n"
   "    s.appendCString (\"<not built>\") ;\n"
@@ -31169,18 +35811,18 @@ const char * gWrapperFileContent_107_libpmFileWrapper =
   "      s.appendCString (\"s\") ;\n"
   "    }\n"
   "  }\n"
-  "  return GGS_string (s) ;\n"
+  "  return GGS_String (s) ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS__5B_string_5D_ GGS_StringSet::getter_array (LOCATION_ARGS) const {\n"
-  "  GGS__5B_string_5D_ result ;\n"
+  "GGS__5B_String_5D_ GGS_StringSet::getter_array (LOCATION_ARGS) const {\n"
+  "  GGS__5B_String_5D_ result ;\n"
   "  if (isValid ()) {\n"
-  "    result = GGS__5B_string_5D_::init (THERE) ;\n"
+  "    result = GGS__5B_String_5D_::init (THERE) ;\n"
   "    const GenericArray <String> array = mSharedMap.sortedKeyArray () ;\n"
   "    for (int32_t i=0 ; i<array.count () ; i++) {\n"
-  "      result.plusPlusAssignOperation (GGS_string (array (i COMMA_HERE)) COMMA_HERE) ;\n"
+  "      result.plusPlusAssignOperation (GGS_String (array (i COMMA_HERE)) COMMA_HERE) ;\n"
   "    }\n"
   "  }\n"
   "  return result ;\n"
@@ -31188,7 +35830,7 @@ const char * gWrapperFileContent_107_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_Bool GGS_StringSet::getter_contains (const GGS_string & inKey\n"
+  "GGS_Bool GGS_StringSet::getter_contains (const GGS_String & inKey\n"
   "                                         COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_Bool result ;\n"
   "  if (isValid () && inKey.isValid ()) {\n"
@@ -31209,15 +35851,15 @@ const char * gWrapperFileContent_107_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_StringSet::getter_any (Compiler * inCompiler\n"
+  "GGS_String GGS_StringSet::getter_any (Compiler * inCompiler\n"
   "                                      COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
+  "  GGS_String result ;\n"
   "  if (isValid ()) {\n"
   "    if (mSharedMap.count () == 0) {\n"
   "      String message = \"@stringset anyString: receiver is empty\" ;\n"
   "      inCompiler->onTheFlySemanticError(message COMMA_THERE) ;\n"
   "    }else{\n"
-  "      result = GGS_string (mSharedMap.rootNodeKey ()) ;\n"
+  "      result = GGS_String (mSharedMap.rootNodeKey ()) ;\n"
   "    }\n"
   "  }\n"
   "  return result ;\n"
@@ -31265,7 +35907,7 @@ const char * gWrapperFileContent_107_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_StringSet GGS_StringSet::init_21_string (const GGS_string & inString\n"
+  "GGS_StringSet GGS_StringSet::init_21_string (const GGS_String & inString\n"
   "                                             COMMA_LOCATION_ARGS) {\n"
   "  GGS_StringSet result ;\n"
   "  result.mSharedMap = SharedStringMap::build (THERE) ;\n"
@@ -31275,11 +35917,11 @@ const char * gWrapperFileContent_107_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_StringSet GGS_StringSet::init_21_array (const GGS__5B_string_5D_ & inStringArray\n"
+  "GGS_StringSet GGS_StringSet::init_21_array (const GGS__5B_String_5D_ & inStringArray\n"
   "                                            COMMA_LOCATION_ARGS) {\n"
   "  GGS_StringSet result ;\n"
   "  result.mSharedMap = SharedStringMap::build (THERE) ;\n"
-  "  UpEnumerator__5B_string_5D_ iterator (inStringArray) ;\n"
+  "  UpEnumerator__5B_String_5D_ iterator (inStringArray) ;\n"
   "  while (iterator.hasCurrentObject ()) {\n"
   "    result.plusPlusAssignOperation (iterator.current (HERE) COMMA_HERE) ;\n"
   "    iterator.gotoNextObject () ;\n"
@@ -31289,7 +35931,7 @@ const char * gWrapperFileContent_107_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "void GGS_StringSet::plusPlusAssignOperation (const GGS_string & inValue\n"
+  "void GGS_StringSet::plusPlusAssignOperation (const GGS_String & inValue\n"
   "                                             COMMA_LOCATION_ARGS) {\n"
   "  if (isValid () && (inValue.isValid ())) {\n"
   "    auto newNode = OptionalSharedRef <SharedStringMapNode>::make (inValue.stringValue () COMMA_HERE) ;\n"
@@ -31306,14 +35948,14 @@ const char * gWrapperFileContent_107_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string UpEnumerator_StringSet::current_key (UNUSED_LOCATION_ARGS) const {\n"
-  "  return GGS_string (mStringArray (mIndex COMMA_HERE)) ;\n"
+  "GGS_String UpEnumerator_StringSet::current_key (UNUSED_LOCATION_ARGS) const {\n"
+  "  return GGS_String (mStringArray (mIndex COMMA_HERE)) ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string UpEnumerator_StringSet::current (UNUSED_LOCATION_ARGS) const {\n"
-  "  return GGS_string (mStringArray (mIndex COMMA_HERE)) ;\n"
+  "GGS_String UpEnumerator_StringSet::current (UNUSED_LOCATION_ARGS) const {\n"
+  "  return GGS_String (mStringArray (mIndex COMMA_HERE)) ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -31326,14 +35968,14 @@ const char * gWrapperFileContent_107_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string DownEnumerator_StringSet::current_key (UNUSED_LOCATION_ARGS) const {\n"
-  "  return GGS_string (mStringArray (mIndex COMMA_HERE)) ;\n"
+  "GGS_String DownEnumerator_StringSet::current_key (UNUSED_LOCATION_ARGS) const {\n"
+  "  return GGS_String (mStringArray (mIndex COMMA_HERE)) ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string DownEnumerator_StringSet::current (UNUSED_LOCATION_ARGS) const {\n"
-  "  return GGS_string (mStringArray (mIndex COMMA_HERE)) ;\n"
+  "GGS_String DownEnumerator_StringSet::current (UNUSED_LOCATION_ARGS) const {\n"
+  "  return GGS_String (mStringArray (mIndex COMMA_HERE)) ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -31815,5995 +36457,7 @@ const RegularFileWrapper gWrapperFile_107_libpmFileWrapper (
   gWrapperFileContent_107_libpmFileWrapper
 ) ;
 
-//--- File 'galgas/GGS_application.cpp'
-
-const char * gWrapperFileContent_137_libpmFileWrapper = 
-  "//--------------------------------------------------------------------------------------------------\n"
-  "//\n"
-  "//  Copyright (C) 2010, ..., 2023 Pierre Molinaro.\n"
-  "//\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "#include \"all-predefined-types.h\"\n"
-  "#include \"BoolCommandLineOption.h\"\n"
-  "#include \"UIntCommandLineOption.h\"\n"
-  "#include \"StringCommandLineOption.h\"\n"
-  "#include \"analyzeCommandLineOptions.h\"\n"
-  "#include \"LexiqueIntrospection.h\"\n"
-  "#include \"galgas-input-output.h\"\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "//                     'GGS_Application' class\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_Application::class_func_system (UNUSED_LOCATION_ARGS) {\n"
-  "  #if COMPILE_FOR_WINDOWS == 1\n"
-  "    return GGS_string (\"windows\") ;\n"
-  "  #else\n"
-  "    return GGS_string (\"unix\") ;\n"
-  "  #endif\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_u_33__32_ GGS_Application::class_func_errorCount (UNUSED_LOCATION_ARGS) {\n"
-  "  return GGS_u_33__32_ (totalErrorCount ()) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_u_33__32_ GGS_Application::class_func_warningCount (UNUSED_LOCATION_ARGS) {\n"
-  "  return GGS_u_33__32_ (totalWarningCount ()) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_u_33__32_ GGS_Application::class_func_compilationMode (UNUSED_LOCATION_ARGS) {\n"
-  "  #ifdef __LP64__\n"
-  "    return GGS_u_33__32_ (64) ;\n"
-  "  #else\n"
-  "    return GGS_u_33__32_ (32) ;\n"
-  "  #endif\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "//GGS__5B_stringString_5D_ GGS_Application::class_func_boolOptionNameList (LOCATION_ARGS) {\n"
-  "//  GGS__5B_stringString_5D_ result = GGS__5B_stringString_5D_::init (nullptr COMMA_THERE) ;\n"
-  "//  GenericUniqueArray <String> array ;\n"
-  "//  BoolCommandLineOption::getBoolOptionNameList (array) ;\n"
-  "//  for (int32_t i=0 ; i<array.count () ; i+=2) {\n"
-  "//    const GGS_stringString v = GGS_stringString (GGS_string (array (i COMMA_THERE)), GGS_string (array (i+1 COMMA_THERE))) ;\n"
-  "//    result.plusPlusAssignOperation (v COMMA_THERE) ;\n"
-  "//  }\n"
-  "//  return result ;\n"
-  "//}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "//GGS_Char GGS_Application::class_func_boolOptionInvocationCharacter (const GGS_string & inDomainName,\n"
-  "//                                                                    const GGS_string & inIdentifier\n"
-  "//                                                                    COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "//  GGS_Char result ;\n"
-  "//  if (inDomainName.isValid () && inIdentifier.isValid ()) {\n"
-  "//    const utf32 c = BoolCommandLineOption::getBoolOptionInvocationLetter (inDomainName.stringValue (), inIdentifier.stringValue ()) ;\n"
-  "//    result = GGS_Char (c) ;\n"
-  "//  }\n"
-  "//  return result ;\n"
-  "//}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "//GGS_string GGS_Application::class_func_boolOptionInvocationString (const GGS_string & inDomainName,\n"
-  "//                                                                   const GGS_string & inIdentifier\n"
-  "//                                                                   COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "//  GGS_string result ;\n"
-  "//  if (inDomainName.isValid () && inIdentifier.isValid ()) {\n"
-  "//    const String s = BoolCommandLineOption::getBoolOptionInvocationString (inDomainName.stringValue (), inIdentifier.stringValue ()) ;\n"
-  "//    result = GGS_string (s) ;\n"
-  "//  }\n"
-  "//  return result ;\n"
-  "//}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "//GGS_string GGS_Application::class_func_boolOptionCommentString (const GGS_string & inDomainName,\n"
-  "//                                                                const GGS_string & inIdentifier\n"
-  "//                                                                COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "//  GGS_string result ;\n"
-  "//  if (inDomainName.isValid () && inIdentifier.isValid ()) {\n"
-  "//    const String s = BoolCommandLineOption::getBoolOptionCommentString (inDomainName.stringValue (), inIdentifier.stringValue ()) ;\n"
-  "//    result = GGS_string (s) ;\n"
-  "//  }\n"
-  "//  return result ;\n"
-  "//}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "//GGS_Bool GGS_Application::class_func_boolOptionValue (const GGS_string & inDomainName,\n"
-  "//                                                      const GGS_string & inIdentifier\n"
-  "//                                                      COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "//  GGS_Bool result ;\n"
-  "//  if (inDomainName.isValid () && inIdentifier.isValid ()) {\n"
-  "//    const bool v = BoolCommandLineOption::getBoolOptionValue (inDomainName.stringValue (), inIdentifier.stringValue ()) ;\n"
-  "//    result = GGS_Bool (v) ;\n"
-  "//  }\n"
-  "//  return result ;\n"
-  "//}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "//void GGS_Application::class_method_setBoolOptionValue (GGS_string inDomainName,\n"
-  "//                                                       GGS_string inIdentifier,\n"
-  "//                                                       GGS_Bool inValue\n"
-  "//                                                       COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "//  if (inDomainName.isValid () && inIdentifier.isValid () && inValue.isValid ()) {\n"
-  "//    BoolCommandLineOption::setBoolOptionValue (inDomainName.stringValue (),\n"
-  "//                                                 inIdentifier.stringValue (),\n"
-  "//                                                 inValue.boolValue ()) ;\n"
-  "//  }\n"
-  "//}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "//   @u32 options                                                                               \n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "//GGS__5B_stringString_5D_ GGS_Application::class_func_uintOptionNameList (LOCATION_ARGS) {\n"
-  "//  GGS__5B_stringString_5D_ result = GGS__5B_stringString_5D_::init (nullptr COMMA_THERE) ;\n"
-  "//  GenericUniqueArray <String> array ;\n"
-  "//  UIntCommandLineOption::getUIntOptionNameList (array) ;\n"
-  "//  for (int32_t i=0 ; i<array.count () ; i+=2) {\n"
-  "//    const GGS_stringString v = GGS_stringString (GGS_string (array (i COMMA_THERE)), GGS_string (array (i+1 COMMA_THERE))) ;\n"
-  "//    result.plusPlusAssignOperation (v COMMA_THERE) ;\n"
-  "//  }\n"
-  "//  return result ;\n"
-  "//}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "\n"
-  "//GGS_Char GGS_Application::class_func_uintOptionInvocationCharacter (const GGS_string & inDomainName,\n"
-  "//                                                                    const GGS_string & inIdentifier\n"
-  "//                                                                    COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "//  GGS_Char result ;\n"
-  "//  if (inDomainName.isValid () && inIdentifier.isValid ()) {\n"
-  "//    const utf32 c = UIntCommandLineOption::getUIntOptionInvocationLetter (inDomainName.stringValue (), inIdentifier.stringValue ()) ;\n"
-  "//    result = GGS_Char (c) ;\n"
-  "//  }\n"
-  "//  return result ;\n"
-  "//}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "//GGS_string GGS_Application::class_func_uintOptionInvocationString (const GGS_string & inDomainName,\n"
-  "//                                                                   const GGS_string & inIdentifier\n"
-  "//                                                                   COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "//  GGS_string result ;\n"
-  "//  if (inDomainName.isValid () && inIdentifier.isValid ()) {\n"
-  "//    const String s = UIntCommandLineOption::getUIntOptionInvocationString (inDomainName.stringValue (), inIdentifier.stringValue ()) ;\n"
-  "//    result = GGS_string (s) ;\n"
-  "//  }\n"
-  "//  return result ;\n"
-  "//}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "//GGS_string GGS_Application::class_func_uintOptionCommentString (const GGS_string & inDomainName,\n"
-  "//                                                                const GGS_string & inIdentifier\n"
-  "//                                                                COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "//  GGS_string result ;\n"
-  "//  if (inDomainName.isValid () && inIdentifier.isValid ()) {\n"
-  "//    const String s = UIntCommandLineOption::getUIntOptionCommentString (inDomainName.stringValue (), inIdentifier.stringValue ()) ;\n"
-  "//    result = GGS_string (s) ;\n"
-  "//  }\n"
-  "//  return result ;\n"
-  "//}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "//GGS_u_33__32_ GGS_Application::class_func_uintOptionValue (const GGS_string & inDomainName,\n"
-  "//                                                      const GGS_string & inIdentifier\n"
-  "//                                                      COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "//  GGS_u_33__32_ result ;\n"
-  "//  if (inDomainName.isValid () && inIdentifier.isValid ()) {\n"
-  "//    const uint32_t v = UIntCommandLineOption::getUIntOptionValue (inDomainName.stringValue (), inIdentifier.stringValue ()) ;\n"
-  "//    result = GGS_u_33__32_ (v) ;\n"
-  "//  }\n"
-  "//  return result ;\n"
-  "//}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "//void GGS_Application::class_method_setUIntOptionValue (GGS_string inDomainName,\n"
-  "//                                                       GGS_string inIdentifier,\n"
-  "//                                                       GGS_u_33__32_ inValue\n"
-  "//                                                       COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "//  if (inDomainName.isValid () && inIdentifier.isValid () && inValue.isValid ()) {\n"
-  "//    UIntCommandLineOption::setUIntOptionValue (inDomainName.stringValue (),\n"
-  "//                                                 inIdentifier.stringValue (),\n"
-  "//                                                 inValue.u32 ()) ;\n"
-  "//  }\n"
-  "//}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "//void GGS_Application::class_method_exit (GGS_u_33__32_ inValue\n"
-  "//                                         COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "//  if (inValue.isValid ()) {\n"
-  "//    exit (int (inValue.u32 ())) ;\n"
-  "//  }else{\n"
-  "//    exit (1) ;\n"
-  "//  }\n"
-  "//}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "//   STRING OPTION                                                                               \n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "//GGS__5B_stringString_5D_ GGS_Application::class_func_stringOptionNameList (LOCATION_ARGS) {\n"
-  "//  GGS__5B_stringString_5D_ result = GGS__5B_stringString_5D_::init (nullptr COMMA_THERE) ;\n"
-  "//  GenericUniqueArray <String> array ;\n"
-  "//  StringCommandLineOption::getStringOptionNameList (array) ;\n"
-  "//  for (int32_t i=0 ; i<array.count () ; i+=2) {\n"
-  "//    const GGS_stringString v = GGS_stringString (GGS_string (array (i COMMA_THERE)), GGS_string (array (i+1 COMMA_THERE))) ;\n"
-  "//    result.plusPlusAssignOperation (v COMMA_THERE) ;\n"
-  "//  }\n"
-  "//  return result ;\n"
-  "//}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "//GGS_Char GGS_Application::class_func_stringOptionInvocationCharacter (const GGS_string & inDomainName,\n"
-  "//                                                                      const GGS_string & inIdentifier\n"
-  "//                                                                      COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "//  GGS_Char result ;\n"
-  "//  if (inDomainName.isValid () && inIdentifier.isValid ()) {\n"
-  "//    const utf32 c = StringCommandLineOption::getStringOptionInvocationLetter (inDomainName.stringValue (), inIdentifier.stringValue ()) ;\n"
-  "//    result = GGS_Char (c) ;\n"
-  "//  }\n"
-  "//  return result ;\n"
-  "//}\n"
-  "//\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "//GGS_string GGS_Application::class_func_stringOptionInvocationString (const GGS_string & inDomainName,\n"
-  "//                                                                     const GGS_string & inIdentifier\n"
-  "//                                                                     COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "//  GGS_string result ;\n"
-  "//  if (inDomainName.isValid () && inIdentifier.isValid ()) {\n"
-  "//    const String s = StringCommandLineOption::getStringOptionInvocationString (inDomainName.stringValue (), inIdentifier.stringValue ()) ;\n"
-  "//    result = GGS_string (s) ;\n"
-  "//  }\n"
-  "//  return result ;\n"
-  "//}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "//GGS_string GGS_Application::class_func_stringOptionCommentString (const GGS_string & inDomainName,\n"
-  "//                                                                  const GGS_string & inIdentifier\n"
-  "//                                                                  COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "//  GGS_string result ;\n"
-  "//  if (inDomainName.isValid () && inIdentifier.isValid ()) {\n"
-  "//    const String s = StringCommandLineOption::getStringOptionCommentString (inDomainName.stringValue (), inIdentifier.stringValue ()) ;\n"
-  "//    result = GGS_string (s) ;\n"
-  "//  }\n"
-  "//  return result ;\n"
-  "//}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "//GGS_string GGS_Application::class_func_stringOptionValue (const GGS_string & inDomainName,\n"
-  "//                                                          const GGS_string & inIdentifier\n"
-  "//                                                          COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "//  GGS_string result ;\n"
-  "//  if (inDomainName.isValid () && inIdentifier.isValid ()) {\n"
-  "//    const String v = StringCommandLineOption::getStringOptionValue (inDomainName.stringValue (), inIdentifier.stringValue ()) ;\n"
-  "//    result = GGS_string (v) ;\n"
-  "//  }\n"
-  "//  return result ;\n"
-  "//}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "//void GGS_Application::class_method_setStringOptionValue (GGS_string inDomainName,\n"
-  "//                                                         GGS_string inIdentifier,\n"
-  "//                                                         GGS_string inValue\n"
-  "//                                                         COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "//  if (inDomainName.isValid () && inIdentifier.isValid () && inValue.isValid ()) {\n"
-  "//    StringCommandLineOption::setStringOptionValue (inDomainName.stringValue (),\n"
-  "//                                                     inIdentifier.stringValue (),\n"
-  "//                                                     inValue.stringValue ()) ;\n"
-  "//  }\n"
-  "//}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "//  Version strings\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_Application::class_func_projectVersionString (UNUSED_LOCATION_ARGS) {\n"
-  "  return GGS_string (projectVersionString ()) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_Application::class_func_galgasVersionString (UNUSED_LOCATION_ARGS) {\n"
-  "  return GGS_string (galgasVersionString ()) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "//  Command line arguments\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "//GGS_u_33__32_ GGS_Application::class_func_commandLineArgumentCount (UNUSED_LOCATION_ARGS) {\n"
-  "//  return GGS_u_33__32_ (commandLineArgumentCount ()) ;\n"
-  "//}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "//GGS_string GGS_Application::class_func_commandLineArgumentAtIndex (const GGS_u_33__32_ & inIndex,\n"
-  "//                                                                   Compiler * inCompiler\n"
-  "//                                                                   COMMA_LOCATION_ARGS) {\n"
-  "//  GGS_string result ;\n"
-  "//  if (inIndex.isValid ()) {\n"
-  "//    const uint32_t idx = inIndex.u32 () ;\n"
-  "//    if (idx < commandLineArgumentCount ()) {\n"
-  "//      result = GGS_string (commandLineArgumentAtIndex (idx)) ;\n"
-  "//    }else{\n"
-  "//      String message ;\n"
-  "//      message.appendCString (\"@application.commandLineArgumentAtIndex: index \") ;\n"
-  "//      message.appendUnsigned (idx) ;\n"
-  "//      message.appendCString (\" >= argument count = \") ;\n"
-  "//      message.appendUnsigned (commandLineArgumentCount ()) ;\n"
-  "//      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;\n"
-  "//    }\n"
-  "//  }\n"
-  "//  return result ;\n"
-  "//}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------*\n"
-  "\n"
-  "GGS_StringSet GGS_Application::class_func_keywordIdentifierSet (LOCATION_ARGS) {\n"
-  "  GGS_StringSet result = GGS_StringSet::init (THERE) ;\n"
-  "  GenericUniqueArray <String> list ;\n"
-  "  LexiqueIntrospection::getKeywordListNames (list) ;\n"
-  "  for (int32_t i=0 ; i < list.count () ; i++) {\n"
-  "    result.plusPlusAssignOperation (GGS_string (list (i COMMA_HERE)) COMMA_HERE) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------*\n"
-  "\n"
-  "GGS__5B_string_5D_ GGS_Application::class_func_keywordListForIdentifier (const GGS_string & inIdentifier\n"
-  "                                                                         COMMA_LOCATION_ARGS) {\n"
-  "  GGS__5B_string_5D_ result ;\n"
-  "  if (inIdentifier.isValid ()) {\n"
-  "    result = GGS__5B_string_5D_::init (THERE) ;\n"
-  "    GenericUniqueArray <String> list ;\n"
-  "    bool found = false ;\n"
-  "    LexiqueIntrospection::getKeywordListForIdentifier (inIdentifier.stringValue(), found, list) ;\n"
-  "    for (int32_t i=0 ; i < list.count () ; i++) {\n"
-  "      result.plusPlusAssignOperation (GGS_string (list (i COMMA_HERE)) COMMA_HERE) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-   ;
-
-const RegularFileWrapper gWrapperFile_137_libpmFileWrapper (
-  "GGS_application.cpp",
-  "cpp",
-  true, // Text file
- 18117, // Text length
-  gWrapperFileContent_137_libpmFileWrapper
-) ;
-
-//--- File 'galgas/GGS_binaryset.cpp'
-
-const char * gWrapperFileContent_121_libpmFileWrapper = 
-  "//--------------------------------------------------------------------------------------------------\n"
-  "//\n"
-  "//  Created january 22, 2007.\n"
-  "//\n"
-  "//  Copyright (C) 2007, ..., 2024 Pierre Molinaro.\n"
-  "//\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "#include \"all-predefined-types.h\"\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet::GGS_BinarySet (void) :\n"
-  "mIsValid (false),\n"
-  "mBDD () {\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet::GGS_BinarySet (const BinaryDecisionDiagram & inOperand_mBDD) :\n"
-  "mIsValid (true),\n"
-  "mBDD (inOperand_mBDD) {\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::init (UNUSED_LOCATION_ARGS) {\n"
-  "  return GGS_BinarySet (BinaryDecisionDiagram ()) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::class_func_empty (UNUSED_LOCATION_ARGS) {\n"
-  "  return GGS_BinarySet (BinaryDecisionDiagram ()) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::class_func_full (UNUSED_LOCATION_ARGS) {\n"
-  "  BinaryDecisionDiagram bdd ;\n"
-  "  bdd.setToTrue () ;\n"
-  "  return GGS_BinarySet (bdd) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::init_21_bit (const GGS_u_33__32_ & inBitIndex\n"
-  "                                          COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "  GGS_BinarySet result ;\n"
-  "  if (inBitIndex.isValid ()) {\n"
-  "    const uint32_t bitIndex = inBitIndex.u32 () ;\n"
-  "    const BinaryDecisionDiagram bdd (bitIndex, true) ;\n"
-  "    result = GGS_BinarySet (bdd) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::init_21_predicateString (const GGS_string & inBitString,\n"
-  "                                                      Compiler * inCompiler\n"
-  "                                                      COMMA_LOCATION_ARGS) {\n"
-  "  GGS_BinarySet result ;\n"
-  "  if (inBitString.isValid ()) {\n"
-  "    const String bitString = inBitString.stringValue () ;\n"
-  "    const int32_t stringLength = bitString.length () ;\n"
-  "    int32_t stringIndex = 0 ;\n"
-  "    bool ok = true ;\n"
-  "    BinaryDecisionDiagram resultBDD ;\n"
-  "    while ((stringIndex < stringLength) && ok) {\n"
-  "      utf32 cc = bitString.charAtIndex (stringIndex COMMA_HERE) ;\n"
-  "      String s ;\n"
-  "      while ((stringIndex < stringLength) && ((cc.u32 () == '0') || (cc.u32 () == '1') || (cc.u32 () == 'X') || (cc.u32 () == ' '))) {\n"
-  "        s.appendChar (cc) ;\n"
-  "        stringIndex += 1 ;\n"
-  "        if (stringIndex < stringLength) {\n"
-  "          cc = bitString.charAtIndex (stringIndex COMMA_HERE) ;\n"
-  "        }\n"
-  "      }\n"
-  "      if (s.length () > 0) {\n"
-  "        BinaryDecisionDiagram v ; v.setToTrue () ;\n"
-  "        uint32_t bitIndex = 0 ;\n"
-  "        for (int32_t i=s.length () - 1 ; i>=0 ; i--) {\n"
-  "          const utf32 c = s.charAtIndex (i COMMA_HERE) ;\n"
-  "          if (c.u32 () == '0') {\n"
-  "            v &= BinaryDecisionDiagram (bitIndex, false) ;\n"
-  "            bitIndex += 1 ;\n"
-  "          }else if (c.u32 () == '1') {\n"
-  "            v &= BinaryDecisionDiagram (bitIndex, true) ;\n"
-  "            bitIndex += 1 ;\n"
-  "          }else if (c.u32 () == 'X') {\n"
-  "            bitIndex += 1 ;\n"
-  "          }\n"
-  "        }\n"
-  "        resultBDD |= v ;\n"
-  "      }\n"
-  "      if (stringIndex < stringLength) {\n"
-  "        ok = cc.u32 () == '|' ;\n"
-  "        stringIndex += 1 ;\n"
-  "      }\n"
-  "    }\n"
-  "    if (ok) {\n"
-  "      result = GGS_BinarySet (resultBDD) ;\n"
-  "    }else{\n"
-  "      String message (\"invalid query string near index \") ;\n"
-  "      message.appendSigned (stringIndex) ;\n"
-  "      inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "static GGS_BinarySet binarySetWithComparison (Compiler * inCompiler,\n"
-  "                                              const GGS_u_33__32_ & inLeftFirstIndex,\n"
-  "                                              const GGS_u_33__32_ & inBitCount,\n"
-  "                                              const BinaryDecisionDiagram::compareEnum inComparison,\n"
-  "                                              const GGS_u_33__32_ & inRightFirstIndex\n"
-  "                                              COMMA_LOCATION_ARGS) {\n"
-  "  GGS_BinarySet result ;\n"
-  "  if ((inLeftFirstIndex.isValid ()) && inBitCount.isValid () && (inRightFirstIndex.isValid ())) {\n"
-  "    const uint64_t maxLeft = ((uint64_t) inLeftFirstIndex.u32 ()) + inBitCount.u32 () ;\n"
-  "    const uint64_t maxRight = ((uint64_t) inRightFirstIndex.u32 ()) + inBitCount.u32 () ;\n"
-  "    if (maxLeft > UINT32_MAX) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"left operand upper bit is greater than 2**31-1\" COMMA_THERE) ;\n"
-  "    }else if (maxRight > UINT32_MAX) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"right operand upper bit is greater than 2**31-1\" COMMA_THERE) ;\n"
-  "    }else {\n"
-  "      result = GGS_BinarySet (BinaryDecisionDiagram::varCompareVar (inLeftFirstIndex.u32 (),\n"
-  "                                 inBitCount.u32 (),\n"
-  "                                 inComparison,\n"
-  "                                 inRightFirstIndex.u32 ())) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::class_func_setFromEqualComparison (const GGS_u_33__32_ & inLeftFirstIndex,\n"
-  "                                                                const GGS_u_33__32_ & inBitCount,\n"
-  "                                                                const GGS_u_33__32_ & inRightFirstIndex,\n"
-  "                                                                Compiler * inCompiler\n"
-  "                                                                COMMA_LOCATION_ARGS) {\n"
-  "  return binarySetWithComparison (inCompiler,\n"
-  "                                  inLeftFirstIndex,\n"
-  "                                  inBitCount,\n"
-  "                                  BinaryDecisionDiagram::kEqual,\n"
-  "                                  inRightFirstIndex\n"
-  "                                  COMMA_THERE) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::class_func_setFromNotEqualComparison (const GGS_u_33__32_ & inLeftFirstIndex,\n"
-  "                                                                   const GGS_u_33__32_ & inBitCount,\n"
-  "                                                                   const GGS_u_33__32_ & inRightFirstIndex,\n"
-  "                                                                   Compiler * inCompiler\n"
-  "                                                                   COMMA_LOCATION_ARGS) {\n"
-  "  return binarySetWithComparison (inCompiler,\n"
-  "                                  inLeftFirstIndex,\n"
-  "                                  inBitCount,\n"
-  "                                  BinaryDecisionDiagram::kNotEqual,\n"
-  "                                  inRightFirstIndex\n"
-  "                                  COMMA_THERE) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::class_func_setFromLowerOrEqualComparison (const GGS_u_33__32_ & inLeftFirstIndex,\n"
-  "                                                                       const GGS_u_33__32_ & inBitCount,\n"
-  "                                                                       const GGS_u_33__32_ & inRightFirstIndex,\n"
-  "                                                                       Compiler * inCompiler\n"
-  "                                                                       COMMA_LOCATION_ARGS) {\n"
-  "  return binarySetWithComparison (inCompiler,\n"
-  "                                  inLeftFirstIndex,\n"
-  "                                  inBitCount,\n"
-  "                                  BinaryDecisionDiagram::kLowerOrEqual,\n"
-  "                                  inRightFirstIndex\n"
-  "                                  COMMA_THERE) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::class_func_setFromGreaterOrEqualComparison (const GGS_u_33__32_ & inLeftFirstIndex,\n"
-  "                                                                         const GGS_u_33__32_ & inBitCount,\n"
-  "                                                                         const GGS_u_33__32_ & inRightFirstIndex,\n"
-  "                                                                         Compiler * inCompiler\n"
-  "                                                                         COMMA_LOCATION_ARGS) {\n"
-  "  return binarySetWithComparison (inCompiler,\n"
-  "                                  inLeftFirstIndex,\n"
-  "                                  inBitCount,\n"
-  "                                  BinaryDecisionDiagram::kGreaterOrEqual,\n"
-  "                                  inRightFirstIndex\n"
-  "                                  COMMA_THERE) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::class_func_setFromStrictLowerComparison (const GGS_u_33__32_ & inLeftFirstIndex,\n"
-  "                                                                      const GGS_u_33__32_ & inBitCount,\n"
-  "                                                                      const GGS_u_33__32_ & inRightFirstIndex,\n"
-  "                                                                      Compiler * inCompiler\n"
-  "                                                                      COMMA_LOCATION_ARGS) {\n"
-  "  return binarySetWithComparison (inCompiler,\n"
-  "                                  inLeftFirstIndex,\n"
-  "                                  inBitCount,\n"
-  "                                  BinaryDecisionDiagram::kStrictLower,\n"
-  "                                  inRightFirstIndex\n"
-  "                                  COMMA_THERE) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::class_func_setFromStrictGreaterComparison (const GGS_u_33__32_ & inLeftFirstIndex,\n"
-  "                                                                        const GGS_u_33__32_ & inBitCount,\n"
-  "                                                                        const GGS_u_33__32_ & inRightFirstIndex,\n"
-  "                                                                        Compiler * inCompiler\n"
-  "                                                                        COMMA_LOCATION_ARGS) {\n"
-  "  return binarySetWithComparison (inCompiler,\n"
-  "                                  inLeftFirstIndex,\n"
-  "                                  inBitCount,\n"
-  "                                  BinaryDecisionDiagram::kStrictGreater,\n"
-  "                                  inRightFirstIndex\n"
-  "                                  COMMA_THERE) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "static GGS_BinarySet binarySetWithComparisonWithConstant (Compiler * inCompiler,\n"
-  "                                                          const GGS_u_33__32_ & inBitIndex,\n"
-  "                                                          const GGS_u_33__32_ & inBitCount,\n"
-  "                                                          const BinaryDecisionDiagram::compareEnum inComparison,\n"
-  "                                                          const GGS_U_36__34_ & inConstant\n"
-  "                                                          COMMA_LOCATION_ARGS) {\n"
-  "  GGS_BinarySet result ;\n"
-  "  if ((inBitIndex.isValid ()) && inBitCount.isValid () && (inConstant.isValid ())) {\n"
-  "    const uint64_t maxLeft = ((uint64_t) inBitIndex.u32 ()) + inBitCount.u32 () ;\n"
-  "    if (maxLeft > UINT32_MAX) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"left operand upper bit is greater than 2**31-1\" COMMA_THERE) ;\n"
-  "    }else {\n"
-  "      result = GGS_BinarySet (BinaryDecisionDiagram::varCompareConst (inBitIndex.u32 (),\n"
-  "                                 inBitCount.u32 (),\n"
-  "                                 inComparison,\n"
-  "                                 inConstant.u64 ())) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::class_func_setFromEqualToConstant (const GGS_u_33__32_ & inBitIndex,\n"
-  "                                                                const GGS_u_33__32_ & inBitCount,\n"
-  "                                                                const GGS_U_36__34_ & inConstant,\n"
-  "                                                                Compiler * inCompiler\n"
-  "                                                                COMMA_LOCATION_ARGS) {\n"
-  "  return binarySetWithComparisonWithConstant (inCompiler,\n"
-  "                                              inBitIndex,\n"
-  "                                              inBitCount,\n"
-  "                                              BinaryDecisionDiagram::kEqual,\n"
-  "                                              inConstant\n"
-  "                                              COMMA_THERE) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::class_func_setFromNotEqualToConstant (const GGS_u_33__32_ & inBitIndex,\n"
-  "                                                                   const GGS_u_33__32_ & inBitCount,\n"
-  "                                                                   const GGS_U_36__34_ & inConstant,\n"
-  "                                                                   Compiler * inCompiler\n"
-  "                                                                   COMMA_LOCATION_ARGS) {\n"
-  "  return binarySetWithComparisonWithConstant (inCompiler,\n"
-  "                                              inBitIndex,\n"
-  "                                              inBitCount,\n"
-  "                                              BinaryDecisionDiagram::kNotEqual,\n"
-  "                                              inConstant\n"
-  "                                              COMMA_THERE) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::class_func_setFromLowerOrEqualToConstant (const GGS_u_33__32_ & inBitIndex,\n"
-  "                                                                       const GGS_u_33__32_ & inBitCount,\n"
-  "                                                                       const GGS_U_36__34_ & inConstant,\n"
-  "                                                                       Compiler * inCompiler\n"
-  "                                                                       COMMA_LOCATION_ARGS) {\n"
-  "  return binarySetWithComparisonWithConstant (inCompiler,\n"
-  "                                              inBitIndex,\n"
-  "                                              inBitCount,\n"
-  "                                              BinaryDecisionDiagram::kLowerOrEqual,\n"
-  "                                              inConstant\n"
-  "                                              COMMA_THERE) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::class_func_setFromStrictLowerThanConstant (const GGS_u_33__32_ & inBitIndex,\n"
-  "                                                                        const GGS_u_33__32_ & inBitCount,\n"
-  "                                                                        const GGS_U_36__34_ & inConstant,\n"
-  "                                                                        Compiler * inCompiler\n"
-  "                                                                        COMMA_LOCATION_ARGS) {\n"
-  "  return binarySetWithComparisonWithConstant (inCompiler,\n"
-  "                                              inBitIndex,\n"
-  "                                              inBitCount,\n"
-  "                                              BinaryDecisionDiagram::kStrictLower,\n"
-  "                                              inConstant\n"
-  "                                              COMMA_THERE) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::class_func_setFromGreaterOrEqualToConstant (const GGS_u_33__32_ & inBitIndex,\n"
-  "                                                                         const GGS_u_33__32_ & inBitCount,\n"
-  "                                                                         const GGS_U_36__34_ & inConstant,\n"
-  "                                                                         Compiler * inCompiler\n"
-  "                                                                         COMMA_LOCATION_ARGS) {\n"
-  "  return binarySetWithComparisonWithConstant (inCompiler,\n"
-  "                                              inBitIndex,\n"
-  "                                              inBitCount,\n"
-  "                                              BinaryDecisionDiagram::kGreaterOrEqual,\n"
-  "                                              inConstant\n"
-  "                                              COMMA_THERE) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::class_func_setFromStrictGreaterThanConstant (const GGS_u_33__32_ & inBitIndex,\n"
-  "                                                                          const GGS_u_33__32_ & inBitCount,\n"
-  "                                                                          const GGS_U_36__34_ & inConstant,\n"
-  "                                                                          Compiler * inCompiler\n"
-  "                                                                          COMMA_LOCATION_ARGS) {\n"
-  "  return binarySetWithComparisonWithConstant (inCompiler,\n"
-  "                                              inBitIndex,\n"
-  "                                              inBitCount,\n"
-  "                                              BinaryDecisionDiagram::kStrictGreater,\n"
-  "                                              inConstant\n"
-  "                                              COMMA_THERE) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "#ifdef PRAGMA_MARK_ALLOWED\n"
-  "  #pragma mark Operators\n"
-  "#endif\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::operator_xor (const GGS_BinarySet & inOperand2\n"
-  "                                           COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_BinarySet result ;\n"
-  "  if (isValid () && inOperand2.isValid ()) {\n"
-  "    result = GGS_BinarySet (mBDD.notEqualTo (inOperand2.mBDD)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::operator_and (const GGS_BinarySet & inOperand2\n"
-  "                                           COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_BinarySet result ;\n"
-  "  if (isValid () && inOperand2.isValid ()) {\n"
-  "    result = GGS_BinarySet (mBDD & inOperand2.mBDD) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::operator_or (const GGS_BinarySet & inOperand2\n"
-  "                                          COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_BinarySet result ;\n"
-  "  if (isValid () && inOperand2.isValid ()) {\n"
-  "    result = GGS_BinarySet (mBDD | inOperand2.mBDD) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::operator_tilde (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_BinarySet result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_BinarySet (~ mBDD) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_BinarySet::getter_description (UNUSED_LOCATION_ARGS) const {\n"
-  "  String s ;\n"
-  "  if (!isValid ()) {\n"
-  "    s.appendCString (\"<not built>\") ;\n"
-  "  }else if (mBDD.isFalse ()) {\n"
-  "    s = \"false\" ;\n"
-  "  }else if (mBDD.isTrue ()) {\n"
-  "    s = \"true\" ;\n"
-  "  }else{\n"
-  "    const uint32_t nodeCount = mBDD.getBDDnodesCount () ;\n"
-  "    s.appendUnsigned (nodeCount) ;\n"
-  "    s.appendCString (\" node\") ;\n"
-  "    if (nodeCount > 1) {\n"
-  "      s.appendCString (\"s\") ;\n"
-  "    }\n"
-  "  }\n"
-  "  return GGS_string (s) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_Bool GGS_BinarySet::getter_containsValue (const GGS_U_36__34_ & inValue,\n"
-  "                                              const GGS_u_33__32_ & inFirstBit,\n"
-  "                                              const GGS_u_33__32_ & inBitCount\n"
-  "                                              COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_Bool result ;\n"
-  "  if (isValid () && inValue.isValid () && inFirstBit.isValid () && inBitCount.isValid ()) {\n"
-  "     const uint64_t value = inValue.u64 () ;\n"
-  "     const uint32_t firstBit = inFirstBit.u32 () ;\n"
-  "     const uint32_t bitCount = inBitCount.u32 () ;\n"
-  "     result = GGS_Bool (mBDD.containsValue64 (value, firstBit, bitCount)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::getter_ITE (const GGS_BinarySet & inTHENoperand,\n"
-  "                                         const GGS_BinarySet & inELSEoperand\n"
-  "                                         COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_BinarySet result ;\n"
-  "  if (isValid () && inTHENoperand.isValid () && inELSEoperand.isValid ()) {\n"
-  "    result = GGS_BinarySet (BinaryDecisionDiagram::ite (mBDD, inTHENoperand.mBDD, inELSEoperand.mBDD)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::getter_implies (const GGS_BinarySet & inOperand\n"
-  "                                             COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_BinarySet result ;\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    result = GGS_BinarySet ((~ mBDD) | inOperand.mBDD) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::getter_equalTo (const GGS_BinarySet & inOperand\n"
-  "                                             COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_BinarySet result ;\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    result = GGS_BinarySet (mBDD.equalTo (inOperand.mBDD)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::getter_notEqualTo (const GGS_BinarySet & inOperand\n"
-  "                                                COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_BinarySet result ;\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    result = GGS_BinarySet (mBDD.notEqualTo (inOperand.mBDD)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::getter_lowerOrEqualTo (const GGS_BinarySet & inOperand\n"
-  "                                                    COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_BinarySet result ;\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    result = GGS_BinarySet (mBDD.lowerOrEqual (inOperand.mBDD)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::getter_greaterOrEqualTo (const GGS_BinarySet & inOperand\n"
-  "                                                      COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_BinarySet result ;\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    result = GGS_BinarySet (mBDD.greaterOrEqual (inOperand.mBDD)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::getter_strictLowerThan (const GGS_BinarySet & inOperand\n"
-  "                                                     COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_BinarySet result ;\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    result = GGS_BinarySet (mBDD.lowerThan (inOperand.mBDD)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::getter_strictGreaterThan (const GGS_BinarySet & inOperand\n"
-  "                                                       COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_BinarySet result ;\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    result = GGS_BinarySet (mBDD.greaterThan (inOperand.mBDD)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_Bool GGS_BinarySet::getter_isFull (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_Bool result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_Bool (mBDD.isTrue ()) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_Bool GGS_BinarySet::getter_isEmpty (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_Bool result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_Bool (mBDD.isFalse ()) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_u_33__32_ GGS_BinarySet::getter_significantVariableCount (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_u_33__32_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_u_33__32_ (mBDD.significantVariableCount ()) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_U_36__34_ GGS_BinarySet::getter_valueCount (const GGS_u_33__32_ & inVariableCount,\n"
-  "                                                   Compiler * inCompiler\n"
-  "                                                   COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_U_36__34_ result ;\n"
-  "  if (isValid () && inVariableCount.isValid ()) {\n"
-  "    if (mBDD.significantVariableCount () > inVariableCount.u32 ()) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"needed variable count is greater than variable count argument\" COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      result = GGS_U_36__34_ (mBDD.valueCount64 (inVariableCount.u32 ())) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BigInt GGS_BinarySet::getter_bigValueCount (const GGS_u_33__32_ & inVariableCount,\n"
-  "                                                Compiler * inCompiler\n"
-  "                                                COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_BigInt result ;\n"
-  "  if (isValid () && inVariableCount.isValid ()) {\n"
-  "    if (mBDD.significantVariableCount () > inVariableCount.u32 ()) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"needed variable count is greater than variable count argument\" COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      const UInt128 r = mBDD.valueCount128 (inVariableCount.u32 ()) ;\n"
-  "      const uint64_t u64Array [2] = {r.high (), r.low ()} ;\n"
-  "      result = GGS_BigInt (BigSigned (true, 2, u64Array)) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_U_36__34_ GGS_BinarySet::getter_compressedValueCount (UNUSED_LOCATION_ARGS) const {\n"
-  "  GenericUniqueArray <String> valuesArray ;\n"
-  "  mBDD.buildCompressedLittleEndianStringValueArray (valuesArray COMMA_HERE) ;\n"
-  "  return GGS_U_36__34_ ((uint32_t) valuesArray.count ()) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS__5B_U_36__34__5D_ GGS_BinarySet::getter_uint_36__34_ValueList (const GGS_u_33__32_ & inVariableCount\n"
-  "                                                                   COMMA_LOCATION_ARGS) const {\n"
-  "  GGS__5B_U_36__34__5D_ result ;\n"
-  "  if (isValid () && inVariableCount.isValid ()) {\n"
-  "    GenericUniqueArray <uint64_t> valuesArray ;\n"
-  "    mBDD.buildValue64Array (valuesArray, inVariableCount.u32 ()) ;\n"
-  "    result = GGS__5B_U_36__34__5D_::init (THERE) ;\n"
-  "    for (int32_t i=0 ; i<valuesArray.count () ; i++) {\n"
-  "      const uint64_t v = valuesArray (i COMMA_HERE) ;\n"
-  "      result.plusPlusAssignOperation (GGS_U_36__34_ (v) COMMA_HERE) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS__5B_string_5D_ GGS_BinarySet::getter_stringValueListWithNameList (const GGS_u_33__32_ & inVariableCount,\n"
-  "                                                                      const GGS__5B_string_5D_ & inStringList,\n"
-  "                                                                      Compiler * inCompiler\n"
-  "                                                                      COMMA_LOCATION_ARGS) const {\n"
-  "  GGS__5B_string_5D_ result ;\n"
-  "  if (isValid () && inVariableCount.isValid () && inStringList.isValid ()) {\n"
-  "    GenericUniqueArray <uint64_t> valuesArray ;\n"
-  "    mBDD.buildValue64Array (valuesArray, inVariableCount.u32 ()) ;\n"
-  "    result = GGS__5B_string_5D_::init (THERE) ;\n"
-  "    for (int32_t i=0 ; i<valuesArray.count () ; i++) {\n"
-  "      const uint32_t v = (uint32_t) (valuesArray (i COMMA_HERE) & UINT32_MAX) ;\n"
-  "      GGS_u_33__32_ object = GGS_u_33__32_ (v) ;\n"
-  "      result.plusPlusAssignOperation (inStringList.readSubscript__3F_ (object, inCompiler COMMA_HERE) COMMA_HERE) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS__5B_string_5D_ GGS_BinarySet::getter_compressedStringValueList (const GGS_u_33__32_ & inVariableCount,\n"
-  "                                                                    Compiler * inCompiler\n"
-  "                                                                    COMMA_LOCATION_ARGS) const {\n"
-  "  GGS__5B_string_5D_ result ;\n"
-  "  if (isValid () && inVariableCount.isValid ()) {\n"
-  "    const uint32_t variableCount = inVariableCount.u32 () ;\n"
-  "    const uint32_t actualVariableCount = mBDD.significantVariableCount () ;\n"
-  "    if (actualVariableCount > variableCount) {\n"
-  "      String message ;\n"
-  "      message.appendCString (\"variable count argument (\") ;\n"
-  "      message.appendSigned (variableCount) ;\n"
-  "      message.appendCString (\") is lower than actual variable count (\") ;\n"
-  "      message.appendSigned (actualVariableCount) ;\n"
-  "      message.appendCString (\"); it should be greater or equal\") ;\n"
-  "      inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      GenericUniqueArray <String> valuesArray ;\n"
-  "      mBDD.buildCompressedBigEndianStringValueArray (valuesArray, variableCount COMMA_THERE) ;\n"
-  "      result = GGS__5B_string_5D_::init (THERE) ;\n"
-  "      for (int32_t i=0 ; i<valuesArray.count () ; i++) {\n"
-  "        const String v = valuesArray (i COMMA_HERE) ;\n"
-  "        result.plusPlusAssignOperation (GGS_string (v) COMMA_HERE) ;\n"
-  "      }\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS__5B_string_5D_ GGS_BinarySet::getter_stringValueList (const GGS_u_33__32_ & inVariableCount\n"
-  "                                                          COMMA_LOCATION_ARGS) const {\n"
-  "  GGS__5B_string_5D_ result ;\n"
-  "  if (isValid () && inVariableCount.isValid ()) {\n"
-  "    GenericUniqueArray <String> valuesArray ;\n"
-  "    mBDD.buildBigEndianStringValueArray (valuesArray, inVariableCount.u32 ()) ;\n"
-  "    result = GGS__5B_string_5D_::init (THERE) ;\n"
-  "    for (int32_t i=0 ; i<valuesArray.count () ; i++) {\n"
-  "      const String v = valuesArray (i COMMA_HERE) ;\n"
-  "      result.plusPlusAssignOperation (GGS_string (v) COMMA_HERE) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_BinarySet::getter_predicateStringValue (LOCATION_ARGS) const {\n"
-  "  return GGS_string (mBDD.queryStringValue (THERE)) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::getter_forAllOnBitIndex (const GGS_u_33__32_ & inVariableIndex\n"
-  "                                                      COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_BinarySet result ;\n"
-  "  if (isValid()) {\n"
-  "    result = GGS_BinarySet (mBDD.forallOnBitNumber (inVariableIndex.u32 ())) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::getter_forAllOnBitIndexAndBeyond (const GGS_u_33__32_ & inVariableIndex\n"
-  "                                                               COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_BinarySet result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_BinarySet (mBDD.forallOnBitsAfterNumber (inVariableIndex.u32 ())) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::getter_existOnBitIndex (const GGS_u_33__32_ & inVariableIndex\n"
-  "                                                     COMMA_UNUSED_LOCATION_ARGS)const  {\n"
-  "  GGS_BinarySet result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_BinarySet (mBDD.existsOnBitNumber (inVariableIndex.u32 ())) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::getter_existOnBitIndexAndBeyond (const GGS_u_33__32_ & inVariableIndex\n"
-  "                                                              COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_BinarySet result ;\n"
-  "  if (isValid () && inVariableIndex.isValid ()) {\n"
-  "    result = GGS_BinarySet (mBDD.existsOnBitsAfterNumber (inVariableIndex.u32 ())) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_BinarySet::getter_print (const GGS__5B_string_5D_ & inVariableList,\n"
-  "                                        const GGS__5B_u_33__32__5D_ & inBDDCount\n"
-  "                                        COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (isValid () && inVariableList.isValid () && inBDDCount.isValid ()) {\n"
-  "    GenericUniqueArray <String> variablesNames ;\n"
-  "    GenericUniqueArray <int32_t> bitCounts ;\n"
-  "    UpEnumerator__5B_string_5D_ variableEnumerator (inVariableList) ;\n"
-  "    UpEnumerator__5B_u_33__32__5D_ bddCountEnumerator (inBDDCount) ;\n"
-  "    while (variableEnumerator.hasCurrentObject () && bddCountEnumerator.hasCurrentObject ()) {\n"
-  "      const String name = variableEnumerator.current (HERE).stringValue () ;\n"
-  "      variablesNames.appendObject (name) ;\n"
-  "      const uint32_t bddCount = bddCountEnumerator.current (HERE).u32 () ;\n"
-  "      bitCounts.appendObject ((int32_t) bddCount) ;\n"
-  "      variableEnumerator.gotoNextObject () ;\n"
-  "      bddCountEnumerator.gotoNextObject () ;\n"
-  "    }\n"
-  "    String s ;\n"
-  "    mBDD.print (s, variablesNames, bitCounts) ;\n"
-  "    result = GGS_string (s) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::getter_transformedBy (const GGS__5B_u_33__32__5D_ & inTransformationArray\n"
-  "                                                   COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_BinarySet result ;\n"
-  "  if (isValid () && inTransformationArray.isValid ()) {\n"
-  "    uint32_t * substitutionArray = nullptr ;\n"
-  "    macroMyNewPODArray (substitutionArray, uint32_t, inTransformationArray.count ()) ;\n"
-  "    UpEnumerator__5B_u_33__32__5D_ enumerator (inTransformationArray) ;\n"
-  "    uint32_t idx = 0 ;\n"
-  "    while (enumerator.hasCurrentObject ()) {\n"
-  "      const uint32_t value = enumerator.current (HERE).u32 () ;\n"
-  "      substitutionArray [idx] = value ;\n"
-  "      idx += 1 ;\n"
-  "      enumerator.gotoNextObject () ;\n"
-  "    }\n"
-  "    result = GGS_BinarySet (mBDD.substitution (substitutionArray, idx COMMA_THERE)) ;\n"
-  "    macroMyDeletePODArray (substitutionArray) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_U_36__34_ GGS_BinarySet::getter_nodeCount (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_U_36__34_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_U_36__34_ (mBDD.getBDDnodesCount ()) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_BinarySet::getter_graphviz (const GGS__5B_string_5D_ & inBitNameList\n"
-  "                                           COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (isValid () && inBitNameList.isValid ()) {\n"
-  "    GenericUniqueArray <String> bitNameArray ;\n"
-  "    UpEnumerator__5B_string_5D_ variableEnumerator (inBitNameList) ;\n"
-  "    while (variableEnumerator.hasCurrentObject ()) {\n"
-  "      const String name = variableEnumerator.current (HERE).stringValue () ;\n"
-  "      bitNameArray.appendObject (name) ;\n"
-  "      variableEnumerator.gotoNextObject () ;\n"
-  "    }\n"
-  "    result = GGS_string (mBDD.graphvizRepresentationWithNames (bitNameArray)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_BinarySet::getter_graphvizDump (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_string (mBDD.graphvizRepresentation ()) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::getter_swap_31__30_ (const GGS_u_33__32_ & inBitCount1,\n"
-  "                                                  const GGS_u_33__32_ & inBitCount2\n"
-  "                                                  COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_BinarySet result ;\n"
-  "  if (isValid () && inBitCount1.isValid () && inBitCount2.isValid ()) {\n"
-  "    const uint32_t bitSize1 = inBitCount1.u32 () ;\n"
-  "    const uint32_t bitSize2 = inBitCount2.u32 () ;\n"
-  "    result = GGS_BinarySet (mBDD.swap10 (bitSize1, bitSize2)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::getter_swap_30__32__31_ (const GGS_u_33__32_ & inBitCount1,\n"
-  "                                                      const GGS_u_33__32_ & inBitCount2,\n"
-  "                                                      const GGS_u_33__32_ & inBitCount3\n"
-  "                                                      COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_BinarySet result ;\n"
-  "  if (isValid () && inBitCount1.isValid () && inBitCount2.isValid () && inBitCount3.isValid ()) {\n"
-  "    const uint32_t bitSize1 = inBitCount1.u32 () ;\n"
-  "    const uint32_t bitSize2 = inBitCount2.u32 () ;\n"
-  "    const uint32_t bitSize3 = inBitCount3.u32 () ;\n"
-  "    result = GGS_BinarySet (mBDD.swap021  (bitSize1, bitSize2, bitSize3)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::getter_swap_31__30__32_ (const GGS_u_33__32_ & inBitCount1,\n"
-  "                                                      const GGS_u_33__32_ & inBitCount2,\n"
-  "                                                      const GGS_u_33__32_ & inBitCount3\n"
-  "                                                      COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_BinarySet result ;\n"
-  "  if (isValid () && inBitCount1.isValid () && inBitCount2.isValid () && inBitCount3.isValid ()) {\n"
-  "    const uint32_t bitSize1 = inBitCount1.u32 () ;\n"
-  "    const uint32_t bitSize2 = inBitCount2.u32 () ;\n"
-  "    const uint32_t bitSize3 = inBitCount3.u32 () ;\n"
-  "    result = GGS_BinarySet (mBDD.swap102 (bitSize1, bitSize2, bitSize3)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::getter_swap_31__32__30_ (const GGS_u_33__32_ & inBitCount1,\n"
-  "                                                      const GGS_u_33__32_ & inBitCount2,\n"
-  "                                                      const GGS_u_33__32_ & inBitCount3\n"
-  "                                                      COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_BinarySet result ;\n"
-  "  if (isValid () && inBitCount1.isValid () && inBitCount2.isValid () && inBitCount3.isValid ()) {\n"
-  "    const uint32_t bitSize1 = inBitCount1.u32 () ;\n"
-  "    const uint32_t bitSize2 = inBitCount2.u32 () ;\n"
-  "    const uint32_t bitSize3 = inBitCount3.u32 () ;\n"
-  "    result = GGS_BinarySet (mBDD.swap120 (bitSize1, bitSize2, bitSize3)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::getter_swap_32__30__31_ (const GGS_u_33__32_ & inBitCount1,\n"
-  "                                                      const GGS_u_33__32_ & inBitCount2,\n"
-  "                                                      const GGS_u_33__32_ & inBitCount3\n"
-  "                                                      COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_BinarySet result ;\n"
-  "  if (isValid () && inBitCount1.isValid () && inBitCount2.isValid () && inBitCount3.isValid ()) {\n"
-  "    const uint32_t bitSize1 = inBitCount1.u32 () ;\n"
-  "    const uint32_t bitSize2 = inBitCount2.u32 () ;\n"
-  "    const uint32_t bitSize3 = inBitCount3.u32 () ;\n"
-  "    result = GGS_BinarySet (mBDD.swap210 (bitSize1, bitSize2, bitSize3)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::getter_swap_32__31__30_ (const GGS_u_33__32_ & inBitCount1,\n"
-  "                                                      const GGS_u_33__32_ & inBitCount2,\n"
-  "                                                      const GGS_u_33__32_ & inBitCount3\n"
-  "                                                      COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_BinarySet result ;\n"
-  "  if (isValid () && inBitCount1.isValid () && inBitCount2.isValid () && inBitCount3.isValid ()) {\n"
-  "    const uint32_t bitSize1 = inBitCount1.u32 () ;\n"
-  "    const uint32_t bitSize2 = inBitCount2.u32 () ;\n"
-  "    const uint32_t bitSize3 = inBitCount3.u32 () ;\n"
-  "    result = GGS_BinarySet (mBDD.swap210 (bitSize1, bitSize2, bitSize3)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::getter_transitiveClosure (const GGS_u_33__32_ & inBitCount\n"
-  "                                                       COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_BinarySet result ;\n"
-  "  if (isValid () && inBitCount.isValid ()) {\n"
-  "    const uint32_t bitCount = inBitCount.u32 () ;\n"
-  "    result = GGS_BinarySet (mBDD.transitiveClosure (bitCount, nullptr)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::getter_accessibleStates (const GGS_BinarySet & inInitialStateSet,\n"
-  "                                                      const GGS_u_33__32_ & inBitCount\n"
-  "                                                      COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "//--- Current object is edge [x, y].\n"
-  "//    Accessible states set is computed by:\n"
-  "// accessible [x] += initial [x] | exists y (accessible [y] & edge [y, x]) ;\n"
-  "  GGS_BinarySet result ;\n"
-  "  if (isValid () && inInitialStateSet.isValid () && inBitCount.isValid ()) {\n"
-  "    result = GGS_BinarySet (mBDD.accessibleStates (inInitialStateSet.mBDD,\n"
-  "                               inBitCount.u32 (),\n"
-  "                               nullptr)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::getter_binarySetByTranslatingFromIndex (const GGS_u_33__32_ & inFirstIndexToTranslate,\n"
-  "                                                                     const GGS_u_33__32_ & inTranslation\n"
-  "                                                                     COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_BinarySet result ;\n"
-  "  if (isValid () && inFirstIndexToTranslate.isValid () && (inTranslation.isValid ())) {\n"
-  "    const uint32_t varCount = mBDD.significantVariableCount () ;\n"
-  "    const uint32_t translation = inTranslation.u32 () ;\n"
-  "    if ((varCount == 0) || (translation == 0)) {\n"
-  "      result = *this ;\n"
-  "    }else{\n"
-  "      const uint32_t firstIndex = inFirstIndexToTranslate.u32 () ;\n"
-  "      uint32_t * substitionArray = nullptr ;\n"
-  "      macroMyNewArray (substitionArray, uint32_t, varCount) ;\n"
-  "      for (uint32_t i=0 ; i<varCount ; i++) {\n"
-  "        substitionArray [i] = i ;\n"
-  "      }\n"
-  "      for (uint32_t i=firstIndex ; i<varCount ; i++) {\n"
-  "        substitionArray [i] = (uint32_t) (substitionArray [i] + translation) ;\n"
-  "      }\n"
-  "      result = GGS_BinarySet (mBDD.substitution (substitionArray, varCount COMMA_THERE)) ;\n"
-  "      macroMyDeleteArray (substitionArray) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::getter_existsOnBitRange (const GGS_u_33__32_ & inFirstIndex,\n"
-  "                                                      const GGS_u_33__32_ & inCount\n"
-  "                                                      COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_BinarySet result ;\n"
-  "  if (isValid () && inFirstIndex.isValid () && inCount.isValid ()) {\n"
-  "    const uint32_t varCount = mBDD.significantVariableCount () ;\n"
-  "    const uint32_t count = inCount.u32 () ;\n"
-  "    if ((varCount == 0) || (count == 0)) {\n"
-  "      result = *this ;\n"
-  "    }else{\n"
-  "      const uint32_t firstIndex = inFirstIndex.u32 () ;\n"
-  "      result = GGS_BinarySet (mBDD.existsOnBitRange (firstIndex, count)) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::getter_transposedBy (const GGS__5B_u_33__32__5D_ & inVector,\n"
-  "                                                  Compiler * inCompiler\n"
-  "                                                  COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_BinarySet result ;\n"
-  "  if (isValid () && inVector.isValid ()) {\n"
-  "    const uint32_t varCount = inVector.count () ;\n"
-  "    uint32_t * substitionArray = nullptr ;\n"
-  "    macroMyNewArray (substitionArray, uint32_t, varCount) ;\n"
-  "    for (uint32_t i=0 ; i<varCount ; i++) {\n"
-  "      const GGS_u_33__32_ v = inVector.readSubscript__3F_ (GGS_u_33__32_ (i), inCompiler COMMA_THERE) ;\n"
-  "      substitionArray [i] = v.u32 () ;\n"
-  "    }\n"
-  "    result = GGS_BinarySet (mBDD.substitution (substitionArray, varCount COMMA_THERE)) ;\n"
-  "    macroMyDeleteArray (substitionArray) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::left_shift_operation (const GGS_u_33__32_ inLeftShiftCount,\n"
-  "                                                   class Compiler * /* inCompiler */\n"
-  "                                                   COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_BinarySet result ;\n"
-  "  if (isValid () && inLeftShiftCount.isValid ()) {\n"
-  "    result = GGS_BinarySet (mBDD.bddByLeftShifting (inLeftShiftCount.u32 ())) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::left_shift_operation (const GGS_BigInt inLeftShiftCount,\n"
-  "                                                   class Compiler * inCompiler\n"
-  "                                                   COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_BinarySet result ;\n"
-  "  if (isValid () && inLeftShiftCount.isValid ()) {\n"
-  "    if (inLeftShiftCount.bigintValue().isStrictlyNegative ()) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"@binaryset left shift by a negative amount\" COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      result = GGS_BinarySet (mBDD.bddByLeftShifting (inLeftShiftCount.bigintValue().u32 ())) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::right_shift_operation (const GGS_u_33__32_ inRightShiftCount,\n"
-  "                                                    class Compiler * /* inCompiler*/\n"
-  "                                                    COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_BinarySet result ;\n"
-  "  if (isValid () && inRightShiftCount.isValid ()) {\n"
-  "    result = GGS_BinarySet (mBDD.bddByRightShifting (inRightShiftCount.u32 ())) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BinarySet GGS_BinarySet::right_shift_operation (const GGS_BigInt inRightShiftCount,\n"
-  "                                                    class Compiler * inCompiler\n"
-  "                                                    COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_BinarySet result ;\n"
-  "  if (isValid () && inRightShiftCount.isValid ()) {\n"
-  "    if (inRightShiftCount.bigintValue().isStrictlyNegative ()) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"@binaryset right shift by a negative amount\" COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      result = GGS_BinarySet (mBDD.bddByRightShifting (inRightShiftCount.bigintValue ().u32 ())) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "ComparisonResult GGS_BinarySet::objectCompare (const GGS_BinarySet & inOperand) const {\n"
-  "  ComparisonResult result = ComparisonResult::invalid ;\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    if (mBDD.integerValue () < inOperand.mBDD.integerValue ()) {\n"
-  "      result = ComparisonResult::firstOperandLowerThanSecond ;\n"
-  "    }else if (mBDD.integerValue () > inOperand.mBDD.integerValue ()) {\n"
-  "      result = ComparisonResult::firstOperandGreaterThanSecond ;\n"
-  "    }else{\n"
-  "      result = ComparisonResult::operandEqual ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_BinarySet::class_method_setNodeTableSize (class GGS_u_33__32_ inTableSize\n"
-  "                                                   COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "  if (inTableSize.isValid ()) {\n"
-  "    BinaryDecisionDiagram::setHashMapMaxSize (inTableSize.u32 ()) ;\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_BinarySet::class_method_setAndTableSize (class GGS_u_33__32_ inTableSize\n"
-  "                                                  COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "  if (inTableSize.isValid ()) {\n"
-  "    BinaryDecisionDiagram::setANDOperationCacheMaxSize (inTableSize.u32 ()) ;\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-   ;
-
-const RegularFileWrapper gWrapperFile_121_libpmFileWrapper (
-  "GGS_binaryset.cpp",
-  "cpp",
-  true, // Text file
- 50406, // Text length
-  gWrapperFileContent_121_libpmFileWrapper
-) ;
-
-//--- File 'galgas/GGS_data.cpp'
-
-const char * gWrapperFileContent_130_libpmFileWrapper = 
-  "//--------------------------------------------------------------------------------------------------\n"
-  "//\n"
-  "//  Copyright (C) 2009, ..., 2026 Pierre Molinaro.\n"
-  "//\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "#include \"all-predefined-types.h\"\n"
-  "#include \"galgas-input-output.h\"\n"
-  "#include \"BinaryFileWrite.h\"\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "//   GGS_Data\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_Data::GGS_Data (void) :\n"
-  "mIsValid (false),\n"
-  "mData () {\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_Data::GGS_Data (const U8Data & inData) :\n"
-  "mIsValid (true),\n"
-  "mData (inData) {\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_Data GGS_Data::init (UNUSED_LOCATION_ARGS) {\n"
-  "  return GGS_Data (U8Data ()) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_Data GGS_Data::init_21_contentsAtPath (const GGS_string & inFilePath,\n"
-  "                                           Compiler * inCompiler\n"
-  "                                           COMMA_LOCATION_ARGS) {\n"
-  "  GGS_Data result ;\n"
-  "  if (inFilePath.isValid ()) {\n"
-  "    U8Data binaryData ;\n"
-  "    const bool ok = FileManager::binaryDataWithContentOfFile (inFilePath.stringValue (), binaryData) ;\n"
-  "    if (ok) {\n"
-  "      result = GGS_Data (binaryData) ;\n"
-  "    }else{\n"
-  "      String s = \"cannot read binary file at path '\" ;\n"
-  "      s.appendString (inFilePath.stringValue ()) ;\n"
-  "      s.appendCString (\"'\") ;\n"
-  "      inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "ComparisonResult GGS_Data::objectCompare (const GGS_Data & inOperand) const {\n"
-  "  ComparisonResult result = ComparisonResult::invalid ;\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    const int32_t r = mData.compareWithData (inOperand.mData) ;\n"
-  "    if (r < 0) {\n"
-  "      result = ComparisonResult::firstOperandLowerThanSecond ;\n"
-  "    }else if (r > 0) {\n"
-  "      result = ComparisonResult::firstOperandGreaterThanSecond ;\n"
-  "    }else{\n"
-  "      result = ComparisonResult::operandEqual ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_Data::getter_description (UNUSED_LOCATION_ARGS) const {\n"
-  "  String s ;\n"
-  "  if (isValid ()) {\n"
-  "    s.appendSigned (mData.count ()) ;\n"
-  "    s.appendCString (\" element\") ;\n"
-  "    if (mData.count () > 1) {\n"
-  "      s.appendCString (\"s\") ;\n"
-  "    }\n"
-  "  }else{\n"
-  "    s.appendCString (\"<not built>\") ;\n"
-  "  }\n"
-  "  return GGS_string (s) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_u_33__32_ GGS_Data::getter_count (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_u_33__32_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_u_33__32_ (uint32_t (mData.count ())) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_Data::getter_cStringRepresentation (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (isValid ()) {\n"
-  "    String s ;\n"
-  "    s.appendUnsigned (mData (0 COMMA_HERE)) ;\n"
-  "    for (int32_t i=1 ; i<mData.count () ; i++) {\n"
-  "      s.appendCString (\", \") ;\n"
-  "      s.appendUnsigned (mData (i COMMA_HERE)) ;\n"
-  "      if ((i % 16) == 0) {\n"
-  "        s.appendCString (\"\\n\") ;\n"
-  "      }\n"
-  "    }\n"
-  "    result = GGS_string (s) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_Data::setter_appendU_38_ (GGS_U_38_ inByte,\n"
-  "                                   Compiler *\n"
-  "                                   COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "  if (isValid () && inByte.isValid ()) {\n"
-  "    mData.appendByte (inByte.u8 ()) ;\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_Data::setter_appendU_31__36_BE (GGS_U_31__36_ inArgument0,\n"
-  "                                         Compiler *\n"
-  "                                         COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "  if (inArgument0.isValid ()) {\n"
-  "    const uint16_t value = inArgument0.u16 () ;\n"
-  "    mData.appendByte (uint8_t ((value >> 8) & UINT8_MAX)) ;\n"
-  "    mData.appendByte (uint8_t (value & 255)) ;\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_Data::setter_appendU_31__36_LE (GGS_U_31__36_ inArgument0,\n"
-  "                                         Compiler *\n"
-  "                                         COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "  if (inArgument0.isValid ()) {\n"
-  "    const uint16_t value = inArgument0.u16 () ;\n"
-  "    mData.appendByte (uint8_t (value & 255)) ;\n"
-  "    mData.appendByte (uint8_t ((value >> 8) & UINT8_MAX)) ;\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_Data::setter_appendUIntBE (GGS_u_33__32_ inArgument0\n"
-  "                                    COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "  if (inArgument0.isValid ()) {\n"
-  "    const uint32_t value = inArgument0.u32 () ;\n"
-  "    mData.appendByte (uint8_t (value >> 24)) ;\n"
-  "    mData.appendByte (uint8_t ((value >> 16) & 255)) ;\n"
-  "    mData.appendByte (uint8_t ((value >> 8) & 255)) ;\n"
-  "    mData.appendByte (uint8_t (value & 255)) ;\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_Data::setter_appendUIntLE (GGS_u_33__32_ inArgument0\n"
-  "                                    COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "  if (inArgument0.isValid ()) {\n"
-  "    const uint32_t value = inArgument0.u32 () ;\n"
-  "    mData.appendByte (uint8_t (value & 255)) ;\n"
-  "    mData.appendByte (uint8_t ((value >> 8) & 255)) ;\n"
-  "    mData.appendByte (uint8_t ((value >> 16) & 255)) ;\n"
-  "    mData.appendByte (uint8_t (value >> 24)) ;\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_Data::setter_appendUTF_38_String (GGS_string inString\n"
-  "                                           COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "  if (inString.isValid ()) {\n"
-  "    const String s = inString.stringValue () ;\n"
-  "    for (int32_t i=0 ; i<s.length () ; i++) {\n"
-  "      const utf32 c = s.charAtIndex (i COMMA_HERE) ;\n"
-  "      char sequence [5] ;\n"
-  "      const int32_t n = UTF8StringFromUTF32Character (c, sequence) ;\n"
-  "      for (int32_t j=0 ; j<n ; j++) {\n"
-  "        mData.appendByte ((uint8_t) sequence [j]) ;\n"
-  "      }\n"
-  "    }\n"
-  "    mData.appendByte (0) ;\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_Data::setter_appendData (GGS_Data inData\n"
-  "                                  COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "  if (inData.isValid ()) {\n"
-  "    mData.appendData (inData.mData) ;\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_Data::method_writeToFileWhenDifferentContents (GGS_string inFilePath,\n"
-  "                                                        GGS_Bool & outFileWritten,\n"
-  "                                                        Compiler * inCompiler\n"
-  "                                                        COMMA_LOCATION_ARGS) const {\n"
-  "  outFileWritten.drop () ;\n"
-  "  if (inFilePath.isValid ()) {\n"
-  "    bool needToWrite = true ;\n"
-  "    const bool fileAlreadyExists = FileManager::fileExistsAtPath (inFilePath.stringValue ()) ;\n"
-  "    if (fileAlreadyExists) {\n"
-  "      inCompiler->logFileRead (inFilePath.stringValue ()) ;\n"
-  "      U8Data binaryData ;\n"
-  "      FileManager::binaryDataWithContentOfFile (inFilePath.stringValue (), binaryData) ;\n"
-  "      needToWrite = mData != binaryData ;\n"
-  "    }\n"
-  "    outFileWritten = GGS_Bool (needToWrite) ;\n"
-  "    if (needToWrite) {\n"
-  "      if (Compiler::performGeneration ()) {\n"
-  "        const bool verboseOptionOn = !gBuildOption_quiet.mValue ;\n"
-  "        bool ok = FileManager::makeDirectoryIfDoesNotExist (inFilePath.stringValue ().deletingLastPathComponent ()) ;\n"
-  "        if (!ok) {\n"
-  "          String message ;\n"
-  "          message.appendCString (\"cannot create '\") ;\n"
-  "          message.appendString (inFilePath.stringValue ()) ;\n"
-  "          message.appendCString (\"' directory\") ;\n"
-  "          inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
-  "          outFileWritten.drop () ;\n"
-  "        }else{\n"
-  "          ok = FileManager::writeBinaryDataToFile (mData, inFilePath.stringValue ()) ;\n"
-  "          if (ok && verboseOptionOn && fileAlreadyExists) {\n"
-  "            ggs_printFileOperationSuccess (String (\"Replaced '\") + inFilePath.stringValue () + \"'.\\n\") ;\n"
-  "          }else if (ok && verboseOptionOn && ! fileAlreadyExists) {\n"
-  "            ggs_printFileCreationSuccess (String (\"Created '\") + inFilePath.stringValue () + \"'.\\n\") ;\n"
-  "          }else if (! ok) {\n"
-  "            String message ;\n"
-  "            message.appendCString (\"cannot write '\") ;\n"
-  "            message.appendString (inFilePath.stringValue ()) ;\n"
-  "            message.appendCString (\"' file\") ;\n"
-  "            inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
-  "            outFileWritten.drop () ;\n"
-  "          }\n"
-  "        }\n"
-  "      }else{\n"
-  "        ggs_printWarning (inCompiler, SourceTextInString (), IssueWithFixIt (), String (\"Need to write '\") + inFilePath.stringValue () + \"'.\" COMMA_HERE) ;\n"
-  "      }\n"
-  "    }\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_Data::method_writeToFile (GGS_string inFilePath,\n"
-  "                                   Compiler * inCompiler\n"
-  "                                   COMMA_LOCATION_ARGS) const {\n"
-  "  if (inFilePath.isValid ()) {\n"
-  "    const String filePath = inFilePath.stringValue () ;\n"
-  "    if (filePath.length () == 0) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"'@data writeToFile' modifier invoked with empty file path argument\" COMMA_THERE) ;\n"
-  "    }else if (! Compiler::performGeneration ()) {\n"
-  "      ggs_printWarning (inCompiler, SourceTextInString (), IssueWithFixIt (), String (\"Need to write '\") + filePath + \"'.\" COMMA_HERE) ;\n"
-  "    }else{\n"
-  "      const bool fileAlreadyExists = FileManager::fileExistsAtPath (filePath) ;\n"
-  "      const bool verboseOptionOn = true ;\n"
-  "      FileManager::makeDirectoryIfDoesNotExist (filePath.deletingLastPathComponent()) ;\n"
-  "      BinaryFileWrite binaryFile (filePath) ;\n"
-  "      if (! binaryFile.isOpened ()) {\n"
-  "        String s ;\n"
-  "        s.appendCString (\"'@data writeToFile': cannot open '\") ;\n"
-  "        s.appendString (filePath) ;\n"
-  "        s.appendCString (\"' file in write mode\") ;\n"
-  "        inCompiler->onTheFlyRunTimeError (s.cString () COMMA_THERE) ;\n"
-  "      }else{\n"
-  "        binaryFile.appendData (mData) ;\n"
-  "        const bool ok = binaryFile.close () ;\n"
-  "        if (ok && verboseOptionOn && fileAlreadyExists) {\n"
-  "          ggs_printFileOperationSuccess (String (\"Replaced '\") + filePath + \"'.\\n\") ;\n"
-  "        }else if (ok && verboseOptionOn && ! fileAlreadyExists) {\n"
-  "          ggs_printFileCreationSuccess (String (\"Created '\") + filePath + \"'.\\n\") ;\n"
-  "        }else if (! ok) {\n"
-  "          String message ;\n"
-  "          message.appendCString (\"cannot write '\") ;\n"
-  "          message.appendString (filePath) ;\n"
-  "          message.appendCString (\"' file\") ;\n"
-  "          inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
-  "        }\n"
-  "      }\n"
-  "    }\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_Data::method_writeToExecutableFile (GGS_string inFilePath,\n"
-  "                                             Compiler * inCompiler\n"
-  "                                             COMMA_LOCATION_ARGS) const {\n"
-  "  if (inFilePath.isValid ()) {\n"
-  "    const String filePath = inFilePath.stringValue () ;\n"
-  "    if (filePath.length () == 0) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"'@data writeToFile' modifier invoked with empty file path argument\" COMMA_THERE) ;\n"
-  "    }else if (! Compiler::performGeneration ()) {\n"
-  "      ggs_printWarning (inCompiler, SourceTextInString (), IssueWithFixIt (), String (\"Need to write '\") + filePath + \"'.\" COMMA_HERE) ;\n"
-  "    }else{\n"
-  "      const bool fileAlreadyExists = FileManager::fileExistsAtPath (filePath) ;\n"
-  "      const bool verboseOptionOn = true ;\n"
-  "      FileManager::makeDirectoryIfDoesNotExist (filePath.deletingLastPathComponent()) ;\n"
-  "      BinaryFileWrite binaryFile (filePath) ;\n"
-  "      if (! binaryFile.isOpened ()) {\n"
-  "        String s ;\n"
-  "        s.appendCString (\"'@data writeToExecutableFile': cannot open '\") ;\n"
-  "        s.appendString (filePath) ;\n"
-  "        s.appendCString (\"' file in write mode\") ;\n"
-  "        inCompiler->onTheFlyRunTimeError (s.cString () COMMA_THERE) ;\n"
-  "      }else{\n"
-  "        binaryFile.appendData (mData) ;\n"
-  "        const bool ok = binaryFile.close () ;\n"
-  "        FileManager::makeFileExecutable (filePath) ;\n"
-  "        if (ok && verboseOptionOn && fileAlreadyExists) {\n"
-  "          ggs_printFileOperationSuccess (String (\"Replaced '\") + filePath + \"'.\\n\") ;\n"
-  "        }else if (ok && verboseOptionOn && ! fileAlreadyExists) {\n"
-  "          ggs_printFileOperationSuccess (String (\"Created '\") + filePath + \"'.\\n\") ;\n"
-  "        }else if (! ok) {\n"
-  "          String message ;\n"
-  "          message.appendCString (\"cannot write '\") ;\n"
-  "          message.appendString (filePath) ;\n"
-  "          message.appendCString (\"' file\") ;\n"
-  "          inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
-  "        }\n"
-  "      }\n"
-  "    }\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "//\n"
-  "//     Enumerator_data class\n"
-  "//\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "#ifdef PRAGMA_MARK_ALLOWED\n"
-  "  #pragma mark Enumerator_data\n"
-  "#endif\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "UpEnumerator_Data::UpEnumerator_Data (const GGS_Data & inOperand) :\n"
-  "mArray (inOperand.isValid () \? inOperand.mData : U8Data ()),\n"
-  "mIndex (0) {\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_U_38_ UpEnumerator_Data::current (LOCATION_ARGS) const {\n"
-  "  return GGS_U_38_ (mArray (mIndex COMMA_THERE)) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "DownEnumerator_Data::DownEnumerator_Data (const GGS_Data & inOperand) :\n"
-  "mArray (inOperand.isValid () \? inOperand.mData : U8Data ()),\n"
-  "mIndex (inOperand.isValid () \? (inOperand.mData.count () - 1) : -1) {\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_U_38_ DownEnumerator_Data::current (LOCATION_ARGS) const {\n"
-  "  return GGS_U_38_ (mArray (mIndex COMMA_THERE)) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-   ;
-
-const RegularFileWrapper gWrapperFile_130_libpmFileWrapper (
-  "GGS_data.cpp",
-  "cpp",
-  true, // Text file
- 14776, // Text length
-  gWrapperFileContent_130_libpmFileWrapper
-) ;
-
-//--- File 'galgas/GGS_f64.cpp'
-
-const char * gWrapperFileContent_126_libpmFileWrapper = 
-  "//--------------------------------------------------------------------------------------------------\n"
-  "//\n"
-  "//  Copyright (C) 2002, ..., 2016 Pierre Molinaro.\n"
-  "//\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "#include \"all-predefined-types.h\"\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "#include <math.h>\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "static const double PI_CONSTANT = 3.14159265358979323846264338327950288 ;\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_F_36__34_::GGS_F_36__34_ (void) :\n"
-  "mIsValid (false),\n"
-  "mF64 (0.0) {\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_F_36__34_::GGS_F_36__34_ (const double inValue) :\n"
-  "mIsValid (true),\n"
-  "mF64 (inValue) {\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_F_36__34_ GGS_F_36__34_::class_func_pi (UNUSED_LOCATION_ARGS) {\n"
-  "  return GGS_F_36__34_ (PI_CONSTANT) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_F_36__34_ GGS_F_36__34_::class_func_doubleWithBinaryImage (const GGS_U_36__34_ & inImage\n"
-  "                                                         COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "  GGS_F_36__34_ result ;\n"
-  "  if (inImage.isValid ()) {\n"
-  "    union {\n"
-  "      uint64_t unsignedIntegerValue ;\n"
-  "      double   doubleValue ;\n"
-  "    } ;\n"
-  "    unsignedIntegerValue = inImage.u64 () ;\n"
-  "    result = GGS_F_36__34_ (doubleValue) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_U_36__34_ GGS_F_36__34_::getter_binaryImage (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_U_36__34_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    union {\n"
-  "      uint64_t unsignedIntegerValue ;\n"
-  "      double theDoubleValue ;\n"
-  "    } ;\n"
-  "    theDoubleValue = mF64 ;\n"
-  "    result = GGS_U_36__34_ (unsignedIntegerValue) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_F_36__34_ GGS_F_36__34_::getter_cos (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_F_36__34_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_F_36__34_ (cos (mF64)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_F_36__34_ GGS_F_36__34_::getter_sqrt (Compiler * inCompiler\n"
-  "                                          COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_F_36__34_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    if (mF64 < 0.0) {\n"
-  "      String s = \"Cannot compute square root of a negative @f64\" ;\n"
-  "      inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      result = GGS_F_36__34_ (sqrt (mF64)) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_F_36__34_ GGS_F_36__34_::getter_log_32_ (Compiler * inCompiler\n"
-  "                                             COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_F_36__34_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    if (mF64 <= 0.0) {\n"
-  "      String s ;\n"
-  "      s.appendCString (\"Cannot compute log2 of a null or negative @f64\") ;\n"
-  "      inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      result = GGS_F_36__34_ (log2 (mF64)) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_F_36__34_ GGS_F_36__34_::getter_log_31__30_ (Compiler * inCompiler\n"
-  "                                                 COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_F_36__34_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    if (mF64 <= 0.0) {\n"
-  "      String s = \"Cannot compute log10 of a null or negative @f64\" ;\n"
-  "      inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      result = GGS_F_36__34_ (log10 (mF64)) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_F_36__34_ GGS_F_36__34_::getter_logn (Compiler * inCompiler\n"
-  "                                          COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_F_36__34_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    if (mF64 <= 0.0) {\n"
-  "      String s = \"Cannot compute logn of a null or negative @f64\" ;\n"
-  "      inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      result = GGS_F_36__34_ (::log (mF64)) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_F_36__34_ GGS_F_36__34_::getter_exp (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_F_36__34_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_F_36__34_ (::exp (mF64)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_F_36__34_ GGS_F_36__34_::getter_cosDegree (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_F_36__34_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_F_36__34_ (cos (mF64 * PI_CONSTANT / 180.0)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_F_36__34_ GGS_F_36__34_::getter_sin (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_F_36__34_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_F_36__34_ (sin (mF64)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_F_36__34_ GGS_F_36__34_::getter_sinDegree (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_F_36__34_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_F_36__34_ (sin (mF64 * PI_CONSTANT / 180.0)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_F_36__34_ GGS_F_36__34_::getter_tan (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_F_36__34_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_F_36__34_ (tan (mF64)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_F_36__34_ GGS_F_36__34_::getter_tanDegree (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_F_36__34_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_F_36__34_ (tan (mF64 * PI_CONSTANT / 180.0)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_F_36__34_ GGS_F_36__34_::getter_power (const GGS_F_36__34_ & inExponant,\n"
-  "                                           Compiler * /* inCompiler */\n"
-  "                                           COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_F_36__34_ result ;\n"
-  "  if (isValid () && inExponant.isValid ()) {\n"
-  "    result = GGS_F_36__34_ (pow (mF64, inExponant.mF64)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_u_33__32_ GGS_F_36__34_::getter_u_33__32_ (Compiler * inCompiler\n"
-  "                                               COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_u_33__32_ result ;\n"
-  "  if ((mF64 > double (UINT32_MAX)) || (mF64 < 0.0)) {\n"
-  "    String s = \"Cannot convert @f64 (\" ;\n"
-  "    s.appendDouble (mF64) ;\n"
-  "    s.appendCString (\") to @u32\") ;\n"
-  "    inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;\n"
-  "  }else{\n"
-  "    result = GGS_u_33__32_ ((uint32_t) (lround (mF64) & INT32_MAX)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_U_36__34_ GGS_F_36__34_::getter_u_36__34_ (Compiler * inCompiler\n"
-  "                                               COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_U_36__34_ result ;\n"
-  "  if ((mF64 > double (UINT64_MAX)) || (mF64 < 0.0)) {\n"
-  "    String s = \"Cannot convert @f64 (\" ;\n"
-  "    s.appendDouble (mF64) ;\n"
-  "    s.appendCString (\") to @u64\") ;\n"
-  "    inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;\n"
-  "  }else{\n"
-  "    result = GGS_U_36__34_ ((uint64_t) lround (mF64)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_33__32_ GGS_F_36__34_::getter_s_33__32_ (Compiler * inCompiler\n"
-  "                                               COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_S_33__32_ result ;\n"
-  "  if ((mF64 > double (INT32_MAX)) || (mF64 < double (INT32_MIN))) {\n"
-  "    String s = \"Cannot convert @f64 (\" ;\n"
-  "    s.appendDouble (mF64) ;\n"
-  "    s.appendCString (\") to @sint\") ;\n"
-  "    inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;\n"
-  "  }else{\n"
-  "    result = GGS_S_33__32_ (int32_t (lround (mF64) & INT32_MAX)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_36__34_ GGS_F_36__34_::getter_s_36__34_ (Compiler * inCompiler\n"
-  "                                               COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_S_36__34_ result ;\n"
-  "  if ((mF64 > double (INT64_MAX)) || (mF64 < double (INT64_MIN))) {\n"
-  "    String s = \"Cannot convert @f64 (\" ;\n"
-  "    s.appendDouble (mF64) ;\n"
-  "    s.appendCString (\") to @sint64\") ;\n"
-  "    inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;\n"
-  "  }else{\n"
-  "    result = GGS_S_36__34_ (lround (mF64)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "ComparisonResult GGS_F_36__34_::objectCompare (const GGS_F_36__34_ & inOperand) const {\n"
-  "  ComparisonResult result = ComparisonResult::invalid ;\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    if (mF64 < inOperand.mF64) {\n"
-  "      result = ComparisonResult::firstOperandLowerThanSecond ;\n"
-  "    }else if (mF64 > inOperand.mF64) {\n"
-  "      result = ComparisonResult::firstOperandGreaterThanSecond ;\n"
-  "    }else{\n"
-  "      result = ComparisonResult::operandEqual ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_F_36__34_::getter_string (UNUSED_LOCATION_ARGS) const {\n"
-  "  String s ;\n"
-  "  s.appendDouble (mF64) ;\n"
-  "  return GGS_string (s) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_F_36__34_::getter_description (UNUSED_LOCATION_ARGS) const {\n"
-  "  String s ;\n"
-  "  if (isValid ()) {\n"
-  "    s.appendDouble (mF64) ;\n"
-  "  }else{\n"
-  "    s.appendCString (\"<not built>\") ;\n"
-  "  }\n"
-  "  return GGS_string (s) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_F_36__34_ GGS_F_36__34_::add_operation (const GGS_F_36__34_ & inOperand2,\n"
-  "                                            Compiler * /* inCompiler */\n"
-  "                                            COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_F_36__34_ result ;\n"
-  "  if (isValid () && inOperand2.isValid ()) {\n"
-  "    result = GGS_F_36__34_ (mF64 + inOperand2.mF64) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_F_36__34_ GGS_F_36__34_::subtract_operation (const GGS_F_36__34_ & inOperand2,\n"
-  "                                                 Compiler * /* inCompiler */\n"
-  "                                                 COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_F_36__34_ result ;\n"
-  "  if (isValid () && inOperand2.isValid ()) {\n"
-  "    result = GGS_F_36__34_ (mF64 - inOperand2.mF64) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_F_36__34_::plusAssignOperation (const GGS_F_36__34_ inOperand,\n"
-  "                                         Compiler *\n"
-  "                                         COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    mF64 += inOperand.mF64 ;\n"
-  "  }else{\n"
-  "    mIsValid = false ;\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_F_36__34_::minusAssignOperation (const GGS_F_36__34_ inOperand,\n"
-  "                                          Compiler *\n"
-  "                                          COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    mF64 -= inOperand.mF64 ;\n"
-  "  }else{\n"
-  "    mIsValid = false ;\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_F_36__34_::mulAssignOperation (const GGS_F_36__34_ inOperand,\n"
-  "                                        Compiler * /* inCompiler */\n"
-  "                                        COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    mF64 *= inOperand.mF64 ;\n"
-  "  }else{\n"
-  "    mIsValid = false ;\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_F_36__34_::divAssignOperation (const GGS_F_36__34_ inOperand,\n"
-  "                                        Compiler * inCompiler\n"
-  "                                        COMMA_LOCATION_ARGS) {\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    if (inOperand.mF64 == 0) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"@f64 /= divide by zero\" COMMA_THERE) ;\n"
-  "      mIsValid = false ;\n"
-  "    }else{\n"
-  "      mF64 /= inOperand.mF64 ;\n"
-  "    }\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_F_36__34_ GGS_F_36__34_::multiply_operation (const GGS_F_36__34_ & inOperand2,\n"
-  "                                                 Compiler * /* inCompiler */\n"
-  "                                                 COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_F_36__34_ result ;\n"
-  "  if (isValid () && inOperand2.isValid ()) {\n"
-  "    result = GGS_F_36__34_ (mF64 * inOperand2.mF64) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_F_36__34_ GGS_F_36__34_::divide_operation (const GGS_F_36__34_ & inOperand2,\n"
-  "                                               Compiler * inCompiler\n"
-  "                                               COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_F_36__34_ result ;\n"
-  "  if (isValid () && inOperand2.isValid ()) {\n"
-  "    if (inOperand2.mF64 == 0.0) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"divide by zero\" COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      result = GGS_F_36__34_ (mF64 / inOperand2.mF64) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_F_36__34_ GGS_F_36__34_::wrapping_divide_operation (const GGS_F_36__34_ & inOperand) const {\n"
-  "  GGS_F_36__34_ result ;\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    result = GGS_F_36__34_ ((inOperand.mF64 == 0.0) \? 0.0 : (mF64 / inOperand.mF64)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_F_36__34_ GGS_F_36__34_::operator_unary_minus (Compiler * /* inCompiler */\n"
-  "                                                   COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_F_36__34_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_F_36__34_ (- mF64) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_F_36__34_ GGS_F_36__34_::modulo_operation (const GGS_F_36__34_ & inOperand,\n"
-  "                                               Compiler * /* inCompiler */\n"
-  "                                               COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_F_36__34_ result ;\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    const uint64_t times = uint64_t (mF64 / inOperand.mF64) ;\n"
-  "    result = GGS_F_36__34_ (mF64 - double (times) * inOperand.mF64) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-   ;
-
-const RegularFileWrapper gWrapperFile_126_libpmFileWrapper (
-  "GGS_f64.cpp",
-  "cpp",
-  true, // Text file
- 15567, // Text length
-  gWrapperFileContent_126_libpmFileWrapper
-) ;
-
-//--- File 'galgas/GGS_s32.cpp'
-
-const char * gWrapperFileContent_155_libpmFileWrapper = 
-  "//--------------------------------------------------------------------------------------------------\n"
-  "//\n"
-  "//  Copyright (C) 2004, ..., 2019 Pierre Molinaro.\n"
-  "//\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "#include \"all-predefined-types.h\"\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_33__32_::GGS_S_33__32_ (void) :\n"
-  "mIsValid (false),\n"
-  "mS32 (0) {\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_33__32_::GGS_S_33__32_ (const int32_t inValue) :\n"
-  "mIsValid (true),\n"
-  "mS32 (inValue) {\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "ComparisonResult GGS_S_33__32_::objectCompare (const GGS_S_33__32_ & inOperand) const {\n"
-  "  ComparisonResult result = ComparisonResult::invalid ;\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    if (mS32 < inOperand.mS32) {\n"
-  "      result = ComparisonResult::firstOperandLowerThanSecond ;\n"
-  "    }else if (mS32 > inOperand.mS32) {\n"
-  "      result = ComparisonResult::firstOperandGreaterThanSecond ;\n"
-  "    }else{\n"
-  "      result = ComparisonResult::operandEqual ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_33__32_ GGS_S_33__32_::class_func_max (UNUSED_LOCATION_ARGS) {\n"
-  "  return GGS_S_33__32_ (INT32_MAX) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_33__32_ GGS_S_33__32_::class_func_min (UNUSED_LOCATION_ARGS) {\n"
-  "  return GGS_S_33__32_ (INT32_MIN) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_u_33__32_ GGS_S_33__32_::getter_u_33__32_ (Compiler * inCompiler\n"
-  "                                               COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_u_33__32_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    if (mS32 < 0) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"cannot convert a negative @s32 into unsigned value\" COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      result = GGS_u_33__32_ (uint32_t (mS32)) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_U_36__34_ GGS_S_33__32_::getter_u_36__34_ (Compiler * inCompiler\n"
-  "                                               COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_U_36__34_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    if (mS32 < 0) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"cannot convert a negative @s32 into unsigned value\" COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      result = GGS_U_36__34_ ((uint64_t) mS32) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_36__34_ GGS_S_33__32_::getter_s_36__34_ (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_S_36__34_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_S_36__34_ (mS32) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_F_36__34_ GGS_S_33__32_::getter_f_36__34_ (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_F_36__34_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_F_36__34_ (double (mS32)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BigInt GGS_S_33__32_::getter_bigint (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_BigInt result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_BigInt (BigSigned (mS32)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_S_33__32_::getter_string (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (isValid ()) {\n"
-  "    String s ; s.appendSigned (mS32) ;\n"
-  "    result = GGS_string (s) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_S_33__32_::getter_description (UNUSED_LOCATION_ARGS) const {\n"
-  "  String s ;\n"
-  "  if (isValid ()) {\n"
-  "    s.appendSigned (mS32) ;\n"
-  "  }else{\n"
-  "    s.appendCString (\"<not built>\") ;\n"
-  "  }\n"
-  "  return GGS_string (s) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_S_33__32_::getter_hexString (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (isValid ()) {\n"
-  "    const uint32_t v = (uint32_t) mS32 ;\n"
-  "    String s = \"0x\" ;\n"
-  "    s.appendUnsignedHex8 (v) ;\n"
-  "    result = GGS_string (s) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_S_33__32_::getter_hexStringSeparatedBy (const GGS_Char & inSeparator,\n"
-  "                                                       const GGS_u_33__32_ & inGroup,\n"
-  "                                                       Compiler * inCompiler\n"
-  "                                                       COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (isValid () && inSeparator.isValid () && inGroup.isValid ()) {\n"
-  "    const int group = (int) inGroup.u32 () ;\n"
-  "    if (group <= 0) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"last argument should be > 0\" COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      String s ;\n"
-  "      s.appendUnsignedHex ((uint32_t) mS32) ;\n"
-  "      const utf32 separator = inSeparator.charValue() ;\n"
-  "      for (int i = (int) (s.length () - group) ; i > 0 ; i -= group) {\n"
-  "        s.insertCharacterAtIndex (separator, i COMMA_HERE) ;\n"
-  "      }\n"
-  "      result = GGS_string (String (\"0x\") + s) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_S_33__32_::getter_xString (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (isValid ()) {\n"
-  "    const uint32_t v = (uint32_t) mS32 ;\n"
-  "    String s ; s.appendUnsignedHex8 (v) ;\n"
-  "    result = GGS_string (s) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_S_33__32_::plusAssignOperation (const GGS_S_33__32_ inOperand,\n"
-  "                                         Compiler * inCompiler\n"
-  "                                         COMMA_LOCATION_ARGS) {\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    const int32_t r = mS32 + inOperand.mS32 ;\n"
-  "    const bool signA = mS32 >= 0 ;\n"
-  "    const bool signB = inOperand.mS32 >= 0 ;\n"
-  "    const bool signR = r >= 0 ;\n"
-  "    const bool ovf = (signA == signB) && (signA != signR) ;\n"
-  "    if (ovf) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"@s32 += operation overflow\" COMMA_THERE) ;\n"
-  "      mIsValid = false ;\n"
-  "    }else{\n"
-  "      mS32 = r ;\n"
-  "    }\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_S_33__32_::minusAssignOperation (const GGS_S_33__32_ inOperand,\n"
-  "                                          Compiler * inCompiler\n"
-  "                                          COMMA_LOCATION_ARGS) {\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    const int32_t r = mS32 - inOperand.mS32 ;\n"
-  "    const bool ovf = (mS32 >= inOperand.mS32) != (r >= 0) ;\n"
-  "    if (ovf) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"@s32 -= operation overflow\" COMMA_THERE) ;\n"
-  "      mIsValid = false ;\n"
-  "    }else{\n"
-  "      mS32 = r ;\n"
-  "    }\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_S_33__32_::mulAssignOperation (const GGS_S_33__32_ inOperand,\n"
-  "                                        Compiler * inCompiler\n"
-  "                                        COMMA_LOCATION_ARGS) {\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    const int32_t r = mS32 * inOperand.mS32 ;\n"
-  "    bool ovf = false ;\n"
-  "    if (inOperand.mS32 == -1) {\n"
-  "      ovf = mS32 == INT32_MIN ;\n"
-  "    }else if (inOperand.mS32 != 0) {\n"
-  "      ovf = (r / inOperand.mS32) != mS32 ;\n"
-  "    }\n"
-  "    if (ovf) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"@s32 *= operation overflow\" COMMA_THERE) ;\n"
-  "      mIsValid = false ;\n"
-  "    }else{\n"
-  "      mS32 = r ;\n"
-  "    }\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_S_33__32_::divAssignOperation (const GGS_S_33__32_ inOperand,\n"
-  "                                        Compiler * inCompiler\n"
-  "                                        COMMA_LOCATION_ARGS) {\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    if (inOperand.mS32 == 0) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"@s32 /= divide by zero\" COMMA_THERE) ;\n"
-  "      mIsValid = false ;\n"
-  "    }else{\n"
-  "      mS32 /= inOperand.mS32 ;\n"
-  "    }\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_33__32_ GGS_S_33__32_::wrapping_add_operation (const GGS_S_33__32_ & inOperand) const {\n"
-  "  GGS_S_33__32_ result ;\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    result = GGS_S_33__32_ (mS32 + inOperand.mS32) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_33__32_ GGS_S_33__32_::add_operation (const GGS_S_33__32_ & inOperand,\n"
-  "                                            Compiler * inCompiler\n"
-  "                                            COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_S_33__32_ result ;\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    const int32_t r = mS32 + inOperand.mS32 ;\n"
-  "    const bool signA = mS32 >= 0 ;\n"
-  "    const bool signB = inOperand.mS32 >= 0 ;\n"
-  "    const bool signR = r >= 0 ;\n"
-  "    const bool ovf = (signA == signB) && (signA != signR) ;\n"
-  "    if (ovf) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"@s32 + operation overflow\" COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      result = GGS_S_33__32_ (r) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_Bool GGS_S_33__32_::getter_canAdd (const GGS_S_33__32_ & inOperand\n"
-  "                                       COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_Bool result ;\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    const int32_t r = mS32 + inOperand.mS32 ;\n"
-  "    const bool signA = mS32 >= 0 ;\n"
-  "    const bool signB = inOperand.mS32 >= 0 ;\n"
-  "    const bool signR = r >= 0 ;\n"
-  "    const bool ovf = (signA == signB) && (signA != signR) ;\n"
-  "    result = GGS_Bool (!ovf) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_33__32_ GGS_S_33__32_::subtract_operation (const GGS_S_33__32_ & inOperand,\n"
-  "                                                 Compiler * inCompiler\n"
-  "                                                 COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_S_33__32_ result ;\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    const int32_t r = mS32 - inOperand.mS32 ;\n"
-  "    const bool ovf = (mS32 >= inOperand.mS32) != (r >= 0) ;\n"
-  "    if (ovf) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"@s32 - operation overflow\" COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      result = GGS_S_33__32_ (r) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_Bool GGS_S_33__32_::getter_canSubstract (const GGS_S_33__32_ & inOperand\n"
-  "                                             COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_Bool result ;\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    const int32_t r = mS32 - inOperand.mS32 ;\n"
-  "    const bool ovf = (mS32 >= inOperand.mS32) != (r >= 0) ;\n"
-  "    result = GGS_Bool (!ovf) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_33__32_ GGS_S_33__32_::wrapping_subtract_operation (const GGS_S_33__32_ & inOperand2) const {\n"
-  "  GGS_S_33__32_ result ;\n"
-  "  if (isValid () && inOperand2.isValid ()) {\n"
-  "    result = GGS_S_33__32_ (mS32 - inOperand2.mS32) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_33__32_ GGS_S_33__32_::wrapping_multiply_operation (const GGS_S_33__32_ & inOperand2) const {\n"
-  "  GGS_S_33__32_ result ;\n"
-  "  if (isValid () && inOperand2.isValid ()) {\n"
-  "    result = GGS_S_33__32_ (mS32 * inOperand2.mS32) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_33__32_ GGS_S_33__32_::multiply_operation (const GGS_S_33__32_ & inOperand,\n"
-  "                                                 Compiler * inCompiler\n"
-  "                                                 COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_S_33__32_ result ;\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    const int32_t r = mS32 * inOperand.mS32 ;\n"
-  "    bool ovf = false ;\n"
-  "    if (inOperand.mS32 == -1) {\n"
-  "      ovf = mS32 == INT32_MIN ;\n"
-  "    }else if (inOperand.mS32 != 0) {\n"
-  "      ovf = (r / inOperand.mS32) != mS32 ;\n"
-  "    }\n"
-  "    if (ovf) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"@s32 * operation overflow\" COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      result = GGS_S_33__32_ (r) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_Bool GGS_S_33__32_::getter_canMultiply (const GGS_S_33__32_ & inOperand\n"
-  "                                            COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_Bool result ;\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    const int32_t r = mS32 * inOperand.mS32 ;\n"
-  "    bool ovf = false ;\n"
-  "    if (inOperand.mS32 == -1) {\n"
-  "      ovf = mS32 == INT32_MIN ;\n"
-  "    }else if (inOperand.mS32 != 0) {\n"
-  "      ovf = (r / inOperand.mS32) != mS32 ;\n"
-  "    }\n"
-  "    result = GGS_Bool (!ovf) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_33__32_ GGS_S_33__32_::divide_operation (const GGS_S_33__32_ & inOperand,\n"
-  "                                               Compiler * inCompiler\n"
-  "                                               COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_S_33__32_ result ;\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    if (mS32 == 0) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"@s32 divide by zero\" COMMA_THERE) ;\n"
-  "    }else if ((mS32 == INT32_MIN) && (inOperand.mS32 == -1)) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"@s32 / operation overflow\" COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      result = GGS_S_33__32_ (mS32 / inOperand.mS32) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_Bool GGS_S_33__32_::getter_canDivide (const GGS_S_33__32_ & inOperand\n"
-  "                                          COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_Bool result ;\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    const bool ok = (mS32 != 0) && !((mS32 == INT32_MIN) && (inOperand.mS32 == -1)) ;\n"
-  "    result = GGS_Bool (ok) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_33__32_ GGS_S_33__32_::wrapping_divide_operation (const GGS_S_33__32_ & inOperand) const {\n"
-  "  GGS_S_33__32_ result ;\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    result = GGS_S_33__32_ ((inOperand.mS32 == 0) \? 0 : (mS32 / inOperand.mS32)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_33__32_ GGS_S_33__32_::modulo_operation (const GGS_S_33__32_ & inOperand2,\n"
-  "                                               Compiler * inCompiler\n"
-  "                                               COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_S_33__32_ result ;\n"
-  "  if (isValid () && inOperand2.isValid ()) {\n"
-  "    if (mS32 == 0) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"@s32 divide by zero in modulo operation\" COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      result = GGS_S_33__32_ (mS32 % inOperand2.mS32) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_33__32_ GGS_S_33__32_::operator_unary_minus (Compiler * inCompiler\n"
-  "                                                   COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_S_33__32_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    if (mS32 == INT32_MIN) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"@s32 unary '-' operation underflow\" COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      result = GGS_S_33__32_ (- mS32) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_33__32_ GGS_S_33__32_::operator_unary_minus_no_ovf (void) const {\n"
-  "  GGS_S_33__32_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_S_33__32_ (- mS32) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_33__32_ GGS_S_33__32_::left_shift_operation (const GGS_u_33__32_ inShiftOperand,\n"
-  "                                                   Compiler * /* inCompiler*/\n"
-  "                                                   COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_S_33__32_ result ;\n"
-  "  if (isValid () && inShiftOperand.isValid ()) {\n"
-  "    result = GGS_S_33__32_ (mS32 << (inShiftOperand.u32 () & 31)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_33__32_ GGS_S_33__32_::left_shift_operation (const GGS_BigInt inShiftOperand,\n"
-  "                                                   Compiler * inCompiler\n"
-  "                                                   COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_S_33__32_ result ;\n"
-  "  if (isValid () && inShiftOperand.isValid ()) {\n"
-  "    if (inShiftOperand.bigintValue().isStrictlyNegative ()) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"@s32 left shift by a negative amount\" COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      result = GGS_S_33__32_ (mS32 << (inShiftOperand.bigintValue ().u32 () & 31)) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_33__32_ GGS_S_33__32_::right_shift_operation (const GGS_u_33__32_ inShiftOperand,\n"
-  "                                                    Compiler * /* inCompiler*/\n"
-  "                                                    COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_S_33__32_ result ;\n"
-  "  if (isValid () && inShiftOperand.isValid ()) {\n"
-  "    result = GGS_S_33__32_ (mS32 >> (inShiftOperand.u32 () & 31)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_33__32_ GGS_S_33__32_::right_shift_operation (const GGS_BigInt inShiftOperand,\n"
-  "                                                    Compiler * inCompiler\n"
-  "                                                    COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_S_33__32_ result ;\n"
-  "  if (isValid () && inShiftOperand.isValid ()) {\n"
-  "    if (inShiftOperand.bigintValue().isStrictlyNegative ()) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"@s32 right shift by a negative amount\" COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      result = GGS_S_33__32_ (mS32 >> (inShiftOperand.bigintValue ().u32 () & 31)) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_33__32_ GGS_S_33__32_::operator_and (const GGS_S_33__32_ & inOperand2\n"
-  "                                           COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_S_33__32_ result ;\n"
-  "  if (isValid () && inOperand2.isValid ()) {\n"
-  "    result = GGS_S_33__32_ (mS32 & inOperand2.mS32) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_33__32_ GGS_S_33__32_::operator_or (const GGS_S_33__32_ & inOperand2\n"
-  "                                          COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_S_33__32_ result ;\n"
-  "  if (isValid () && inOperand2.isValid ()) {\n"
-  "    result = GGS_S_33__32_ (mS32 | inOperand2.mS32) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_33__32_ GGS_S_33__32_::operator_xor (const GGS_S_33__32_ & inOperand2\n"
-  "                                           COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_S_33__32_ result ;\n"
-  "  if (isValid () && inOperand2.isValid ()) {\n"
-  "    result = GGS_S_33__32_ (mS32 ^ inOperand2.mS32) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_33__32_ GGS_S_33__32_::operator_tilde (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_S_33__32_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_S_33__32_ (~ mS32) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-   ;
-
-const RegularFileWrapper gWrapperFile_155_libpmFileWrapper (
-  "GGS_s32.cpp",
-  "cpp",
-  true, // Text file
- 20517, // Text length
-  gWrapperFileContent_155_libpmFileWrapper
-) ;
-
-//--- File 'galgas/GGS_s64.cpp'
-
-const char * gWrapperFileContent_120_libpmFileWrapper = 
-  "//--------------------------------------------------------------------------------------------------\n"
-  "//\n"
-  "//  Copyright (C) 2006, ..., 2019 Pierre Molinaro.\n"
-  "//\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "#include \"all-predefined-types.h\"\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "//\n"
-  "//               GGS_sint64                                                                   \n"
-  "//\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_36__34_::GGS_S_36__34_ (void) :\n"
-  "mIsValid (false),\n"
-  "mS64 (0) {\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_36__34_::GGS_S_36__34_ (const int64_t inValue) :\n"
-  "mIsValid (true),\n"
-  "mS64 (inValue) {\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "ComparisonResult GGS_S_36__34_::objectCompare (const GGS_S_36__34_ & inOperand) const {\n"
-  "  ComparisonResult result = ComparisonResult::invalid ;\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    if (mS64 < inOperand.mS64) {\n"
-  "      result = ComparisonResult::firstOperandLowerThanSecond ;\n"
-  "    }else if (mS64 > inOperand.mS64) {\n"
-  "      result = ComparisonResult::firstOperandGreaterThanSecond ;\n"
-  "    }else{\n"
-  "      result = ComparisonResult::operandEqual ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_36__34_ GGS_S_36__34_::class_func_max (UNUSED_LOCATION_ARGS) {\n"
-  "  return GGS_S_36__34_ (INT64_MAX) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_36__34_ GGS_S_36__34_::class_func_min (UNUSED_LOCATION_ARGS) {\n"
-  "  return GGS_S_36__34_ (INT64_MIN) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_U_36__34_ GGS_S_36__34_::getter_u_36__34_ (Compiler * inCompiler\n"
-  "                                               COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_U_36__34_ result ;\n"
-  "  if (mS64 < 0) {\n"
-  "    inCompiler->onTheFlyRunTimeError (\"cannot convert a negative @s64 into an @u64\" COMMA_THERE) ;\n"
-  "  }else{\n"
-  "    result = GGS_U_36__34_ ((uint64_t) mS64) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_u_33__32_ GGS_S_36__34_::getter_u_33__32_ (Compiler * inCompiler\n"
-  "                                               COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_u_33__32_ result ;\n"
-  "  if (mS64 < 0) {\n"
-  "    inCompiler->onTheFlyRunTimeError (\"cannot convert a negative @s64 into an uint\" COMMA_THERE) ;\n"
-  "  }else if (mS64 > ((int64_t) UINT32_MAX)) {\n"
-  "    inCompiler->onTheFlyRunTimeError (\"@s64 conversion to unsigned value overflow\" COMMA_THERE) ;\n"
-  "  }else{\n"
-  "    result = GGS_u_33__32_ ((uint32_t) (mS64 & UINT32_MAX)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_33__32_ GGS_S_36__34_::getter_s_33__32_ (Compiler * inCompiler\n"
-  "                                               COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_S_33__32_ result ;\n"
-  "  if (mS64 < INT32_MIN) {\n"
-  "    inCompiler->onTheFlyRunTimeError (\"conversion from 64-bit signed value to 32-bit signed value overflow\" COMMA_THERE) ;\n"
-  "  }else if (mS64 > INT32_MAX) {\n"
-  "    inCompiler->onTheFlyRunTimeError (\"conversion from 64-bit signed value to 32-bit signed value overflow\" COMMA_THERE) ;\n"
-  "  }else{\n"
-  "    result = GGS_S_33__32_ ((int32_t) (mS64 & UINT32_MAX)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BigInt GGS_S_36__34_::getter_bigint (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_BigInt result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_BigInt (BigSigned (mS64)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_F_36__34_ GGS_S_36__34_::getter_f_36__34_ (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_F_36__34_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_F_36__34_ ((double) mS64) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_S_36__34_::getter_string (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (isValid ()) {\n"
-  "    String s ;\n"
-  "    s.appendSigned (mS64) ;\n"
-  "    result = GGS_string (s) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_S_36__34_::getter_description (UNUSED_LOCATION_ARGS) const {\n"
-  "  String s ;\n"
-  "  if (isValid ()) {\n"
-  "    s.appendSigned (mS64) ;\n"
-  "  }else{\n"
-  "    s.appendCString (\"<not built>\") ;\n"
-  "  }\n"
-  "  return GGS_string (s) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_S_36__34_::getter_hexString (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (isValid ()) {\n"
-  "    const uint64_t v = (uint64_t) mS64 ;\n"
-  "    String s ;\n"
-  "    s.appendCString (\"0x\") ;\n"
-  "    s.appendUnsignedHex16 (v) ;\n"
-  "    result = GGS_string (s) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_S_36__34_::getter_hexStringSeparatedBy (const GGS_Char & inSeparator,\n"
-  "                                                       const GGS_u_33__32_ & inGroup,\n"
-  "                                                       Compiler * inCompiler\n"
-  "                                                       COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (isValid () && inSeparator.isValid () && inGroup.isValid ()) {\n"
-  "    const int group = (int) inGroup.u32 () ;\n"
-  "    if (group <= 0) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"last argument should be > 0\" COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      String s ;\n"
-  "      s.appendUnsignedHex ((uint64_t) mS64) ;\n"
-  "      const utf32 separator = inSeparator.charValue() ;\n"
-  "      for (int i = (int) (s.length () - group) ; i > 0 ; i -= group) {\n"
-  "        s.insertCharacterAtIndex (separator, i COMMA_HERE) ;\n"
-  "      }\n"
-  "      result = GGS_string (String (\"0x\") + s) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_S_36__34_::getter_xString (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (isValid ()) {\n"
-  "    const uint64_t v = (uint64_t) mS64 ;\n"
-  "    String s ; s.appendUnsignedHex16 (v) ;\n"
-  "    result = GGS_string (s) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_S_36__34_::plusAssignOperation (const GGS_S_36__34_ inOperand,\n"
-  "                                         Compiler * inCompiler\n"
-  "                                         COMMA_LOCATION_ARGS) {\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    const int64_t r = mS64 + inOperand.mS64 ;\n"
-  "    const bool signA = mS64 >= 0 ;\n"
-  "    const bool signB = inOperand.mS64 >= 0 ;\n"
-  "    const bool signR = r >= 0 ;\n"
-  "    const bool ovf = (signA == signB) && (signA != signR) ;\n"
-  "    if (ovf) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"@sint64 += operation overflow\" COMMA_THERE) ;\n"
-  "      mIsValid = false ;\n"
-  "    }else{\n"
-  "      mS64 = r ;\n"
-  "    }\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_S_36__34_::minusAssignOperation (const GGS_S_36__34_ inOperand,\n"
-  "                                          Compiler * inCompiler\n"
-  "                                          COMMA_LOCATION_ARGS) {\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    const int64_t r = mS64 - inOperand.mS64 ;\n"
-  "    const bool ovf = (mS64 >= inOperand.mS64) != (r >= 0) ;\n"
-  "    if (ovf) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"@sint64 -= operation overflow\" COMMA_THERE) ;\n"
-  "      mIsValid = false ;\n"
-  "    }else{\n"
-  "      mS64 = r ;\n"
-  "    }\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_S_36__34_::mulAssignOperation (const GGS_S_36__34_ inOperand,\n"
-  "                                        Compiler * inCompiler\n"
-  "                                        COMMA_LOCATION_ARGS) {\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    const int64_t r = mS64 * inOperand.mS64 ;\n"
-  "    bool ovf = false ;\n"
-  "    if (inOperand.mS64 == -1) {\n"
-  "      ovf = mS64 == INT64_MIN ;\n"
-  "    }else if (inOperand.mS64 != 0) {\n"
-  "      ovf = (r / inOperand.mS64) != mS64 ;\n"
-  "    }\n"
-  "    if (ovf) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"@sint64 *= operation overflow\" COMMA_THERE) ;\n"
-  "      mIsValid = false ;\n"
-  "    }else{\n"
-  "      mS64 = r ;\n"
-  "    }\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_S_36__34_::divAssignOperation (const GGS_S_36__34_ inOperand,\n"
-  "                                        Compiler * inCompiler\n"
-  "                                        COMMA_LOCATION_ARGS) {\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    if (inOperand.mS64 == 0) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"@sint64 /= divide by zero\" COMMA_THERE) ;\n"
-  "      mIsValid = false ;\n"
-  "    }else{\n"
-  "      mS64 /= inOperand.mS64 ;\n"
-  "    }\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_36__34_ GGS_S_36__34_::wrapping_add_operation (const GGS_S_36__34_ & inOperand) const {\n"
-  "  GGS_S_36__34_ result ;\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    result = GGS_S_36__34_ (mS64 + inOperand.mS64) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_36__34_ GGS_S_36__34_::add_operation (const GGS_S_36__34_ & inOperand,\n"
-  "                                            Compiler * inCompiler\n"
-  "                                            COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_S_36__34_ result ;\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    const int64_t r = mS64 + inOperand.mS64 ;\n"
-  "    const bool signA = mS64 >= 0 ;\n"
-  "    const bool signB = inOperand.mS64 >= 0 ;\n"
-  "    const bool signR = r >= 0 ;\n"
-  "    const bool ovf = (signA == signB) && (signA != signR) ;\n"
-  "    if (ovf) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"@sint64 + operation overflow\" COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      result = GGS_S_36__34_ (r) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_Bool GGS_S_36__34_::getter_canAdd (const GGS_S_36__34_ & inOperand\n"
-  "                                       COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_Bool result ;\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    const int64_t r = mS64 + inOperand.mS64 ;\n"
-  "    const bool signA = mS64 >= 0 ;\n"
-  "    const bool signB = inOperand.mS64 >= 0 ;\n"
-  "    const bool signR = r >= 0 ;\n"
-  "    const bool ovf = (signA == signB) && (signA != signR) ;\n"
-  "    result = GGS_Bool (!ovf) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "// http://stackoverflow.com/questions/199333/how-to-detect-integer-overflow-in-c-c\n"
-  "// For signed integers you can check the signs of the arguments and of the result. integers of different signs\n"
-  "// can't overflow, and integers of same sign overflow only is the result is of different sign\n"
-  "\n"
-  "GGS_S_36__34_ GGS_S_36__34_::subtract_operation (const GGS_S_36__34_ & inOperand,\n"
-  "                                                 Compiler * inCompiler\n"
-  "                                                 COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_S_36__34_ result ;\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    const int64_t r = mS64 - inOperand.mS64 ;\n"
-  "    const bool ovf = (mS64 >= inOperand.mS64) != (r >= 0) ;\n"
-  "    if (ovf) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"@sint64 - operation overflow\" COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      result = GGS_S_36__34_ (r) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_Bool GGS_S_36__34_::getter_canSubstract (const GGS_S_36__34_ & inOperand\n"
-  "                                             COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_Bool result ;\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    const int64_t r = mS64 - inOperand.mS64 ;\n"
-  "    const bool ovf = (mS64 >= inOperand.mS64) != (r >= 0) ;\n"
-  "    result = GGS_Bool (!ovf) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_36__34_ GGS_S_36__34_::wrapping_subtract_operation (const GGS_S_36__34_ & inOperand2) const {\n"
-  "  GGS_S_36__34_ result ;\n"
-  "  if (isValid () && inOperand2.isValid ()) {\n"
-  "    const int64_t r = mS64 - inOperand2.mS64 ;\n"
-  "    result = GGS_S_36__34_ (r) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_36__34_ GGS_S_36__34_::wrapping_multiply_operation (const GGS_S_36__34_ & inOperand2) const {\n"
-  "  GGS_S_36__34_ result ;\n"
-  "  if (isValid () && inOperand2.isValid ()) {\n"
-  "    result = GGS_S_36__34_ (mS64 * inOperand2.mS64) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_36__34_ GGS_S_36__34_::multiply_operation (const GGS_S_36__34_ & inOperand,\n"
-  "                                                 Compiler * inCompiler\n"
-  "                                                 COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_S_36__34_ result ;\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    const int64_t r = mS64 * inOperand.mS64 ;\n"
-  "    bool ovf = false ;\n"
-  "    if (inOperand.mS64 == -1) {\n"
-  "      ovf = mS64 == INT64_MIN ;\n"
-  "    }else if (inOperand.mS64 != 0) {\n"
-  "      ovf = (r / inOperand.mS64) != mS64 ;\n"
-  "    }\n"
-  "    if (ovf) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"@sint64 * operation overflow\" COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      result = GGS_S_36__34_ (r) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_Bool GGS_S_36__34_::getter_canMultiply (const GGS_S_36__34_ & inOperand\n"
-  "                                            COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_Bool result ;\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    const int64_t r = mS64 * inOperand.mS64 ;\n"
-  "    bool ovf = false ;\n"
-  "    if (inOperand.mS64 == -1) {\n"
-  "      ovf = mS64 == INT64_MIN ;\n"
-  "    }else if (inOperand.mS64 != 0) {\n"
-  "      ovf = (r / inOperand.mS64) != mS64 ;\n"
-  "    }\n"
-  "    result = GGS_Bool (!ovf) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_36__34_ GGS_S_36__34_::divide_operation (const GGS_S_36__34_ & inOperand2,\n"
-  "                                               Compiler * inCompiler\n"
-  "                                               COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_S_36__34_ result ;\n"
-  "  if (isValid () && inOperand2.isValid ()) {\n"
-  "    if (inOperand2.mS64 == 0) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"@sint64 divide by zero\" COMMA_THERE) ;\n"
-  "    }else if ((mS64 == INT32_MIN) && (inOperand2.mS64 == -1)) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"@sint64 / operation overflow\" COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      result = GGS_S_36__34_ (mS64 / inOperand2.mS64) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_Bool GGS_S_36__34_::getter_canDivide (const GGS_S_36__34_ & inOperand\n"
-  "                                          COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_Bool result ;\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    const bool ok = (mS64 != 0) && !((mS64 == INT64_MIN) && (inOperand.mS64 == -1)) ;\n"
-  "    result = GGS_Bool (ok) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_36__34_ GGS_S_36__34_::wrapping_divide_operation (const GGS_S_36__34_ & inOperand) const {\n"
-  "  GGS_S_36__34_ result ;\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    result = GGS_S_36__34_ ((inOperand.mS64 == 0) \? 0 : (mS64 / inOperand.mS64)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_36__34_ GGS_S_36__34_::modulo_operation (const GGS_S_36__34_ & inOperand2,\n"
-  "                                               Compiler * inCompiler\n"
-  "                                               COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_S_36__34_ result ;\n"
-  "  if (isValid () && inOperand2.isValid ()) {\n"
-  "    if (inOperand2.mS64 == 0) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"@sint64 divide by zero in modulo operation\" COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      result = GGS_S_36__34_ (mS64 % inOperand2.mS64) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_36__34_ GGS_S_36__34_::operator_unary_minus (Compiler * inCompiler \n"
-  "                                                   COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_S_36__34_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    if (mS64 == INT64_MIN) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"@sint64 unary '-' operation underflow\" COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      result = GGS_S_36__34_ (- mS64) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_36__34_ GGS_S_36__34_::operator_unary_minus_no_ovf (void) const {\n"
-  "  GGS_S_36__34_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_S_36__34_ (- mS64) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_36__34_ GGS_S_36__34_::left_shift_operation (const GGS_u_33__32_ inShiftOperand,\n"
-  "                                                   Compiler * /* inCompiler*/\n"
-  "                                                   COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_S_36__34_ result ;\n"
-  "  if (isValid () && inShiftOperand.isValid ()) {\n"
-  "    result = GGS_S_36__34_ (mS64 << (inShiftOperand.u32 () & 63)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_36__34_ GGS_S_36__34_::left_shift_operation (const GGS_BigInt inShiftOperand,\n"
-  "                                                   Compiler * inCompiler\n"
-  "                                                   COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_S_36__34_ result ;\n"
-  "  if (isValid () && inShiftOperand.isValid ()) {\n"
-  "    if (inShiftOperand.bigintValue().isStrictlyNegative ()) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"@sint64 left shift by a negative amount\" COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      result = GGS_S_36__34_ (mS64 << (inShiftOperand.bigintValue().u32() & 63)) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_36__34_ GGS_S_36__34_::right_shift_operation (const GGS_u_33__32_ inShiftOperand,\n"
-  "                                                    Compiler * /* inCompiler*/\n"
-  "                                                    COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_S_36__34_ result ;\n"
-  "  if (isValid () && inShiftOperand.isValid ()) {\n"
-  "    result = GGS_S_36__34_ (mS64 >> (inShiftOperand.u32 () & 63)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_36__34_ GGS_S_36__34_::right_shift_operation (const GGS_BigInt inShiftOperand,\n"
-  "                                                    Compiler * inCompiler\n"
-  "                                                    COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_S_36__34_ result ;\n"
-  "  if (isValid () && inShiftOperand.isValid ()) {\n"
-  "    if (inShiftOperand.bigintValue().isStrictlyNegative ()) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"@sint64 right shift by a negative amount\" COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      result = GGS_S_36__34_ (mS64 >> (inShiftOperand.bigintValue().u32() & 63)) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_36__34_ GGS_S_36__34_::operator_and (const GGS_S_36__34_ & inOperand2\n"
-  "                                           COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_S_36__34_ result ;\n"
-  "  if (isValid () && inOperand2.isValid ()) {\n"
-  "    result = GGS_S_36__34_ (mS64 & inOperand2.mS64) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_36__34_ GGS_S_36__34_::operator_or (const GGS_S_36__34_ & inOperand2\n"
-  "                                          COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_S_36__34_ result ;\n"
-  "  if (isValid () && inOperand2.isValid ()) {\n"
-  "    result = GGS_S_36__34_ (mS64 | inOperand2.mS64) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_36__34_ GGS_S_36__34_::operator_xor (const GGS_S_36__34_ & inOperand2\n"
-  "                                           COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_S_36__34_ result ;\n"
-  "  if (isValid () && inOperand2.isValid ()) {\n"
-  "    result = GGS_S_36__34_ (mS64 ^ inOperand2.mS64) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_36__34_ GGS_S_36__34_::operator_tilde (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_S_36__34_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_S_36__34_ (~ mS64) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-   ;
-
-const RegularFileWrapper gWrapperFile_120_libpmFileWrapper (
-  "GGS_s64.cpp",
-  "cpp",
-  true, // Text file
- 21583, // Text length
-  gWrapperFileContent_120_libpmFileWrapper
-) ;
-
-//--- File 'galgas/GGS_string-getters.cpp'
-
-const char * gWrapperFileContent_148_libpmFileWrapper = 
-  "//--------------------------------------------------------------------------------------------------\n"
-  "//\n"
-  "//  Copyright (C) 1996, ..., 2026 Pierre Molinaro.\n"
-  "//\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "#include \"all-predefined-types.h\"\n"
-  "#include \"execution-mode.h\"\n"
-  "#include \"F_mainForLIBPM.h\"\n"
-  "#include \"analyzeCommandLineOptions.h\"\n"
-  "#include \"utf32.h\"\n"
-  "#include \"galgas-input-output.h\"\n"
-  "#include \"FileManager.h\"\n"
-  "#include \"BinaryFileWrite.h\"\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "#include <math.h>\n"
-  "#include <dirent.h>\n"
-  "#include <stdlib.h>\n"
-  "#include <string.h>\n"
-  "#include <unistd.h>\n"
-  "#include <iostream>\n"
-  "#include <sys/types.h>\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "#ifdef PRAGMA_MARK_ALLOWED\n"
-  "  #pragma mark Getters\n"
-  "#endif\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_description (UNUSED_LOCATION_ARGS) const {\n"
-  "  String s ;\n"
-  "  if (!isValid ()) {\n"
-  "    s.appendCString (\"<not built>\") ;\n"
-  "  }else{\n"
-  "    s = stringValue () ;\n"
-  "  }\n"
-  "  return GGS_string (s) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_Bool GGS_string::getter_hasPrefix (const GGS_string & inPrefix\n"
-  "                                       COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_Bool result ;\n"
-  "  if (isValid () && inPrefix.isValid ()) {\n"
-  "    bool r = stringValue().length () >= inPrefix.stringValue ().length () ;\n"
-  "    int32_t idx = 0 ;\n"
-  "    while (r && (idx < inPrefix.stringValue ().length ())) {\n"
-  "      r = stringValue().charAtIndex (idx COMMA_HERE) == inPrefix.stringValue().charAtIndex (idx COMMA_HERE) ;\n"
-  "      idx += 1 ;\n"
-  "    }\n"
-  "    result = GGS_Bool (r) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_Bool GGS_string::getter_hasSuffix (const GGS_string & inPrefix\n"
-  "                                       COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_Bool result ;\n"
-  "  if (isValid () && inPrefix.isValid ()) {\n"
-  "    bool r = stringValue().length () >= inPrefix.stringValue ().length () ;\n"
-  "    int32_t idx = 0 ;\n"
-  "    while (r && (idx < inPrefix.stringValue ().length ())) {\n"
-  "      const int32_t leftIdx = stringValue().length () - inPrefix.stringValue ().length () + idx ;\n"
-  "      r = stringValue().charAtIndex (leftIdx COMMA_HERE) == inPrefix.stringValue().charAtIndex (idx COMMA_HERE) ;\n"
-  "      idx += 1 ;\n"
-  "    }\n"
-  "    result = GGS_Bool (r) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BigInt_3F_ GGS_string::getter_bigint (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_BigInt_3F_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    bool extracted = true ;\n"
-  "    const BigSigned bigint (mString.cString (), BigUnsignedBase::ten, extracted) ;\n"
-  "    if (extracted) {\n"
-  "      result = GGS_BigInt (bigint) ;\n"
-  "    }else{\n"
-  "      result = GGS_BigInt_3F_::init_nil () ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_HTMLRepresentation (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_string (mString.HTMLRepresentation ()) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_lstring GGS_string::getter_nowhere (LOCATION_ARGS) const {\n"
-  "  GGS_lstring result ;\n"
-  "  if (isValid ()) {\n"
-  "    result.mProperty_string = * this ;\n"
-  "    result.mProperty_location = GGS_Location::class_func_nowhere (THERE) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_lstring GGS_string::getter_here (Compiler * inCompiler COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_lstring result ;\n"
-  "  if (isValid ()) {\n"
-  "    result.mProperty_string = * this ;\n"
-  "    result.mProperty_location = GGS_Location::class_func_here (inCompiler COMMA_THERE) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_Bool GGS_string::getter_fileExists (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_Bool result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_Bool (FileManager::fileExistsAtPath (mString)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_Bool GGS_string::getter_directoryExists (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_Bool result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_Bool (FileManager::directoryExists (mString)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_u_33__32_ GGS_string::getter_count (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_u_33__32_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_u_33__32_ (uint32_t (mString.length ())) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_md_35_ (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_string (mString.md5 ()) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_sha_32__35__36_ (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_string (mString.sha256 ()) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_utf_33__32_Representation (const GGS_Bool & inAppendZeroTerminator\n"
-  "                                                         COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (isValid () && inAppendZeroTerminator.isValid ()) {\n"
-  "    String s ;\n"
-  "    s.appendUTF32LiteralStringConstant (mString, inAppendZeroTerminator.boolValue ()) ;\n"
-  "    result = GGS_string (s) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_utf_38_RepresentationEscapingQuestionMark (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (isValid ()) {\n"
-  "    const bool escapeQuestionMark = true ;\n"
-  "    const String s = mString.utf8RepresentationEnclosedWithin ('\"', escapeQuestionMark) ;\n"
-  "    result = GGS_string (s) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_utf_38_Representation (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (isValid ()) {\n"
-  "    const bool escapeQuestionMark = false ;\n"
-  "    const String s = mString.utf8RepresentationEnclosedWithin ('\"', escapeQuestionMark) ;\n"
-  "    result = GGS_string (s) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_cStringRepresentation (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (isValid ()) {\n"
-  "    const bool escapeQuestionMark = true ;\n"
-  "    const String s = mString.utf8RepresentationEnclosedWithin ('\"', escapeQuestionMark) ;\n"
-  "    result = GGS_string (s) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_utf_38_RepresentationEnclosedWithin (const GGS_Char & inCharacter\n"
-  "                                                                   COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (isValid () && inCharacter.isValid ()) {\n"
-  "    const bool escapeQuestionMark = true ;\n"
-  "    const String s = mString.utf8RepresentationEnclosedWithin (inCharacter.charValue (), escapeQuestionMark) ;\n"
-  "    result = GGS_string (s) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_u_33__32_ GGS_string::getter_utf_38_Length (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_u_33__32_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    U8Data data ;\n"
-  "    data.appendString (mString) ;\n"
-  "    result = GGS_u_33__32_ (uint32_t (data.count ())) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_utf_38_RepresentationWithoutDelimiters (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (isValid ()) {\n"
-  "    String s ;\n"
-  "    s.appendStringAsCLiteralStringConstantWithoutDelimiters (mString) ;\n"
-  "    result = GGS_string (s) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_utf_38_RepresentationWithUnicodeEscaping (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_string (mString.utf8RepresentationWithUnicodeEscaping ()) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_identifierRepresentation (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_string (mString.identifierRepresentation ()) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_nameRepresentation (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_string (mString.nameRepresentation ()) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_fileNameRepresentation (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_string (mString.fileNameRepresentation ()) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_assemblerRepresentation (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_string (mString.assemblerRepresentation ()) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_decodedStringFromRepresentation (Compiler * inCompiler\n"
-  "                                                               COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (isValid ()) {\n"
-  "    bool ok = true ;\n"
-  "    const String r = mString.decodedStringFromRepresentation (ok) ;\n"
-  "    if (ok) {\n"
-  "      result = GGS_string (r) ;\n"
-  "    }else{\n"
-  "      inCompiler->onTheFlyRunTimeError (\n"
-  "        \"@string decodedStringFromRepresentation getter called with a string that is not a valid string representation\"\n"
-  "        COMMA_THERE\n"
-  "      ) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_subStringFromIndex (const GGS_u_33__32_ & inStartIndex\n"
-  "                                                  COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (inStartIndex.isValid ()) {\n"
-  "    result = GGS_string (mString.subStringFromIndex ((int32_t) inStartIndex.u32 ())) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_rightSubString (const GGS_u_33__32_ & inLength\n"
-  "                                              COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (inLength.isValid ()) {\n"
-  "    result = GGS_string (mString.rightSubString ((int32_t) inLength.u32 ())) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_leftSubString (const GGS_u_33__32_ & inLength\n"
-  "                                             COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (inLength.isValid ()) {\n"
-  "    result = GGS_string (mString.leftSubString ((int32_t) inLength.u32 ())) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_subString (const GGS_u_33__32_ & inStart,\n"
-  "                                         const GGS_u_33__32_ & inLength\n"
-  "                                         COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if ((inStart.isValid ()) && (inLength.isValid ())) {\n"
-  "    const int32_t start = (int32_t) inStart.u32 () ;\n"
-  "    const int32_t aLength = (int32_t) inLength.u32 () ;\n"
-  "    result = GGS_string (mString.subString (start, aLength)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_absolutePathFromPath (const GGS_string & inBasePath\n"
-  "                                                    COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (inBasePath.isValid ()) {\n"
-  "    const String path = mString ;\n"
-  "    const int32_t stringLength = path.length () ;\n"
-  "    String r ;\n"
-  "    if ((stringLength > 0) && (path.charAtIndex (0 COMMA_HERE).u32 () == '/')) {\n"
-  "      r = path ;\n"
-  "    }else{\n"
-  "      r = inBasePath.mString ;\n"
-  "      r.appendChar (utf32 ('/')) ;\n"
-  "      r.appendString (path) ;\n"
-  "    }\n"
-  "    result = GGS_string (r.standardizedPath ()) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_relativePathFromPath (const GGS_string & inReferencePath\n"
-  "                                                    COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (isValid () && inReferencePath.isValid ()) {\n"
-  "    result = GGS_string (FileManager::relativePathFromPath (mString, inReferencePath.mString)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_Char GGS_string::getter_lastCharacter (Compiler * inCompiler\n"
-  "                                           COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_Char result ;\n"
-  "  if (isValid ()) {\n"
-  "    if (mString.length () == 0) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\n"
-  "        \"@string.lastCharacter getter called on empty string\"\n"
-  "        COMMA_THERE\n"
-  "      ) ;\n"
-  "    }else{\n"
-  "      result = GGS_Char (mString.lastChar (THERE)) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_removingFirst (const GGS_u_33__32_ & inCount,\n"
-  "                                             Compiler * inCompiler\n"
-  "                                             COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (isValid () && inCount.isValid ()) {\n"
-  "    const int32_t stringLength = mString.length () ;\n"
-  "    const int32_t n = int32_t (inCount.u32 ()) ;\n"
-  "    if (n == 0) {\n"
-  "      result = *this ;\n"
-  "    }else if (n < stringLength) {\n"
-  "      result = GGS_string (mString.subString (n, stringLength - 1)) ;\n"
-  "    }else if (n == stringLength) {\n"
-  "      result = GGS_string (\"\") ;\n"
-  "    }else{\n"
-  "      String s = \"@string.removingFirst (\" ;\n"
-  "      s.appendSigned (n) ;\n"
-  "      s.appendString (\") called on string of length \") ;\n"
-  "      s.appendSigned (stringLength) ;\n"
-  "      inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_standardizedPath (UNUSED_LOCATION_ARGS) const {\n"
-  "  return GGS_string (mString.standardizedPath ()) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_pathExtension (UNUSED_LOCATION_ARGS) const {\n"
-  "  return GGS_string (mString.pathExtension ()) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_Char GGS_string::getter_firstCharacterOrNul (UNUSED_LOCATION_ARGS) const {\n"
-  "  return GGS_Char (mString.readCharOrNul (0 COMMA_HERE)) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_deletingPathExtension (UNUSED_LOCATION_ARGS) const {\n"
-  "  return GGS_string (mString.deletingPathExtension ()) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_deletingLastPathComponent (UNUSED_LOCATION_ARGS) const {\n"
-  "  return GGS_string (mString.deletingLastPathComponent ()) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_capitalizingFirstCharacter (UNUSED_LOCATION_ARGS) const {\n"
-  "  return GGS_string (mString.capitalizingFirstCharacter ()) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_uppercased (UNUSED_LOCATION_ARGS) const {\n"
-  "  return GGS_string (mString.uppercasedString ()) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_lowercased (UNUSED_LOCATION_ARGS) const {\n"
-  "  return GGS_string (mString.lowercasedString ()) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_reversed (UNUSED_LOCATION_ARGS) const {\n"
-  "  return GGS_string (mString.reversed ()) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_trimmingSpaces (UNUSED_LOCATION_ARGS) const {\n"
-  "  return GGS_string (mString.trimmingSpaces ()) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_u_33__32_ GGS_string::getter_currentColumn (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_u_33__32_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_u_33__32_ (mString.currentColumn ()) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_leftPadding (const GGS_u_33__32_ & inPaddedStringLength,\n"
-  "                                           const GGS_Char & inPaddingChar\n"
-  "                                           COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if ((inPaddedStringLength.isValid ()) && (inPaddingChar.isValid ())) {\n"
-  "    const utf32 paddingChar = inPaddingChar.charValue () ;\n"
-  "    const int32_t paddedStringLength = (int32_t) inPaddedStringLength.u32 () ;\n"
-  "    const int32_t paddingLength = paddedStringLength - mString.length () ;\n"
-  "    String s ; s.setCapacity (paddedStringLength) ;\n"
-  "    for (int32_t i=0 ; i<paddingLength ; i++) {\n"
-  "      s.appendChar (paddingChar) ;\n"
-  "    }\n"
-  "    s.appendString (mString) ;\n"
-  "    result = GGS_string (s) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_rightPadding (const GGS_u_33__32_ & inPaddedStringLength,\n"
-  "                                            const GGS_Char & inPaddingChar\n"
-  "                                            COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if ((inPaddedStringLength.isValid ()) && (inPaddingChar.isValid ())) {\n"
-  "    const utf32 paddingChar = inPaddingChar.charValue () ;\n"
-  "    const int32_t paddedStringLength = (int32_t) inPaddedStringLength.u32 () ;\n"
-  "    const int32_t paddingLength = paddedStringLength - mString.length () ;\n"
-  "    String s ; s.setCapacity (paddedStringLength) ;\n"
-  "    s.appendString (mString) ;\n"
-  "    for (int32_t i=0 ; i<paddingLength ; i++) {\n"
-  "      s.appendChar (paddingChar) ;\n"
-  "    }\n"
-  "    result = GGS_string (s) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_leftAndRightPadding (const GGS_u_33__32_ & inPaddedStringLength,\n"
-  "                                                   const GGS_Char & inPaddingChar\n"
-  "                                                   COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if ((inPaddedStringLength.isValid ()) && (inPaddingChar.isValid ())) {\n"
-  "    const utf32 paddingChar = inPaddingChar.charValue () ;\n"
-  "    const int32_t paddedStringLength = (int32_t) inPaddedStringLength.u32 () ;\n"
-  "    const int32_t paddingLength = paddedStringLength - mString.length () ;\n"
-  "    String s ; s.setCapacity (paddedStringLength) ;\n"
-  "    for (int32_t i=0 ; i<(paddingLength / 2) ; i++) {\n"
-  "      s.appendChar (paddingChar) ;\n"
-  "    }\n"
-  "    s.appendString (mString) ;\n"
-  "    for (int32_t i=paddingLength / 2 ; i<paddingLength ; i++) {\n"
-  "      s.appendChar (paddingChar) ;\n"
-  "    }\n"
-  "    result = GGS_string (s) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_lastPathComponent (UNUSED_LOCATION_ARGS) const {\n"
-  "  return GGS_string (mString.lastPathComponent ()) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_replacing (const GGS_string & inSearchedString,\n"
-  "                                         const GGS_string & inReplacementString,\n"
-  "                                         Compiler * inCompiler\n"
-  "                                         COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if ((inSearchedString.isValid ()) && (inReplacementString.isValid ())) {\n"
-  "    if (inSearchedString.mString.length () == 0) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\n"
-  "        \"@string stringByReplacingStringByString getter called with empty searched string\"\n"
-  "        COMMA_THERE\n"
-  "      ) ;\n"
-  "    }else{\n"
-  "      uint32_t replacementCount = 0 ;\n"
-  "      const String s = mString.replacingStringByString (inSearchedString.mString, inReplacementString.mString, replacementCount) ;\n"
-  "      result = GGS_string (s) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_removingCharacterAtIndex (const GGS_u_33__32_ & inIndex,\n"
-  "                                                        Compiler * inCompiler\n"
-  "                                                        COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (inIndex.isValid ()) {\n"
-  "    if (inIndex.u32 () < (uint32_t) mString.length ()) {\n"
-  "      String s = mString ;\n"
-  "      s.removeCountFromIndex (1, int32_t (inIndex.u32 ()) COMMA_THERE) ;\n"
-  "      result = GGS_string (s) ;\n"
-  "    }else{\n"
-  "      inCompiler->onTheFlyRunTimeError (\n"
-  "        \"@string stringByRemovingCharacterAtIndex getter called with index greater or equal to length\"\n"
-  "        COMMA_THERE\n"
-  "      ) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_Char GGS_string::getter_characterAtIndex (const GGS_u_33__32_ & inIndex,\n"
-  "                                              Compiler * inCompiler\n"
-  "                                              COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_Char result ;\n"
-  "  if (isValid () && inIndex.isValid ()) {\n"
-  "    const int32_t idx = (int32_t) inIndex.u32 () ;\n"
-  "    const int32_t stringLength = mString.length () ;\n"
-  "    if (idx >= stringLength) {\n"
-  "      String message = \"string index (\" ;\n"
-  "      message.appendSigned (idx) ;\n"
-  "      message.appendCString (\") too large (string length: \") ;\n"
-  "      message.appendSigned (stringLength) ;\n"
-  "      message.appendCString (\")\") ;\n"
-  "      inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      result = GGS_Char (mString.charAtIndex (idx COMMA_HERE)) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_Bool GGS_string::getter_containsCharacter (const GGS_Char & inCharacter\n"
-  "                                               COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_Bool result ;\n"
-  "  if (isValid () && inCharacter.isValid ()) {\n"
-  "    result = GGS_Bool (mString.containsChar (inCharacter.charValue ())) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_Bool GGS_string::getter_containsCharacterInRange (const GGS_Char & inFirstCharacter,\n"
-  "                                                      const GGS_Char & inLastCharacter\n"
-  "                                                      COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_Bool result ;\n"
-  "  if (isValid () && inFirstCharacter.isValid () && inLastCharacter.isValid ()) {\n"
-  "    result = GGS_Bool (mString.containsCharInRange (inFirstCharacter.charValue (), inLastCharacter.charValue ())) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_unixPathWithNativePath (UNUSED_LOCATION_ARGS) const {\n"
-  "  return GGS_string (FileManager::unixPathWithNativePath (mString)) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_nativePathWithUnixPath (UNUSED_LOCATION_ARGS) const {\n"
-  "  return GGS_string (FileManager::nativePathWithUnixPath (mString)) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS__5B_string_5D_ GGS_string::getter_componentsSeparatedByString (const GGS_string & inSeparator\n"
-  "                                                                   COMMA_LOCATION_ARGS) const {\n"
-  "  GGS__5B_string_5D_ result ;\n"
-  "  if (inSeparator.isValid ()) {\n"
-  "    result = GGS__5B_string_5D_::init (THERE) ;\n"
-  "    GenericUniqueArray <String> components ;\n"
-  "    mString.componentsSeparatedByString (inSeparator.mString, components) ;\n"
-  "    for (int32_t i=0 ; i<components.count () ; i++) {\n"
-  "      result.plusPlusAssignOperation (GGS_string (components (i COMMA_HERE)) COMMA_HERE) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_33__32_ GGS_string::getter_system (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_S_33__32_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_S_33__32_ (::system (mString.cString ())) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_33__32_ GGS_string::getter_commandWithArguments (const GGS__5B_string_5D_ & inArguments,\n"
-  "                                                  Compiler * inCompiler\n"
-  "                                                  COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_S_33__32_ result ;\n"
-  "  if (isValid () && inArguments.isValid ()) {\n"
-  "    String command = String (\"'\") + mString + \"'\" ;\n"
-  "    for (uint32_t i=0 ; i<inArguments.count () ; i++) {\n"
-  "      command.appendCString (\" '\") ;\n"
-  "      command.appendString (inArguments.readSubscript__3F_ (GGS_u_33__32_ (i), inCompiler COMMA_THERE).stringValue ()) ;\n"
-  "      command.appendCString (\"'\") ;\n"
-  "    }\n"
-  "    result = GGS_S_33__32_ (::system (command.cString ())) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  " //--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::getter_hiddenCommandWithArguments (const GGS__5B_string_5D_ & inArguments,\n"
-  "                                                          Compiler * inCompiler\n"
-  "                                                          COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (isValid () && inArguments.isValid ()) {\n"
-  "    String command = String (\"'\") + mString + \"'\" ;\n"
-  "    for (uint32_t i=0 ; i<inArguments.count () ; i++) {\n"
-  "      command.appendCString (\" '\") ;\n"
-  "      command.appendString (inArguments.readSubscript__3F_ (GGS_u_33__32_ (i), inCompiler COMMA_THERE).stringValue ()) ;\n"
-  "      command.appendCString (\"'\") ;\n"
-  "    }\n"
-  "    result = GGS_string (command).getter_popen (inCompiler COMMA_THERE) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "static void recursiveSearchForRegularFiles (const String & inUnixStartPath,\n"
-  "                                            const bool inRecursiveSearch,\n"
-  "                                            const String & inRelativePath,\n"
-  "                                            GGS__5B_string_5D_ & ioResult) {\n"
-  "  const String nativeStartPath = FileManager::nativePathWithUnixPath (inUnixStartPath) ;\n"
-  "  DIR * dir = ::opendir (nativeStartPath.cString ()) ;\n"
-  "  if (dir != nullptr) {\n"
-  "    struct dirent  * current = readdir (dir) ;\n"
-  "    while (current != nullptr) {\n"
-  "      if (current->d_name [0] != '.') {\n"
-  "        String name = nativeStartPath ;\n"
-  "        name.appendCString (\"/\") ;\n"
-  "        name.appendString (current->d_name) ;\n"
-  "        if (FileManager::directoryExistsWithNativePath (name)) {\n"
-  "          if (inRecursiveSearch) {\n"
-  "            recursiveSearchForRegularFiles (\n"
-  "              name,\n"
-  "              inRecursiveSearch,\n"
-  "              inRelativePath + current->d_name + \"/\",\n"
-  "              ioResult\n"
-  "            ) ;\n"
-  "          }\n"
-  "        }else if (FileManager::fileExistsAtPath (name)) {\n"
-  "          const String relativePath = inRelativePath + current->d_name ;\n"
-  "          ioResult.plusPlusAssignOperation (GGS_string (relativePath) COMMA_HERE) ;\n"
-  "        }\n"
-  "      }\n"
-  "      current = readdir (dir) ;\n"
-  "    }\n"
-  "    closedir (dir) ;\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS__5B_string_5D_ GGS_string::getter_regularFiles (const GGS_Bool & inRecursiveSearch\n"
-  "                                                    COMMA_LOCATION_ARGS) const {\n"
-  "  GGS__5B_string_5D_ result ;\n"
-  "  if (inRecursiveSearch.isValid ()) {\n"
-  "    result = GGS__5B_string_5D_::init (THERE) ;\n"
-  "    recursiveSearchForRegularFiles (\n"
-  "      mString,\n"
-  "      inRecursiveSearch.boolValue (),\n"
-  "      \"\",\n"
-  "      result\n"
-  "    ) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "static void recursiveSearchForHiddenFiles (const String & inUnixStartPath,\n"
-  "                                           const bool inRecursiveSearch,\n"
-  "                                           const String & inRelativePath,\n"
-  "                                           GGS__5B_string_5D_ & ioResult) {\n"
-  "  const String nativeStartPath = FileManager::nativePathWithUnixPath (inUnixStartPath) ;\n"
-  "  DIR * dir = ::opendir (nativeStartPath.cString ()) ;\n"
-  "  if (dir != nullptr) {\n"
-  "    struct dirent  * current = readdir (dir) ;\n"
-  "    while (current != nullptr) {\n"
-  "      if ((strlen (current->d_name) > 1) && (current->d_name [0] == '.') && (strcmp (current->d_name, \"..\") != 0)) {\n"
-  "        String name = nativeStartPath ;\n"
-  "        name.appendCString (\"/\") ;\n"
-  "        name.appendString (current->d_name) ;\n"
-  "        if (FileManager::directoryExistsWithNativePath (name)) {\n"
-  "          if (inRecursiveSearch) {\n"
-  "            recursiveSearchForHiddenFiles (\n"
-  "              name,\n"
-  "              inRecursiveSearch,\n"
-  "              inRelativePath + current->d_name + \"/\",\n"
-  "              ioResult\n"
-  "            ) ;\n"
-  "          }\n"
-  "        }else if (FileManager::fileExistsAtPath (name)) {\n"
-  "          const String relativePath = inRelativePath + current->d_name ;\n"
-  "          ioResult.plusPlusAssignOperation (GGS_string (relativePath) COMMA_HERE) ;\n"
-  "        }\n"
-  "      }\n"
-  "      current = readdir (dir) ;\n"
-  "    }\n"
-  "    closedir (dir) ;\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS__5B_string_5D_ GGS_string::getter_hiddenFiles (const GGS_Bool & inRecursiveSearch\n"
-  "                                               COMMA_LOCATION_ARGS) const {\n"
-  "  GGS__5B_string_5D_ result ;\n"
-  "  if (inRecursiveSearch.isValid ()) {\n"
-  "    result = GGS__5B_string_5D_::init (THERE) ;\n"
-  "    recursiveSearchForHiddenFiles (\n"
-  "      mString,\n"
-  "      inRecursiveSearch.boolValue (),\n"
-  "      \"\",\n"
-  "      result\n"
-  "    ) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "static void recursiveSearchForDirectories (const String & inUnixStartPath,\n"
-  "                                           const bool inRecursiveSearch,\n"
-  "                                           const String & inRelativePath,\n"
-  "                                           GGS__5B_string_5D_ & ioResult) {\n"
-  "  const String nativeStartPath = FileManager::nativePathWithUnixPath (inUnixStartPath) ;\n"
-  "  DIR * dir = ::opendir (nativeStartPath.cString ()) ;\n"
-  "  if (dir != nullptr) {\n"
-  "    struct dirent  * current = readdir (dir) ;\n"
-  "    while (current != nullptr) {\n"
-  "      if (current->d_name [0] != '.') {\n"
-  "        String name = nativeStartPath ;\n"
-  "        name.appendCString (\"/\") ;\n"
-  "        name.appendString (current->d_name) ;\n"
-  "        if (FileManager::directoryExistsWithNativePath (name)) {\n"
-  "          const String relativePath = inRelativePath + current->d_name ;\n"
-  "          ioResult.plusPlusAssignOperation (GGS_string (relativePath) COMMA_HERE) ;\n"
-  "          if (inRecursiveSearch) {\n"
-  "            recursiveSearchForDirectories (\n"
-  "              name,\n"
-  "              inRecursiveSearch,\n"
-  "              inRelativePath + current->d_name + \"/\",\n"
-  "              ioResult\n"
-  "            ) ;\n"
-  "          }\n"
-  "        }\n"
-  "      }\n"
-  "      current = readdir (dir) ;\n"
-  "    }\n"
-  "    closedir (dir) ;\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS__5B_string_5D_ GGS_string::getter_directories (const GGS_Bool & inRecursiveSearch\n"
-  "                                                   COMMA_LOCATION_ARGS) const {\n"
-  "  GGS__5B_string_5D_ result ;\n"
-  "  if (inRecursiveSearch.isValid ()) {\n"
-  "    result = GGS__5B_string_5D_::init (THERE) ;\n"
-  "    if (FileManager::directoryExists (mString)) {\n"
-  "      recursiveSearchForDirectories (\n"
-  "        mString,\n"
-  "        inRecursiveSearch.boolValue (),\n"
-  "        \"\",\n"
-  "        result\n"
-  "      ) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "static void recursiveSearchForRegularFiles (const String & inUnixStartPath,\n"
-  "                                            GGS__5B_string_5D_ inExtensionList,\n"
-  "                                            const bool inRecursiveSearch,\n"
-  "                                            const String & inRelativePath,\n"
-  "                                            GGS__5B_string_5D_ & ioResult) {\n"
-  "  const String nativeStartPath = FileManager::nativePathWithUnixPath (inUnixStartPath) ;\n"
-  "  DIR * dir = ::opendir (nativeStartPath.cString ()) ;\n"
-  "  if (dir != nullptr) {\n"
-  "    struct dirent  * current = readdir (dir) ;\n"
-  "    while (current != nullptr) {\n"
-  "      if (current->d_name [0] != '.') {\n"
-  "        String name = nativeStartPath ;\n"
-  "        name.appendCString (\"/\") ;\n"
-  "        name.appendString (current->d_name) ;\n"
-  "        if (FileManager::directoryExistsWithNativePath (name)) {\n"
-  "          if (inRecursiveSearch) {\n"
-  "            recursiveSearchForRegularFiles (\n"
-  "              name,\n"
-  "              inExtensionList,\n"
-  "              inRecursiveSearch,\n"
-  "              inRelativePath + current->d_name + \"/\",\n"
-  "              ioResult\n"
-  "            ) ;\n"
-  "          }\n"
-  "        }else if (FileManager::fileExistsAtPath (name)) {\n"
-  "          const String extension = name.pathExtension () ;\n"
-  "          bool extensionFound = false ;\n"
-  "          UpEnumerator__5B_string_5D_ currentExtension (inExtensionList) ;\n"
-  "          while (currentExtension.hasCurrentObject () && ! extensionFound) {\n"
-  "            extensionFound = currentExtension.current (HERE).stringValue () == extension ;\n"
-  "            currentExtension.gotoNextObject () ;\n"
-  "          }\n"
-  "          if (extensionFound) {\n"
-  "            const String relativePath = inRelativePath + current->d_name ;\n"
-  "            ioResult.plusPlusAssignOperation (GGS_string (relativePath) COMMA_HERE) ;\n"
-  "          }\n"
-  "        }\n"
-  "      }\n"
-  "      current = readdir (dir) ;\n"
-  "    }\n"
-  "    closedir (dir) ;\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS__5B_string_5D_ GGS_string::getter_regularFilesWithExtensions (const GGS_Bool & inRecursiveSearch,\n"
-  "                                                                  const GGS__5B_string_5D_ & inExtensionList\n"
-  "                                                                  COMMA_LOCATION_ARGS) const {\n"
-  "  GGS__5B_string_5D_ result ;\n"
-  "  if ((inRecursiveSearch.isValid ()) && (inExtensionList.isValid ())) {\n"
-  "    result = GGS__5B_string_5D_::init (THERE) ;\n"
-  "    if (FileManager::directoryExists (mString)) {\n"
-  "      recursiveSearchForRegularFiles (\n"
-  "        mString,\n"
-  "        inExtensionList,\n"
-  "        inRecursiveSearch.boolValue (),\n"
-  "        \"\",\n"
-  "        result\n"
-  "      ) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "static void recursiveSearchForDirectories (const String & inUnixStartPath,\n"
-  "                                           GGS__5B_string_5D_ inExtensionList,\n"
-  "                                           const bool inRecursiveSearch,\n"
-  "                                           const String & inRelativePath,\n"
-  "                                           GGS__5B_string_5D_ & ioResult) {\n"
-  "  const String nativeStartPath = FileManager::nativePathWithUnixPath (inUnixStartPath) ;\n"
-  "  DIR * dir = ::opendir (nativeStartPath.cString ()) ;\n"
-  "  if (dir != nullptr) {\n"
-  "    struct dirent  * current = readdir (dir) ;\n"
-  "    while (current != nullptr) {\n"
-  "      if (current->d_name [0] != '.') {\n"
-  "        String name = nativeStartPath ;\n"
-  "        name.appendCString (\"/\") ;\n"
-  "        name.appendString (current->d_name) ;\n"
-  "        if (FileManager::directoryExistsWithNativePath (name)) {\n"
-  "        //--- Look for extension\n"
-  "          const String extension = name.pathExtension () ;\n"
-  "          bool extensionFound = false ;\n"
-  "          UpEnumerator__5B_string_5D_ currentExtension (inExtensionList) ;\n"
-  "          while (currentExtension.hasCurrentObject () && ! extensionFound) {\n"
-  "            extensionFound = currentExtension.current (HERE).stringValue () == extension ;\n"
-  "            currentExtension.gotoNextObject () ;\n"
-  "          }\n"
-  "          if (extensionFound) {\n"
-  "            const String relativePath = inRelativePath + current->d_name ;\n"
-  "            ioResult.plusPlusAssignOperation (GGS_string (relativePath) COMMA_HERE) ;\n"
-  "          }\n"
-  "        //--- Recursive Search \?\n"
-  "          if (inRecursiveSearch) {\n"
-  "            recursiveSearchForDirectories (\n"
-  "              name,\n"
-  "              inExtensionList,\n"
-  "              inRecursiveSearch,\n"
-  "              inRelativePath + current->d_name + \"/\",\n"
-  "              ioResult\n"
-  "            ) ;\n"
-  "          }\n"
-  "        }\n"
-  "      }\n"
-  "      current = readdir (dir) ;\n"
-  "    }\n"
-  "    closedir (dir) ;\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS__5B_string_5D_ GGS_string::getter_directoriesWithExtensions (const GGS_Bool & inRecursiveSearch,\n"
-  "                                                                 const GGS__5B_string_5D_ & inExtensionList\n"
-  "                                                                 COMMA_LOCATION_ARGS) const {\n"
-  "  GGS__5B_string_5D_ result ;\n"
-  "  if (isValid () && inRecursiveSearch.isValid () && inExtensionList.isValid ()) {\n"
-  "    result = GGS__5B_string_5D_::init (THERE) ;\n"
-  "    if (FileManager::directoryExists (mString)) {\n"
-  "      recursiveSearchForDirectories (\n"
-  "        mString,\n"
-  "        inExtensionList,\n"
-  "        inRecursiveSearch.boolValue (),\n"
-  "        \"\",\n"
-  "        result\n"
-  "      ) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_Bool GGS_string::getter_doesEnvironmentVariableExist (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_Bool result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_Bool (::getenv (mString.cString ()) != nullptr) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_u_33__32_ GGS_string::getter_capacity (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_u_33__32_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_u_33__32_ ((uint32_t) mString.capacity ())  ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_Bool GGS_string::getter_isDecimalUnsignedNumber (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_Bool result ;\n"
-  "  if (isValid ()) {\n"
-  "    uint32_t r = 0 ;\n"
-  "    bool ok = false ;\n"
-  "    mString.convertToUInt32 (r, ok) ;\n"
-  "    result = GGS_Bool (ok) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_u_33__32_ GGS_string::getter_decimalUnsignedNumber (Compiler * inCompiler\n"
-  "                                                   COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_u_33__32_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    uint32_t r = 0 ;\n"
-  "    bool ok = false ;\n"
-  "    mString.convertToUInt32 (r, ok) ;\n"
-  "    if (ok) {\n"
-  "      result = GGS_u_33__32_ (r) ;\n"
-  "    }else{\n"
-  "      inCompiler->onTheFlyRunTimeError (\"cannot convert a string to a decimal @u32 number\" COMMA_THERE) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_Bool GGS_string::getter_isDecimalUnsigned_36__34_Number (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_Bool result ;\n"
-  "  if (isValid ()) {\n"
-  "    uint64_t r = 0 ;\n"
-  "    bool ok = false ;\n"
-  "    mString.convertToUInt64 (r, ok) ;\n"
-  "    result = GGS_Bool (ok) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_U_36__34_ GGS_string::getter_decimalUnsigned_36__34_Number (Compiler * inCompiler\n"
-  "                                                                   COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_U_36__34_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    uint64_t r = 0 ;\n"
-  "    bool ok = false ;\n"
-  "    mString.convertToUInt64 (r, ok) ;\n"
-  "    if (ok) {\n"
-  "      result = GGS_U_36__34_ (r) ;\n"
-  "    }else{\n"
-  "      inCompiler->onTheFlyRunTimeError (\"cannot convert a string to a decimal @uint64 number\" COMMA_THERE) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_Bool GGS_string::getter_isDecimalSignedNumber (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_Bool result ;\n"
-  "  if (isValid ()) {\n"
-  "    int32_t r = 0 ;\n"
-  "    bool ok = false ;\n"
-  "    mString.convertToSInt32 (r, ok) ;\n"
-  "    result = GGS_Bool (ok) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_33__32_ GGS_string::getter_decimalSignedNumber (Compiler * inCompiler\n"
-  "                                                 COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_S_33__32_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    int32_t r = 0 ;\n"
-  "    bool ok = false ;\n"
-  "    mString.convertToSInt32 (r, ok) ;\n"
-  "    if (ok) {\n"
-  "      result = GGS_S_33__32_ (r) ;\n"
-  "    }else{\n"
-  "      inCompiler->onTheFlyRunTimeError (\"cannot convert a string to a decimal @sint number\" COMMA_THERE) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_Bool GGS_string::getter_isDecimalSigned_36__34_Number (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_Bool result ;\n"
-  "  if (isValid ()) {\n"
-  "    int64_t r = 0 ;\n"
-  "    bool ok = false ;\n"
-  "    mString.convertToSInt64 (r, ok) ;\n"
-  "    result = GGS_Bool (ok) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_S_36__34_ GGS_string::getter_decimalSigned_36__34_Number (Compiler * inCompiler\n"
-  "                                                                 COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_S_36__34_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    int64_t r = 0 ;\n"
-  "    bool ok = false ;\n"
-  "    mString.convertToSInt64 (r, ok) ;\n"
-  "    if (ok) {\n"
-  "      result = GGS_S_36__34_ (r) ;\n"
-  "    }else{\n"
-  "      inCompiler->onTheFlyRunTimeError (\"cannot convert a string to a decimal @sint64 number\" COMMA_THERE) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_Bool GGS_string::getter_isDecimalSignedBigInt (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_Bool result ;\n"
-  "  if (isValid ()) {\n"
-  "    bool ok = mString.length () > 0 ;\n"
-  "  //--- Sign\n"
-  "    int32_t idx = 0 ;\n"
-  "    if (ok) {\n"
-  "      const utf32 c = mString.charAtIndex (0 COMMA_HERE) ;\n"
-  "      if ((c.u32 () == '+') || (c.u32 () == '-')) {\n"
-  "        idx = 1 ;\n"
-  "      }\n"
-  "    }\n"
-  "    while ((idx < mString.length ()) && ok) {\n"
-  "      const utf32 c = mString.charAtIndex (idx COMMA_HERE) ;\n"
-  "      idx += 1 ;\n"
-  "      ok = (c.u32 () >= '0') && (c.u32 () <= '9') ;\n"
-  "    }\n"
-  "    result = GGS_Bool (ok) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_BigInt GGS_string::getter_decimalSignedBigInt (Compiler * inCompiler\n"
-  "                                                   COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_BigInt result ;\n"
-  "  if (isValid ()) {\n"
-  "    bool ok = false ;\n"
-  "    BigSigned bigint (mString.cString (), BigUnsignedBase::ten, ok) ;\n"
-  "    if (ok) {\n"
-  "      result = GGS_BigInt (bigint) ;\n"
-  "    }else{\n"
-  "      inCompiler->onTheFlyRunTimeError (\"cannot convert a string to a decimal @bigint number\" COMMA_THERE) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_F_36__34_ GGS_string::getter_doubleNumber (Compiler * inCompiler\n"
-  "                                            COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_F_36__34_ result ;\n"
-  "  if (isValid ()) {\n"
-  "    double doubleValue = 0.0 ;\n"
-  "    bool ok = true ;\n"
-  "    mString.convertToDouble (doubleValue, ok) ;\n"
-  "    if (ok) {\n"
-  "      result = GGS_F_36__34_ (doubleValue) ;\n"
-  "    }else{\n"
-  "      inCompiler->onTheFlyRunTimeError (\"cannot convert a string to a double number: it contains invalid character\" COMMA_THERE) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_Bool GGS_string::getter_isDoubleNumber (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_Bool result ;\n"
-  "  if (isValid ()) {\n"
-  "    double doubleValue = 0.0 ;\n"
-  "    bool ok = true ;\n"
-  "    mString.convertToDouble (doubleValue, ok) ;\n"
-  "    result = GGS_Bool (ok) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_Bool GGS_string::getter_isSymbolicLink (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_Bool result ;\n"
-  "  if (isValid ()) {\n"
-  "    result = GGS_Bool (FileManager::isSymbolicLink (mString)) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "#ifdef PRAGMA_MARK_ALLOWED\n"
-  "  #pragma mark Getter popen\n"
-  "#endif\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "// http://msdn.microsoft.com/en-us/library/ms682499%28VS.85%29.aspx\n"
-  "\n"
-  "#if (COMPILE_FOR_WINDOWS == 1) || defined(__CYGWIN__)\n"
-  "  #include <windows.h>\n"
-  "  #include <iostream>\n"
-  "\n"
-  "  static bool CreateChildProcess (HANDLE g_hChildStd_OUT_Wr,\n"
-  "                                  HANDLE g_hChildStd_IN_Rd,\n"
-  "                                  const char * /* inCommandLine */) {\n"
-  "  //--- Create a child process that uses the previously created pipes for STDIN and STDOUT.\n"
-  "     TCHAR szCmdline [] = TEXT (\"dir\") ;\n"
-  "     TCHAR application [] = TEXT (\"c:\\\\windows\\\\system32\\\\command.com\") ;\n"
-  "  //--- Set up members of the PROCESS_INFORMATION structure.\n"
-  "     PROCESS_INFORMATION piProcInfo ;\n"
-  "     ZeroMemory (& piProcInfo, sizeof (PROCESS_INFORMATION)) ;\n"
-  "  //--- Set up members of the STARTUPINFO structure.\n"
-  "     STARTUPINFO siStartInfo ;\n"
-  "     ZeroMemory (& siStartInfo, sizeof (STARTUPINFO)) ;\n"
-  "     siStartInfo.cb = sizeof (STARTUPINFO) ;\n"
-  "     siStartInfo.hStdError = g_hChildStd_OUT_Wr ;\n"
-  "     siStartInfo.hStdOutput = g_hChildStd_OUT_Wr ;\n"
-  "     siStartInfo.hStdInput = g_hChildStd_IN_Rd ;\n"
-  "     siStartInfo.dwFlags |= STARTF_USESTDHANDLES ;\n"
-  "  //-- Create the child process.\n"
-  "     const bool bSuccess = 0 != CreateProcess (\n"
-  "       application,   // Application\n"
-  "       szCmdline,     // command line\n"
-  "       nullptr,          // process security attributes\n"
-  "       nullptr,          // primary thread security attributes\n"
-  "       TRUE,          // handles are inherited\n"
-  "       0,             // creation flags\n"
-  "       nullptr,          // use parent's environment\n"
-  "       nullptr,          // use parent's current directory\n"
-  "       & siStartInfo, // STARTUPINFO pointer\n"
-  "       & piProcInfo   // receives PROCESS_INFORMATION\n"
-  "     ) ;\n"
-  "     if (bSuccess) {\n"
-  "     // Close handles to the child process and its primary thread.\n"
-  "     // Some applications might keep these handles to monitor the status\n"
-  "     // of the child process, for example.\n"
-  "       CloseHandle (piProcInfo.hProcess) ;\n"
-  "       CloseHandle (piProcInfo.hThread) ;\n"
-  "     }else{ // CreateProcess Error\n"
-  "       DWORD error = GetLastError () ;\n"
-  "       std::cout << \"'CreateProcess' error: \" << error << std::endl ;\n"
-  "     }\n"
-  "   //---\n"
-  "     return bSuccess ;\n"
-  "  }\n"
-  "\n"
-  "  GGS_string GGS_string::getter_popen (Compiler * inCompiler\n"
-  "                                       COMMA_LOCATION_ARGS) const {\n"
-  "    GGS_string result ;\n"
-  "    if (isValid ()) {\n"
-  "    // Create a pipe for the child process's STDIN.\n"
-  "      HANDLE g_hChildStd_OUT_Wr = nullptr ;\n"
-  "      HANDLE g_hChildStd_OUT_Rd = nullptr ;\n"
-  "      HANDLE g_hChildStd_IN_Wr = nullptr ;\n"
-  "      HANDLE g_hChildStd_IN_Rd = nullptr ;\n"
-  "      SECURITY_ATTRIBUTES saAttr ;\n"
-  "      saAttr.nLength = sizeof (SECURITY_ATTRIBUTES) ;\n"
-  "      saAttr.bInheritHandle = TRUE ;\n"
-  "      saAttr.lpSecurityDescriptor = nullptr ;\n"
-  "      String errorMessage ;\n"
-  "      bool ok = 0 != CreatePipe (& g_hChildStd_OUT_Rd, & g_hChildStd_OUT_Wr, & saAttr, 0) ;\n"
-  "      if (! ok) {\n"
-  "        errorMessage.appendCString (\"@string popen: 'CreatePipe' error\") ;\n"
-  "      }else{\n"
-  "        ok = SetHandleInformation (g_hChildStd_OUT_Rd, HANDLE_FLAG_INHERIT, 0) ;\n"
-  "        if (! ok) {\n"
-  "          errorMessage.appendCString (\"@string popen: 'SetHandleInformation' error\") ;\n"
-  "        }\n"
-  "      }\n"
-  "      if (ok) {\n"
-  "        ok = CreatePipe (& g_hChildStd_IN_Rd, & g_hChildStd_IN_Wr, & saAttr, 0) ;\n"
-  "        if (! ok) {\n"
-  "          errorMessage.appendCString (\"@string popen: 'CreatePipe (2)' error\") ;\n"
-  "        }\n"
-  "      }\n"
-  "      if (ok) {\n"
-  "        ok = SetHandleInformation (g_hChildStd_IN_Wr, HANDLE_FLAG_INHERIT, 0) ;\n"
-  "        if (! ok) {\n"
-  "          errorMessage.appendCString (\"@string popen: 'SetHandleInformation (2)' error\") ;\n"
-  "        }\n"
-  "      }\n"
-  "      if (ok) {\n"
-  "        ok = CreateChildProcess (g_hChildStd_OUT_Wr, g_hChildStd_IN_Rd, mString.cString ()) ;\n"
-  "        if (! ok) {\n"
-  "          errorMessage.appendCString (\"@string popen: 'CreateChildProcess' error\") ;\n"
-  "        }\n"
-  "      }\n"
-  "      if (! ok) {\n"
-  "        inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;\n"
-  "      }else{\n"
-  "        U8Data response ;\n"
-  "        bool loop = true ;\n"
-  "        while (loop) {\n"
-  "          const size_t kBufferSize = 1000 ;\n"
-  "          uint8_t buffer [kBufferSize] ;\n"
-  "          DWORD readLength = 0 ;\n"
-  "          loop = ReadFile (g_hChildStd_OUT_Rd, buffer, kBufferSize, & readLength, nullptr) ;\n"
-  "          loop = readLength > 0 ;\n"
-  "          response.appendDataFromPointer (buffer, readLength) ;\n"
-  "        }\n"
-  "        String s ;\n"
-  "        String::parseUTF8 (response, 0, s) ;\n"
-  "        result = GGS_string (s) ;\n"
-  "      }\n"
-  "      CloseHandle (g_hChildStd_IN_Wr) ;\n"
-  "      CloseHandle (g_hChildStd_IN_Rd) ;\n"
-  "      CloseHandle (g_hChildStd_OUT_Wr) ;\n"
-  "      CloseHandle (g_hChildStd_OUT_Rd) ;\n"
-  "    }\n"
-  "    return result ;\n"
-  "  }\n"
-  "\n"
-  "#else\n"
-  "\n"
-  "  GGS_string GGS_string::getter_popen (Compiler * /* inCompiler */\n"
-  "                                       COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "    GGS_string result ;\n"
-  "    if (isValid ()) {\n"
-  "      FILE * f = popen (mString.cString (), \"r\") ;\n"
-  "      U8Data response ;\n"
-  "      bool loop = true ;\n"
-  "      while (loop) {\n"
-  "        const size_t kBufferSize = 1000 ;\n"
-  "        uint8_t buffer [kBufferSize] ;\n"
-  "        const size_t readLength = fread (buffer, 1, kBufferSize, f) ;\n"
-  "        loop = readLength > 0 ;\n"
-  "        response.appendDataFromPointer (buffer, (int32_t) readLength) ;\n"
-  "      }\n"
-  "      pclose (f) ;\n"
-  "      String s ;\n"
-  "      response.appendByte ('\\0') ;\n"
-  "      String::parseUTF8 (response, 0, s) ;\n"
-  "      result = GGS_string (s) ;\n"
-  "    }\n"
-  "    return result ;\n"
-  "  }\n"
-  "#endif\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-   ;
-
-const RegularFileWrapper gWrapperFile_148_libpmFileWrapper (
-  "GGS_string-getters.cpp",
-  "cpp",
-  true, // Text file
- 52421, // Text length
-  gWrapperFileContent_148_libpmFileWrapper
-) ;
-
-//--- File 'galgas/GGS_string.cpp'
-
-const char * gWrapperFileContent_119_libpmFileWrapper = 
-  "//--------------------------------------------------------------------------------------------------\n"
-  "//\n"
-  "//  Copyright (C) 1996, ..., 2026 Pierre Molinaro.\n"
-  "//\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "#include \"all-predefined-types.h\"\n"
-  "#include \"galgas-input-output.h\"\n"
-  "#include \"FileManager.h\"\n"
-  "#include \"BinaryFileWrite.h\"\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "#include <math.h>\n"
-  "#include <dirent.h>\n"
-  "#include <stdlib.h>\n"
-  "#include <string.h>\n"
-  "#include <unistd.h>\n"
-  "#include <iostream>\n"
-  "#include <sys/types.h>\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "#ifndef COMPILE_FOR_WINDOWS\n"
-  "  #error COMPILE_FOR_WINDOWS is undefined\n"
-  "#endif\n"
-  "\n"
-  "#if COMPILE_FOR_WINDOWS == 0\n"
-  "  #include <pwd.h>\n"
-  "#endif\n"
-  "\n"
-  "#if COMPILE_FOR_WINDOWS == 1\n"
-  "//  #include <Windows.h>\n"
-  "//  #include <ShellApi.h>\n"
-  "//  #include <ComDef.h>\n"
-  "  #include <Shlobj.h>\n"
-  "#endif\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "//     C++ Management\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "#ifdef PRAGMA_MARK_ALLOWED\n"
-  "  #pragma mark C++ Management\n"
-  "#endif\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string::GGS_string (void) :\n"
-  "mIsValid (false),\n"
-  "mString () {\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string::GGS_string (const String & inString) :\n"
-  "mIsValid (true),\n"
-  "mString (inString) {\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_string::drop (void) {\n"
-  "  mIsValid = false ;\n"
-  "  mString.removeAll () ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::makeEmptyString (void) {\n"
-  "  GGS_string result ;\n"
-  "  result.mIsValid = true ;\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "ComparisonResult GGS_string::objectCompare (const GGS_string & inOperand) const {\n"
-  "  ComparisonResult result = ComparisonResult::invalid ;\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    const int32_t r = mString.compare (inOperand.mString) ;\n"
-  "    if (r < 0) {\n"
-  "      result = ComparisonResult::firstOperandLowerThanSecond ;\n"
-  "    }else if (r > 0) {\n"
-  "      result = ComparisonResult::firstOperandGreaterThanSecond ;\n"
-  "    }else{\n"
-  "      result = ComparisonResult::operandEqual ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_string::appendCString (const char * inCString) {\n"
-  "  mString.appendCString (inCString) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "uint32_t GGS_string::currentColumn (void) const {\n"
-  "  return mString.currentColumn () ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_string::appendSpacesUntilColumn (const uint32_t inColumn) {\n"
-  "  mString.appendSpacesUntilColumn (inColumn) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_string::incIndentation (const int32_t inIndendation) {\n"
-  "  mString.incIndentation (inIndendation) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "//     Initializers\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "#ifdef PRAGMA_MARK_ALLOWED\n"
-  "  #pragma mark Initializers\n"
-  "#endif\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::init_21_repeating_21_count (const GGS_string & inString,\n"
-  "                                                   const GGS_u_33__32_ & inCount\n"
-  "                                                   COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "  GGS_string result ;\n"
-  "  if (inString.isValid () && inCount.isValid ()) {\n"
-  "    String s ;\n"
-  "    for (uint32_t i=0 ; i<inCount.u32 () ; i++) {\n"
-  "      s.appendString (inString.stringValue ()) ;\n"
-  "    }\n"
-  "    result = GGS_string (s) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "//     Constructors\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "#ifdef PRAGMA_MARK_ALLOWED\n"
-  "  #pragma mark Constructors\n"
-  "#endif\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::class_func_newWithStdIn (UNUSED_LOCATION_ARGS) {\n"
-  "  return GGS_string (String::newWithStdIn ()) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::class_func_CppChar (const GGS_Char & inCharacter\n"
-  "                                                 COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "  GGS_string result ;\n"
-  "  if (inCharacter.isValid ()) {\n"
-  "    String s ;\n"
-  "    s.appendStringAsCLiteralCharConstant (inCharacter.charValue ()) ;\n"
-  "    result = GGS_string (s) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::class_func_CppLineComment (UNUSED_LOCATION_ARGS) {\n"
-  "  String s ; s.appendCppHyphenLineComment () ;\n"
-  "  return GGS_string (s) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::class_func_CppTitleComment (const GGS_string & inTitle\n"
-  "                                                         COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "  GGS_string result ;\n"
-  "  if (inTitle.isValid ()) {\n"
-  "    String s ;\n"
-  "    s.appendCppTitleComment (inTitle.mString) ;\n"
-  "    result = GGS_string (s) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::class_func_CppSpaceComment (UNUSED_LOCATION_ARGS) {\n"
-  "  String s ; s.appendCppSpaceLineComment () ;\n"
-  "  return GGS_string (s) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::class_func_CppString (const GGS_string & inString\n"
-  "                                             COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "  GGS_string result ;\n"
-  "  if (inString.isValid ()) {\n"
-  "    String s ;\n"
-  "    s.appendStringAsCLiteralStringConstant (inString.mString) ;\n"
-  "    result = GGS_string (s) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "#if COMPILE_FOR_WINDOWS == 0\n"
-  "  GGS_string GGS_string::class_func_homeDirectory (UNUSED_LOCATION_ARGS) {\n"
-  "    return GGS_string (getpwuid (getuid ())->pw_dir) ;\n"
-  "  }\n"
-  "#endif\n"
-  "\n"
-  "#if COMPILE_FOR_WINDOWS == 1\n"
-  "  GGS_string GGS_string::class_func_homeDirectory (UNUSED_LOCATION_ARGS) {\n"
-  "    char path [MAX_PATH] ;\n"
-  "    SHGetFolderPath (nullptr, CSIDL_PROFILE, nullptr, 0, path) ;\n"
-  "    return GGS_string (path).getter_unixPathWithNativePath (HERE) ;\n"
-  "  }\n"
-  "#endif\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::class_func_stringWithSequenceOfCharacters (const GGS_Char & inCharacter,\n"
-  "                                                                        const GGS_u_33__32_ & inCount\n"
-  "                                                                        COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "  GGS_string result ;\n"
-  "  if ((inCount.isValid ()) && (inCharacter.isValid ())) {\n"
-  "    const utf32 character = inCharacter.charValue () ;\n"
-  "    String s ;\n"
-  "    for (uint32_t i=0 ; i<inCount.u32 () ; i++) {\n"
-  "      s.appendChar (character) ;\n"
-  "    }\n"
-  "    result = GGS_string (s) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::class_func_stringWithSourceFilePath (Compiler * inCompiler\n"
-  "                                                                  COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "  return GGS_string (inCompiler->sourceFilePath ()) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::class_func_stringWithContentsOfFile (const GGS_string & inFilePath,\n"
-  "                                                                  Compiler * inCompiler\n"
-  "                                                                  COMMA_LOCATION_ARGS) {\n"
-  "  GGS_string result ;\n"
-  "  if (inFilePath.isValid ()) {\n"
-  "    inCompiler->logFileRead (inFilePath.mString) ;\n"
-  "    if (FileManager::fileExistsAtPath (inFilePath.mString)) {\n"
-  "      result = GGS_string (FileManager::stringWithContentOfFile (inFilePath.mString)) ;\n"
-  "    }else{\n"
-  "      String message = \"cannot read '\" ;\n"
-  "      message.appendString (inFilePath.mString) ;\n"
-  "      message.appendCString (\"' file (does not exist)\") ;\n"
-  "      inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::class_func_stringWithCurrentDirectory (UNUSED_LOCATION_ARGS) {\n"
-  "  return GGS_string (FileManager::currentDirectory ()) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::class_func_stringWithEnvironmentVariable (const GGS_string & inEnvironmentVariableName,\n"
-  "                                                                       Compiler * inCompiler\n"
-  "                                                                       COMMA_LOCATION_ARGS) {\n"
-  "  GGS_string result ;\n"
-  "  if (inEnvironmentVariableName.isValid ()) {\n"
-  "    const char * value = ::getenv (inEnvironmentVariableName.mString.cString ()) ;\n"
-  "    if (value == nullptr) {\n"
-  "      String message = \"the '\" ;\n"
-  "      message.appendString (inEnvironmentVariableName.mString) ;\n"
-  "      message.appendCString (\"' environment variable does not exist\") ;\n"
-  "      inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      result = GGS_string (value) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::class_func_stringWithEnvironmentVariableOrEmpty (const GGS_string & inEnvironmentVariableName\n"
-  "                                                                              COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "  GGS_string result ;\n"
-  "  if (inEnvironmentVariableName.isValid ()) {\n"
-  "    const char * value = ::getenv (inEnvironmentVariableName.mString.cString ()) ;\n"
-  "    result = GGS_string (value) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::class_func_componentsJoinedByString (const GGS__5B_string_5D_ & inComponents,\n"
-  "                                                            const GGS_string & inSeparator\n"
-  "                                                            COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "  GGS_string result ;\n"
-  "  if ((inComponents.isValid ()) && (inSeparator.isValid ())) {\n"
-  "    bool first = true ;\n"
-  "    String s ;\n"
-  "    UpEnumerator__5B_string_5D_ current (inComponents) ;\n"
-  "    while (current.hasCurrentObject ()) {\n"
-  "      if (first) {\n"
-  "        first = false ;\n"
-  "      }else{\n"
-  "        s.appendString (inSeparator.mString) ;\n"
-  "      }\n"
-  "      s.appendString (current.current (HERE).mString) ;\n"
-  "      current.gotoNextObject () ;\n"
-  "    }\n"
-  "    result = GGS_string (s) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::class_func_stringWithCurrentDateTime (UNUSED_LOCATION_ARGS) {\n"
-  "  time_t currentTime = ::time (nullptr) ;\n"
-  "  struct tm currentTimeTM ;\n"
-  "  #if COMPILE_FOR_WINDOWS == 0\n"
-  "   ::localtime_r (&currentTime, &currentTimeTM) ; // Mac, Linux\n"
-  "  #else\n"
-  "   ::localtime_s (&currentTimeTM, &currentTime) ; // Windows\n"
-  "  #endif\n"
-  "  char timeString [128] ;\n"
-  "  bool ok = currentTime >= 0 ;\n"
-  "  if (ok) {\n"
-  "    ::strftime (timeString, sizeof (timeString), \"Www Mmm dd hh:mm:ss yyyy\", & currentTimeTM) ;\n"
-  "  }\n"
-  "  return GGS_string (ok \? timeString : \"\") ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::class_func_separatorString (Compiler * inCompiler\n"
-  "                                                         COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "  return inCompiler->separatorString () ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::class_func_stringWithSymbolicLinkContents (const GGS_string & inSymbolicLink,\n"
-  "                                                                        Compiler * inCompiler\n"
-  "                                                                        COMMA_LOCATION_ARGS) {\n"
-  "  GGS_string result ;\n"
-  "  if (inSymbolicLink.isValid ()) {\n"
-  "    bool ok = false ;\n"
-  "    const String r = FileManager::stringWithSymbolicLinkContents (inSymbolicLink.mString, ok) ;\n"
-  "    if (ok) {\n"
-  "      result = GGS_string (r) ;\n"
-  "    }else{\n"
-  "      String s = \"'@string stringWithSymbolicLinkContents' error; receiver's value '\" ;\n"
-  "      s.appendString (inSymbolicLink.mString) ;\n"
-  "      s.appendCString (\"' is not a symbolic link\") ;\n"
-  "      inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "//     Operators\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "#ifdef PRAGMA_MARK_ALLOWED\n"
-  "  #pragma mark Operators\n"
-  "#endif\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string GGS_string::add_operation (const GGS_string & inOperand,\n"
-  "                                            Compiler * /* inCompiler */\n"
-  "                                            COMMA_UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    result = GGS_string (mString + inOperand.mString) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_string::plusAssignOperation (GGS_string inOperand,\n"
-  "                                      Compiler * /* inCompiler */\n"
-  "                                      COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "  if (isValid () && inOperand.isValid ()) {\n"
-  "    mString.appendString (inOperand.mString) ;\n"
-  "  }else{\n"
-  "    drop () ;\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "//     Methods\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "#ifdef PRAGMA_MARK_ALLOWED\n"
-  "  #pragma mark Methods\n"
-  "#endif\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_string::method_makeDirectory (Compiler * inCompiler\n"
-  "                                          COMMA_LOCATION_ARGS) const {\n"
-  "  const bool ok = FileManager::makeDirectoryIfDoesNotExist (mString) ;\n"
-  "  if (! ok) {\n"
-  "    String message = \"cannot create '\" ;\n"
-  "    message.appendString (mString) ;\n"
-  "    message.appendCString (\"' directory\") ;\n"
-  "    inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_string::method_makeDirectoryAndWriteToFile (GGS_string inFilePath,\n"
-  "                                                        Compiler * inCompiler\n"
-  "                                                        COMMA_LOCATION_ARGS) const {\n"
-  "  if (isValid () && inFilePath.isValid ()) {\n"
-  "  //--- Make directory\n"
-  "    const String directory = inFilePath.mString.deletingLastPathComponent () ;\n"
-  "    bool ok = FileManager::makeDirectoryIfDoesNotExist (directory) ;\n"
-  "    if (! ok) {\n"
-  "      String message = \"cannot create '\" ;\n"
-  "      message.appendString (directory) ;\n"
-  "      message.appendCString (\"' directory\") ;\n"
-  "      inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      method_writeToFile (inFilePath, inCompiler COMMA_THERE) ;\n"
-  "    }\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_string::method_makeDirectoryAndWriteToExecutableFile (GGS_string inFilePath,\n"
-  "                                                                  Compiler * inCompiler\n"
-  "                                                                  COMMA_LOCATION_ARGS) const {\n"
-  "  if (isValid () && inFilePath.isValid ()) {\n"
-  "  //--- Make directory\n"
-  "    const String directory = inFilePath.mString.deletingLastPathComponent () ;\n"
-  "    bool ok = FileManager::makeDirectoryIfDoesNotExist (directory) ;\n"
-  "    if (! ok) {\n"
-  "      String message = \"cannot create '\" ;\n"
-  "      message.appendString (directory) ;\n"
-  "      message.appendCString (\"' directory\") ;\n"
-  "      inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      method_writeToExecutableFile (inFilePath, inCompiler COMMA_THERE) ;\n"
-  "    }\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_string::method_writeToFile (GGS_string inFilePath,\n"
-  "                                        Compiler * inCompiler\n"
-  "                                        COMMA_LOCATION_ARGS) const {\n"
-  "  if (isValid () && inFilePath.isValid ()) {\n"
-  "    if (Compiler::performGeneration ()) {\n"
-  "      const bool fileAlreadyExists = FileManager::fileExistsAtPath (inFilePath.mString) ;\n"
-  "      const bool verboseOptionOn = !gBuildOption_quiet.mValue ;\n"
-  "      const bool ok = FileManager::writeStringToFile (mString, inFilePath.mString) ;\n"
-  "      if (ok && verboseOptionOn && fileAlreadyExists) {\n"
-  "        ggs_printFileOperationSuccess (String (\"Replaced '\") + inFilePath.mString + \"'.\\n\") ;\n"
-  "      }else if (ok && verboseOptionOn && ! fileAlreadyExists) {\n"
-  "        ggs_printFileCreationSuccess (String (\"Created '\") + inFilePath.mString + \"'.\\n\") ;\n"
-  "      }else if (! ok) {\n"
-  "        String message = \"cannot write '\" ;\n"
-  "        message.appendString (inFilePath.mString) ;\n"
-  "        message.appendCString (\"' file\") ;\n"
-  "        inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
-  "      }\n"
-  "    }else{\n"
-  "      ggs_printWarning (inCompiler, SourceTextInString (), IssueWithFixIt (), String (\"Need to write '\") + inFilePath.mString + \"'.\" COMMA_THERE) ;\n"
-  "    }\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_string::method_writeToFileWhenDifferentContents (GGS_string inFilePath,\n"
-  "                                                             GGS_Bool & outFileWritten,\n"
-  "                                                             Compiler * inCompiler\n"
-  "                                                             COMMA_LOCATION_ARGS) const {\n"
-  "  if (isValid () && inFilePath.isValid ()) {\n"
-  "    bool needToWrite = true ;\n"
-  "    const bool fileAlreadyExists = FileManager::fileExistsAtPath (inFilePath.mString) ;\n"
-  "    if (fileAlreadyExists) {\n"
-  "      inCompiler->logFileRead (inFilePath.mString) ;\n"
-  "      const String readContents = FileManager::stringWithContentOfFile (inFilePath.mString) ;\n"
-  "      needToWrite = mString.compare (readContents) != 0 ;\n"
-  "    }\n"
-  "    outFileWritten = GGS_Bool (needToWrite) ;\n"
-  "    if (needToWrite) {\n"
-  "      if (Compiler::performGeneration ()) {\n"
-  "        const bool verboseOptionOn = true ;\n"
-  "        bool ok = FileManager::makeDirectoryIfDoesNotExist (inFilePath.mString.deletingLastPathComponent ()) ;\n"
-  "        if (! ok) {\n"
-  "          String message = \"cannot create '\" ;\n"
-  "          message.appendString (inFilePath.mString) ;\n"
-  "          message.appendCString (\"' directory\") ;\n"
-  "          inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
-  "          outFileWritten.drop () ;\n"
-  "        }else{\n"
-  "          ok = FileManager::writeStringToFile (mString, inFilePath.mString) ;\n"
-  "          if (ok && verboseOptionOn && fileAlreadyExists) {\n"
-  "            ggs_printFileOperationSuccess (String (\"Replaced '\") + inFilePath.mString + \"'.\\n\") ;\n"
-  "          }else if (ok && verboseOptionOn && ! fileAlreadyExists) {\n"
-  "            ggs_printFileCreationSuccess (String (\"Created '\") + inFilePath.mString + \"'.\\n\") ;\n"
-  "          }else if (! ok) {\n"
-  "            String message = \"cannot write '\" ;\n"
-  "            message.appendString (inFilePath.mString) ;\n"
-  "            message.appendCString (\"' file\") ;\n"
-  "            inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
-  "            outFileWritten.drop () ;\n"
-  "          }\n"
-  "        }\n"
-  "      }else{\n"
-  "        ggs_printWarning (inCompiler, SourceTextInString (), IssueWithFixIt (), String (\"Need to write '\") + inFilePath.mString + \"'.\" COMMA_THERE) ;\n"
-  "      }\n"
-  "    }\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_string::method_writeToExecutableFile (GGS_string inFilePath,\n"
-  "                                                  Compiler * inCompiler\n"
-  "                                                  COMMA_LOCATION_ARGS) const {\n"
-  "  if (isValid () && inFilePath.isValid ()) {\n"
-  "    const bool fileAlreadyExists = FileManager::fileExistsAtPath (inFilePath.mString) ;\n"
-  "    if (Compiler::performGeneration ()) {\n"
-  "      const bool verboseOptionOn = true ;\n"
-  "      const bool ok = FileManager::writeStringToExecutableFile (mString, inFilePath.mString) ;\n"
-  "      if (ok && verboseOptionOn && fileAlreadyExists) {\n"
-  "        ggs_printFileOperationSuccess (String (\"Replaced '\") + inFilePath.mString + \"'.\\n\") ;\n"
-  "      }else if (ok && verboseOptionOn && ! fileAlreadyExists) {\n"
-  "        ggs_printFileCreationSuccess (String (\"Created '\") + inFilePath.mString + \"'.\\n\") ;\n"
-  "      }else if (! ok) {\n"
-  "        String message = \"cannot write '\" ;\n"
-  "        message.appendString (inFilePath.mString) ;\n"
-  "        message.appendCString (\"' file\") ;\n"
-  "        inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
-  "      }\n"
-  "    }else{\n"
-  "      ggs_printWarning (inCompiler, SourceTextInString (), IssueWithFixIt (), String (\"Need to write '\") + inFilePath.mString + \"'.\" COMMA_THERE) ;\n"
-  "    }\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_string::method_writeToExecutableFileWhenDifferentContents (GGS_string inFilePath,\n"
-  "                                                                       GGS_Bool & outFileWritten,\n"
-  "                                                                       Compiler * inCompiler\n"
-  "                                                                       COMMA_LOCATION_ARGS) const {\n"
-  "  if (isValid () && inFilePath.isValid ()) {\n"
-  "    bool needToWrite = true ;\n"
-  "    const bool fileAlreadyExists = FileManager::fileExistsAtPath (inFilePath.mString) ;\n"
-  "    if (fileAlreadyExists) {\n"
-  "      inCompiler->logFileRead (inFilePath.mString) ;\n"
-  "      const String readContents = FileManager::stringWithContentOfFile (inFilePath.mString) ;\n"
-  "      needToWrite = mString.compare (readContents) != 0 ;\n"
-  "    }\n"
-  "    outFileWritten = GGS_Bool (needToWrite) ;\n"
-  "    if (needToWrite) {\n"
-  "      if (Compiler::performGeneration ()) {\n"
-  "        const bool verboseOptionOn = true ;\n"
-  "        bool ok = FileManager::makeDirectoryIfDoesNotExist (inFilePath.mString.deletingLastPathComponent ()) ;\n"
-  "        if (! ok) {\n"
-  "          String message = \"cannot create '\" ;\n"
-  "          message.appendString (inFilePath.mString) ;\n"
-  "          message.appendCString (\"' directory\") ;\n"
-  "          inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
-  "          outFileWritten.drop () ;\n"
-  "        }else{\n"
-  "          ok = FileManager::writeStringToExecutableFile (mString, inFilePath.mString) ;\n"
-  "          if (ok && verboseOptionOn && fileAlreadyExists) {\n"
-  "            ggs_printFileOperationSuccess (String (\"Replaced '\") + inFilePath.mString + \"'.\\n\") ;\n"
-  "          }else if (ok && verboseOptionOn && ! fileAlreadyExists) {\n"
-  "            ggs_printFileCreationSuccess (String (\"Created '\") + inFilePath.mString + \"'.\\n\") ;\n"
-  "          }else if (! ok) {\n"
-  "            String message = \"cannot write '\" ;\n"
-  "            message.appendString (inFilePath.mString) ;\n"
-  "            message.appendCString (\"' file\") ;\n"
-  "            inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
-  "            outFileWritten.drop () ;\n"
-  "          }\n"
-  "        }\n"
-  "      }else{\n"
-  "        ggs_printWarning (inCompiler, SourceTextInString (), IssueWithFixIt (), String (\"Need to write '\") + inFilePath.mString + \"'.\" COMMA_THERE) ;\n"
-  "      }\n"
-  "    }\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_string::method_makeSymbolicLinkWithPath (GGS_string inPath,\n"
-  "                                                     Compiler * inCompiler\n"
-  "                                                     COMMA_LOCATION_ARGS) const {\n"
-  "  if (isValid () && inPath.isValid ()) {\n"
-  "    const bool ok = FileManager::makeSymbolicLinkWithPath (inPath.mString, mString) ;\n"
-  "    if (! ok) {\n"
-  "        String s = \"'@string makeSymbolicLinkWithPath' error; cannot make a symbolic link with receiver's value '\" ;\n"
-  "        s.appendString (mString) ;\n"
-  "        s.appendCString (\"' and path given '\") ;\n"
-  "        s.appendString (inPath.mString) ;\n"
-  "        s.appendCString (\"' by argument's value\") ;\n"
-  "        inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;\n"
-  "    }\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "//     Setters\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "#ifdef PRAGMA_MARK_ALLOWED\n"
-  "  #pragma mark Setters\n"
-  "#endif\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_string::setter_appendSpacesUntilColumn (GGS_u_33__32_ inColumnIndex,\n"
-  "                                                    Compiler * /* inCompiler */\n"
-  "                                                    COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "  if (isValid () && inColumnIndex.isValid ()) {\n"
-  "    mString.appendSpacesUntilColumn (inColumnIndex.u32 ()) ;\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_string::setter_setCapacity (GGS_u_33__32_ inNewCapacity,\n"
-  "                                        Compiler * inCompiler\n"
-  "                                        COMMA_LOCATION_ARGS) {\n"
-  "  if (isValid () && inNewCapacity.isValid ()) {\n"
-  "    if (inNewCapacity.u32 () <= ((uint32_t) INT32_MAX)) {\n"
-  "      mString.setCapacity (int32_t (inNewCapacity.u32 ())) ;\n"
-  "    }else{\n"
-  "      String message = \"setCapacity argument value (\" ;\n"
-  "      message.appendUnsigned (inNewCapacity.u32 ()) ;\n"
-  "      message.appendCString (\") too large (should be <= 2**31-1)\") ;\n"
-  "      inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
-  "    }\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_string::setter_incIndentation (GGS_u_33__32_ inIndentation,\n"
-  "                                           Compiler * /* inCompiler */\n"
-  "                                           COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "  if (isValid () && inIndentation.isValid ()) {\n"
-  "    mString.incIndentation ((int32_t) inIndentation.u32 ()) ;\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_string::setter_decIndentation (GGS_u_33__32_ inIndentation,\n"
-  "                                           Compiler * /* inCompiler */\n"
-  "                                           COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "  if (isValid () && inIndentation.isValid ()) {\n"
-  "    mString.incIndentation (- ((int32_t) inIndentation.u32 ())) ;\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_string::setter_setCharacterAtIndex (GGS_Char inCharacter,\n"
-  "                                                GGS_u_33__32_ inIndex,\n"
-  "                                                Compiler * inCompiler\n"
-  "                                                COMMA_LOCATION_ARGS) {\n"
-  "  if (isValid () && (inCharacter.isValid ()) && (inIndex.isValid ())) {\n"
-  "    const int32_t idx = (int32_t) inIndex.u32 () ;\n"
-  "    const int32_t stringLength = mString.length () ;\n"
-  "    if (idx >= stringLength) {\n"
-  "      String message = \"string index (\" ;\n"
-  "      message.appendSigned (idx) ;\n"
-  "      message.appendCString (\") too large (string length: \") ;\n"
-  "      message.appendSigned (stringLength) ;\n"
-  "      message.appendCString (\")\") ;\n"
-  "      inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      mString.setCharAtIndex (inCharacter.charValue (), idx COMMA_THERE) ;\n"
-  "    }\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_string::setter_insertCharacterAtIndex (GGS_Char inCharacter,\n"
-  "                                                   GGS_u_33__32_ inIndex,\n"
-  "                                                   Compiler * inCompiler\n"
-  "                                                   COMMA_LOCATION_ARGS) {\n"
-  "  if (isValid () && (inCharacter.isValid ()) && (inIndex.isValid ())) {\n"
-  "    const int32_t idx = int32_t (inIndex.u32 ()) ;\n"
-  "    const int32_t stringLength = mString.length () ;\n"
-  "    if (idx > stringLength) {\n"
-  "      String message = \"string index (\" ;\n"
-  "      message.appendSigned (idx) ;\n"
-  "      message.appendCString (\") too large (string length: \") ;\n"
-  "      message.appendSigned (stringLength) ;\n"
-  "      message.appendCString (\")\") ;\n"
-  "      inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      mString.insertCharacterAtIndex (inCharacter.charValue (), idx COMMA_THERE) ;\n"
-  "    }\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_string::setter_removeCharacterAtIndex (GGS_Char & outChar,\n"
-  "                                                   GGS_u_33__32_ inIndex,\n"
-  "                                                   Compiler * inCompiler\n"
-  "                                                   COMMA_LOCATION_ARGS) {\n"
-  "  outChar.drop () ;\n"
-  "  if (isValid () && (inIndex.isValid ())) {\n"
-  "    const int32_t idx = int32_t (inIndex.u32 ()) ;\n"
-  "    const int32_t stringLength = mString.length () ;\n"
-  "    if (idx >= stringLength) {\n"
-  "      String message = \"string index (\" ;\n"
-  "      message.appendSigned (idx) ;\n"
-  "      message.appendCString (\") too large (string length: \") ;\n"
-  "      message.appendSigned (stringLength) ;\n"
-  "      message.appendCString (\")\") ;\n"
-  "      inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      outChar = GGS_Char (mString.charAtIndex (idx COMMA_HERE)) ;\n"
-  "      mString.removeCountFromIndex (1, idx COMMA_THERE) ;\n"
-  "    }\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "//     Type methods\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "#ifdef PRAGMA_MARK_ALLOWED\n"
-  "  #pragma mark Type methods\n"
-  "#endif\n"
-  "\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_string::class_method_deleteFile (GGS_string inFilePath,\n"
-  "                                             Compiler * inCompiler\n"
-  "                                             COMMA_LOCATION_ARGS) {\n"
-  "  if (inFilePath.isValid ()) {\n"
-  "    if (! Compiler::performGeneration ()) {\n"
-  "      ggs_printWarning (inCompiler, SourceTextInString (), IssueWithFixIt (), String (\"Need to delete '\") + inFilePath.mString + \"'.\\n\" COMMA_THERE) ;\n"
-  "    }else if (inFilePath.mString.length () == 0) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"cannot perform file delete: file name is an empty string\" COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      const String errorMessage = FileManager::deleteFile (inFilePath.mString) ;\n"
-  "      if (errorMessage.length () == 0) {\n"
-  "        ggs_printFileDeletionSuccess (String (\"Deleted '\") + inFilePath.mString + \"'.\\n\") ;\n"
-  "      }else{\n"
-  "        String message = \"cannot perform delete '\" ;\n"
-  "        message.appendString (inFilePath.mString) ;\n"
-  "        message.appendCString (\"' file: \") ;\n"
-  "        message.appendString (errorMessage) ;\n"
-  "        inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
-  "      }\n"
-  "    }\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_string::class_method_deleteFileIfExists (GGS_string inFilePath,\n"
-  "                                                     Compiler * inCompiler\n"
-  "                                                     COMMA_LOCATION_ARGS) {\n"
-  "  if ((inFilePath.isValid ()) && FileManager::fileExistsAtPath (inFilePath.mString)) {\n"
-  "    class_method_deleteFile (inFilePath, inCompiler COMMA_THERE) ;\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_string::class_method_removeEmptyDirectory (GGS_string inDirectoryPath,\n"
-  "                                                       Compiler * inCompiler\n"
-  "                                                       COMMA_LOCATION_ARGS) {\n"
-  "  if (inDirectoryPath.isValid ()) {\n"
-  "    if (! Compiler::performGeneration ()) {\n"
-  "      ggs_printWarning (inCompiler, SourceTextInString (), IssueWithFixIt (), String (\"Need to remove directory '\") + inDirectoryPath.mString + \"'.\\n\" COMMA_THERE) ;\n"
-  "    }else if (inDirectoryPath.mString.length () == 0) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"cannot perform directory removing: directory path is an empty string\" COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      const String errorMessage = FileManager::removeDirectory (inDirectoryPath.mString) ;\n"
-  "      if (errorMessage.length () > 0) {\n"
-  "        String message = \"cannot perform directory removing: \" ;\n"
-  "        message.appendString (errorMessage) ;\n"
-  "        inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
-  "      }\n"
-  "    }\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "static String recursiveRemoveDirectory (const String & inUnixDirectoryPath) {\n"
-  "  String result ;\n"
-  "  const String nativeStartPath = FileManager::nativePathWithUnixPath (inUnixDirectoryPath) ;\n"
-  "  DIR * dir = ::opendir (nativeStartPath.cString ()) ;\n"
-  "  if (dir != nullptr) {\n"
-  "    struct dirent  * current = readdir (dir) ;\n"
-  "    while ((current != nullptr) && (result.length () == 0)) {\n"
-  "      if ((strcmp (current->d_name, \".\") != 0) && (strcmp (current->d_name, \"..\") != 0)) {\n"
-  "        String name = nativeStartPath ;\n"
-  "        name.appendCString (\"/\") ;\n"
-  "        name.appendString (current->d_name) ;\n"
-  "        if (FileManager::directoryExistsWithNativePath (name)) {\n"
-  "          recursiveRemoveDirectory (name) ;\n"
-  "        }else if (FileManager::fileExistsAtPath (name)) {\n"
-  "          result = FileManager::deleteFile (name) ;\n"
-  "        }\n"
-  "      }\n"
-  "      current = readdir (dir) ;\n"
-  "    }\n"
-  "    closedir (dir) ;\n"
-  "  }\n"
-  "  if (result.length () == 0) {\n"
-  "    result = FileManager::removeDirectory (inUnixDirectoryPath) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_string::class_method_removeDirectoryRecursively (GGS_string inDirectoryPath,\n"
-  "                                                             Compiler * inCompiler\n"
-  "                                                             COMMA_LOCATION_ARGS) {\n"
-  "  if (inDirectoryPath.isValid ()) {\n"
-  "    if (! Compiler::performGeneration ()) {\n"
-  "      ggs_printWarning (inCompiler, SourceTextInString (), IssueWithFixIt (), String (\"Need to remove directory '\") + inDirectoryPath.mString + \"'.\\n\" COMMA_THERE) ;\n"
-  "    }else if (inDirectoryPath.mString.length () == 0) {\n"
-  "      inCompiler->onTheFlyRunTimeError (\"cannot perform directory removing: directory path is an empty string\" COMMA_THERE) ;\n"
-  "    }else{\n"
-  "      String errorMessage = recursiveRemoveDirectory (inDirectoryPath.mString) ;\n"
-  "      if (errorMessage.length () > 0) {\n"
-  "        String message = \"cannot perform directory removing: \" ;\n"
-  "        message.appendString (errorMessage) ;\n"
-  "        inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
-  "      }\n"
-  "    }\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "static bool writeFile (const String & inMessage,\n"
-  "                       const String & inFullPathName,\n"
-  "                       const U8Data & inCurrentData,\n"
-  "                       Compiler * inCompiler) {\n"
-  "  bool ok = true ;\n"
-  "  if (inCompiler->performGeneration ()) {\n"
-  "    const bool verboseOptionOn = true ;\n"
-  "    const String directory = inFullPathName.deletingLastPathComponent () ;\n"
-  "    FileManager::makeDirectoryIfDoesNotExist (directory) ;\n"
-  "    BinaryFileWrite binaryFile (inFullPathName) ;\n"
-  "    ok = binaryFile.isOpened () ;\n"
-  "    if (! ok) {\n"
-  "      String message = \"Cannot open '\" ;\n"
-  "      message.appendString (inFullPathName) ;\n"
-  "      message.appendCString (\"' file in write mode.\") ;\n"
-  "      inCompiler->onTheFlySemanticError (message COMMA_HERE) ;\n"
-  "    }\n"
-  "    binaryFile.appendData (inCurrentData) ;\n"
-  "  //--- Close file\n"
-  "    if (ok) {\n"
-  "      ok = binaryFile.close () ;\n"
-  "    }\n"
-  "    if (ok && verboseOptionOn) {\n"
-  "      ggs_printFileOperationSuccess (inMessage + \" '\" + inFullPathName + \"'.\\n\") ;\n"
-  "    }\n"
-  "  }else{\n"
-  "    ggs_printWarning (inCompiler, SourceTextInString(), IssueWithFixIt (), String (\"Need to write '\") + inFullPathName + \"'.\" COMMA_HERE) ;\n"
-  "  }\n"
-  "  return ok ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "static bool updateFile (const String & inFullPathName,\n"
-  "                        const String & inContents,\n"
-  "                        Compiler * inCompiler) {\n"
-  "  U8Data currentData ; currentData.appendString (inContents) ;\n"
-  "//--- Compare file length\n"
-  "  const uint64_t fileSize = FileManager::fileSize (inFullPathName) ;\n"
-  "  bool needsToWriteFile = fileSize != (uint64_t) currentData.count () ;\n"
-  "  bool ok = true ;\n"
-  "//--- Read file\n"
-  "  if (! needsToWriteFile) {\n"
-  "    U8Data fileData ;\n"
-  "    ok = FileManager::binaryDataWithContentOfFile (inFullPathName, fileData) ;\n"
-  "    if (ok) {\n"
-  "      needsToWriteFile = fileData != currentData ;\n"
-  "    }\n"
-  "  }\n"
-  "//--- File needs to be updated\n"
-  "  if (ok && needsToWriteFile) {\n"
-  "    ok = writeFile (\"Updated\", inFullPathName, currentData, inCompiler) ;\n"
-  "  }\n"
-  "  return ok ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "static void generateFile (const String & inStartPath,\n"
-  "                          const String & inFileName,\n"
-  "                          const String & inContents,\n"
-  "                          const bool inMakeExecutable,\n"
-  "                          Compiler * inCompiler) {\n"
-  "  bool ok = true ;\n"
-  "//--- File exists \?\n"
-  "  const GenericUniqueArray <String> directoriesToExclude ;\n"
-  "  const String fullPathName = FileManager::findFileInDirectory (inStartPath, inFileName, directoriesToExclude) ;\n"
-  "  if (fullPathName.length () == 0) { // No, does not exist\n"
-  "    U8Data currentData ; currentData.appendString (inContents) ;\n"
-  "    ok = writeFile (\"Created\", inStartPath + \"/\" + inFileName, currentData, inCompiler) ;\n"
-  "  }else{ //--- File exists: read it\n"
-  "    ok = updateFile (fullPathName, inContents, inCompiler) ;\n"
-  "  }\n"
-  "//--- Make file executable\n"
-  "  if (ok && inMakeExecutable) {\n"
-  "    #if COMPILE_FOR_WINDOWS == 0\n"
-  "      struct stat fileStat ;\n"
-  "      ::stat (fullPathName.cString (), & fileStat) ;\n"
-  "      ::chmod (fullPathName.cString (), fileStat.st_mode | S_IXUSR | S_IXGRP | S_IXOTH) ;\n"
-  "    #endif\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_string::class_method_generateFile (GGS_string inStartPath,\n"
-  "                                               GGS_string inFileName,\n"
-  "                                               GGS_string inContents,\n"
-  "                                               Compiler * inCompiler\n"
-  "                                               COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "  if (inStartPath.isValid () && inFileName.isValid () && inContents.isValid ()) {\n"
-  "    generateFile (inStartPath.mString, inFileName.mString, inContents.mString, false, inCompiler) ;\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_string::class_method_generateFileWithPattern (GGS_string inStartPath,\n"
-  "                                                          GGS_string inFileName,\n"
-  "                                                          GGS_string inLineCommentPrefix,\n"
-  "                                                          GGS_string inHeader,\n"
-  "                                                          GGS_string inDefaultUserZone1,\n"
-  "                                                          GGS_string inGeneratedZone2,\n"
-  "                                                          GGS_string inDefaultUserZone2,\n"
-  "                                                          GGS_string inGeneratedZone3,\n"
-  "                                                          GGS_Bool inMakeExecutable,\n"
-  "                                                          Compiler * inCompiler\n"
-  "                                                          COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "  const bool built = (inStartPath.isValid ())\n"
-  "    && (inFileName.isValid ())\n"
-  "    && (inLineCommentPrefix.isValid ())\n"
-  "    && (inDefaultUserZone1.isValid ())\n"
-  "    && (inHeader.isValid ())\n"
-  "    && (inDefaultUserZone2.isValid ())\n"
-  "    && (inDefaultUserZone2.isValid ())\n"
-  "    && (inGeneratedZone3.isValid ())\n"
-  "    && (inMakeExecutable.isValid ())\n"
-  "  ;\n"
-  "  if (built) {\n"
-  "    GenericUniqueArray <String> directoriesToExclude ;\n"
-  "    inCompiler->generateFileWithPatternFromPathes (\n"
-  "      inStartPath.mString,\n"
-  "      directoriesToExclude,\n"
-  "      inLineCommentPrefix.mString,\n"
-  "      inFileName.mString,\n"
-  "      inHeader.mString,\n"
-  "      inDefaultUserZone1.mString,\n"
-  "      inGeneratedZone2.mString,\n"
-  "      inDefaultUserZone2.mString,\n"
-  "      inGeneratedZone3.mString,\n"
-  "      inMakeExecutable.boolValue ()\n"
-  "    ) ;\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-   ;
-
-const RegularFileWrapper gWrapperFile_119_libpmFileWrapper (
-  "GGS_string.cpp",
-  "cpp",
-  true, // Text file
- 41916, // Text length
-  gWrapperFileContent_119_libpmFileWrapper
-) ;
-
-//--- File 'galgas/GGS_timer.cpp'
+//--- File 'galgas/GGS_Timer.cpp'
 
 const char * gWrapperFileContent_123_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
@@ -37823,14 +36477,14 @@ const char * gWrapperFileContent_123_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_Timer::getter_description (UNUSED_LOCATION_ARGS) const {\n"
+  "GGS_String GGS_Timer::getter_description (UNUSED_LOCATION_ARGS) const {\n"
   "  String s ;\n"
   "  if (!isValid ()) {\n"
   "    s.appendCString (\"<not built>\") ;\n"
   "  }else{\n"
   "    s.appendString (mTimer.timeString ()) ;\n"
   "  }\n"
-  "  return GGS_string (s) ;\n"
+  "  return GGS_String (s) ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -37887,10 +36541,10 @@ const char * gWrapperFileContent_123_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_Timer::getter_string (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
+  "GGS_String GGS_Timer::getter_string (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
   "  if (isValid ()) {\n"
-  "    result = GGS_string (mTimer.timeString ()) ;\n"
+  "    result = GGS_String (mTimer.timeString ()) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -37899,14 +36553,14 @@ const char * gWrapperFileContent_123_libpmFileWrapper =
    ;
 
 const RegularFileWrapper gWrapperFile_123_libpmFileWrapper (
-  "GGS_timer.cpp",
+  "GGS_Timer.cpp",
   "cpp",
   true, // Text file
  2631, // Text length
   gWrapperFileContent_123_libpmFileWrapper
 ) ;
 
-//--- File 'galgas/GGS_u16.cpp'
+//--- File 'galgas/GGS_U16.cpp'
 
 const char * gWrapperFileContent_106_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
@@ -38094,49 +36748,49 @@ const char * gWrapperFileContent_106_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_U_31__36_::getter_string (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
+  "GGS_String GGS_U_31__36_::getter_string (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
   "  if (isValid ()) {\n"
   "    String s ;\n"
   "    s.appendUnsigned (mU16) ;\n"
-  "    result = GGS_string (s) ;\n"
+  "    result = GGS_String (s) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_U_31__36_::getter_description (UNUSED_LOCATION_ARGS) const {\n"
+  "GGS_String GGS_U_31__36_::getter_description (UNUSED_LOCATION_ARGS) const {\n"
   "  String s ;\n"
   "  if (isValid ()) {\n"
   "    s.appendUnsigned (mU16) ;\n"
   "  }else{\n"
   "    s.appendCString (\"<not built>\") ;\n"
   "  }\n"
-  "  return GGS_string (s) ;\n"
+  "  return GGS_String (s) ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_U_31__36_::getter_hexString (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
+  "GGS_String GGS_U_31__36_::getter_hexString (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
   "  if (isValid ()) {\n"
   "    String s ;\n"
   "    s.appendCString (\"0x\") ;\n"
   "    s.appendUnsignedHex (mU16) ;\n"
-  "    result = GGS_string (s) ;\n"
+  "    result = GGS_String (s) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_U_31__36_::getter_xString (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
+  "GGS_String GGS_U_31__36_::getter_xString (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
   "  if (isValid ()) {\n"
   "    String s ;\n"
   "    s.appendUnsignedHex (mU16) ;\n"
-  "    result = GGS_string (s) ;\n"
+  "    result = GGS_String (s) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -38492,14 +37146,14 @@ const char * gWrapperFileContent_106_libpmFileWrapper =
    ;
 
 const RegularFileWrapper gWrapperFile_106_libpmFileWrapper (
-  "GGS_u16.cpp",
+  "GGS_U16.cpp",
   "cpp",
   true, // Text file
  19927, // Text length
   gWrapperFileContent_106_libpmFileWrapper
 ) ;
 
-//--- File 'galgas/GGS_u32.cpp'
+//--- File 'galgas/GGS_U32.cpp'
 
 const char * gWrapperFileContent_142_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
@@ -38741,48 +37395,48 @@ const char * gWrapperFileContent_142_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_u_33__32_::getter_string (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
+  "GGS_String GGS_u_33__32_::getter_string (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
   "  if (isValid ()) {\n"
   "    String s ;\n"
   "    s.appendUnsigned (mU32) ;\n"
-  "    result = GGS_string (s) ;\n"
+  "    result = GGS_String (s) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_u_33__32_::getter_description (UNUSED_LOCATION_ARGS) const {\n"
+  "GGS_String GGS_u_33__32_::getter_description (UNUSED_LOCATION_ARGS) const {\n"
   "  String s ;\n"
   "  if (isValid ()) {\n"
   "    s.appendUnsigned (mU32) ;\n"
   "  }else{\n"
   "    s.appendCString (\"<not built>\") ;\n"
   "  }\n"
-  "  return GGS_string (s) ;\n"
+  "  return GGS_String (s) ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_u_33__32_::getter_hexString (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
+  "GGS_String GGS_u_33__32_::getter_hexString (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
   "  if (isValid ()) {\n"
   "    String s ;\n"
   "    s.appendCString (\"0x\") ;\n"
   "    s.appendUnsignedHex (mU32) ;\n"
-  "    result = GGS_string (s) ;\n"
+  "    result = GGS_String (s) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_u_33__32_::getter_hexStringSeparatedBy (const GGS_Char & inSeparator,\n"
+  "GGS_String GGS_u_33__32_::getter_hexStringSeparatedBy (const GGS_Char & inSeparator,\n"
   "                                                  const GGS_u_33__32_ & inGroup,\n"
   "                                                  Compiler * inCompiler\n"
   "                                                  COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
+  "  GGS_String result ;\n"
   "  if (isValid () && inSeparator.isValid () && inGroup.isValid ()) {\n"
   "    const int group = (int) inGroup.u32 () ;\n"
   "    if (group <= 0) {\n"
@@ -38794,7 +37448,7 @@ const char * gWrapperFileContent_142_libpmFileWrapper =
   "      for (int i = (int) (s.length () - group) ; i > 0 ; i -= group) {\n"
   "        s.insertCharacterAtIndex (separator, i COMMA_HERE) ;\n"
   "      }\n"
-  "      result = GGS_string (String (\"0x\") + s) ;\n"
+  "      result = GGS_String (String (\"0x\") + s) ;\n"
   "    }\n"
   "  }\n"
   "  return result ;\n"
@@ -38802,12 +37456,12 @@ const char * gWrapperFileContent_142_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_u_33__32_::getter_xString (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
+  "GGS_String GGS_u_33__32_::getter_xString (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
   "  if (isValid ()) {\n"
   "    String s ;\n"
   "    s.appendUnsignedHex (mU32) ;\n"
-  "    result = GGS_string (s) ;\n"
+  "    result = GGS_String (s) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -39167,14 +37821,14 @@ const char * gWrapperFileContent_142_libpmFileWrapper =
    ;
 
 const RegularFileWrapper gWrapperFile_142_libpmFileWrapper (
-  "GGS_u32.cpp",
+  "GGS_U32.cpp",
   "cpp",
   true, // Text file
  23131, // Text length
   gWrapperFileContent_142_libpmFileWrapper
 ) ;
 
-//--- File 'galgas/GGS_u64.cpp'
+//--- File 'galgas/GGS_U64.cpp'
 
 const char * gWrapperFileContent_115_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
@@ -39213,7 +37867,7 @@ const char * gWrapperFileContent_115_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_U_36__34_ GGS_U_36__34_::class_func_uint_36__34_MaskWithCompressedBitString (const GGS_string & inBitString,\n"
+  "GGS_U_36__34_ GGS_U_36__34_::class_func_uint_36__34_MaskWithCompressedBitString (const GGS_String & inBitString,\n"
   "                                                                                 Compiler * inCompiler\n"
   "                                                                                 COMMA_LOCATION_ARGS) {\n"
   "  GGS_U_36__34_ result ;\n"
@@ -39241,7 +37895,7 @@ const char * gWrapperFileContent_115_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_U_36__34_ GGS_U_36__34_::class_func_uint_36__34_BaseValueWithCompressedBitString (const GGS_string & inBitString,\n"
+  "GGS_U_36__34_ GGS_U_36__34_::class_func_uint_36__34_BaseValueWithCompressedBitString (const GGS_String & inBitString,\n"
   "                                                                                      Compiler * inCompiler\n"
   "                                                                                      COMMA_LOCATION_ARGS) {\n"
   "  GGS_U_36__34_ result ;\n"
@@ -39269,7 +37923,7 @@ const char * gWrapperFileContent_115_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_U_36__34_ GGS_U_36__34_::class_func_uint_36__34_WithBitString (const GGS_string & inBitString,\n"
+  "GGS_U_36__34_ GGS_U_36__34_::class_func_uint_36__34_WithBitString (const GGS_String & inBitString,\n"
   "                                                                   Compiler * inCompiler\n"
   "                                                                   COMMA_LOCATION_ARGS) {\n"
   "  GGS_U_36__34_ result ;\n"
@@ -39723,48 +38377,48 @@ const char * gWrapperFileContent_115_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_U_36__34_::getter_string (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
+  "GGS_String GGS_U_36__34_::getter_string (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
   "  if (isValid ()) {\n"
   "    String s ;\n"
   "    s.appendUnsigned (mU64) ;\n"
-  "    result = GGS_string (s) ;\n"
+  "    result = GGS_String (s) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_U_36__34_::getter_description (UNUSED_LOCATION_ARGS) const {\n"
+  "GGS_String GGS_U_36__34_::getter_description (UNUSED_LOCATION_ARGS) const {\n"
   "  String s ;\n"
   "  if (isValid ()) {\n"
   "    s.appendUnsigned (mU64) ;\n"
   "  }else{\n"
   "    s.appendCString (\"<not built>\") ;\n"
   "  }\n"
-  "  return GGS_string (s) ;\n"
+  "  return GGS_String (s) ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_U_36__34_::getter_hexString (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
+  "GGS_String GGS_U_36__34_::getter_hexString (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
   "  if (isValid ()) {\n"
   "    String s ;\n"
   "    s.appendCString (\"0x\") ;\n"
   "    s.appendUnsignedHex16 (mU64) ;\n"
-  "    result = GGS_string (s) ;\n"
+  "    result = GGS_String (s) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_U_36__34_::getter_hexStringSeparatedBy (const GGS_Char & inSeparator,\n"
+  "GGS_String GGS_U_36__34_::getter_hexStringSeparatedBy (const GGS_Char & inSeparator,\n"
   "                                                       const GGS_u_33__32_ & inGroup,\n"
   "                                                       Compiler * inCompiler\n"
   "                                                       COMMA_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
+  "  GGS_String result ;\n"
   "  if (isValid () && inSeparator.isValid () && inGroup.isValid ()) {\n"
   "    const int group = (int) inGroup.u32 () ;\n"
   "    if (group <= 0) {\n"
@@ -39776,7 +38430,7 @@ const char * gWrapperFileContent_115_libpmFileWrapper =
   "      for (int i = (int) (s.length () - group) ; i > 0 ; i -= group) {\n"
   "        s.insertCharacterAtIndex (separator, i COMMA_HERE) ;\n"
   "      }\n"
-  "      result = GGS_string (String (\"0x\") + s) ;\n"
+  "      result = GGS_String (String (\"0x\") + s) ;\n"
   "    }\n"
   "  }\n"
   "  return result ;\n"
@@ -39784,12 +38438,12 @@ const char * gWrapperFileContent_115_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_U_36__34_::getter_xString (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
+  "GGS_String GGS_U_36__34_::getter_xString (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
   "  if (isValid ()) {\n"
   "    String s ;\n"
   "    s.appendUnsignedHex16 (mU64) ;\n"
-  "    result = GGS_string (s) ;\n"
+  "    result = GGS_String (s) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -39819,14 +38473,14 @@ const char * gWrapperFileContent_115_libpmFileWrapper =
    ;
 
 const RegularFileWrapper gWrapperFile_115_libpmFileWrapper (
-  "GGS_u64.cpp",
+  "GGS_U64.cpp",
   "cpp",
   true, // Text file
  23399, // Text length
   gWrapperFileContent_115_libpmFileWrapper
 ) ;
 
-//--- File 'galgas/GGS_u8.cpp'
+//--- File 'galgas/GGS_U8.cpp'
 
 const char * gWrapperFileContent_140_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
@@ -40014,49 +38668,49 @@ const char * gWrapperFileContent_140_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_U_38_::getter_string (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
+  "GGS_String GGS_U_38_::getter_string (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
   "  if (isValid ()) {\n"
   "    String s ;\n"
   "    s.appendUnsigned (mU8) ;\n"
-  "    result = GGS_string (s) ;\n"
+  "    result = GGS_String (s) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_U_38_::getter_description (UNUSED_LOCATION_ARGS) const {\n"
+  "GGS_String GGS_U_38_::getter_description (UNUSED_LOCATION_ARGS) const {\n"
   "  String s ;\n"
   "  if (isValid ()) {\n"
   "    s.appendUnsigned (mU8) ;\n"
   "  }else{\n"
   "    s.appendCString (\"<not built>\") ;\n"
   "  }\n"
-  "  return GGS_string (s) ;\n"
+  "  return GGS_String (s) ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_U_38_::getter_hexString (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
+  "GGS_String GGS_U_38_::getter_hexString (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
   "  if (isValid ()) {\n"
   "    String s ;\n"
   "    s.appendCString (\"0x\") ;\n"
   "    s.appendUnsignedHex (mU8) ;\n"
-  "    result = GGS_string (s) ;\n"
+  "    result = GGS_String (s) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_U_38_::getter_xString (UNUSED_LOCATION_ARGS) const {\n"
-  "  GGS_string result ;\n"
+  "GGS_String GGS_U_38_::getter_xString (UNUSED_LOCATION_ARGS) const {\n"
+  "  GGS_String result ;\n"
   "  if (isValid ()) {\n"
   "    String s ;\n"
   "    s.appendUnsignedHex (mU8) ;\n"
-  "    result = GGS_string (s) ;\n"
+  "    result = GGS_String (s) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -40412,7 +39066,7 @@ const char * gWrapperFileContent_140_libpmFileWrapper =
    ;
 
 const RegularFileWrapper gWrapperFile_140_libpmFileWrapper (
-  "GGS_u8.cpp",
+  "GGS_U8.cpp",
   "cpp",
   true, // Text file
  19078, // Text length
@@ -41164,7 +39818,7 @@ const char * gWrapperFileContent_129_libpmFileWrapper =
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
   "  private: static void populateKeyList (const OptionalSharedRef <GenericMapNode> & inNode,\n"
-  "                                        GGS__5B_lstring_5D_ & ioList) {\n"
+  "                                        GGS__5B_lString_5D_ & ioList) {\n"
   "    if (inNode.isNotNil ()) {\n"
   "      populateKeyList (inNode->mInfPtr, ioList) ;\n"
   "      ioList.plusPlusAssignOperation (inNode->mSharedInfo->mProperty_lkey COMMA_HERE) ;\n"
@@ -41302,7 +39956,7 @@ const char * gWrapperFileContent_129_libpmFileWrapper =
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
-  "  public: void populateKeyList (GGS__5B_lstring_5D_ & ioList) const {\n"
+  "  public: void populateKeyList (GGS__5B_lString_5D_ & ioList) const {\n"
   "    GenericMapNode <INFO>::populateKeyList (mRootNode, ioList) ;\n"
   "  }\n"
   "\n"
@@ -42237,8 +40891,8 @@ const char * gWrapperFileContent_127_libpmFileWrapper =
   "\n"
   "void appendFixItActions (GenericArray <FixItDescription> & ioArray,\n"
   "                         const EnumFixItKind inKind,\n"
-  "                         const GGS__5B_string_5D_ & inList) {\n"
-  "  UpEnumerator__5B_string_5D_ enumerator (inList) ;\n"
+  "                         const GGS__5B_String_5D_ & inList) {\n"
+  "  UpEnumerator__5B_String_5D_ enumerator (inList) ;\n"
   "  while (enumerator.hasCurrentObject ()) {\n"
   "    const String s = enumerator.current (HERE).stringValue () ;\n"
   "    ioArray.appendObject (FixItDescription (inKind, s)) ;\n"
@@ -42250,8 +40904,8 @@ const char * gWrapperFileContent_127_libpmFileWrapper =
   "\n"
   "void appendFixItActions (GenericArray <FixItDescription> & ioArray,\n"
   "                         const EnumFixItKind inKind,\n"
-  "                         const GGS__5B_lstring_5D_ & inList) {\n"
-  "  UpEnumerator__5B_lstring_5D_ enumerator (inList) ;\n"
+  "                         const GGS__5B_lString_5D_ & inList) {\n"
+  "  UpEnumerator__5B_lString_5D_ enumerator (inList) ;\n"
   "  while (enumerator.hasCurrentObject ()) {\n"
   "    const String s = enumerator.current (HERE).mProperty_string.stringValue () ;\n"
   "    ioArray.appendObject (FixItDescription (inKind, s)) ;\n"
@@ -42276,7 +40930,7 @@ const char * gWrapperFileContent_127_libpmFileWrapper =
   "\n"
   "void appendFixItActions (GenericArray <FixItDescription> & ioArray,\n"
   "                         const EnumFixItKind inKind,\n"
-  "                         const GGS_string & inString) {\n"
+  "                         const GGS_String & inString) {\n"
   "  const String s = inString.stringValue () ;\n"
   "  ioArray.appendObject (FixItDescription (inKind, s)) ;\n"
   "}\n"
@@ -42311,9 +40965,9 @@ const char * gWrapperFileContent_100_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "class GGS__5B_lstring_5D_ ;\n"
-  "class GGS__5B_string_5D_ ;\n"
-  "class GGS_string ;\n"
+  "class GGS__5B_lString_5D_ ;\n"
+  "class GGS__5B_String_5D_ ;\n"
+  "class GGS_String ;\n"
   "class GGS_StringSet ;\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -42365,19 +41019,19 @@ const char * gWrapperFileContent_100_libpmFileWrapper =
   "\n"
   "void appendFixItActions (GenericArray <FixItDescription> & ioArray,\n"
   "                         const EnumFixItKind inKind,\n"
-  "                         const GGS__5B_lstring_5D_ & inList) ;\n"
+  "                         const GGS__5B_lString_5D_ & inList) ;\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "void appendFixItActions (GenericArray <FixItDescription> & ioArray,\n"
   "                         const EnumFixItKind inKind,\n"
-  "                         const GGS__5B_string_5D_ & inList) ;\n"
+  "                         const GGS__5B_String_5D_ & inList) ;\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "void appendFixItActions (GenericArray <FixItDescription> & ioArray,\n"
   "                         const EnumFixItKind inKind,\n"
-  "                         const GGS_string & inString) ;\n"
+  "                         const GGS_String & inString) ;\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
@@ -42997,7 +41651,7 @@ const char * gWrapperFileContent_103_libpmFileWrapper =
   "      syntaxTreeDescriptionString.appendCString (\"}\\n\") ;\n"
   "      const String dotFilePath = sourceFilePath ().deletingPathExtension () + String (\".dot\") ;\n"
   "      GGS_Bool fileWritten ;\n"
-  "      GGS_string (syntaxTreeDescriptionString).method_writeToFileWhenDifferentContents (GGS_string (dotFilePath), fileWritten, this COMMA_HERE) ;\n"
+  "      GGS_String (syntaxTreeDescriptionString).method_writeToFileWhenDifferentContents (GGS_String (dotFilePath), fileWritten, this COMMA_HERE) ;\n"
   "    }\n"
   "  //--- Set current read location to 0\n"
   "    listForSecondPassParsing.copyTo (mArrayForSecondPassParsing) ;\n"
@@ -43319,7 +41973,7 @@ const char * gWrapperFileContent_103_libpmFileWrapper =
   "      syntaxTreeDescriptionString.appendCString (\"}\\n\") ;\n"
   "      const String dotFilePath = sourceFilePath ().deletingPathExtension () + \".dot\" ;\n"
   "      GGS_Bool fileWritten ;\n"
-  "      GGS_string (syntaxTreeDescriptionString).method_writeToFileWhenDifferentContents (GGS_string (dotFilePath), fileWritten, this COMMA_HERE) ;\n"
+  "      GGS_String (syntaxTreeDescriptionString).method_writeToFileWhenDifferentContents (GGS_String (dotFilePath), fileWritten, this COMMA_HERE) ;\n"
   "    }\n"
   "    if (executionModeIsSyntaxAnalysisOnly ()) {\n"
   "      gCout.appendCString (\"*** END OF PARSING (success: \") ;\n"
@@ -43966,7 +42620,7 @@ const char * gWrapperFileContent_141_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "void Lexique::enterIndexedValue (const uint32_t inIndexingKind,\n"
-  "                                 const GGS_lstring & inIndexedValue) {\n"
+  "                                 const GGS_lString & inIndexedValue) {\n"
   "  if ((nullptr != mIndexingDictionary) && inIndexedValue.isValid ()) {\n"
   "    const uint32_t tokenStartLocation = uint32_t (inIndexedValue.mProperty_location.startLocation ().index ()) ;\n"
   "    const uint32_t tokenLine = uint32_t (inIndexedValue.mProperty_location.startLocation ().lineNumber ()) ;\n"
@@ -45021,7 +43675,7 @@ const char * gWrapperFileContent_114_libpmFileWrapper =
   "  public: void enterIndexing (const uint32_t inIndexingKind,\n"
   "                              const char * inIndexedKeyPosfix) ;\n"
   "  public: void enterIndexedValue (const uint32_t inIndexingKind,\n"
-  "                                  const GGS_lstring & inValue) ;\n"
+  "                                  const GGS_lString & inValue) ;\n"
   "  public: void enableIndexing (void) ;\n"
   "  public: void generateIndexFile (void) ;\n"
   "  protected: IndexingDictionary * mIndexingDictionary ;\n"
@@ -48567,19 +47221,19 @@ static const RegularFileWrapper * gWrapperAllFiles_libpmFileWrapper_9 [59] = {
   & gWrapperFile_149_libpmFileWrapper,
   & gWrapperFile_125_libpmFileWrapper,
   & gWrapperFile_113_libpmFileWrapper,
+  & gWrapperFile_137_libpmFileWrapper,
   & gWrapperFile_99_libpmFileWrapper,
+  & gWrapperFile_121_libpmFileWrapper,
   & gWrapperFile_104_libpmFileWrapper,
   & gWrapperFile_138_libpmFileWrapper,
-  & gWrapperFile_112_libpmFileWrapper,
-  & gWrapperFile_107_libpmFileWrapper,
-  & gWrapperFile_137_libpmFileWrapper,
-  & gWrapperFile_121_libpmFileWrapper,
   & gWrapperFile_130_libpmFileWrapper,
   & gWrapperFile_126_libpmFileWrapper,
+  & gWrapperFile_112_libpmFileWrapper,
   & gWrapperFile_155_libpmFileWrapper,
   & gWrapperFile_120_libpmFileWrapper,
   & gWrapperFile_148_libpmFileWrapper,
   & gWrapperFile_119_libpmFileWrapper,
+  & gWrapperFile_107_libpmFileWrapper,
   & gWrapperFile_123_libpmFileWrapper,
   & gWrapperFile_106_libpmFileWrapper,
   & gWrapperFile_142_libpmFileWrapper,

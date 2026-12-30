@@ -723,7 +723,7 @@
             { "path": "GenericDictionary.h" },
             { "path": "GenericMapRoot.h" },
             {
-              "path": "GGS_application.cpp",
+              "path": "GGS_Application.cpp",
               "target-membership": [
                 "galgas4/compile-sources",
                 "galgas4-debug/compile-sources",
@@ -735,7 +735,7 @@
                 "galgas4-debug/compile-sources",
               ],
             }, {
-              "path": "GGS_binaryset.cpp",
+              "path": "GGS_BinarySet.cpp",
               "target-membership": [
                 "galgas4/compile-sources",
                 "galgas4-debug/compile-sources",
@@ -753,13 +753,13 @@
                 "galgas4-debug/compile-sources",
               ],
             }, {
-              "path": "GGS_data.cpp",
+              "path": "GGS_Data.cpp",
               "target-membership": [
                 "galgas4/compile-sources",
                 "galgas4-debug/compile-sources",
               ],
             }, {
-              "path": "GGS_f64.cpp",
+              "path": "GGS_F64.cpp",
               "target-membership": [
                 "galgas4/compile-sources",
                 "galgas4-debug/compile-sources",
@@ -777,25 +777,25 @@
                 "galgas4-debug/compile-sources",
               ],
             }, {
-              "path": "GGS_s32.cpp",
+              "path": "GGS_S32.cpp",
               "target-membership": [
                 "galgas4/compile-sources",
                 "galgas4-debug/compile-sources",
               ],
             }, {
-              "path": "GGS_s64.cpp",
+              "path": "GGS_S64.cpp",
               "target-membership": [
                 "galgas4/compile-sources",
                 "galgas4-debug/compile-sources",
               ],
             }, {
-              "path": "GGS_string.cpp",
+              "path": "GGS_String.cpp",
               "target-membership": [
                 "galgas4/compile-sources",
                 "galgas4-debug/compile-sources",
               ],
             }, {
-              "path": "GGS_string-getters.cpp",
+              "path": "GGS_String-getters.cpp",
               "target-membership": [
                 "galgas4/compile-sources",
                 "galgas4-debug/compile-sources",
@@ -807,31 +807,31 @@
                 "galgas4-debug/compile-sources",
               ],
             }, {
-              "path": "GGS_timer.cpp",
+              "path": "GGS_Timer.cpp",
               "target-membership": [
                 "galgas4/compile-sources",
                 "galgas4-debug/compile-sources",
               ],
             }, {
-              "path": "GGS_u8.cpp",
+              "path": "GGS_U8.cpp",
               "target-membership": [
                 "galgas4/compile-sources",
                 "galgas4-debug/compile-sources",
               ],
             }, {
-              "path": "GGS_u16.cpp",
+              "path": "GGS_U16.cpp",
               "target-membership": [
                 "galgas4/compile-sources",
                 "galgas4-debug/compile-sources",
               ],
             }, {
-              "path": "GGS_u32.cpp",
+              "path": "GGS_U32.cpp",
               "target-membership": [
                 "galgas4/compile-sources",
                 "galgas4-debug/compile-sources",
               ],
             }, {
-              "path": "GGS_u64.cpp",
+              "path": "GGS_U64.cpp",
               "target-membership": [
                 "galgas4/compile-sources",
                 "galgas4-debug/compile-sources",

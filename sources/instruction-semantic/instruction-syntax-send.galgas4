@@ -54,15 +54,15 @@ final class @syntaxSendInstructionAST : @syntaxInstructionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSyntaxInstruction (let @lstring inUsefulnessCallerEntityName,
+  override proc analyzeSyntaxInstruction (let @lString inUsefulnessCallerEntityName,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                   let @analysisContext inAnalysisContext,
                                   ?!@unifiedTypeMap ioTypeMap,
                                   let @Bool inHasTranslateFeature,
                                   let @terminalMap _inTerminalMap,
-                                  let @string _inLexiqueName,
+                                  let @String _inLexiqueName,
                                   let @nonterminalMap _inNonterminalMap,
-                                  let @string _inComponentName,
+                                  let @String _inComponentName,
                                   let @StringSet _inIndexNameSet,
                                   ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
                                   ?!@localVarManager ioVariableMap,
@@ -84,7 +84,7 @@ final class @syntaxSendInstructionAST : @syntaxInstructionAST {
     )
   //--- Check expression type
     if expression.mResultType != inAnalysisContext.predefinedTypes.mStringType  then
-      error self.mInstructionLocation: "'send' expresion should be an @string expression"
+      error self.mInstructionLocation: "'send' expresion should be an @String expression"
     end
   //---
     ioInstructionListForGeneration ++= @syntaxSendInstructionForGeneration (
@@ -110,13 +110,13 @@ final class @syntaxSendInstructionForGeneration : @syntaxInstructionForGeneratio
                                        ?!@u32 ioTemporaryVariableIndex,
                                        ?!@StringSet ioUnusedVariableCppNameSet,
                                        let @Bool _inGenerateSyntaxDirectedTranslationString,
-                                       ?!@string ioGeneratedCode) {
+                                       ?!@String ioGeneratedCode) {
     self.mExpression.generateExpression
       (!?ioGeneratedCode,
       !?ioInclusionSet,
       !?ioTemporaryVariableIndex,
       !?ioUnusedVariableCppNameSet,
-      ?let @string sourceVar
+      ?let @String sourceVar
     )
   //---
     !?ioUnusedVariableCppNameSet.removeKey (gSyntaxDirectedTranslationResultVarName)

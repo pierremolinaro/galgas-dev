@@ -27,7 +27,7 @@ proc appendPredefinedTypesASTs (?!@galgasDeclarationAST ioDeclarations) {
   appendPredefinedArrayTypeAST (!?ioDeclarations, "U64")
 
   append_stringString_StructAST (!?ioDeclarations.mDeclarationList)
-  appendPredefinedArrayTypeAST (!?ioDeclarations, "stringString")
+  appendPredefinedArrayTypeAST (!?ioDeclarations, "StringString")
 
   ioDeclarations.mDeclarationList ++= @U8TypeDeclarationAST (!isPredefined: true)
 
@@ -42,10 +42,10 @@ proc appendPredefinedTypesASTs (?!@galgasDeclarationAST ioDeclarations) {
   ioDeclarations.mDeclarationList ++= @LocationTypeDeclarationAST (!isPredefined: true)
   ioDeclarations.mDeclarationList ++= @S32TypeDeclarationAST (!isPredefined: true)
   ioDeclarations.mDeclarationList ++= @S64TypeDeclarationAST (!isPredefined: true)
-  ioDeclarations.mDeclarationList ++= @stringTypeDeclarationAST (!isPredefined: true)
-  appendPredefinedArrayTypeAST (!?ioDeclarations, "string")
-  appendStructASTForTypeWithLocation (!?ioDeclarations.mDeclarationList, "string")
-  appendPredefinedArrayTypeAST (!?ioDeclarations, "lstring")
+  ioDeclarations.mDeclarationList ++= @StringTypeDeclarationAST (!isPredefined: true)
+  appendPredefinedArrayTypeAST (!?ioDeclarations, "String")
+  appendStructASTForTypeWithLocation (!?ioDeclarations.mDeclarationList, "String")
+  appendPredefinedArrayTypeAST (!?ioDeclarations, "lString")
   ioDeclarations.mDeclarationList ++= @u32TypeDeclarationAST (!isPredefined: true)
   appendPredefinedArrayTypeAST (!?ioDeclarations, "u32")
   ioDeclarations.mDeclarationList ++= @StringSetTypeDeclarationAST (!isPredefined: true)
@@ -68,7 +68,7 @@ proc appendPredefinedTypesASTs (?!@galgasDeclarationAST ioDeclarations) {
 //--------------------------------------------------------------------------------------------------
 
 private proc appendPredefinedArrayTypeAST (?!@galgasDeclarationAST ioDeclarations,
-                                           let @string inElementTypeName) {
+                                           let @String inElementTypeName) {
   let arrayTypeName = makeArrayTypeName (inElementTypeName)
   ioDeclarations.implicitTypeDeclarationSet ++= arrayTypeName
   ioDeclarations.mDeclarationList ++= @arrayTypeDeclarationAST (
@@ -82,7 +82,7 @@ private proc appendPredefinedArrayTypeAST (?!@galgasDeclarationAST ioDeclaration
 //--------------------------------------------------------------------------------------------------
 
 private proc appendStructASTForTypeWithLocation (?![@semanticDeclarationAST] ioDeclarationListASTs,
-                                                 let @string inElementTypeName) {
+                                                 let @String inElementTypeName) {
   var propertyList = [@propertyInCollectionAST] ()
   propertyList ++= @(
     !mutability: .mutableProperty,
@@ -102,7 +102,7 @@ private proc appendStructASTForTypeWithLocation (?![@semanticDeclarationAST] ioD
   )
   let type = @structDeclarationAST (
     !isPredefined: true,
-    @lstring ("l" + inElementTypeName, .here),
+    @lString ("l" + inElementTypeName, .here),
     propertyList,
     !enumeratedElementTypeName: "",
     !comparison: .equatable,
@@ -117,7 +117,7 @@ private proc append_stringString_StructAST (?![@semanticDeclarationAST] ioDeclar
   var propertyList = [@propertyInCollectionAST] ()
   propertyList ++= @(
     !mutability: .mutableProperty,
-    !typeName: "string".here,
+    !typeName: "String".here,
     !name: "left".here,
     .publicAccess,
     !hasSelector: false,
@@ -125,7 +125,7 @@ private proc append_stringString_StructAST (?![@semanticDeclarationAST] ioDeclar
   )
   propertyList ++= @(
     !mutability: .mutableProperty,
-    !typeName: "string".here,
+    !typeName: "String".here,
     !name: "right".here,
     .publicAccess,
     !hasSelector: false,
@@ -133,7 +133,7 @@ private proc append_stringString_StructAST (?![@semanticDeclarationAST] ioDeclar
   )
   let type = @structDeclarationAST (
     !isPredefined: true,
-    "stringString".here,
+    "StringString".here,
     propertyList,
     !enumeratedElementTypeName: "",
     !comparison: .equatable,
@@ -174,7 +174,7 @@ private proc appendStructASTForRangeType (?![@semanticDeclarationAST] ioDeclarat
 
 //--------------------------------------------------------------------------------------------------
 
-func predefinedTypesImplementation (@sortedLexicalStyleArray lexical_style_sorted_array) -> @string {
+func predefinedTypesImplementation (@sortedLexicalStyleArray lexical_style_sorted_array) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 
@@ -202,7 +202,7 @@ end
 
 //--------------------------------------------------------------------------------------------------
 
-func primitiveTypesHeaderPrologue () -> @string {
+func primitiveTypesHeaderPrologue () -> @String {
   result = """
 #pragma once
 

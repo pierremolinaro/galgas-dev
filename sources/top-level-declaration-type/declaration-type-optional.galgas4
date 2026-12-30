@@ -18,8 +18,8 @@
 //--------------------------------------------------------------------------------------------------
 
 final class @optionalTypeDeclarationAST : @semanticDeclarationAST {
-  private let @lstring optionalTypeName #initArgLabel
-  private let @lstring unwrappedTypeName #initArgLabel
+  private let @lString optionalTypeName #initArgLabel
+  private let @lString unwrappedTypeName #initArgLabel
   private let @Bool isUsefull #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -39,7 +39,7 @@ final class @optionalTypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func keyRepresentation () -> @string {
+  override func keyRepresentation () -> @String {
     result = "optional @" + self.optionalTypeName
   }
 
@@ -53,9 +53,9 @@ final class @optionalTypeDeclarationAST : @semanticDeclarationAST {
     ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
     ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
     ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let selfKey = @lstring ("@" + self.optionalTypeName, self.optionalTypeName.location)
+    let selfKey = @lString ("@" + self.optionalTypeName, self.optionalTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (selfKey, self)
-    let unwrappedKey = @lstring ("@" + self.unwrappedTypeName, self.unwrappedTypeName.location)
+    let unwrappedKey = @lString ("@" + self.unwrappedTypeName, self.unwrappedTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addEdge (!from: selfKey, !to: unwrappedKey)
   }
 
@@ -158,9 +158,9 @@ final class @optionalTypeDeclarationAST : @semanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc semanticAnalysis (
-    ?![@lstring] ioUsefulnessRootEntities,
+    ?![@lString] ioUsefulnessRootEntities,
     ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-    let @string _inProductDirectory,
+    let @String _inProductDirectory,
     let @semanticContext _inSemanticContext,
                                   ?!@unifiedTypeMap ioTypeMap,
     let @predefinedTypes _inPredefinedTypes,
@@ -199,7 +199,7 @@ final class @optionalTypeForGeneration : @semanticTypeForGeneration {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc appendDeclaration1 (?!@StringSet ioInclusionSet,
-                                     !@string outHeader) {
+                                     !@String outHeader) {
     self.unwrappedType.addHeaderFileName1 (!?ioInclusionSet)
     let selfTypeDefinition = self.mSelfTypeEntry.definition
     outHeader = optionalTypeHeader1 (
@@ -228,7 +228,7 @@ final class @optionalTypeForGeneration : @semanticTypeForGeneration {
 
   override proc appendSpecificImplementation (let @unifiedTypeMap _inTypeMap,
                                               ?!@StringSet ioInclusionSet,
-                                              !@string outImplementation) {
+                                              !@String outImplementation) {
     self.unwrappedType.addHeaderFileName (!?ioInclusionSet)
     self.mSelfTypeEntry.addHeaderFileName (!?ioInclusionSet)
     if self.weakType != .null then
@@ -249,9 +249,9 @@ final class @optionalTypeForGeneration : @semanticTypeForGeneration {
 
 //--------------------------------------------------------------------------------------------------
 
-private func optionalTypeHeader1 (@string type_name,
-                                  ?@string type_identifier,
-                                  ?@string unwrapped_type_identifier) -> @string {
+private func optionalTypeHeader1 (@String type_name,
+                                  ?@String type_identifier,
+                                  ?@String unwrapped_type_identifier) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //#(!" Phase 1: " + type_name + " optional")#
@@ -298,10 +298,10 @@ class GGS_#(!type_identifier)# {
 
 //--------------------------------------------------------------------------------------------------
 
-private func optionalTypeSpecificImplementation (@string type_name,
-                                                 ?@string type_identifier,
-                                                 ?@string unwrapped_type_identifier,
-                                                 ?@Bool generate_comparison) -> @string {
+private func optionalTypeSpecificImplementation (@String type_name,
+                                                 ?@String type_identifier,
+                                                 ?@String unwrapped_type_identifier,
+                                                 ?@Bool generate_comparison) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //#(!"Optional @" + type_name)#
@@ -380,14 +380,14 @@ ComparisonResult GGS_#(!type_identifier)#::objectCompare (const GGS_#(!type_iden
 end
 )#//--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_#(!type_identifier)#::getter_description (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
+GGS_String GGS_#(!type_identifier)#::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
-    result = GGS_string ("<not built>") ;
+    result = GGS_String ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    result = GGS_string ("<nil>") ;
+    result = GGS_String ("<nil>") ;
     break ;
   case OptionalState::valuated :
     result = mValue.getter_description (HERE) ;

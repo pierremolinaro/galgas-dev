@@ -294,22 +294,22 @@ ComparisonResult GGS_F_36__34_::objectCompare (const GGS_F_36__34_ & inOperand) 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_F_36__34_::getter_string (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_F_36__34_::getter_string (UNUSED_LOCATION_ARGS) const {
   String s ;
   s.appendDouble (mF64) ;
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_F_36__34_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_F_36__34_::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (isValid ()) {
     s.appendDouble (mF64) ;
   }else{
     s.appendCString ("<not built>") ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------

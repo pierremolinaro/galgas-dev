@@ -68,7 +68,7 @@ override proc @warningInstructionAST.enterInstructionInSemanticContext (?!@unifi
 //--------------------------------------------------------------------------------------------------
 
 override proc @warningInstructionAST.analyzeSemanticInstruction (
-                        let @lstring inUsefulnessCallerEntityName,
+                        let @lString inUsefulnessCallerEntityName,
                         ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                         let @analysisContext inAnalysisContext,
                         ?!@unifiedTypeMap ioTypeMap,
@@ -116,7 +116,7 @@ override proc @warningInstructionForGeneration.generateInstruction (?!@StringSet
                                      ?!@u32 ioTemporaryVariableIndex,
                                      ?!@StringSet ioUnusedVariableCppNameSet,
                                      let @Bool inGenerateSyntaxDirectedTranslationString,
-                                     ?!@string ioGeneratedCode) {
+                                     ?!@String ioGeneratedCode) {
 //--- Receiver expression
   self.mReceiverExpression.generateExpression (!?ioGeneratedCode, !?ioInclusionSet, !?ioTemporaryVariableIndex, !?ioUnusedVariableCppNameSet, ?let receiverCppVarName)
 //--- Receiver expression

@@ -95,15 +95,15 @@ override proc @selectInstruction.transformInstructionForGrammarAnalysis
 //--------------------------------------------------------------------------------------------------
 
 override proc @selectInstruction.analyzeSyntaxInstruction
-  (let @lstring inUsefulnessCallerEntityName,
+  (let @lString inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   let @analysisContext inAnalysisContext,
                                 ?!@unifiedTypeMap ioTypeMap,
   let @Bool inHasTranslateFeature,
   let @terminalMap inTerminalMap,
-  let @string inLexiqueName,
+  let @String inLexiqueName,
   let @nonterminalMap inNonterminalMap,
-  let @string  inComponentName,
+  let @String  inComponentName,
   let @StringSet inIndexNameSet,
   ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
   ?!@localVarManager ioVariableMap,
@@ -149,7 +149,7 @@ override proc @selectInstruction.analyzeSyntaxInstruction
 //--------------------------------------------------------------------------------------------------
 
 final class @selectInstructionForGeneration : @syntaxInstructionForGeneration {
-  public let @string mSyntaxComponentName
+  public let @String mSyntaxComponentName
   public let @u32 mChoiceIndex
   public let [@semanticInstructionListForGeneration] mListOfSemanticInstructionListForGeneration
 }
@@ -159,7 +159,7 @@ final class @selectInstructionForGeneration : @syntaxInstructionForGeneration {
 //--------------------------------------------------------------------------------------------------
 
 override proc @selectInstructionForGeneration.appendSyntaxSignature
-  (let @string inPosfix,
+  (let @String inPosfix,
   ?![@semanticInstructionForGeneration] ioInstructionListForGeneration ) {
   var listOfSemanticInstructionListForGeneration = [@semanticInstructionListForGeneration] ()
   for entry in self.mListOfSemanticInstructionListForGeneration do
@@ -219,7 +219,7 @@ override proc @selectInstructionForGeneration.generateInstruction (?!@StringSet 
                                        ?!@u32 ioTemporaryVariableIndex,
                                        ?!@StringSet ioUnusedVariableCppNameSet,
                                        let @Bool inGenerateSyntaxDirectedTranslationString,
-                                       ?!@string ioGeneratedCode) {
+                                       ?!@String ioGeneratedCode) {
   !?ioUnusedVariableCppNameSet.removeKey (gCompilerCppName)
   ioGeneratedCode += "switch (select_" + self.mSyntaxComponentName.identifierRepresentation + "_"
   ioGeneratedCode += self.mChoiceIndex.string + " (" + gCompilerCppName + ")) {\n"

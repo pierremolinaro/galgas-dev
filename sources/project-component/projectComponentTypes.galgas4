@@ -39,7 +39,7 @@ optionset @projectTargets {
 //-----------------------------------------------------------------*
 
 map @lexicalStyleMap {
-  public let @lstring mComment
+  public let @lString mComment
   public let @u32 mStyleIndex // Always > 0
   #insertSetter insert #errorMessage "the '%K' style is already declared in %L"
   #searchMethod search #errorMessage "the '%K' style is not declared"
@@ -48,32 +48,32 @@ map @lexicalStyleMap {
 //--------------------------------------------------------------------------------------------------
 
 struct @projectBuildOption {
-  let @lstring mIdentifier
+  let @lString mIdentifier
   let @lChar mInvocationChar
-  let @lstring mInvocationString
-  let @lstring mExplanationString
+  let @lString mInvocationString
+  let @lString mExplanationString
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct @projectBuildSource {
-  let @lstring mSourceExtension
-  let @lstring mGrammar
+  let @lString mSourceExtension
+  let @lString mGrammar
   let @Bool mPerformParsing
-  let @lstring mProcedureName
+  let @lString mProcedureName
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct @projectSettings {
-  let @string productName #initArgLabel
+  let @String productName #initArgLabel
   let @u32 majorVersion #initArgLabel
   let @u32 minorVersion #initArgLabel
   let @u32 revision #initArgLabel
   let @projectTargets targets #initArgLabel
-  let @lstring libpmCustomPath #initArgLabel
-  let @lstring macAppBundleBaseName #initArgLabel
-  let @lstring macAppCodeSign #initArgLabel
+  let @lString libpmCustomPath #initArgLabel
+  let @lString macAppBundleBaseName #initArgLabel
+  let @lString macAppCodeSign #initArgLabel
   let @lexicalStyleMap lexicalStyleMap #initArgLabel
   let [@projectBuildOption] boolBuildOptionArray #initArgLabel
   let [@projectBuildOption] stringBuildOptionArray #initArgLabel

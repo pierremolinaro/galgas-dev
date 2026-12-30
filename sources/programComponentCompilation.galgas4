@@ -27,7 +27,7 @@
 //--------------------------------------------------------------------------------------------------
 
 proc compileBeforeClauseGalgas3
-  (?![@lstring] ioUsefulnessRootEntities,
+  (?![@lString] ioUsefulnessRootEntities,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   let @analysisContext inAnalysisContext,
                                 ?!@unifiedTypeMap ioTypeMap,
@@ -70,11 +70,11 @@ proc compileBeforeClauseGalgas3
 //--------------------------------------------------------------------------------------------------
 
 struct @buildRuleGeneration {
-  let @string mSourceFileExtension
-  let @string mGrammarName
+  let @String mSourceFileExtension
+  let @String mGrammarName
   let @Bool mGrammarHasTranslateFeature
   let @Bool mPerformParsing
-  let @string mRoutineMangledName
+  let @String mRoutineMangledName
   let [@formalParameterSignatureElement] mStartSymbolFormalArguments
 }
 
@@ -84,13 +84,13 @@ struct @buildRuleGeneration {
 //
 //--------------------------------------------------------------------------------------------------
 
-proc compileProgramComponentGalgas3 (?![@lstring] ioUsefulnessRootEntities,
+proc compileProgramComponentGalgas3 (?![@lString] ioUsefulnessRootEntities,
                                      ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                      let [@prologueEpilogueAST] inPrologueList,
                                      let @semanticContext inSemanticContext,
                                      let @projectSettings inProjectSettings,
                                      ?!@unifiedTypeMap ioTypeMap,
-                                     let @string inProjectVersionString,
+                                     let @String inProjectVersionString,
                                      !@programComponentForGeneration outProgramComponentForGeneration) {
 //--- Analysis context
   let analysisContext = @analysisContext (
@@ -139,7 +139,7 @@ proc compileProgramComponentGalgas3 (?![@lstring] ioUsefulnessRootEntities,
           end
         end
       end
-      formalParameterList ++= @("sourceFilePath".nowhere, ioTypeMap.typeMapEntryForLKey ("string".nowhere), .argumentConstantIn, "sourceFilePath")
+      formalParameterList ++= @("sourceFilePath".nowhere, ioTypeMap.typeMapEntryForLKey ("String".nowhere), .argumentConstantIn, "sourceFilePath")
     //--- Check routine
       inSemanticContext.mRoutineMap.searchForFormalParameters (
         src.mProcedureName,
@@ -172,7 +172,7 @@ proc compileProgramComponentGalgas3 (?![@lstring] ioUsefulnessRootEntities,
   var beforeAfterRulesString = ""
   for entry in decoratedDeclarationListForGeneration do
     beforeAfterRulesString += entry.appendTypeGenericImplementation
-    entry.appendSpecificImplementation (ioTypeMap, !?inclusionSet, ?let @string code)
+    entry.appendSpecificImplementation (ioTypeMap, !?inclusionSet, ?let @String code)
     beforeAfterRulesString += code
   end
   for prgmRule in buildRuleGenerationArray do
@@ -201,9 +201,9 @@ proc compileProgramComponentGalgas3 (?![@lstring] ioUsefulnessRootEntities,
 //           G E N E R A T I O N    F I L E W R A P P E R S
 //--------------------------------------------------------------------------------------------------
 
-private func programFileImplementation (?@string before_after_rule_implementation_string,
+private func programFileImplementation (?@String before_after_rule_implementation_string,
                                         [@buildRuleGeneration] build_rule_array,
-                                        ?@string project_version_string) -> @string {
+                                        ?@String project_version_string) -> @String {
   result = """
 #include "project_header.h"
 #include "F_mainForLIBPM.h"
@@ -238,7 +238,7 @@ for buildRule in build_rule_array do
 )#
 //--------------------------------------------------------------------------------------------------
 
-static void buildRule_#(!buildRule.mSourceFileExtension.identifierRepresentation)# (#(?^)#const GGS_lstring & inSourceFilePath,
+static void buildRule_#(!buildRule.mSourceFileExtension.identifierRepresentation)# (#(?^)#const GGS_lString & inSourceFilePath,
      #(!^)#Compiler * inCompiler
      #(!^)#COMMA_LOCATION_ARGS) {
 #(if buildRule.mPerformParsing then
@@ -329,9 +329,9 @@ int mainForLIBPM (int inArgc, const char * inArgv []) {
       const bool verboseOptionOn = !gBuildOption_quiet.mValue ;
       for (int32_t i=0 ; i<sourceFilesArray.count () ; i++) {
         const String fileExtension = sourceFilesArray (i COMMA_HERE).pathExtension () ;
-        const GGS_string sfp = GGS_string (sourceFilesArray (i COMMA_HERE)) ;
+        const GGS_String sfp = GGS_String (sourceFilesArray (i COMMA_HERE)) ;
         const GGS_Location location = commonCompiler->here () ;
-        const GGS_lstring sourceFilePath (sfp, location) ;
+        const GGS_lString sourceFilePath (sfp, location) ;
 #(if build_rule_array.count > 0 then
 )#        int r = 0 ;
         #(

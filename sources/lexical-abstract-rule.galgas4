@@ -26,13 +26,13 @@ abstract class @abstractLexicalRuleAST {
 
   abstract proc checkLexicalRule (?!@lexiqueAnalysisContext ioLexiqueAnalysisContext)
 
-  abstract func generateLexicalRuleCode (?let @string inScannerClassName,
-                                         ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string
+  abstract func generateLexicalRuleCode (?let @String inScannerClassName,
+                                         ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String
 
   abstract func lexicalRuleUsesLoopLocalVar () -> @Bool
 
-  abstract func generateSwiftCocoaCode (?let @string inScannerClassName,
-                                        ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string
+  abstract func generateSwiftCocoaCode (?let @String inScannerClassName,
+                                        ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String
 }
 
 //--------------------------------------------------------------------------------------------------

@@ -75,7 +75,7 @@ class Lexique : public Compiler {
   public: void enterIndexing (const uint32_t inIndexingKind,
                               const char * inIndexedKeyPosfix) ;
   public: void enterIndexedValue (const uint32_t inIndexingKind,
-                                  const GGS_lstring & inValue) ;
+                                  const GGS_lString & inValue) ;
   public: void enableIndexing (void) ;
   public: void generateIndexFile (void) ;
   protected: IndexingDictionary * mIndexingDictionary ;

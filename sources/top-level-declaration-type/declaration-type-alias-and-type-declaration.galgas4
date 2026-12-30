@@ -19,8 +19,8 @@
 //   EMBEDDED TYPE NAME UTILITIES
 //--------------------------------------------------------------------------------------------------
 
-func makeEmbeddedTypeLName (?outer: let @lstring inOuterTypeName,
-                            ?inner: let @lstring inInnerTypeName ) -> @lstring {
+func makeEmbeddedTypeLName (?outer: let @lString inOuterTypeName,
+                            ?inner: let @lString inInnerTypeName ) -> @lString {
   result = @(
     makeEmbeddedTypeName (!outer: inOuterTypeName, !inner: inInnerTypeName),
     inOuterTypeName.location.union (inInnerTypeName)
@@ -29,8 +29,8 @@ func makeEmbeddedTypeLName (?outer: let @lstring inOuterTypeName,
 
 //--------------------------------------------------------------------------------------------------
 
-func makeEmbeddedTypeName (?outer: let @string inOuterTypeName,
-                          ?inner: let @string inInnerTypeName ) -> @string {
+func makeEmbeddedTypeName (?outer: let @String inOuterTypeName,
+                          ?inner: let @String inInnerTypeName ) -> @String {
   result = inOuterTypeName + "-" + inInnerTypeName
 }
 
@@ -38,13 +38,13 @@ func makeEmbeddedTypeName (?outer: let @string inOuterTypeName,
 //   OPTIONAL TYPE NAME UTILITIES
 //--------------------------------------------------------------------------------------------------
 
-func makeOptionalTypeName (?forTypeNamed: let @string inTypeName ) -> @string {
+func makeOptionalTypeName (?forTypeNamed: let @String inTypeName ) -> @String {
   result = inTypeName + "?"
 }
 
 //--------------------------------------------------------------------------------------------------
 
-func makeOptionalTypeLName (?forTypeNamed: let @lstring inTypeName ) -> @lstring {
+func makeOptionalTypeLName (?forTypeNamed: let @lString inTypeName ) -> @lString {
   result = inTypeName
   result.string += "?"
 }
@@ -53,13 +53,13 @@ func makeOptionalTypeLName (?forTypeNamed: let @lstring inTypeName ) -> @lstring
 //   EMBEDDED ELEMENT TYPE NAME UTILITIES
 //--------------------------------------------------------------------------------------------------
 
-func makeEmbeddedElementTypeName (?let @string inTypeName ) -> @string {
+func makeEmbeddedElementTypeName (?let @String inTypeName ) -> @String {
   result = makeEmbeddedTypeName (!outer: inTypeName, !inner: "element")
 }
 
 //--------------------------------------------------------------------------------------------------
 
-func makeEmbeddedElementTypeLName (?let @lstring inTypeName ) -> @lstring {
+func makeEmbeddedElementTypeLName (?let @lString inTypeName ) -> @lString {
   result = @(makeEmbeddedElementTypeName (inTypeName), inTypeName)
 }
 
@@ -75,7 +75,7 @@ syntax extension galgas4Syntax {
 //    $typealias$
 //    $@type$ ?let aliasTypeName indexing dictionaryDefinition
 //    $=$
-//    <type_definition> !?ioDeclarations ?let @lstring definedTypeName
+//    <type_definition> !?ioDeclarations ?let @lString definedTypeName
 //    ioDeclarations.mDeclarationList += !@typealiasDeclarationAST {
 //      !isPredefined: false // Is not predefined
 //      !aliasTypeName
@@ -86,7 +86,7 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <type_definition> (?!@galgasDeclarationAST ioDeclarations,
-                          !@lstring outTypeName) {
+                          !@lString outTypeName) {
     <simple_type_definition> (!?ioDeclarations, ?outTypeName)
     repeat
     while
@@ -106,7 +106,7 @@ syntax extension galgas4Syntax {
   //--- Optional ?
     select
     or
-      if @string.separatorString != "" then
+      if @String.separatorString != "" then
         error .here : "no separator allowed between type name and '?'"
       end
       $?$
@@ -118,14 +118,14 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <simple_type_definition> (?!@galgasDeclarationAST _ioDeclarations,
-                                !@lstring outTypeName) {
+                                !@lString outTypeName) {
     $@type$ (?outTypeName)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <simple_type_definition> (?!@galgasDeclarationAST ioDeclarations,
-                                 !@lstring outTypeName) {
+                                 !@lString outTypeName) {
     $[$
     <type_definition> (!?ioDeclarations, ?outTypeName)
     select
@@ -162,7 +162,7 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <simple_type_definition> (?!@galgasDeclarationAST ioDeclarations,
-                                !@lstring outTypeName) {
+                                !@lString outTypeName) {
     $($
     repeat
       <type_definition> (!?ioDeclarations, ?outTypeName)

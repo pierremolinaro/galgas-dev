@@ -20,7 +20,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-private let @lstring binary_set_type_name = "BinarySet".nowhere
+private let @lString binary_set_type_name = "BinarySet".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
@@ -51,13 +51,13 @@ final class @BinarySetTypeDeclarationAST : @semanticDeclarationAST {
     ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
     ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
     ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lstring ("@" + binary_set_type_name.string, .nowhere)
+    let key = @lString ("@" + binary_set_type_name.string, .nowhere)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func keyRepresentation () ->@string {
+  override func keyRepresentation () ->@String {
     result = "@" + binary_set_type_name
   }
 
@@ -326,24 +326,24 @@ final class @BinarySetTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"print",
-      "[string]", "inVariableList",
+      "[String]", "inVariableList",
        "[u32]", "inBDDCount",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"graphvizDump",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"graphviz",
-      "[string]", "inBitNameList",
-      !returnedTypeName:"string",
+      "[String]", "inBitNameList",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
@@ -419,28 +419,28 @@ final class @BinarySetTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"stringValueList", "u32", "inBitCount",
-      !returnedTypeName:"[string]",
+      !returnedTypeName:"[String]",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWith2Arguments (
       !?getterMap,
       !?ioTypeMap,
-      !getterName:"stringValueListWithNameList", "u32", "inBitCount", "[string]", "inNameList",
-      !returnedTypeName:"[string]",
+      !getterName:"stringValueListWithNameList", "u32", "inBitCount", "[String]", "inNameList",
+      !returnedTypeName:"[String]",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"predicateStringValue",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"compressedStringValueList", "u32", "inBitCount",
-      !returnedTypeName:"[string]",
+      !returnedTypeName:"[String]",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWith2Arguments (
@@ -607,7 +607,7 @@ final class @BinarySetTypeDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap
     )
     !?initializerMap.enter (
-      !args: [@("predicateString".nowhere, "string".nowhere, "inPredicateString".nowhere, false, true)],
+      !args: [@("predicateString".nowhere, "String".nowhere, "inPredicateString".nowhere, false, true)],
       !hasCompilerArg: true,
       !?ioTypeMap
     )
@@ -661,9 +661,9 @@ final class @BinarySetTypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lstring] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  let @string _inProductDirectory,
+                                  let @String _inProductDirectory,
                                   let @semanticContext _inSemanticContext,
                                   ?!@unifiedTypeMap ioTypeMap,
                                   let @predefinedTypes _inPredefinedTypes,
@@ -698,7 +698,7 @@ final class @BinarySetTypeDeclarationAST : @semanticDeclarationAST {
 
 //--------------------------------------------------------------------------------------------------
 
-private func binarysetCppDeclarationString () -> @string {
+private func binarysetCppDeclarationString () -> @String {
     result = """
 //--------------------------------------------------------------------------------------------------
 // GGS_BinarySet type

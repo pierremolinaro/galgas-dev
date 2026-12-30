@@ -20,8 +20,8 @@
 //--------------------------------------------------------------------------------------------------
 
 final class @overridingAbstractExtensionMethodAST : @semanticDeclarationAST {
-  public let @lstring mTypeName
-  public let @lstring mOverridingExtensionMethodName
+  public let @lString mTypeName
+  public let @lString mOverridingExtensionMethodName
   public let [@formalParameterAST] mOverridingExtensionMethodFormalParameterList
 }
 
@@ -45,7 +45,7 @@ syntax extension galgas4Syntax {
       typeName = makeEmbeddedTypeLName (!outer: typeName, !inner: t)
       $.$
     end
-    $identifier$ (?let @lstring methodName) indexing (overrideAbstractExtensionMethodDefinition)
+    $identifier$ (?let @lString methodName) indexing (overrideAbstractExtensionMethodDefinition)
     <formal_parameter_list>(!?ioDeclarations, ?let [@formalParameterAST] formalParameterList)
     ioDeclarations.mDeclarationList ++= @overridingAbstractExtensionMethodAST (
       !isPredefined: false,
@@ -57,7 +57,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <method_declaration> (let @lstring inTypeName,
+  rule <method_declaration> (let @lString inTypeName,
                              ?!@galgasDeclarationAST ioDeclarations) {
     $override$
     $abstract$
@@ -69,7 +69,7 @@ syntax extension galgas4Syntax {
       typeName = makeEmbeddedTypeLName (!outer: typeName, !inner: t)
       $.$
     end
-    $identifier$ (?let @lstring methodName) indexing (overrideAbstractExtensionMethodDefinition)
+    $identifier$ (?let @lString methodName) indexing (overrideAbstractExtensionMethodDefinition)
     <formal_parameter_list> (!?ioDeclarations, ?let [@formalParameterAST] formalParameterList)
     ioDeclarations.mDeclarationList ++= @overridingAbstractExtensionMethodAST (
       !isPredefined: false,
@@ -87,7 +87,7 @@ syntax extension galgas4Syntax {
 //   KEY REPRESENTATION
 //--------------------------------------------------------------------------------------------------
 
-override func @overridingAbstractExtensionMethodAST.keyRepresentation () -> @string {
+override func @overridingAbstractExtensionMethodAST.keyRepresentation () -> @String {
   result = "overriding extension proc @" + self.mTypeName + " " + self.mOverridingExtensionMethodName
 }
 
@@ -139,9 +139,9 @@ override proc @overridingAbstractExtensionMethodAST.enterDeclarationInSemanticCo
 //--------------------------------------------------------------------------------------------------
 
 override proc @overridingAbstractExtensionMethodAST.semanticAnalysis (
-  ?![@lstring] _ioUsefulnessRootEntities,
+  ?![@lString] _ioUsefulnessRootEntities,
   ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
-  let @string _inProductDirectory,
+  let @String _inProductDirectory,
   let @semanticContext inSemanticContext,
                                 ?!@unifiedTypeMap ioTypeMap,
   let @predefinedTypes _inPredefinedTypes,
@@ -155,7 +155,7 @@ override proc @overridingAbstractExtensionMethodAST.semanticAnalysis (
     error self.mOverridingExtensionMethodName: "cannot declare an abstract extension proc: '@" + selfType.definition.typeName.string + "' is not an abstract class"
   end
 //--- Find base type name
-  var @string baseTypeName = ""
+  var @String baseTypeName = ""
   var @unifiedTypeMapEntry superType = selfType.definition.superType
   var inheritedSignature = [@formalParameterSignatureElement] ()
   var @Location inheritedDeclarationLocation = @Location.here

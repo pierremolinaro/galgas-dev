@@ -35,7 +35,7 @@ syntax extension galgas4Syntax {
     while
       $case$
       <template_switch_case> (
-        ?let [@lstring] constantNameList,
+        ?let [@lString] constantNameList,
         ?let [@switchExtractedValuesAST] associatedValuesExtraction
       )
       $:$
@@ -53,11 +53,11 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <template_switch_case> (![@lstring] outConstantNameList,
+  rule <template_switch_case> (![@lString] outConstantNameList,
                                ![@switchExtractedValuesAST] outAssociatedValuesExtraction ) {
     outConstantNameList = @()
     repeat
-      $identifier$ (?let @lstring constantName)
+      $identifier$ (?let @lString constantName)
       !?outConstantNameList.append (constantName)
     while
       $,$
@@ -77,14 +77,14 @@ syntax extension galgas4Syntax {
           $*$
           outAssociatedValuesExtraction ++= @("".here, "".here, false)
          or
-          let @lstring typeName
+          let @lString typeName
           select
             $@type$ (?typeName)
           or
             typeName = "".here
           end
-          $identifier$ (?let @lstring constantName)
-          let constantMarkedAsUnused = constantName.hasPrefix ("_")
+          $identifier$ (?let @lString constantName)
+          let constantMarkedAsUnused = constantName.string.hasPrefix ("_")
           outAssociatedValuesExtraction ++= @(typeName, constantName, constantMarkedAsUnused)
         end
       while
@@ -102,7 +102,7 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 struct @templateStringInstructionSwitchBranchAST {
-  public let [@lstring] constantList
+  public let [@lString] constantList
   public let [@switchExtractedValuesAST] associatedValuesExtraction
   public let [@templateStringAbstractInstructionAST] instructionList
   public let @Location endOfBranch
@@ -127,7 +127,7 @@ final class @templateStringInstructionSwitchAST : @templateStringAbstractInstruc
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc templateInstructionAnalysis (let @lstring inUsefulnessCallerEntityName,
+  override proc templateInstructionAnalysis (let @lString inUsefulnessCallerEntityName,
                                              ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                              let @analysisContext inAnalysisContext,
                                              ?!@unifiedTypeMap ioTypeMap,
@@ -227,7 +227,7 @@ final class @templateStringInstructionSwitchAST : @templateStringAbstractInstruc
     //--- Check all constants have been named
       let forgottenConstants = enumConstantMap.keySet - constantsNamedInSwitchInstruction
       if forgottenConstants.count > 0 then
-        var @string s = ""
+        var @String s = ""
         for key in forgottenConstants do
           s += "\n  - " + key
         end
@@ -255,7 +255,7 @@ final class @templateStringInstructionSwitchAST : @templateStringAbstractInstruc
 //--------------------------------------------------------------------------------------------------
 
 struct @templateStringInstructionSwitchBranchForGeneration {
-  public let [@lstring] mConstantList
+  public let [@lString] mConstantList
   public let [@extractedAssociatedValueForGeneration] mExtractedAssociatedValuesForGeneration
   public let @u32 mEndOfBranchLocationIndex
   public let [@templateStringInstructionForGeneration] mInstructionList
@@ -270,9 +270,9 @@ final class @templateStringInstructionSwitchForGeneration : @templateStringInstr
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  override proc templateCodeGeneration (@string inTargetVarCppName,
-                                        @string inColumnVarCppName,
-                                        ?!@string ioGeneratedCode,
+  override proc templateCodeGeneration (@String inTargetVarCppName,
+                                        @String inColumnVarCppName,
+                                        ?!@String ioGeneratedCode,
                                         ?!@StringSet ioInclusionSet,
                                         ?!@u32 ioTemporaryVariableIndex,
                                         ?!@StringSet ioUnusedVariableCppNameSet,

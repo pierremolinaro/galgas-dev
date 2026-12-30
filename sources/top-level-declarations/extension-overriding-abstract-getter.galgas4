@@ -20,10 +20,10 @@
 //--------------------------------------------------------------------------------------------------
 
 final class @overridingAbstractExtensionGetterAST : @semanticDeclarationAST {
-  private let @lstring mTypeName
-  private let @lstring mAbstractExtensionGetterName
+  private let @lString mTypeName
+  private let @lString mAbstractExtensionGetterName
   private let [@formalInputParameterAST] mAbstractExtensionGetterFormalInputParameterList
-  private let @lstring mAbstractExtensionGetterReturnedTypeName
+  private let @lString mAbstractExtensionGetterReturnedTypeName
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -59,7 +59,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <method_declaration> (let @lstring inTypeName,
+  rule <method_declaration> (let @lString inTypeName,
                              ?!@galgasDeclarationAST ioDeclarations) {
     $override$
     $abstract$
@@ -85,7 +85,7 @@ syntax extension galgas4Syntax {
 //   KEY REPRESENTATION
 //--------------------------------------------------------------------------------------------------
 
-override func @overridingAbstractExtensionGetterAST.keyRepresentation  () -> @string {
+override func @overridingAbstractExtensionGetterAST.keyRepresentation  () -> @String {
   result = "overriding extension func @" + self.mTypeName + " " + self.mAbstractExtensionGetterName
 }
 
@@ -138,9 +138,9 @@ override proc @overridingAbstractExtensionGetterAST.enterDeclarationInSemanticCo
 //--------------------------------------------------------------------------------------------------
 
 override proc @overridingAbstractExtensionGetterAST.semanticAnalysis (
-  ?![@lstring] _ioUsefulnessRootEntities,
+  ?![@lString] _ioUsefulnessRootEntities,
   ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
-  let @string _inProductDirectory,
+  let @String _inProductDirectory,
   let @semanticContext _inSemanticContext,
                                 ?!@unifiedTypeMap ioTypeMap,
   let @predefinedTypes _inPredefinedTypes,
@@ -156,7 +156,7 @@ override proc @overridingAbstractExtensionGetterAST.semanticAnalysis (
     error self.mAbstractExtensionGetterName: "cannot declare an abstract extension func: '@" + selfType.definition.typeName.string + "' is not an abstract class"
   end
 //--- Find base type name
-  var @string baseTypeName = ""
+  var @String baseTypeName = ""
   var @unifiedTypeMapEntry superType = selfType.definition.superType
   var [@functionSignatureElement] inheritedSignature = @()
   var @unifiedTypeMapEntry inheritedReturnType = .null

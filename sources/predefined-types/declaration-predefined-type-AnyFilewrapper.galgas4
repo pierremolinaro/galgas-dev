@@ -20,7 +20,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-private let @lstring filewrapper_type_name = "AnyFilewrapper".nowhere
+private let @lString filewrapper_type_name = "AnyFilewrapper".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
@@ -51,13 +51,13 @@ final class @filewrapperTypeDeclarationAST : @semanticDeclarationAST {
     ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
     ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
     ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lstring ("@" + filewrapper_type_name.string, .nowhere)
+    let key = @lString ("@" + filewrapper_type_name.string, .nowhere)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func keyRepresentation () ->@string {
+  override func keyRepresentation () ->@String {
     result = "@" + filewrapper_type_name
   }
 
@@ -80,91 +80,91 @@ final class @filewrapperTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "allTextFilePaths",
-      !returnedTypeName: "[string]",
+      !returnedTypeName: "[String]",
       !hasCompilerArgument: false
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"allBinaryFilePaths",
-      !returnedTypeName: "[string]",
+      !returnedTypeName: "[String]",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"allDirectoryPaths",
-      !returnedTypeName: "[string]",
+      !returnedTypeName: "[String]",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName: "currentDirectory",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
-      !getterName: "allFilePathsWithExtension", "string", "inExtension",
-      !returnedTypeName:"[string]",
+      !getterName: "allFilePathsWithExtension", "String", "inExtension",
+      !returnedTypeName:"[String]",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
-      !getterName: "directoryExistsAtPath", "string", "inPath",
+      !getterName: "directoryExistsAtPath", "String", "inPath",
       !returnedTypeName:"Bool",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
-      !getterName:"fileExistsAtPath", "string", "inPath",
+      !getterName:"fileExistsAtPath", "String", "inPath",
       !returnedTypeName:"Bool",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
-      !getterName:"textFileContentsAtPath", "string", "inPath",
-      !returnedTypeName:"string",
+      !getterName:"textFileContentsAtPath", "String", "inPath",
+      !returnedTypeName:"String",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
-      !getterName:"binaryFileContentsAtPath", "string", "inPath",
+      !getterName:"binaryFileContentsAtPath", "String", "inPath",
       !returnedTypeName:"Data",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
-      !getterName:"absolutePathForPath", "string", "inPath",
-      !returnedTypeName:"string",
+      !getterName:"absolutePathForPath", "String", "inPath",
+      !returnedTypeName:"String",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
-      !getterName:"directoriesAtPath", "string", "inPath",
-      !returnedTypeName:"[string]",
+      !getterName:"directoriesAtPath", "String", "inPath",
+      !returnedTypeName:"[String]",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
-      !getterName:"binaryFilesAtPath", "string", "inPath",
-      !returnedTypeName:"[string]",
+      !getterName:"binaryFilesAtPath", "String", "inPath",
+      !returnedTypeName:"[String]",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
-      !getterName:"textFilesAtPath", "string", "inPath",
-      !returnedTypeName:"[string]",
+      !getterName:"textFilesAtPath", "String", "inPath",
+      !returnedTypeName:"[String]",
       !hasCompilerArgument: true
     )
   //--- Class Method map
@@ -174,7 +174,7 @@ final class @filewrapperTypeDeclarationAST : @semanticDeclarationAST {
     enterModifierWithInputArgument (
       !?setterMap,
       !?ioTypeMap,
-      !argTypeName:"string",
+      !argTypeName:"String",
       !argName:"inDirectoryPath",
       !setterName:"setCurrentDirectory",
       !compilerArg:true
@@ -233,9 +233,9 @@ final class @filewrapperTypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lstring] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  let @string _inProductDirectory,
+                                  let @String _inProductDirectory,
                                   let @semanticContext _inSemanticContext,
                                   ?!@unifiedTypeMap ioTypeMap,
                                   let @predefinedTypes _inPredefinedTypes,
@@ -270,7 +270,7 @@ final class @filewrapperTypeDeclarationAST : @semanticDeclarationAST {
 
 //--------------------------------------------------------------------------------------------------
 
-private func filewrapperCppDeclarationString () -> @string {
+private func filewrapperCppDeclarationString () -> @String {
     result = """
 //--------------------------------------------------------------------------------------------------
 //   AnyFilewrapper

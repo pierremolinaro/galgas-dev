@@ -23,19 +23,19 @@
 //--------------------------------------------------------------------------------------------------
 
 final class @grammarForGeneration : @semanticDeclarationWithHeaderForGeneration {
-  private let @string mGrammarName
-  private let @string mLexiqueName
+  private let @String mGrammarName
+  private let @String mLexiqueName
   private let @nonTerminalSymbolMapForGrammarAnalysis mNonTerminalMapForGrammarAnalysis
   private let [@nonTerminalToAdd] mNonTerminalToAddList
-  private let [@lstring] mSyntaxComponents
-  private let @string mStartSymbolName
+  private let [@lString] mSyntaxComponents
+  private let @String mStartSymbolName
   private let @Bool mHasTranslateFeature
-  private let @string mCppFileContents
+  private let @String mCppFileContents
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc appendDeclaration1 (?!@StringSet ioInclusionSet,
-                                     !@string outHeader ) {
+                                     !@String outHeader ) {
     for entry in self.mSyntaxComponents do
       ioInclusionSet ++= "syntax-" + entry.string.fileNameRepresentation
     end
@@ -54,7 +54,7 @@ final class @grammarForGeneration : @semanticDeclarationWithHeaderForGeneration 
 
   override proc appendSpecificImplementation (let @unifiedTypeMap inUnifiedTypeMap,
                                               ?!@StringSet ioInclusionSet,
-                                              !@string outImplementation) {
+                                              !@String outImplementation) {
     ioInclusionSet ++= "grammar-" + self.mGrammarName.fileNameRepresentation
     for nonTerminal in self.mNonTerminalMapForGrammarAnalysis do
       for nonterminalSymbolParameter in nonTerminal.mNonterminalSymbolParametersMap do
@@ -77,7 +77,7 @@ final class @grammarForGeneration : @semanticDeclarationWithHeaderForGeneration 
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func getImplementationCppFileName () -> @string {
+  override func getImplementationCppFileName () -> @String {
     result = "grammar-" + self.mGrammarName.fileNameRepresentation
   }
 
@@ -107,13 +107,13 @@ final class @grammarForGeneration : @semanticDeclarationWithHeaderForGeneration 
 //    G R A M M A R    F I L E    G E N E R A T I O N
 //--------------------------------------------------------------------------------------------------
 
-private func grammarZone3HeaderGalgas3 (@string lexique_identifier,
+private func grammarZone3HeaderGalgas3 (@String lexique_identifier,
                                         ?@nonTerminalSymbolMapForGrammarAnalysis non_terminal_map,
                                         ?[@nonTerminalToAdd] added_non_terminal_list,
-                                        ?@string start_symbol_name,
+                                        ?@String start_symbol_name,
                                         ?@Bool has_translate_feature,
-                                        ?@string grammar_name,
-                                        ?[@lstring] syntax_components) -> @string {
+                                        ?@String grammar_name,
+                                        ?[@lString] syntax_components) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //  GRAMMAR #(!grammar_name)#
@@ -159,7 +159,7 @@ for (lkey, *, mNonterminalSymbolParametersMap) in non_terminal_map do
       if has_translate_feature then
         )#String & #(!gSyntaxDirectedTranslationResultVarName)#,\n#(!^ 
       end
-      )#GGS_lstring inFileName#(
+      )#GGS_lString inFileName#(
       for formal in label_mFormalParametersList do (idx)
         )#,\n#(!^
         if formal.mFormalArgumentPassingModeForGrammarAnalysis == .argumentConstantIn then
@@ -178,8 +178,8 @@ for (lkey, *, mNonterminalSymbolParametersMap) in non_terminal_map do
       if has_translate_feature then
         )#String & #(!gSyntaxDirectedTranslationResultVarName)#,\n#(!^ 
       end
-      )#GGS_string inSourceString,\n#(!^
-      )#GGS_string inNameString#(
+      )#GGS_String inSourceString,\n#(!^
+      )#GGS_String inNameString#(
       for formal in label_mFormalParametersList do (idx)
         )#,\n#(!^
         if formal.mFormalArgumentPassingModeForGrammarAnalysis == .argumentConstantIn then
@@ -222,8 +222,8 @@ end
 
 //--------------------------------------------------------------------------------------------------
 
-private func grammarImplementation (@string grammar_name,
-                                    ?@string cpp_implementation_string) -> @string {
+private func grammarImplementation (@String grammar_name,
+                                    ?@String cpp_implementation_string) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //  Grammar #(!grammar_name)#: Unicode strings

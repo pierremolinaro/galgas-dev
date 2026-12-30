@@ -23,7 +23,7 @@
 
 struct @lexicalRoutineAST {
 
-  let @lstring mLexicalRoutineName
+  let @lString mLexicalRoutineName
   let [@lexicalInstructionAST] mInstructionList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -43,8 +43,8 @@ struct @lexicalRoutineAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func generateSwiftCocoaCode (?let @string inScannerClassName,
-                               ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @string {
+  func generateSwiftCocoaCode (?let @String inScannerClassName,
+                               ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
     result = ""
     !?result.incIndentation (4)
     if self.lexicalRuleUsesLoopLocalVar then
@@ -58,8 +58,8 @@ struct @lexicalRoutineAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func generateLexicalRuleCode (?let @string inScannerClassName,
-                                ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @string {
+  func generateLexicalRuleCode (?let @String inScannerClassName,
+                                ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
     result = ""
     !?result.incIndentation (2)
     if self.lexicalRuleUsesLoopLocalVar then

@@ -35,7 +35,7 @@ syntax logo_syntax : logo_lexique {
       $;$
     or
       $CALL$
-      $identifier$ (?let @lstring routineName )indexing (routineCall)
+      $identifier$ (?let @lString routineName )indexing (routineCall)
       ioTableRoutines.searchKey (routineName, ?let routineContent)
       for i in routineContent do
         il ++= i
@@ -57,7 +57,7 @@ syntax logo_syntax : logo_lexique {
 
   rule <routine_definition> (?!@routineMap ioTableRoutines ) {
     $ROUTINE$
-    $identifier$ (?let @lstring routineName )indexing (routineDefinition)
+    $identifier$ (?let @lString routineName )indexing (routineDefinition)
     $BEGIN$
     var [@instruction] il = @()
     <instruction_list> (!? ioTableRoutines, !? il)
@@ -87,13 +87,13 @@ syntax logo_syntax : logo_lexique {
     var @F64 x = 0.0
     var @F64 y = 0.0
     var @F64 angle = 0.0 // Angle en degrés
-    var @string svg = ""
+    var @String svg = ""
     for i in instructions do
       i.codeDisplay (!?pendown, !?x, !?y, !?angle, !?svg)
     end
   //--- Output file
-    let @string sourceFilePath = @string.stringWithSourceFilePath
-    let @string code = svgGeneration (
+    let @String sourceFilePath = @String.stringWithSourceFilePath
+    let @String code = svgGeneration (
       sourceFilePath.lastPathComponent,
       svg
     )

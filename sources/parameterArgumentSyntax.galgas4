@@ -28,10 +28,10 @@ syntax extension galgas4Syntax {
                      !@semanticExpressionAST outExpressionAST)
 
   rule <type_definition> (?!@galgasDeclarationAST ioDeclarations,
-                          !@lstring outTypeName)
+                          !@lString outTypeName)
 
   rule <simple_type_definition> (?!@galgasDeclarationAST _ioDeclarations,
-                                 !@lstring outTypeName)
+                                 !@lString outTypeName)
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   //          F O R M A L    P A R A M E T E R    L I S T
@@ -44,7 +44,7 @@ syntax extension galgas4Syntax {
     select
     or
       repeat
-        let @lstring selector
+        let @lString selector
         let @formalArgumentPassingModeAST formalParameterPassingMode
         select
           $?selector:$ (?selector)
@@ -96,8 +96,8 @@ syntax extension galgas4Syntax {
           formalParameterPassingMode = .argumentConstantIn
         end
         <type_definition> (!?ioDeclarations, ?let formalParameterTypeName)
-        $identifier$ (?let @lstring formalParameterName)
-        let isUnused = formalParameterName.hasPrefix ("_")
+        $identifier$ (?let @lString formalParameterName)
+        let isUnused = formalParameterName.string.hasPrefix ("_")
         outFormalParameterList ++= @(
           selector,
           formalParameterPassingMode,
@@ -137,7 +137,7 @@ syntax extension galgas4Syntax {
 
   rule <actual_parameter> (?!@galgasDeclarationAST ioDeclarations,
                           ?![@actualParameterAST] ioActualParameterList ) {
-    let @lstring selector
+    let @lString selector
     select
       $?selector:$ (?selector)
     or
@@ -192,7 +192,7 @@ syntax extension galgas4Syntax {
       )
     or // input parameter, new variable
       $var$
-      let @lstring declarationTypeName
+      let @lString declarationTypeName
       select
         declarationTypeName = "".nowhere
       or
@@ -218,14 +218,14 @@ syntax extension galgas4Syntax {
       )
     or // input parameter, new constant
       $let$
-      let @lstring declarationTypeName
+      let @lString declarationTypeName
       select
         declarationTypeName = "".nowhere
       or
         <type_definition> (!?ioDeclarations, ?declarationTypeName)
       end
       $identifier$ (?let inputActualParameterName)
-      let markedAsUnused = inputActualParameterName.hasPrefix ("_")
+      let markedAsUnused = inputActualParameterName.string.hasPrefix ("_")
       <poisoned_var_list> (?let poisonedVarNameList)
       ioActualParameterList ++= @inputActualNewConstantParameterAST (
         selector,
@@ -243,7 +243,7 @@ syntax extension galgas4Syntax {
 
   rule <actual_parameter> (?!@galgasDeclarationAST ioDeclarations,
                           ?![@actualParameterAST] ioActualParameterList ) {
-    let @lstring selector
+    let @lString selector
     select
       $!?selector:$ (?selector)
     or
@@ -252,7 +252,7 @@ syntax extension galgas4Syntax {
     end
     select
       $identifier$ (?let outputInputActualParameterName)
-      var structAttributeList = [@lstring] ()
+      var structAttributeList = [@lString] ()
       repeat
       while
         $.$
@@ -280,7 +280,7 @@ syntax extension galgas4Syntax {
 
   rule <actual_parameter> (?!@galgasDeclarationAST ioDeclarations,
                           ?![@actualParameterAST] ioActualParameterList ) {
-    let @lstring selector
+    let @lString selector
     select
       $!selector:$ (?selector)
 //    or §
@@ -309,7 +309,7 @@ syntax extension galgas4Syntax {
     select
     or
       repeat
-        let @lstring selector
+        let @lString selector
         select
           $?selector:$ (?selector)
         or
@@ -329,8 +329,8 @@ syntax extension galgas4Syntax {
           isConstant = true
         end
         <type_definition> (!?ioDeclarations, ?let formalParameterTypeName)
-        $identifier$ (?let @lstring formalParameterName)
-        let isUnused = formalParameterName.hasPrefix ("_")
+        $identifier$ (?let @lString formalParameterName)
+        let isUnused = formalParameterName.string.hasPrefix ("_")
         outFormalInputParameterList ++= @(
           selector,
           formalParameterTypeName,
@@ -347,13 +347,13 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <poisoned_var_list> (![@lstring] outPoisonedVarNameList ) {
+  rule <poisoned_var_list> (![@lString] outPoisonedVarNameList ) {
     outPoisonedVarNameList = @()
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <poisoned_var_list> (![@lstring] outPoisonedVarNameList ) {
+  rule <poisoned_var_list> (![@lString] outPoisonedVarNameList ) {
     outPoisonedVarNameList = @()
     $spoil$
     $($

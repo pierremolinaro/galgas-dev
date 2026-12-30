@@ -20,11 +20,11 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-private let @lstring string_type_name = "string".nowhere
+private let @lString string_type_name = "String".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
-final class @stringTypeDeclarationAST : @semanticDeclarationAST {
+final class @StringTypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -57,13 +57,13 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
     ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
     ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
     ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lstring ("@" + string_type_name.string, .nowhere)
+    let key = @lString ("@" + string_type_name.string, .nowhere)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func keyRepresentation () ->@string {
+  override func keyRepresentation () ->@String {
     result = "@" + string_type_name
   }
 
@@ -86,110 +86,110 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?classFunctionMap,
       !?ioTypeMap,
       !name:"homeDirectory",
-      !resultTypeName:"string",
+      !resultTypeName:"String",
       !hasLexiqueArg:false
     )
     enterClassFunctionWithoutArgument (
       !?classFunctionMap,
       !?ioTypeMap,
       !name:"newWithStdIn",
-      !resultTypeName:"string",
+      !resultTypeName:"String",
       !hasLexiqueArg:false
     )
     enterClassFunctionWithoutArgument (
       !?classFunctionMap,
       !?ioTypeMap,
       !name:"separatorString",
-      !resultTypeName:"string",
+      !resultTypeName:"String",
       !hasLexiqueArg:true
     )
     enterClassFunctionWithArgument (
       !?classFunctionMap,
       !?ioTypeMap,
       !name:"stringWithSymbolicLinkContents",
-      !argTypeName:"string",
+      !argTypeName:"String",
       !argName:"inPath",
-      !resultTypeName:"string",
+      !resultTypeName:"String",
       !hasLexiqueArg:true
     )
     enterClassFunctionWithoutArgument (
       !?classFunctionMap,
       !?ioTypeMap,
       !name:"stringWithSourceFilePath",
-      !resultTypeName:"string",
+      !resultTypeName:"String",
       !hasLexiqueArg:true
     )
     enterClassFunctionWithoutArgument (
       !?classFunctionMap,
       !?ioTypeMap,
       !name:"stringWithCurrentDirectory",
-      !resultTypeName:"string",
+      !resultTypeName:"String",
       !hasLexiqueArg:false
     )
     enterClassFunctionWithArgument (
       !?classFunctionMap,
       !?ioTypeMap,
       !name:"stringWithContentsOfFile",
-      !argTypeName:"string",
+      !argTypeName:"String",
       !argName:"inFilePath",
-      !resultTypeName:"string",
+      !resultTypeName:"String",
       !hasLexiqueArg:true
     )
     enterClassFunctionWithoutArgument (
       !?classFunctionMap,
       !?ioTypeMap,
       !name:"stringWithCurrentDateTime",
-      !resultTypeName:"string",
+      !resultTypeName:"String",
       !hasLexiqueArg:false
     )
     enterClassFunctionWithArgument (
       !?classFunctionMap,
       !?ioTypeMap,
       !name:"stringWithEnvironmentVariable",
-      !argTypeName:"string",
+      !argTypeName:"String",
       !argName:"inVariableName",
-      !resultTypeName:"string",
+      !resultTypeName:"String",
       !hasLexiqueArg:true
     )
     enterClassFunctionWithArgument (
       !?classFunctionMap,
       !?ioTypeMap,
       !name:"stringWithEnvironmentVariableOrEmpty",
-      !argTypeName:"string",
+      !argTypeName:"String",
       !argName:"inVariableName",
-      !resultTypeName:"string",
+      !resultTypeName:"String",
       !hasLexiqueArg:false
     )
     enterClassFunctionWithoutArgument (
       !?classFunctionMap,
       !?ioTypeMap,
       !name:"CppLineComment",
-      !resultTypeName:"string",
+      !resultTypeName:"String",
       !hasLexiqueArg:false
     )
     enterClassFunctionWithoutArgument (
       !?classFunctionMap,
       !?ioTypeMap,
       !name:"CppSpaceComment",
-      !resultTypeName:"string",
+      !resultTypeName:"String",
       !hasLexiqueArg:false
     )
     enterClassFunctionWithArgument (
       !?classFunctionMap,
       !?ioTypeMap,
       !name:"CppTitleComment",
-      !argTypeName:"string",
+      !argTypeName:"String",
       !argName:"inString",
-      !resultTypeName:"string",
+      !resultTypeName:"String",
       !hasLexiqueArg:false
     )
     enterClassFunctionWithArgument (
       !?classFunctionMap,
       !?ioTypeMap,
       !name:"CppString",
-      !argTypeName:"string",
+      !argTypeName:"String",
       !argName:"inString",
-      !resultTypeName:"string",
+      !resultTypeName:"String",
       !hasLexiqueArg:false
     )
     enterClassFunctionWithArgument (
@@ -198,7 +198,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !name:"CppChar",
       !argTypeName:"Char",
       !argName:"inChar",
-      !resultTypeName:"string",
+      !resultTypeName:"String",
       !hasLexiqueArg:false
     )
     enterClassFunctionWith2Arguments (
@@ -206,12 +206,12 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap,
       !name:"componentsJoinedByString",
       !argLabel1: "",
-      !argTypeName1:"[string]",
+      !argTypeName1:"[String]",
       !argName1:"inComponents",
       !argLabel2: "",
-      !argTypeName2:"string",
+      !argTypeName2:"String",
       !argName2:"inSeparator",
-      !resultTypeName:"string",
+      !resultTypeName:"String",
       !hasLexiqueArg:false
     )
     enterClassFunctionWith2Arguments (
@@ -224,7 +224,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !argLabel2: "",
       !argTypeName2:"u32",
       !argName2:"inCount",
-      !resultTypeName:"string",
+      !resultTypeName:"String",
       !hasLexiqueArg:false
     )
   //--- Class method map
@@ -257,7 +257,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !argName:"inDirectoryPath",
       !compilerArg:true
     )
-    !?ioTypeMap.makeEntryFromString ("string", ?let @unifiedTypeMapEntry stringType)
+    !?ioTypeMap.makeEntryFromString ("String", ?let @unifiedTypeMapEntry stringType)
     !?ioTypeMap.makeEntryFromString ("Bool", ?let @unifiedTypeMapEntry boolType)
     var [@formalParameterSignatureElement] argList = @()
     argList ++= @("".nowhere, stringType, @formalArgumentPassingModeAST. argumentConstantIn, "inStartPath")
@@ -299,21 +299,21 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !argSelector: "",
       !argType: "u32",
       !argName: "inCount",
-      !returnedTypeName: "string",
+      !returnedTypeName: "String",
       !hasCompilerArgument: true
     )
     enterBaseGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName: "nowhere",
-      !returnedTypeName:"lstring",
+      !returnedTypeName:"lString",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName: "here",
-      !returnedTypeName:"lstring",
+      !returnedTypeName:"lString",
       !hasCompilerArgument:true
     )
     enterBaseGetterWithoutArgument (
@@ -334,77 +334,77 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "utf8RepresentationWithUnicodeEscaping",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName: "assemblerRepresentation",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName: "fileNameRepresentation",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName: "nameRepresentation",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName: "cStringRepresentation",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName: "identifierRepresentation",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName: "decodedStringFromRepresentation",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:true
     )
     enterBaseGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName: "HTMLRepresentation",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName: "utf8RepresentationEscapingQuestionMark",
-      !returnedTypeName: "string",
+      !returnedTypeName: "String",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName: "utf8Representation",
-      !returnedTypeName: "string",
+      !returnedTypeName: "String",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName: "utf8RepresentationWithoutDelimiters",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
@@ -421,14 +421,14 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !argSelector: "withZeroTerminator",
       !argType: "Bool",
       !argName: "inAppendZeroTerminator",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName: "trimmingSpaces",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithArgument (
@@ -436,7 +436,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap,
       !getterName: "hasPrefix",
       !argSelector: "",
-      !argType: "string", !argName: "inPrefix",
+      !argType: "String", !argName: "inPrefix",
       !returnedTypeName: "Bool",
       !hasCompilerArgument: false
     )
@@ -445,7 +445,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap,
       !getterName: "hasSuffix",
       !argSelector: "",
-      !argType: "string", !argName: "inSuffix",
+      !argType: "String", !argName: "inSuffix",
       !returnedTypeName: "Bool",
       !hasCompilerArgument: false
     )
@@ -453,14 +453,14 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "md5",
-      !returnedTypeName: "string",
+      !returnedTypeName: "String",
       !hasCompilerArgument: false
     )
     enterBaseGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName: "sha256",
-      !returnedTypeName: "string",
+      !returnedTypeName: "String",
       !hasCompilerArgument: false
     )
     enterBaseGetterWithoutArgument (
@@ -586,42 +586,42 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "pathExtension",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName: "nativePathWithUnixPath",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName: "unixPathWithNativePath",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName: "lastPathComponent",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName: "deletingPathExtension",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName: "capitalizingFirstCharacter",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
@@ -635,35 +635,35 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "deletingLastPathComponent",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName: "standardizedPath",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName: "lowercased",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName: "uppercased",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName: "reversed",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
@@ -684,7 +684,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "popen",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:true
     )
     enterBaseGetterWithArgument (
@@ -693,7 +693,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !getterName: "utf8RepresentationEnclosedWithin",
       !argSelector: "",
       !argType: "Char", !argName: "inCharacter",
-      !returnedTypeName: "string",
+      !returnedTypeName: "String",
       !hasCompilerArgument: false
     )
     enterBaseGetterWithArgument (
@@ -701,7 +701,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap,
       !getterName: "commandWithArguments",
       !argSelector: "",
-      !argType: "[string]", !argName: "inArguments",
+      !argType: "[String]", !argName: "inArguments",
       !returnedTypeName: "S32",
       !hasCompilerArgument: true
     )
@@ -710,8 +710,8 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap,
       !getterName: "hiddenCommandWithArguments",
       !argSelector: "",
-      !argType: "[string]", !argName: "inArguments",
-      !returnedTypeName: "string",
+      !argType: "[String]", !argName: "inArguments",
+      !returnedTypeName: "String",
       !hasCompilerArgument: true
     )
     enterBaseGetterWithArgument (
@@ -751,7 +751,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !getterName: "removingCharacterAtIndex",
       !argSelector: "",
       !argType: "u32", !argName: "inIndex",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:true
     )
     enterBaseGetterWithArgument (
@@ -760,7 +760,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !getterName: "subStringFromIndex",
       !argSelector: "",
       !argType: "u32", !argName: "inIndex",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithArgument (
@@ -769,7 +769,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !getterName: "rightSubString",
       !argSelector: "",
       !argType: "u32", !argName: "inLength",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithArgument (
@@ -778,7 +778,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !getterName: "leftSubString",
       !argSelector: "",
       !argType: "u32", !argName: "inLength",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseGetterWith2Arguments (
@@ -787,7 +787,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !getterName: "subString",
       !arg1Selector: "", !arg1TypeName: "u32", !arg1Name: "inStart",
       !arg2Selector: "", !arg2TypeName: "u32", !arg2Name: "inLength",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithArgument (
@@ -795,24 +795,24 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap,
       !getterName: "absolutePathFromPath",
       !argSelector: "",
-      !argType: "string", !argName: "inPath",
-      !returnedTypeName:"string",
+      !argType: "String", !argName: "inPath",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName: "relativePathFromPath",
-      !argSelector: "", !argType: "string", !argName: "inPath",
-      !returnedTypeName:"string",
+      !argSelector: "", !argType: "String", !argName: "inPath",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName: "componentsSeparatedByString",
-      !argSelector: "", !argType: "string", !argName: "inSeparator",
-      !returnedTypeName:"[string]",
+      !argSelector: "", !argType: "String", !argName: "inSeparator",
+      !returnedTypeName:"[String]",
       !hasCompilerArgument:false
     )
     enterBaseGetterWith2Arguments (
@@ -821,7 +821,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !getterName: "leftPadding",
       !arg1Selector: "", !arg1TypeName: "u32", !arg1Name: "inPaddedStringLength",
       !arg2Selector: "", !arg2TypeName: "Char", !arg2Name: "inPaddingChar",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseGetterWith2Arguments (
@@ -830,7 +830,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !getterName: "rightPadding",
       !arg1Selector: "", !arg1TypeName: "u32", !arg1Name: "inPaddedStringLength",
       !arg2Selector: "", !arg2TypeName: "Char", !arg2Name: "inPaddingChar",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseGetterWith2Arguments (
@@ -839,16 +839,16 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !getterName: "leftAndRightPadding",
       !arg1Selector: "", !arg1TypeName: "u32", !arg1Name: "inPaddedStringLength",
       !arg2Selector: "", !arg2TypeName: "Char", !arg2Name: "inPaddingChar",
-      !returnedTypeName:"string",
+      !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
     enterBaseGetterWith2Arguments (
       !?getterMap,
       !?ioTypeMap,
       !getterName: "replacing",
-      !arg1Selector: "", !arg1TypeName: "string", !arg1Name: "inSearchedString",
-      !arg2Selector: "by", !arg2TypeName: "string", !arg2Name: "inReplacementString",
-      !returnedTypeName:"string",
+      !arg1Selector: "", !arg1TypeName: "String", !arg1Name: "inSearchedString",
+      !arg2Selector: "by", !arg2TypeName: "String", !arg2Name: "inReplacementString",
+      !returnedTypeName:"String",
       !hasCompilerArgument:true
     )
     enterBaseGetterWithArgument (
@@ -858,7 +858,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !argSelector: "",
       !argType: "Bool",
       !argName: "inRecursiveSearch",
-      !returnedTypeName:"[string]",
+      !returnedTypeName:"[String]",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithArgument (
@@ -867,7 +867,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !getterName: "hiddenFiles",
       !argSelector: "",
       !argType: "Bool", !argName: "inRecursiveSearch",
-      !returnedTypeName:"[string]",
+      !returnedTypeName:"[String]",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithArgument (
@@ -876,7 +876,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !getterName: "directories",
       !argSelector: "",
       !argType: "Bool", !argName: "inRecursiveSearch",
-      !returnedTypeName:"[string]",
+      !returnedTypeName:"[String]",
       !hasCompilerArgument:false
     )
     enterBaseGetterWith2Arguments (
@@ -884,8 +884,8 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap,
       !getterName: "directoriesWithExtensions",
       !arg1Selector: "", !arg1TypeName: "Bool", !arg1Name: "inRecursiveSearch",
-      !arg2Selector: "", !arg2TypeName: "[string]", !arg2Name: "inExtensionList",
-      !returnedTypeName:"[string]",
+      !arg2Selector: "", !arg2TypeName: "[String]", !arg2Name: "inExtensionList",
+      !returnedTypeName:"[String]",
       !hasCompilerArgument:false
     )
     enterBaseGetterWith2Arguments (
@@ -893,8 +893,8 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap,
       !getterName: "regularFilesWithExtensions",
       !arg1Selector: "recursive", !arg1TypeName: "Bool", !arg1Name: "inRecursiveSearch",
-      !arg2Selector: "", !arg2TypeName: "[string]", !arg2Name: "inExtensionList",
-      !returnedTypeName:"[string]",
+      !arg2Selector: "", !arg2TypeName: "[String]", !arg2Name: "inExtensionList",
+      !returnedTypeName:"[String]",
       !hasCompilerArgument:false
     )
   //--- Setter Map
@@ -966,7 +966,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
     enterInstanceMethodWithInputArgument (
       !?instanceMethodMap,
       !?ioTypeMap,
-      !inputArgTypeName:"string",
+      !inputArgTypeName:"String",
       !inputArgName:"inFilePath",
       !methodName:"writeToFile",
       true
@@ -974,7 +974,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
     enterInstanceMethodWithInputArgument (
       !?instanceMethodMap,
       !?ioTypeMap,
-      !inputArgTypeName:"string",
+      !inputArgTypeName:"String",
       !inputArgName:"inFilePath",
       !methodName:"writeToExecutableFile",
       true
@@ -982,7 +982,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
     enterInstanceMethodWithInputArgument (
       !?instanceMethodMap,
       !?ioTypeMap,
-      !inputArgTypeName:"string",
+      !inputArgTypeName:"String",
       !inputArgName:"inFilePath",
       !methodName:"makeDirectoryAndWriteToFile",
       true
@@ -990,7 +990,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
     enterInstanceMethodWithInputArgument (
       !?instanceMethodMap,
       !?ioTypeMap,
-      !inputArgTypeName:"string",
+      !inputArgTypeName:"String",
       !inputArgName:"inFilePath",
       !methodName:"makeDirectoryAndWriteToExecutableFile",
       true
@@ -998,7 +998,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
     enterInstanceMethodWithInputArgument (
       !?instanceMethodMap,
       !?ioTypeMap,
-      !inputArgTypeName:"string",
+      !inputArgTypeName:"String",
       !inputArgName:"inFilePath",
       !methodName:"makeSymbolicLinkWithPath",
       true
@@ -1010,7 +1010,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
     )
   //--- writeToFileWhenDifferentContents, writeToExecutableFileWhenDifferentContents
     argList = @()
-    !?ioTypeMap.makeEntryFromString ("string", ?@unifiedTypeMapEntry t)
+    !?ioTypeMap.makeEntryFromString ("String", ?@unifiedTypeMapEntry t)
     argList ++= @("".nowhere, t, @formalArgumentPassingModeAST. argumentConstantIn, "inFilePath")
     !?ioTypeMap.makeEntryFromString ("Bool", ?t)
     argList ++= @("".nowhere, t, @formalArgumentPassingModeAST. argumentOut, "outFileModified")
@@ -1034,7 +1034,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
     var @initializerMap initializerMap = @()
     !?initializerMap.enter (
       !args: [
-        @("repeating".nowhere, "string".nowhere, "inString".nowhere, false, true),
+        @("repeating".nowhere, "String".nowhere, "inString".nowhere, false, true),
         @("count".nowhere, "u32".nowhere, "inCount".nowhere, false, true)
       ],
       !hasCompilerArg: false,
@@ -1090,9 +1090,9 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lstring] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  let @string _inProductDirectory,
+                                  let @String _inProductDirectory,
                                   let @semanticContext _inSemanticContext,
                                   ?!@unifiedTypeMap ioTypeMap,
                                   let @predefinedTypes _inPredefinedTypes,
@@ -1127,13 +1127,13 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
 
 //--------------------------------------------------------------------------------------------------
 
-private func stringCppDeclarationString () -> @string {
+private func stringCppDeclarationString () -> @String {
     result = """
 //--------------------------------------------------------------------------------------------------
-//   @string type
+//   String type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string final {
+class GGS_String final {
 //--------------------------------- Private data members
   private: bool mIsValid ;
   private: String mString ;
@@ -1144,13 +1144,13 @@ class GGS_string final {
   public: inline String stringValue (void) const { return mString ; }
 
 //--------------------------------- Default constructor
-  public: GGS_string (void) ;
+  public: GGS_String (void) ;
 
 //--------------------------------- Constructor for making an empty string
-  public: static GGS_string makeEmptyString (void) ;
+  public: static GGS_String makeEmptyString (void) ;
 
 //--------------------------------- Native constructor
-  public: GGS_string (const String & inValue) ;
+  public: GGS_String (const String & inValue) ;
 
 //--------------------------------- Methods for Template String
   public: void appendCString (const char * inCString) ;

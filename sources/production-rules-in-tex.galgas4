@@ -24,8 +24,8 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-private func grammarRulesInTexDocumentTemplateDocument (?@string document_name,
-                                                @string tex_escaped_document_name) -> @string {
+private func grammarRulesInTexDocumentTemplateDocument (?@String document_name,
+                                                @String tex_escaped_document_name) -> @String {
   result = """
 %!TEX encoding = UTF-8 Unicode
 
@@ -106,7 +106,7 @@ private func grammarRulesInTexDocumentTemplateDocument (?@string document_name,
 
 //--------------------------------------------------------------------------------------------------
 
-func escapeForTex (let @string inString) -> @string {
+func escapeForTex (let @String inString) -> @String {
   result = ""
   for @u32 idx in 0 ..< inString.count do
     let c = inString.characterAtIndex (idx)
@@ -139,11 +139,11 @@ func escapeForTex (let @string inString) -> @string {
 //--------------------------------------------------------------------------------------------------
 
 proc emitProductionRulesInTexFile
-  (let @string inProductDirectory,
-  let @string  inGrammarComponentName,
+  (let @String inProductDirectory,
+  let @String  inGrammarComponentName,
   let @nonTerminalSymbolMapForGrammarAnalysis inNonTerminalMapForGrammarAnalysis,
   let [@syntaxComponentForGrammarAnalysis] inSyntaxComponentListForGrammarAnalysis,
-  let @lstring inStartSymbol
+  let @lString inStartSymbol
 ) {
 //--------------------------------------------------------- Print an tex file for grammar rule list
   let texDocumentFilePath = inProductDirectory + "/../tex/" + inGrammarComponentName + ".document.tex"
@@ -182,12 +182,12 @@ proc emitProductionRulesInTexFile
 
 //--------------------------------------------------------------------------------------------------
 
-proc @productionRuleForGrammarAnalysis.displayRule (let @string inSyntaxComponentName,
-                                                    ?!@string ioGeneratedCode) {
-  var @string currentNode = "P0start"
+proc @productionRuleForGrammarAnalysis.displayRule (let @String inSyntaxComponentName,
+                                                    ?!@String ioGeneratedCode) {
+  var @String currentNode = "P0start"
   var [@row] rowArray = [@([@(currentNode, "[firstPoint] ()")])]
-  var @string arrows = ""
-  var @string arrowStyle = "--"
+  var @String arrows = ""
+  var @String arrowStyle = "--"
   var @u32 column = 1
   var @u32 unusedMaxUsedRowIndex = 0 // Unused
   for instruction in self.mInstructionList do
@@ -218,10 +218,10 @@ proc @productionRuleForGrammarAnalysis.displayRule (let @string inSyntaxComponen
   for > entry in rowArray do
     ioGeneratedCode += "    "
     for column in entry.columns do
-      if column.mValue0 == "" then
+      if column.left == "" then
         ioGeneratedCode += "& "
       else
-        ioGeneratedCode += "\\node (" + column.mValue0 + ") " + column.mValue1 + "; & "
+        ioGeneratedCode += "\\node (" + column.left + ") " + column.right + "; & "
       end
     end
     ioGeneratedCode += "\\\\\n"
@@ -234,16 +234,16 @@ proc @productionRuleForGrammarAnalysis.displayRule (let @string inSyntaxComponen
 
 //--------------------------------------------------------------------------------------------------
 
-proc @productionRuleForGrammarAnalysis.displayRuleVertically (let @string inSyntaxComponentName,
-                                                              ?!@string ioGeneratedCode) {
-  var @string currentNode = "P0start"
+proc @productionRuleForGrammarAnalysis.displayRuleVertically (let @String inSyntaxComponentName,
+                                                              ?!@String ioGeneratedCode) {
+  var @String currentNode = "P0start"
   var [@row] rowArray = @()
   for * in 1 ..< self.mInstructionList.count do
     rowArray ++= @([@("", "")])
   end
   rowArray ++= @([@(currentNode, "[firstPoint] ()")])
-  var @string arrows = ""
-  var @string arrowStyle = "--"
+  var @String arrows = ""
+  var @String arrowStyle = "--"
   var @u32 unusedMaxUsedRowIndex = 0 // Unused
   var row = self.mInstructionList.count
   for instruction in self.mInstructionList do
@@ -276,10 +276,10 @@ proc @productionRuleForGrammarAnalysis.displayRuleVertically (let @string inSynt
   for > row in rowArray do
     ioGeneratedCode += "    "
     for column in row.columns do
-      if column.mValue0 == "" then
+      if column.left == "" then
         ioGeneratedCode += "& "
       else
-        ioGeneratedCode += "\\node (" + column.mValue0 + ") " + column.mValue1 + "; & "
+        ioGeneratedCode += "\\node (" + column.left + ") " + column.right + "; & "
       end
     end
     ioGeneratedCode += "\\\\\n"
@@ -298,9 +298,9 @@ proc [@abstractSyntaxInstructionForGrammarAnalysis].tikzNodeForSyntaxInstruction
   (?![@row] ioRowList,
   ?fromRow:let @u32 inRow,
   ?!column:@u32 ioColumn,
-  ?!node: @string ioCurrentNode,
-  ?!arrowShape: @string ioArrowShape,
-  ?!arrows:@string ioArrows,
+  ?!node: @String ioCurrentNode,
+  ?!arrowShape: @String ioArrowShape,
+  ?!arrows:@String ioArrows,
   ?!@u32 ioMaxUsedRowIndex,
   ?debug:let @Bool inDebug
 ) {
@@ -340,10 +340,10 @@ struct @row {
 //--------------------------------------------------------------------------------------------------
 
 mutating proc [@row].appendRow (
-  ?nodeDefinition:let @string inNodeDefinition,
+  ?nodeDefinition:let @String inNodeDefinition,
   ?row:let @u32 inRow,
   ?column:let @u32 inColumn,
-  !nodeName:@string outNodeName
+  !nodeName:@String outNodeName
 ) {
 //--- Add rows ?
   let length = self.count
@@ -373,9 +373,9 @@ override proc @nonTerminalInstructionForGrammarAnalysis.tikzNodeForSyntaxInstruc
   (?![@row] ioRowList,
   ?fromRow:let @u32 inRow,
   ?!column:@u32 ioColumn,
-  ?!node: @string ioCurrentNode,
-  ?!arrowShape: @string ioArrowShape,
-  ?!arrows:@string ioArrows,
+  ?!node: @String ioCurrentNode,
+  ?!arrowShape: @String ioArrowShape,
+  ?!arrows:@String ioArrows,
   ?!@u32 _ioMaxUsedRowIndex,
   ?debug:let @Bool _inDebug
 ) {
@@ -399,9 +399,9 @@ override proc @selectInstructionForGrammarAnalysis.tikzNodeForSyntaxInstruction
   (?![@row] ioRowList,
   ?fromRow:let @u32 inRow,
   ?!column:@u32 ioColumn,
-  ?!node: @string ioCurrentNode,
-  ?!arrowShape: @string ioArrowShape,
-  ?!arrows:@string ioArrows,
+  ?!node: @String ioCurrentNode,
+  ?!arrowShape: @String ioArrowShape,
+  ?!arrows:@String ioArrows,
   ?!@u32 ioMaxUsedRowIndex,
   ?debug:let @Bool inDebug
 ) {
@@ -438,7 +438,7 @@ override proc @selectInstructionForGrammarAnalysis.tikzNodeForSyntaxInstruction
   )
   var endColumn = branchZeroColumn
 //--- Enter following branches
-  var [@string] endingNodes = @()
+  var [@String] endingNodes = @()
   for branch in branches do
     maxUsedRowIndex += 1
     var branchColumn = ioColumn
@@ -493,9 +493,9 @@ override proc @repeatInstructionForGrammarAnalysis.tikzNodeForSyntaxInstruction
   (?![@row] ioRowList,
   ?fromRow:let @u32 inRow,
   ?!column:@u32 ioColumn,
-  ?!node: @string ioCurrentNode,
-  ?!arrowShape: @string ioArrowShape,
-  ?!arrows:@string ioArrows,
+  ?!node: @String ioCurrentNode,
+  ?!arrowShape: @String ioArrowShape,
+  ?!arrows:@String ioArrows,
   ?!@u32 ioMaxUsedRowIndex,
   ?debug:let @Bool inDebug
 ) {
@@ -540,7 +540,7 @@ override proc @repeatInstructionForGrammarAnalysis.tikzNodeForSyntaxInstruction
     oneEmptyBranch = firstBranch.count == 0
   end
 //--- Enter branches
-  var [@string] endingNodes = @()
+  var [@String] endingNodes = @()
   if oneEmptyBranch then
     endingNodes ++= startNodeName
   else

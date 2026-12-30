@@ -20,12 +20,12 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-proc [@actualParameterAST].analyzeRoutineArguments (let @lstring inUsefulnessCallerEntityName,
+proc [@actualParameterAST].analyzeRoutineArguments (let @lString inUsefulnessCallerEntityName,
                                 ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                 let @analysisContext inAnalysisContext,
                                 ?!@unifiedTypeMap ioTypeMap,
-                                let @lstring inRoutineName,
-                                ?invokedEntityNameForErrorSignaling: let @string inInvokedEntityName,
+                                let @lString inRoutineName,
+                                ?invokedEntityNameForErrorSignaling: let @String inInvokedEntityName,
                                 let [@formalParameterSignatureElement] inRoutineSignature,
                                 ?!@localVarManager ioVariableMap,
                                 ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
@@ -69,7 +69,7 @@ abstract class @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   abstract func isCompatibleWith (?let @formalArgumentPassingModeAST _inFormalPassingMode,
-                                   ?let @string _inSelector) -> @Bool
+                                   ?let @String _inSelector) -> @Bool
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -78,11 +78,11 @@ abstract class @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   abstract proc checkAgainstFormalArgument (
-    let @lstring inUsefulnessCallerEntityName,
+    let @lString inUsefulnessCallerEntityName,
     ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
     let @analysisContext inAnalysisContext,
     ?!@unifiedTypeMap ioTypeMap,
-    let @lstring inFormalSelector,
+    let @lString inFormalSelector,
     let @unifiedTypeMapEntry inFormalArgumentType,
     let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
     ?!@localVarManager ioVariableMap,
@@ -97,7 +97,7 @@ abstract class @actualParameterAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @outputActualParameterAST : @actualParameterAST {
-  public let @lstring mActualSelector
+  public let @lString mActualSelector
   public let @semanticExpressionAST mOutputActualParameterExpression
   public let @Location mEndOfExpressionLocation
 
@@ -110,7 +110,7 @@ final class @outputActualParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func isCompatibleWith (?let @formalArgumentPassingModeAST inFormalPassingMode,
-                                    ?let @string inSelector) -> @Bool {
+                                    ?let @String inSelector) -> @Bool {
     result = (inFormalPassingMode == .argumentConstantIn) || (inFormalPassingMode == .argumentVarIn)
     if result then
       result = self.mActualSelector.string == inSelector
@@ -130,11 +130,11 @@ final class @outputActualParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc checkAgainstFormalArgument (
-                                  let @lstring inUsefulnessCallerEntityName,
+                                  let @lString inUsefulnessCallerEntityName,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                   let @analysisContext inAnalysisContext,
                                   ?!@unifiedTypeMap ioTypeMap,
-                                  let @lstring inFormalSelector,
+                                  let @lString inFormalSelector,
                                   let @unifiedTypeMapEntry inFormalArgumentType,
                                   let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
                                   ?!@localVarManager ioVariableMap,
@@ -149,7 +149,7 @@ final class @outputActualParameterAST : @actualParameterAST {
       + inFormalArgumentPassingMode.correspondingEffectiveParameterString + "'"
     else
       if inFormalSelector.string != self.mActualSelector.string then
-        let @string s = "!" + if inFormalSelector.string != "" then inFormalSelector.string + ":" else "" end
+        let @String s = "!" + if inFormalSelector.string != "" then inFormalSelector.string + ":" else "" end
         error self.mActualSelector : "the selector should be '" + s + "'" fixit #replaceBy s
        end
       self.mOutputActualParameterExpression.analyzeSemanticExpression (
@@ -183,9 +183,9 @@ final class @outputActualParameterAST : @actualParameterAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @outputInputActualParameterAST : @actualParameterAST {
-  public let @lstring mActualSelector
-  public let @lstring mOutputInputActualParameterName
-  public let [@lstring] mStructAttributeList
+  public let @lString mActualSelector
+  public let @lString mOutputInputActualParameterName
+  public let [@lString] mStructAttributeList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -195,7 +195,7 @@ final class @outputInputActualParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func isCompatibleWith (?let @formalArgumentPassingModeAST inFormalPassingMode,
-                                  ?let @string inSelector) -> @Bool {
+                                  ?let @String inSelector) -> @Bool {
     result = inFormalPassingMode == .argumentInOut
     if result then
       result = self.mActualSelector.string == inSelector
@@ -211,11 +211,11 @@ final class @outputInputActualParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc checkAgainstFormalArgument (
-                              let @lstring _inUsefulnessCallerEntityName,
+                              let @lString _inUsefulnessCallerEntityName,
                               ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
                               let @analysisContext inAnalysisContext,
                               ?!@unifiedTypeMap _ioTypeMap,
-                              let @lstring inFormalSelector,
+                              let @lString inFormalSelector,
                               let @unifiedTypeMapEntry inFormalArgumentType,
                               let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
                               ?!@localVarManager ioVariableMap,
@@ -228,7 +228,7 @@ final class @outputInputActualParameterAST : @actualParameterAST {
       + "' passing mode: this parameter should be passed with '"
       + inFormalArgumentPassingMode.correspondingEffectiveParameterString + "'"
     elsif inFormalSelector.string != self.mActualSelector.string then
-      let @string s = "!?" + if inFormalSelector.string != "" then inFormalSelector.string + ":" else "" end
+      let @String s = "!?" + if inFormalSelector.string != "" then inFormalSelector.string + ":" else "" end
       error self.mActualSelector : "the selector should be '" + s + "'" fixit #replaceBy s
     end
   //--- Analyze input/output variable
@@ -282,7 +282,7 @@ final class @outputInputActualParameterAST : @actualParameterAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @outputInputJokerParameterAST : @actualParameterAST {
-  public let @lstring mActualSelector
+  public let @lString mActualSelector
   public let @semanticExpressionAST expression
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -294,7 +294,7 @@ final class @outputInputJokerParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func isCompatibleWith (?let @formalArgumentPassingModeAST inFormalPassingMode,
-                                    ?let @string inSelector) -> @Bool {
+                                    ?let @String inSelector) -> @Bool {
     result = inFormalPassingMode == .argumentInOut
     if result then
       result = self.mActualSelector.string == inSelector
@@ -310,11 +310,11 @@ final class @outputInputJokerParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc checkAgainstFormalArgument (
-                                  let @lstring inUsefulnessCallerEntityName,
+                                  let @lString inUsefulnessCallerEntityName,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                   let @analysisContext inAnalysisContext,
                                   ?!@unifiedTypeMap ioTypeMap,
-                                  let @lstring inFormalSelector,
+                                  let @lString inFormalSelector,
                                   let @unifiedTypeMapEntry inFormalArgumentType,
                                   let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
                                   ?!@localVarManager ioVariableMap,
@@ -327,7 +327,7 @@ final class @outputInputJokerParameterAST : @actualParameterAST {
       + "' passing mode: this parameter should be passed with '"
       + inFormalArgumentPassingMode.correspondingEffectiveParameterString + "'"
     elsif inFormalSelector.string != self.mActualSelector.string then
-      let @string s = "!?" + if inFormalSelector.string != "" then inFormalSelector.string + ":" else "" end
+      let @String s = "!?" + if inFormalSelector.string != "" then inFormalSelector.string + ":" else "" end
       error self.mActualSelector : "the selector should be '" + s + "'"  fixit #replaceBy s
     end
   //--- Check source expression
@@ -370,7 +370,7 @@ final class @outputInputJokerParameterAST : @actualParameterAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @outputInputSelfParameterAST : @actualParameterAST {
-  public let @lstring mActualSelector
+  public let @lString mActualSelector
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -380,7 +380,7 @@ final class @outputInputSelfParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func isCompatibleWith (?let @formalArgumentPassingModeAST inFormalPassingMode,
-                                  ?let @string inSelector) -> @Bool {
+                                  ?let @String inSelector) -> @Bool {
     result = inFormalPassingMode == .argumentInOut
     if result then
       result = self.mActualSelector.string == inSelector
@@ -396,11 +396,11 @@ final class @outputInputSelfParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc checkAgainstFormalArgument (
-                            let @lstring _inUsefulnessCallerEntityName,
+                            let @lString _inUsefulnessCallerEntityName,
                             ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
                             let @analysisContext inAnalysisContext,
                                   ?!@unifiedTypeMap _ioTypeMap,
-                            let @lstring inFormalSelector,
+                            let @lString inFormalSelector,
                             let @unifiedTypeMapEntry inFormalArgumentType,
                             let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
                             ?!@localVarManager _ioVariableMap,
@@ -413,7 +413,7 @@ final class @outputInputSelfParameterAST : @actualParameterAST {
       + "' passing mode: this parameter should be passed with '"
       + inFormalArgumentPassingMode.correspondingEffectiveParameterString + "'"
     elsif inFormalSelector.string != self.mActualSelector.string then
-      let @string s = "!?" + if inFormalSelector.string != "" then inFormalSelector.string + ":" else "" end
+      let @String s = "!?" + if inFormalSelector.string != "" then inFormalSelector.string + ":" else "" end
       error self.mActualSelector : "the selector should be '" + s + "'"  fixit #replaceBy s
     end
   //--- Analyze self
@@ -446,9 +446,9 @@ final class @outputInputSelfParameterAST : @actualParameterAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @inputActualExistingVariableParameterAST : @actualParameterAST {
-  public let @lstring mActualSelector
-  public let @lstring mInputActualParameterName
-  public let [@lstring] mPoisonedVarNameList
+  public let @lString mActualSelector
+  public let @lString mInputActualParameterName
+  public let [@lString] mPoisonedVarNameList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -458,7 +458,7 @@ final class @inputActualExistingVariableParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func isCompatibleWith (?let @formalArgumentPassingModeAST inFormalPassingMode,
-                                  ?let @string inSelector) -> @Bool {
+                                  ?let @String inSelector) -> @Bool {
     result = inFormalPassingMode == .argumentOut
     if result then
       result = self.mActualSelector.string == inSelector
@@ -474,11 +474,11 @@ final class @inputActualExistingVariableParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc checkAgainstFormalArgument (
-    let @lstring _inUsefulnessCallerEntityName,
+    let @lString _inUsefulnessCallerEntityName,
     ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
     let @analysisContext _inAnalysisContext,
                                   ?!@unifiedTypeMap _ioTypeMap,
-    let @lstring inFormalSelector,
+    let @lString inFormalSelector,
     let @unifiedTypeMapEntry inFormalArgumentType,
     let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
     ?!@localVarManager ioVariableMap,
@@ -490,7 +490,7 @@ final class @inputActualExistingVariableParameterAST : @actualParameterAST {
       :"the corresponding formal argument has the '" + inFormalArgumentPassingMode.string
       + "' passing mode: this parameter should be passed with '" + inFormalArgumentPassingMode.correspondingEffectiveParameterString + "'"
     elsif inFormalSelector.string != self.mActualSelector.string then
-      let @string s = "?" + if inFormalSelector.string != "" then inFormalSelector.string + ":" else "" end
+      let @String s = "?" + if inFormalSelector.string != "" then inFormalSelector.string + ":" else "" end
       error self.mActualSelector : "the selector should be '" + s + "'"  fixit #replaceBy s
     end
     !?ioVariableMap.searchForWriteAccess (
@@ -536,9 +536,9 @@ final class @inputActualExistingVariableParameterAST : @actualParameterAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @inputActualSelfPropertyParameterAST : @actualParameterAST {
-  public let @lstring mActualSelector
-  public let @lstring mInputActualSelfPropertyName
-  public let [@lstring] mPoisonedVarNameList
+  public let @lString mActualSelector
+  public let @lString mInputActualSelfPropertyName
+  public let [@lString] mPoisonedVarNameList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -548,7 +548,7 @@ final class @inputActualSelfPropertyParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func isCompatibleWith (?let @formalArgumentPassingModeAST inFormalPassingMode,
-                                  ?let @string inSelector) -> @Bool {
+                                  ?let @String inSelector) -> @Bool {
     result = inFormalPassingMode == .argumentOut
     if result then
       result = self.mActualSelector.string == inSelector
@@ -564,11 +564,11 @@ final class @inputActualSelfPropertyParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc checkAgainstFormalArgument (
-    let @lstring _inUsefulnessCallerEntityName,
+    let @lString _inUsefulnessCallerEntityName,
     ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
     let @analysisContext inAnalysisContext,
                                   ?!@unifiedTypeMap _ioTypeMap,
-    let @lstring inFormalSelector,
+    let @lString inFormalSelector,
     let @unifiedTypeMapEntry inFormalArgumentType,
     let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
     ?!@localVarManager ioVariableMap,
@@ -581,7 +581,7 @@ final class @inputActualSelfPropertyParameterAST : @actualParameterAST {
       :"the corresponding formal argument has the '" + inFormalArgumentPassingMode.string
       + "' passing mode: this parameter should be passed with '" + inFormalArgumentPassingMode.correspondingEffectiveParameterString + "'"
     elsif inFormalSelector.string != self.mActualSelector.string then
-      let @string s = "?" + if inFormalSelector.string != "" then inFormalSelector.string + ":" else "" end
+      let @String s = "?" + if inFormalSelector.string != "" then inFormalSelector.string + ":" else "" end
       error self.mActualSelector : "the selector should be '" + s + "'"  fixit #replaceBy s
     end
 
@@ -627,9 +627,9 @@ final class @inputActualSelfPropertyParameterAST : @actualParameterAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @inputActualSelfParameterAST : @actualParameterAST {
-  public let @lstring mActualSelector
+  public let @lString mActualSelector
   public let @Location mSelfLocation
-  public let [@lstring] mPoisonedVarNameList
+  public let [@lString] mPoisonedVarNameList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -639,7 +639,7 @@ final class @inputActualSelfParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func isCompatibleWith (?let @formalArgumentPassingModeAST inFormalPassingMode,
-                                  ?let @string inSelector) -> @Bool {
+                                  ?let @String inSelector) -> @Bool {
     result = inFormalPassingMode == .argumentOut
     if result then
       result = self.mActualSelector.string == inSelector
@@ -655,11 +655,11 @@ final class @inputActualSelfParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc checkAgainstFormalArgument (
-    let @lstring _inUsefulnessCallerEntityName,
+    let @lString _inUsefulnessCallerEntityName,
     ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
     let @analysisContext inAnalysisContext,
                                   ?!@unifiedTypeMap _ioTypeMap,
-    let @lstring inFormalSelector,
+    let @lString inFormalSelector,
     let @unifiedTypeMapEntry inFormalArgumentType,
     let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
     ?!@localVarManager ioVariableMap,
@@ -671,7 +671,7 @@ final class @inputActualSelfParameterAST : @actualParameterAST {
       :"the corresponding formal argument has the '" + inFormalArgumentPassingMode.string
       + "' passing mode: this parameter should be passed with '" + inFormalArgumentPassingMode.correspondingEffectiveParameterString + "'"
     elsif inFormalSelector.string != self.mActualSelector.string then
-      let @string s = "?" + if inFormalSelector.string != "" then inFormalSelector.string + ":" else "" end
+      let @String s = "?" + if inFormalSelector.string != "" then inFormalSelector.string + ":" else "" end
       error self.mActualSelector : "the selector should be '" + s + "'"  fixit #replaceBy s
     end
 
@@ -715,10 +715,10 @@ final class @inputActualSelfParameterAST : @actualParameterAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @inputActualNewVariableParameterAST : @actualParameterAST {
-  public let @lstring mActualSelector
-  public let @lstring mInputOptionalActualTypeName
-  public let @lstring mInputActualParameterName
-  public let [@lstring] mPoisonedVarNameList
+  public let @lString mActualSelector
+  public let @lString mInputOptionalActualTypeName
+  public let @lString mInputActualParameterName
+  public let [@lString] mPoisonedVarNameList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -728,7 +728,7 @@ final class @inputActualNewVariableParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func isCompatibleWith (?let @formalArgumentPassingModeAST inFormalPassingMode,
-                                  ?let @string inSelector) -> @Bool {
+                                  ?let @String inSelector) -> @Bool {
     result = inFormalPassingMode == .argumentOut
     if result then
       result = self.mActualSelector.string == inSelector
@@ -744,11 +744,11 @@ final class @inputActualNewVariableParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc checkAgainstFormalArgument (
-    let @lstring _inUsefulnessCallerEntityName,
+    let @lString _inUsefulnessCallerEntityName,
     ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
     let @analysisContext _inAnalysisContext,
     ?!@unifiedTypeMap ioTypeMap,
-    let @lstring inFormalSelector,
+    let @lString inFormalSelector,
     let @unifiedTypeMapEntry inFormalArgumentType,
     let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
     ?!@localVarManager ioVariableMap,
@@ -762,7 +762,7 @@ final class @inputActualNewVariableParameterAST : @actualParameterAST {
       + "' passing mode: this parameter should be passed with '"
       + inFormalArgumentPassingMode.correspondingEffectiveParameterString + "'"
     elsif inFormalSelector.string != self.mActualSelector.string then
-      let @string s = "?" + if inFormalSelector.string != "" then inFormalSelector.string + ":" else "" end
+      let @String s = "?" + if inFormalSelector.string != "" then inFormalSelector.string + ":" else "" end
       error self.mActualSelector : "the selector should be '" + s + "'"  fixit #replaceBy s
     end
   //--- Analyze or infer type
@@ -820,11 +820,11 @@ final class @inputActualNewVariableParameterAST : @actualParameterAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @inputActualNewConstantParameterAST : @actualParameterAST {
-  public let @lstring mActualSelector
-  public let @lstring mInputOptionalActualTypeName
-  public let @lstring mInputActualParameterName
+  public let @lString mActualSelector
+  public let @lString mInputOptionalActualTypeName
+  public let @lString mInputActualParameterName
   public let @Bool mMarkedAsUnused
-  public let [@lstring] mPoisonedVarNameList
+  public let [@lString] mPoisonedVarNameList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -834,7 +834,7 @@ final class @inputActualNewConstantParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func isCompatibleWith (?let @formalArgumentPassingModeAST inFormalPassingMode,
-                                    ?let @string inSelector) -> @Bool {
+                                    ?let @String inSelector) -> @Bool {
     result = inFormalPassingMode == .argumentOut
     if result then
       result = self.mActualSelector.string == inSelector
@@ -850,11 +850,11 @@ final class @inputActualNewConstantParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc checkAgainstFormalArgument (
-    let @lstring _inUsefulnessCallerEntityName,
+    let @lString _inUsefulnessCallerEntityName,
     ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
     let @analysisContext _inAnalysisContext,
                                   ?!@unifiedTypeMap ioTypeMap,
-    let @lstring inFormalSelector,
+    let @lString inFormalSelector,
     let @unifiedTypeMapEntry inFormalArgumentType,
     let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
     ?!@localVarManager ioVariableMap,
@@ -868,7 +868,7 @@ final class @inputActualNewConstantParameterAST : @actualParameterAST {
       + "' passing mode: this parameter should be passed with '"
       + inFormalArgumentPassingMode.correspondingEffectiveParameterString + "'"
     elsif inFormalSelector.string != self.mActualSelector.string then
-      let @string s = "?" + if inFormalSelector.string != "" then inFormalSelector.string + ":" else "" end
+      let @String s = "?" + if inFormalSelector.string != "" then inFormalSelector.string + ":" else "" end
       error self.mActualSelector : "the selector should be '" + s + "'"  fixit #replaceBy s
     end
   //--- Analyze or infer type
@@ -933,8 +933,8 @@ final class @inputActualNewConstantParameterAST : @actualParameterAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @inputSingleJokerActualParameterAST : @actualParameterAST {
-  public let @lstring mActualSelector
-  public let [@lstring] mPoisonedVarNameList
+  public let @lString mActualSelector
+  public let [@lString] mPoisonedVarNameList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -944,7 +944,7 @@ final class @inputSingleJokerActualParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func isCompatibleWith (?let @formalArgumentPassingModeAST inFormalPassingMode,
-                                    ?let @string inSelector) -> @Bool {
+                                    ?let @String inSelector) -> @Bool {
     result = inFormalPassingMode == .argumentOut
     if result then
       result = self.mActualSelector.string == inSelector
@@ -960,11 +960,11 @@ final class @inputSingleJokerActualParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc checkAgainstFormalArgument (
-                                  let @lstring _inUsefulnessCallerEntityName,
+                                  let @lString _inUsefulnessCallerEntityName,
                                   ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
                                   let @analysisContext _inAnalysisContext,
                                   ?!@unifiedTypeMap _ioTypeMap,
-                                  let @lstring inFormalSelector,
+                                  let @lString inFormalSelector,
                                   let @unifiedTypeMapEntry inFormalArgumentType,
                                   let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
                                   ?!@localVarManager ioVariableMap,
@@ -977,7 +977,7 @@ final class @inputSingleJokerActualParameterAST : @actualParameterAST {
       + "' passing mode: this parameter should be passed with '"
       + inFormalArgumentPassingMode.correspondingEffectiveParameterString + "'"
     elsif inFormalSelector.string != self.mActualSelector.string then
-      let @string s = "?" + if inFormalSelector.string != "" then inFormalSelector.string + ":" else "" end
+      let @String s = "?" + if inFormalSelector.string != "" then inFormalSelector.string + ":" else "" end
       error self.mActualSelector : "the selector should be '" + s + "'"  fixit #replaceBy s
     else
       let cppVarName = "joker_" + self.mActualSelector.location.startLocationIndex
@@ -1018,7 +1018,7 @@ final class @inputJokerActualParameterAST : @actualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func isCompatibleWith (?let @formalArgumentPassingModeAST inFormalPassingMode,
-                                    ?let @string _inSelector) -> @Bool {
+                                    ?let @String _inSelector) -> @Bool {
     result = inFormalPassingMode == .argumentOut
   }
 
@@ -1030,11 +1030,11 @@ final class @inputJokerActualParameterAST : @actualParameterAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkAgainstFormalArgument (let @lstring _inUsefulnessCallerEntityName,
+  override proc checkAgainstFormalArgument (let @lString _inUsefulnessCallerEntityName,
                                               ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
                                               let @analysisContext _inAnalysisContext,
                                               ?!@unifiedTypeMap _ioTypeMap,
-                                              let @lstring _inFormalSelector,
+                                              let @lString _inFormalSelector,
                                               let @unifiedTypeMapEntry inFormalArgumentType,
                                               let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
      				    		   ?!@localVarManager _ioVariableMap,

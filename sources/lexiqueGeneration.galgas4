@@ -26,39 +26,39 @@
 //--------------------------------------------------------------------------------------------------
 
 extension @lexicalRoutineOrFunctionFormalInputArgumentAST {
-  abstract func generateRoutineOrFunctionArgument () -> @string
+  abstract func generateRoutineOrFunctionArgument () -> @String
 }
 
 //--------------------------------------------------------------------------------------------------
 
 override func @lexicalAttributeInputArgumentAST.generateRoutineOrFunctionArgument
-  () -> @string {
+  () -> @String {
   result = "token.mLexicalAttribute_" + self.mAttributeName.string.identifierRepresentation
 }
 
 //--------------------------------------------------------------------------------------------------
 
 override func @lexicalCharacterInputArgumentAST.generateRoutineOrFunctionArgument
-  () -> @string {
+  () -> @String {
   result = self.mCharacter.char.utf32CharConstantRepresentation
 }
 
 //--------------------------------------------------------------------------------------------------
 
-override func @lexicalUnsignedInputArgumentAST.generateRoutineOrFunctionArgument () -> @string {
+override func @lexicalUnsignedInputArgumentAST.generateRoutineOrFunctionArgument () -> @String {
   result = self.mUnsigned.bigint.string
 }
 
 //--------------------------------------------------------------------------------------------------
 
 override func @lexicalCurrentCharacterInputArgumentAST.generateRoutineOrFunctionArgument
-  () -> @string {
+  () -> @String {
   result = "previousChar ()"
 }
 
 //--------------------------------------------------------------------------------------------------
 
-override func @lexicalFunctionInputArgumentAST.generateRoutineOrFunctionArgument () -> @string {
+override func @lexicalFunctionInputArgumentAST.generateRoutineOrFunctionArgument () -> @String {
   result = "func_" + self.mFunctionName + " ("
   var first = true
   for entry in self.mFunctionActualArgumentList do
@@ -77,14 +77,14 @@ override func @lexicalFunctionInputArgumentAST.generateRoutineOrFunctionArgument
 //--------------------------------------------------------------------------------------------------
 
 extension @lexicalSendDefaultActionAST {
-  abstract func generateDefaultSendCode (?let @string inScannerClassName) -> @string
+  abstract func generateDefaultSendCode (?let @String inScannerClassName) -> @String
 }
 
 //--------------------------------------------------------------------------------------------------
 
 override func @lexicalSendTerminalByDefaultAST.generateDefaultSendCode
-  (?let @string _inScannerClassName
-  ) -> @string
+  (?let @String _inScannerClassName
+  ) -> @String
 {
   result = "token.mTokenCode = kToken_" + self.mDefaultSentTerminal.string.identifierRepresentation + " ;\n"
 }
@@ -92,8 +92,8 @@ override func @lexicalSendTerminalByDefaultAST.generateDefaultSendCode
 //--------------------------------------------------------------------------------------------------
 
 override func @lexicalErrorByDefaultAST.generateDefaultSendCode
-  (?let @string inScannerClassName
-  ) -> @string {
+  (?let @String inScannerClassName
+  ) -> @String {
   result = "lexicalError (gLexicalMessage_" + inScannerClassName + "_" + self.mDefaultErrorMessageName + " COMMA_LINE_AND_SOURCE_FILE) ;\n"
 }
 

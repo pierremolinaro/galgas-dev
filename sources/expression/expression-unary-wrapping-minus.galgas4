@@ -55,7 +55,7 @@ override proc @unaryWrappingMinusExpressionAST.enterExpressionInSemanticContext
 //································································································
 
 override proc @unaryWrappingMinusExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let @lstring inUsefulnessCallerEntityName,
+  (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   ?inferenceType: let @unifiedTypeMapEntry _inType,
   let @analysisContext inAnalysisContext,
@@ -98,11 +98,11 @@ final class @unaryWrappingMinusExpressionForGeneration : @semanticExpressionForG
 //································································································
 
 override proc @unaryWrappingMinusExpressionForGeneration.generateExpression
-  (?!@string ioGeneratedCode,
+  (?!@String ioGeneratedCode,
   ?!@StringSet ioInclusionSet,
   ?!@u32 ioTemporaryVariableIndex,
   ?!@StringSet ioUnusedVariableCppNameSet,
-  !@string outCppExpression ) {
+  !@String outCppExpression ) {
   self.mExpression.mResultType.addHeaderFileName (!?ioInclusionSet)
 //--- Left operand
   self.mExpression.generateExpression
@@ -110,7 +110,7 @@ override proc @unaryWrappingMinusExpressionForGeneration.generateExpression
     !?ioInclusionSet,
     !?ioTemporaryVariableIndex,
     !?ioUnusedVariableCppNameSet,
-    ?let @string operand
+    ?let @String operand
   )
 //--- Generate Comparison
   outCppExpression = operand + ".operator_unary_minus_no_ovf ()"

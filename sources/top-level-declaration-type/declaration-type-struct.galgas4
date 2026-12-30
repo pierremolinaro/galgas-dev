@@ -23,7 +23,7 @@ syntax extension galgas4Syntax {
 
   rule <declaration> (?!@galgasDeclarationAST ioDeclarations) {
     $struct$
-    $@type$ (?let @lstring structTypeName) indexing (structDefinition)
+    $@type$ (?let @lString structTypeName) indexing (structDefinition)
     let @structComparison comparison
     select
       comparison = .none
@@ -72,9 +72,9 @@ enum @structComparison {
 //--------------------------------------------------------------------------------------------------
 
 final class @structDeclarationAST : @semanticDeclarationAST {
-  public let @lstring structTypeName
+  public let @lString structTypeName
   private let [@propertyInCollectionAST] mStructurePropertyListAST
-  private let @string enumeratedElementTypeName #initArgLabel // Empty string if not enumerable
+  private let @String enumeratedElementTypeName #initArgLabel // Empty string if not enumerable
   private let @structComparison comparison #initArgLabel
   private let @Bool isUsefullStruct #initArgLabel
 
@@ -103,17 +103,17 @@ final class @structDeclarationAST : @semanticDeclarationAST {
     ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
     ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
     ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lstring ("@" + self.structTypeName, self.structTypeName.location)
+    let key = @lString ("@" + self.structTypeName, self.structTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
     for property in self.mStructurePropertyListAST do
-      let propertyKey = @lstring ("@" + property.typeName, property.typeName.location)
+      let propertyKey = @lString ("@" + property.typeName, property.typeName.location)
       !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: propertyKey)
     end
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func keyRepresentation () -> @string {
+  override func keyRepresentation () -> @String {
     result = "struct @" + self.structTypeName
   }
 
@@ -242,9 +242,9 @@ final class @structDeclarationAST : @semanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc semanticAnalysis
-              (?![@lstring] ioUsefulnessRootEntities,
+              (?![@lString] ioUsefulnessRootEntities,
               ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-              let @string _inProductDirectory,
+              let @String _inProductDirectory,
               let @semanticContext inSemanticContext,
               ?!@unifiedTypeMap ioTypeMap,
               let @predefinedTypes inPredefinedTypes,
@@ -263,7 +263,7 @@ final class @structDeclarationAST : @semanticDeclarationAST {
       !?ioUsefulEntitiesGraph.addEdge (!from: structNameForUsefulness, !to: propertyTypeNameForUsefulness)
       let t = ioTypeMap.typeMapEntryForLKey (property.typeName)
       if kForbiddenKeysForStruct.contains (property.name.string) then
-        var @string m = "an property cannot be named:"
+        var @String m = "an property cannot be named:"
         for s in kForbiddenKeysForStruct do
           m += " " + s
         end
@@ -357,13 +357,13 @@ final class @structDeclarationAST : @semanticDeclarationAST {
 final class @structTypeForGeneration : @semanticTypeForGeneration {
   private let [@typedProperty] mTypedPropertyList
   private let [@typedProperty] mConstructorArgumentList
-  private let @string mConstructorInitializationCode
+  private let @String mConstructorInitializationCode
   private let @Bool mConstructorNeedsCompilerVar
   private let @Bool synthetizeAnInitializer
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendDeclaration1 (?!@StringSet ioInclusionSet, !@string outHeader) {
+  override proc appendDeclaration1 (?!@StringSet ioInclusionSet, !@String outHeader) {
     for property in self.mTypedPropertyList do
       property.typeEntry.addHeaderFileName1 (!?ioInclusionSet)
     end
@@ -395,7 +395,7 @@ final class @structTypeForGeneration : @semanticTypeForGeneration {
   override proc appendSpecificImplementation
     (let @unifiedTypeMap _inTypeMap,
     ?!@StringSet ioInclusionSet,
-    !@string outImplementation) {
+    !@String outImplementation) {
     self.mSelfTypeEntry.addHeaderFileName (!?ioInclusionSet)
     let selfTypeDefinition = self.mSelfTypeEntry.definition
     outImplementation = structTypeSpecificImplementation (
@@ -416,9 +416,9 @@ final class @structTypeForGeneration : @semanticTypeForGeneration {
 
 //--------------------------------------------------------------------------------------------------
 
-private func structTypeHeader1 (@string type_name,
-                                ?@string type_identifier,
-                                ?[@typedProperty] property_list) -> @string {
+private func structTypeHeader1 (@String type_name,
+                                ?@String type_identifier,
+                                ?[@typedProperty] property_list) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //#(!" Phase 1: @" + type_name + " struct")#
@@ -467,14 +467,14 @@ end)#) ;
 
 //--------------------------------------------------------------------------------------------------
 
-private func structTypeSpecificImplementation (@string type_name,
-                                               ?@string type_identifier,
+private func structTypeSpecificImplementation (@String type_name,
+                                               ?@String type_identifier,
                                                ?[@typedProperty] property_list,
                                                ?[@typedProperty] initializer_argument_list,
-                                               ?@string constructor_initialization_code,
+                                               ?@String constructor_initialization_code,
                                                ?@Bool constructor_needs_compiler_var,
                                                ?@Bool generate_synthetized_initializer,
-                                               ?@Bool generate_comparison) -> @string {
+                                               ?@Bool generate_comparison) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 
@@ -585,14 +585,14 @@ void GGS_#(!type_identifier)#::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_#(!type_identifier)#::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_#(!type_identifier)#::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@#(!type_name)#" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 """

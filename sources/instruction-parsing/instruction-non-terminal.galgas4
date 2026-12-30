@@ -23,7 +23,7 @@ syntax extension galgas4Syntax {
 
   rule <syntax_instruction> (?!@galgasDeclarationAST ioDeclarations,
                             !@syntaxInstructionAST outInstruction ) {
-    $<non_terminal>$ (?let @lstring mNonterminalName) indexing (ruleReference)
+    $<non_terminal>$ (?let @lString mNonterminalName) indexing (ruleReference)
     <actual_parameter_list_with_parenthesis> (!?ioDeclarations, ?let [@actualParameterAST] mActualParameterList)
   //--- Get syntax directed translation result string
     let @abstractGrammarInstructionSyntaxDirectedTranslationResult grammarInstructionSyntaxDirectedTranslationResult
@@ -50,7 +50,7 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class @nonterminalCallInstruction : @syntaxInstructionAST {
-  private let @lstring mNonterminalName
+  private let @lString mNonterminalName
   private let [@actualParameterAST] mActualParameterList
   private let @abstractGrammarInstructionSyntaxDirectedTranslationResult mGrammarInstructionSyntaxDirectedTranslationResult
 
@@ -71,15 +71,15 @@ final class @nonterminalCallInstruction : @syntaxInstructionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSyntaxInstruction (let @lstring inUsefulnessCallerEntityName,
+  override proc analyzeSyntaxInstruction (let @lString inUsefulnessCallerEntityName,
                                            ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                            let @analysisContext inAnalysisContext,
                                            ?!@unifiedTypeMap ioTypeMap,
                                             let @Bool inHasTranslateFeature,
                                             let @terminalMap _inTerminalMap,
-                                            let @string _inLexiqueName,
+                                            let @String _inLexiqueName,
                                             let @nonterminalMap inNonterminalMap,
-                                            let @string _inComponentName,
+                                            let @String _inComponentName,
                                             let @StringSet _inIndexNameSet,
                                             ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
                                             ?!@localVarManager ioVariableMap,
@@ -126,8 +126,8 @@ final class @nonterminalCallInstruction : @syntaxInstructionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @nonterminalInstructionForGeneration : @syntaxInstructionForGeneration {
-  private let @string mNonterminalName
-  private let @string mLabelName
+  private let @String mNonterminalName
+  private let @String mLabelName
   private let [@actualParameterForGeneration] mActualParameterList
   private let @abstractGrammarInstructionSyntaxDirectedTranslationResult mGrammarInstructionSyntaxDirectedTranslationResult
 }
@@ -137,7 +137,7 @@ final class @nonterminalInstructionForGeneration : @syntaxInstructionForGenerati
 //--------------------------------------------------------------------------------------------------
 
 override proc @nonterminalInstructionForGeneration.appendSyntaxSignature
-  (let @string inPosfix,
+  (let @String inPosfix,
   ?![@semanticInstructionForGeneration] ioInstructionListForGeneration
 ) {
   ioInstructionListForGeneration ++= @nonterminalInstructionForGeneration (
@@ -184,11 +184,11 @@ override proc @nonterminalInstructionForGeneration.generateInstruction (?!@Strin
                             ?!@u32 ioTemporaryVariableIndex,
                             ?!@StringSet ioUnusedVariableCppNameSet,
                             let @Bool inGenerateSyntaxDirectedTranslationString,
-                            ?!@string ioGeneratedCode) {
+                            ?!@String ioGeneratedCode) {
 //--- Parameters
-  var parameterCppNameList = [@string] ()
-  var jokerParametersToReleaseList = [@string] ()
-  var inputVariableList = [@string] ()
+  var parameterCppNameList = [@String] ()
+  var jokerParametersToReleaseList = [@String] ()
+  var inputVariableList = [@String] ()
   for parameter in self.mActualParameterList do
     parameter.generateActualParameter
       (!?ioInclusionSet,
@@ -197,7 +197,7 @@ override proc @nonterminalInstructionForGeneration.generateInstruction (?!@Strin
       !?jokerParametersToReleaseList,
       !?inputVariableList,
       !?ioUnusedVariableCppNameSet,
-      ?let @string parameterCppName
+      ?let @String parameterCppName
     )
     parameterCppNameList ++= parameterCppName
   end

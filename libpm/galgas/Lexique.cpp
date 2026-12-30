@@ -618,7 +618,7 @@ void Lexique::enterIndexing (const uint32_t inIndexingKind,
 //--------------------------------------------------------------------------------------------------
 
 void Lexique::enterIndexedValue (const uint32_t inIndexingKind,
-                                 const GGS_lstring & inIndexedValue) {
+                                 const GGS_lString & inIndexedValue) {
   if ((nullptr != mIndexingDictionary) && inIndexedValue.isValid ()) {
     const uint32_t tokenStartLocation = uint32_t (inIndexedValue.mProperty_location.startLocation ().index ()) ;
     const uint32_t tokenLine = uint32_t (inIndexedValue.mProperty_location.startLocation ().lineNumber ()) ;

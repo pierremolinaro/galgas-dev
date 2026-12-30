@@ -28,7 +28,7 @@ syntax extension galgas4Syntax {
     $filewrapper$
     $@type$ (?let filewrapperName) indexing (filewrapperReference)
     $[$
-    $"string"$ (?let @lstring filePath)
+    $literal-string$ (?let @lString filePath)
     $]$
     outExpression = @filewrapperInExpressionAST (
       filewrapperName,
@@ -45,8 +45,8 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class @filewrapperInExpressionAST : @semanticExpressionAST {
-  private let @lstring mFilewrapperName
-  private let @lstring mFilewrapperPath
+  private let @lString mFilewrapperName
+  private let @lString mFilewrapperPath
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -55,7 +55,7 @@ final class @filewrapperInExpressionAST : @semanticExpressionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @lstring _inUsefulnessCallerEntityName,
+  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @lString _inUsefulnessCallerEntityName,
                                            ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
                                            ?inferenceType: let @unifiedTypeMapEntry _inType,
                                            let @analysisContext inAnalysisContext,
@@ -63,14 +63,14 @@ final class @filewrapperInExpressionAST : @semanticExpressionAST {
                                            ?!@localVarManager _ioVariableMap,
                                            !@semanticExpressionForGeneration outExpression) {
   //--- Parse filewrapper path (à améliorer avec une meilleure implémentation des types)
-    var [@string] directoryList
-    let @string fileName
-    if self.mFilewrapperPath.count() == 0 then
+    var [@String] directoryList
+    let @String fileName
+    if self.mFilewrapperPath.string.count == 0 then
       error self.mFilewrapperPath : "path is empty" spoil directoryList, fileName
     elsif self.mFilewrapperPath.string.firstCharacterOrNul == '/' then
       error self.mFilewrapperPath : "the path should not begin with '/'" spoil directoryList, fileName
     else
-      directoryList = self.mFilewrapperPath.componentsSeparatedByString ("/")
+      directoryList = self.mFilewrapperPath.string.componentsSeparatedByString ("/")
       !?directoryList.removeLast (?fileName)
     end
   //--- Get filewrapper features
@@ -90,7 +90,7 @@ final class @filewrapperInExpressionAST : @semanticExpressionAST {
       end
     end
   //--- Search for file
-    var @string builtPath = ""
+    var @String builtPath = ""
     loop while directoryList.count > 0 do
       !?directoryList.removeFirst (?let directoryName)
       builtPath += directoryName + "/"
@@ -109,7 +109,7 @@ final class @filewrapperInExpressionAST : @semanticExpressionAST {
     let @u32 fileIndex
     let @Bool isTextFile
     if filewrapperFileMap.contains (fileName) then
-      filewrapperFileMap.searchKey (@lstring (fileName, @Location.here), ?*, ?isTextFile, ?*, ?fileIndex)
+      filewrapperFileMap.searchKey (@lString (fileName, @Location.here), ?*, ?isTextFile, ?*, ?fileIndex)
     else
       error self.mFilewrapperPath
       : "the '" + fileName + "' file does not exist in the '" + builtPath + "' directory of '" + self.mFilewrapperName + "' filewrapper"
@@ -141,20 +141,20 @@ final class @filewrapperInExpressionAST : @semanticExpressionAST {
 
 final class @filewrapperStaticPathInExpressionForGeneration : @semanticExpressionForGeneration {
   private let @unifiedTypeMapEntry filewrapperType
-  private let @string mFilewrapperName
+  private let @String mFilewrapperName
   private let @u32 mFilewrapperFileIndex
   private let @Bool mIsTextFile
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateExpression (?!@string _ioGeneratedCode,
+  override proc generateExpression (?!@String _ioGeneratedCode,
                                     ?!@StringSet ioInclusionSet,
                                     ?!@u32 _ioTemporaryVariableIndex,
                                     ?!@StringSet _ioUnusedVariableCppNameSet,
-                                    !@string outCppExpression) {
+                                    !@String outCppExpression) {
   //---
     self.filewrapperType.addHeaderFileName (!?ioInclusionSet)
-    outCppExpression = if self.mIsTextFile then "GGS_string" else "GGS_data" end
+    outCppExpression = if self.mIsTextFile then "GGS_String" else "GGS_Data" end
     outCppExpression += " (gWrapperFileContent_" + self.mFilewrapperFileIndex.string + "_" + self.mFilewrapperName.identifierRepresentation + ")"
   }
 

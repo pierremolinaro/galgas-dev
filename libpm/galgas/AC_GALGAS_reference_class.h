@@ -30,7 +30,7 @@ class AC_GALGAS_reference_class {
   public: bool isValid (void) const { return nullptr != mObjectPtr ; }
 
 //--- Description
- public: class GGS_string getter_description (UNUSED_LOCATION_ARGS) const ;
+ public: class GGS_String getter_description (UNUSED_LOCATION_ARGS) const ;
 
 //--- Drop
   public: void drop (void) { macroDetachSharedObject (mObjectPtr) ; }

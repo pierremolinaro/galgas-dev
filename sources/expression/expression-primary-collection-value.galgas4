@@ -41,7 +41,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <primary_beginning_by_type> (let @lstring inTypeName,
+  rule <primary_beginning_by_type> (let @lString inTypeName,
                                     ?!@galgasDeclarationAST ioDeclarations,
                                     !@semanticExpressionAST outExpression ) {
     $[$
@@ -73,7 +73,7 @@ struct @collectionValueElementAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @collectionValueAST : @semanticExpressionAST {
-  public let @lstring mTypeName // Empty string if infered
+  public let @lString mTypeName // Empty string if infered
   public let [@collectionValueElementAST] mExpressionList
   public let @Location mEndOfCollectionValue
 
@@ -87,7 +87,7 @@ final class @collectionValueAST : @semanticExpressionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @lstring inUsefulnessCallerEntityName,
+  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
                                            ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                            ?inferenceType: let @unifiedTypeMapEntry inType,
                                            let @analysisContext inAnalysisContext,
@@ -179,11 +179,11 @@ final class @expressionCollectionForGeneration : @semanticExpressionForGeneratio
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateExpression (?!@string ioGeneratedCode,
+  override proc generateExpression (?!@String ioGeneratedCode,
                                       ?!@StringSet ioInclusionSet,
                                       ?!@u32 ioTemporaryVariableIndex,
                                       ?!@StringSet ioUnusedVariableCppNameSet,
-                                      !@string outCppExpression ) {
+                                      !@String outCppExpression ) {
   //---
     self.mResultType.addHeaderFileName (!?ioInclusionSet)
   //--- Create temporary variable variable

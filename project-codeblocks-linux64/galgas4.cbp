@@ -203,25 +203,25 @@
    <Unit filename="../libpm/galgas/AC_GALGAS_reference_class.cpp" />
    <Unit filename="../libpm/galgas/AbstractStrongPtrClass.cpp" />
    <Unit filename="../libpm/galgas/PtrObject.cpp" />
-   <Unit filename="../libpm/galgas/GGS_application.cpp" />
+   <Unit filename="../libpm/galgas/GGS_Application.cpp" />
    <Unit filename="../libpm/galgas/GGS_BigInt.cpp" />
-   <Unit filename="../libpm/galgas/GGS_binaryset.cpp" />
+   <Unit filename="../libpm/galgas/GGS_BinarySet.cpp" />
    <Unit filename="../libpm/galgas/GGS_Bool.cpp" />
    <Unit filename="../libpm/galgas/GGS_Char.cpp" />
-   <Unit filename="../libpm/galgas/GGS_data.cpp" />
+   <Unit filename="../libpm/galgas/GGS_Data.cpp" />
    <Unit filename="../libpm/galgas/GGS_f64.cpp" />
    <Unit filename="../libpm/galgas/GGS_AnyFilewrapper.cpp" />
    <Unit filename="../libpm/galgas/GGS_Location.cpp" />
-   <Unit filename="../libpm/galgas/GGS_s32.cpp" />
-   <Unit filename="../libpm/galgas/GGS_s64.cpp" />
-   <Unit filename="../libpm/galgas/GGS_string.cpp" />
-   <Unit filename="../libpm/galgas/GGS_string-getters.cpp" />
+   <Unit filename="../libpm/galgas/GGS_S32.cpp" />
+   <Unit filename="../libpm/galgas/GGS_S64.cpp" />
+   <Unit filename="../libpm/galgas/GGS_String.cpp" />
+   <Unit filename="../libpm/galgas/GGS_String-getters.cpp" />
    <Unit filename="../libpm/galgas/GGS_StringSet.cpp" />
-   <Unit filename="../libpm/galgas/GGS_timer.cpp" />
-   <Unit filename="../libpm/galgas/GGS_u8.cpp" />
-   <Unit filename="../libpm/galgas/GGS_u16.cpp" />
-   <Unit filename="../libpm/galgas/GGS_u32.cpp" />
-   <Unit filename="../libpm/galgas/GGS_u64.cpp" />
+   <Unit filename="../libpm/galgas/GGS_Timer.cpp" />
+   <Unit filename="../libpm/galgas/GGS_U8.cpp" />
+   <Unit filename="../libpm/galgas/GGS_U16.cpp" />
+   <Unit filename="../libpm/galgas/GGS_U32.cpp" />
+   <Unit filename="../libpm/galgas/GGS_U64.cpp" />
   <Extensions>
    <code_completion />
    <envvars />

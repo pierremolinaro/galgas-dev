@@ -1,5 +1,5 @@
 map @myMap #overridable {
-  public let @string value
+  public let @String value
   #insertSetter put #errorMessage ""
 }
 
@@ -8,7 +8,7 @@ proc bugMap() {
   !?a.put (@("var", .here), "Hello")
   let @myMap b = a
   var @myMap c = @myMap (!overridenMap: b)
-  !?c.setValueForKey ("World", @lstring ("var", .here))
+  !?c.setValueForKey ("World", @lString ("var", .here))
   println (a.description)
 }
 

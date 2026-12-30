@@ -33,9 +33,9 @@ abstract class @abstractSyntaxInstructionForGrammarAnalysis #generatedInSeparate
   abstract proc tikzNodeForSyntaxInstruction (?![@row] ioRowList,
                                               ?fromRow:let @u32 inRow,
                                               ?!column:@u32 ioColumn,
-                                              ?!node: @string ioCurrentNode,
-                                              ?!arrowShape: @string ioArrowShape,
-                                              ?!arrows:@string ioArrows,
+                                              ?!node: @String ioCurrentNode,
+                                              ?!arrowShape: @String ioArrowShape,
+                                              ?!arrows:@String ioArrows,
                                               ?!@u32 ioMaxUsedRowIndex,
                                               ?debug:let @Bool inDebug)
 }
@@ -47,7 +47,7 @@ abstract class @abstractSyntaxInstructionForGrammarAnalysis #generatedInSeparate
 //--------------------------------------------------------------------------------------------------
 
 struct @productionRuleForGrammarAnalysis {
-  public let @lstring mLeftNonterminalSymbol
+  public let @lString mLeftNonterminalSymbol
   public let @u32 mLeftNonterminalSymbolIndex
   public let [@abstractSyntaxInstructionForGrammarAnalysis] mInstructionList
   public let @u32 mProductionIndex
@@ -67,7 +67,7 @@ map @unusedNonTerminalSymbolMapForGrammarAnalysis {
 //--------------------------------------------------------------------------------------------------
 
 struct @sortedNonTerminalSymbolForGrammarAnalysis {
-  let @lstring mNonTerminalSymbol
+  let @lString mNonTerminalSymbol
   let @u32 mNonTerminalIndex
   let @nonterminalSymbolLabelMapForGrammarAnalysis mNonterminalSymbolParametersMap
 }
@@ -83,7 +83,7 @@ sortedarray @nonTerminalSymbolSortedArrayForGrammarAnalysis : @sortedNonTerminal
 //--------------------------------------------------------------------------------------------------
 
 final class @nonTerminalInstructionForGrammarAnalysis : @abstractSyntaxInstructionForGrammarAnalysis {
-  public let @lstring mNonterminalSymbolName
+  public let @lString mNonterminalSymbolName
   public let @u32 mNonterminalSymbolIndex
 }
 
@@ -127,7 +127,7 @@ final class @repeatInstructionForGrammarAnalysis : @abstractSyntaxInstructionFor
 
 struct @syntaxComponentForGrammarAnalysis {
   public let [@productionRuleForGrammarAnalysis] mProductionRulesList
-  public let @lstring mSyntaxComponentName
+  public let @lString mSyntaxComponentName
 }
 
 //--------------------------------------------------------------------------------------------------

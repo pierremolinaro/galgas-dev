@@ -110,47 +110,47 @@ GGS_BigInt GGS_S_33__32_::getter_bigint (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_S_33__32_::getter_string (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
+GGS_String GGS_S_33__32_::getter_string (UNUSED_LOCATION_ARGS) const {
+  GGS_String result ;
   if (isValid ()) {
     String s ; s.appendSigned (mS32) ;
-    result = GGS_string (s) ;
+    result = GGS_String (s) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_S_33__32_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_S_33__32_::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (isValid ()) {
     s.appendSigned (mS32) ;
   }else{
     s.appendCString ("<not built>") ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_S_33__32_::getter_hexString (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
+GGS_String GGS_S_33__32_::getter_hexString (UNUSED_LOCATION_ARGS) const {
+  GGS_String result ;
   if (isValid ()) {
     const uint32_t v = (uint32_t) mS32 ;
     String s = "0x" ;
     s.appendUnsignedHex8 (v) ;
-    result = GGS_string (s) ;
+    result = GGS_String (s) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_S_33__32_::getter_hexStringSeparatedBy (const GGS_Char & inSeparator,
+GGS_String GGS_S_33__32_::getter_hexStringSeparatedBy (const GGS_Char & inSeparator,
                                                        const GGS_u_33__32_ & inGroup,
                                                        Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) const {
-  GGS_string result ;
+  GGS_String result ;
   if (isValid () && inSeparator.isValid () && inGroup.isValid ()) {
     const int group = (int) inGroup.u32 () ;
     if (group <= 0) {
@@ -162,7 +162,7 @@ GGS_string GGS_S_33__32_::getter_hexStringSeparatedBy (const GGS_Char & inSepara
       for (int i = (int) (s.length () - group) ; i > 0 ; i -= group) {
         s.insertCharacterAtIndex (separator, i COMMA_HERE) ;
       }
-      result = GGS_string (String ("0x") + s) ;
+      result = GGS_String (String ("0x") + s) ;
     }
   }
   return result ;
@@ -170,12 +170,12 @@ GGS_string GGS_S_33__32_::getter_hexStringSeparatedBy (const GGS_Char & inSepara
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_S_33__32_::getter_xString (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
+GGS_String GGS_S_33__32_::getter_xString (UNUSED_LOCATION_ARGS) const {
+  GGS_String result ;
   if (isValid ()) {
     const uint32_t v = (uint32_t) mS32 ;
     String s ; s.appendUnsignedHex8 (v) ;
-    result = GGS_string (s) ;
+    result = GGS_String (s) ;
   }
   return result ;
 }

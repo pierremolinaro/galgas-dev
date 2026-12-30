@@ -44,9 +44,9 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class @templateStringExpressionAST : @semanticExpressionAST {
-  private let @lstring mOpeningString
+  private let @lString mOpeningString
   private let [@templateStringAbstractInstructionAST] mInstructionList
-  private let @lstring mClosingString
+  private let @lString mClosingString
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -58,7 +58,7 @@ final class @templateStringExpressionAST : @semanticExpressionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @lstring inUsefulnessCallerEntityName,
+  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
                                            ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                            ?inferenceType: let @unifiedTypeMapEntry _inType,
                                            let @analysisContext inAnalysisContext,
@@ -100,23 +100,23 @@ final class @templateStringExpressionAST : @semanticExpressionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @templateStringExpressionForGeneration : @semanticExpressionForGeneration {
-  private let @string mOpeningString
+  private let @String mOpeningString
   private let [@templateStringInstructionForGeneration] mInstructionList
-  private let @string mClosingString
+  private let @String mClosingString
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateExpression (?!@string ioGeneratedCode,
+  override proc generateExpression (?!@String ioGeneratedCode,
                                     ?!@StringSet ioInclusionSet,
                                     ?!@u32 ioTemporaryVariableIndex,
                                     ?!@StringSet ioUnusedVariableCppNameSet,
-                                    !@string outCppExpression) {
+                                    !@String outCppExpression) {
     !?ioUnusedVariableCppNameSet.removeKey (gCompilerCppName)
     let varName = "str" + ioTemporaryVariableIndex.string
     let columnVarName = "column" + ioTemporaryVariableIndex.string
     var useColumnMarker = false
     ioTemporaryVariableIndex += 1
-    var generatedCode = "GGS_string " + varName + " (" + self.mOpeningString.utf8RepresentationEscapingQuestionMark + ") ;\n"
+    var generatedCode = "GGS_String " + varName + " (" + self.mOpeningString.utf8RepresentationEscapingQuestionMark + ") ;\n"
     self.mInstructionList.generateTemplateCode (
       varName,
       columnVarName,

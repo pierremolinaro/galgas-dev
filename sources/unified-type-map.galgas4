@@ -30,13 +30,13 @@ struct @unifiedTypeMap {
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  mutating proc declareNewType (?typeName: @lstring inTypeName,
+  mutating proc declareNewType (?typeName: @lString inTypeName,
                                 ?isPredefined: @Bool isPredefined,
                                 ?isConcrete: @Bool isConcrete, // false if abstract class
                                 ?isFinal: @Bool isFinal, // true if not class
                                 ?typeKind: @typeKindEnum typeKind,
                                 ?generateHeaderInSeparateFile: @Bool generateHeaderInSeparateFile, // Significant only for classes
-                                ?headerFileName: @string headerFileName, // Name of C++ header file that contains type declaration
+                                ?headerFileName: @String headerFileName, // Name of C++ header file that contains type declaration
                                 ?headerKind: @headerKind headerKind) {
     let t = @type (
       !typeName: inTypeName,
@@ -59,7 +59,7 @@ struct @unifiedTypeMap {
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func unsolvedEntryList () -> [@lstring] {
+  func unsolvedEntryList () -> [@lString] {
     result = @()
     for (lkey, mElement) in self.mMapEx do
       if mElement.mDefinition is unsolved then
@@ -70,7 +70,7 @@ struct @unifiedTypeMap {
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  mutating proc makeEntry (let @lstring inLKey, !@unifiedTypeMapEntry outEntry) {
+  mutating proc makeEntry (let @lString inLKey, !@unifiedTypeMapEntry outEntry) {
     if inLKey.string == "" then
       outEntry = .null
     elsif let node = self.mMapEx [inLKey] then
@@ -84,7 +84,7 @@ struct @unifiedTypeMap {
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  mutating proc makeEntryFromString (let @string inKey, !@unifiedTypeMapEntry outEntry) {
+  mutating proc makeEntryFromString (let @String inKey, !@unifiedTypeMapEntry outEntry) {
     if inKey == "" then
       outEntry = .null
     elsif let node = self.mMapEx [inKey] then
@@ -98,7 +98,7 @@ struct @unifiedTypeMap {
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func typeMapEntryForLKey (?let @lstring inLKey) -> @unifiedTypeMapEntry {
+  func typeMapEntryForLKey (?let @lString inLKey) -> @unifiedTypeMapEntry {
     if inLKey.string == "" then
       result = .null
     elsif let node = self.mMapEx [inLKey] then
@@ -111,7 +111,7 @@ struct @unifiedTypeMap {
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  mutating proc insertType (let @lstring inTypeName, let @unifiedTypeDefinition inTypeDefinition) {
+  mutating proc insertType (let @lString inTypeName, let @unifiedTypeDefinition inTypeDefinition) {
     if let node = self.mMapEx [inTypeName] then
       switch node.mElement.mDefinition
       case solved (*) :
@@ -128,7 +128,7 @@ struct @unifiedTypeMap {
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func typeDefinition (?let @lstring inLKey) -> @unifiedTypeDefinition {
+  func typeDefinition (?let @lString inLKey) -> @unifiedTypeDefinition {
     if let node = self.mMapEx [inLKey] then
       switch node.mElement.mDefinition
       case solved (definition) :
@@ -235,13 +235,13 @@ enum @unifiedTypeMapEntry #equatable {
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func identifierRepresentation () -> @string {
+  func identifierRepresentation () -> @String {
     result = self.definition.typeName.string.identifierRepresentation
   }
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func typeName () -> @string {
+  func typeName () -> @String {
     result = self.definition.typeName.string
   }
 

@@ -70,7 +70,7 @@ final class @templateStringBlockInstructionAST : @templateStringAbstractInstruct
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc templateInstructionAnalysis (let @lstring inUsefulnessCallerEntityName,
+  override proc templateInstructionAnalysis (let @lString inUsefulnessCallerEntityName,
                                              ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                              let @analysisContext inAnalysisContext,
                                              ?!@unifiedTypeMap ioTypeMap,
@@ -129,9 +129,9 @@ final class @templateStringBlockInstructionForGeneration : @templateStringInstru
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc templateCodeGeneration (@string inTargetVarCppName,
-                                        @string inColumnVarCppName,
-                                        ?!@string ioGeneratedCode,
+  override proc templateCodeGeneration (@String inTargetVarCppName,
+                                        @String inColumnVarCppName,
+                                        ?!@String ioGeneratedCode,
                                         ?!@StringSet ioInclusionSet,
                                         ?!@u32 ioTemporaryVariableIndex,
                                         ?!@StringSet ioUnusedVariableCppNameSet,

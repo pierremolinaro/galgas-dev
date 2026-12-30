@@ -25,7 +25,7 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <lexical_instruction> (?![@lexicalInstructionAST] ioInstructionList) {
-    $identifier$ (?let @lstring actionName)
+    $identifier$ (?let @lString actionName)
     var [@abstractLexicalRoutineActualArgumentAST] actualArgumentList = @()
     $($
     repeat
@@ -37,15 +37,15 @@ syntax extension galgas4Syntax {
     while
       $!?$
       let passingModeLocation = @Location.here
-      $identifier$ (?let @lstring attributeName)
+      $identifier$ (?let @lString attributeName)
       actualArgumentList ++= @lexicalAttributeInputOutputArgumentAST (passingModeLocation, attributeName)
     end
-    var [@lstring] errorMessageList = @()
+    var [@lString] errorMessageList = @()
     select
     or
       $error$
       repeat
-        $identifier$ (?let @lstring errorMessageName)
+        $identifier$ (?let @lString errorMessageName)
         errorMessageList ++= errorMessageName
       while
         $,$
@@ -81,11 +81,11 @@ abstract class @abstractLexicalRoutineActualArgumentAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  abstract func generateSwiftCocoaRoutineArgument (?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @string
+  abstract func generateSwiftCocoaRoutineArgument (?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @String
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  abstract func generateRoutineArgument () -> @string
+  abstract func generateRoutineArgument () -> @String
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -94,11 +94,11 @@ abstract class @abstractLexicalRoutineActualArgumentAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @lexicalAttributeInputOutputArgumentAST : @abstractLexicalRoutineActualArgumentAST {
-  private let @lstring mAttributeName
+  private let @lString mAttributeName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func generateSwiftCocoaRoutineArgument (?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
+  override func generateSwiftCocoaRoutineArgument (?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
     result = "&self.mLexicalAttribute_" + self.mAttributeName
   }
 
@@ -129,7 +129,7 @@ final class @lexicalAttributeInputOutputArgumentAST : @abstractLexicalRoutineAct
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func generateRoutineArgument () -> @string {
+  override func generateRoutineArgument () -> @String {
     result = "token.mLexicalAttribute_" + self.mAttributeName.string.identifierRepresentation
   }
 
@@ -144,7 +144,7 @@ final class @lexicalFormalInputArgumentAST : @abstractLexicalRoutineActualArgume
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func generateSwiftCocoaRoutineArgument (?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
+  override func generateSwiftCocoaRoutineArgument (?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
     result = self.mRoutineOrFunctionFormalInputArgument.generateSwiftCocoaRoutineOrFunctionArgument
   }
 
@@ -166,7 +166,7 @@ final class @lexicalFormalInputArgumentAST : @abstractLexicalRoutineActualArgume
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func generateRoutineArgument () -> @string {
+  override func generateRoutineArgument () -> @String {
     result = self.mRoutineOrFunctionFormalInputArgument.generateRoutineOrFunctionArgument
   }
 
@@ -177,9 +177,9 @@ final class @lexicalFormalInputArgumentAST : @abstractLexicalRoutineActualArgume
 //--------------------------------------------------------------------------------------------------
 
 final class @lexicalRoutineCallInstructionAST : @lexicalInstructionAST {
-  private let @lstring mRoutineName
+  private let @lString mRoutineName
   private let [@abstractLexicalRoutineActualArgumentAST] mActualArgumentList
-  private let [@lstring] mErrorMessageList
+  private let [@lString] mErrorMessageList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -224,8 +224,8 @@ final class @lexicalRoutineCallInstructionAST : @lexicalInstructionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func generateSwiftInstructionCode (?let @string _inScannerClassName,
-                                              ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @string {
+  override func generateSwiftInstructionCode (?let @String _inScannerClassName,
+                                              ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
     result = "self.routine_" + self.mRoutineName + " (&scanningOk"
     for actual in self.mActualArgumentList do
       result += ", " + actual.generateSwiftCocoaRoutineArgument (inLexiqueAnalysisContext)
@@ -241,8 +241,8 @@ final class @lexicalRoutineCallInstructionAST : @lexicalInstructionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func generateLexicalInstructionCode (?let @string inScannerClassName,
-                                                ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @string {
+  override func generateLexicalInstructionCode (?let @String inScannerClassName,
+                                                ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
     inLexiqueAnalysisContext.mLexicalRoutineMap.searchKey (
       self.mRoutineName,
       ?*,

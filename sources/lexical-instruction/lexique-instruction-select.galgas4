@@ -81,8 +81,8 @@ final class @lexicalSelectInstructionAST : @lexicalInstructionAST {
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  override func generateSwiftInstructionCode (?let @string inScannerClassName,
-                                              ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @string {
+  override func generateSwiftInstructionCode (?let @String inScannerClassName,
+                                              ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
     result = ""
   //---
     for lexicalSelectBranch in self.mLexicalSelectBranchList
@@ -126,8 +126,8 @@ final class @lexicalSelectInstructionAST : @lexicalInstructionAST {
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  override func generateLexicalInstructionCode (?let @string inScannerClassName,
-                                  ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @string {
+  override func generateLexicalInstructionCode (?let @String inScannerClassName,
+                                  ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
     result = ""
   //---
     for lexicalSelectBranch in self.mLexicalSelectBranchList

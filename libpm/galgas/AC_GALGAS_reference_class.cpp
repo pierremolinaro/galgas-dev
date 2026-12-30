@@ -43,14 +43,14 @@ AC_GALGAS_reference_class & AC_GALGAS_reference_class::operator = (const AC_GALG
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string AC_GALGAS_reference_class::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String AC_GALGAS_reference_class::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (isValid ()) {
     s = mObjectPtr->internalDescription () ;
   }else{
     s = "<not built>" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------

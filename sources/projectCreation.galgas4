@@ -23,12 +23,12 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-proc performProjectCreation (let @string inProjectPath ) {
-  let @string projectName = inProjectPath.lastPathComponent
+proc performProjectCreation (let @String inProjectPath ) {
+  let @String projectName = inProjectPath.lastPathComponent
   let s1 = projectCreation_project (projectName)
   s1.writeToFile (inProjectPath +"/+" +projectName +".galgas4project")
 //--- galgas_sources
-  let @string galgas_sources_DIR = inProjectPath + "/sources"
+  let @String galgas_sources_DIR = inProjectPath + "/sources"
   galgas_sources_DIR.makeDirectory ()
   let s2 = projectCreation_cocoa (projectName)
   s2.writeToFile (galgas_sources_DIR +"/" +projectName +"-cocoa.galgas4")
@@ -50,13 +50,13 @@ proc performProjectCreation (let @string inProjectPath ) {
 
 //--------------------------------------------------------------------------------------------------
 
-proc projectCreation (let @string inProjectPath ) {
+proc projectCreation (let @String inProjectPath ) {
   if inProjectPath.count > 0 then
     if not @buildOptionValue.quiet then
       println ("*** PERFORM PROJECT CREATION (--create-project=" + inProjectPath +" option) ***")
     end
   //--- First check the project name is correct (not empty, only letters, digits and '_')
-    let @string projectName = inProjectPath.lastPathComponent
+    let @String projectName = inProjectPath.lastPathComponent
     var @Bool ok = projectName.characterAtIndex (0).isalpha
     var @u32 idx = 1
     loop while (idx < projectName.count) & ok do
@@ -87,7 +87,7 @@ proc projectCreation (let @string inProjectPath ) {
 //
 //--------------------------------------------------------------------------------------------------
 
-private func projectCreation_project (@string project_name) -> @string {
+private func projectCreation_project (@String project_name) -> @String {
   result = """
 #productName : #(!project_name.utf8RepresentationEscapingQuestionMark)#
 #version : 0.0.1
@@ -119,7 +119,7 @@ private func projectCreation_project (@string project_name) -> @string {
 
 //--------------------------------------------------------------------------------------------------
 
-private func projectCreation_cocoa (@string project_name) -> @string {
+private func projectCreation_cocoa (@String project_name) -> @String {
   result = """
 gui cocoa {
 
@@ -135,7 +135,7 @@ gui cocoa {
 
 //--------------------------------------------------------------------------------------------------
 
-private func projectCreation_grammar (@string project_name) -> @string {
+private func projectCreation_grammar (@String project_name) -> @String {
   result = """
 grammar #(!project_name)#_grammar "LL1" {
   syntax #(!project_name)#_syntax
@@ -147,7 +147,7 @@ grammar #(!project_name)#_grammar "LL1" {
 
 //--------------------------------------------------------------------------------------------------
 
-private func projectCreation_lexique (@string project_name) -> @string {
+private func projectCreation_lexique (@String project_name) -> @String {
   result = """
 lexique #(!project_name)#_lexique {
 
@@ -155,7 +155,7 @@ lexique #(!project_name)#_lexique {
 //   Identifiers and keywords
 //-----------------------------------------------------------------------------------------------------------------------
 
-var @string tokenString
+var @String tokenString
 
 case $identifier$ ! tokenString #errorMessage "an identifier"
 
@@ -253,10 +253,10 @@ rule '\\u{1}' -> ' ' {
 
 //--------------------------------------------------------------------------------------------------
 
-private func projectCreation_program () -> @string {
+private func projectCreation_program () -> @String {
   result = """
 
-proc buildProject (?sourceFilePath: @string _inSourcePath) {
+proc buildProject (?sourceFilePath: @String _inSourcePath) {
 
 }
 
@@ -265,7 +265,7 @@ proc buildProject (?sourceFilePath: @string _inSourcePath) {
 
 //--------------------------------------------------------------------------------------------------
 
-private func projectCreation_semantics () -> @string {
+private func projectCreation_semantics () -> @String {
   result = """
 
 // ADD YOUR CODE
@@ -275,7 +275,7 @@ private func projectCreation_semantics () -> @string {
 
 //--------------------------------------------------------------------------------------------------
 
-private func projectCreation_syntax (@string project_name) -> @string {
+private func projectCreation_syntax (@String project_name) -> @String {
   result = """
 syntax #(!project_name)#_syntax : #(!project_name)#_lexique {
 

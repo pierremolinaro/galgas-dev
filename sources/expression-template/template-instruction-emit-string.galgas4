@@ -24,7 +24,7 @@
 //--------------------------------------------------------------------------------------------------
 
 final class @templateStringEmitStringAST : @templateStringAbstractInstructionAST {
-  private let @lstring mString
+  private let @lString mString
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -33,7 +33,7 @@ final class @templateStringEmitStringAST : @templateStringAbstractInstructionAST
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc templateInstructionAnalysis (let @lstring _inUsefulnessCallerEntityName,
+  override proc templateInstructionAnalysis (let @lString _inUsefulnessCallerEntityName,
                                              ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
                                              let @analysisContext _inAnalysisContext,
                                              ?!@unifiedTypeMap _ioTypeMap,
@@ -49,13 +49,13 @@ final class @templateStringEmitStringAST : @templateStringAbstractInstructionAST
 //--------------------------------------------------------------------------------------------------
 
 final class @templateStringEmitStringForGeneration : @templateStringInstructionForGeneration {
-  private let @string mString
+  private let @String mString
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc templateCodeGeneration (@string inTargetVarCppName,
-                                        @string _inColumnVarCppName,
-                                        ?!@string ioGeneratedCode,
+  override proc templateCodeGeneration (@String inTargetVarCppName,
+                                        @String _inColumnVarCppName,
+                                        ?!@String ioGeneratedCode,
                                         ?!@StringSet _ioInclusionSet,
                                         ?!@u32 _ioTemporaryVariableIndex,
                                         ?!@StringSet _ioUnusedVariableCppNameSet,

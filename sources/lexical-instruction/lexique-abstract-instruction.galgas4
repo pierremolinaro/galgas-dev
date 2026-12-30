@@ -27,8 +27,8 @@ abstract class @lexicalInstructionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  abstract func generateLexicalInstructionCode (?let @string inScannerClassName,
-                                                ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @string
+  abstract func generateLexicalInstructionCode (?let @String inScannerClassName,
+                                                ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @String
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -36,8 +36,8 @@ abstract class @lexicalInstructionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-   abstract func generateSwiftInstructionCode (?let @string inScannerClassName,
-                                               ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @string
+   abstract func generateSwiftInstructionCode (?let @String inScannerClassName,
+                                               ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @String
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

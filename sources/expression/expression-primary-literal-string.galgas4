@@ -21,7 +21,7 @@
 
 final class @literalStringExpressionAST : @semanticExpressionAST {
   private let @Location mLocation
-  private let [@string] mStringSequence
+  private let [@String] mStringSequence
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -34,9 +34,9 @@ syntax extension galgas4Syntax {
 
   rule <primary> (?!@galgasDeclarationAST _ioDeclarations,
                  !@semanticExpressionAST outExpression ) {
-    var [@string] literalStringList = @()
+    var [@String] literalStringList = @()
     repeat
-      $"string"$ (?let literalString)
+      $literal-string$ (?let literalString)
       literalStringList ++= literalString.string
     while
     end
@@ -59,7 +59,7 @@ override proc @literalStringExpressionAST.enterExpressionInSemanticContext
 //································································································
 
 override proc @literalStringExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let @lstring _inUsefulnessCallerEntityName,
+  (?usefulnessCallerEntityName: let @lString _inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
   ?inferenceType: let @unifiedTypeMapEntry _inType,
   let @analysisContext inAnalysisContext,
@@ -67,7 +67,7 @@ override proc @literalStringExpressionAST.analyzeSemanticExpression
   ?!@localVarManager _ioVariableMap,
   !@semanticExpressionForGeneration outExpression
 ) {
-  var @string s = ""
+  var @String s = ""
   for value in self.mStringSequence do
     s += value
   end
@@ -79,21 +79,21 @@ override proc @literalStringExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 final class @literalStringExpressionForGeneration : @semanticExpressionForGeneration {
-  private let @string mString
+  private let @String mString
 }
 
 //································································································
 
 override proc @literalStringExpressionForGeneration.generateExpression
-  (?!@string _ioGeneratedCode,
+  (?!@String _ioGeneratedCode,
   ?!@StringSet _ioInclusionSet,
   ?!@u32 _ioTemporaryVariableIndex,
   ?!@StringSet _ioUnusedVariableCppNameSet,
-  !@string outCppExpression ) {
+  !@String outCppExpression ) {
   if self.mString == "" then
-    outCppExpression = "GGS_string::makeEmptyString ()"
+    outCppExpression = "GGS_String::makeEmptyString ()"
   else
-    outCppExpression = "GGS_string (" + self.mString.utf8RepresentationEscapingQuestionMark + ")"
+    outCppExpression = "GGS_String (" + self.mString.utf8RepresentationEscapingQuestionMark + ")"
   end
 }
 

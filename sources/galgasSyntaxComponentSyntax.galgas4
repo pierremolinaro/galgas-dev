@@ -28,7 +28,7 @@ syntax extension galgas4Syntax {
 
   rule <declaration> (?!@galgasDeclarationAST ioDeclarations) {
     $syntax$
-    $identifier$ (?let @lstring syntaxComponentName)
+    $identifier$ (?let @lString syntaxComponentName)
   //--- Imported lexique
     $:$
     $identifier$ (?let importedLexiqueReference)
@@ -69,7 +69,7 @@ syntax extension galgas4Syntax {
   rule <declaration> (?!@galgasDeclarationAST ioDeclarations) {
     $syntax$
     $extension$
-    $identifier$ (?let @lstring syntaxComponentName)
+    $identifier$ (?let @lString syntaxComponentName)
     ${$
   //--- Loop on declarations
     var nonterminalDeclarationList = [@nonterminalDeclarationAST] ()
@@ -97,14 +97,14 @@ syntax extension galgas4Syntax {
   rule <nonterminal_declaration> (?!@galgasDeclarationAST ioDeclarations,
                                  ?![@nonterminalDeclarationAST] ioNonterminalDeclarationList ) {
     $rule$
-    $<non_terminal>$ (?let @lstring mNonterminalName) indexing (ruleDefinition)
+    $<non_terminal>$ (?let @lString mNonterminalName) indexing (ruleDefinition)
     var [@nonTerminalLabelAST] labels = @()
     <formal_parameter_list> (!?ioDeclarations, ?let [@formalParameterAST] firstBranchFormalParameters)
     labels ++= @(@("", .here), firstBranchFormalParameters, .here)
     repeat
     while
       $label$
-      $identifier$ (?let @lstring labelName)
+      $identifier$ (?let @lString labelName)
       <formal_parameter_list> (!?ioDeclarations, ?let [@formalParameterAST] formalParameters)
       labels ++= @(labelName, formalParameters, .here)
     end
@@ -116,7 +116,7 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <syntax_rule_label> (?!@galgasDeclarationAST ioDeclarations,
-                            let @lstring inLabelName,
+                            let @lString inLabelName,
                             ?![@syntaxRuleLabelAST] ioLabelList) {
     <formal_parameter_list> (!?ioDeclarations, ?let mFormalParameters)
     let endOfArguments = @Location.here
@@ -136,8 +136,8 @@ syntax extension galgas4Syntax {
   rule <syntax_rule_declaration> (?!@galgasDeclarationAST ioDeclarations,
                                  ?![@syntaxRuleAST] ioRuleList ) {
     $rule$
-    $<non_terminal>$ (?let @lstring mNonterminalName) indexing (ruleDefinition)
-    var labelName = @lstring ("", @Location.here)
+    $<non_terminal>$ (?let @lString mNonterminalName) indexing (ruleDefinition)
+    var labelName = @lString ("", @Location.here)
     var mLabelList = [@syntaxRuleLabelAST] ()
     repeat
       <syntax_rule_label> (!?ioDeclarations, labelName, !?mLabelList)
@@ -171,7 +171,7 @@ syntax extension galgas4Syntax {
         select
           $;$
         or
-          let separator = @string.separatorString
+          let separator = @String.separatorString
           if not separator.containsCharacter ('\n') then
             error .separator : "instructions on same line should be separated by ';'"
           end

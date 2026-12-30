@@ -124,9 +124,9 @@ final class @procDeclarationAST : @externProcedureDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lstring] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  let @string _inProductDirectory,
+                                  let @String _inProductDirectory,
                                   let @semanticContext inSemanticContext,
                                   ?!@unifiedTypeMap ioTypeMap,
                                   let @predefinedTypes inPredefinedTypes,
@@ -194,7 +194,7 @@ final class @routineImplementationForGeneration : @routinePrototypeDeclarationFo
 
   override proc appendSpecificImplementation (let @unifiedTypeMap _inTypeMap,
                                               ?!@StringSet ioInclusionSet,
-                                              !@string outImplementation) {
+                                              !@String outImplementation) {
     if self.generateHeader then
       ioInclusionSet ++= "proc-" + self.routineMangledName.fileNameRepresentation
     end
@@ -209,7 +209,7 @@ final class @routineImplementationForGeneration : @routinePrototypeDeclarationFo
       true, // Generate location Argument
       false, // Do not generate 'resetTemplateString'
       false, // Do not generate syntaxDirectedTranslationString argument
-      ?let @string code
+      ?let @String code
     )
     outImplementation = routineImplementation (
       self.routineMangledName,
@@ -223,8 +223,8 @@ final class @routineImplementationForGeneration : @routinePrototypeDeclarationFo
 
 //--------------------------------------------------------------------------------------------------
 
-private func routineImplementation (?@string routine_name,
-                                    ?@string routine_implementation) -> @string {
+private func routineImplementation (?@String routine_name,
+                                    ?@String routine_implementation) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //   Routine #(!routine_name)#

@@ -24,5 +24,5 @@ before {
   bugMap ()
 }
 
-proc buildProject (?sourceFilePath: @string _inPath) {
+proc buildProject (?sourceFilePath: @String _inPath) {
 }

@@ -50,7 +50,7 @@ final class @tildeExpressionAST : @semanticExpressionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticExpression
-    (?usefulnessCallerEntityName: let @lstring inUsefulnessCallerEntityName,
+    (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
     ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
     ?inferenceType: let @unifiedTypeMapEntry inType,
     let @analysisContext inAnalysisContext,
@@ -106,11 +106,11 @@ final class @tildeExpressionForGeneration : @semanticExpressionForGeneration {
 //································································································
 
 override proc @tildeExpressionForGeneration.generateExpression
-  (?!@string ioGeneratedCode,
+  (?!@String ioGeneratedCode,
   ?!@StringSet ioInclusionSet,
   ?!@u32 ioTemporaryVariableIndex,
   ?!@StringSet ioUnusedVariableCppNameSet,
-  !@string outCppExpression ) {
+  !@String outCppExpression ) {
   self.mExpression.mResultType.addHeaderFileName (!?ioInclusionSet)
 //--- Operand
   self.mExpression.generateExpression (!?ioGeneratedCode, !?ioInclusionSet, !?ioTemporaryVariableIndex, !?ioUnusedVariableCppNameSet, ?let operand)

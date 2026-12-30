@@ -35,7 +35,7 @@ syntax extension galgas4Syntax {
       end
       isUsefull = true
     end
-    $identifier$ (?let @lstring mActionName) indexing (routineDefinition)
+    $identifier$ (?let @lString mActionName) indexing (routineDefinition)
     <formal_parameter_list> (!?ioDeclarations, ?let [@formalParameterAST] mFormalParameterList)
     ioDeclarations.mDeclarationList ++= @externProcedureDeclarationAST (
       !isPredefined: false,
@@ -54,7 +54,7 @@ syntax extension galgas4Syntax {
 
 class @externProcedureDeclarationAST : @semanticDeclarationAST {
   protected let @Bool isFilePrivate #initArgLabel
-  protected let @lstring mRoutineName
+  protected let @lString mRoutineName
   protected let [@formalParameterAST] mFormalArgumentListAST
   protected let @Bool usefullProcedure #initArgLabel
 
@@ -73,7 +73,7 @@ class @externProcedureDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func keyRepresentation () -> @string {
+  override func keyRepresentation () -> @String {
     result = "routine " + self.mRoutineName + self.mFormalArgumentListAST.keyRepresentation
   }
 
@@ -107,9 +107,9 @@ class @externProcedureDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lstring] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  let @string _inProductDirectory,
+                                  let @String _inProductDirectory,
                                   let @semanticContext _inSemanticContext,
                                   ?!@unifiedTypeMap ioTypeMap,
                                   let @predefinedTypes _inPredefinedTypes,
@@ -159,7 +159,7 @@ class @externProcedureDeclarationAST : @semanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 class @routinePrototypeDeclarationForGeneration : @semanticDeclarationWithHeaderForGeneration {
-  protected let @string routineMangledName #initArgLabel
+  protected let @String routineMangledName #initArgLabel
   protected let [@formalParameterForGeneration] mFormalArgumentList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -171,7 +171,7 @@ class @routinePrototypeDeclarationForGeneration : @semanticDeclarationWithHeader
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc appendDeclaration1 (?!@StringSet _ioInclusionSet,
-                                    !@string outHeader) {
+                                    !@String outHeader) {
 //    outHeader = @semanticComponentGenerationTemplate.routineDeclaration (
 //      self.routineMangledName,
 //      self.mFormalArgumentList

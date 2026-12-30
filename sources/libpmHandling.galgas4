@@ -33,11 +33,11 @@ filewrapper @libpmFileWrapper : "../libpm" {
 
 //--------------------------------------------------------------------------------------------------
 
-proc updateLIBPMatPath (let @string inLIBPMPath ) {
+proc updateLIBPMatPath (let @String inLIBPMPath ) {
   let fw = @libpmFileWrapper.contents ()
 //--- Create directories
   for value in fw.allDirectoryPaths do
-    let @string actualDirectory = inLIBPMPath + value
+    let @String actualDirectory = inLIBPMPath + value
     actualDirectory.makeDirectory ()
   end
 //--- Update text files
@@ -66,7 +66,7 @@ proc updateLIBPMatPath (let @string inLIBPMPath ) {
   end
   let uselessFileSet = allActualFileSet - allNeededFileSet
   for key in uselessFileSet do
-    @string.deleteFile (inLIBPMPath + key)
+    @String.deleteFile (inLIBPMPath + key)
   end
 }
 

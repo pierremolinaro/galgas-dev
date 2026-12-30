@@ -29,7 +29,7 @@ enum @lexicalArgumentModeAST #equatable {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func lexicalFormalModeName () -> @string {
+  func lexicalFormalModeName () -> @String {
     switch self
     case lexicalInputMode       : result = "!"
     case lexicalInputOutputMode : result = "?!"
@@ -38,7 +38,7 @@ enum @lexicalArgumentModeAST #equatable {
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func cppConstInFormalArgument () -> @string {
+  func cppConstInFormalArgument () -> @String {
     switch self
     case lexicalInputMode       : result = "const "
     case lexicalInputOutputMode : result = ""
@@ -47,7 +47,7 @@ enum @lexicalArgumentModeAST #equatable {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  func cppReferenceInFormalArgument () -> @string {
+  func cppReferenceInFormalArgument () -> @String {
     switch self
     case lexicalInputMode       : result = ""
     case lexicalInputOutputMode : result = " &"
@@ -56,7 +56,7 @@ enum @lexicalArgumentModeAST #equatable {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func cocoaPointerInFormalArgument () -> @string {
+  func cocoaPointerInFormalArgument () -> @String {
     switch self
     case lexicalInputMode       : result = ""
     case lexicalInputOutputMode : result = " *"

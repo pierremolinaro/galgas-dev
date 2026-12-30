@@ -57,7 +57,7 @@ override proc @unaryMinusExpressionAST.enterExpressionInSemanticContext
 //································································································
 
 override proc @unaryMinusExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let @lstring inUsefulnessCallerEntityName,
+  (?usefulnessCallerEntityName: let @lString inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   ?inferenceType: let @unifiedTypeMapEntry _inType,
   let @analysisContext inAnalysisContext,
@@ -107,11 +107,11 @@ final class @unaryMinusExpressionForGeneration : @semanticExpressionForGeneratio
 
 //································································································
 
-override proc @unaryMinusExpressionForGeneration.generateExpression (?!@string ioGeneratedCode,
+override proc @unaryMinusExpressionForGeneration.generateExpression (?!@String ioGeneratedCode,
                                                                       ?!@StringSet ioInclusionSet,
                                                                       ?!@u32 ioTemporaryVariableIndex,
                                                                       ?!@StringSet ioUnusedVariableCppNameSet,
-                                                                      !@string outCppExpression ) {
+                                                                      !@String outCppExpression ) {
   self.mExpression.mResultType.addHeaderFileName (!?ioInclusionSet)
 //--- Operand
   self.mExpression.generateExpression

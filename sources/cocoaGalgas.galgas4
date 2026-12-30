@@ -88,8 +88,6 @@ gui cocoa {
     label $mutating$, $proc$, $identifier$
 
     label $syntax$, $extension$, $identifier$
-
-    label $case$, $.$, $"string"$
     label * $commentMark$ (2, 0)
     label $\$terminal\$$, $!selector:$ -
     label $\$terminal\$$, $error$ -

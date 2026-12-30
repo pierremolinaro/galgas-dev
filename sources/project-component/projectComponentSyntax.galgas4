@@ -154,7 +154,7 @@ syntax projectComponentSyntax : projectComponentScanner {
 //      generateFeatureList ++= "quietOutputByDefault".here
     while
       $#u32-build-option$
-      $identifier$ (?let @lstring optionIdentifier)
+      $identifier$ (?let @lString optionIdentifier)
       if optionIdentifierSet.contains (optionIdentifier.string) then
         error optionIdentifier : "duplicated option identifier"
       end 
@@ -166,14 +166,14 @@ syntax projectComponentSyntax : projectComponentScanner {
       or
         invocationChar = @lChar ('\0', .here)
       end
-      let @lstring invocationString
+      let @lString invocationString
       select
-        $"string"$ (?invocationString)
+        $literal-string$ (?invocationString)
       or
         invocationString = "".here
       end
       $->$
-      $"string"$ (?let @lstring explanationString)
+      $literal-string$ (?let @lString explanationString)
       u32BuildOptionArray ++= @(optionIdentifier, invocationChar, invocationString, explanationString)
       if invocationString.string != "" then
         if optionInvocationStringSet.contains (invocationString.string) then
@@ -192,7 +192,7 @@ syntax projectComponentSyntax : projectComponentScanner {
       end
     while
       $#string-build-option$
-      $identifier$ (?let @lstring optionIdentifier)
+      $identifier$ (?let @lString optionIdentifier)
       if optionIdentifierSet.contains (optionIdentifier.string) then
         error optionIdentifier : "duplicated option identifier"
       end 
@@ -204,14 +204,14 @@ syntax projectComponentSyntax : projectComponentScanner {
       or
         invocationChar = @lChar ('\0', .here)
       end
-      let @lstring invocationString
+      let @lString invocationString
       select
-        $"string"$ (?invocationString)
+        $literal-string$ (?invocationString)
       or
         invocationString = "".here
       end
       $->$
-      $"string"$ (?let @lstring explanationString)
+      $literal-string$ (?let @lString explanationString)
       stringBuildOptionArray ++= @(optionIdentifier, invocationChar, invocationString, explanationString)
       if invocationString.string != "" then
         if optionInvocationStringSet.contains (invocationString.string) then
@@ -230,7 +230,7 @@ syntax projectComponentSyntax : projectComponentScanner {
       end
     while
       $#bool-build-option$
-      $identifier$ (?let @lstring optionIdentifier)
+      $identifier$ (?let @lString optionIdentifier)
       if optionIdentifierSet.contains (optionIdentifier.string) then
         error optionIdentifier : "duplicated option identifier"
       end 
@@ -242,14 +242,14 @@ syntax projectComponentSyntax : projectComponentScanner {
       or
         invocationChar = @lChar ('\0', .here)
       end
-      let @lstring invocationString
+      let @lString invocationString
       select
-        $"string"$ (?invocationString)
+        $literal-string$ (?invocationString)
       or
         invocationString = "".here
       end
       $->$
-      $"string"$ (?let @lstring explanationString)
+      $literal-string$ (?let @lString explanationString)
       boolBuildOptionArray ++= @(optionIdentifier, invocationChar, invocationString, explanationString)
       if invocationString.string != "" then
         if optionInvocationStringSet.contains (invocationString.string) then
@@ -268,14 +268,14 @@ syntax projectComponentSyntax : projectComponentScanner {
       end
     while
       $#lexical-style$
-      $identifier$ (?let @lstring styleName)
+      $identifier$ (?let @lString styleName)
       $:$
-      $"string"$ (?let @lstring styleComment)
+      $literal-string$ (?let @lString styleComment)
       !?lexicalStyleMap.insert (styleName, styleComment, lexicalStyleMap.count + 1)
     while
       $#productName$
       $:$
-      $"string"$ (?let @lstring featureValue)
+      $literal-string$ (?let @lString featureValue)
       if productNameDefined then
         error featureValue : "duplicated attribute"
       end
@@ -359,7 +359,7 @@ syntax projectComponentSyntax : projectComponentScanner {
     while
       $#macAppBundleBaseName$
       $:$
-      $"string"$ (?let @lstring featureValue)
+      $literal-string$ (?let @lString featureValue)
       if macAppBundleBaseNameDefined then
         error featureValue : "duplicated attribute"
       end
@@ -368,7 +368,7 @@ syntax projectComponentSyntax : projectComponentScanner {
     while
       $#libpmCustomPath$
       $:$
-      $"string"$ (?let @lstring featureValue)
+      $literal-string$ (?let @lString featureValue)
       if libpmCustomPathDefined then
         error featureValue : "duplicated attribute"
       end
@@ -377,7 +377,7 @@ syntax projectComponentSyntax : projectComponentScanner {
     while
       $#macCodeSign$
       $:$
-      $"string"$ (?let @lstring featureValue)
+      $literal-string$ (?let @lString featureValue)
       if macAppCodeSignDefined then
         error featureValue : "duplicated attribute"
       end
@@ -385,7 +385,7 @@ syntax projectComponentSyntax : projectComponentScanner {
       macAppCodeSignDefined = true    
     while
       $#build-source-with-extension$
-      $"string"$ (?let sourceExtension)
+      $literal-string$ (?let sourceExtension)
       $#grammar$
       $identifier$ (?let grammarName)
       let @Bool performParsing

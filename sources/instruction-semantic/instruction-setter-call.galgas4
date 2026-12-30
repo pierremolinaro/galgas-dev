@@ -21,16 +21,16 @@
 
 final class @setterCallInstructionAST : @semanticInstructionAST {
   private let @Bool mPrefixedBySelf
-  private let @lstring mReceiverName
-  private let [@lstring] mReceiverStructProperties
-  private let @lstring mSetterName
+  private let @lString mReceiverName
+  private let [@lString] mReceiverStructProperties
+  private let @lString mSetterName
   private let [@actualParameterAST] mActualParameterList
 }
 
 //································································································*
 
 final class @selfSetterCallInstructionAST : @semanticInstructionAST {
-  private let @lstring mSetterName
+  private let @lString mSetterName
   private let [@actualParameterAST] mActualParameterList
 }
 
@@ -67,7 +67,7 @@ syntax extension galgas4Syntax {
         error instructionLocation : "invalid mutating proc call" spoil outInstruction
       end
     or
-      var receiverStructProperties = [@lstring] ()
+      var receiverStructProperties = [@lString] ()
       repeat
         $.$
         $identifier$ (?let structProperty)
@@ -114,15 +114,15 @@ override proc @selfSetterCallInstructionAST.enterInstructionInSemanticContext (?
 //--------------------------------------------------------------------------------------------------
 
 override proc @setterCallInstructionAST.analyzeSemanticInstruction (
-                        let @lstring inUsefulnessCallerEntityName,
+                        let @lString inUsefulnessCallerEntityName,
                         ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                         let @analysisContext inAnalysisContext,
                         ?!@unifiedTypeMap ioTypeMap,
                         ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
                         ?!@localVarManager ioVariableMap) {
   var @unifiedTypeMapEntry receiverType
-  let @string targetVariableCppName
-  let @string nameForCheckingFormalParameterUsing
+  let @String targetVariableCppName
+  let @String nameForCheckingFormalParameterUsing
   if self.mPrefixedBySelf then
     if let selfAvailability = inAnalysisContext.selfAvailability as? available then
     //--- Check self is not inkoed before full initialization
@@ -223,7 +223,7 @@ override proc @setterCallInstructionAST.analyzeSemanticInstruction (
 //································································································*
 
 override proc @selfSetterCallInstructionAST.analyzeSemanticInstruction (
-                        let @lstring inUsefulnessCallerEntityName,
+                        let @lString inUsefulnessCallerEntityName,
                         ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                         let @analysisContext inAnalysisContext,
                         ?!@unifiedTypeMap ioTypeMap,
@@ -271,11 +271,11 @@ override proc @selfSetterCallInstructionAST.analyzeSemanticInstruction (
 
 final class @setterCallInstructionForGeneration : @semanticInstructionForGeneration {
   private let @Location mInstructionLocation
-  private let @string mReceiverCppName
-  private let @string mReceiverBaseName
-  private let [@lstring] mReceiverStructAttributes
+  private let @String mReceiverCppName
+  private let @String mReceiverBaseName
+  private let [@lString] mReceiverStructAttributes
   private let @unifiedTypeMapEntry mReceiverType
-  private let @lstring mSetterName
+  private let @lString mSetterName
   private let @methodKind mKind
   private let [@actualParameterForGeneration] mActualParameterList
   private let @Bool mHasCompilerArgument
@@ -285,9 +285,9 @@ final class @setterCallInstructionForGeneration : @semanticInstructionForGenerat
 //································································································*
 
 final class @selfSetterCallInstructionForGeneration : @semanticInstructionForGeneration {
-  private let @string mSelfCppName
+  private let @String mSelfCppName
   private let @unifiedTypeMapEntry mReceiverType
-  private let @lstring mSetterName
+  private let @lString mSetterName
   private let @methodKind mKind
   private let [@actualParameterForGeneration] mActualParameterList
   private let @Bool mHasCompilerArgument
@@ -299,7 +299,7 @@ override proc @setterCallInstructionForGeneration.generateInstruction (?!@String
   ?!@u32 ioTemporaryVariableIndex,
   ?!@StringSet ioUnusedVariableCppNameSet,
   let @Bool _inGenerateSyntaxDirectedTranslationString,
-  ?!@string ioGeneratedCode) {
+  ?!@String ioGeneratedCode) {
   ioGeneratedCode += "{\n"
   var receiverCppName = self.mReceiverCppName
   for entry in self.mReceiverStructAttributes do
@@ -307,9 +307,9 @@ override proc @setterCallInstructionForGeneration.generateInstruction (?!@String
   end
   !?ioUnusedVariableCppNameSet.removeKey (self.mReceiverBaseName)
 //--- Parameters
-  var [@string] parameterCppNameList = @()
-  var [@string] jokerParametersToReleaseList = @()
-  var [@string] inputVariableList = @()
+  var [@String] parameterCppNameList = @()
+  var [@String] jokerParametersToReleaseList = @()
+  var [@String] inputVariableList = @()
   for entry in self.mActualParameterList do
     entry.generateActualParameter
       (!?ioInclusionSet,
@@ -367,13 +367,13 @@ override proc @selfSetterCallInstructionForGeneration.generateInstruction (?!@St
   ?!@u32 ioTemporaryVariableIndex,
   ?!@StringSet ioUnusedVariableCppNameSet,
   let @Bool _inGenerateSyntaxDirectedTranslationString,
-  ?!@string ioGeneratedCode) {
+  ?!@String ioGeneratedCode) {
   ioGeneratedCode += "{\n"
   !?ioUnusedVariableCppNameSet.removeKey (self.mSelfCppName)
 //--- Parameters
-  var parameterCppNameList = [@string] ()
-  var jokerParametersToReleaseList = [@string] ()
-  var inputVariableList = [@string] ()
+  var parameterCppNameList = [@String] ()
+  var jokerParametersToReleaseList = [@String] ()
+  var inputVariableList = [@String] ()
   for entry in self.mActualParameterList do
     entry.generateActualParameter
       (!?ioInclusionSet,
@@ -382,7 +382,7 @@ override proc @selfSetterCallInstructionForGeneration.generateInstruction (?!@St
       !?jokerParametersToReleaseList,
       !?inputVariableList,
       !?ioUnusedVariableCppNameSet,
-      ?let @string parameterCppName)
+      ?let @String parameterCppName)
     parameterCppNameList ++= parameterCppName
   end
 //--- Generate mutating proc call

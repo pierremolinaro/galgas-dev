@@ -25,9 +25,9 @@
 proc enterClassMethodWithInputArgument
   (?!@classMethodMap ioClassMethodMap,
   ?!@unifiedTypeMap ioUnifiedTypeMap,
-  ?methodName:let @string inClassMethodName,
-  ?argType:let @string inArgumentTypeName,
-  ?argName:let @string inArgumentName,
+  ?methodName:let @String inClassMethodName,
+  ?argType:let @String inArgumentTypeName,
+  ?argName:let @String inArgumentName,
   ?compilerArgument:let @Bool inHasCompilerArgument
 ) {
   !?ioUnifiedTypeMap.makeEntryFromString (inArgumentTypeName, ?let argumentTypeIndex)
@@ -44,13 +44,13 @@ proc enterClassMethodWithInputArgument
 
 //proc enterClassMethodWith3InputArguments (?!@classMethodMap ioClassMethodMap,
 //                                          ?!@unifiedTypeMap ioUnifiedTypeMap,
-//                                          ?methodName:let @string inClassMethodName,
-//                                          ?argType1:let @string inArgumentTypeName1,
-//                                          ?argName1:let @string inArgumentName1,
-//                                          ?argType2:let @string inArgumentTypeName2,
-//                                          ?argName2:let @string inArgumentName2,
-//                                          ?argType3:let @string inArgumentTypeName3,
-//                                          ?argName3:let @string inArgumentName3,
+//                                          ?methodName:let @String inClassMethodName,
+//                                          ?argType1:let @String inArgumentTypeName1,
+//                                          ?argName1:let @String inArgumentName1,
+//                                          ?argType2:let @String inArgumentTypeName2,
+//                                          ?argName2:let @String inArgumentName2,
+//                                          ?argType3:let @String inArgumentTypeName3,
+//                                          ?argName3:let @String inArgumentName3,
 //                                          ?compilerArgument:let @Bool inHasCompilerArgument) {
 //  var [@formalParameterSignatureElement] argList = []
 ////--- Argument 1
@@ -71,11 +71,11 @@ proc enterClassMethodWithInputArgument
 proc enterClassMethodWithStringInputArgument
   (?!@classMethodMap ioClassMethodMap,
   ?!@unifiedTypeMap ioUnifiedTypeMap,
-  ?classMethod:let @string inClassMethodName,
-  ?argName:let @string inStringArgumentName,
+  ?classMethod:let @String inClassMethodName,
+  ?argName:let @String inStringArgumentName,
   ?compilerArg:let @Bool inHasCompilerArgument
 ) {
-  !?ioUnifiedTypeMap.makeEntryFromString ("string", ?let argumentTypeIndex)
+  !?ioUnifiedTypeMap.makeEntryFromString ("String", ?let argumentTypeIndex)
   var [@formalParameterSignatureElement] argList = @()
   argList ++= @("".nowhere, argumentTypeIndex, .argumentConstantIn, inStringArgumentName)
   !?ioClassMethodMap.insertOrReplace

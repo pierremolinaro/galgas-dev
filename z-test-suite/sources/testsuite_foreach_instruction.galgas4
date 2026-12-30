@@ -1,7 +1,7 @@
 
 
 proc testsuite_foreach_instruction() {
-  var strList = [@string] []
+  var strList = [@String] []
   !?strList.append ("a")
   !?strList.append ("b")
   !?strList.append ("c")

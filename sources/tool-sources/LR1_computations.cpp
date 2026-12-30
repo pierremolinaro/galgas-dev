@@ -1548,7 +1548,7 @@ generate_LR1_grammar_cpp_file (const PureBNFproductionsList & inProductionRules,
           ioCppFileContents.appendString (inSyntaxDirectedTranslationVarName) ;
           ioCppFileContents.appendCString (",\n                                ") ;
         }
-        ioCppFileContents.appendCString ("GGS_lstring inFilePath") ;
+        ioCppFileContents.appendCString ("GGS_lString inFilePath") ;
         UpEnumerator__5B_signatureElementForGrammarAnalysis_5D_ parametre (currentAltForNonTerminal.current (HERE).mProperty_mFormalParametersList) ;
         int16_t numeroParametre = 1 ;
         while (parametre.hasCurrentObject ()) {
@@ -1579,7 +1579,7 @@ generate_LR1_grammar_cpp_file (const PureBNFproductionsList & inProductionRules,
         ioCppFileContents.appendCString ("\n                                ");
         ioCppFileContents.appendCString ("COMMA_LOCATION_ARGS) {\n"
                                "  if (inFilePath.isValid ()) {\n"
-                               "    const GGS_string filePathAsString = inFilePath.readProperty_string () ;\n"
+                               "    const GGS_String filePathAsString = inFilePath.readProperty_string () ;\n"
                                "    String filePath = filePathAsString.stringValue () ;\n"
                                "    if (! FileManager::isAbsolutePath (filePath)) {\n"
                                "      filePath = inCompiler->sourceFilePath ().deletingLastPathComponent ().appendingPathComponent (filePath) ;\n"
@@ -1659,9 +1659,9 @@ generate_LR1_grammar_cpp_file (const PureBNFproductionsList & inProductionRules,
           ioCppFileContents.appendString (inSyntaxDirectedTranslationVarName) ;
           ioCppFileContents.appendCString (",\n                                ") ;
         }
-        ioCppFileContents.appendCString ("GGS_string inSourceString") ;
+        ioCppFileContents.appendCString ("GGS_String inSourceString") ;
         ioCppFileContents.appendCString (",\n                                ") ;
-        ioCppFileContents.appendCString ("GGS_string inNameString") ;
+        ioCppFileContents.appendCString ("GGS_String inNameString") ;
         parametre.rewind () ;
         numeroParametre = 1 ;
         while (parametre.hasCurrentObject ()) {

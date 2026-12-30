@@ -14,7 +14,7 @@
 //--------------------------------------------------------------------------------------------------
 
 void routine_checkDiadicOperator_3F_operatorIsHandled_3F__3F__26__26_ (const class GGS_Bool constinArgument0,
-                                                                       const class GGS_string constinArgument1,
+                                                                       const class GGS_String constinArgument1,
                                                                        const class GGS_Location constinArgument2,
                                                                        class GGS_semanticExpressionForGeneration & ioArgument3,
                                                                        class GGS_semanticExpressionForGeneration & ioArgument4,
@@ -25,7 +25,7 @@ void routine_checkDiadicOperator_3F_operatorIsHandled_3F__3F__26__26_ (const cla
 //   Routine emitClassGraphFile??
 //--------------------------------------------------------------------------------------------------
 
-void routine_emitClassGraphFile_3F__3F_ (const class GGS_string constinArgument0,
+void routine_emitClassGraphFile_3F__3F_ (const class GGS_String constinArgument0,
                                          const class GGS_unifiedTypeMap constinArgument1,
                                          Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) ;
@@ -34,19 +34,19 @@ void routine_emitClassGraphFile_3F__3F_ (const class GGS_string constinArgument0
 //   Routine grammarAnalysisAndGeneration??????????!!!
 //--------------------------------------------------------------------------------------------------
 
-void routine_grammarAnalysisAndGeneration_3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__21__21__21_ (const class GGS_lstring constinArgument0,
-                                                                                               const class GGS_lstring constinArgument1,
+void routine_grammarAnalysisAndGeneration_3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__21__21__21_ (const class GGS_lString constinArgument0,
+                                                                                               const class GGS_lString constinArgument1,
                                                                                                const class GGS_u_33__32_ constinArgument2,
-                                                                                               const class GGS_string constinArgument3,
+                                                                                               const class GGS_String constinArgument3,
                                                                                                const class GGS_terminalSymbolsMapForGrammarAnalysis constinArgument4,
                                                                                                const class GGS__5B_syntaxComponentForGrammarAnalysis_5D_ constinArgument5,
                                                                                                const class GGS_unusedNonTerminalSymbolMapForGrammarAnalysis constinArgument6,
-                                                                                               const class GGS_string constinArgument7,
+                                                                                               const class GGS_String constinArgument7,
                                                                                                const class GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis constinArgument8,
-                                                                                               const class GGS_string constinArgument9,
-                                                                                               class GGS_string & outArgument10,
-                                                                                               class GGS_string & outArgument11,
-                                                                                               class GGS_string & outArgument12,
+                                                                                               const class GGS_String constinArgument9,
+                                                                                               class GGS_String & outArgument10,
+                                                                                               class GGS_String & outArgument11,
+                                                                                               class GGS_String & outArgument12,
                                                                                                Compiler * inCompiler
                                                                                                COMMA_LOCATION_ARGS) ;
 
@@ -54,7 +54,7 @@ void routine_grammarAnalysisAndGeneration_3F__3F__3F__3F__3F__3F__3F__3F__3F__3F
 //   Routine analyzeTemplateInstructionListWithoutBranch?&?&?localConstantList?&!
 //--------------------------------------------------------------------------------------------------
 
-void routine_analyzeTemplateInstructionListWithoutBranch_3F__26__3F__26__3F_localConstantList_3F__26__21_ (const class GGS_lstring constinArgument0,
+void routine_analyzeTemplateInstructionListWithoutBranch_3F__26__3F__26__3F_localConstantList_3F__26__21_ (const class GGS_lString constinArgument0,
                                                                                                            class GGS_usefulEntitiesGraph & ioArgument1,
                                                                                                            const class GGS_analysisContext constinArgument2,
                                                                                                            class GGS_unifiedTypeMap & ioArgument3,
@@ -69,8 +69,8 @@ void routine_analyzeTemplateInstructionListWithoutBranch_3F__26__3F__26__3F_loca
 //  Function build_arm64_linux_on_mac
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_build_5F_arm_36__34__5F_linux_5F_on_5F_mac (const class GGS_string & constinArgument0,
-                                                                      const class GGS_string & constinArgument1,
+class GGS_String function_build_5F_arm_36__34__5F_linux_5F_on_5F_mac (const class GGS_String & constinArgument0,
+                                                                      const class GGS_String & constinArgument1,
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) ;
 
@@ -78,42 +78,42 @@ class GGS_string function_build_5F_arm_36__34__5F_linux_5F_on_5F_mac (const clas
 //  Function build_debug_arm64_linux_on_mac
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_build_5F_debug_5F_arm_36__34__5F_linux_5F_on_5F_mac (Compiler * inCompiler
+class GGS_String function_build_5F_debug_5F_arm_36__34__5F_linux_5F_on_5F_mac (Compiler * inCompiler
                                                                                COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function build_lto_arm64_linux_on_mac
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_build_5F_lto_5F_arm_36__34__5F_linux_5F_on_5F_mac (Compiler * inCompiler
+class GGS_String function_build_5F_lto_5F_arm_36__34__5F_linux_5F_on_5F_mac (Compiler * inCompiler
                                                                              COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function build_release_arm64_linux_on_mac
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_build_5F_release_5F_arm_36__34__5F_linux_5F_on_5F_mac (Compiler * inCompiler
+class GGS_String function_build_5F_release_5F_arm_36__34__5F_linux_5F_on_5F_mac (Compiler * inCompiler
                                                                                  COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function build_verbose_arm64_linux_on_mac
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_build_5F_verbose_5F_arm_36__34__5F_linux_5F_on_5F_mac (Compiler * inCompiler
+class GGS_String function_build_5F_verbose_5F_arm_36__34__5F_linux_5F_on_5F_mac (Compiler * inCompiler
                                                                                  COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function clean_arm64_linux_on_mac
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_clean_5F_arm_36__34__5F_linux_5F_on_5F_mac (Compiler * inCompiler
+class GGS_String function_clean_5F_arm_36__34__5F_linux_5F_on_5F_mac (Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //   Routine performProjectCreation?
 //--------------------------------------------------------------------------------------------------
 
-void routine_performProjectCreation_3F_ (const class GGS_string constinArgument0,
+void routine_performProjectCreation_3F_ (const class GGS_String constinArgument0,
                                          Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) ;
 
@@ -121,7 +121,7 @@ void routine_performProjectCreation_3F_ (const class GGS_string constinArgument0
 //  Function projectCreation_cocoa
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_projectCreation_5F_cocoa (const class GGS_string & constinArgument0,
+class GGS_String function_projectCreation_5F_cocoa (const class GGS_String & constinArgument0,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) ;
 
@@ -129,7 +129,7 @@ class GGS_string function_projectCreation_5F_cocoa (const class GGS_string & con
 //  Function projectCreation_grammar
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_projectCreation_5F_grammar (const class GGS_string & constinArgument0,
+class GGS_String function_projectCreation_5F_grammar (const class GGS_String & constinArgument0,
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) ;
 
@@ -137,7 +137,7 @@ class GGS_string function_projectCreation_5F_grammar (const class GGS_string & c
 //  Function projectCreation_lexique
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_projectCreation_5F_lexique (const class GGS_string & constinArgument0,
+class GGS_String function_projectCreation_5F_lexique (const class GGS_String & constinArgument0,
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) ;
 
@@ -145,14 +145,14 @@ class GGS_string function_projectCreation_5F_lexique (const class GGS_string & c
 //  Function projectCreation_program
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_projectCreation_5F_program (Compiler * inCompiler
+class GGS_String function_projectCreation_5F_program (Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function projectCreation_project
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_projectCreation_5F_project (const class GGS_string & constinArgument0,
+class GGS_String function_projectCreation_5F_project (const class GGS_String & constinArgument0,
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) ;
 
@@ -160,14 +160,14 @@ class GGS_string function_projectCreation_5F_project (const class GGS_string & c
 //  Function projectCreation_semantics
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_projectCreation_5F_semantics (Compiler * inCompiler
+class GGS_String function_projectCreation_5F_semantics (Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function projectCreation_syntax
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_projectCreation_5F_syntax (const class GGS_string & constinArgument0,
+class GGS_String function_projectCreation_5F_syntax (const class GGS_String & constinArgument0,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
 
@@ -175,7 +175,7 @@ class GGS_string function_projectCreation_5F_syntax (const class GGS_string & co
 //   Routine projectCreation?
 //--------------------------------------------------------------------------------------------------
 
-void routine_projectCreation_3F_ (const class GGS_string constinArgument0,
+void routine_projectCreation_3F_ (const class GGS_String constinArgument0,
                                   Compiler * inCompiler
                                   COMMA_LOCATION_ARGS) ;
 
@@ -183,22 +183,22 @@ void routine_projectCreation_3F_ (const class GGS_string constinArgument0,
 //  Function build_debug_macosx
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_build_5F_debug_5F_macosx (Compiler * inCompiler
+class GGS_String function_build_5F_debug_5F_macosx (Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function build_lto_macosx
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_build_5F_lto_5F_macosx (Compiler * inCompiler
+class GGS_String function_build_5F_lto_5F_macosx (Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function build_macosx
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_build_5F_macosx (const class GGS_string & constinArgument0,
-                                           const class GGS_string & constinArgument1,
+class GGS_String function_build_5F_macosx (const class GGS_String & constinArgument0,
+                                           const class GGS_String & constinArgument1,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) ;
 
@@ -206,57 +206,57 @@ class GGS_string function_build_5F_macosx (const class GGS_string & constinArgum
 //  Function build_release_macosx
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_build_5F_release_5F_macosx (Compiler * inCompiler
+class GGS_String function_build_5F_release_5F_macosx (Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function build_verbose_macosx
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_build_5F_verbose_5F_macosx (Compiler * inCompiler
+class GGS_String function_build_5F_verbose_5F_macosx (Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function clean_macosx
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_clean_5F_macosx (Compiler * inCompiler
+class GGS_String function_clean_5F_macosx (Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function build_debug_win32_on_mac
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_build_5F_debug_5F_win_33__32__5F_on_5F_mac (Compiler * inCompiler
+class GGS_String function_build_5F_debug_5F_win_33__32__5F_on_5F_mac (Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function build_lto_win32_on_mac
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_build_5F_lto_5F_win_33__32__5F_on_5F_mac (Compiler * inCompiler
+class GGS_String function_build_5F_lto_5F_win_33__32__5F_on_5F_mac (Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function build_release_win32_on_mac
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_build_5F_release_5F_win_33__32__5F_on_5F_mac (Compiler * inCompiler
+class GGS_String function_build_5F_release_5F_win_33__32__5F_on_5F_mac (Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function build_verbose_win32_on_mac
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_build_5F_verbose_5F_win_33__32__5F_on_5F_mac (Compiler * inCompiler
+class GGS_String function_build_5F_verbose_5F_win_33__32__5F_on_5F_mac (Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function build_win32_on_mac
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_build_5F_win_33__32__5F_on_5F_mac (const class GGS_string & constinArgument0,
-                                                             const class GGS_string & constinArgument1,
+class GGS_String function_build_5F_win_33__32__5F_on_5F_mac (const class GGS_String & constinArgument0,
+                                                             const class GGS_String & constinArgument1,
                                                              Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) ;
 
@@ -264,7 +264,7 @@ class GGS_string function_build_5F_win_33__32__5F_on_5F_mac (const class GGS_str
 //  Function clean_win32_on_mac
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_clean_5F_win_33__32__5F_on_5F_mac (Compiler * inCompiler
+class GGS_String function_clean_5F_win_33__32__5F_on_5F_mac (Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
@@ -278,13 +278,13 @@ void routine_printPredefinedLexicalActions (Compiler * inCompiler
 //  Function grammarZone3HeaderGalgas3
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_grammarZone_33_HeaderGalgas_33_ (const class GGS_string & constinArgument0,
+class GGS_String function_grammarZone_33_HeaderGalgas_33_ (const class GGS_String & constinArgument0,
                                                            const class GGS_nonTerminalSymbolMapForGrammarAnalysis & constinArgument1,
                                                            const class GGS__5B_nonTerminalToAdd_5D_ & constinArgument2,
-                                                           const class GGS_string & constinArgument3,
+                                                           const class GGS_String & constinArgument3,
                                                            const class GGS_Bool & constinArgument4,
-                                                           const class GGS_string & constinArgument5,
-                                                           const class GGS__5B_lstring_5D_ & constinArgument6,
+                                                           const class GGS_String & constinArgument5,
+                                                           const class GGS__5B_lString_5D_ & constinArgument6,
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) ;
 
@@ -292,8 +292,8 @@ class GGS_string function_grammarZone_33_HeaderGalgas_33_ (const class GGS_strin
 //  Function grammarImplementation
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_grammarImplementation (const class GGS_string & constinArgument0,
-                                                 const class GGS_string & constinArgument1,
+class GGS_String function_grammarImplementation (const class GGS_String & constinArgument0,
+                                                 const class GGS_String & constinArgument1,
                                                  Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) ;
 
@@ -301,14 +301,14 @@ class GGS_string function_grammarImplementation (const class GGS_string & consti
 //  Function codeblocks_project
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_codeblocks_5F_project (const class GGS_string & constinArgument0,
-                                                 const class GGS__5B_string_5D_ & constinArgument1,
-                                                 const class GGS_string & constinArgument2,
-                                                 const class GGS__5B_string_5D_ & constinArgument3,
-                                                 const class GGS_string & constinArgument4,
+class GGS_String function_codeblocks_5F_project (const class GGS_String & constinArgument0,
+                                                 const class GGS__5B_String_5D_ & constinArgument1,
+                                                 const class GGS_String & constinArgument2,
+                                                 const class GGS__5B_String_5D_ & constinArgument3,
+                                                 const class GGS_String & constinArgument4,
                                                  const class GGS_Bool & constinArgument5,
-                                                 const class GGS_string & constinArgument6,
-                                                 const class GGS_string & constinArgument7,
+                                                 const class GGS_String & constinArgument6,
+                                                 const class GGS_String & constinArgument7,
                                                  Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) ;
 
@@ -316,36 +316,36 @@ class GGS_string function_codeblocks_5F_project (const class GGS_string & consti
 //  Function build_debug_x86linux32_on_mac
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_build_5F_debug_5F_x_38__36_linux_33__32__5F_on_5F_mac (Compiler * inCompiler
+class GGS_String function_build_5F_debug_5F_x_38__36_linux_33__32__5F_on_5F_mac (Compiler * inCompiler
                                                                                  COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function build_lto_x86linux32_on_mac
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_build_5F_lto_5F_x_38__36_linux_33__32__5F_on_5F_mac (Compiler * inCompiler
+class GGS_String function_build_5F_lto_5F_x_38__36_linux_33__32__5F_on_5F_mac (Compiler * inCompiler
                                                                                COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function build_release_x86linux32_on_mac
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_build_5F_release_5F_x_38__36_linux_33__32__5F_on_5F_mac (Compiler * inCompiler
+class GGS_String function_build_5F_release_5F_x_38__36_linux_33__32__5F_on_5F_mac (Compiler * inCompiler
                                                                                    COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function build_verbose_x86linux32_on_mac
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_build_5F_verbose_5F_x_38__36_linux_33__32__5F_on_5F_mac (Compiler * inCompiler
+class GGS_String function_build_5F_verbose_5F_x_38__36_linux_33__32__5F_on_5F_mac (Compiler * inCompiler
                                                                                    COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function build_x86linux32_on_mac
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_build_5F_x_38__36_linux_33__32__5F_on_5F_mac (const class GGS_string & constinArgument0,
-                                                                        const class GGS_string & constinArgument1,
+class GGS_String function_build_5F_x_38__36_linux_33__32__5F_on_5F_mac (const class GGS_String & constinArgument0,
+                                                                        const class GGS_String & constinArgument1,
                                                                         Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) ;
 
@@ -353,21 +353,21 @@ class GGS_string function_build_5F_x_38__36_linux_33__32__5F_on_5F_mac (const cl
 //  Function clean_x86linux32_on_mac
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_clean_5F_x_38__36_linux_33__32__5F_on_5F_mac (Compiler * inCompiler
+class GGS_String function_clean_5F_x_38__36_linux_33__32__5F_on_5F_mac (Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //   Routine analyzeConstructorInvocation?&??&&???!!!!!
 //--------------------------------------------------------------------------------------------------
 
-void routine_analyzeConstructorInvocation_3F__26__3F__3F__26__26__3F__3F__3F__21__21__21__21__21_ (const class GGS_lstring constinArgument0,
+void routine_analyzeConstructorInvocation_3F__26__3F__3F__26__26__3F__3F__3F__21__21__21__21__21_ (const class GGS_lString constinArgument0,
                                                                                                    class GGS_usefulEntitiesGraph & ioArgument1,
                                                                                                    const class GGS_unifiedTypeMapEntry constinArgument2,
                                                                                                    const class GGS_analysisContext constinArgument3,
                                                                                                    class GGS_unifiedTypeMap & ioArgument4,
                                                                                                    class GGS_localVarManager & ioArgument5,
-                                                                                                   const class GGS_lstring constinArgument6,
-                                                                                                   const class GGS_lstring constinArgument7,
+                                                                                                   const class GGS_lString constinArgument6,
+                                                                                                   const class GGS_lString constinArgument7,
                                                                                                    const class GGS__5B_actualOutputArgumentAST_5D_ constinArgument8,
                                                                                                    class GGS_unifiedTypeMapEntry & outArgument9,
                                                                                                    class GGS_unifiedTypeMapEntry & outArgument10,

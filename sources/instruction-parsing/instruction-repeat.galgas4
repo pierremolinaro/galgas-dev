@@ -108,15 +108,15 @@ override proc @repeatInstruction.transformInstructionForGrammarAnalysis
 //--------------------------------------------------------------------------------------------------
 
 override proc @repeatInstruction.analyzeSyntaxInstruction
-  (let @lstring inUsefulnessCallerEntityName,
+  (let @lString inUsefulnessCallerEntityName,
   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
   let @analysisContext inAnalysisContext,
                                 ?!@unifiedTypeMap ioTypeMap,
   let @Bool inHasTranslateFeature,
   let @terminalMap inTerminalMap,
-  let @string inLexiqueName,
+  let @String inLexiqueName,
   let @nonterminalMap inNonterminalMap,
-  let @string inComponentName,
+  let @String inComponentName,
   let @StringSet inIndexNameSet,
   ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
   ?!@localVarManager ioVariableMap,
@@ -184,7 +184,7 @@ override proc @repeatInstruction.analyzeSyntaxInstruction
 //--------------------------------------------------------------------------------------------------
 
 final class @repeatInstructionForGeneration : @syntaxInstructionForGeneration {
-  private let @string mSyntaxComponentName
+  private let @String mSyntaxComponentName
   private let @u32 mChoiceIndex
   private let [@semanticInstructionForGeneration] m_repeated_instructionList
   private let @Location mEndOfRepeatedInstructions
@@ -196,7 +196,7 @@ final class @repeatInstructionForGeneration : @syntaxInstructionForGeneration {
 //--------------------------------------------------------------------------------------------------
 
 override proc @repeatInstructionForGeneration.appendSyntaxSignature
-  (let @string inPosfix,
+  (let @String inPosfix,
   ?![@semanticInstructionForGeneration] ioInstructionListForGeneration
 ) {
   let repeated_instructionList = syntaxSignatureOfInstructionList (inPosfix, self.m_repeated_instructionList)
@@ -258,8 +258,8 @@ override proc @repeatInstructionForGeneration.generateInstruction (?!@StringSet 
                             ?!@u32 ioTemporaryVariableIndex,
                             ?!@StringSet ioUnusedVariableCppNameSet,
                             let @Bool inGenerateSyntaxDirectedTranslationString,
-                            ?!@string ioGeneratedCode) {
-  let @string repeatFlagCppName = "repeatFlag_" + ioTemporaryVariableIndex.string
+                            ?!@String ioGeneratedCode) {
+  let @String repeatFlagCppName = "repeatFlag_" + ioTemporaryVariableIndex.string
   ioTemporaryVariableIndex += 1
   ioGeneratedCode += "bool " + repeatFlagCppName + " = true ;\n"
   ioGeneratedCode += "while (" + repeatFlagCppName + ") {\n"

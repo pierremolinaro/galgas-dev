@@ -259,11 +259,6 @@ let gPopUpData_galgasScanner4 : [[UInt16]] = [
     galgasScanner4_1_extension, 0,
     galgasScanner4_1_identifier, 0
   ],
-  [0, // Leading character count to strip
-    galgasScanner4_1_case, 0,
-    galgasScanner4_1__2E_, 0,
-    galgasScanner4_1__22_string_22_, 0
-  ],
   [1, // Leading character count to strip
     galgasScanner4_1_commentMark, 32
   ],

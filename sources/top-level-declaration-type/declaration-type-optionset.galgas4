@@ -25,7 +25,7 @@ syntax extension galgas4Syntax {
 
   rule <declaration> (?!@galgasDeclarationAST ioDeclarations) {
     $optionset$
-    $@type$ (?let @lstring optionSetTypeName) indexing (structDefinition)
+    $@type$ (?let @lString optionSetTypeName) indexing (structDefinition)
     let @Bool isEquatable
     select
       isEquatable = false
@@ -34,7 +34,7 @@ syntax extension galgas4Syntax {
       isEquatable = true
     end
     ${$
-    var [@lstring] slotList = @()
+    var [@lString] slotList = @()
     repeat
     while
       $case$
@@ -64,8 +64,8 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class @optionSetDeclarationAST : @semanticDeclarationAST {
-  private let @lstring mOptionSetTypeName
-  private let [@lstring] mFlagList
+  private let @lString mOptionSetTypeName
+  private let [@lString] mFlagList
   private let @Bool isEquatable #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -93,13 +93,13 @@ final class @optionSetDeclarationAST : @semanticDeclarationAST {
     ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
     ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
     ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lstring ("@" + self.mOptionSetTypeName, self.mOptionSetTypeName.location)
+    let key = @lString ("@" + self.mOptionSetTypeName, self.mOptionSetTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func keyRepresentation () -> @string {
+  override func keyRepresentation () -> @String {
     result = "optionset @" + self.mOptionSetTypeName
   }
   
@@ -226,9 +226,9 @@ final class @optionSetDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lstring] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@lString] ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  let @string _inProductDirectory,
+                                  let @String _inProductDirectory,
                                   let @semanticContext _inSemanticContext,
                                   ?!@unifiedTypeMap ioTypeMap,
                                   let @predefinedTypes _inPredefinedTypes,
@@ -271,13 +271,13 @@ final class @optionSetDeclarationAST : @semanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @optionSetTypeForGeneration : @semanticTypeForGeneration {
-  private let [@lstring] mFlagList
+  private let [@lString] mFlagList
   private let @Bool equatable
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc appendDeclaration1 (?!@StringSet _ioInclusionSet,
-                                    !@string outHeader) {
+                                    !@String outHeader) {
     let selfTypeDefinition = self.mSelfTypeEntry.definition
     outHeader = optionSetTypeHeader1 (
       selfTypeDefinition.typeName.string,
@@ -304,7 +304,7 @@ final class @optionSetTypeForGeneration : @semanticTypeForGeneration {
 
   override proc appendSpecificImplementation (let @unifiedTypeMap _inTypeMap,
                                               ?!@StringSet ioInclusionSet,
-                                              !@string outImplementation) {
+                                              !@String outImplementation) {
     self.mSelfTypeEntry.addHeaderFileName (!?ioInclusionSet)
     outImplementation = optionSetTypeSpecificImplementation (
       self.mSelfTypeEntry.definition.typeName.string,
@@ -321,8 +321,8 @@ final class @optionSetTypeForGeneration : @semanticTypeForGeneration {
 
 //--------------------------------------------------------------------------------------------------
 
-private func optionSetTypeHeader1 (@string type_name,
-                                   ?@string type_identifier) -> @string {
+private func optionSetTypeHeader1 (@String type_name,
+                                   ?@String type_identifier) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //#(!" Phase 1: optionset @" + type_name)#
@@ -348,11 +348,11 @@ class GGS_#(!type_identifier)# final {
 
 //--------------------------------------------------------------------------------------------------
 
-private func optionSetTypeSpecificImplementation (@string type_name,
-                                                  ?@string type_identifier,
-                                                  ?[@lstring] slot_list,
+private func optionSetTypeSpecificImplementation (@String type_name,
+                                                  ?@String type_identifier,
+                                                  ?[@lString] slot_list,
                                                   ?@BigInt full_set,
-                                                  ?@Bool equatable) -> @string {
+                                                  ?@Bool equatable) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 
@@ -401,7 +401,7 @@ ComparisonResult GGS_#(!type_identifier)#::objectCompare (const GGS_#(!type_iden
 #(end
 )#//--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_#(!type_identifier)#::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_#(!type_identifier)#::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -421,7 +421,7 @@ for mValue in slot_list do (idx)
 #(end
 )#    s.appendCString ("]") ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------

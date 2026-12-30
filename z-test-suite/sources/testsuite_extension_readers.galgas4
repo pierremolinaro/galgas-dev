@@ -2,7 +2,7 @@
 
 abstract class @A_A {
 
-  abstract func aReader( ?var @u32 inA, ?let @string inB) -> @string
+  abstract func aReader( ?var @u32 inA, ?let @String inB) -> @String
 
   abstract func location() -> @Location
 
@@ -10,12 +10,12 @@ abstract class @A_A {
 
 final class @B_B : @A_A { }
 
-override func @B_B.aReader( ?var @u32 inA, ?let @string inB) -> @string {
+override func @B_B.aReader( ?var @u32 inA, ?let @String inB) -> @String {
   inA += 1
   result = inB + inA
 }
 
-func @B_B.otherReader( ?var @u32 inA, ?let @string inB) -> @string {
+func @B_B.otherReader( ?var @u32 inA, ?let @String inB) -> @String {
   inA += 1
   result = inB + inA + self.aReader (inA, inB) + self.aReader (inA, inB)
 }
@@ -30,7 +30,7 @@ proc testsuite_extension_readers() {
   println ("*************************************** begin of extension reader test")
   let @B_B b = @()
   println (b.description)
-  let @string s = b.otherReader (2, "-")
+  let @String s = b.otherReader (2, "-")
   println (s.description)
   if false then
     error b : "non displayed message"

@@ -37,7 +37,7 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class @lexicalTagInstructionAST : @lexicalInstructionAST {
-  private let @lstring mLexicalTagName
+  private let @lString mLexicalTagName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -48,8 +48,8 @@ final class @lexicalTagInstructionAST : @lexicalInstructionAST {
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  override func generateSwiftInstructionCode (?let @string _inScannerClassName,
-                                              ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
+  override func generateSwiftInstructionCode (?let @String _inScannerClassName,
+                                              ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
     result = "let locationForTag_" + self.mLexicalTagName + " = self.savedScanningPoint ()\n"
   }
   
@@ -61,8 +61,8 @@ final class @lexicalTagInstructionAST : @lexicalInstructionAST {
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  override func generateLexicalInstructionCode (?let @string _inScannerClassName,
-                                 ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
+  override func generateLexicalInstructionCode (?let @String _inScannerClassName,
+                                 ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
     result = "const LocationInSource currentLocationForTag_" + self.mLexicalTagName + " = mCurrentLocation ;\n"
                       + "const LocationInSource endLocationForTag_" + self.mLexicalTagName + " = mTokenEndLocation ;\n"
                       + "const utf32 currentCharForTag_" + self.mLexicalTagName + " = mCurrentChar ;\n"

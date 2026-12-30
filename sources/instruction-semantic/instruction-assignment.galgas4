@@ -96,14 +96,14 @@ syntax extension galgas4Syntax {
 
 enum @assignmentSupplementAST {
   case none
-  case property (@lstring name)
+  case property (@lString name)
   case subcript ([@actualOutputArgumentAST] subscriptArgs, @Location errorLocation)
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class @assignmentInstructionAST : @semanticInstructionAST {
-  private let @lstring mTargetVariableName
+  private let @lString mTargetVariableName
   private let @assignmentSupplementAST mSupplement
   private let @semanticExpressionAST mSourceExpression
 
@@ -116,7 +116,7 @@ final class @assignmentInstructionAST : @semanticInstructionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticInstruction (
-                        let @lstring inUsefulnessCallerEntityName,
+                        let @lString inUsefulnessCallerEntityName,
                         ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                         let @analysisContext inAnalysisContext,
                         ?!@unifiedTypeMap ioTypeMap,
@@ -139,7 +139,7 @@ final class @assignmentInstructionAST : @semanticInstructionAST {
       end
     case subcript (subcriptArgs, errorLocation) :
       let writeSubcriptMap = targetType.definition.writeSubscriptMap
-      let lkey = @lstring (subcriptArgs.subcriptSignature, errorLocation)
+      let lkey = @lString (subcriptArgs.subcriptSignature, errorLocation)
       writeSubcriptMap.searchKey (lkey, ?let formalArgs, ?targetType)
       var [@collectionValueElementForGeneration] expressionListForGeneration
       if subcriptArgs.count != formalArgs.count then
@@ -186,8 +186,8 @@ final class @assignmentInstructionAST : @semanticInstructionAST {
       !?expression
     )
   //--- Get target variable
-    let @string targetVariableCppName
-    let @string nameForCheckingFormalParameterUsing
+    let @String targetVariableCppName
+    let @String nameForCheckingFormalParameterUsing
     switch self.mSupplement
     case none :
       !?ioVariableMap.searchForWriteAccess (
@@ -232,7 +232,7 @@ final class @assignmentInstructionAST : @semanticInstructionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @selfPropertyAssignmentInstructionAST : @semanticInstructionAST {
-  private let @lstring mTargetSelfPropertyName
+  private let @lString mTargetSelfPropertyName
   private let @assignmentSupplementAST mSupplement
   private let @semanticExpressionAST mSourceExpression
 
@@ -245,7 +245,7 @@ final class @selfPropertyAssignmentInstructionAST : @semanticInstructionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticInstruction (
-                        let @lstring inUsefulnessCallerEntityName,
+                        let @lString inUsefulnessCallerEntityName,
                         ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                         let @analysisContext inAnalysisContext,
                         ?!@unifiedTypeMap ioTypeMap,
@@ -277,7 +277,7 @@ final class @selfPropertyAssignmentInstructionAST : @semanticInstructionAST {
         end
       case subcript (subcriptArgs, errorLocation) :
         let writeSubcriptMap = targetType.definition.writeSubscriptMap
-        let lkey = @lstring (subcriptArgs.subcriptSignature, errorLocation)
+        let lkey = @lString (subcriptArgs.subcriptSignature, errorLocation)
         writeSubcriptMap.searchKey (lkey, ?let formalArgs, ?targetType)
         var [@collectionValueElementForGeneration] expressionListForGeneration
         if subcriptArgs.count != formalArgs.count then
@@ -347,8 +347,8 @@ final class @selfPropertyAssignmentInstructionAST : @semanticInstructionAST {
 
 enum @assignmentSupplementIR {
   case none
-  case property (@string name)
-  case subcript ([@collectionValueElementForGeneration] expressions, @string subcriptSignature)
+  case property (@String name)
+  case subcript ([@collectionValueElementForGeneration] expressions, @String subcriptSignature)
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -356,8 +356,8 @@ enum @assignmentSupplementIR {
 class @assignmentInstructionForGeneration : @semanticInstructionForGeneration {
   private let @unifiedTypeMapEntry mReceiverType
   private let @unifiedTypeMapEntry mTargetType
-  private let @string mTargetCppName
-  private let @string mNameForCheckingFormalParameterUsing
+  private let @String mTargetCppName
+  private let @String mNameForCheckingFormalParameterUsing
   private let @assignmentSupplementIR mSupplement
   private let @semanticExpressionForGeneration mSourceExpression
   private let @Location mSourceLocation
@@ -368,7 +368,7 @@ class @assignmentInstructionForGeneration : @semanticInstructionForGeneration {
                                      ?!@u32 ioTemporaryVariableIndex,
                                      ?!@StringSet ioUnusedVariableCppNameSet,
                                      let @Bool _inGenerateSyntaxDirectedTranslationString,
-                                     ?!@string ioGeneratedCode) {
+                                     ?!@String ioGeneratedCode) {
     self.mSourceExpression.generateExpression (
       !?ioGeneratedCode,
       !?ioInclusionSet,
@@ -393,7 +393,7 @@ class @assignmentInstructionForGeneration : @semanticInstructionForGeneration {
         ioGeneratedCode += " = " + sourceVar + " ;\n"
       end
     case subcript (expressions, subcriptSignature) :
-      var [@string] cppVarNameList = []
+      var [@String] cppVarNameList = []
       for exp in expressions do
         exp.expression.generateExpression (
           !?ioGeneratedCode,

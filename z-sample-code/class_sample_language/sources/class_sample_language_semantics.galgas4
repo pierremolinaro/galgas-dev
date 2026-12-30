@@ -4,17 +4,17 @@ abstract class @declarationAST {
 
   abstract proc buildGraph (?!@inheritanceGraph ioGraph)
 
-  abstract proc generateCode (?!@string ioCodeToGenerate)
+  abstract proc generateCode (?!@String ioCodeToGenerate)
 
 }
 
 final class @classWithoutSuperClassAST : @declarationAST {
-  public let @lstring mClassName
+  public let @lString mClassName
 }
 
 final class @classWithSuperClassAST : @declarationAST {
-  public let @lstring mClassName
-  public let @lstring mSuperClassName
+  public let @lString mClassName
+  public let @lString mSuperClassName
 }
 
 
@@ -34,12 +34,12 @@ override proc @classWithSuperClassAST.buildGraph
 }
 
 override proc @classWithoutSuperClassAST.generateCode
-  (?!@string ioCodeToGenerate ) {
+  (?!@String ioCodeToGenerate ) {
   ioCodeToGenerate += "class " + self.mClassName + " { } ;\n"
 }
 
 override proc @classWithSuperClassAST.generateCode
-  (?!@string ioCodeToGenerate ) {
+  (?!@String ioCodeToGenerate ) {
   ioCodeToGenerate += "class " + self.mClassName + " : " + self.mSuperClassName + " { } ;\n"
 }
 

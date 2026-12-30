@@ -28,7 +28,7 @@ syntax extension galgas4Syntax {
   rule <declaration> (?!@galgasDeclarationAST ioDeclarations) {
     $lexique$
   //--- Lexique Component Name
-    $identifier$ (?let @lstring lexiqueComponentName)
+    $identifier$ (?let @lString lexiqueComponentName)
     ${$
   //--- Parse lexique body
     var [@lexicalAttributeAST] lexicalAttributeList = @()
@@ -74,9 +74,9 @@ syntax extension galgas4Syntax {
 
   rule <lexical_indexing_declaration> (?![@indexingAST] ioIndexingListAST) {
     $indexing$
-    $identifier$ (?let @lstring indexName) indexing (indexingNameDefinition)
+    $identifier$ (?let @lString indexName) indexing (indexingNameDefinition)
     $:$
-    $"string"$ (?let @lstring indexComment)
+    $literal-string$ (?let @lString indexComment)
     ioIndexingListAST ++= @(indexName, indexComment)
   }
 
@@ -84,9 +84,9 @@ syntax extension galgas4Syntax {
 
   rule <lexical_message_declaration> (?![@lexicalMessageDeclarationAST] ioLexicalMessageDeclarationList) {
     $#errorMessage$
-    $identifier$ (?let @lstring messageName)
+    $identifier$ (?let @lString messageName)
     $:$
-    $"string"$ (?let @lstring messageValue)
+    $literal-string$ (?let @lString messageValue)
     ioLexicalMessageDeclarationList ++= @(messageName, messageValue)
   }
 
@@ -95,7 +95,7 @@ syntax extension galgas4Syntax {
   rule <lexical_implicit_rule> (?![@abstractLexicalRuleAST] ioLexicalImplicitRuleList) {
     $rule$
     $list$
-    $identifier$ (?let @lstring listName)
+    $identifier$ (?let @lString listName)
     ioLexicalImplicitRuleList ++= @lexicalImplicitRuleAST (listName)
   }
 
@@ -103,7 +103,7 @@ syntax extension galgas4Syntax {
 
   rule <lexical_routine> (?![@lexicalRoutineAST] ioLexicalRoutineListAST) {
     $proc$
-    $identifier$ (?let @lstring routineName)
+    $identifier$ (?let @lString routineName)
     ${$
     var [@lexicalInstructionAST] instructionList = @()
     repeat
@@ -200,7 +200,7 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <lexical_factor> (!@lexicalExpressionAST outExpression) {
-    $"string"$ (?let string)
+    $literal-string$ (?let string)
     outExpression = @lexicalStringMatchAST (string)
   }
 
@@ -209,9 +209,9 @@ syntax extension galgas4Syntax {
   rule <lexical_factor> (!@lexicalExpressionAST outExpression) {
     $~$
     $($
-    var [@lstring] stringArray = []
+    var [@lString] stringArray = []
     repeat
-      $"string"$ (?let string)
+      $literal-string$ (?let string)
       stringArray ++= string
     while
       $,$
@@ -245,7 +245,7 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <lexical_factor> (!@lexicalExpressionAST outExpression) {
-    $identifier$ (?let @lstring characterSet)
+    $identifier$ (?let @lString characterSet)
     outExpression = @lexicalCharacterSetMatchAST (characterSet)
   }
 
@@ -266,7 +266,7 @@ syntax extension galgas4Syntax {
       $identifier$ (?let sentAttribute)
       sentAttributeList ++= @(selector, sentAttribute)
     end
-    let @lstring theStyle // Empty string if no style
+    let @lString theStyle // Empty string if no style
     select
       $style$
       $identifier$ (?theStyle)
@@ -274,7 +274,7 @@ syntax extension galgas4Syntax {
       theStyle = "".here
     end
     $#errorMessage$
-    $"string"$ (?let @lstring errorMessage)
+    $literal-string$ (?let @lString errorMessage)
     ${$
     var entryList = [@lexicalListEntryAST] ()
     repeat
@@ -289,14 +289,14 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <lexical_list_entry> (?![@lexicalListEntryAST] ioLexicalListEntryList) {
-    $"string"$ (?let @lstring entrySpelling)
+    $literal-string$ (?let @lString entrySpelling)
     var nonAtomicSelection = false
     repeat
     while
       $#nonAtomicSelection$
       nonAtomicSelection = true
     end
-    let @lstring terminalSpelling
+    let @lString terminalSpelling
     select
       $->$
       $\$terminal\$$ (? terminalSpelling)
@@ -314,8 +314,8 @@ syntax extension galgas4Syntax {
 
   rule <lexical_property_declaration> (?![@lexicalAttributeAST] ioLexicalAttributeList) {
     $var$
-    $@type$ (?let @lstring typeName)
-    $identifier$ (?let @lstring name)
+    $@type$ (?let @lString typeName)
+    $identifier$ (?let @lString name)
     ioLexicalAttributeList ++= @(typeName, name)
   }
 
@@ -323,7 +323,7 @@ syntax extension galgas4Syntax {
 
   rule <terminal_declaration> (?![@terminalDeclarationAST] ioTerminalDeclarationList) {
     $case$
-    $\$terminal\$$ (?let @lstring name) indexing (terminalDeclaration)
+    $\$terminal\$$ (?let @lString name) indexing (terminalDeclaration)
     var sentAttributeList = [@sentLexicalAttributeAST] ()
     repeat
     while
@@ -336,7 +336,7 @@ syntax extension galgas4Syntax {
       $identifier$ (?let sentAttribute)
       sentAttributeList ++= @(selector, sentAttribute)
     end
-    var @lstring theStyle = "".nowhere // Empty string if no style
+    var @lString theStyle = "".nowhere // Empty string if no style
     var nonAtomicSelection = false
     repeat
     while
@@ -350,7 +350,7 @@ syntax extension galgas4Syntax {
       nonAtomicSelection = true
     end
     $#errorMessage$
-    $"string"$ (?let @lstring errorMessage)
+    $literal-string$ (?let @lString errorMessage)
     ioTerminalDeclarationList ++= @(
       name,
       sentAttributeList,
@@ -385,7 +385,7 @@ proc lexicalUnicodeTestFunctionAnalysis (!@StringSet outUnicodeTestFunctions) {
 //--------------------------------------------------------------------------------------------------
 
 final class @lexiqueComponentAST : @semanticDeclarationAST {
-  private let @lstring mLexiqueComponentName
+  private let @lString mLexiqueComponentName
   private let [@lexicalAttributeAST] mLexicalPropertyListAST
   private let [@terminalDeclarationAST] mTerminalDeclarationListAST
   private let [@lexicalMessageDeclarationAST] mLexicalMessageDeclarationListAST
@@ -396,7 +396,7 @@ final class @lexiqueComponentAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  override func keyRepresentation () -> @string {
+  override func keyRepresentation () -> @String {
     result = "lexique " + self.mLexiqueComponentName
   }
 
@@ -409,7 +409,7 @@ final class @lexiqueComponentAST : @semanticDeclarationAST {
                                          ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
                                          ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
                                          ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @lstring ("lexique " + self.mLexiqueComponentName, self.mLexiqueComponentName.location)
+    let key = @lString ("lexique " + self.mLexiqueComponentName, self.mLexiqueComponentName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
@@ -464,9 +464,9 @@ final class @lexiqueComponentAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@lstring] _ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@lString] _ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  let @string _inProductDirectory,
+                                  let @String _inProductDirectory,
                                   let @semanticContext inSemanticContext,
                                   ?!@unifiedTypeMap _ioTypeMap,
                                   let @predefinedTypes _inPredefinedTypes,
@@ -626,11 +626,11 @@ final class @lexiqueComponentAST : @semanticDeclarationAST {
 //         G E N E R A T I O N    T E M P L A T E S
 //--------------------------------------------------------------------------------------------------
 
-private func headerZone2 (?@string lexique_identifier,
+private func headerZone2 (?@String lexique_identifier,
                           ?[@lexicalListDeclarationAST] delimitor_list_list,
                           ?@lexiqueAnalysisContext lexique_analysis_context,
                           ?[@indexingAST] indexing_list,
-                          ?[@lexicalRoutineAST] lexical_routine_list) -> @string {
+                          ?[@lexicalRoutineAST] lexical_routine_list) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //   LEXIQUE  #(!lexique_identifier)#
@@ -664,7 +664,7 @@ class Lexique_#(!lexique_identifier)# : public Lexique {
               #(!^)#COMMA_LOCATION_ARGS) ;
 
 //--- Instrospection
-  public: static GGS__5B_string_5D_ symbols (LOCATION_ARGS) ;
+  public: static GGS__5B_String_5D_ symbols (LOCATION_ARGS) ;
 
 //--- Declaring a protected virtual destructor enables the compiler to raise
 //    an error if a direct delete is performed; only the static proc
@@ -737,7 +737,7 @@ class Lexique_#(!lexique_identifier)# : public Lexique {
 
 //--------------------------------------------------------------------------------------------------
 
-private func implementationZone2Galgas3 (?@string lexique_identifier,
+private func implementationZone2Galgas3 (?@String lexique_identifier,
                                          ?@Bool use_loop_local_variable,
                                          ?@lexicalAttributeMap lexical_attribute_map,
                                          ?@lexicalMessageMap lexical_message_map,
@@ -747,7 +747,7 @@ private func implementationZone2Galgas3 (?@string lexique_identifier,
                                          ?[@abstractLexicalRuleAST] lexical_rule_list,
                                          ?[@lexicalRoutineAST] lexical_routine_list,
                                          ?@lexiqueAnalysisContext lexique_analysis_context,
-                                         ?@string lexique_component_name) -> @string {
+                                         ?@String lexique_component_name) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //   Lexique #(!lexique_component_name)#
@@ -971,10 +971,10 @@ void Lexique_#(!lexique_identifier)#::enterToken (cTokenFor_#(!lexique_identifie
 //                         I N T R O S P E C T I O N
 //--------------------------------------------------------------------------------------------------
 
- GGS__5B_string_5D_ Lexique_#(!lexique_identifier)#::symbols (LOCATION_ARGS) {
-  GGS__5B_string_5D_ result = GGS__5B_string_5D_::init (THERE) ;
+ GGS__5B_String_5D_ Lexique_#(!lexique_identifier)#::symbols (LOCATION_ARGS) {
+  GGS__5B_String_5D_ result = GGS__5B_String_5D_::init (THERE) ;
 #(for terminal in lexique_analysis_context.mTerminalList
-  do )#  result.plusPlusAssignOperation (GGS_string (#(!terminal.mTerminalName.string.utf8RepresentationEscapingQuestionMark)#) COMMA_HERE) ;\n#(
+  do )#  result.plusPlusAssignOperation (GGS_String (#(!terminal.mTerminalName.string.utf8RepresentationEscapingQuestionMark)#) COMMA_HERE) ;\n#(
   end
 )#  return result ;
 }
@@ -1030,13 +1030,13 @@ end)#\n  } ;
 
 //--------------------------------------------------------------------------------------------------
 
- private func lexiqueSwiftUIImplementationZone2 (?@string lexique_class_name,
+ private func lexiqueSwiftUIImplementationZone2 (?@String lexique_class_name,
                                           ?@lexicalAttributeMap lexical_attribute_map,
                                           ?[@abstractLexicalRuleAST] lexical_rule_list,
                                           ?[@lexicalRoutineAST] lexical_routine_list,
                                           ?@lexiqueAnalysisContext lexique_analysis_context,
                                           ?[@indexingAST] indexing_list,
-                                          ?@u32 lexical_style_count) -> @string {
+                                          ?@u32 lexical_style_count) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //   LEXIQUE #(!lexique_class_name)#

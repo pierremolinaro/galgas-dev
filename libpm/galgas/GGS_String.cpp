@@ -46,36 +46,36 @@
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string::GGS_string (void) :
+GGS_String::GGS_String (void) :
 mIsValid (false),
 mString () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string::GGS_string (const String & inString) :
+GGS_String::GGS_String (const String & inString) :
 mIsValid (true),
 mString (inString) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_string::drop (void) {
+void GGS_String::drop (void) {
   mIsValid = false ;
   mString.removeAll () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_string::makeEmptyString (void) {
-  GGS_string result ;
+GGS_String GGS_String::makeEmptyString (void) {
+  GGS_String result ;
   result.mIsValid = true ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_string::objectCompare (const GGS_string & inOperand) const {
+ComparisonResult GGS_String::objectCompare (const GGS_String & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {
     const int32_t r = mString.compare (inOperand.mString) ;
@@ -92,25 +92,25 @@ ComparisonResult GGS_string::objectCompare (const GGS_string & inOperand) const 
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_string::appendCString (const char * inCString) {
+void GGS_String::appendCString (const char * inCString) {
   mString.appendCString (inCString) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-uint32_t GGS_string::currentColumn (void) const {
+uint32_t GGS_String::currentColumn (void) const {
   return mString.currentColumn () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_string::appendSpacesUntilColumn (const uint32_t inColumn) {
+void GGS_String::appendSpacesUntilColumn (const uint32_t inColumn) {
   mString.appendSpacesUntilColumn (inColumn) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_string::incIndentation (const int32_t inIndendation) {
+void GGS_String::incIndentation (const int32_t inIndendation) {
   mString.incIndentation (inIndendation) ;
 }
 
@@ -124,16 +124,16 @@ void GGS_string::incIndentation (const int32_t inIndendation) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_string::init_21_repeating_21_count (const GGS_string & inString,
+GGS_String GGS_String::init_21_repeating_21_count (const GGS_String & inString,
                                                    const GGS_u_33__32_ & inCount
                                                    COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_string result ;
+  GGS_String result ;
   if (inString.isValid () && inCount.isValid ()) {
     String s ;
     for (uint32_t i=0 ; i<inCount.u32 () ; i++) {
       s.appendString (inString.stringValue ()) ;
     }
-    result = GGS_string (s) ;
+    result = GGS_String (s) ;
   }
   return result ;
 }
@@ -148,59 +148,59 @@ GGS_string GGS_string::init_21_repeating_21_count (const GGS_string & inString,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_string::class_func_newWithStdIn (UNUSED_LOCATION_ARGS) {
-  return GGS_string (String::newWithStdIn ()) ;
+GGS_String GGS_String::class_func_newWithStdIn (UNUSED_LOCATION_ARGS) {
+  return GGS_String (String::newWithStdIn ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_string::class_func_CppChar (const GGS_Char & inCharacter
+GGS_String GGS_String::class_func_CppChar (const GGS_Char & inCharacter
                                                  COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_string result ;
+  GGS_String result ;
   if (inCharacter.isValid ()) {
     String s ;
     s.appendStringAsCLiteralCharConstant (inCharacter.charValue ()) ;
-    result = GGS_string (s) ;
+    result = GGS_String (s) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_string::class_func_CppLineComment (UNUSED_LOCATION_ARGS) {
+GGS_String GGS_String::class_func_CppLineComment (UNUSED_LOCATION_ARGS) {
   String s ; s.appendCppHyphenLineComment () ;
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_string::class_func_CppTitleComment (const GGS_string & inTitle
+GGS_String GGS_String::class_func_CppTitleComment (const GGS_String & inTitle
                                                          COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_string result ;
+  GGS_String result ;
   if (inTitle.isValid ()) {
     String s ;
     s.appendCppTitleComment (inTitle.mString) ;
-    result = GGS_string (s) ;
+    result = GGS_String (s) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_string::class_func_CppSpaceComment (UNUSED_LOCATION_ARGS) {
+GGS_String GGS_String::class_func_CppSpaceComment (UNUSED_LOCATION_ARGS) {
   String s ; s.appendCppSpaceLineComment () ;
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_string::class_func_CppString (const GGS_string & inString
+GGS_String GGS_String::class_func_CppString (const GGS_String & inString
                                              COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_string result ;
+  GGS_String result ;
   if (inString.isValid ()) {
     String s ;
     s.appendStringAsCLiteralStringConstant (inString.mString) ;
-    result = GGS_string (s) ;
+    result = GGS_String (s) ;
   }
   return result ;
 }
@@ -208,53 +208,53 @@ GGS_string GGS_string::class_func_CppString (const GGS_string & inString
 //--------------------------------------------------------------------------------------------------
 
 #if COMPILE_FOR_WINDOWS == 0
-  GGS_string GGS_string::class_func_homeDirectory (UNUSED_LOCATION_ARGS) {
-    return GGS_string (getpwuid (getuid ())->pw_dir) ;
+  GGS_String GGS_String::class_func_homeDirectory (UNUSED_LOCATION_ARGS) {
+    return GGS_String (getpwuid (getuid ())->pw_dir) ;
   }
 #endif
 
 #if COMPILE_FOR_WINDOWS == 1
-  GGS_string GGS_string::class_func_homeDirectory (UNUSED_LOCATION_ARGS) {
+  GGS_String GGS_String::class_func_homeDirectory (UNUSED_LOCATION_ARGS) {
     char path [MAX_PATH] ;
     SHGetFolderPath (nullptr, CSIDL_PROFILE, nullptr, 0, path) ;
-    return GGS_string (path).getter_unixPathWithNativePath (HERE) ;
+    return GGS_String (path).getter_unixPathWithNativePath (HERE) ;
   }
 #endif
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_string::class_func_stringWithSequenceOfCharacters (const GGS_Char & inCharacter,
+GGS_String GGS_String::class_func_stringWithSequenceOfCharacters (const GGS_Char & inCharacter,
                                                                         const GGS_u_33__32_ & inCount
                                                                         COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_string result ;
+  GGS_String result ;
   if ((inCount.isValid ()) && (inCharacter.isValid ())) {
     const utf32 character = inCharacter.charValue () ;
     String s ;
     for (uint32_t i=0 ; i<inCount.u32 () ; i++) {
       s.appendChar (character) ;
     }
-    result = GGS_string (s) ;
+    result = GGS_String (s) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_string::class_func_stringWithSourceFilePath (Compiler * inCompiler
+GGS_String GGS_String::class_func_stringWithSourceFilePath (Compiler * inCompiler
                                                                   COMMA_UNUSED_LOCATION_ARGS) {
-  return GGS_string (inCompiler->sourceFilePath ()) ;
+  return GGS_String (inCompiler->sourceFilePath ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_string::class_func_stringWithContentsOfFile (const GGS_string & inFilePath,
+GGS_String GGS_String::class_func_stringWithContentsOfFile (const GGS_String & inFilePath,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) {
-  GGS_string result ;
+  GGS_String result ;
   if (inFilePath.isValid ()) {
     inCompiler->logFileRead (inFilePath.mString) ;
     if (FileManager::fileExistsAtPath (inFilePath.mString)) {
-      result = GGS_string (FileManager::stringWithContentOfFile (inFilePath.mString)) ;
+      result = GGS_String (FileManager::stringWithContentOfFile (inFilePath.mString)) ;
     }else{
       String message = "cannot read '" ;
       message.appendString (inFilePath.mString) ;
@@ -267,16 +267,16 @@ GGS_string GGS_string::class_func_stringWithContentsOfFile (const GGS_string & i
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_string::class_func_stringWithCurrentDirectory (UNUSED_LOCATION_ARGS) {
-  return GGS_string (FileManager::currentDirectory ()) ;
+GGS_String GGS_String::class_func_stringWithCurrentDirectory (UNUSED_LOCATION_ARGS) {
+  return GGS_String (FileManager::currentDirectory ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_string::class_func_stringWithEnvironmentVariable (const GGS_string & inEnvironmentVariableName,
+GGS_String GGS_String::class_func_stringWithEnvironmentVariable (const GGS_String & inEnvironmentVariableName,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) {
-  GGS_string result ;
+  GGS_String result ;
   if (inEnvironmentVariableName.isValid ()) {
     const char * value = ::getenv (inEnvironmentVariableName.mString.cString ()) ;
     if (value == nullptr) {
@@ -285,7 +285,7 @@ GGS_string GGS_string::class_func_stringWithEnvironmentVariable (const GGS_strin
       message.appendCString ("' environment variable does not exist") ;
       inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;
     }else{
-      result = GGS_string (value) ;
+      result = GGS_String (value) ;
     }
   }
   return result ;
@@ -293,26 +293,26 @@ GGS_string GGS_string::class_func_stringWithEnvironmentVariable (const GGS_strin
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_string::class_func_stringWithEnvironmentVariableOrEmpty (const GGS_string & inEnvironmentVariableName
+GGS_String GGS_String::class_func_stringWithEnvironmentVariableOrEmpty (const GGS_String & inEnvironmentVariableName
                                                                               COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_string result ;
+  GGS_String result ;
   if (inEnvironmentVariableName.isValid ()) {
     const char * value = ::getenv (inEnvironmentVariableName.mString.cString ()) ;
-    result = GGS_string (value) ;
+    result = GGS_String (value) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_string::class_func_componentsJoinedByString (const GGS__5B_string_5D_ & inComponents,
-                                                            const GGS_string & inSeparator
+GGS_String GGS_String::class_func_componentsJoinedByString (const GGS__5B_String_5D_ & inComponents,
+                                                            const GGS_String & inSeparator
                                                             COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_string result ;
+  GGS_String result ;
   if ((inComponents.isValid ()) && (inSeparator.isValid ())) {
     bool first = true ;
     String s ;
-    UpEnumerator__5B_string_5D_ current (inComponents) ;
+    UpEnumerator__5B_String_5D_ current (inComponents) ;
     while (current.hasCurrentObject ()) {
       if (first) {
         first = false ;
@@ -322,14 +322,14 @@ GGS_string GGS_string::class_func_componentsJoinedByString (const GGS__5B_string
       s.appendString (current.current (HERE).mString) ;
       current.gotoNextObject () ;
     }
-    result = GGS_string (s) ;
+    result = GGS_String (s) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_string::class_func_stringWithCurrentDateTime (UNUSED_LOCATION_ARGS) {
+GGS_String GGS_String::class_func_stringWithCurrentDateTime (UNUSED_LOCATION_ARGS) {
   time_t currentTime = ::time (nullptr) ;
   struct tm currentTimeTM ;
   #if COMPILE_FOR_WINDOWS == 0
@@ -342,27 +342,27 @@ GGS_string GGS_string::class_func_stringWithCurrentDateTime (UNUSED_LOCATION_ARG
   if (ok) {
     ::strftime (timeString, sizeof (timeString), "Www Mmm dd hh:mm:ss yyyy", & currentTimeTM) ;
   }
-  return GGS_string (ok ? timeString : "") ;
+  return GGS_String (ok ? timeString : "") ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_string::class_func_separatorString (Compiler * inCompiler
+GGS_String GGS_String::class_func_separatorString (Compiler * inCompiler
                                                          COMMA_UNUSED_LOCATION_ARGS) {
   return inCompiler->separatorString () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_string::class_func_stringWithSymbolicLinkContents (const GGS_string & inSymbolicLink,
+GGS_String GGS_String::class_func_stringWithSymbolicLinkContents (const GGS_String & inSymbolicLink,
                                                                         Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) {
-  GGS_string result ;
+  GGS_String result ;
   if (inSymbolicLink.isValid ()) {
     bool ok = false ;
     const String r = FileManager::stringWithSymbolicLinkContents (inSymbolicLink.mString, ok) ;
     if (ok) {
-      result = GGS_string (r) ;
+      result = GGS_String (r) ;
     }else{
       String s = "'@string stringWithSymbolicLinkContents' error; receiver's value '" ;
       s.appendString (inSymbolicLink.mString) ;
@@ -383,19 +383,19 @@ GGS_string GGS_string::class_func_stringWithSymbolicLinkContents (const GGS_stri
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_string::add_operation (const GGS_string & inOperand,
+GGS_String GGS_String::add_operation (const GGS_String & inOperand,
                                             Compiler * /* inCompiler */
                                             COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
+  GGS_String result ;
   if (isValid () && inOperand.isValid ()) {
-    result = GGS_string (mString + inOperand.mString) ;
+    result = GGS_String (mString + inOperand.mString) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_string::plusAssignOperation (GGS_string inOperand,
+void GGS_String::plusAssignOperation (GGS_String inOperand,
                                       Compiler * /* inCompiler */
                                       COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid () && inOperand.isValid ()) {
@@ -415,7 +415,7 @@ void GGS_string::plusAssignOperation (GGS_string inOperand,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_string::method_makeDirectory (Compiler * inCompiler
+void GGS_String::method_makeDirectory (Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) const {
   const bool ok = FileManager::makeDirectoryIfDoesNotExist (mString) ;
   if (! ok) {
@@ -428,7 +428,7 @@ void GGS_string::method_makeDirectory (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_string::method_makeDirectoryAndWriteToFile (GGS_string inFilePath,
+void GGS_String::method_makeDirectoryAndWriteToFile (GGS_String inFilePath,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) const {
   if (isValid () && inFilePath.isValid ()) {
@@ -448,7 +448,7 @@ void GGS_string::method_makeDirectoryAndWriteToFile (GGS_string inFilePath,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_string::method_makeDirectoryAndWriteToExecutableFile (GGS_string inFilePath,
+void GGS_String::method_makeDirectoryAndWriteToExecutableFile (GGS_String inFilePath,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) const {
   if (isValid () && inFilePath.isValid ()) {
@@ -468,7 +468,7 @@ void GGS_string::method_makeDirectoryAndWriteToExecutableFile (GGS_string inFile
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_string::method_writeToFile (GGS_string inFilePath,
+void GGS_String::method_writeToFile (GGS_String inFilePath,
                                         Compiler * inCompiler
                                         COMMA_LOCATION_ARGS) const {
   if (isValid () && inFilePath.isValid ()) {
@@ -494,7 +494,7 @@ void GGS_string::method_writeToFile (GGS_string inFilePath,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_string::method_writeToFileWhenDifferentContents (GGS_string inFilePath,
+void GGS_String::method_writeToFileWhenDifferentContents (GGS_String inFilePath,
                                                              GGS_Bool & outFileWritten,
                                                              Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) const {
@@ -540,7 +540,7 @@ void GGS_string::method_writeToFileWhenDifferentContents (GGS_string inFilePath,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_string::method_writeToExecutableFile (GGS_string inFilePath,
+void GGS_String::method_writeToExecutableFile (GGS_String inFilePath,
                                                   Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) const {
   if (isValid () && inFilePath.isValid ()) {
@@ -566,7 +566,7 @@ void GGS_string::method_writeToExecutableFile (GGS_string inFilePath,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_string::method_writeToExecutableFileWhenDifferentContents (GGS_string inFilePath,
+void GGS_String::method_writeToExecutableFileWhenDifferentContents (GGS_String inFilePath,
                                                                        GGS_Bool & outFileWritten,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) const {
@@ -612,7 +612,7 @@ void GGS_string::method_writeToExecutableFileWhenDifferentContents (GGS_string i
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_string::method_makeSymbolicLinkWithPath (GGS_string inPath,
+void GGS_String::method_makeSymbolicLinkWithPath (GGS_String inPath,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) const {
   if (isValid () && inPath.isValid ()) {
@@ -638,7 +638,7 @@ void GGS_string::method_makeSymbolicLinkWithPath (GGS_string inPath,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_string::setter_appendSpacesUntilColumn (GGS_u_33__32_ inColumnIndex,
+void GGS_String::setter_appendSpacesUntilColumn (GGS_u_33__32_ inColumnIndex,
                                                     Compiler * /* inCompiler */
                                                     COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid () && inColumnIndex.isValid ()) {
@@ -648,7 +648,7 @@ void GGS_string::setter_appendSpacesUntilColumn (GGS_u_33__32_ inColumnIndex,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_string::setter_setCapacity (GGS_u_33__32_ inNewCapacity,
+void GGS_String::setter_setCapacity (GGS_u_33__32_ inNewCapacity,
                                         Compiler * inCompiler
                                         COMMA_LOCATION_ARGS) {
   if (isValid () && inNewCapacity.isValid ()) {
@@ -665,7 +665,7 @@ void GGS_string::setter_setCapacity (GGS_u_33__32_ inNewCapacity,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_string::setter_incIndentation (GGS_u_33__32_ inIndentation,
+void GGS_String::setter_incIndentation (GGS_u_33__32_ inIndentation,
                                            Compiler * /* inCompiler */
                                            COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid () && inIndentation.isValid ()) {
@@ -675,7 +675,7 @@ void GGS_string::setter_incIndentation (GGS_u_33__32_ inIndentation,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_string::setter_decIndentation (GGS_u_33__32_ inIndentation,
+void GGS_String::setter_decIndentation (GGS_u_33__32_ inIndentation,
                                            Compiler * /* inCompiler */
                                            COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid () && inIndentation.isValid ()) {
@@ -685,7 +685,7 @@ void GGS_string::setter_decIndentation (GGS_u_33__32_ inIndentation,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_string::setter_setCharacterAtIndex (GGS_Char inCharacter,
+void GGS_String::setter_setCharacterAtIndex (GGS_Char inCharacter,
                                                 GGS_u_33__32_ inIndex,
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) {
@@ -707,7 +707,7 @@ void GGS_string::setter_setCharacterAtIndex (GGS_Char inCharacter,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_string::setter_insertCharacterAtIndex (GGS_Char inCharacter,
+void GGS_String::setter_insertCharacterAtIndex (GGS_Char inCharacter,
                                                    GGS_u_33__32_ inIndex,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) {
@@ -729,7 +729,7 @@ void GGS_string::setter_insertCharacterAtIndex (GGS_Char inCharacter,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_string::setter_removeCharacterAtIndex (GGS_Char & outChar,
+void GGS_String::setter_removeCharacterAtIndex (GGS_Char & outChar,
                                                    GGS_u_33__32_ inIndex,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) {
@@ -762,7 +762,7 @@ void GGS_string::setter_removeCharacterAtIndex (GGS_Char & outChar,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_string::class_method_deleteFile (GGS_string inFilePath,
+void GGS_String::class_method_deleteFile (GGS_String inFilePath,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) {
   if (inFilePath.isValid ()) {
@@ -787,7 +787,7 @@ void GGS_string::class_method_deleteFile (GGS_string inFilePath,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_string::class_method_deleteFileIfExists (GGS_string inFilePath,
+void GGS_String::class_method_deleteFileIfExists (GGS_String inFilePath,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) {
   if ((inFilePath.isValid ()) && FileManager::fileExistsAtPath (inFilePath.mString)) {
@@ -797,7 +797,7 @@ void GGS_string::class_method_deleteFileIfExists (GGS_string inFilePath,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_string::class_method_removeEmptyDirectory (GGS_string inDirectoryPath,
+void GGS_String::class_method_removeEmptyDirectory (GGS_String inDirectoryPath,
                                                        Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) {
   if (inDirectoryPath.isValid ()) {
@@ -847,7 +847,7 @@ static String recursiveRemoveDirectory (const String & inUnixDirectoryPath) {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_string::class_method_removeDirectoryRecursively (GGS_string inDirectoryPath,
+void GGS_String::class_method_removeDirectoryRecursively (GGS_String inDirectoryPath,
                                                              Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) {
   if (inDirectoryPath.isValid ()) {
@@ -953,9 +953,9 @@ static void generateFile (const String & inStartPath,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_string::class_method_generateFile (GGS_string inStartPath,
-                                               GGS_string inFileName,
-                                               GGS_string inContents,
+void GGS_String::class_method_generateFile (GGS_String inStartPath,
+                                               GGS_String inFileName,
+                                               GGS_String inContents,
                                                Compiler * inCompiler
                                                COMMA_UNUSED_LOCATION_ARGS) {
   if (inStartPath.isValid () && inFileName.isValid () && inContents.isValid ()) {
@@ -965,14 +965,14 @@ void GGS_string::class_method_generateFile (GGS_string inStartPath,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_string::class_method_generateFileWithPattern (GGS_string inStartPath,
-                                                          GGS_string inFileName,
-                                                          GGS_string inLineCommentPrefix,
-                                                          GGS_string inHeader,
-                                                          GGS_string inDefaultUserZone1,
-                                                          GGS_string inGeneratedZone2,
-                                                          GGS_string inDefaultUserZone2,
-                                                          GGS_string inGeneratedZone3,
+void GGS_String::class_method_generateFileWithPattern (GGS_String inStartPath,
+                                                          GGS_String inFileName,
+                                                          GGS_String inLineCommentPrefix,
+                                                          GGS_String inHeader,
+                                                          GGS_String inDefaultUserZone1,
+                                                          GGS_String inGeneratedZone2,
+                                                          GGS_String inDefaultUserZone2,
+                                                          GGS_String inGeneratedZone3,
                                                           GGS_Bool inMakeExecutable,
                                                           Compiler * inCompiler
                                                           COMMA_UNUSED_LOCATION_ARGS) {

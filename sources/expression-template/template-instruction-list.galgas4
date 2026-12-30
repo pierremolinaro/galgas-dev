@@ -54,7 +54,7 @@ abstract class @templateStringAbstractInstructionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  abstract proc templateInstructionAnalysis (@lstring inUsefulnessCallerEntityName,
+  abstract proc templateInstructionAnalysis (@lString inUsefulnessCallerEntityName,
                                              ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                              @analysisContext inAnalysisContext,
                                              ?!@unifiedTypeMap ioTypeMap,
@@ -71,9 +71,9 @@ abstract class @templateStringInstructionForGeneration {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  abstract proc templateCodeGeneration (@string inTargetVarCppName,
-                                        @string inColumnVarCppName,
-                                        ?!@string ioGeneratedCode,
+  abstract proc templateCodeGeneration (@String inTargetVarCppName,
+                                        @String inColumnVarCppName,
+                                        ?!@String ioGeneratedCode,
                                         ?!@StringSet ioInclusionSet,
                                         ?!@u32 _ioTemporaryVariableIndex,
                                         ?!@StringSet _ioUnusedVariableCppNameSet,
@@ -89,9 +89,9 @@ extension [@templateStringInstructionForGeneration] {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  proc generateTemplateCode (@string inTargetVarCppName,
-                             @string inColumnVarCppName,
-                             ?!@string ioGeneratedCode,
+  proc generateTemplateCode (@String inTargetVarCppName,
+                             @String inColumnVarCppName,
+                             ?!@String ioGeneratedCode,
                              ?!@StringSet ioInclusionSet,
                              ?!@u32 ioTemporaryVariableIndex,
                              ?!@StringSet ioUnusedVariableCppNameSet,
@@ -115,7 +115,7 @@ extension [@templateStringInstructionForGeneration] {
 
 //--------------------------------------------------------------------------------------------------
 
-proc analyzeTemplateInstructionListWithoutBranch (let @lstring inUsefulnessCallerEntityName,
+proc analyzeTemplateInstructionListWithoutBranch (let @lString inUsefulnessCallerEntityName,
                                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                                   let @analysisContext inAnalysisContext,
                                                   ?!@unifiedTypeMap ioTypeMap,

@@ -25,7 +25,7 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <lexical_send_instruction> (!@lexicalInstructionAST outInstruction) {
-    $\$terminal\$$ (?let @lstring sentTerminal)
+    $\$terminal\$$ (?let @lString sentTerminal)
     outInstruction = @lexicalSimpleSendInstructionAST (sentTerminal)
   }
 
@@ -38,7 +38,7 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class @lexicalSimpleSendInstructionAST : @lexicalInstructionAST {
-  private let @lstring mSentTerminal
+  private let @lString mSentTerminal
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -49,8 +49,8 @@ final class @lexicalSimpleSendInstructionAST : @lexicalInstructionAST {
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  override func generateSwiftInstructionCode (?let @string inScannerClassName,
-                                              ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
+  override func generateSwiftInstructionCode (?let @String inScannerClassName,
+                                              ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
     result = "tokenCode = " + inScannerClassName + "_1_" + self.mSentTerminal.string.identifierRepresentation + "\n"
   }
   
@@ -62,8 +62,8 @@ final class @lexicalSimpleSendInstructionAST : @lexicalInstructionAST {
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  override func generateLexicalInstructionCode (?let @string _inScannerClassName,
-                                                ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
+  override func generateLexicalInstructionCode (?let @String _inScannerClassName,
+                                                ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
     result  = "token.mTokenCode = kToken_" + self.mSentTerminal.string.identifierRepresentation + " ;\n"
     result += "enterToken (token) ;\n"
   }

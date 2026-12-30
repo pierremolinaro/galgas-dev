@@ -7,7 +7,7 @@ indexing routineCall : "Routine call"
 //   Identifiers and keywords
 //--------------------------------------------------------------------------------------------------
 
-  var @string tokenString
+  var @String tokenString
 
   case $identifier$ ! tokenString #errorMessage "an identifier"
 
