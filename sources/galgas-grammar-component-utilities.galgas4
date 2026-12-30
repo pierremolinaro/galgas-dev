@@ -110,9 +110,9 @@ proc buildRuleList (let @nonTerminalSymbolMapForGrammarAnalysis inNonTerminalMap
 
 //--------------------------------------------------------------------------------------------------
 
-proc checkLabelMap (let @location inNonTerminalLocation,
+proc checkLabelMap (let @Location inNonTerminalLocation,
                     let [@nonTerminalLabelAST] inLabels,
-                    let @location inOriginalNonTerminalLocation,
+                    let @Location inOriginalNonTerminalLocation,
                     let @nonterminalSymbolLabelMapForGrammarAnalysis inNonterminalSymbolLabelMapForGrammarAnalysis) {
   var @StringSet labelStringSet = @()
   for aLabel in inLabels do

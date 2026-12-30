@@ -28,7 +28,7 @@ proc testsuite_map() {
   print ("levelCount ") ; println (m.levels.description)
   print ("hasKeyAtLevel ") ; println (m.containsAtLevel ("g", 0).description)
   print ("hasKeyAtLevel ") ; println (m.containsAtLevel ("h", 0).description)
-  let @location loc = m.locationForKey ("g")
+  let @Location loc = m.locationForKey ("g")
   println (loc.description)
 //---
   var @aMap otherMap = ()

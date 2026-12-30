@@ -22,7 +22,7 @@ final class @getterCallExpressionAST : @semanticExpressionAST {
   private let @semanticExpressionAST mReceiver
   private let @lstring mGetterName
   private let [@actualOutputArgumentAST] mActualArgumentList
-  private let @location mExpressionLocation
+  private let @Location mExpressionLocation
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

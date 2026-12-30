@@ -154,7 +154,7 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <lexical_output_effective_argument> (!@lexicalRoutineOrFunctionFormalInputArgumentAST outEffectiveArgument) {
-    let currentLocation = @location.here
+    let currentLocation = @Location.here
     $*$
     outEffectiveArgument = @lexicalCurrentCharacterInputArgumentAST (currentLocation)
   }
@@ -961,7 +961,7 @@ void Lexique_#(!lexique_identifier)#::enterToken (cTokenFor_#(!lexique_identifie
     )#GGS_l#(!mLexicalType.lexicalTypeBaseName.identifierRepresentation)# Lexique_#(!lexique_identifier)#::synthetizedAttribute_#(!lkey.string.identifierRepresentation)# (void) const {\n#(
     )#  cTokenFor_#(!lexique_identifier)# * ptr = (cTokenFor_#(!lexique_identifier)# *) currentTokenPtr (HERE) ;\n#(
     )#  macroValidSharedObject (ptr, cTokenFor_#(!lexique_identifier)#) ;\n#(
-    )#  GGS_location currentLocation (ptr->mStartLocation, ptr->mEndLocation, sourceText ()) ;\n#(
+    )#  GGS_Location currentLocation (ptr->mStartLocation, ptr->mEndLocation, sourceText ()) ;\n#(
     )#  GGS_#(!mLexicalType.lexicalTypeBaseName.identifierRepresentation)# value (ptr->mLexicalAttribute_#(!lkey.string.identifierRepresentation)#) ;\n#(
     )#  GGS_l#(!mLexicalType.lexicalTypeBaseName.identifierRepresentation)# result (value, currentLocation) ;\n#(
     )#  return result ;\n#(

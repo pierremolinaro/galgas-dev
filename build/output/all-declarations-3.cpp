@@ -589,7 +589,7 @@ GGS_guiLabelAST & GGS_guiLabelAST::operator = (const GGS_guiLabelAST & inSource)
 
 GGS_guiLabelAST GGS_guiLabelAST::init_21__21__21_ (const GGS_u_33__32_ & in_mLeadingCharacterStrippedCount,
                                                    const GGS__5B_terminalLabelAST_5D_ & in_mTerminalList,
-                                                   const GGS_location & in_mLocation,
+                                                   const GGS_Location & in_mLocation,
                                                    Compiler * inCompiler
                                                    COMMA_UNUSED_LOCATION_ARGS) {
   GGS_guiLabelAST result ;
@@ -609,7 +609,7 @@ void GGS_guiLabelAST::setInitializedProperties (Compiler * /* inCompiler */) {
 
 GGS_guiLabelAST::GGS_guiLabelAST (const GGS_u_33__32_ & inOperand0,
                                   const GGS__5B_terminalLabelAST_5D_ & inOperand1,
-                                  const GGS_location & inOperand2) :
+                                  const GGS_Location & inOperand2) :
 mProperty_mLeadingCharacterStrippedCount (inOperand0),
 mProperty_mTerminalList (inOperand1),
 mProperty_mLocation (inOperand2) {
@@ -2030,10 +2030,10 @@ GGS_u_33__32_ GGS_extensionMap::getter_count (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_extensionMap::getter_locationForKey (const GGS_string & inKey,
+GGS_Location GGS_extensionMap::getter_locationForKey (const GGS_string & inKey,
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) const {
-  GGS_location result ;
+  GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
     const SharedGenericPtrWithValueSemantics <GGS_extensionMap_2D_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
@@ -2096,12 +2096,12 @@ void GGS_extensionMap::performInsert (const GGS_extensionMap_2D_element & inElem
     ) ;
     const GGS_lstring lkey = inElement.mProperty_lkey ;
     if (existingNode.isNotNil ()) {
-      const GGS_location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
+      const GGS_Location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
       inCompiler->semanticErrorWith_K_L_message (lkey, inInsertErrorMessage, lstring_existingKey_location COMMA_THERE) ;
     }else if ((inShadowErrorMessage != nullptr) && (mSharedRoot->overriddenRoot ().isNotNil ())) {
       const auto existingInfo = mSharedRoot->overriddenRoot ()->infoForKey (lkey.mProperty_string.stringValue()) ;
       if (existingInfo.isNotNil ()) {
-        const GGS_location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
+        const GGS_Location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
         inCompiler->semanticErrorWith_K_L_message (lkey, inShadowErrorMessage, lstring_existingKey_location COMMA_THERE) ;
       }
     }
@@ -4448,10 +4448,10 @@ GGS_u_33__32_ GGS_optionComponentMapForGeneration::getter_count (UNUSED_LOCATION
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_optionComponentMapForGeneration::getter_locationForKey (const GGS_string & inKey,
+GGS_Location GGS_optionComponentMapForGeneration::getter_locationForKey (const GGS_string & inKey,
                                                                          Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) const {
-  GGS_location result ;
+  GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
     const SharedGenericPtrWithValueSemantics <GGS_optionComponentMapForGeneration_2D_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
@@ -4514,12 +4514,12 @@ void GGS_optionComponentMapForGeneration::performInsert (const GGS_optionCompone
     ) ;
     const GGS_lstring lkey = inElement.mProperty_lkey ;
     if (existingNode.isNotNil ()) {
-      const GGS_location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
+      const GGS_Location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
       inCompiler->semanticErrorWith_K_L_message (lkey, inInsertErrorMessage, lstring_existingKey_location COMMA_THERE) ;
     }else if ((inShadowErrorMessage != nullptr) && (mSharedRoot->overriddenRoot ().isNotNil ())) {
       const auto existingInfo = mSharedRoot->overriddenRoot ()->infoForKey (lkey.mProperty_string.stringValue()) ;
       if (existingInfo.isNotNil ()) {
-        const GGS_location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
+        const GGS_Location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
         inCompiler->semanticErrorWith_K_L_message (lkey, inShadowErrorMessage, lstring_existingKey_location COMMA_THERE) ;
       }
     }
@@ -5122,7 +5122,7 @@ GGS_syntaxInstructionAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_nonterminalCallInstruction GGS_nonterminalCallInstruction::
-init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                       const GGS_lstring & in_mNonterminalName,
                       const GGS__5B_actualParameterAST_5D_ & in_mActualParameterList,
                       const GGS_abstractGrammarInstructionSyntaxDirectedTranslationResult & in_mGrammarInstructionSyntaxDirectedTranslationResult,
@@ -5139,7 +5139,7 @@ init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_nonterminalCallInstruction::
-nonterminalCallInstruction_init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+nonterminalCallInstruction_init_21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                                                  const GGS_lstring & in_mNonterminalName,
                                                  const GGS__5B_actualParameterAST_5D_ & in_mActualParameterList,
                                                  const GGS_abstractGrammarInstructionSyntaxDirectedTranslationResult & in_mGrammarInstructionSyntaxDirectedTranslationResult,
@@ -5205,7 +5205,7 @@ mProperty_mGrammarInstructionSyntaxDirectedTranslationResult () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_nonterminalCallInstruction::cPtr_nonterminalCallInstruction (const GGS_location & in_mInstructionLocation,
+cPtr_nonterminalCallInstruction::cPtr_nonterminalCallInstruction (const GGS_Location & in_mInstructionLocation,
                                                                   const GGS_lstring & in_mNonterminalName,
                                                                   const GGS__5B_actualParameterAST_5D_ & in_mActualParameterList,
                                                                   const GGS_abstractGrammarInstructionSyntaxDirectedTranslationResult & in_mGrammarInstructionSyntaxDirectedTranslationResult,
@@ -5258,7 +5258,7 @@ GGS_syntaxInstructionForGeneration () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_nonterminalInstructionForGeneration GGS_nonterminalInstructionForGeneration::
-init_21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                           const GGS_string & in_mNonterminalName,
                           const GGS_string & in_mLabelName,
                           const GGS__5B_actualParameterForGeneration_5D_ & in_mActualParameterList,
@@ -5276,7 +5276,7 @@ init_21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_nonterminalInstructionForGeneration::
-nonterminalInstructionForGeneration_init_21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+nonterminalInstructionForGeneration_init_21__21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                                                               const GGS_string & in_mNonterminalName,
                                                               const GGS_string & in_mLabelName,
                                                               const GGS__5B_actualParameterForGeneration_5D_ & in_mActualParameterList,
@@ -5357,7 +5357,7 @@ mProperty_mGrammarInstructionSyntaxDirectedTranslationResult () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_nonterminalInstructionForGeneration::cPtr_nonterminalInstructionForGeneration (const GGS_location & in_mInstructionLocation,
+cPtr_nonterminalInstructionForGeneration::cPtr_nonterminalInstructionForGeneration (const GGS_Location & in_mInstructionLocation,
                                                                                     const GGS_string & in_mNonterminalName,
                                                                                     const GGS_string & in_mLabelName,
                                                                                     const GGS__5B_actualParameterForGeneration_5D_ & in_mActualParameterList,
@@ -6381,7 +6381,7 @@ GGS_syntaxInstructionAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_terminalCheckInstructionAST GGS_terminalCheckInstructionAST::
-init_21__21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21__21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                               const GGS_lstring & in_mTerminalName,
                               const GGS__5B_actualInputParameterAST_5D_ & in_mActualInputParameterList,
                               const GGS__5B_LStringLString_5D_ & in_mIndexingKeyList,
@@ -6400,7 +6400,7 @@ init_21__21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_terminalCheckInstructionAST::
-terminalCheckInstructionAST_init_21__21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+terminalCheckInstructionAST_init_21__21__21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                                                           const GGS_lstring & in_mTerminalName,
                                                           const GGS__5B_actualInputParameterAST_5D_ & in_mActualInputParameterList,
                                                           const GGS__5B_LStringLString_5D_ & in_mIndexingKeyList,
@@ -6496,7 +6496,7 @@ mProperty_mGrammarInstructionSyntaxDirectedTranslationToken () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_terminalCheckInstructionAST::cPtr_terminalCheckInstructionAST (const GGS_location & in_mInstructionLocation,
+cPtr_terminalCheckInstructionAST::cPtr_terminalCheckInstructionAST (const GGS_Location & in_mInstructionLocation,
                                                                     const GGS_lstring & in_mTerminalName,
                                                                     const GGS__5B_actualInputParameterAST_5D_ & in_mActualInputParameterList,
                                                                     const GGS__5B_LStringLString_5D_ & in_mIndexingKeyList,
@@ -6555,7 +6555,7 @@ GGS_abstractSyntaxInstructionForGrammarAnalysis () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_terminalInstructionForGrammarAnalysis GGS_terminalInstructionForGrammarAnalysis::
-init_21__21__21_ (const GGS_location & in_mStartLocation,
+init_21__21__21_ (const GGS_Location & in_mStartLocation,
                   const GGS_lstring & in_mTerminalSymbolName,
                   const GGS_u_33__32_ & in_mTerminalSymbolIndex,
                   Compiler * inCompiler
@@ -6571,7 +6571,7 @@ init_21__21__21_ (const GGS_location & in_mStartLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_terminalInstructionForGrammarAnalysis::
-terminalInstructionForGrammarAnalysis_init_21__21__21_ (const GGS_location & in_mStartLocation,
+terminalInstructionForGrammarAnalysis_init_21__21__21_ (const GGS_Location & in_mStartLocation,
                                                         const GGS_lstring & in_mTerminalSymbolName,
                                                         const GGS_u_33__32_ & in_mTerminalSymbolIndex,
                                                         Compiler * /* inCompiler */) {
@@ -6622,7 +6622,7 @@ mProperty_mTerminalSymbolIndex () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_terminalInstructionForGrammarAnalysis::cPtr_terminalInstructionForGrammarAnalysis (const GGS_location & in_mStartLocation,
+cPtr_terminalInstructionForGrammarAnalysis::cPtr_terminalInstructionForGrammarAnalysis (const GGS_Location & in_mStartLocation,
                                                                                         const GGS_lstring & in_mTerminalSymbolName,
                                                                                         const GGS_u_33__32_ & in_mTerminalSymbolIndex,
                                                                                         Compiler * inCompiler
@@ -6672,7 +6672,7 @@ GGS_syntaxInstructionForGeneration () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_terminalCheckInstructionForGeneration GGS_terminalCheckInstructionForGeneration::
-init_21__21__21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21__21__21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                                   const GGS_lstring & in_mTerminalName,
                                   const GGS_string & in_mLexiqueIdentifier,
                                   const GGS__5B_terminalCheckAssignement_5D_ & in_mTerminalCheckAssignementList,
@@ -6692,7 +6692,7 @@ init_21__21__21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_terminalCheckInstructionForGeneration::
-terminalCheckInstructionForGeneration_init_21__21__21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+terminalCheckInstructionForGeneration_init_21__21__21__21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                                                                         const GGS_lstring & in_mTerminalName,
                                                                         const GGS_string & in_mLexiqueIdentifier,
                                                                         const GGS__5B_terminalCheckAssignement_5D_ & in_mTerminalCheckAssignementList,
@@ -6803,7 +6803,7 @@ mProperty_mGrammarInstructionSyntaxDirectedTranslationToken () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_terminalCheckInstructionForGeneration::cPtr_terminalCheckInstructionForGeneration (const GGS_location & in_mInstructionLocation,
+cPtr_terminalCheckInstructionForGeneration::cPtr_terminalCheckInstructionForGeneration (const GGS_Location & in_mInstructionLocation,
                                                                                         const GGS_lstring & in_mTerminalName,
                                                                                         const GGS_string & in_mLexiqueIdentifier,
                                                                                         const GGS__5B_terminalCheckAssignement_5D_ & in_mTerminalCheckAssignementList,
@@ -7268,7 +7268,7 @@ GGS_SyntaxInstructionListAST & GGS_SyntaxInstructionListAST::operator = (const G
 //---Synthetized initializer -----------------------------------------------------------------------
 
 GGS_SyntaxInstructionListAST GGS_SyntaxInstructionListAST::init_21__21_ (const GGS__5B_syntaxInstructionAST_5D_ & in_mSyntaxInstructionList,
-                                                                         const GGS_location & in_mEndOf_5F_instructions,
+                                                                         const GGS_Location & in_mEndOf_5F_instructions,
                                                                          Compiler * inCompiler
                                                                          COMMA_UNUSED_LOCATION_ARGS) {
   GGS_SyntaxInstructionListAST result ;
@@ -7286,7 +7286,7 @@ void GGS_SyntaxInstructionListAST::setInitializedProperties (Compiler * /* inCom
 //--------------------------------------------------------------------------------------------------
 
 GGS_SyntaxInstructionListAST::GGS_SyntaxInstructionListAST (const GGS__5B_syntaxInstructionAST_5D_ & inOperand0,
-                                                            const GGS_location & inOperand1) :
+                                                            const GGS_Location & inOperand1) :
 mProperty_mSyntaxInstructionList (inOperand0),
 mProperty_mEndOf_5F_instructions (inOperand1) {
 }
@@ -7345,9 +7345,9 @@ GGS_syntaxInstructionAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_selectInstruction GGS_selectInstruction::
-init_21__21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
                   const GGS__5B_SyntaxInstructionListAST_5D_ & in_mSelectBranchList,
-                  const GGS_location & in_mEndOf_5F_select_5F_instruction,
+                  const GGS_Location & in_mEndOf_5F_select_5F_instruction,
                   Compiler * inCompiler
                   COMMA_LOCATION_ARGS) {
   cPtr_selectInstruction * object = nullptr ;
@@ -7361,9 +7361,9 @@ init_21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_selectInstruction::
-selectInstruction_init_21__21__21_ (const GGS_location & in_mInstructionLocation,
+selectInstruction_init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
                                     const GGS__5B_SyntaxInstructionListAST_5D_ & in_mSelectBranchList,
-                                    const GGS_location & in_mEndOf_5F_select_5F_instruction,
+                                    const GGS_Location & in_mEndOf_5F_select_5F_instruction,
                                     Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mSelectBranchList = in_mSelectBranchList ;
@@ -7390,9 +7390,9 @@ GGS__5B_SyntaxInstructionListAST_5D_ GGS_selectInstruction::readProperty_mSelect
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_selectInstruction::readProperty_mEndOf_5F_select_5F_instruction (void) const {
+GGS_Location GGS_selectInstruction::readProperty_mEndOf_5F_select_5F_instruction (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_location () ;
+    return GGS_Location () ;
   }else{
     cPtr_selectInstruction * p = (cPtr_selectInstruction *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_selectInstruction) ;
@@ -7412,9 +7412,9 @@ mProperty_mEndOf_5F_select_5F_instruction () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_selectInstruction::cPtr_selectInstruction (const GGS_location & in_mInstructionLocation,
+cPtr_selectInstruction::cPtr_selectInstruction (const GGS_Location & in_mInstructionLocation,
                                                 const GGS__5B_SyntaxInstructionListAST_5D_ & in_mSelectBranchList,
-                                                const GGS_location & in_mEndOf_5F_select_5F_instruction,
+                                                const GGS_Location & in_mEndOf_5F_select_5F_instruction,
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) :
 cPtr_syntaxInstructionAST (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -8272,7 +8272,7 @@ GGS_semanticInstructionListForGeneration & GGS_semanticInstructionListForGenerat
 //---Synthetized initializer -----------------------------------------------------------------------
 
 GGS_semanticInstructionListForGeneration GGS_semanticInstructionListForGeneration::init_21__21_ (const GGS__5B_semanticInstructionForGeneration_5D_ & in_mInstructionList,
-                                                                                                 const GGS_location & in_mEndOfInstructionList,
+                                                                                                 const GGS_Location & in_mEndOfInstructionList,
                                                                                                  Compiler * inCompiler
                                                                                                  COMMA_UNUSED_LOCATION_ARGS) {
   GGS_semanticInstructionListForGeneration result ;
@@ -8290,7 +8290,7 @@ void GGS_semanticInstructionListForGeneration::setInitializedProperties (Compile
 //--------------------------------------------------------------------------------------------------
 
 GGS_semanticInstructionListForGeneration::GGS_semanticInstructionListForGeneration (const GGS__5B_semanticInstructionForGeneration_5D_ & inOperand0,
-                                                                                    const GGS_location & inOperand1) :
+                                                                                    const GGS_Location & inOperand1) :
 mProperty_mInstructionList (inOperand0),
 mProperty_mEndOfInstructionList (inOperand1) {
 }
@@ -8349,7 +8349,7 @@ GGS_syntaxInstructionForGeneration () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_selectInstructionForGeneration GGS_selectInstructionForGeneration::
-init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                       const GGS_string & in_mSyntaxComponentName,
                       const GGS_u_33__32_ & in_mChoiceIndex,
                       const GGS__5B_semanticInstructionListForGeneration_5D_ & in_mListOfSemanticInstructionListForGeneration,
@@ -8366,7 +8366,7 @@ init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_selectInstructionForGeneration::
-selectInstructionForGeneration_init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+selectInstructionForGeneration_init_21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                                                      const GGS_string & in_mSyntaxComponentName,
                                                      const GGS_u_33__32_ & in_mChoiceIndex,
                                                      const GGS__5B_semanticInstructionListForGeneration_5D_ & in_mListOfSemanticInstructionListForGeneration,
@@ -8432,7 +8432,7 @@ mProperty_mListOfSemanticInstructionListForGeneration () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_selectInstructionForGeneration::cPtr_selectInstructionForGeneration (const GGS_location & in_mInstructionLocation,
+cPtr_selectInstructionForGeneration::cPtr_selectInstructionForGeneration (const GGS_Location & in_mInstructionLocation,
                                                                           const GGS_string & in_mSyntaxComponentName,
                                                                           const GGS_u_33__32_ & in_mChoiceIndex,
                                                                           const GGS__5B_semanticInstructionListForGeneration_5D_ & in_mListOfSemanticInstructionListForGeneration,
@@ -8485,11 +8485,11 @@ GGS_syntaxInstructionAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_repeatInstruction GGS_repeatInstruction::
-init_21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                           const GGS__5B_syntaxInstructionAST_5D_ & in_mRepeatedInstructionList,
-                          const GGS_location & in_mEndOf_5F_repeated_5F_instructions_5F_branch,
+                          const GGS_Location & in_mEndOf_5F_repeated_5F_instructions_5F_branch,
                           const GGS__5B_SyntaxInstructionListAST_5D_ & in_mRepeatBranchList,
-                          const GGS_location & in_mEndOf_5F_repeat_5F_instruction,
+                          const GGS_Location & in_mEndOf_5F_repeat_5F_instruction,
                           Compiler * inCompiler
                           COMMA_LOCATION_ARGS) {
   cPtr_repeatInstruction * object = nullptr ;
@@ -8503,11 +8503,11 @@ init_21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_repeatInstruction::
-repeatInstruction_init_21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+repeatInstruction_init_21__21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                                             const GGS__5B_syntaxInstructionAST_5D_ & in_mRepeatedInstructionList,
-                                            const GGS_location & in_mEndOf_5F_repeated_5F_instructions_5F_branch,
+                                            const GGS_Location & in_mEndOf_5F_repeated_5F_instructions_5F_branch,
                                             const GGS__5B_SyntaxInstructionListAST_5D_ & in_mRepeatBranchList,
-                                            const GGS_location & in_mEndOf_5F_repeat_5F_instruction,
+                                            const GGS_Location & in_mEndOf_5F_repeat_5F_instruction,
                                             Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mRepeatedInstructionList = in_mRepeatedInstructionList ;
@@ -8536,9 +8536,9 @@ GGS__5B_syntaxInstructionAST_5D_ GGS_repeatInstruction::readProperty_mRepeatedIn
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_repeatInstruction::readProperty_mEndOf_5F_repeated_5F_instructions_5F_branch (void) const {
+GGS_Location GGS_repeatInstruction::readProperty_mEndOf_5F_repeated_5F_instructions_5F_branch (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_location () ;
+    return GGS_Location () ;
   }else{
     cPtr_repeatInstruction * p = (cPtr_repeatInstruction *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_repeatInstruction) ;
@@ -8560,9 +8560,9 @@ GGS__5B_SyntaxInstructionListAST_5D_ GGS_repeatInstruction::readProperty_mRepeat
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_repeatInstruction::readProperty_mEndOf_5F_repeat_5F_instruction (void) const {
+GGS_Location GGS_repeatInstruction::readProperty_mEndOf_5F_repeat_5F_instruction (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_location () ;
+    return GGS_Location () ;
   }else{
     cPtr_repeatInstruction * p = (cPtr_repeatInstruction *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_repeatInstruction) ;
@@ -8584,11 +8584,11 @@ mProperty_mEndOf_5F_repeat_5F_instruction () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_repeatInstruction::cPtr_repeatInstruction (const GGS_location & in_mInstructionLocation,
+cPtr_repeatInstruction::cPtr_repeatInstruction (const GGS_Location & in_mInstructionLocation,
                                                 const GGS__5B_syntaxInstructionAST_5D_ & in_mRepeatedInstructionList,
-                                                const GGS_location & in_mEndOf_5F_repeated_5F_instructions_5F_branch,
+                                                const GGS_Location & in_mEndOf_5F_repeated_5F_instructions_5F_branch,
                                                 const GGS__5B_SyntaxInstructionListAST_5D_ & in_mRepeatBranchList,
-                                                const GGS_location & in_mEndOf_5F_repeat_5F_instruction,
+                                                const GGS_Location & in_mEndOf_5F_repeat_5F_instruction,
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) :
 cPtr_syntaxInstructionAST (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -8640,11 +8640,11 @@ GGS_syntaxInstructionForGeneration () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_repeatInstructionForGeneration GGS_repeatInstructionForGeneration::
-init_21__21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21__21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                               const GGS_string & in_mSyntaxComponentName,
                               const GGS_u_33__32_ & in_mChoiceIndex,
                               const GGS__5B_semanticInstructionForGeneration_5D_ & in_m_5F_repeated_5F_instructionList,
-                              const GGS_location & in_mEndOfRepeatedInstructions,
+                              const GGS_Location & in_mEndOfRepeatedInstructions,
                               const GGS__5B_semanticInstructionListForGeneration_5D_ & in_mListOfSemanticInstructionListForGeneration,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) {
@@ -8659,11 +8659,11 @@ init_21__21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_repeatInstructionForGeneration::
-repeatInstructionForGeneration_init_21__21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+repeatInstructionForGeneration_init_21__21__21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                                                              const GGS_string & in_mSyntaxComponentName,
                                                              const GGS_u_33__32_ & in_mChoiceIndex,
                                                              const GGS__5B_semanticInstructionForGeneration_5D_ & in_m_5F_repeated_5F_instructionList,
-                                                             const GGS_location & in_mEndOfRepeatedInstructions,
+                                                             const GGS_Location & in_mEndOfRepeatedInstructions,
                                                              const GGS__5B_semanticInstructionListForGeneration_5D_ & in_mListOfSemanticInstructionListForGeneration,
                                                              Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
@@ -8718,9 +8718,9 @@ GGS__5B_semanticInstructionForGeneration_5D_ GGS_repeatInstructionForGeneration:
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_repeatInstructionForGeneration::readProperty_mEndOfRepeatedInstructions (void) const {
+GGS_Location GGS_repeatInstructionForGeneration::readProperty_mEndOfRepeatedInstructions (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_location () ;
+    return GGS_Location () ;
   }else{
     cPtr_repeatInstructionForGeneration * p = (cPtr_repeatInstructionForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_repeatInstructionForGeneration) ;
@@ -8755,11 +8755,11 @@ mProperty_mListOfSemanticInstructionListForGeneration () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_repeatInstructionForGeneration::cPtr_repeatInstructionForGeneration (const GGS_location & in_mInstructionLocation,
+cPtr_repeatInstructionForGeneration::cPtr_repeatInstructionForGeneration (const GGS_Location & in_mInstructionLocation,
                                                                           const GGS_string & in_mSyntaxComponentName,
                                                                           const GGS_u_33__32_ & in_mChoiceIndex,
                                                                           const GGS__5B_semanticInstructionForGeneration_5D_ & in_m_5F_repeated_5F_instructionList,
-                                                                          const GGS_location & in_mEndOfRepeatedInstructions,
+                                                                          const GGS_Location & in_mEndOfRepeatedInstructions,
                                                                           const GGS__5B_semanticInstructionListForGeneration_5D_ & in_mListOfSemanticInstructionListForGeneration,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) :
@@ -9541,10 +9541,10 @@ AbstractStrongPtrClass * cPtr_BigIntTypeDeclarationAST::duplicate (Compiler * in
 }
 
 //--------------------------------------------------------------------------------------------------
-// @locationTypeDeclarationAST reference class
+// @LocationTypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_locationTypeDeclarationAST::objectCompare (const GGS_locationTypeDeclarationAST & inOperand) const {
+ComparisonResult GGS_LocationTypeDeclarationAST::objectCompare (const GGS_LocationTypeDeclarationAST & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {
     const size_t myObjectPtr = size_t (mObjectPtr) ;
@@ -9562,49 +9562,49 @@ ComparisonResult GGS_locationTypeDeclarationAST::objectCompare (const GGS_locati
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_locationTypeDeclarationAST::GGS_locationTypeDeclarationAST (void) :
+GGS_LocationTypeDeclarationAST::GGS_LocationTypeDeclarationAST (void) :
 GGS_semanticDeclarationAST () {
 }
 
 //--- Synthetized initializer ----------------------------------------------------------------------
 
-GGS_locationTypeDeclarationAST GGS_locationTypeDeclarationAST::
+GGS_LocationTypeDeclarationAST GGS_LocationTypeDeclarationAST::
 init_21_isPredefined (const GGS_Bool & in_isPredefined,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
-  cPtr_locationTypeDeclarationAST * object = nullptr ;
-  macroMyNew (object, cPtr_locationTypeDeclarationAST (inCompiler COMMA_THERE)) ;
-  object->locationTypeDeclarationAST_init_21_isPredefined (in_isPredefined, inCompiler) ;
-  const GGS_locationTypeDeclarationAST result (object) ;
+  cPtr_LocationTypeDeclarationAST * object = nullptr ;
+  macroMyNew (object, cPtr_LocationTypeDeclarationAST (inCompiler COMMA_THERE)) ;
+  object->LocationTypeDeclarationAST_init_21_isPredefined (in_isPredefined, inCompiler) ;
+  const GGS_LocationTypeDeclarationAST result (object) ;
   macroDetachSharedObject (object) ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_locationTypeDeclarationAST::
-locationTypeDeclarationAST_init_21_isPredefined (const GGS_Bool & in_isPredefined,
+void cPtr_LocationTypeDeclarationAST::
+LocationTypeDeclarationAST_init_21_isPredefined (const GGS_Bool & in_isPredefined,
                                                  Compiler * /* inCompiler */) {
   mProperty_isPredefined = in_isPredefined ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_locationTypeDeclarationAST::GGS_locationTypeDeclarationAST (const cPtr_locationTypeDeclarationAST * inSourcePtr) :
+GGS_LocationTypeDeclarationAST::GGS_LocationTypeDeclarationAST (const cPtr_LocationTypeDeclarationAST * inSourcePtr) :
 GGS_semanticDeclarationAST (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_locationTypeDeclarationAST) ;
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_LocationTypeDeclarationAST) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @locationTypeDeclarationAST class
+//Pointer class for @LocationTypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
-cPtr_locationTypeDeclarationAST::cPtr_locationTypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_LocationTypeDeclarationAST::cPtr_LocationTypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
 cPtr_semanticDeclarationAST (inCompiler COMMA_THERE) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_locationTypeDeclarationAST::cPtr_locationTypeDeclarationAST (const GGS_Bool & in_isPredefined,
+cPtr_LocationTypeDeclarationAST::cPtr_LocationTypeDeclarationAST (const GGS_Bool & in_isPredefined,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) :
 cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE) {
@@ -9613,9 +9613,9 @@ cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE) {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractStrongPtrClass * cPtr_locationTypeDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+AbstractStrongPtrClass * cPtr_LocationTypeDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
   AbstractStrongPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_locationTypeDeclarationAST (mProperty_isPredefined, inCompiler COMMA_THERE)) ;
+  macroMyNew (ptr, cPtr_LocationTypeDeclarationAST (mProperty_isPredefined, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
 
@@ -13039,7 +13039,7 @@ GGS_prologueEpilogueAST & GGS_prologueEpilogueAST::operator = (const GGS_prologu
 //---Synthetized initializer -----------------------------------------------------------------------
 
 GGS_prologueEpilogueAST GGS_prologueEpilogueAST::init_21__21_ (const GGS__5B_semanticInstructionAST_5D_ & in_mInstructionList,
-                                                               const GGS_location & in_mEndOfInstructionList,
+                                                               const GGS_Location & in_mEndOfInstructionList,
                                                                Compiler * inCompiler
                                                                COMMA_UNUSED_LOCATION_ARGS) {
   GGS_prologueEpilogueAST result ;
@@ -13057,7 +13057,7 @@ void GGS_prologueEpilogueAST::setInitializedProperties (Compiler * /* inCompiler
 //--------------------------------------------------------------------------------------------------
 
 GGS_prologueEpilogueAST::GGS_prologueEpilogueAST (const GGS__5B_semanticInstructionAST_5D_ & inOperand0,
-                                                  const GGS_location & inOperand1) :
+                                                  const GGS_Location & inOperand1) :
 mProperty_mInstructionList (inOperand0),
 mProperty_mEndOfInstructionList (inOperand1) {
 }
@@ -16639,7 +16639,7 @@ GGS_templateStringAbstractInstructionAST () {
 
 GGS_templateStringBlockInstructionAST GGS_templateStringBlockInstructionAST::
 init_21__21__21_ (const GGS_semanticExpressionAST & in_mExpression,
-                  const GGS_location & in_mLocation,
+                  const GGS_Location & in_mLocation,
                   const GGS__5B_templateStringAbstractInstructionAST_5D_ & in_mBlockInstructionList,
                   Compiler * inCompiler
                   COMMA_LOCATION_ARGS) {
@@ -16655,7 +16655,7 @@ init_21__21__21_ (const GGS_semanticExpressionAST & in_mExpression,
 
 void cPtr_templateStringBlockInstructionAST::
 templateStringBlockInstructionAST_init_21__21__21_ (const GGS_semanticExpressionAST & in_mExpression,
-                                                    const GGS_location & in_mLocation,
+                                                    const GGS_Location & in_mLocation,
                                                     const GGS__5B_templateStringAbstractInstructionAST_5D_ & in_mBlockInstructionList,
                                                     Compiler * /* inCompiler */) {
   mProperty_mExpression = in_mExpression ;
@@ -16683,9 +16683,9 @@ GGS_semanticExpressionAST GGS_templateStringBlockInstructionAST::readProperty_mE
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_templateStringBlockInstructionAST::readProperty_mLocation (void) const {
+GGS_Location GGS_templateStringBlockInstructionAST::readProperty_mLocation (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_location () ;
+    return GGS_Location () ;
   }else{
     cPtr_templateStringBlockInstructionAST * p = (cPtr_templateStringBlockInstructionAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_templateStringBlockInstructionAST) ;
@@ -16719,7 +16719,7 @@ mProperty_mBlockInstructionList () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_templateStringBlockInstructionAST::cPtr_templateStringBlockInstructionAST (const GGS_semanticExpressionAST & in_mExpression,
-                                                                                const GGS_location & in_mLocation,
+                                                                                const GGS_Location & in_mLocation,
                                                                                 const GGS__5B_templateStringAbstractInstructionAST_5D_ & in_mBlockInstructionList,
                                                                                 Compiler * inCompiler
                                                                                 COMMA_LOCATION_ARGS) :
@@ -16770,7 +16770,7 @@ GGS_templateStringInstructionForGeneration () {
 
 GGS_templateStringBlockInstructionForGeneration GGS_templateStringBlockInstructionForGeneration::
 init_21__21__21_ (const GGS_semanticExpressionForGeneration & in_mExpression,
-                  const GGS_location & in_mLocation,
+                  const GGS_Location & in_mLocation,
                   const GGS__5B_templateStringInstructionForGeneration_5D_ & in_mBlockInstructionList,
                   Compiler * inCompiler
                   COMMA_LOCATION_ARGS) {
@@ -16786,7 +16786,7 @@ init_21__21__21_ (const GGS_semanticExpressionForGeneration & in_mExpression,
 
 void cPtr_templateStringBlockInstructionForGeneration::
 templateStringBlockInstructionForGeneration_init_21__21__21_ (const GGS_semanticExpressionForGeneration & in_mExpression,
-                                                              const GGS_location & in_mLocation,
+                                                              const GGS_Location & in_mLocation,
                                                               const GGS__5B_templateStringInstructionForGeneration_5D_ & in_mBlockInstructionList,
                                                               Compiler * /* inCompiler */) {
   mProperty_mExpression = in_mExpression ;
@@ -16814,9 +16814,9 @@ GGS_semanticExpressionForGeneration GGS_templateStringBlockInstructionForGenerat
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_templateStringBlockInstructionForGeneration::readProperty_mLocation (void) const {
+GGS_Location GGS_templateStringBlockInstructionForGeneration::readProperty_mLocation (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_location () ;
+    return GGS_Location () ;
   }else{
     cPtr_templateStringBlockInstructionForGeneration * p = (cPtr_templateStringBlockInstructionForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_templateStringBlockInstructionForGeneration) ;
@@ -16850,7 +16850,7 @@ mProperty_mBlockInstructionList () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_templateStringBlockInstructionForGeneration::cPtr_templateStringBlockInstructionForGeneration (const GGS_semanticExpressionForGeneration & in_mExpression,
-                                                                                                    const GGS_location & in_mLocation,
+                                                                                                    const GGS_Location & in_mLocation,
                                                                                                     const GGS__5B_templateStringInstructionForGeneration_5D_ & in_mBlockInstructionList,
                                                                                                     Compiler * inCompiler
                                                                                                     COMMA_LOCATION_ARGS) :

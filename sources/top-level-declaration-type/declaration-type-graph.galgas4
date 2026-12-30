@@ -300,7 +300,7 @@ final class @graphDeclarationAST : @semanticDeclarationAST {
       !getterName: "locationForKey",
       !argumentTypeName: "string",
       !argumentName: "inKey",
-      !returnedTypeName: "location",
+      !returnedTypeName: "Location",
       !hasCompilerArgument:true // Compiler argument
     )
   //--- Getter 'keyList'
@@ -664,7 +664,7 @@ class GGS_#(!type_identifier)# final {
 
   public: class GGS__5B_string_5D_ getter_undefinedNodeKeyList (LOCATION_ARGS) const ;
 
-  public: class GGS_location getter_locationForKey (const GGS_string & inKey,
+  public: class GGS_Location getter_locationForKey (const GGS_string & inKey,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const ;
 
@@ -765,8 +765,8 @@ class GraphNode_#(!type_identifier)# final {
   public: const String mKey ;
   public: const uint32_t mNodeID ;
   public: GGS_#(!associated_element_type.identifierRepresentation)# mElement ;
-  public: GGS_location mDefinitionLocation ;
-  public: GenericUniqueArray <GGS_location> mReferenceLocationArray ;
+  public: GGS_Location mDefinitionLocation ;
+  public: GenericUniqueArray <GGS_Location> mReferenceLocationArray ;
   public: bool mIsDefined ;
 
 //--- Constructors
@@ -814,7 +814,7 @@ class SharedGraph_#(!type_identifier)# : public SharedObject {
   public: bool isNodeDefined (const String & inKey) const ;
 
 //--- locationForKey
-  public: GGS_location locationForKey (const String & inKey,
+  public: GGS_Location locationForKey (const String & inKey,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) const ;
 
@@ -840,9 +840,9 @@ class SharedGraph_#(!type_identifier)# : public SharedObject {
                                 COMMA_LOCATION_ARGS) ;
 
   public: void addEdge (const String & inSourceNodeKey,
-                        const GGS_location & inSourceNodeLocation,
+                        const GGS_Location & inSourceNodeLocation,
                         const String & inTargetNodeKey,
-                        const GGS_location & inTargetNodeLocation) ;
+                        const GGS_Location & inTargetNodeLocation) ;
 
   public: void removeEdgesToDominators (LOCATION_ARGS) ;
 
@@ -1121,10 +1121,10 @@ bool SharedGraph_#(!type_identifier)#::isNodeDefined (const String & inKey) cons
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_#(!type_identifier)#::getter_locationForKey (const GGS_string & inKey,
+GGS_Location GGS_#(!type_identifier)#::getter_locationForKey (const GGS_string & inKey,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) const {
-  GGS_location result ;
+  GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
     result = mSharedGraph->locationForKey (inKey.stringValue (), inCompiler COMMA_THERE) ;
   }
@@ -1133,10 +1133,10 @@ GGS_location GGS_#(!type_identifier)#::getter_locationForKey (const GGS_string &
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location SharedGraph_#(!type_identifier)#::locationForKey (const String & inKey,
+GGS_Location SharedGraph_#(!type_identifier)#::locationForKey (const String & inKey,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) const {
-  GGS_location result ;
+  GGS_Location result ;
   bool found = false ;
   bool ok = false ;
   for (int32_t i=0 ; (i<mNodeArray.count ()) && !found ; i++) {
@@ -1149,7 +1149,7 @@ GGS_location SharedGraph_#(!type_identifier)#::locationForKey (const String & in
   }
   if (!ok) {
     inCompiler->emitSemanticError (
-      GGS_location (),
+      GGS_Location (),
       String ("graph locationForKey: node '") + inKey + String ("' is undefined"),
       GenericArray <FixItDescription> ()
       COMMA_THERE
@@ -1196,9 +1196,9 @@ GGS_#(!lstring_array_type.identifierRepresentation)# SharedGraph_#(!type_identif
   GGS_#(!lstring_array_type.identifierRepresentation)# result = GGS_#(!lstring_array_type.identifierRepresentation)#::init (HERE) ;
   for (int32_t i=0 ; i<mNodeArray.count () ; i++) {
     const GraphNode_#(!type_identifier)# * p = mNodeArray (i COMMA_HERE) ;
-    GGS_location loc = p->mDefinitionLocation ;
+    GGS_Location loc = p->mDefinitionLocation ;
     if (! loc.isValid ()) {
-      loc = GGS_location::class_func_nowhere (HERE) ;
+      loc = GGS_Location::class_func_nowhere (HERE) ;
     }
     result.plusPlusAssignOperation (GGS_lstring (p->mKey, loc) COMMA_HERE) ;
   }
@@ -1643,9 +1643,9 @@ void GGS_#(!type_identifier)#::setter_noteNode (const GGS_lstring & inKey
 //--------------------------------------------------------------------------------------------------
 
 void SharedGraph_#(!type_identifier)#::addEdge (const String & inSourceNodeKey,
-                           const GGS_location & inSourceNodeLocation,
+                           const GGS_Location & inSourceNodeLocation,
                            const String & inTargetNodeKey,
-                           const GGS_location & inTargetNodeLocation) {
+                           const GGS_Location & inTargetNodeLocation) {
   GraphNode_#(!type_identifier)# * sourceNode = findOrAddNodeForKey (inSourceNodeKey) ;
   macroValidPointer (sourceNode) ;
   GraphNode_#(!type_identifier)# * targetNode = findOrAddNodeForKey (inTargetNodeKey) ;

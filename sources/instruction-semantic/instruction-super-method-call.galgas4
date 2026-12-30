@@ -28,7 +28,7 @@ syntax extension galgas4Syntax {
     $super$
     $.$
     $identifier$ (?let methodName)
-    let instructionLocation = @location.here
+    let instructionLocation = @Location.here
     <actual_parameter_list_with_parenthesis> (!?ioDeclarations, ?let [@actualParameterAST] actualParameterList)
     outInstruction = @superMethodCallInstructionAST (
       instructionLocation,
@@ -133,7 +133,7 @@ final class @superMethodCallInstructionAST : @semanticInstructionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @superMethodCallInstructionForGeneration : @semanticInstructionForGeneration {
-  private let @location mInstructionLocation
+  private let @Location mInstructionLocation
   private let @string mMethodName
   private let [@actualParameterForGeneration] mActualParameterList
   private let @Bool mHasCompilerArgument

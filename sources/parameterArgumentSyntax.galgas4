@@ -290,7 +290,7 @@ syntax extension galgas4Syntax {
       selector = "".here
     end
     <expression> (!?ioDeclarations, ?let @semanticExpressionAST e)
-    let @location endOfExpressionLocation = @location.here
+    let @Location endOfExpressionLocation = @Location.here
     ioActualParameterList ++= @outputActualParameterAST (
       selector,
       e,

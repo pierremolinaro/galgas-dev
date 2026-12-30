@@ -99,7 +99,7 @@ abstract class @actualParameterAST {
 final class @outputActualParameterAST : @actualParameterAST {
   public let @lstring mActualSelector
   public let @semanticExpressionAST mOutputActualParameterExpression
-  public let @location mEndOfExpressionLocation
+  public let @Location mEndOfExpressionLocation
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -628,7 +628,7 @@ final class @inputActualSelfPropertyParameterAST : @actualParameterAST {
 
 final class @inputActualSelfParameterAST : @actualParameterAST {
   public let @lstring mActualSelector
-  public let @location mSelfLocation
+  public let @Location mSelfLocation
   public let [@lstring] mPoisonedVarNameList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -1007,7 +1007,7 @@ final class @inputSingleJokerActualParameterAST : @actualParameterAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @inputJokerActualParameterAST : @actualParameterAST {
-  public let @location mQualifierLocation
+  public let @Location mQualifierLocation
   public let @u32 mJokerIndex
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

@@ -119,7 +119,7 @@ syntax extension galgas4Syntax {
                             let @lstring inLabelName,
                             ?![@syntaxRuleLabelAST] ioLabelList) {
     <formal_parameter_list> (!?ioDeclarations, ?let mFormalParameters)
-    let endOfArguments = @location.here
+    let endOfArguments = @Location.here
     ${$
     <syntax_instruction_list> (!?ioDeclarations, ?let [@syntaxInstructionAST] mSyntaxInstructionList)
     ioLabelList ++= @(
@@ -127,7 +127,7 @@ syntax extension galgas4Syntax {
       mFormalParameters,
       endOfArguments,
       mSyntaxInstructionList,
-      @location.here)
+      @Location.here)
     $}$
   }
 
@@ -137,7 +137,7 @@ syntax extension galgas4Syntax {
                                  ?![@syntaxRuleAST] ioRuleList ) {
     $rule$
     $<non_terminal>$ (?let @lstring mNonterminalName) indexing (ruleDefinition)
-    var labelName = @lstring ("", @location.here)
+    var labelName = @lstring ("", @Location.here)
     var mLabelList = [@syntaxRuleLabelAST] ()
     repeat
       <syntax_rule_label> (!?ioDeclarations, labelName, !?mLabelList)

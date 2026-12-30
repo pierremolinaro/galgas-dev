@@ -59,7 +59,7 @@ syntax extension galgas4Syntax {
 final class @templateStringBlockInstructionAST : @templateStringAbstractInstructionAST {
 
   private let @semanticExpressionAST mExpression
-  private let @location mLocation
+  private let @Location mLocation
   private let [@templateStringAbstractInstructionAST] mBlockInstructionList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -124,7 +124,7 @@ final class @templateStringBlockInstructionAST : @templateStringAbstractInstruct
 final class @templateStringBlockInstructionForGeneration : @templateStringInstructionForGeneration {
 
   private let @semanticExpressionForGeneration mExpression
-  private let @location mLocation
+  private let @Location mLocation
   private let [@templateStringInstructionForGeneration] mBlockInstructionList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

@@ -217,7 +217,7 @@ struct @externTypeSetter {
 struct @externTypeMethod {
   public let @lstring mMethodName
   public let [@formalParameterAST] mFormalParameterList
-  public let @location mDeclarationLocation
+  public let @Location mDeclarationLocation
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -308,7 +308,7 @@ final class @externTypeDeclarationAST : @semanticDeclarationAST {
         aGetter.mGetterName,
         @methodKind.definedAsMember,
         arguments,
-        @location.here,
+        @Location.here,
         true, //inHasLexiqueAndLocationArguments
         returnedTypeEntry,
         @methodQualifier.isBasicFinal

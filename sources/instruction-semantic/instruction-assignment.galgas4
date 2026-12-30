@@ -97,7 +97,7 @@ syntax extension galgas4Syntax {
 enum @assignmentSupplementAST {
   case none
   case property (@lstring name)
-  case subcript ([@actualOutputArgumentAST] subscriptArgs, @location errorLocation)
+  case subcript ([@actualOutputArgumentAST] subscriptArgs, @Location errorLocation)
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -360,7 +360,7 @@ class @assignmentInstructionForGeneration : @semanticInstructionForGeneration {
   private let @string mNameForCheckingFormalParameterUsing
   private let @assignmentSupplementIR mSupplement
   private let @semanticExpressionForGeneration mSourceExpression
-  private let @location mSourceLocation
+  private let @Location mSourceLocation
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

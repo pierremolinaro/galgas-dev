@@ -38,7 +38,7 @@ syntax extension galgas4Syntax {
     <formal_parameter_list> (!?ioDeclarations, ?let [@formalParameterAST] formalParameterList)
     ${$
     <semantic_instruction_list> (!?ioDeclarations, ?let [@semanticInstructionAST] routineInstructionList)
-    let @location endOfMethodLocation = @location.here
+    let @Location endOfMethodLocation = @Location.here
     $}$
     ioDeclarations.mDeclarationList ++= @overridingExtensionMethodAST (
       !isPredefined: false,
@@ -60,7 +60,7 @@ syntax extension galgas4Syntax {
     <formal_parameter_list> (!?ioDeclarations, ?let [@formalParameterAST] formalParameterList)
     ${$
     <semantic_instruction_list> (!?ioDeclarations, ?let [@semanticInstructionAST] routineInstructionList)
-    let @location endOfMethodLocation = @location.here
+    let @Location endOfMethodLocation = @Location.here
     $}$
     ioDeclarations.mDeclarationList ++= @overridingExtensionMethodAST (
       !isPredefined: false,
@@ -85,7 +85,7 @@ final class @overridingExtensionMethodAST : @semanticDeclarationAST {
   private let @lstring mOverridingExtensionMethodName
   private let [@formalParameterAST] mOverridingExtensionMethodFormalParameterList
   private let [@semanticInstructionAST] mOverridingExtensionMethodInstructionList
-  private let @location mEndOfMethodLocation
+  private let @Location mEndOfMethodLocation
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -166,7 +166,7 @@ override proc @overridingExtensionMethodAST.semanticAnalysis (
   var @string baseTypeName = ""
   var @unifiedTypeMapEntry superType = selfType.definition.superType
   var inheritedSignature = [@formalParameterSignatureElement] ()
-  var @location inheritedDeclarationLocation = @location.here
+  var @Location inheritedDeclarationLocation = @Location.here
   loop while (superType != .null) & (baseTypeName == "") do
     if superType.definition.instanceMethodMap.contains (self.mOverridingExtensionMethodName.string) then
       superType.definition.instanceMethodMap.searchKey (

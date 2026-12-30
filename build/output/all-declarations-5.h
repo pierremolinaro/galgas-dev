@@ -1479,7 +1479,7 @@ void extensionMethod_checkFinalState (const class GGS_localVarValuation inObject
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_checkFinalStates (const class GGS_scopeLocalVarMap inObject,
-                                       const class GGS_location constin__5F_inErrorLocation,
+                                       const class GGS_Location constin__5F_inErrorLocation,
                                        Compiler * inCompiler
                                        COMMA_LOCATION_ARGS) ;
 
@@ -2658,7 +2658,7 @@ class GGS_routineArgumentMap final {
   public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
+  public: class GGS_Location getter_locationForKey (const class GGS_string & constinOperand0,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const ;
 
@@ -3641,7 +3641,7 @@ class GGS_nonTerminalSymbolMapForGrammarAnalysis final {
   public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
+  public: class GGS_Location getter_locationForKey (const class GGS_string & constinOperand0,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const ;
 
@@ -3803,7 +3803,7 @@ class GGS_terminalSymbolsMapForGrammarAnalysis final {
   public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
+  public: class GGS_Location getter_locationForKey (const class GGS_string & constinOperand0,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const ;
 
@@ -3838,8 +3838,8 @@ class GGS_syntaxRuleLabelAST final {
     return mProperty_mFormalArguments ;
   }
 
-  public: GGS_location mProperty_mEndOfArgumentLocation ;
-  public: inline GGS_location readProperty_mEndOfArgumentLocation (void) const {
+  public: GGS_Location mProperty_mEndOfArgumentLocation ;
+  public: inline GGS_Location readProperty_mEndOfArgumentLocation (void) const {
     return mProperty_mEndOfArgumentLocation ;
   }
 
@@ -3848,8 +3848,8 @@ class GGS_syntaxRuleLabelAST final {
     return mProperty_mSyntaxInstructionList ;
   }
 
-  public: GGS_location mProperty_mEndOfInstructionList ;
-  public: inline GGS_location readProperty_mEndOfInstructionList (void) const {
+  public: GGS_Location mProperty_mEndOfInstructionList ;
+  public: inline GGS_Location readProperty_mEndOfInstructionList (void) const {
     return mProperty_mEndOfInstructionList ;
   }
 
@@ -3869,7 +3869,7 @@ class GGS_syntaxRuleLabelAST final {
     mProperty_mFormalArguments = inValue ;
   }
 
-  public: inline void setter_setMEndOfArgumentLocation (const GGS_location & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMEndOfArgumentLocation (const GGS_Location & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mEndOfArgumentLocation = inValue ;
   }
 
@@ -3877,7 +3877,7 @@ class GGS_syntaxRuleLabelAST final {
     mProperty_mSyntaxInstructionList = inValue ;
   }
 
-  public: inline void setter_setMEndOfInstructionList (const GGS_location & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMEndOfInstructionList (const GGS_Location & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mEndOfInstructionList = inValue ;
   }
 
@@ -3887,9 +3887,9 @@ class GGS_syntaxRuleLabelAST final {
 //--------------------------------- Native constructor
   public: GGS_syntaxRuleLabelAST (const GGS_lstring & in_mLabelName,
                                   const GGS__5B_formalParameterAST_5D_ & in_mFormalArguments,
-                                  const GGS_location & in_mEndOfArgumentLocation,
+                                  const GGS_Location & in_mEndOfArgumentLocation,
                                   const GGS__5B_syntaxInstructionAST_5D_ & in_mSyntaxInstructionList,
-                                  const GGS_location & in_mEndOfInstructionList) ;
+                                  const GGS_Location & in_mEndOfInstructionList) ;
 
 //--------------------------------- Copy constructor
   public: GGS_syntaxRuleLabelAST (const GGS_syntaxRuleLabelAST & inSource) ;
@@ -3902,9 +3902,9 @@ class GGS_syntaxRuleLabelAST final {
 //--------------------------------- Initializers
   public: static GGS_syntaxRuleLabelAST init_21__21__21__21__21_ (const class GGS_lstring & inOperand0,
                                                                   const class GGS__5B_formalParameterAST_5D_ & inOperand1,
-                                                                  const class GGS_location & inOperand2,
+                                                                  const class GGS_Location & inOperand2,
                                                                   const class GGS__5B_syntaxInstructionAST_5D_ & inOperand3,
-                                                                  const class GGS_location & inOperand4,
+                                                                  const class GGS_Location & inOperand4,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) ;
 
@@ -4286,7 +4286,7 @@ class GGS_nonterminalSymbolLabelMapForGrammarAnalysis final {
   public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
+  public: class GGS_Location getter_locationForKey (const class GGS_string & constinOperand0,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const ;
 
@@ -4753,14 +4753,14 @@ class GGS_lexicalCurrentCharacterInputArgumentAST : public GGS_lexicalRoutineOrF
   public: GGS_lexicalCurrentCharacterInputArgumentAST (const class cPtr_lexicalCurrentCharacterInputArgumentAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-  public: class GGS_location readProperty_mLocation (void) const ;
+  public: class GGS_Location readProperty_mLocation (void) const ;
 
 
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_lexicalCurrentCharacterInputArgumentAST init_21_ (const class GGS_location & inOperand0,
+  public: static GGS_lexicalCurrentCharacterInputArgumentAST init_21_ (const class GGS_Location & inOperand0,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) ;
 
@@ -4788,7 +4788,7 @@ class GGS_lexicalCurrentCharacterInputArgumentAST : public GGS_lexicalRoutineOrF
 class cPtr_lexicalCurrentCharacterInputArgumentAST : public cPtr_lexicalRoutineOrFunctionFormalInputArgumentAST {
 
 //--------------------------------- Initializers
-  public: void lexicalCurrentCharacterInputArgumentAST_init_21_ (const class GGS_location & inOperand0,
+  public: void lexicalCurrentCharacterInputArgumentAST_init_21_ (const class GGS_Location & inOperand0,
                                                                  Compiler * inCompiler) ;
 
 
@@ -4810,14 +4810,14 @@ class cPtr_lexicalCurrentCharacterInputArgumentAST : public cPtr_lexicalRoutineO
 
 
 //--- Properties
-  public: GGS_location mProperty_mLocation ;
+  public: GGS_Location mProperty_mLocation ;
 
 
 //--- Default constructor
   public: cPtr_lexicalCurrentCharacterInputArgumentAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_lexicalCurrentCharacterInputArgumentAST (const GGS_location & in_mLocation,
+  public: cPtr_lexicalCurrentCharacterInputArgumentAST (const GGS_Location & in_mLocation,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) ;
 
@@ -5084,7 +5084,7 @@ class GGS_unusedNonTerminalSymbolMapForGrammarAnalysis final {
   public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
+  public: class GGS_Location getter_locationForKey (const class GGS_string & constinOperand0,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const ;
 
@@ -5388,7 +5388,7 @@ class GGS_nonTerminalInstructionForGrammarAnalysis : public GGS_abstractSyntaxIn
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_nonTerminalInstructionForGrammarAnalysis init_21__21__21_ (const class GGS_location & inOperand0,
+  public: static GGS_nonTerminalInstructionForGrammarAnalysis init_21__21__21_ (const class GGS_Location & inOperand0,
                                                                                 const class GGS_lstring & inOperand1,
                                                                                 const class GGS_u_33__32_ & inOperand2,
                                                                                 Compiler * inCompiler
@@ -5434,7 +5434,7 @@ class GGS_selectInstructionForGrammarAnalysis : public GGS_abstractSyntaxInstruc
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_selectInstructionForGrammarAnalysis init_21__21__21_ (const class GGS_location & inOperand0,
+  public: static GGS_selectInstructionForGrammarAnalysis init_21__21__21_ (const class GGS_Location & inOperand0,
                                                                            const class GGS__5B__5B_abstractSyntaxInstructionForGrammarAnalysis_5D__5D_ & inOperand1,
                                                                            const class GGS_u_33__32_ & inOperand2,
                                                                            Compiler * inCompiler
@@ -5480,7 +5480,7 @@ class GGS_repeatInstructionForGrammarAnalysis : public GGS_abstractSyntaxInstruc
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_repeatInstructionForGrammarAnalysis init_21__21__21_ (const class GGS_location & inOperand0,
+  public: static GGS_repeatInstructionForGrammarAnalysis init_21__21__21_ (const class GGS_Location & inOperand0,
                                                                            const class GGS__5B__5B_abstractSyntaxInstructionForGrammarAnalysis_5D__5D_ & inOperand1,
                                                                            const class GGS_u_33__32_ & inOperand2,
                                                                            Compiler * inCompiler
@@ -5829,7 +5829,7 @@ void extensionSetter_openOverrideForSelectBlock (class GGS_localVarManager & ioO
 //--------------------------------------------------------------------------------------------------
 
 void routine_checkExpressionIsBoolean_3F__3F__3F__21_ (const class GGS_analysisContext constinArgument0,
-                                                       const class GGS_location constinArgument1,
+                                                       const class GGS_Location constinArgument1,
                                                        const class GGS_semanticExpressionForGeneration constinArgument2,
                                                        class GGS_semanticExpressionForGeneration & outArgument3,
                                                        Compiler * inCompiler
@@ -5977,7 +5977,7 @@ class GGS_classFuncExpressionForGeneration : public GGS_semanticExpressionForGen
 
 //--------------------------------- Initializers
   public: static GGS_classFuncExpressionForGeneration init_21__21__21__21__21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                                        const class GGS_location & inOperand1,
+                                                                                        const class GGS_Location & inOperand1,
                                                                                         const class GGS_unifiedTypeMapEntry & inOperand2,
                                                                                         const class GGS_string & inOperand3,
                                                                                         const class GGS__5B_semanticExpressionForGeneration_5D_ & inOperand4,
@@ -6011,7 +6011,7 @@ class cPtr_classFuncExpressionForGeneration : public cPtr_semanticExpressionForG
 
 //--------------------------------- Initializers
   public: void classFuncExpressionForGeneration_init_21__21__21__21__21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                                  const class GGS_location & inOperand1,
+                                                                                  const class GGS_Location & inOperand1,
                                                                                   const class GGS_unifiedTypeMapEntry & inOperand2,
                                                                                   const class GGS_string & inOperand3,
                                                                                   const class GGS__5B_semanticExpressionForGeneration_5D_ & inOperand4,
@@ -6042,7 +6042,7 @@ class cPtr_classFuncExpressionForGeneration : public cPtr_semanticExpressionForG
 
 //--- Constructor
   public: cPtr_classFuncExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                 const GGS_location & in_mLocation,
+                                                 const GGS_Location & in_mLocation,
                                                  const GGS_unifiedTypeMapEntry & in_classFuncType,
                                                  const GGS_string & in_classFuncName,
                                                  const GGS__5B_semanticExpressionForGeneration_5D_ & in_mEffectiveParameterList,
@@ -6246,8 +6246,8 @@ class GGS_collectionValueElementAST final {
     return mProperty_mExpression ;
   }
 
-  public: GGS_location mProperty_location ;
-  public: inline GGS_location readProperty_location (void) const {
+  public: GGS_Location mProperty_location ;
+  public: inline GGS_Location readProperty_location (void) const {
     return mProperty_location ;
   }
 
@@ -6263,7 +6263,7 @@ class GGS_collectionValueElementAST final {
     mProperty_mExpression = inValue ;
   }
 
-  public: inline void setter_setLocation (const GGS_location & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setLocation (const GGS_Location & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_location = inValue ;
   }
 
@@ -6272,7 +6272,7 @@ class GGS_collectionValueElementAST final {
 
 //--------------------------------- Native constructor
   public: GGS_collectionValueElementAST (const GGS_semanticExpressionAST & in_mExpression,
-                                         const GGS_location & in_location) ;
+                                         const GGS_Location & in_location) ;
 
 //--------------------------------- Copy constructor
   public: GGS_collectionValueElementAST (const GGS_collectionValueElementAST & inSource) ;
@@ -6284,7 +6284,7 @@ class GGS_collectionValueElementAST final {
 
 //--------------------------------- Initializers
   public: static GGS_collectionValueElementAST init_21__21_ (const class GGS_semanticExpressionAST & inOperand0,
-                                                             const class GGS_location & inOperand1,
+                                                             const class GGS_Location & inOperand1,
                                                              Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) ;
 
@@ -6322,7 +6322,7 @@ class GGS_collectionValueAST : public GGS_semanticExpressionAST {
 
   public: class GGS__5B_collectionValueElementAST_5D_ readProperty_mExpressionList (void) const ;
 
-  public: class GGS_location readProperty_mEndOfCollectionValue (void) const ;
+  public: class GGS_Location readProperty_mEndOfCollectionValue (void) const ;
 
 
 
@@ -6331,7 +6331,7 @@ class GGS_collectionValueAST : public GGS_semanticExpressionAST {
 //--------------------------------- Initializers
   public: static GGS_collectionValueAST init_21__21__21_ (const class GGS_lstring & inOperand0,
                                                           const class GGS__5B_collectionValueElementAST_5D_ & inOperand1,
-                                                          const class GGS_location & inOperand2,
+                                                          const class GGS_Location & inOperand2,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) ;
 
@@ -6361,7 +6361,7 @@ class cPtr_collectionValueAST : public cPtr_semanticExpressionAST {
 //--------------------------------- Initializers
   public: void collectionValueAST_init_21__21__21_ (const class GGS_lstring & inOperand0,
                                                     const class GGS__5B_collectionValueElementAST_5D_ & inOperand1,
-                                                    const class GGS_location & inOperand2,
+                                                    const class GGS_Location & inOperand2,
                                                     Compiler * inCompiler) ;
 
 
@@ -6383,7 +6383,7 @@ class cPtr_collectionValueAST : public cPtr_semanticExpressionAST {
 //--- Properties
   public: GGS_lstring mProperty_mTypeName ;
   public: GGS__5B_collectionValueElementAST_5D_ mProperty_mExpressionList ;
-  public: GGS_location mProperty_mEndOfCollectionValue ;
+  public: GGS_Location mProperty_mEndOfCollectionValue ;
 
 
 //--- Default constructor
@@ -6392,7 +6392,7 @@ class cPtr_collectionValueAST : public cPtr_semanticExpressionAST {
 //--- Constructor
   public: cPtr_collectionValueAST (const GGS_lstring & in_mTypeName,
                                    const GGS__5B_collectionValueElementAST_5D_ & in_mExpressionList,
-                                   const GGS_location & in_mEndOfCollectionValue,
+                                   const GGS_Location & in_mEndOfCollectionValue,
                                    Compiler * inCompiler
                                    COMMA_LOCATION_ARGS) ;
 
@@ -6429,7 +6429,7 @@ class GGS_expressionCollectionForGeneration : public GGS_semanticExpressionForGe
 
 //--------------------------------- Initializers
   public: static GGS_expressionCollectionForGeneration init_21__21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                             const class GGS_location & inOperand1,
+                                                                             const class GGS_Location & inOperand1,
                                                                              const class GGS__5B_collectionValueElementForGeneration_5D_ & inOperand2,
                                                                              const class GGS_Bool & inOperand3,
                                                                              Compiler * inCompiler
@@ -6460,7 +6460,7 @@ class cPtr_expressionCollectionForGeneration : public cPtr_semanticExpressionFor
 
 //--------------------------------- Initializers
   public: void expressionCollectionForGeneration_init_21__21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                       const class GGS_location & inOperand1,
+                                                                       const class GGS_Location & inOperand1,
                                                                        const class GGS__5B_collectionValueElementForGeneration_5D_ & inOperand2,
                                                                        const class GGS_Bool & inOperand3,
                                                                        Compiler * inCompiler) ;
@@ -6485,7 +6485,7 @@ class cPtr_expressionCollectionForGeneration : public cPtr_semanticExpressionFor
 
 //--- Constructor
   public: cPtr_expressionCollectionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                  const GGS_location & in_mLocation,
+                                                  const GGS_Location & in_mLocation,
                                                   const GGS__5B_collectionValueElementForGeneration_5D_ & in_expressionList,
                                                   const GGS_Bool & in_hasCompilerArgument,
                                                   Compiler * inCompiler
@@ -6613,7 +6613,7 @@ class GGS_varInExpressionForGeneration : public GGS_semanticExpressionForGenerat
 
 //--------------------------------- Initializers
   public: static GGS_varInExpressionForGeneration init_21__21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                        const class GGS_location & inOperand1,
+                                                                        const class GGS_Location & inOperand1,
                                                                         const class GGS_string & inOperand2,
                                                                         const class GGS_string & inOperand3,
                                                                         Compiler * inCompiler
@@ -6644,7 +6644,7 @@ class cPtr_varInExpressionForGeneration : public cPtr_semanticExpressionForGener
 
 //--------------------------------- Initializers
   public: void varInExpressionForGeneration_init_21__21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                  const class GGS_location & inOperand1,
+                                                                  const class GGS_Location & inOperand1,
                                                                   const class GGS_string & inOperand2,
                                                                   const class GGS_string & inOperand3,
                                                                   Compiler * inCompiler) ;
@@ -6669,7 +6669,7 @@ class cPtr_varInExpressionForGeneration : public cPtr_semanticExpressionForGener
 
 //--- Constructor
   public: cPtr_varInExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                             const GGS_location & in_mLocation,
+                                             const GGS_Location & in_mLocation,
                                              const GGS_string & in_mCppVarName,
                                              const GGS_string & in_mNameForCheckingFormalParameterUsing,
                                              Compiler * inCompiler
@@ -6820,7 +6820,7 @@ class GGS_multiLineLiteralStringExpressionForGeneration : public GGS_semanticExp
 
 //--------------------------------- Initializers
   public: static GGS_multiLineLiteralStringExpressionForGeneration init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                                     const class GGS_location & inOperand1,
+                                                                                     const class GGS_Location & inOperand1,
                                                                                      const class GGS__5B_string_5D_ & inOperand2,
                                                                                      Compiler * inCompiler
                                                                                      COMMA_LOCATION_ARGS) ;
@@ -6850,7 +6850,7 @@ class cPtr_multiLineLiteralStringExpressionForGeneration : public cPtr_semanticE
 
 //--------------------------------- Initializers
   public: void multiLineLiteralStringExpressionForGeneration_init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                               const class GGS_location & inOperand1,
+                                                                               const class GGS_Location & inOperand1,
                                                                                const class GGS__5B_string_5D_ & inOperand2,
                                                                                Compiler * inCompiler) ;
 
@@ -6873,7 +6873,7 @@ class cPtr_multiLineLiteralStringExpressionForGeneration : public cPtr_semanticE
 
 //--- Constructor
   public: cPtr_multiLineLiteralStringExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                              const GGS_location & in_mLocation,
+                                                              const GGS_Location & in_mLocation,
                                                               const GGS__5B_string_5D_ & in_mStringArray,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) ;
@@ -6998,7 +6998,7 @@ class GGS_literalCharExpressionForGeneration : public GGS_semanticExpressionForG
 
 //--------------------------------- Initializers
   public: static GGS_literalCharExpressionForGeneration init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                          const class GGS_location & inOperand1,
+                                                                          const class GGS_Location & inOperand1,
                                                                           const class GGS_Char & inOperand2,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) ;
@@ -7028,7 +7028,7 @@ class cPtr_literalCharExpressionForGeneration : public cPtr_semanticExpressionFo
 
 //--------------------------------- Initializers
   public: void literalCharExpressionForGeneration_init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                    const class GGS_location & inOperand1,
+                                                                    const class GGS_Location & inOperand1,
                                                                     const class GGS_Char & inOperand2,
                                                                     Compiler * inCompiler) ;
 
@@ -7051,7 +7051,7 @@ class cPtr_literalCharExpressionForGeneration : public cPtr_semanticExpressionFo
 
 //--- Constructor
   public: cPtr_literalCharExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                   const GGS_location & in_mLocation,
+                                                   const GGS_Location & in_mLocation,
                                                    const GGS_Char & in_mCharacter,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) ;
@@ -7176,7 +7176,7 @@ class GGS_literalU_33__32_ExpressionForGeneration : public GGS_semanticExpressio
 
 //--------------------------------- Initializers
   public: static GGS_literalU_33__32_ExpressionForGeneration init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                               const class GGS_location & inOperand1,
+                                                                               const class GGS_Location & inOperand1,
                                                                                const class GGS_u_33__32_ & inOperand2,
                                                                                Compiler * inCompiler
                                                                                COMMA_LOCATION_ARGS) ;
@@ -7206,7 +7206,7 @@ class cPtr_literalU_33__32_ExpressionForGeneration : public cPtr_semanticExpress
 
 //--------------------------------- Initializers
   public: void literalU_33__32_ExpressionForGeneration_init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                         const class GGS_location & inOperand1,
+                                                                         const class GGS_Location & inOperand1,
                                                                          const class GGS_u_33__32_ & inOperand2,
                                                                          Compiler * inCompiler) ;
 
@@ -7229,7 +7229,7 @@ class cPtr_literalU_33__32_ExpressionForGeneration : public cPtr_semanticExpress
 
 //--- Constructor
   public: cPtr_literalU_33__32_ExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                        const GGS_location & in_mLocation,
+                                                        const GGS_Location & in_mLocation,
                                                         const GGS_u_33__32_ & in_mValue,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) ;
@@ -7265,7 +7265,7 @@ class GGS_literalU_36__34_ExpressionForGeneration : public GGS_semanticExpressio
 
 //--------------------------------- Initializers
   public: static GGS_literalU_36__34_ExpressionForGeneration init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                               const class GGS_location & inOperand1,
+                                                                               const class GGS_Location & inOperand1,
                                                                                const class GGS_U_36__34_ & inOperand2,
                                                                                Compiler * inCompiler
                                                                                COMMA_LOCATION_ARGS) ;
@@ -7295,7 +7295,7 @@ class cPtr_literalU_36__34_ExpressionForGeneration : public cPtr_semanticExpress
 
 //--------------------------------- Initializers
   public: void literalU_36__34_ExpressionForGeneration_init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                         const class GGS_location & inOperand1,
+                                                                         const class GGS_Location & inOperand1,
                                                                          const class GGS_U_36__34_ & inOperand2,
                                                                          Compiler * inCompiler) ;
 
@@ -7318,7 +7318,7 @@ class cPtr_literalU_36__34_ExpressionForGeneration : public cPtr_semanticExpress
 
 //--- Constructor
   public: cPtr_literalU_36__34_ExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                        const GGS_location & in_mLocation,
+                                                        const GGS_Location & in_mLocation,
                                                         const GGS_U_36__34_ & in_mValue,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) ;
@@ -7354,7 +7354,7 @@ class GGS_literalU_38_ExpressionForGeneration : public GGS_semanticExpressionFor
 
 //--------------------------------- Initializers
   public: static GGS_literalU_38_ExpressionForGeneration init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                           const class GGS_location & inOperand1,
+                                                                           const class GGS_Location & inOperand1,
                                                                            const class GGS_U_38_ & inOperand2,
                                                                            Compiler * inCompiler
                                                                            COMMA_LOCATION_ARGS) ;
@@ -7384,7 +7384,7 @@ class cPtr_literalU_38_ExpressionForGeneration : public cPtr_semanticExpressionF
 
 //--------------------------------- Initializers
   public: void literalU_38_ExpressionForGeneration_init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                     const class GGS_location & inOperand1,
+                                                                     const class GGS_Location & inOperand1,
                                                                      const class GGS_U_38_ & inOperand2,
                                                                      Compiler * inCompiler) ;
 
@@ -7407,7 +7407,7 @@ class cPtr_literalU_38_ExpressionForGeneration : public cPtr_semanticExpressionF
 
 //--- Constructor
   public: cPtr_literalU_38_ExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                    const GGS_location & in_mLocation,
+                                                    const GGS_Location & in_mLocation,
                                                     const GGS_U_38_ & in_mValue,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) ;
@@ -7443,7 +7443,7 @@ class GGS_literalU_31__36_ExpressionForGeneration : public GGS_semanticExpressio
 
 //--------------------------------- Initializers
   public: static GGS_literalU_31__36_ExpressionForGeneration init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                               const class GGS_location & inOperand1,
+                                                                               const class GGS_Location & inOperand1,
                                                                                const class GGS_U_31__36_ & inOperand2,
                                                                                Compiler * inCompiler
                                                                                COMMA_LOCATION_ARGS) ;
@@ -7473,7 +7473,7 @@ class cPtr_literalU_31__36_ExpressionForGeneration : public cPtr_semanticExpress
 
 //--------------------------------- Initializers
   public: void literalU_31__36_ExpressionForGeneration_init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                         const class GGS_location & inOperand1,
+                                                                         const class GGS_Location & inOperand1,
                                                                          const class GGS_U_31__36_ & inOperand2,
                                                                          Compiler * inCompiler) ;
 
@@ -7496,7 +7496,7 @@ class cPtr_literalU_31__36_ExpressionForGeneration : public cPtr_semanticExpress
 
 //--- Constructor
   public: cPtr_literalU_31__36_ExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                        const GGS_location & in_mLocation,
+                                                        const GGS_Location & in_mLocation,
                                                         const GGS_U_31__36_ & in_mValue,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) ;
@@ -7532,7 +7532,7 @@ class GGS_literalS_33__32_ExpressionForGeneration : public GGS_semanticExpressio
 
 //--------------------------------- Initializers
   public: static GGS_literalS_33__32_ExpressionForGeneration init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                               const class GGS_location & inOperand1,
+                                                                               const class GGS_Location & inOperand1,
                                                                                const class GGS_S_33__32_ & inOperand2,
                                                                                Compiler * inCompiler
                                                                                COMMA_LOCATION_ARGS) ;
@@ -7562,7 +7562,7 @@ class cPtr_literalS_33__32_ExpressionForGeneration : public cPtr_semanticExpress
 
 //--------------------------------- Initializers
   public: void literalS_33__32_ExpressionForGeneration_init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                         const class GGS_location & inOperand1,
+                                                                         const class GGS_Location & inOperand1,
                                                                          const class GGS_S_33__32_ & inOperand2,
                                                                          Compiler * inCompiler) ;
 
@@ -7585,7 +7585,7 @@ class cPtr_literalS_33__32_ExpressionForGeneration : public cPtr_semanticExpress
 
 //--- Constructor
   public: cPtr_literalS_33__32_ExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                        const GGS_location & in_mLocation,
+                                                        const GGS_Location & in_mLocation,
                                                         const GGS_S_33__32_ & in_mValue,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) ;
@@ -7621,7 +7621,7 @@ class GGS_literalS_36__34_ExpressionForGeneration : public GGS_semanticExpressio
 
 //--------------------------------- Initializers
   public: static GGS_literalS_36__34_ExpressionForGeneration init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                               const class GGS_location & inOperand1,
+                                                                               const class GGS_Location & inOperand1,
                                                                                const class GGS_S_36__34_ & inOperand2,
                                                                                Compiler * inCompiler
                                                                                COMMA_LOCATION_ARGS) ;
@@ -7651,7 +7651,7 @@ class cPtr_literalS_36__34_ExpressionForGeneration : public cPtr_semanticExpress
 
 //--------------------------------- Initializers
   public: void literalS_36__34_ExpressionForGeneration_init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                         const class GGS_location & inOperand1,
+                                                                         const class GGS_Location & inOperand1,
                                                                          const class GGS_S_36__34_ & inOperand2,
                                                                          Compiler * inCompiler) ;
 
@@ -7674,7 +7674,7 @@ class cPtr_literalS_36__34_ExpressionForGeneration : public cPtr_semanticExpress
 
 //--- Constructor
   public: cPtr_literalS_36__34_ExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                        const GGS_location & in_mLocation,
+                                                        const GGS_Location & in_mLocation,
                                                         const GGS_S_36__34_ & in_mValue,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) ;
@@ -7710,7 +7710,7 @@ class GGS_literalBigIntExpressionForGeneration : public GGS_semanticExpressionFo
 
 //--------------------------------- Initializers
   public: static GGS_literalBigIntExpressionForGeneration init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                            const class GGS_location & inOperand1,
+                                                                            const class GGS_Location & inOperand1,
                                                                             const class GGS_BigInt & inOperand2,
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) ;
@@ -7740,7 +7740,7 @@ class cPtr_literalBigIntExpressionForGeneration : public cPtr_semanticExpression
 
 //--------------------------------- Initializers
   public: void literalBigIntExpressionForGeneration_init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                      const class GGS_location & inOperand1,
+                                                                      const class GGS_Location & inOperand1,
                                                                       const class GGS_BigInt & inOperand2,
                                                                       Compiler * inCompiler) ;
 
@@ -7763,7 +7763,7 @@ class cPtr_literalBigIntExpressionForGeneration : public cPtr_semanticExpression
 
 //--- Constructor
   public: cPtr_literalBigIntExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                     const GGS_location & in_mLocation,
+                                                     const GGS_Location & in_mLocation,
                                                      const GGS_BigInt & in_mValue,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
@@ -7791,7 +7791,7 @@ class GGS_literalStringExpressionAST : public GGS_semanticExpressionAST {
   public: GGS_literalStringExpressionAST (const class cPtr_literalStringExpressionAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-  public: class GGS_location readProperty_mLocation (void) const ;
+  public: class GGS_Location readProperty_mLocation (void) const ;
 
   public: class GGS__5B_string_5D_ readProperty_mStringSequence (void) const ;
 
@@ -7800,7 +7800,7 @@ class GGS_literalStringExpressionAST : public GGS_semanticExpressionAST {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_literalStringExpressionAST init_21__21_ (const class GGS_location & inOperand0,
+  public: static GGS_literalStringExpressionAST init_21__21_ (const class GGS_Location & inOperand0,
                                                               const class GGS__5B_string_5D_ & inOperand1,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) ;
@@ -7829,7 +7829,7 @@ class GGS_literalStringExpressionAST : public GGS_semanticExpressionAST {
 class cPtr_literalStringExpressionAST : public cPtr_semanticExpressionAST {
 
 //--------------------------------- Initializers
-  public: void literalStringExpressionAST_init_21__21_ (const class GGS_location & inOperand0,
+  public: void literalStringExpressionAST_init_21__21_ (const class GGS_Location & inOperand0,
                                                         const class GGS__5B_string_5D_ & inOperand1,
                                                         Compiler * inCompiler) ;
 
@@ -7850,7 +7850,7 @@ class cPtr_literalStringExpressionAST : public cPtr_semanticExpressionAST {
 
 
 //--- Properties
-  public: GGS_location mProperty_mLocation ;
+  public: GGS_Location mProperty_mLocation ;
   public: GGS__5B_string_5D_ mProperty_mStringSequence ;
 
 
@@ -7858,7 +7858,7 @@ class cPtr_literalStringExpressionAST : public cPtr_semanticExpressionAST {
   public: cPtr_literalStringExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_literalStringExpressionAST (const GGS_location & in_mLocation,
+  public: cPtr_literalStringExpressionAST (const GGS_Location & in_mLocation,
                                            const GGS__5B_string_5D_ & in_mStringSequence,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) ;
@@ -7894,7 +7894,7 @@ class GGS_literalStringExpressionForGeneration : public GGS_semanticExpressionFo
 
 //--------------------------------- Initializers
   public: static GGS_literalStringExpressionForGeneration init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                            const class GGS_location & inOperand1,
+                                                                            const class GGS_Location & inOperand1,
                                                                             const class GGS_string & inOperand2,
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) ;
@@ -7924,7 +7924,7 @@ class cPtr_literalStringExpressionForGeneration : public cPtr_semanticExpression
 
 //--------------------------------- Initializers
   public: void literalStringExpressionForGeneration_init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                      const class GGS_location & inOperand1,
+                                                                      const class GGS_Location & inOperand1,
                                                                       const class GGS_string & inOperand2,
                                                                       Compiler * inCompiler) ;
 
@@ -7947,7 +7947,7 @@ class cPtr_literalStringExpressionForGeneration : public cPtr_semanticExpression
 
 //--- Constructor
   public: cPtr_literalStringExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                     const GGS_location & in_mLocation,
+                                                     const GGS_Location & in_mLocation,
                                                      const GGS_string & in_mString,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
@@ -7975,7 +7975,7 @@ class GGS_unaryMinusExpressionAST : public GGS_semanticExpressionAST {
   public: GGS_unaryMinusExpressionAST (const class cPtr_unaryMinusExpressionAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-  public: class GGS_location readProperty_mOperatorLocation (void) const ;
+  public: class GGS_Location readProperty_mOperatorLocation (void) const ;
 
   public: class GGS_semanticExpressionAST readProperty_mExpression (void) const ;
 
@@ -7984,7 +7984,7 @@ class GGS_unaryMinusExpressionAST : public GGS_semanticExpressionAST {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_unaryMinusExpressionAST init_21__21_ (const class GGS_location & inOperand0,
+  public: static GGS_unaryMinusExpressionAST init_21__21_ (const class GGS_Location & inOperand0,
                                                            const class GGS_semanticExpressionAST & inOperand1,
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) ;
@@ -8013,7 +8013,7 @@ class GGS_unaryMinusExpressionAST : public GGS_semanticExpressionAST {
 class cPtr_unaryMinusExpressionAST : public cPtr_semanticExpressionAST {
 
 //--------------------------------- Initializers
-  public: void unaryMinusExpressionAST_init_21__21_ (const class GGS_location & inOperand0,
+  public: void unaryMinusExpressionAST_init_21__21_ (const class GGS_Location & inOperand0,
                                                      const class GGS_semanticExpressionAST & inOperand1,
                                                      Compiler * inCompiler) ;
 
@@ -8034,7 +8034,7 @@ class cPtr_unaryMinusExpressionAST : public cPtr_semanticExpressionAST {
 
 
 //--- Properties
-  public: GGS_location mProperty_mOperatorLocation ;
+  public: GGS_Location mProperty_mOperatorLocation ;
   public: GGS_semanticExpressionAST mProperty_mExpression ;
 
 
@@ -8042,7 +8042,7 @@ class cPtr_unaryMinusExpressionAST : public cPtr_semanticExpressionAST {
   public: cPtr_unaryMinusExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_unaryMinusExpressionAST (const GGS_location & in_mOperatorLocation,
+  public: cPtr_unaryMinusExpressionAST (const GGS_Location & in_mOperatorLocation,
                                         const GGS_semanticExpressionAST & in_mExpression,
                                         Compiler * inCompiler
                                         COMMA_LOCATION_ARGS) ;
@@ -8078,7 +8078,7 @@ class GGS_unaryMinusExpressionForGeneration : public GGS_semanticExpressionForGe
 
 //--------------------------------- Initializers
   public: static GGS_unaryMinusExpressionForGeneration init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                         const class GGS_location & inOperand1,
+                                                                         const class GGS_Location & inOperand1,
                                                                          const class GGS_semanticExpressionForGeneration & inOperand2,
                                                                          Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) ;
@@ -8108,7 +8108,7 @@ class cPtr_unaryMinusExpressionForGeneration : public cPtr_semanticExpressionFor
 
 //--------------------------------- Initializers
   public: void unaryMinusExpressionForGeneration_init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                   const class GGS_location & inOperand1,
+                                                                   const class GGS_Location & inOperand1,
                                                                    const class GGS_semanticExpressionForGeneration & inOperand2,
                                                                    Compiler * inCompiler) ;
 
@@ -8131,7 +8131,7 @@ class cPtr_unaryMinusExpressionForGeneration : public cPtr_semanticExpressionFor
 
 //--- Constructor
   public: cPtr_unaryMinusExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                  const GGS_location & in_mLocation,
+                                                  const GGS_Location & in_mLocation,
                                                   const GGS_semanticExpressionForGeneration & in_mExpression,
                                                   Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) ;
@@ -8159,7 +8159,7 @@ class GGS_notExpressionAST : public GGS_semanticExpressionAST {
   public: GGS_notExpressionAST (const class cPtr_notExpressionAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-  public: class GGS_location readProperty_mOperatorLocation (void) const ;
+  public: class GGS_Location readProperty_mOperatorLocation (void) const ;
 
   public: class GGS_semanticExpressionAST readProperty_mExpression (void) const ;
 
@@ -8168,7 +8168,7 @@ class GGS_notExpressionAST : public GGS_semanticExpressionAST {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_notExpressionAST init_21__21_ (const class GGS_location & inOperand0,
+  public: static GGS_notExpressionAST init_21__21_ (const class GGS_Location & inOperand0,
                                                     const class GGS_semanticExpressionAST & inOperand1,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) ;
@@ -8197,7 +8197,7 @@ class GGS_notExpressionAST : public GGS_semanticExpressionAST {
 class cPtr_notExpressionAST : public cPtr_semanticExpressionAST {
 
 //--------------------------------- Initializers
-  public: void notExpressionAST_init_21__21_ (const class GGS_location & inOperand0,
+  public: void notExpressionAST_init_21__21_ (const class GGS_Location & inOperand0,
                                               const class GGS_semanticExpressionAST & inOperand1,
                                               Compiler * inCompiler) ;
 
@@ -8218,7 +8218,7 @@ class cPtr_notExpressionAST : public cPtr_semanticExpressionAST {
 
 
 //--- Properties
-  public: GGS_location mProperty_mOperatorLocation ;
+  public: GGS_Location mProperty_mOperatorLocation ;
   public: GGS_semanticExpressionAST mProperty_mExpression ;
 
 
@@ -8226,7 +8226,7 @@ class cPtr_notExpressionAST : public cPtr_semanticExpressionAST {
   public: cPtr_notExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_notExpressionAST (const GGS_location & in_mOperatorLocation,
+  public: cPtr_notExpressionAST (const GGS_Location & in_mOperatorLocation,
                                  const GGS_semanticExpressionAST & in_mExpression,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
@@ -8262,7 +8262,7 @@ class GGS_notExpressionForGeneration : public GGS_semanticExpressionForGeneratio
 
 //--------------------------------- Initializers
   public: static GGS_notExpressionForGeneration init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                  const class GGS_location & inOperand1,
+                                                                  const class GGS_Location & inOperand1,
                                                                   const class GGS_semanticExpressionForGeneration & inOperand2,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) ;
@@ -8292,7 +8292,7 @@ class cPtr_notExpressionForGeneration : public cPtr_semanticExpressionForGenerat
 
 //--------------------------------- Initializers
   public: void notExpressionForGeneration_init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                            const class GGS_location & inOperand1,
+                                                            const class GGS_Location & inOperand1,
                                                             const class GGS_semanticExpressionForGeneration & inOperand2,
                                                             Compiler * inCompiler) ;
 
@@ -8315,7 +8315,7 @@ class cPtr_notExpressionForGeneration : public cPtr_semanticExpressionForGenerat
 
 //--- Constructor
   public: cPtr_notExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                           const GGS_location & in_mLocation,
+                                           const GGS_Location & in_mLocation,
                                            const GGS_semanticExpressionForGeneration & in_mExpression,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) ;
@@ -8343,7 +8343,7 @@ class GGS_unaryWrappingMinusExpressionAST : public GGS_semanticExpressionAST {
   public: GGS_unaryWrappingMinusExpressionAST (const class cPtr_unaryWrappingMinusExpressionAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-  public: class GGS_location readProperty_mOperatorLocation (void) const ;
+  public: class GGS_Location readProperty_mOperatorLocation (void) const ;
 
   public: class GGS_semanticExpressionAST readProperty_mExpression (void) const ;
 
@@ -8352,7 +8352,7 @@ class GGS_unaryWrappingMinusExpressionAST : public GGS_semanticExpressionAST {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_unaryWrappingMinusExpressionAST init_21__21_ (const class GGS_location & inOperand0,
+  public: static GGS_unaryWrappingMinusExpressionAST init_21__21_ (const class GGS_Location & inOperand0,
                                                                    const class GGS_semanticExpressionAST & inOperand1,
                                                                    Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) ;
@@ -8381,7 +8381,7 @@ class GGS_unaryWrappingMinusExpressionAST : public GGS_semanticExpressionAST {
 class cPtr_unaryWrappingMinusExpressionAST : public cPtr_semanticExpressionAST {
 
 //--------------------------------- Initializers
-  public: void unaryWrappingMinusExpressionAST_init_21__21_ (const class GGS_location & inOperand0,
+  public: void unaryWrappingMinusExpressionAST_init_21__21_ (const class GGS_Location & inOperand0,
                                                              const class GGS_semanticExpressionAST & inOperand1,
                                                              Compiler * inCompiler) ;
 
@@ -8402,7 +8402,7 @@ class cPtr_unaryWrappingMinusExpressionAST : public cPtr_semanticExpressionAST {
 
 
 //--- Properties
-  public: GGS_location mProperty_mOperatorLocation ;
+  public: GGS_Location mProperty_mOperatorLocation ;
   public: GGS_semanticExpressionAST mProperty_mExpression ;
 
 
@@ -8410,7 +8410,7 @@ class cPtr_unaryWrappingMinusExpressionAST : public cPtr_semanticExpressionAST {
   public: cPtr_unaryWrappingMinusExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_unaryWrappingMinusExpressionAST (const GGS_location & in_mOperatorLocation,
+  public: cPtr_unaryWrappingMinusExpressionAST (const GGS_Location & in_mOperatorLocation,
                                                 const GGS_semanticExpressionAST & in_mExpression,
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) ;
@@ -8446,7 +8446,7 @@ class GGS_unaryWrappingMinusExpressionForGeneration : public GGS_semanticExpress
 
 //--------------------------------- Initializers
   public: static GGS_unaryWrappingMinusExpressionForGeneration init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                                 const class GGS_location & inOperand1,
+                                                                                 const class GGS_Location & inOperand1,
                                                                                  const class GGS_semanticExpressionForGeneration & inOperand2,
                                                                                  Compiler * inCompiler
                                                                                  COMMA_LOCATION_ARGS) ;
@@ -8476,7 +8476,7 @@ class cPtr_unaryWrappingMinusExpressionForGeneration : public cPtr_semanticExpre
 
 //--------------------------------- Initializers
   public: void unaryWrappingMinusExpressionForGeneration_init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                           const class GGS_location & inOperand1,
+                                                                           const class GGS_Location & inOperand1,
                                                                            const class GGS_semanticExpressionForGeneration & inOperand2,
                                                                            Compiler * inCompiler) ;
 
@@ -8499,7 +8499,7 @@ class cPtr_unaryWrappingMinusExpressionForGeneration : public cPtr_semanticExpre
 
 //--- Constructor
   public: cPtr_unaryWrappingMinusExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                          const GGS_location & in_mLocation,
+                                                          const GGS_Location & in_mLocation,
                                                           const GGS_semanticExpressionForGeneration & in_mExpression,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) ;
@@ -8636,7 +8636,7 @@ class GGS_filewrapperStaticPathInExpressionForGeneration : public GGS_semanticEx
 
 //--------------------------------- Initializers
   public: static GGS_filewrapperStaticPathInExpressionForGeneration init_21__21__21__21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                                                  const class GGS_location & inOperand1,
+                                                                                                  const class GGS_Location & inOperand1,
                                                                                                   const class GGS_unifiedTypeMapEntry & inOperand2,
                                                                                                   const class GGS_string & inOperand3,
                                                                                                   const class GGS_u_33__32_ & inOperand4,
@@ -8669,7 +8669,7 @@ class cPtr_filewrapperStaticPathInExpressionForGeneration : public cPtr_semantic
 
 //--------------------------------- Initializers
   public: void filewrapperStaticPathInExpressionForGeneration_init_21__21__21__21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                                            const class GGS_location & inOperand1,
+                                                                                            const class GGS_Location & inOperand1,
                                                                                             const class GGS_unifiedTypeMapEntry & inOperand2,
                                                                                             const class GGS_string & inOperand3,
                                                                                             const class GGS_u_33__32_ & inOperand4,
@@ -8698,7 +8698,7 @@ class cPtr_filewrapperStaticPathInExpressionForGeneration : public cPtr_semantic
 
 //--- Constructor
   public: cPtr_filewrapperStaticPathInExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                               const GGS_location & in_mLocation,
+                                                               const GGS_Location & in_mLocation,
                                                                const GGS_unifiedTypeMapEntry & in_filewrapperType,
                                                                const GGS_string & in_mFilewrapperName,
                                                                const GGS_u_33__32_ & in_mFilewrapperFileIndex,
@@ -8733,7 +8733,7 @@ class GGS_initializerCallAST : public GGS_semanticExpressionAST {
 
   public: class GGS__5B_actualOutputArgumentAST_5D_ readProperty_mExpressions (void) const ;
 
-  public: class GGS_location readProperty_mEndOfExpressions (void) const ;
+  public: class GGS_Location readProperty_mEndOfExpressions (void) const ;
 
 
 
@@ -8742,7 +8742,7 @@ class GGS_initializerCallAST : public GGS_semanticExpressionAST {
 //--------------------------------- Initializers
   public: static GGS_initializerCallAST init_21__21__21_ (const class GGS_lstring & inOperand0,
                                                           const class GGS__5B_actualOutputArgumentAST_5D_ & inOperand1,
-                                                          const class GGS_location & inOperand2,
+                                                          const class GGS_Location & inOperand2,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) ;
 
@@ -8772,7 +8772,7 @@ class cPtr_initializerCallAST : public cPtr_semanticExpressionAST {
 //--------------------------------- Initializers
   public: void initializerCallAST_init_21__21__21_ (const class GGS_lstring & inOperand0,
                                                     const class GGS__5B_actualOutputArgumentAST_5D_ & inOperand1,
-                                                    const class GGS_location & inOperand2,
+                                                    const class GGS_Location & inOperand2,
                                                     Compiler * inCompiler) ;
 
 
@@ -8794,7 +8794,7 @@ class cPtr_initializerCallAST : public cPtr_semanticExpressionAST {
 //--- Properties
   public: GGS_lstring mProperty_mTypeName ;
   public: GGS__5B_actualOutputArgumentAST_5D_ mProperty_mExpressions ;
-  public: GGS_location mProperty_mEndOfExpressions ;
+  public: GGS_Location mProperty_mEndOfExpressions ;
 
 
 //--- Default constructor
@@ -8803,7 +8803,7 @@ class cPtr_initializerCallAST : public cPtr_semanticExpressionAST {
 //--- Constructor
   public: cPtr_initializerCallAST (const GGS_lstring & in_mTypeName,
                                    const GGS__5B_actualOutputArgumentAST_5D_ & in_mExpressions,
-                                   const GGS_location & in_mEndOfExpressions,
+                                   const GGS_Location & in_mEndOfExpressions,
                                    Compiler * inCompiler
                                    COMMA_LOCATION_ARGS) ;
 

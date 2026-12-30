@@ -35,7 +35,7 @@ syntax extension galgas4Syntax {
 
   rule <semantic_instruction> (?!@galgasDeclarationAST ioDeclarations,
                                !@semanticInstructionAST outInstruction) {
-    let instructionLocation = @location.here
+    let instructionLocation = @Location.here
     $@type$ (?let @lstring mTypeName) indexing (typeReferenceInTypeMethod)
     $.$
     $identifier$ (?let @lstring mMethodName)

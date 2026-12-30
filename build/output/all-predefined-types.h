@@ -2089,7 +2089,7 @@ class GGS_filewrapper final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   @location type
+//   Location type
 //--------------------------------------------------------------------------------------------------
 
 #include "LocationInSource.h"
@@ -2097,7 +2097,7 @@ class GGS_filewrapper final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_location {
+class GGS_Location {
 //--------------------------------- Private properties
   private: class InternalLocation * mInternalLocation ;
 
@@ -2110,39 +2110,39 @@ class GGS_location {
   public: SourceTextInString sourceText (void) const ;
 
 //--------------------------------- Default constructor
-  public: GGS_location (void) ;
+  public: GGS_Location (void) ;
 
 //--------------------------------- Handle copy
-  public: GGS_location (const GGS_location & inSource) ;
-  public: GGS_location & operator = (const GGS_location & inSource) ;
+  public: GGS_Location (const GGS_Location & inSource) ;
+  public: GGS_Location & operator = (const GGS_Location & inSource) ;
 
 //--------------------------------- Destructor
-  public: virtual ~ GGS_location (void) ;
+  public: virtual ~ GGS_Location (void) ;
 
 //--------------------------------- Native constructor
-  public: GGS_location (const LocationInSource & inStartLocationInSource,
+  public: GGS_Location (const LocationInSource & inStartLocationInSource,
                         const LocationInSource & inEndLocationInSource,
                         const SourceTextInString & inSourceText) ;
 //-- Start of type generic part
 
 //--------------------------------- Initializers
 //--------------------------------- GALGAS class functions
-  public: static class GGS_location class_func_here (Compiler * inCompiler
+  public: static class GGS_Location class_func_here (Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
 
-  public: static class GGS_location class_func_next (Compiler * inCompiler
+  public: static class GGS_Location class_func_next (Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
 
-  public: static class GGS_location class_func_nowhere (LOCATION_ARGS) ;
+  public: static class GGS_Location class_func_nowhere (LOCATION_ARGS) ;
 
-  public: static class GGS_location class_func_separator (Compiler * inCompiler
+  public: static class GGS_Location class_func_separator (Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
   public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_location & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_Location & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -2150,7 +2150,7 @@ class GGS_location {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_location getter_advancing (const class GGS_u_33__32_ & constinOperand0
+  public: class GGS_Location getter_advancing (const class GGS_u_33__32_ & constinOperand0
                                                COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_u_33__32_ getter_endColumn (Compiler * inCompiler
@@ -2170,7 +2170,7 @@ class GGS_location {
 
   public: class GGS_Bool getter_isNowhere (LOCATION_ARGS) const ;
 
-  public: class GGS_location getter_setting (const class GGS_u_33__32_ & constinOperand0
+  public: class GGS_Location getter_setting (const class GGS_u_33__32_ & constinOperand0
                                              COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_u_33__32_ getter_startColumn (Compiler * inCompiler
@@ -2185,7 +2185,7 @@ class GGS_location {
   public: class GGS_string getter_startLocationString (Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_location getter_union (const class GGS_location & constinOperand0,
+  public: class GGS_Location getter_union (const class GGS_Location & constinOperand0,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) const ;
 
@@ -3599,8 +3599,8 @@ class GGS_lstring final {
     return mProperty_string ;
   }
 
-  public: GGS_location mProperty_location ;
-  public: inline GGS_location readProperty_location (void) const {
+  public: GGS_Location mProperty_location ;
+  public: inline GGS_Location readProperty_location (void) const {
     return mProperty_location ;
   }
 
@@ -3616,7 +3616,7 @@ class GGS_lstring final {
     mProperty_string = inValue ;
   }
 
-  public: inline void setter_setLocation (const GGS_location & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setLocation (const GGS_Location & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_location = inValue ;
   }
 
@@ -3625,7 +3625,7 @@ class GGS_lstring final {
 
 //--------------------------------- Native constructor
   public: GGS_lstring (const GGS_string & in_string,
-                       const GGS_location & in_location) ;
+                       const GGS_Location & in_location) ;
 
 //--------------------------------- Copy constructor
   public: GGS_lstring (const GGS_lstring & inSource) ;
@@ -3637,7 +3637,7 @@ class GGS_lstring final {
 
 //--------------------------------- Initializers
   public: static GGS_lstring init_21__21_ (const class GGS_string & inOperand0,
-                                           const class GGS_location & inOperand1,
+                                           const class GGS_Location & inOperand1,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) ;
 
@@ -4018,8 +4018,8 @@ class GGS_lBool final {
     return mProperty_bool ;
   }
 
-  public: GGS_location mProperty_location ;
-  public: inline GGS_location readProperty_location (void) const {
+  public: GGS_Location mProperty_location ;
+  public: inline GGS_Location readProperty_location (void) const {
     return mProperty_location ;
   }
 
@@ -4035,7 +4035,7 @@ class GGS_lBool final {
     mProperty_bool = inValue ;
   }
 
-  public: inline void setter_setLocation (const GGS_location & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setLocation (const GGS_Location & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_location = inValue ;
   }
 
@@ -4044,7 +4044,7 @@ class GGS_lBool final {
 
 //--------------------------------- Native constructor
   public: GGS_lBool (const GGS_Bool & in_bool,
-                     const GGS_location & in_location) ;
+                     const GGS_Location & in_location) ;
 
 //--------------------------------- Copy constructor
   public: GGS_lBool (const GGS_lBool & inSource) ;
@@ -4056,7 +4056,7 @@ class GGS_lBool final {
 
 //--------------------------------- Initializers
   public: static GGS_lBool init_21__21_ (const class GGS_Bool & inOperand0,
-                                         const class GGS_location & inOperand1,
+                                         const class GGS_Location & inOperand1,
                                          Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) ;
 
@@ -4091,8 +4091,8 @@ class GGS_lBigInt final {
     return mProperty_bigint ;
   }
 
-  public: GGS_location mProperty_location ;
-  public: inline GGS_location readProperty_location (void) const {
+  public: GGS_Location mProperty_location ;
+  public: inline GGS_Location readProperty_location (void) const {
     return mProperty_location ;
   }
 
@@ -4108,7 +4108,7 @@ class GGS_lBigInt final {
     mProperty_bigint = inValue ;
   }
 
-  public: inline void setter_setLocation (const GGS_location & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setLocation (const GGS_Location & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_location = inValue ;
   }
 
@@ -4117,7 +4117,7 @@ class GGS_lBigInt final {
 
 //--------------------------------- Native constructor
   public: GGS_lBigInt (const GGS_BigInt & in_bigint,
-                       const GGS_location & in_location) ;
+                       const GGS_Location & in_location) ;
 
 //--------------------------------- Copy constructor
   public: GGS_lBigInt (const GGS_lBigInt & inSource) ;
@@ -4129,7 +4129,7 @@ class GGS_lBigInt final {
 
 //--------------------------------- Initializers
   public: static GGS_lBigInt init_21__21_ (const class GGS_BigInt & inOperand0,
-                                           const class GGS_location & inOperand1,
+                                           const class GGS_Location & inOperand1,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) ;
 
@@ -4164,8 +4164,8 @@ class GGS_lChar final {
     return mProperty_char ;
   }
 
-  public: GGS_location mProperty_location ;
-  public: inline GGS_location readProperty_location (void) const {
+  public: GGS_Location mProperty_location ;
+  public: inline GGS_Location readProperty_location (void) const {
     return mProperty_location ;
   }
 
@@ -4181,7 +4181,7 @@ class GGS_lChar final {
     mProperty_char = inValue ;
   }
 
-  public: inline void setter_setLocation (const GGS_location & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setLocation (const GGS_Location & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_location = inValue ;
   }
 
@@ -4190,7 +4190,7 @@ class GGS_lChar final {
 
 //--------------------------------- Native constructor
   public: GGS_lChar (const GGS_Char & in_char,
-                     const GGS_location & in_location) ;
+                     const GGS_Location & in_location) ;
 
 //--------------------------------- Copy constructor
   public: GGS_lChar (const GGS_lChar & inSource) ;
@@ -4202,7 +4202,7 @@ class GGS_lChar final {
 
 //--------------------------------- Initializers
   public: static GGS_lChar init_21__21_ (const class GGS_Char & inOperand0,
-                                         const class GGS_location & inOperand1,
+                                         const class GGS_Location & inOperand1,
                                          Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) ;
 
@@ -4237,8 +4237,8 @@ class GGS_lF_36__34_ final {
     return mProperty_f_36__34_ ;
   }
 
-  public: GGS_location mProperty_location ;
-  public: inline GGS_location readProperty_location (void) const {
+  public: GGS_Location mProperty_location ;
+  public: inline GGS_Location readProperty_location (void) const {
     return mProperty_location ;
   }
 
@@ -4254,7 +4254,7 @@ class GGS_lF_36__34_ final {
     mProperty_f_36__34_ = inValue ;
   }
 
-  public: inline void setter_setLocation (const GGS_location & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setLocation (const GGS_Location & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_location = inValue ;
   }
 
@@ -4263,7 +4263,7 @@ class GGS_lF_36__34_ final {
 
 //--------------------------------- Native constructor
   public: GGS_lF_36__34_ (const GGS_F_36__34_ & in_f_36__34_,
-                          const GGS_location & in_location) ;
+                          const GGS_Location & in_location) ;
 
 //--------------------------------- Copy constructor
   public: GGS_lF_36__34_ (const GGS_lF_36__34_ & inSource) ;
@@ -4275,7 +4275,7 @@ class GGS_lF_36__34_ final {
 
 //--------------------------------- Initializers
   public: static GGS_lF_36__34_ init_21__21_ (const class GGS_F_36__34_ & inOperand0,
-                                              const class GGS_location & inOperand1,
+                                              const class GGS_Location & inOperand1,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) ;
 
@@ -4310,8 +4310,8 @@ class GGS_lS_33__32_ final {
     return mProperty_s_33__32_ ;
   }
 
-  public: GGS_location mProperty_location ;
-  public: inline GGS_location readProperty_location (void) const {
+  public: GGS_Location mProperty_location ;
+  public: inline GGS_Location readProperty_location (void) const {
     return mProperty_location ;
   }
 
@@ -4327,7 +4327,7 @@ class GGS_lS_33__32_ final {
     mProperty_s_33__32_ = inValue ;
   }
 
-  public: inline void setter_setLocation (const GGS_location & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setLocation (const GGS_Location & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_location = inValue ;
   }
 
@@ -4336,7 +4336,7 @@ class GGS_lS_33__32_ final {
 
 //--------------------------------- Native constructor
   public: GGS_lS_33__32_ (const GGS_S_33__32_ & in_s_33__32_,
-                          const GGS_location & in_location) ;
+                          const GGS_Location & in_location) ;
 
 //--------------------------------- Copy constructor
   public: GGS_lS_33__32_ (const GGS_lS_33__32_ & inSource) ;
@@ -4348,7 +4348,7 @@ class GGS_lS_33__32_ final {
 
 //--------------------------------- Initializers
   public: static GGS_lS_33__32_ init_21__21_ (const class GGS_S_33__32_ & inOperand0,
-                                              const class GGS_location & inOperand1,
+                                              const class GGS_Location & inOperand1,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) ;
 
@@ -4383,8 +4383,8 @@ class GGS_lS_36__34_ final {
     return mProperty_s_36__34_ ;
   }
 
-  public: GGS_location mProperty_location ;
-  public: inline GGS_location readProperty_location (void) const {
+  public: GGS_Location mProperty_location ;
+  public: inline GGS_Location readProperty_location (void) const {
     return mProperty_location ;
   }
 
@@ -4400,7 +4400,7 @@ class GGS_lS_36__34_ final {
     mProperty_s_36__34_ = inValue ;
   }
 
-  public: inline void setter_setLocation (const GGS_location & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setLocation (const GGS_Location & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_location = inValue ;
   }
 
@@ -4409,7 +4409,7 @@ class GGS_lS_36__34_ final {
 
 //--------------------------------- Native constructor
   public: GGS_lS_36__34_ (const GGS_S_36__34_ & in_s_36__34_,
-                          const GGS_location & in_location) ;
+                          const GGS_Location & in_location) ;
 
 //--------------------------------- Copy constructor
   public: GGS_lS_36__34_ (const GGS_lS_36__34_ & inSource) ;
@@ -4421,7 +4421,7 @@ class GGS_lS_36__34_ final {
 
 //--------------------------------- Initializers
   public: static GGS_lS_36__34_ init_21__21_ (const class GGS_S_36__34_ & inOperand0,
-                                              const class GGS_location & inOperand1,
+                                              const class GGS_Location & inOperand1,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) ;
 
@@ -4456,8 +4456,8 @@ class GGS_lu_33__32_ final {
     return mProperty_u_33__32_ ;
   }
 
-  public: GGS_location mProperty_location ;
-  public: inline GGS_location readProperty_location (void) const {
+  public: GGS_Location mProperty_location ;
+  public: inline GGS_Location readProperty_location (void) const {
     return mProperty_location ;
   }
 
@@ -4473,7 +4473,7 @@ class GGS_lu_33__32_ final {
     mProperty_u_33__32_ = inValue ;
   }
 
-  public: inline void setter_setLocation (const GGS_location & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setLocation (const GGS_Location & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_location = inValue ;
   }
 
@@ -4482,7 +4482,7 @@ class GGS_lu_33__32_ final {
 
 //--------------------------------- Native constructor
   public: GGS_lu_33__32_ (const GGS_u_33__32_ & in_u_33__32_,
-                          const GGS_location & in_location) ;
+                          const GGS_Location & in_location) ;
 
 //--------------------------------- Copy constructor
   public: GGS_lu_33__32_ (const GGS_lu_33__32_ & inSource) ;
@@ -4494,7 +4494,7 @@ class GGS_lu_33__32_ final {
 
 //--------------------------------- Initializers
   public: static GGS_lu_33__32_ init_21__21_ (const class GGS_u_33__32_ & inOperand0,
-                                              const class GGS_location & inOperand1,
+                                              const class GGS_Location & inOperand1,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) ;
 
@@ -4529,8 +4529,8 @@ class GGS_lU_36__34_ final {
     return mProperty_u_36__34_ ;
   }
 
-  public: GGS_location mProperty_location ;
-  public: inline GGS_location readProperty_location (void) const {
+  public: GGS_Location mProperty_location ;
+  public: inline GGS_Location readProperty_location (void) const {
     return mProperty_location ;
   }
 
@@ -4546,7 +4546,7 @@ class GGS_lU_36__34_ final {
     mProperty_u_36__34_ = inValue ;
   }
 
-  public: inline void setter_setLocation (const GGS_location & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setLocation (const GGS_Location & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_location = inValue ;
   }
 
@@ -4555,7 +4555,7 @@ class GGS_lU_36__34_ final {
 
 //--------------------------------- Native constructor
   public: GGS_lU_36__34_ (const GGS_U_36__34_ & in_u_36__34_,
-                          const GGS_location & in_location) ;
+                          const GGS_Location & in_location) ;
 
 //--------------------------------- Copy constructor
   public: GGS_lU_36__34_ (const GGS_lU_36__34_ & inSource) ;
@@ -4567,7 +4567,7 @@ class GGS_lU_36__34_ final {
 
 //--------------------------------- Initializers
   public: static GGS_lU_36__34_ init_21__21_ (const class GGS_U_36__34_ & inOperand0,
-                                              const class GGS_location & inOperand1,
+                                              const class GGS_Location & inOperand1,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) ;
 

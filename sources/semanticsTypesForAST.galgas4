@@ -203,7 +203,7 @@ struct @actualInputParameterAST {
 //--------------------------------------------------------------------------------------------------
 
 abstract class @syntaxInstructionAST {
-  public let @location mInstructionLocation
+  public let @Location mInstructionLocation
 
   abstract proc analyzeSyntaxInstruction (let @lstring inUsefulnessCallerEntityName,
                                           ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
@@ -249,7 +249,7 @@ abstract class @semanticInstructionAST : @syntaxInstructionAST {
 struct @nonTerminalLabelAST {
   public let @lstring mLabelName
   public let [@formalParameterAST] mFormalArgumentList
-  public let @location mEndOfArgumentLocation
+  public let @Location mEndOfArgumentLocation
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -264,9 +264,9 @@ struct @nonterminalDeclarationAST {
 struct @syntaxRuleLabelAST {
   public let @lstring mLabelName
   public let [@formalParameterAST] mFormalArguments
-  public let @location mEndOfArgumentLocation
+  public let @Location mEndOfArgumentLocation
   public let [@syntaxInstructionAST] mSyntaxInstructionList
-  public let @location mEndOfInstructionList
+  public let @Location mEndOfInstructionList
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -284,7 +284,7 @@ struct @syntaxRuleAST {
 
 struct @SyntaxInstructionListAST {
   public let [@syntaxInstructionAST] mSyntaxInstructionList
-  public let @location mEndOf_instructions
+  public let @Location mEndOf_instructions
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -347,7 +347,7 @@ struct @galgas3SyntaxExtensionAST {
 
 struct @prologueEpilogueAST {
   public let [@semanticInstructionAST] mInstructionList
-  public let @location mEndOfInstructionList
+  public let @Location mEndOfInstructionList
 }
 
 //--------------------------------------------------------------------------------------------------

@@ -21,9 +21,9 @@
 
 final class @repeatInstruction : @syntaxInstructionAST {
   private let [@syntaxInstructionAST] mRepeatedInstructionList
-  private let @location mEndOf_repeated_instructions_branch
+  private let @Location mEndOf_repeated_instructions_branch
   private let [@SyntaxInstructionListAST] mRepeatBranchList
-  private let @location mEndOf_repeat_instruction
+  private let @Location mEndOf_repeat_instruction
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -37,18 +37,18 @@ syntax extension galgas4Syntax {
   rule <syntax_instruction> (?!@galgasDeclarationAST ioDeclarations,
                             !@syntaxInstructionAST outInstruction ) {
     $repeat$
-    let mRepeatInstructionLocation = @location.here
+    let mRepeatInstructionLocation = @Location.here
     <syntax_instruction_list>(!?ioDeclarations, ?let [@syntaxInstructionAST] mRepeatedInstructionList)
-    let endOf_repeated_instructions = @location.here
+    let endOf_repeated_instructions = @Location.here
     var mRepeatBranchList = [@SyntaxInstructionListAST] ()
     repeat
       $while$
       <syntax_instruction_list> (!?ioDeclarations, ?let [@syntaxInstructionAST] mInstructionList)
-      mRepeatBranchList ++= @( mInstructionList, @location.here)
+      mRepeatBranchList ++= @( mInstructionList, @Location.here)
     while
     end
     $end$
-    let endOf_repeat_instruction = @location.here
+    let endOf_repeat_instruction = @Location.here
     outInstruction = @repeatInstruction (
       mRepeatInstructionLocation,
       mRepeatedInstructionList,
@@ -187,7 +187,7 @@ final class @repeatInstructionForGeneration : @syntaxInstructionForGeneration {
   private let @string mSyntaxComponentName
   private let @u32 mChoiceIndex
   private let [@semanticInstructionForGeneration] m_repeated_instructionList
-  private let @location mEndOfRepeatedInstructions
+  private let @Location mEndOfRepeatedInstructions
   private let [@semanticInstructionListForGeneration] mListOfSemanticInstructionListForGeneration
 }
 

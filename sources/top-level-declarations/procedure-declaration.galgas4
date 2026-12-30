@@ -39,7 +39,7 @@ syntax extension galgas4Syntax {
     ${$
     <semantic_instruction_list> (!?ioDeclarations, ?let [@semanticInstructionAST] routineInstructionList)
     $}$
-    let endOfInstructionList = @location.here
+    let endOfInstructionList = @Location.here
     ioDeclarations.mDeclarationList ++= @procDeclarationAST (
       !isPredefined: false,
       !isFilePrivate: false,
@@ -70,7 +70,7 @@ syntax extension galgas4Syntax {
     ${$
     <semantic_instruction_list> (!?ioDeclarations, ?let [@semanticInstructionAST] routineInstructionList)
     $}$
-    let endOfInstructionList = @location.here
+    let endOfInstructionList = @Location.here
     ioDeclarations.mDeclarationList ++= @procDeclarationAST (
       !isPredefined: false,
       !isFilePrivate: true,
@@ -90,7 +90,7 @@ syntax extension galgas4Syntax {
 
 final class @procDeclarationAST : @externProcedureDeclarationAST {
   private let [@semanticInstructionAST] mRoutineInstructionList
-  private let @location mEndOfRoutineInstructionList
+  private let @Location mEndOfRoutineInstructionList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

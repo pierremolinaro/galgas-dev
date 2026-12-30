@@ -20,7 +20,7 @@
 //--------------------------------------------------------------------------------------------------
 
 final class @orExpressionAST : @semanticExpressionAST {
-  private let @location mOperatorLocation
+  private let @Location mOperatorLocation
   private let @semanticExpressionAST mLeftExpression
   private let @semanticExpressionAST mRightExpression
 }
@@ -28,7 +28,7 @@ final class @orExpressionAST : @semanticExpressionAST {
 //································································································
 
 final class @orShortExpressionAST : @semanticExpressionAST {
-  private let @location mOperatorLocation
+  private let @Location mOperatorLocation
   private let @semanticExpressionAST mLeftExpression
   private let @semanticExpressionAST mRightExpression
 }
@@ -36,7 +36,7 @@ final class @orShortExpressionAST : @semanticExpressionAST {
 //································································································
 
 final class @xorExpressionAST : @semanticExpressionAST {
-  private let @location mOperatorLocation
+  private let @Location mOperatorLocation
   private let @semanticExpressionAST mLeftExpression
   private let @semanticExpressionAST mRightExpression
 }
@@ -44,7 +44,7 @@ final class @xorExpressionAST : @semanticExpressionAST {
 //································································································
 
 final class @closedSliceExpressionAST : @semanticExpressionAST {
-  private let @location mOperatorLocation
+  private let @Location mOperatorLocation
   private let @semanticExpressionAST mLeftExpression
   private let @semanticExpressionAST mRightExpression
 }
@@ -52,7 +52,7 @@ final class @closedSliceExpressionAST : @semanticExpressionAST {
 //································································································
 
 final class @openedSliceExpressionAST : @semanticExpressionAST {
-  private let @location mOperatorLocation
+  private let @Location mOperatorLocation
   private let @semanticExpressionAST mLeftExpression
   private let @semanticExpressionAST mRightExpression
 }
@@ -70,31 +70,31 @@ syntax extension galgas4Syntax {
     <expression_and> (!?ioDeclarations, ? outExpression)
     repeat
     while
-      let operatorLocation = @location.here
+      let operatorLocation = @Location.here
       $|$
       let leftOperand = outExpression
       <expression_and> (!?ioDeclarations, ?let rightOperand)
       outExpression = @orExpressionAST (operatorLocation, leftOperand, rightOperand)
     while
-      let operatorLocation = @location.here
+      let operatorLocation = @Location.here
       $||$
       let leftOperand = outExpression
       <expression_and> (!?ioDeclarations, ?let rightOperand)
       outExpression = @orShortExpressionAST (operatorLocation, leftOperand, rightOperand)
     while
-      let operatorLocation = @location.here
+      let operatorLocation = @Location.here
       $^$
       let leftOperand = outExpression
       <expression_and> (!?ioDeclarations, ?let rightOperand)
       outExpression = @xorExpressionAST (operatorLocation, leftOperand, rightOperand)
     while
-      let operatorLocation = @location.here
+      let operatorLocation = @Location.here
       $...$
       let leftOperand = outExpression
       <expression_and> (!?ioDeclarations, ?let rightOperand)
       outExpression = @closedSliceExpressionAST (operatorLocation, leftOperand, rightOperand)
     while
-      let operatorLocation = @location.here
+      let operatorLocation = @Location.here
       $..<$
       let leftOperand = outExpression
       <expression_and> (!?ioDeclarations, ?let rightOperand)

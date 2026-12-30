@@ -37,7 +37,7 @@ syntax extension galgas4Syntax {
     <comma_separated_expression> (!?ioDeclarations, ?let testExpression)
     $then$
     <template_string_instruction_list> (!?ioDeclarations, ?let then_instructionList)
-    let endOf_then_branchLocation = @location.here
+    let endOf_then_branchLocation = @Location.here
     let [@templateStringAbstractInstructionAST] else_instructionList
     select
       else_instructionList = @()
@@ -69,9 +69,9 @@ syntax extension galgas4Syntax {
 final class @templateStringIfInstructionAST : @templateStringAbstractInstructionAST {
   public let [@CommaSeparatedExpressionElement] mExpressions
   public let [@templateStringAbstractInstructionAST] m_then_instructionList
-  public let @location mEndOf_then_branch
+  public let @Location mEndOf_then_branch
   public let [@templateStringAbstractInstructionAST] m_else_instructionList
-  public let @location mEndOf_if_instruction
+  public let @Location mEndOf_if_instruction
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -185,7 +185,7 @@ final class @templateStringIfInstructionAST : @templateStringAbstractInstruction
 //································································································
 
 final class @templateStringIfInstructionForGeneration : @templateStringInstructionForGeneration {
-  private let @location mInstructionLocation
+  private let @Location mInstructionLocation
   private let [@CommaSeparatedExpressionElementForGeneration] mExpressions
   private let [@templateStringInstructionForGeneration] m_then_instructionList
   private let [@templateStringInstructionForGeneration] m_else_instructionList

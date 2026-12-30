@@ -1317,7 +1317,7 @@ GGS_nonTerminalLabelAST & GGS_nonTerminalLabelAST::operator = (const GGS_nonTerm
 
 GGS_nonTerminalLabelAST GGS_nonTerminalLabelAST::init_21__21__21_ (const GGS_lstring & in_mLabelName,
                                                                    const GGS__5B_formalParameterAST_5D_ & in_mFormalArgumentList,
-                                                                   const GGS_location & in_mEndOfArgumentLocation,
+                                                                   const GGS_Location & in_mEndOfArgumentLocation,
                                                                    Compiler * inCompiler
                                                                    COMMA_UNUSED_LOCATION_ARGS) {
   GGS_nonTerminalLabelAST result ;
@@ -1337,7 +1337,7 @@ void GGS_nonTerminalLabelAST::setInitializedProperties (Compiler * /* inCompiler
 
 GGS_nonTerminalLabelAST::GGS_nonTerminalLabelAST (const GGS_lstring & inOperand0,
                                                   const GGS__5B_formalParameterAST_5D_ & inOperand1,
-                                                  const GGS_location & inOperand2) :
+                                                  const GGS_Location & inOperand2) :
 mProperty_mLabelName (inOperand0),
 mProperty_mFormalArgumentList (inOperand1),
 mProperty_mEndOfArgumentLocation (inOperand2) {
@@ -3076,10 +3076,10 @@ GGS_u_33__32_ GGS_nonterminalMap::getter_count (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_nonterminalMap::getter_locationForKey (const GGS_string & inKey,
+GGS_Location GGS_nonterminalMap::getter_locationForKey (const GGS_string & inKey,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) const {
-  GGS_location result ;
+  GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
     const SharedGenericPtrWithValueSemantics <GGS_nonterminalMap_2D_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
@@ -3142,12 +3142,12 @@ void GGS_nonterminalMap::performInsert (const GGS_nonterminalMap_2D_element & in
     ) ;
     const GGS_lstring lkey = inElement.mProperty_lkey ;
     if (existingNode.isNotNil ()) {
-      const GGS_location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
+      const GGS_Location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
       inCompiler->semanticErrorWith_K_L_message (lkey, inInsertErrorMessage, lstring_existingKey_location COMMA_THERE) ;
     }else if ((inShadowErrorMessage != nullptr) && (mSharedRoot->overriddenRoot ().isNotNil ())) {
       const auto existingInfo = mSharedRoot->overriddenRoot ()->infoForKey (lkey.mProperty_string.stringValue()) ;
       if (existingInfo.isNotNil ()) {
-        const GGS_location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
+        const GGS_Location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
         inCompiler->semanticErrorWith_K_L_message (lkey, inShadowErrorMessage, lstring_existingKey_location COMMA_THERE) ;
       }
     }
@@ -5445,7 +5445,7 @@ void extensionMethod_displayRuleVertically (const GGS_productionRuleForGrammarAn
   }
   var_arrows_9130.plusAssignOperation(GGS_string ("  \\draw[->] (").add_operation (var_currentNode_8924, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 265)).add_operation (GGS_string (") -- ("), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 265)).add_operation (var_lastNodeName_9711, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 265)).add_operation (GGS_string (") ;\n"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 265)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 265)) ;
   const GGS_productionRuleForGrammarAnalysis temp_5 = inObject ;
-  GGS_location var_loc_9831 = temp_5.readProperty_mLeftNonterminalSymbol ().readProperty_location () ;
+  GGS_Location var_loc_9831 = temp_5.readProperty_mLeftNonterminalSymbol ().readProperty_location () ;
   ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("\\ruleSubsection{").add_operation (function_escapeForTex (constinArgument_inSyntaxComponentName, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 269)), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 268)).add_operation (GGS_string ("}{"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 269)).add_operation (function_escapeForTex (var_loc_9831.getter_file (inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 271)).getter_lastPathComponent (SOURCE_FILE ("production-rules-in-tex.galgas4", 271)).getter_deletingPathExtension (SOURCE_FILE ("production-rules-in-tex.galgas4", 271)), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 271)), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 270)).add_operation (GGS_string ("}{"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 271)).add_operation (function_escapeForTex (var_loc_9831.getter_startLine (inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 272)).getter_string (SOURCE_FILE ("production-rules-in-tex.galgas4", 272)), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 272)), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 272)).add_operation (GGS_string ("}\n\n"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 272)).add_operation (GGS_string ("\\begin{tikzpicture}\n"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 273)).add_operation (GGS_string ("  \\matrix[column sep=\\ruleMatrixColumnSeparation, row sep=\\ruleMatrixRowSeparation] {\n"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 274)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 268)) ;
   DownEnumerator__5B_row_5D_ enumerator_10240 (var_rowArray_8961) ;
   while (enumerator_10240.hasCurrentObject ()) {
@@ -6091,8 +6091,8 @@ class GraphNode_usefulEntitiesGraph final {
   public: const String mKey ;
   public: const uint32_t mNodeID ;
   public: GGS_lstring mElement ;
-  public: GGS_location mDefinitionLocation ;
-  public: GenericUniqueArray <GGS_location> mReferenceLocationArray ;
+  public: GGS_Location mDefinitionLocation ;
+  public: GenericUniqueArray <GGS_Location> mReferenceLocationArray ;
   public: bool mIsDefined ;
 
 //--- Constructors
@@ -6140,7 +6140,7 @@ class SharedGraph_usefulEntitiesGraph : public SharedObject {
   public: bool isNodeDefined (const String & inKey) const ;
 
 //--- locationForKey
-  public: GGS_location locationForKey (const String & inKey,
+  public: GGS_Location locationForKey (const String & inKey,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) const ;
 
@@ -6166,9 +6166,9 @@ class SharedGraph_usefulEntitiesGraph : public SharedObject {
                                 COMMA_LOCATION_ARGS) ;
 
   public: void addEdge (const String & inSourceNodeKey,
-                        const GGS_location & inSourceNodeLocation,
+                        const GGS_Location & inSourceNodeLocation,
                         const String & inTargetNodeKey,
-                        const GGS_location & inTargetNodeLocation) ;
+                        const GGS_Location & inTargetNodeLocation) ;
 
   public: void removeEdgesToDominators (LOCATION_ARGS) ;
 
@@ -6447,10 +6447,10 @@ bool SharedGraph_usefulEntitiesGraph::isNodeDefined (const String & inKey) const
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_usefulEntitiesGraph::getter_locationForKey (const GGS_string & inKey,
+GGS_Location GGS_usefulEntitiesGraph::getter_locationForKey (const GGS_string & inKey,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) const {
-  GGS_location result ;
+  GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
     result = mSharedGraph->locationForKey (inKey.stringValue (), inCompiler COMMA_THERE) ;
   }
@@ -6459,10 +6459,10 @@ GGS_location GGS_usefulEntitiesGraph::getter_locationForKey (const GGS_string & 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location SharedGraph_usefulEntitiesGraph::locationForKey (const String & inKey,
+GGS_Location SharedGraph_usefulEntitiesGraph::locationForKey (const String & inKey,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) const {
-  GGS_location result ;
+  GGS_Location result ;
   bool found = false ;
   bool ok = false ;
   for (int32_t i=0 ; (i<mNodeArray.count ()) && !found ; i++) {
@@ -6475,7 +6475,7 @@ GGS_location SharedGraph_usefulEntitiesGraph::locationForKey (const String & inK
   }
   if (!ok) {
     inCompiler->emitSemanticError (
-      GGS_location (),
+      GGS_Location (),
       String ("graph locationForKey: node '") + inKey + String ("' is undefined"),
       GenericArray <FixItDescription> ()
       COMMA_THERE
@@ -6522,9 +6522,9 @@ GGS__5B_lstring_5D_ SharedGraph_usefulEntitiesGraph::lkeyList (void) const {
   GGS__5B_lstring_5D_ result = GGS__5B_lstring_5D_::init (HERE) ;
   for (int32_t i=0 ; i<mNodeArray.count () ; i++) {
     const GraphNode_usefulEntitiesGraph * p = mNodeArray (i COMMA_HERE) ;
-    GGS_location loc = p->mDefinitionLocation ;
+    GGS_Location loc = p->mDefinitionLocation ;
     if (! loc.isValid ()) {
-      loc = GGS_location::class_func_nowhere (HERE) ;
+      loc = GGS_Location::class_func_nowhere (HERE) ;
     }
     result.plusPlusAssignOperation (GGS_lstring (p->mKey, loc) COMMA_HERE) ;
   }
@@ -6969,9 +6969,9 @@ void GGS_usefulEntitiesGraph::setter_noteNode (const GGS_lstring & inKey
 //--------------------------------------------------------------------------------------------------
 
 void SharedGraph_usefulEntitiesGraph::addEdge (const String & inSourceNodeKey,
-                           const GGS_location & inSourceNodeLocation,
+                           const GGS_Location & inSourceNodeLocation,
                            const String & inTargetNodeKey,
-                           const GGS_location & inTargetNodeLocation) {
+                           const GGS_Location & inTargetNodeLocation) {
   GraphNode_usefulEntitiesGraph * sourceNode = findOrAddNodeForKey (inSourceNodeKey) ;
   macroValidPointer (sourceNode) ;
   GraphNode_usefulEntitiesGraph * targetNode = findOrAddNodeForKey (inTargetNodeKey) ;
@@ -7682,10 +7682,10 @@ GGS_u_33__32_ GGS_uselessEntityLocationMap::getter_count (UNUSED_LOCATION_ARGS) 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_uselessEntityLocationMap::getter_locationForKey (const GGS_string & inKey,
+GGS_Location GGS_uselessEntityLocationMap::getter_locationForKey (const GGS_string & inKey,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) const {
-  GGS_location result ;
+  GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
     const SharedGenericPtrWithValueSemantics <GGS_uselessEntityLocationMap_2D_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
@@ -7748,12 +7748,12 @@ void GGS_uselessEntityLocationMap::performInsert (const GGS_uselessEntityLocatio
     ) ;
     const GGS_lstring lkey = inElement.mProperty_lkey ;
     if (existingNode.isNotNil ()) {
-      const GGS_location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
+      const GGS_Location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
       inCompiler->semanticErrorWith_K_L_message (lkey, inInsertErrorMessage, lstring_existingKey_location COMMA_THERE) ;
     }else if ((inShadowErrorMessage != nullptr) && (mSharedRoot->overriddenRoot ().isNotNil ())) {
       const auto existingInfo = mSharedRoot->overriddenRoot ()->infoForKey (lkey.mProperty_string.stringValue()) ;
       if (existingInfo.isNotNil ()) {
-        const GGS_location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
+        const GGS_Location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
         inCompiler->semanticErrorWith_K_L_message (lkey, inShadowErrorMessage, lstring_existingKey_location COMMA_THERE) ;
       }
     }
@@ -7836,7 +7836,7 @@ GGS_uselessEntityLocationMap_2D_element_3F_ GGS_uselessEntityLocationMap::readSu
 
 void GGS_uselessEntityLocationMap::setter_insertKey (GGS_lstring inLKey,
                                                      GGS_string inArgument0,
-                                                     GGS_location inArgument1,
+                                                     GGS_Location inArgument1,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) {
   const GGS_uselessEntityLocationMap_2D_element element (inLKey, inArgument0, inArgument1) ;
@@ -7867,7 +7867,7 @@ void GGS_uselessEntityLocationMap::setter_setMUnusedEntityNameForKey (GGS_string
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_uselessEntityLocationMap::setter_setMLocationForKey (GGS_location inValue,
+void GGS_uselessEntityLocationMap::setter_setMLocationForKey (GGS_Location inValue,
                                                               GGS_string inKey,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) {
@@ -7915,7 +7915,7 @@ GGS_string DownEnumerator_uselessEntityLocationMap::current_mUnusedEntityName (L
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location DownEnumerator_uselessEntityLocationMap::current_mLocation (LOCATION_ARGS) const {
+GGS_Location DownEnumerator_uselessEntityLocationMap::current_mLocation (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mLocation ;
 }
 
@@ -7948,7 +7948,7 @@ GGS_string UpEnumerator_uselessEntityLocationMap::current_mUnusedEntityName (LOC
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location UpEnumerator_uselessEntityLocationMap::current_mLocation (LOCATION_ARGS) const {
+GGS_Location UpEnumerator_uselessEntityLocationMap::current_mLocation (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mLocation ;
 }
 
@@ -8033,10 +8033,10 @@ GGS_u_33__32_ GGS_headerCompositionMap::getter_count (UNUSED_LOCATION_ARGS) cons
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_headerCompositionMap::getter_locationForKey (const GGS_string & inKey,
+GGS_Location GGS_headerCompositionMap::getter_locationForKey (const GGS_string & inKey,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) const {
-  GGS_location result ;
+  GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
     const SharedGenericPtrWithValueSemantics <GGS_headerCompositionMap_2D_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
@@ -8099,12 +8099,12 @@ void GGS_headerCompositionMap::performInsert (const GGS_headerCompositionMap_2D_
     ) ;
     const GGS_lstring lkey = inElement.mProperty_lkey ;
     if (existingNode.isNotNil ()) {
-      const GGS_location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
+      const GGS_Location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
       inCompiler->semanticErrorWith_K_L_message (lkey, inInsertErrorMessage, lstring_existingKey_location COMMA_THERE) ;
     }else if ((inShadowErrorMessage != nullptr) && (mSharedRoot->overriddenRoot ().isNotNil ())) {
       const auto existingInfo = mSharedRoot->overriddenRoot ()->infoForKey (lkey.mProperty_string.stringValue()) ;
       if (existingInfo.isNotNil ()) {
-        const GGS_location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
+        const GGS_Location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
         inCompiler->semanticErrorWith_K_L_message (lkey, inShadowErrorMessage, lstring_existingKey_location COMMA_THERE) ;
       }
     }
@@ -8410,10 +8410,10 @@ GGS_u_33__32_ GGS_headerRepartitionMap::getter_count (UNUSED_LOCATION_ARGS) cons
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_headerRepartitionMap::getter_locationForKey (const GGS_string & inKey,
+GGS_Location GGS_headerRepartitionMap::getter_locationForKey (const GGS_string & inKey,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) const {
-  GGS_location result ;
+  GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
     const SharedGenericPtrWithValueSemantics <GGS_headerRepartitionMap_2D_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
@@ -8476,12 +8476,12 @@ void GGS_headerRepartitionMap::performInsert (const GGS_headerRepartitionMap_2D_
     ) ;
     const GGS_lstring lkey = inElement.mProperty_lkey ;
     if (existingNode.isNotNil ()) {
-      const GGS_location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
+      const GGS_Location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
       inCompiler->semanticErrorWith_K_L_message (lkey, inInsertErrorMessage, lstring_existingKey_location COMMA_THERE) ;
     }else if ((inShadowErrorMessage != nullptr) && (mSharedRoot->overriddenRoot ().isNotNil ())) {
       const auto existingInfo = mSharedRoot->overriddenRoot ()->infoForKey (lkey.mProperty_string.stringValue()) ;
       if (existingInfo.isNotNil ()) {
-        const GGS_location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
+        const GGS_Location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
         inCompiler->semanticErrorWith_K_L_message (lkey, inShadowErrorMessage, lstring_existingKey_location COMMA_THERE) ;
       }
     }
@@ -8843,10 +8843,10 @@ GGS_u_33__32_ GGS_lexicalExplicitTokenListMap::getter_count (UNUSED_LOCATION_ARG
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_lexicalExplicitTokenListMap::getter_locationForKey (const GGS_string & inKey,
+GGS_Location GGS_lexicalExplicitTokenListMap::getter_locationForKey (const GGS_string & inKey,
                                                                      Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) const {
-  GGS_location result ;
+  GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
     const SharedGenericPtrWithValueSemantics <GGS_lexicalExplicitTokenListMap_2D_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
@@ -8909,12 +8909,12 @@ void GGS_lexicalExplicitTokenListMap::performInsert (const GGS_lexicalExplicitTo
     ) ;
     const GGS_lstring lkey = inElement.mProperty_lkey ;
     if (existingNode.isNotNil ()) {
-      const GGS_location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
+      const GGS_Location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
       inCompiler->semanticErrorWith_K_L_message (lkey, inInsertErrorMessage, lstring_existingKey_location COMMA_THERE) ;
     }else if ((inShadowErrorMessage != nullptr) && (mSharedRoot->overriddenRoot ().isNotNil ())) {
       const auto existingInfo = mSharedRoot->overriddenRoot ()->infoForKey (lkey.mProperty_string.stringValue()) ;
       if (existingInfo.isNotNil ()) {
-        const GGS_location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
+        const GGS_Location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
         inCompiler->semanticErrorWith_K_L_message (lkey, inShadowErrorMessage, lstring_existingKey_location COMMA_THERE) ;
       }
     }
@@ -9652,10 +9652,10 @@ GGS_u_33__32_ GGS_lexicalExplicitTokenListMapMap::getter_count (UNUSED_LOCATION_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_lexicalExplicitTokenListMapMap::getter_locationForKey (const GGS_string & inKey,
+GGS_Location GGS_lexicalExplicitTokenListMapMap::getter_locationForKey (const GGS_string & inKey,
                                                                         Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) const {
-  GGS_location result ;
+  GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
     const SharedGenericPtrWithValueSemantics <GGS_lexicalExplicitTokenListMapMap_2D_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
@@ -9718,12 +9718,12 @@ void GGS_lexicalExplicitTokenListMapMap::performInsert (const GGS_lexicalExplici
     ) ;
     const GGS_lstring lkey = inElement.mProperty_lkey ;
     if (existingNode.isNotNil ()) {
-      const GGS_location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
+      const GGS_Location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
       inCompiler->semanticErrorWith_K_L_message (lkey, inInsertErrorMessage, lstring_existingKey_location COMMA_THERE) ;
     }else if ((inShadowErrorMessage != nullptr) && (mSharedRoot->overriddenRoot ().isNotNil ())) {
       const auto existingInfo = mSharedRoot->overriddenRoot ()->infoForKey (lkey.mProperty_string.stringValue()) ;
       if (existingInfo.isNotNil ()) {
-        const GGS_location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
+        const GGS_Location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
         inCompiler->semanticErrorWith_K_L_message (lkey, inShadowErrorMessage, lstring_existingKey_location COMMA_THERE) ;
       }
     }
@@ -10066,10 +10066,10 @@ GGS_u_33__32_ GGS_lexicalMessageMap::getter_count (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_lexicalMessageMap::getter_locationForKey (const GGS_string & inKey,
+GGS_Location GGS_lexicalMessageMap::getter_locationForKey (const GGS_string & inKey,
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) const {
-  GGS_location result ;
+  GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
     const SharedGenericPtrWithValueSemantics <GGS_lexicalMessageMap_2D_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
@@ -10132,12 +10132,12 @@ void GGS_lexicalMessageMap::performInsert (const GGS_lexicalMessageMap_2D_elemen
     ) ;
     const GGS_lstring lkey = inElement.mProperty_lkey ;
     if (existingNode.isNotNil ()) {
-      const GGS_location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
+      const GGS_Location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
       inCompiler->semanticErrorWith_K_L_message (lkey, inInsertErrorMessage, lstring_existingKey_location COMMA_THERE) ;
     }else if ((inShadowErrorMessage != nullptr) && (mSharedRoot->overriddenRoot ().isNotNil ())) {
       const auto existingInfo = mSharedRoot->overriddenRoot ()->infoForKey (lkey.mProperty_string.stringValue()) ;
       if (existingInfo.isNotNil ()) {
-        const GGS_location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
+        const GGS_Location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
         inCompiler->semanticErrorWith_K_L_message (lkey, inShadowErrorMessage, lstring_existingKey_location COMMA_THERE) ;
       }
     }
@@ -11156,10 +11156,10 @@ GGS_u_33__32_ GGS_lexicalFunctionMap::getter_count (UNUSED_LOCATION_ARGS) const 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_lexicalFunctionMap::getter_locationForKey (const GGS_string & inKey,
+GGS_Location GGS_lexicalFunctionMap::getter_locationForKey (const GGS_string & inKey,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) const {
-  GGS_location result ;
+  GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
     const SharedGenericPtrWithValueSemantics <GGS_lexicalFunctionMap_2D_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
@@ -11222,12 +11222,12 @@ void GGS_lexicalFunctionMap::performInsert (const GGS_lexicalFunctionMap_2D_elem
     ) ;
     const GGS_lstring lkey = inElement.mProperty_lkey ;
     if (existingNode.isNotNil ()) {
-      const GGS_location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
+      const GGS_Location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
       inCompiler->semanticErrorWith_K_L_message (lkey, inInsertErrorMessage, lstring_existingKey_location COMMA_THERE) ;
     }else if ((inShadowErrorMessage != nullptr) && (mSharedRoot->overriddenRoot ().isNotNil ())) {
       const auto existingInfo = mSharedRoot->overriddenRoot ()->infoForKey (lkey.mProperty_string.stringValue()) ;
       if (existingInfo.isNotNil ()) {
-        const GGS_location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
+        const GGS_Location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
         inCompiler->semanticErrorWith_K_L_message (lkey, inShadowErrorMessage, lstring_existingKey_location COMMA_THERE) ;
       }
     }
@@ -11579,10 +11579,10 @@ GGS_u_33__32_ GGS_lexicalTagMap::getter_count (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_lexicalTagMap::getter_locationForKey (const GGS_string & inKey,
+GGS_Location GGS_lexicalTagMap::getter_locationForKey (const GGS_string & inKey,
                                                        Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) const {
-  GGS_location result ;
+  GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
     const SharedGenericPtrWithValueSemantics <GGS_lexicalTagMap_2D_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
@@ -11645,12 +11645,12 @@ void GGS_lexicalTagMap::performInsert (const GGS_lexicalTagMap_2D_element & inEl
     ) ;
     const GGS_lstring lkey = inElement.mProperty_lkey ;
     if (existingNode.isNotNil ()) {
-      const GGS_location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
+      const GGS_Location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
       inCompiler->semanticErrorWith_K_L_message (lkey, inInsertErrorMessage, lstring_existingKey_location COMMA_THERE) ;
     }else if ((inShadowErrorMessage != nullptr) && (mSharedRoot->overriddenRoot ().isNotNil ())) {
       const auto existingInfo = mSharedRoot->overriddenRoot ()->infoForKey (lkey.mProperty_string.stringValue()) ;
       if (existingInfo.isNotNil ()) {
-        const GGS_location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
+        const GGS_Location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
         inCompiler->semanticErrorWith_K_L_message (lkey, inShadowErrorMessage, lstring_existingKey_location COMMA_THERE) ;
       }
     }
@@ -11882,10 +11882,10 @@ GGS_u_33__32_ GGS_lexicalRoutineMap::getter_count (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_lexicalRoutineMap::getter_locationForKey (const GGS_string & inKey,
+GGS_Location GGS_lexicalRoutineMap::getter_locationForKey (const GGS_string & inKey,
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) const {
-  GGS_location result ;
+  GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
     const SharedGenericPtrWithValueSemantics <GGS_lexicalRoutineMap_2D_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
@@ -11948,12 +11948,12 @@ void GGS_lexicalRoutineMap::performInsert (const GGS_lexicalRoutineMap_2D_elemen
     ) ;
     const GGS_lstring lkey = inElement.mProperty_lkey ;
     if (existingNode.isNotNil ()) {
-      const GGS_location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
+      const GGS_Location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
       inCompiler->semanticErrorWith_K_L_message (lkey, inInsertErrorMessage, lstring_existingKey_location COMMA_THERE) ;
     }else if ((inShadowErrorMessage != nullptr) && (mSharedRoot->overriddenRoot ().isNotNil ())) {
       const auto existingInfo = mSharedRoot->overriddenRoot ()->infoForKey (lkey.mProperty_string.stringValue()) ;
       if (existingInfo.isNotNil ()) {
-        const GGS_location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
+        const GGS_Location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
         inCompiler->semanticErrorWith_K_L_message (lkey, inShadowErrorMessage, lstring_existingKey_location COMMA_THERE) ;
       }
     }
@@ -12296,10 +12296,10 @@ GGS_u_33__32_ GGS_terminalMap::getter_count (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_terminalMap::getter_locationForKey (const GGS_string & inKey,
+GGS_Location GGS_terminalMap::getter_locationForKey (const GGS_string & inKey,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) const {
-  GGS_location result ;
+  GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
     const SharedGenericPtrWithValueSemantics <GGS_terminalMap_2D_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
@@ -12362,12 +12362,12 @@ void GGS_terminalMap::performInsert (const GGS_terminalMap_2D_element & inElemen
     ) ;
     const GGS_lstring lkey = inElement.mProperty_lkey ;
     if (existingNode.isNotNil ()) {
-      const GGS_location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
+      const GGS_Location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
       inCompiler->semanticErrorWith_K_L_message (lkey, inInsertErrorMessage, lstring_existingKey_location COMMA_THERE) ;
     }else if ((inShadowErrorMessage != nullptr) && (mSharedRoot->overriddenRoot ().isNotNil ())) {
       const auto existingInfo = mSharedRoot->overriddenRoot ()->infoForKey (lkey.mProperty_string.stringValue()) ;
       if (existingInfo.isNotNil ()) {
-        const GGS_location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
+        const GGS_Location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
         inCompiler->semanticErrorWith_K_L_message (lkey, inShadowErrorMessage, lstring_existingKey_location COMMA_THERE) ;
       }
     }
@@ -12636,10 +12636,10 @@ GGS_u_33__32_ GGS_lexicalAttributeMap::getter_count (UNUSED_LOCATION_ARGS) const
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_lexicalAttributeMap::getter_locationForKey (const GGS_string & inKey,
+GGS_Location GGS_lexicalAttributeMap::getter_locationForKey (const GGS_string & inKey,
                                                              Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) const {
-  GGS_location result ;
+  GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
     const SharedGenericPtrWithValueSemantics <GGS_lexicalAttributeMap_2D_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
@@ -12702,12 +12702,12 @@ void GGS_lexicalAttributeMap::performInsert (const GGS_lexicalAttributeMap_2D_el
     ) ;
     const GGS_lstring lkey = inElement.mProperty_lkey ;
     if (existingNode.isNotNil ()) {
-      const GGS_location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
+      const GGS_Location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
       inCompiler->semanticErrorWith_K_L_message (lkey, inInsertErrorMessage, lstring_existingKey_location COMMA_THERE) ;
     }else if ((inShadowErrorMessage != nullptr) && (mSharedRoot->overriddenRoot ().isNotNil ())) {
       const auto existingInfo = mSharedRoot->overriddenRoot ()->infoForKey (lkey.mProperty_string.stringValue()) ;
       if (existingInfo.isNotNil ()) {
-        const GGS_location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
+        const GGS_Location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
         inCompiler->semanticErrorWith_K_L_message (lkey, inShadowErrorMessage, lstring_existingKey_location COMMA_THERE) ;
       }
     }
@@ -15173,7 +15173,7 @@ GGS_actualParameterAST () {
 GGS_outputActualParameterAST GGS_outputActualParameterAST::
 init_21__21__21_ (const GGS_lstring & in_mActualSelector,
                   const GGS_semanticExpressionAST & in_mOutputActualParameterExpression,
-                  const GGS_location & in_mEndOfExpressionLocation,
+                  const GGS_Location & in_mEndOfExpressionLocation,
                   Compiler * inCompiler
                   COMMA_LOCATION_ARGS) {
   cPtr_outputActualParameterAST * object = nullptr ;
@@ -15189,7 +15189,7 @@ init_21__21__21_ (const GGS_lstring & in_mActualSelector,
 void cPtr_outputActualParameterAST::
 outputActualParameterAST_init_21__21__21_ (const GGS_lstring & in_mActualSelector,
                                            const GGS_semanticExpressionAST & in_mOutputActualParameterExpression,
-                                           const GGS_location & in_mEndOfExpressionLocation,
+                                           const GGS_Location & in_mEndOfExpressionLocation,
                                            Compiler * /* inCompiler */) {
   mProperty_mActualSelector = in_mActualSelector ;
   mProperty_mOutputActualParameterExpression = in_mOutputActualParameterExpression ;
@@ -15228,9 +15228,9 @@ GGS_semanticExpressionAST GGS_outputActualParameterAST::readProperty_mOutputActu
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_outputActualParameterAST::readProperty_mEndOfExpressionLocation (void) const {
+GGS_Location GGS_outputActualParameterAST::readProperty_mEndOfExpressionLocation (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_location () ;
+    return GGS_Location () ;
   }else{
     cPtr_outputActualParameterAST * p = (cPtr_outputActualParameterAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_outputActualParameterAST) ;
@@ -15253,7 +15253,7 @@ mProperty_mEndOfExpressionLocation () {
 
 cPtr_outputActualParameterAST::cPtr_outputActualParameterAST (const GGS_lstring & in_mActualSelector,
                                                               const GGS_semanticExpressionAST & in_mOutputActualParameterExpression,
-                                                              const GGS_location & in_mEndOfExpressionLocation,
+                                                              const GGS_Location & in_mEndOfExpressionLocation,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) :
 cPtr_actualParameterAST (inCompiler COMMA_THERE),
@@ -16308,7 +16308,7 @@ GGS_actualParameterAST () {
 
 GGS_inputActualSelfParameterAST GGS_inputActualSelfParameterAST::
 init_21__21__21_ (const GGS_lstring & in_mActualSelector,
-                  const GGS_location & in_mSelfLocation,
+                  const GGS_Location & in_mSelfLocation,
                   const GGS__5B_lstring_5D_ & in_mPoisonedVarNameList,
                   Compiler * inCompiler
                   COMMA_LOCATION_ARGS) {
@@ -16324,7 +16324,7 @@ init_21__21__21_ (const GGS_lstring & in_mActualSelector,
 
 void cPtr_inputActualSelfParameterAST::
 inputActualSelfParameterAST_init_21__21__21_ (const GGS_lstring & in_mActualSelector,
-                                              const GGS_location & in_mSelfLocation,
+                                              const GGS_Location & in_mSelfLocation,
                                               const GGS__5B_lstring_5D_ & in_mPoisonedVarNameList,
                                               Compiler * /* inCompiler */) {
   mProperty_mActualSelector = in_mActualSelector ;
@@ -16352,9 +16352,9 @@ GGS_lstring GGS_inputActualSelfParameterAST::readProperty_mActualSelector (void)
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_inputActualSelfParameterAST::readProperty_mSelfLocation (void) const {
+GGS_Location GGS_inputActualSelfParameterAST::readProperty_mSelfLocation (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_location () ;
+    return GGS_Location () ;
   }else{
     cPtr_inputActualSelfParameterAST * p = (cPtr_inputActualSelfParameterAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_inputActualSelfParameterAST) ;
@@ -16388,7 +16388,7 @@ mProperty_mPoisonedVarNameList () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_inputActualSelfParameterAST::cPtr_inputActualSelfParameterAST (const GGS_lstring & in_mActualSelector,
-                                                                    const GGS_location & in_mSelfLocation,
+                                                                    const GGS_Location & in_mSelfLocation,
                                                                     const GGS__5B_lstring_5D_ & in_mPoisonedVarNameList,
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) :
@@ -16869,7 +16869,7 @@ GGS_actualParameterAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_inputJokerActualParameterAST GGS_inputJokerActualParameterAST::
-init_21__21_ (const GGS_location & in_mQualifierLocation,
+init_21__21_ (const GGS_Location & in_mQualifierLocation,
               const GGS_u_33__32_ & in_mJokerIndex,
               Compiler * inCompiler
               COMMA_LOCATION_ARGS) {
@@ -16884,7 +16884,7 @@ init_21__21_ (const GGS_location & in_mQualifierLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_inputJokerActualParameterAST::
-inputJokerActualParameterAST_init_21__21_ (const GGS_location & in_mQualifierLocation,
+inputJokerActualParameterAST_init_21__21_ (const GGS_Location & in_mQualifierLocation,
                                            const GGS_u_33__32_ & in_mJokerIndex,
                                            Compiler * /* inCompiler */) {
   mProperty_mQualifierLocation = in_mQualifierLocation ;
@@ -16899,9 +16899,9 @@ GGS_actualParameterAST (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_inputJokerActualParameterAST::readProperty_mQualifierLocation (void) const {
+GGS_Location GGS_inputJokerActualParameterAST::readProperty_mQualifierLocation (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_location () ;
+    return GGS_Location () ;
   }else{
     cPtr_inputJokerActualParameterAST * p = (cPtr_inputJokerActualParameterAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_inputJokerActualParameterAST) ;
@@ -16933,7 +16933,7 @@ mProperty_mJokerIndex () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_inputJokerActualParameterAST::cPtr_inputJokerActualParameterAST (const GGS_location & in_mQualifierLocation,
+cPtr_inputJokerActualParameterAST::cPtr_inputJokerActualParameterAST (const GGS_Location & in_mQualifierLocation,
                                                                       const GGS_u_33__32_ & in_mJokerIndex,
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) :

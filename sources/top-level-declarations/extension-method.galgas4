@@ -35,7 +35,7 @@ syntax extension galgas4Syntax {
     <formal_parameter_list> (!?ioDeclarations, ?let [@formalParameterAST] formalParameterList)
     ${$
     <semantic_instruction_list> (!?ioDeclarations, ?let [@semanticInstructionAST] routineInstructionList)
-    let endOfMethodLocation = @location.here
+    let endOfMethodLocation = @Location.here
     $}$
     ioDeclarations.mDeclarationList ++= @extensionMethodAST (
       !isPredefined: false,
@@ -56,7 +56,7 @@ syntax extension galgas4Syntax {
     <formal_parameter_list> (!?ioDeclarations, ?let [@formalParameterAST] formalParameterList)
     ${$
     <semantic_instruction_list> (!?ioDeclarations, ?let [@semanticInstructionAST] routineInstructionList)
-    let endOfMethodLocation = @location.here
+    let endOfMethodLocation = @Location.here
     $}$
     ioDeclarations.mDeclarationList ++= @extensionMethodAST (
       !isPredefined: false,
@@ -79,7 +79,7 @@ final class @extensionMethodAST : @semanticDeclarationAST {
   private let @lstring mExtensionMethodName
   private let [@formalParameterAST] mExtensionMethodFormalParameterList
   private let [@semanticInstructionAST] mExtensionMethodInstructionList
-  private let @location mEndOfMethodLocation
+  private let @Location mEndOfMethodLocation
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

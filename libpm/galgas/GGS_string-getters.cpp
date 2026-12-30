@@ -108,7 +108,7 @@ GGS_lstring GGS_string::getter_nowhere (LOCATION_ARGS) const {
   GGS_lstring result ;
   if (isValid ()) {
     result.mProperty_string = * this ;
-    result.mProperty_location = GGS_location::class_func_nowhere (THERE) ;
+    result.mProperty_location = GGS_Location::class_func_nowhere (THERE) ;
   }
   return result ;
 }
@@ -119,7 +119,7 @@ GGS_lstring GGS_string::getter_here (Compiler * inCompiler COMMA_LOCATION_ARGS) 
   GGS_lstring result ;
   if (isValid ()) {
     result.mProperty_string = * this ;
-    result.mProperty_location = GGS_location::class_func_here (inCompiler COMMA_THERE) ;
+    result.mProperty_location = GGS_Location::class_func_here (inCompiler COMMA_THERE) ;
   }
   return result ;
 }

@@ -44,7 +44,7 @@ struct @terminalLabelAST {
 struct @guiLabelAST {
   public let @u32 mLeadingCharacterStrippedCount
   public let [@terminalLabelAST] mTerminalList
-  public let @location mLocation
+  public let @Location mLocation
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -181,12 +181,12 @@ syntax extension galgas4Syntax {
       while
         $,$
       end
-      labels ++= @(displayStyle, terminalList, @location.here)
+      labels ++= @(displayStyle, terminalList, @Location.here)
     while
       $identifier$ (?let @lstring key)
       $"string"$ (?let @lstring name)
       $:$
-      var value = @lstring ("", @location.here)
+      var value = @lstring ("", @Location.here)
       repeat
         $"string"$ (?let @lstring v)
         value = @lstring (value.string + v.string, v.location)

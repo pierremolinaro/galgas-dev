@@ -264,7 +264,7 @@ void Compiler::castError (const String & inTargetTypeName,
 
 //--------------------------------------------------------------------------------------------------
 
-void Compiler::semanticErrorAtLocation (const GGS_location & inErrorLocation,
+void Compiler::semanticErrorAtLocation (const GGS_Location & inErrorLocation,
                                         const String & inErrorMessage,
                                         const GenericArray <FixItDescription> & inFixItArray
                                         COMMA_LOCATION_ARGS) {
@@ -283,7 +283,7 @@ void Compiler::semanticErrorAtLocation (const GGS_location & inErrorLocation,
 
 //--------------------------------------------------------------------------------------------------
 
-void Compiler::emitSemanticError (const GGS_location & inErrorLocation,
+void Compiler::emitSemanticError (const GGS_Location & inErrorLocation,
                                   const GGS_string & inErrorMessage,
                                   const GenericArray <FixItDescription> & inFixItArray
                                   COMMA_LOCATION_ARGS) {
@@ -332,7 +332,7 @@ void Compiler::semanticErrorWith_K_message (const GGS_lstring & inKey,
     fixItArray.appendObject (FixItDescription (EnumFixItKind::fixItReplace, ioNearestKeyArray (i COMMA_HERE))) ;
   }
 //--- Emit error message
-  const GGS_location key_location = inKey.mProperty_location ;
+  const GGS_Location key_location = inKey.mProperty_location ;
   semanticErrorAtLocation (key_location, message, fixItArray COMMA_THERE) ;
 }
 
@@ -340,7 +340,7 @@ void Compiler::semanticErrorWith_K_message (const GGS_lstring & inKey,
 
 void Compiler::semanticErrorWith_K_L_message (const GGS_lstring & inKey,
                                               const char * in_K_L_ErrorMessage,
-                                              const GGS_location & inExistingKeyLocation
+                                              const GGS_Location & inExistingKeyLocation
                                               COMMA_LOCATION_ARGS) {
   const String key = inKey.mProperty_string.stringValue () ;
 //--- Build error message
@@ -370,7 +370,7 @@ void Compiler::semanticErrorWith_K_L_message (const GGS_lstring & inKey,
     }
   }
 //--- Emit error message
-  const GGS_location key_location = inKey.mProperty_location ;
+  const GGS_Location key_location = inKey.mProperty_location ;
   semanticErrorAtLocation (key_location, message, GenericArray <FixItDescription> () COMMA_THERE) ;
 }
 
@@ -378,7 +378,7 @@ void Compiler::semanticErrorWith_K_L_message (const GGS_lstring & inKey,
 
 void Compiler::semanticWarningWith_K_L_message (const GGS_lstring & inKey,
                                                 const char * in_K_L_ErrorMessage,
-                                                const GGS_location & inExistingKeyLocation
+                                                const GGS_Location & inExistingKeyLocation
                                                 COMMA_LOCATION_ARGS) {
   const String key = inKey.mProperty_string.stringValue () ;
 //--- Build error message
@@ -402,7 +402,7 @@ void Compiler::semanticWarningWith_K_L_message (const GGS_lstring & inKey,
     }
   }
 //--- Emit error message
-  const GGS_location key_location = inKey.mProperty_location ;
+  const GGS_Location key_location = inKey.mProperty_location ;
   semanticWarningAtLocation (key_location, message COMMA_THERE) ;
 }
 
@@ -414,7 +414,7 @@ void Compiler::semanticWarningWith_K_L_message (const GGS_lstring & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-void Compiler::semanticWarningAtLocation (const GGS_location & inWarningLocation,
+void Compiler::semanticWarningAtLocation (const GGS_Location & inWarningLocation,
                                           const String & inWarningMessage
                                           COMMA_LOCATION_ARGS) {
   if (inWarningLocation.isValid ()) { // No warning raised if not built
@@ -432,7 +432,7 @@ void Compiler::semanticWarningAtLocation (const GGS_location & inWarningLocation
 
 //--------------------------------------------------------------------------------------------------
 
-void Compiler::emitSemanticWarning (const GGS_location & inWarningLocation,
+void Compiler::emitSemanticWarning (const GGS_Location & inWarningLocation,
                                       const GGS_string & inWarningMessage,
                                       const GenericArray <FixItDescription> & inFixItArray
                                       COMMA_LOCATION_ARGS) {
@@ -471,20 +471,20 @@ void Compiler::onTheFlyRunTimeError (const String & inRunTimeErrorMessage
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location Compiler::here (void) const {
-  return GGS_location (mStartLocationForHere, mEndLocationForHere, mSourceText) ;
+GGS_Location Compiler::here (void) const {
+  return GGS_Location (mStartLocationForHere, mEndLocationForHere, mSourceText) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location Compiler::separator (void) const {
-  return GGS_location (mEndLocationForHere, mStartLocationForNext, mSourceText) ;
+GGS_Location Compiler::separator (void) const {
+  return GGS_Location (mEndLocationForHere, mStartLocationForNext, mSourceText) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location Compiler::next (void) const {
-  return GGS_location (mStartLocationForNext, mEndLocationForNext, mSourceText) ;
+GGS_Location Compiler::next (void) const {
+  return GGS_Location (mStartLocationForNext, mEndLocationForNext, mSourceText) ;
 }
 
 //--------------------------------------------------------------------------------------------------

@@ -114,7 +114,7 @@ final class @methodCallInstructionAST : @semanticInstructionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @methodCallInstructionForGeneration : @semanticInstructionForGeneration {
-  private let @location mInstructionLocation
+  private let @Location mInstructionLocation
   private let @unifiedTypeMapEntry mReceiverType
   private let @semanticExpressionForGeneration mReceiverExpression
   private let @string mMethodName

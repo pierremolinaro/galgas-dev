@@ -46,7 +46,7 @@ syntax extension galgas4Syntax {
         end
         $=$
         <expression_or> (!?ioDeclarations, ?let expression)
-        let endOfReceiverExpression = @location.here
+        let endOfReceiverExpression = @Location.here
         select
           outExpressionList ++= .letVarExpClassCast (
             !varName: varName,
@@ -99,16 +99,16 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 enum @CommaSeparatedExpressionElement {
-  case regularExpression (@semanticExpressionAST exp, @location endOfExp)
+  case regularExpression (@semanticExpressionAST exp, @Location endOfExp)
   case letVarExpClassCast (@lstring varName,
                   @Bool isConstant,
                   @semanticExpressionAST exp,
-                  @location endOfExp,
+                  @Location endOfExp,
                   @lstring typeName)
   case letVarExpEnumCast (@lstring varName,
                           @Bool isConstant,
                           @semanticExpressionAST expression,
-                          @location endOfExpression,
+                          @Location endOfExpression,
                           @lstring enumConstantName)
 }
 

@@ -20,7 +20,7 @@
 //--------------------------------------------------------------------------------------------------
 
 final class @literalStringExpressionAST : @semanticExpressionAST {
-  private let @location mLocation
+  private let @Location mLocation
   private let [@string] mStringSequence
 }
 
@@ -40,7 +40,7 @@ syntax extension galgas4Syntax {
       literalStringList ++= literalString.string
     while
     end
-    outExpression = @literalStringExpressionAST (@location.here, literalStringList)
+    outExpression = @literalStringExpressionAST (@Location.here, literalStringList)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

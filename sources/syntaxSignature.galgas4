@@ -62,7 +62,7 @@ func @semanticInstructionForGeneration.compareInstructionSyntaxSignature
 func compareSyntaxSignature (
   ?let [@semanticInstructionForGeneration] inReferenceSignature,
   ?let [@semanticInstructionForGeneration] inTestedSignature,
-  ?let @location inErrorLocation)
+  ?let @Location inErrorLocation)
   ->@Bool
 {
   result = true

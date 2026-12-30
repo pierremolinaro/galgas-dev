@@ -20,7 +20,7 @@
 //--------------------------------------------------------------------------------------------------
 
 final class @notExpressionAST : @semanticExpressionAST {
-  private let @location mOperatorLocation
+  private let @Location mOperatorLocation
   private let @semanticExpressionAST mExpression
 }
 
@@ -34,7 +34,7 @@ final class @notExpressionAST : @semanticExpressionAST {
 //
 //  rule <factor_ggs3> (?!@galgasDeclarationAST ioDeclarations,
 //                     !@semanticExpressionAST outExpression ) {
-//    let operatorLocation = @location.here
+//    let operatorLocation = @Location.here
 //    $not$
 //    <factor_ggs3> (!?ioDeclarations, ?outExpression)
 //    outExpression = @notExpressionAST (!operatorLocation, outExpression)
@@ -52,7 +52,7 @@ syntax extension galgas4Syntax {
 
   rule <factor> (?!@galgasDeclarationAST ioDeclarations,
                 !@semanticExpressionAST outExpression ) {
-    let operatorLocation = @location.here
+    let operatorLocation = @Location.here
     $not$
     <factor> (!?ioDeclarations, ?outExpression)
     outExpression = @notExpressionAST (operatorLocation, outExpression)

@@ -12,7 +12,7 @@ class GrammarVocabulary ;
 class cPtr_abstractSyntaxInstructionForGrammarAnalysis : public AbstractStrongPtrClass {
 
 //--------------------------------- Initializers
-  public: void abstractSyntaxInstructionForGrammarAnalysis_init_21_ (const class GGS_location & inOperand0,
+  public: void abstractSyntaxInstructionForGrammarAnalysis_init_21_ (const class GGS_Location & inOperand0,
                                                                      Compiler * inCompiler) ;
 
 
@@ -50,14 +50,14 @@ class cPtr_abstractSyntaxInstructionForGrammarAnalysis : public AbstractStrongPt
 
 //--- END OF USER ZONE 2
 //--- Properties
-  public: GGS_location mProperty_mStartLocation ;
+  public: GGS_Location mProperty_mStartLocation ;
 
 
 //--- Default constructor
   public: cPtr_abstractSyntaxInstructionForGrammarAnalysis (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_abstractSyntaxInstructionForGrammarAnalysis (const GGS_location & in_mStartLocation,
+  public: cPtr_abstractSyntaxInstructionForGrammarAnalysis (const GGS_Location & in_mStartLocation,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) ;
 

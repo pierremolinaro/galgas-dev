@@ -34,7 +34,7 @@ syntax extension galgas4Syntax {
   rule <semantic_instruction> (?!@galgasDeclarationAST _ioDeclarations,
                                !@semanticInstructionAST outInstruction) {
     $drop$
-    let instructionLocation = @location.here
+    let instructionLocation = @Location.here
     var [@lstring] dropList = @()
     repeat
       $identifier$ (?let variableName)

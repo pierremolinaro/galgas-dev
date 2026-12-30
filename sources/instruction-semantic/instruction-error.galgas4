@@ -21,9 +21,9 @@
 
 enum @fixitElementAST {
   case fixItRemove
-  case fixItReplace (@semanticExpressionAST exp, @location errorLocation)
-  case fixItInsertAfter (@semanticExpressionAST exp, @location errorLocation)
-  case fixItInsertBefore (@semanticExpressionAST exp, @location errorLocation)
+  case fixItReplace (@semanticExpressionAST exp, @Location errorLocation)
+  case fixItInsertAfter (@semanticExpressionAST exp, @Location errorLocation)
+  case fixItInsertBefore (@semanticExpressionAST exp, @Location errorLocation)
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -61,17 +61,17 @@ syntax extension galgas4Syntax {
           end
         or
           $#replaceBy$
-          let errorLocation = @location.here
+          let errorLocation = @Location.here
           <expression> (!?ioDeclarations, ?let @semanticExpressionAST expression)
           outFixitListAST ++= .fixItReplace (!exp:expression, !errorLocation:errorLocation)
         or
           $#insertAfter$
-          let errorLocation = @location.here
+          let errorLocation = @Location.here
           <expression> (!?ioDeclarations, ?let @semanticExpressionAST expression)
           outFixitListAST ++= .fixItInsertAfter (!exp:expression, !errorLocation:errorLocation)
         or
           $#insertBefore$
-          let errorLocation = @location.here
+          let errorLocation = @Location.here
           <expression> (!?ioDeclarations, ?let @semanticExpressionAST expression)
           outFixitListAST ++= .fixItInsertBefore (!exp:expression, !errorLocation:errorLocation)
         end
@@ -86,7 +86,7 @@ syntax extension galgas4Syntax {
   rule <semantic_instruction> (?!@galgasDeclarationAST ioDeclarations,
                                !@semanticInstructionAST outInstruction) {
     $error$
-    let instructionLocation = @location.here
+    let instructionLocation = @Location.here
     <expression> (!?ioDeclarations, ?let @semanticExpressionAST mReceiverExpression)
     $:$
     <expression> (!?ioDeclarations, ?let @semanticExpressionAST mErrorExpression)
@@ -161,7 +161,7 @@ proc analyzeErrorOrWarningInstruction (let @lstring inUsefulnessCallerEntityName
   let @semanticExpressionAST inLocationExpression,
   let @semanticExpressionAST inMessageExpression,
   let [@fixitElementAST] inFixitListAST,
-  let @location inErrorLocation,
+  let @Location inErrorLocation,
   let @string inErrorOrWarningString,
   ?!@localVarManager ioVariableMap,
   !@semanticExpressionForGeneration outLocationExpression,
@@ -360,7 +360,7 @@ proc [@fixitElementForGeneration].generateFixIt (?!@StringSet ioInclusionSet,
 //--------------------------------------------------------------------------------------------------
 
 final class @errorInstructionForGeneration : @semanticInstructionForGeneration {
-  private let @location mInstructionLocation
+  private let @Location mInstructionLocation
   private let @semanticExpressionForGeneration mReceiverExpression
   private let @semanticExpressionForGeneration mErrorExpression
   private let [@string] mBuiltVariableCppNameList

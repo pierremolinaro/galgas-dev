@@ -71,9 +71,9 @@ syntax extension galgas4Syntax {
   rule <primary> (?!@galgasDeclarationAST ioDeclarations,
                  !@semanticExpressionAST outExpression ) {
     $@($
-    let initLocation = @location.here
+    let initLocation = @Location.here
     <output_expression_list> (!?ioDeclarations, ?let expressionList)
-    let endOfExpression = @location.here
+    let endOfExpression = @Location.here
     $)$
     outExpression = @initializerCallAST (
       @("", initLocation),
@@ -99,7 +99,7 @@ syntax extension galgas4Syntax {
                                    !@semanticExpressionAST outExpression ) {
     $($
     <output_expression_list> (!?ioDeclarations, ?let expressionList)
-    let endOfExpression = @location.here
+    let endOfExpression = @Location.here
     $)$
     outExpression = @initializerCallAST (
       inTypeName,
@@ -113,7 +113,7 @@ syntax extension galgas4Syntax {
   rule <primary> (?!@galgasDeclarationAST _ioDeclarations,
                  !@semanticExpressionAST outExpression ) {
     $($
-    let endOfExpression = @location.here
+    let endOfExpression = @Location.here
     $)$
     outExpression = @initializerCallAST (
       @("", endOfExpression),
@@ -131,7 +131,7 @@ syntax extension galgas4Syntax {
 final class @initializerCallAST : @semanticExpressionAST {
   private let @lstring mTypeName
   private let [@actualOutputArgumentAST] mExpressions
-  private let @location mEndOfExpressions
+  private let @Location mEndOfExpressions
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -193,7 +193,7 @@ private proc analyzeInitializerInvocation (let @lstring inUsefulnessCallerEntity
                       ?!@localVarManager ioVariableMap,
                       let @lstring inTypeName,
                       let [@actualOutputArgumentAST] inInvocationArguments,
-                      let @location inEndOfExpressions,
+                      let @Location inEndOfExpressions,
                       !@unifiedTypeMapEntry outInstanciedType,
                       !@lstring outInitializerName,
                       ![@semanticExpressionForGeneration] outConstructorEffectiveParameterList,

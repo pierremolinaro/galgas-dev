@@ -48,14 +48,14 @@ syntax extension galgas4Syntax {
     select
     or
       $guard$
-      let instructionLocation = @location.here
+      let instructionLocation = @Location.here
       <comma_separated_expression> (!?ioDeclarations, ?let testExpression)
       $else$
       <semantic_instruction_list> (!?ioDeclarations, ?let else_instructionList)
-      let endOf_else_branch = @location.here
+      let endOf_else_branch = @Location.here
       $end$
       <semantic_instruction_list> (!?ioDeclarations, ?let then_instructionList)
-      let endOf_then_branch = @location.here
+      let endOf_then_branch = @Location.here
       let instruction = @ifInstructionAST (
         instructionLocation,
         testExpression,
@@ -83,7 +83,7 @@ syntax extension galgas4Syntax {
     $?$
     select
       $*$
-      result = @grammarInstructionSyntaxDirectedTranslationDropResult (@location.here)
+      result = @grammarInstructionSyntaxDirectedTranslationDropResult (@Location.here)
     or
       <type_definition> (!?ioDeclarations, ?let @lstring actualParameterTypeName)
       $identifier$ (?let actualParameterName)

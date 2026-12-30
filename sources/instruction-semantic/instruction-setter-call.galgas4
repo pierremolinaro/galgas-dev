@@ -44,7 +44,7 @@ syntax extension galgas4Syntax {
 
   rule <semantic_instruction> (?!@galgasDeclarationAST ioDeclarations,
                                !@semanticInstructionAST outInstruction) {
-    let instructionLocation = @location.here
+    let instructionLocation = @Location.here
     $!?$
     let @Bool prefixedBySelf
     select
@@ -270,7 +270,7 @@ override proc @selfSetterCallInstructionAST.analyzeSemanticInstruction (
 //--------------------------------------------------------------------------------------------------
 
 final class @setterCallInstructionForGeneration : @semanticInstructionForGeneration {
-  private let @location mInstructionLocation
+  private let @Location mInstructionLocation
   private let @string mReceiverCppName
   private let @string mReceiverBaseName
   private let [@lstring] mReceiverStructAttributes

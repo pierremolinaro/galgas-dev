@@ -38,7 +38,7 @@ proc analyzeSemanticInstructionList
                                 ?!@unifiedTypeMap ioTypeMap,
   ?localConstantList: let [@localConstant] inLocalConstantList,
   let [@semanticInstructionAST] inSemanticInstructionListAST,
-  let @location inEndOfBranchLocation,
+  let @Location inEndOfBranchLocation,
   ?!@localVarManager ioVariableMap,
   ![@semanticInstructionForGeneration] outInstructionListForGeneration
 ) {
@@ -106,7 +106,7 @@ func @formalArgumentPassingModeAST.correspondingEffectiveParameterString () -> @
 
 proc checkExpressionIsBoolean
   (let @analysisContext inAnalysisContext,
-  let @location inErrorLocation,
+  let @Location inErrorLocation,
   let @semanticExpressionForGeneration inExpression,
   !@semanticExpressionForGeneration outExpression ) {
   let expressionType = inExpression.mResultType

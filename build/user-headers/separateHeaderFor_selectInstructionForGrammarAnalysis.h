@@ -9,7 +9,7 @@
 class cPtr_selectInstructionForGrammarAnalysis : public cPtr_abstractSyntaxInstructionForGrammarAnalysis {
 
 //--------------------------------- Initializers
-  public: void selectInstructionForGrammarAnalysis_init_21__21__21_ (const class GGS_location & inOperand0,
+  public: void selectInstructionForGrammarAnalysis_init_21__21__21_ (const class GGS_Location & inOperand0,
                                                                      const class GGS__5B__5B_abstractSyntaxInstructionForGrammarAnalysis_5D__5D_ & inOperand1,
                                                                      const class GGS_u_33__32_ & inOperand2,
                                                                      Compiler * inCompiler) ;
@@ -58,7 +58,7 @@ class cPtr_selectInstructionForGrammarAnalysis : public cPtr_abstractSyntaxInstr
   public: cPtr_selectInstructionForGrammarAnalysis (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_selectInstructionForGrammarAnalysis (const GGS_location & in_mStartLocation,
+  public: cPtr_selectInstructionForGrammarAnalysis (const GGS_Location & in_mStartLocation,
                                                     const GGS__5B__5B_abstractSyntaxInstructionForGrammarAnalysis_5D__5D_ & in_mSelectBranchList,
                                                     const GGS_u_33__32_ & in_mAddedNonTerminalSymbolIndex,
                                                     Compiler * inCompiler

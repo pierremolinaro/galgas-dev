@@ -26,18 +26,18 @@ syntax extension galgas4Syntax {
   rule <semantic_instruction> (?!@galgasDeclarationAST ioDeclarations,
                                !@semanticInstructionAST outInstruction) {
     $loop$
-    let instructionLocation = @location.here
+    let instructionLocation = @Location.here
     <semantic_instruction_list> (!?ioDeclarations, ?let [@semanticInstructionAST] firstInstructions)
   //---
-    let endOfFirstInstructions = @location.here
+    let endOfFirstInstructions = @Location.here
     $while$
     <comma_separated_expression> (!?ioDeclarations, ?let loopExpression)
-    let endOfLoopExpression = @location.here
+    let endOfLoopExpression = @Location.here
     $do$
     <semantic_instruction_list> (!?ioDeclarations, ?let [@semanticInstructionAST] secondInstructions)
-    let endOfSecondInstructions = @location.here
+    let endOfSecondInstructions = @Location.here
     $end$
-    let endOfLoopInstruction = @location.here
+    let endOfLoopInstruction = @Location.here
     outInstruction = @loopInstructionWithoutVariantAST (
       instructionLocation,
       firstInstructions,
@@ -60,12 +60,12 @@ syntax extension galgas4Syntax {
 
 final class @loopInstructionWithoutVariantAST : @semanticInstructionAST {
   private let [@semanticInstructionAST] mFirstInstructions
-  private let @location mEndOfFirstInstructions
+  private let @Location mEndOfFirstInstructions
   private let [@CommaSeparatedExpressionElement] mLoopExpression
-  private let @location mEndOfLoopExpression
+  private let @Location mEndOfLoopExpression
   private let [@semanticInstructionAST] mSecondInstructions
-  private let @location mEndOfSecondInstructions
-  private let @location mEndOfLoopInstruction
+  private let @Location mEndOfSecondInstructions
+  private let @Location mEndOfLoopInstruction
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -139,7 +139,7 @@ final class @loopInstructionWithoutVariantAST : @semanticInstructionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @loopInstructionWithoutVariantForGeneration : @semanticInstructionForGeneration {
-  private let @location mInstructionLocation
+  private let @Location mInstructionLocation
   private let [@semanticInstructionForGeneration] mFirstInstructions
   private let [@CommaSeparatedExpressionElementForGeneration] mLoopExpression
   private let [@semanticInstructionForGeneration] mSecondInstructions

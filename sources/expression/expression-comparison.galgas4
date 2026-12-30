@@ -33,7 +33,7 @@ enum @comparison {
 //--------------------------------------------------------------------------------------------------
 
 final class @comparisonExpressionAST : @semanticExpressionAST {
-  public let @location mOperatorLocation
+  public let @Location mOperatorLocation
   public let @semanticExpressionAST mLeftExpression
   public let @comparison mComparison
   public let @semanticExpressionAST mRightExpression
@@ -52,49 +52,49 @@ syntax extension galgas4Syntax {
     <simple_expression> (!?ioDeclarations, ?outExpression)
     repeat
     while
-      let operatorLocation = @location.here
+      let operatorLocation = @Location.here
       $==$
       let leftOperand = outExpression
       <simple_expression> (!?ioDeclarations, ?let rightOperand)
       outExpression = @comparisonExpressionAST (operatorLocation, leftOperand, .equal, rightOperand)
     while
-      let operatorLocation = @location.here
+      let operatorLocation = @Location.here
       $!=$
       let leftOperand = outExpression
       <simple_expression> (!?ioDeclarations, ?let rightOperand)
       outExpression = @comparisonExpressionAST (operatorLocation, leftOperand, .notEqual, rightOperand)
     while
-      let operatorLocation = @location.here
+      let operatorLocation = @Location.here
       $<=$
       let leftOperand = outExpression
       <simple_expression> (!?ioDeclarations, ?let rightOperand)
       outExpression = @comparisonExpressionAST (operatorLocation, leftOperand, .lowerOrEqual, rightOperand)
     while
-      let operatorLocation = @location.here
+      let operatorLocation = @Location.here
       $>=$
       let leftOperand = outExpression
       <simple_expression> (!?ioDeclarations, ?let rightOperand)
       outExpression = @comparisonExpressionAST (operatorLocation, leftOperand, .greaterOrEqual, rightOperand)
     while
-      let operatorLocation = @location.here
+      let operatorLocation = @Location.here
       $>$
       let leftOperand = outExpression
       <simple_expression> (!?ioDeclarations, ?let rightOperand)
       outExpression = @comparisonExpressionAST (operatorLocation, leftOperand, .greaterThan, rightOperand)
     while
-      let operatorLocation = @location.here
+      let operatorLocation = @Location.here
       $<$
       let leftOperand = outExpression
       <simple_expression> (!?ioDeclarations, ?let rightOperand)
       outExpression = @comparisonExpressionAST (operatorLocation, leftOperand, .lowerThan, rightOperand)
     while
-      let operatorLocation = @location.here
+      let operatorLocation = @Location.here
       $===$
       let leftOperand = outExpression
       <simple_expression> (!?ioDeclarations, ?let rightOperand)
       outExpression = @comparisonExpressionAST (operatorLocation, leftOperand, .sameInstance, rightOperand)
     while
-      let operatorLocation = @location.here
+      let operatorLocation = @Location.here
       $!==$
       let leftOperand = outExpression
       <simple_expression> (!?ioDeclarations, ?let rightOperand)

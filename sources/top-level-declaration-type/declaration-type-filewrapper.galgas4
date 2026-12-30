@@ -571,7 +571,7 @@ private proc recursivelyEnumerateDirectories (let @string inAbsoluteSourcePath,
     if inTextFileExtensionMap.contains (value.pathExtension) then
       let @string absoluteFilePath = inAbsoluteSourcePath + "/" + value
       !?outWrapperFileMap.insertKey
-        (@lstring (value, @location.here),
+        (@lstring (value, @Location.here),
         absoluteFilePath,
         true, // Text File
         currentDirectoryIndex,
@@ -581,7 +581,7 @@ private proc recursivelyEnumerateDirectories (let @string inAbsoluteSourcePath,
     elsif inBinaryFileExtensionMap.contains (value.pathExtension) then
       let @string absoluteFilePath = inAbsoluteSourcePath + "/" + value
       !?outWrapperFileMap.insertKey
-        (@lstring (value, @location.here),
+        (@lstring (value, @Location.here),
         absoluteFilePath,
         false, // Binary file
         currentDirectoryIndex,

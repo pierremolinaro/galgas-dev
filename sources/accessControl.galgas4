@@ -84,12 +84,12 @@ enum @AccessControlAST {
   case protectedSetAccess
   case privateAccess
   case privateSetAccess
-  case fileprivateAccess (@location declarationLocation)
-  case fileprivateSetAccess (@location declarationLocation)
+  case fileprivateAccess (@Location declarationLocation)
+  case fileprivateSetAccess (@Location declarationLocation)
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  proc checkCompatibilityWithLet (let @location inLocation) {
+  proc checkCompatibilityWithLet (let @Location inLocation) {
     switch self
     case publicAccess :
     case protectedAccess :
@@ -137,13 +137,13 @@ enum @AccessControl {
   case protectedSetAccess (@unifiedTypeMapEntry declaringType)
   case privateAccess (@unifiedTypeMapEntry declaringType)
   case privateSetAccess (@unifiedTypeMapEntry declaringType)
-  case fileprivateAccess (@location declarationLocation)
-  case fileprivateSetAccess (@location declarationLocation)
+  case fileprivateAccess (@Location declarationLocation)
+  case fileprivateSetAccess (@Location declarationLocation)
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   proc checkSetAccess (let @selfAvailability inOptionalCurrentType,
-                       let @location inErrorLocation) {
+                       let @Location inErrorLocation) {
     switch self
     case publicAccess :
     case protectedAccess (declaringType) :
@@ -208,7 +208,7 @@ enum @AccessControl {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   proc checkGetAccess (let @selfAvailability inOptionalCurrentType,
-                       let @location inErrorLocation) {
+                       let @Location inErrorLocation) {
     switch self
     case publicAccess :
     case protectedSetAccess (*) :

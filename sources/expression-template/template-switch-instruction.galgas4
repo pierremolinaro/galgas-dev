@@ -28,7 +28,7 @@ syntax extension galgas4Syntax {
     $switch$
   //--- Switch expression
     <expression> (!?ioDeclarations, ?let switchExpression)
-    let @location endOfSwitchExpression = .here
+    let @Location endOfSwitchExpression = .here
   //--- Loop on "case" clauses
     var [@templateStringInstructionSwitchBranchAST] templateInstructionSwitchBranchList = @()
     repeat
@@ -105,14 +105,14 @@ struct @templateStringInstructionSwitchBranchAST {
   public let [@lstring] constantList
   public let [@switchExtractedValuesAST] associatedValuesExtraction
   public let [@templateStringAbstractInstructionAST] instructionList
-  public let @location endOfBranch
+  public let @Location endOfBranch
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class @templateStringInstructionSwitchAST : @templateStringAbstractInstructionAST {
   private let @semanticExpressionAST mSwitchExpression
-  private let @location switchExpressionEndLocation
+  private let @Location switchExpressionEndLocation
   private let [@templateStringInstructionSwitchBranchAST] templateInstructionSwitchBranchList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

@@ -28,7 +28,7 @@
 //--------------------------------------------------------------------------------------------------
 
 abstract class @abstractSyntaxInstructionForGrammarAnalysis #generatedInSeparateFile {
-  public let @location mStartLocation
+  public let @Location mStartLocation
 
   abstract proc tikzNodeForSyntaxInstruction (?![@row] ioRowList,
                                               ?fromRow:let @u32 inRow,

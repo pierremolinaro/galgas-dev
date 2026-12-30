@@ -34,7 +34,7 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class @nilExpressionAST : @semanticExpressionAST {
-  private let @location mLocation
+  private let @Location mLocation
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

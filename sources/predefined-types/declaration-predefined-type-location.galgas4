@@ -20,11 +20,11 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-private let @lstring location_type_name = "location".nowhere
+private let @lstring location_type_name = "Location".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
-final class @locationTypeDeclarationAST : @semanticDeclarationAST {
+final class @LocationTypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -76,28 +76,28 @@ final class @locationTypeDeclarationAST : @semanticDeclarationAST {
       !?classFunctionMap,
       !?ioTypeMap,
       !name:"nowhere",
-      !resultTypeName:"location",
+      !resultTypeName:"Location",
       !hasLexiqueArg:false
     )
     enterClassFunctionWithoutArgument (
       !?classFunctionMap,
       !?ioTypeMap,
       !name:"here",
-      !resultTypeName:"location",
+      !resultTypeName:"Location",
       !hasLexiqueArg:true
     )
     enterClassFunctionWithoutArgument (
       !?classFunctionMap,
       !?ioTypeMap,
       !name: "next",
-      !resultTypeName: "location",
+      !resultTypeName: "Location",
       !hasLexiqueArg: true
     )
     enterClassFunctionWithoutArgument (
       !?classFunctionMap,
       !?ioTypeMap,
       !name: "separator",
-      !resultTypeName: "location",
+      !resultTypeName: "Location",
       !hasLexiqueArg: true
     )
   //--- Features
@@ -179,8 +179,8 @@ final class @locationTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "union",
-      !argSelector: "", !argType: "location", !argName: "inOtherLocation",
-      !returnedTypeName: "location",
+      !argSelector: "", !argType: "Location", !argName: "inOtherLocation",
+      !returnedTypeName: "Location",
       !hasCompilerArgument: true
     )
     enterBaseGetterWithArgument (
@@ -188,7 +188,7 @@ final class @locationTypeDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap,
       !getterName: "advancing",
       !argSelector: "by", !argType: "u32", !argName: "inAmount",
-      !returnedTypeName: "location",
+      !returnedTypeName: "Location",
       !hasCompilerArgument: false
     )
     enterBaseGetterWithArgument (
@@ -196,7 +196,7 @@ final class @locationTypeDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap,
       !getterName: "setting",
       !argSelector: "length", !argType: "u32", !argName: "inLength",
-      !returnedTypeName: "location",
+      !returnedTypeName: "Location",
       !hasCompilerArgument: false
     )
   //--- Class Method map
@@ -297,7 +297,7 @@ final class @locationTypeDeclarationAST : @semanticDeclarationAST {
 private func locationCppDeclarationString () -> @string {
     result = """
 //--------------------------------------------------------------------------------------------------
-//   @location type
+//   Location type
 //--------------------------------------------------------------------------------------------------
 
 #include "LocationInSource.h"
@@ -305,7 +305,7 @@ private func locationCppDeclarationString () -> @string {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_location {
+class GGS_Location {
 //--------------------------------- Private properties
   private: class InternalLocation * mInternalLocation ;
 
@@ -318,17 +318,17 @@ class GGS_location {
   public: SourceTextInString sourceText (void) const ;
 
 //--------------------------------- Default constructor
-  public: GGS_location (void) ;
+  public: GGS_Location (void) ;
 
 //--------------------------------- Handle copy
-  public: GGS_location (const GGS_location & inSource) ;
-  public: GGS_location & operator = (const GGS_location & inSource) ;
+  public: GGS_Location (const GGS_Location & inSource) ;
+  public: GGS_Location & operator = (const GGS_Location & inSource) ;
 
 //--------------------------------- Destructor
-  public: virtual ~ GGS_location (void) ;
+  public: virtual ~ GGS_Location (void) ;
 
 //--------------------------------- Native constructor
-  public: GGS_location (const LocationInSource & inStartLocationInSource,
+  public: GGS_Location (const LocationInSource & inStartLocationInSource,
                         const LocationInSource & inEndLocationInSource,
                         const SourceTextInString & inSourceText) ;
 

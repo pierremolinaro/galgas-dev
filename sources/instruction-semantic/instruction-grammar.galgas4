@@ -49,7 +49,7 @@ final class @grammarInstructionSyntaxDirectedTranslationResultNone :
 
 final class @grammarInstructionSyntaxDirectedTranslationDropResult :
   @abstractGrammarInstructionSyntaxDirectedTranslationResult {
-  private let @location mLocation
+  private let @Location mLocation
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -81,7 +81,7 @@ final class @grammarInFileInstructionAST : @semanticInstructionAST {
   private let @lstring mGrammarComponentName
   private let @lstring mLabelName
   private let @semanticExpressionAST mSourceExpression
-  private let @location mEndOfSourceExpression
+  private let @Location mEndOfSourceExpression
   private let [@actualParameterAST] mActualParameterList
   private let @abstractGrammarInstructionSyntaxDirectedTranslationResult mAbstractGrammarInstructionSyntaxDirectedTranslationResult
 }
@@ -92,9 +92,9 @@ final class @grammarInStringInstructionAST : @semanticInstructionAST {
   private let @lstring mGrammarComponentName
   private let @lstring mLabelName
   private let @semanticExpressionAST mSourceExpression
-  private let @location mEndOfSourceExpression
+  private let @Location mEndOfSourceExpression
   private let @semanticExpressionAST mNameExpression
-  private let @location mEndOfNameExpression
+  private let @Location mEndOfNameExpression
   private let [@actualParameterAST] mActualParameterList
   private let @abstractGrammarInstructionSyntaxDirectedTranslationResult mAbstractGrammarInstructionSyntaxDirectedTranslationResult
 }
@@ -110,7 +110,7 @@ syntax extension galgas4Syntax {
   rule <semantic_instruction> (?!@galgasDeclarationAST ioDeclarations,
                                !@semanticInstructionAST outInstruction) {
     $grammar$
-    let instructionLocation = @location.here
+    let instructionLocation = @Location.here
     $identifier$ (?let @lstring grammarComponentName) indexing (grammarComponentReference)
     let @lstring labelName
     select
@@ -126,14 +126,14 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <grammar_instruction_core> (?!@galgasDeclarationAST ioDeclarations,
-                                   let @location inInstructionLocation,
+                                   let @Location inInstructionLocation,
                                    let [@actualParameterAST] actualParameterList,
                                    let @lstring inGrammarComponentName,
                                    let @lstring inLabelName,
                                    !@semanticInstructionAST outInstruction) {
     $in$
     <expression> (!?ioDeclarations, ?let @semanticExpressionAST sourceExpression)
-    let endOfSourceExpression = @location.here
+    let endOfSourceExpression = @Location.here
   //--- Get syntax directed translation result string
     let @abstractGrammarInstructionSyntaxDirectedTranslationResult grammarInstructionSyntaxDirectedTranslationResult
     select
@@ -156,17 +156,17 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <grammar_instruction_core> (?!@galgasDeclarationAST ioDeclarations,
-                                   let @location inInstructionLocation,
+                                   let @Location inInstructionLocation,
                                    let [@actualParameterAST] actualParameterList,
                                    let @lstring inGrammarComponentName,
                                    let @lstring inLabelName,
                                    !@semanticInstructionAST outInstruction) {
     $on$
     <expression> (!?ioDeclarations, ?let @semanticExpressionAST sourceExpression)
-    let @location endOfSourceExpression = .here
+    let @Location endOfSourceExpression = .here
     $:$
     <expression> (!?ioDeclarations, ?let @semanticExpressionAST nameExpression)
-    let @location endOfNameExpression = .here
+    let @Location endOfNameExpression = .here
   //--- Get syntax directed translation result string
     let @abstractGrammarInstructionSyntaxDirectedTranslationResult grammarInstructionSyntaxDirectedTranslationResult
     select
@@ -391,7 +391,7 @@ override proc @grammarInStringInstructionAST.analyzeSemanticInstruction (
 //--------------------------------------------------------------------------------------------------
 
   final class @grammarInstructionWithSourceFileForGeneration : @semanticInstructionForGeneration {
-    private let @location mInstructionLocation
+    private let @Location mInstructionLocation
     private let @string mGrammarName
     private let @string mLabelName
     private let @semanticExpressionForGeneration mSourceFileExpression
@@ -460,7 +460,7 @@ override proc @grammarInStringInstructionAST.analyzeSemanticInstruction (
 //--------------------------------------------------------------------------------------------------
 
 final class @grammarInstructionWithSourceExpressionForGeneration : @semanticInstructionForGeneration {
-  private let @location mInstructionLocation
+  private let @Location mInstructionLocation
   private let @string mGrammarName
   private let @string mLabelName
   private let @semanticExpressionForGeneration mSourceStringExpression

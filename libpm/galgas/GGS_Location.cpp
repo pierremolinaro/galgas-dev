@@ -31,19 +31,19 @@ class InternalLocation final : public SharedObject {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location::GGS_location (void) :
+GGS_Location::GGS_Location (void) :
 mInternalLocation (nullptr) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location::~ GGS_location (void) {
+GGS_Location::~ GGS_Location (void) {
   macroDetachSharedObject (mInternalLocation)
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location::GGS_location (const LocationInSource & inStartLocationInSource,
+GGS_Location::GGS_Location (const LocationInSource & inStartLocationInSource,
                             const LocationInSource & inEndLocationInSource,
                             const SourceTextInString & inSourceText) :
 mInternalLocation (nullptr) {
@@ -52,53 +52,53 @@ mInternalLocation (nullptr) {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_location::drop (void) {
+void GGS_Location::drop (void) {
   macroDetachSharedObject (mInternalLocation) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location & GGS_location::operator = (const GGS_location & inSource) {
+GGS_Location & GGS_Location::operator = (const GGS_Location & inSource) {
   macroAssignSharedObject (mInternalLocation, inSource.mInternalLocation) ;
   return *this ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location::GGS_location (const GGS_location & inSource) :
+GGS_Location::GGS_Location (const GGS_Location & inSource) :
 mInternalLocation (nullptr) {
   macroAssignSharedObject (mInternalLocation, inSource.mInternalLocation) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-LocationInSource GGS_location::startLocation (void) const {
+LocationInSource GGS_Location::startLocation (void) const {
   return (mInternalLocation == nullptr) ? LocationInSource () : mInternalLocation->mStartLocation ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-LocationInSource GGS_location::endLocation (void) const {
+LocationInSource GGS_Location::endLocation (void) const {
   return (mInternalLocation == nullptr) ? LocationInSource () : mInternalLocation->mEndLocation ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-SourceTextInString GGS_location::sourceText (void) const {
+SourceTextInString GGS_Location::sourceText (void) const {
   return (mInternalLocation == nullptr) ? SourceTextInString () : mInternalLocation->mSourceText ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_location::class_func_nowhere (UNUSED_LOCATION_ARGS) {
-  GGS_location result ;
+GGS_Location GGS_Location::class_func_nowhere (UNUSED_LOCATION_ARGS) {
+  GGS_Location result ;
   macroMyNew (result.mInternalLocation, InternalLocation (SourceTextInString (), LocationInSource (), LocationInSource ()))
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_location::isValid (void) const {
+bool GGS_Location::isValid (void) const {
   return mInternalLocation != nullptr ;
 }
 
@@ -106,34 +106,34 @@ bool GGS_location::isValid (void) const {
 //   CONSTRUCTORS
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_location::class_func_here (Compiler * inCompiler
+GGS_Location GGS_Location::class_func_here (Compiler * inCompiler
                                             COMMA_UNUSED_LOCATION_ARGS) {
   return inCompiler->here () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_location::class_func_next (Compiler * inCompiler
+GGS_Location GGS_Location::class_func_next (Compiler * inCompiler
                                             COMMA_UNUSED_LOCATION_ARGS) {
   return inCompiler->next () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_location::class_func_separator (Compiler * inCompiler
+GGS_Location GGS_Location::class_func_separator (Compiler * inCompiler
                                                  COMMA_UNUSED_LOCATION_ARGS) {
   return inCompiler->separator () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_location::isValidAndNotNowhere (void) const {
+bool GGS_Location::isValidAndNotNowhere (void) const {
   return (mInternalLocation != nullptr) && mInternalLocation->mSourceText.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Bool GGS_location::getter_isNowhere (UNUSED_LOCATION_ARGS) const {
+GGS_Bool GGS_Location::getter_isNowhere (UNUSED_LOCATION_ARGS) const {
   GGS_Bool result ;
   if (mInternalLocation != nullptr) {
     result = GGS_Bool (!mInternalLocation->mSourceText.isValid ()) ;
@@ -143,7 +143,7 @@ GGS_Bool GGS_location::getter_isNowhere (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_location::objectCompare (const GGS_location & inOperand) const {
+ComparisonResult GGS_Location::objectCompare (const GGS_Location & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {
     int32_t r = 0 ;
@@ -169,7 +169,7 @@ ComparisonResult GGS_location::objectCompare (const GGS_location & inOperand) co
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_location::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_string GGS_Location::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s.appendCString ("<not built>") ;
@@ -191,7 +191,7 @@ GGS_string GGS_location::getter_description (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_location::getter_startLocationString (Compiler * inCompiler
+GGS_string GGS_Location::getter_startLocationString (Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) const {
   GGS_string result ;
   if (isValid ()) {
@@ -214,7 +214,7 @@ GGS_string GGS_location::getter_startLocationString (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_location::getter_endLocationString (Compiler * inCompiler
+GGS_string GGS_Location::getter_endLocationString (Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) const {
   GGS_string result ;
   if (isValid ()) {
@@ -236,7 +236,7 @@ GGS_string GGS_location::getter_endLocationString (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_location::getter_file (Compiler * inCompiler
+GGS_string GGS_Location::getter_file (Compiler * inCompiler
                                       COMMA_LOCATION_ARGS) const {
   GGS_string result ;
   if (isValid ()) {
@@ -251,7 +251,7 @@ GGS_string GGS_location::getter_file (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_location::getter_startLocationIndex (Compiler * inCompiler
+GGS_u_33__32_ GGS_Location::getter_startLocationIndex (Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) const {
   GGS_u_33__32_ result ;
   if (isValid ()) {
@@ -266,7 +266,7 @@ GGS_u_33__32_ GGS_location::getter_startLocationIndex (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_location::getter_endLocationIndex (Compiler * inCompiler
+GGS_u_33__32_ GGS_Location::getter_endLocationIndex (Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) const {
   GGS_u_33__32_ result ;
   if (isValid ()) {
@@ -281,7 +281,7 @@ GGS_u_33__32_ GGS_location::getter_endLocationIndex (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_location::getter_startColumn (Compiler * inCompiler
+GGS_u_33__32_ GGS_Location::getter_startColumn (Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) const {
   GGS_u_33__32_ result ;
   if (isValid ()) {
@@ -296,7 +296,7 @@ GGS_u_33__32_ GGS_location::getter_startColumn (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_location::getter_endColumn (Compiler * inCompiler
+GGS_u_33__32_ GGS_Location::getter_endColumn (Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) const {
   GGS_u_33__32_ result ;
   if (isValid ()) {
@@ -311,7 +311,7 @@ GGS_u_33__32_ GGS_location::getter_endColumn (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_location::getter_startLine (Compiler * inCompiler
+GGS_u_33__32_ GGS_Location::getter_startLine (Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) const {
   GGS_u_33__32_ result ;
   if (isValid ()) {
@@ -326,7 +326,7 @@ GGS_u_33__32_ GGS_location::getter_startLine (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_location::getter_endLine (Compiler * inCompiler
+GGS_u_33__32_ GGS_Location::getter_endLine (Compiler * inCompiler
                                             COMMA_LOCATION_ARGS) const {
   GGS_u_33__32_ result ;
   if (isValid ()) {
@@ -341,10 +341,10 @@ GGS_u_33__32_ GGS_location::getter_endLine (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_location::getter_union (const GGS_location & inOtherLocation,
+GGS_Location GGS_Location::getter_union (const GGS_Location & inOtherLocation,
                                          Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) const {
-  GGS_location result ;
+  GGS_Location result ;
   if (isValid () && inOtherLocation.isValid ()) {
     if (mInternalLocation->mSourceText != inOtherLocation.mInternalLocation->mSourceText) {
       inCompiler->onTheFlyRunTimeError ("'union' getter cannot be called on an @location object that is relative to an other source" COMMA_THERE) ;
@@ -365,9 +365,9 @@ GGS_location GGS_location::getter_union (const GGS_location & inOtherLocation,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_location::getter_advancing (const GGS_u_33__32_ & inAmount
+GGS_Location GGS_Location::getter_advancing (const GGS_u_33__32_ & inAmount
                                              COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_location result ;
+  GGS_Location result ;
   if (isValid () && inAmount.isValid ()) {
     LocationInSource newStartLocation = startLocation () ;
     newStartLocation.goForward (inAmount.u32()) ;
@@ -380,9 +380,9 @@ GGS_location GGS_location::getter_advancing (const GGS_u_33__32_ & inAmount
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_location::getter_setting (const GGS_u_33__32_ & inLength
+GGS_Location GGS_Location::getter_setting (const GGS_u_33__32_ & inLength
                                            COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_location result ;
+  GGS_Location result ;
   if (isValid () && inLength.isValid ()) {
     LocationInSource newEndLocation = startLocation () ;
     newEndLocation.goForward (inLength.u32()) ;

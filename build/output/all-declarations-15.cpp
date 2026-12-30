@@ -294,7 +294,7 @@ void cPtr_filewrapperInExpressionAST::method_analyzeSemanticExpression (const GG
     test_10 = var_isInternal_4034.boolEnum () ;
     if (GalgasBool::boolTrue == test_10) {
       const GGS_filewrapperInExpressionAST temp_11 = this ;
-      GGS_location var_filewrapperDeclarationLocation_4107 = constinArgument_inAnalysisContext.readProperty_semanticContext ().readProperty_mFilewrapperMap ().getter_locationForKey (temp_11.readProperty_mFilewrapperName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("expression-primary-filewrapper.galgas4", 87)) ;
+      GGS_Location var_filewrapperDeclarationLocation_4107 = constinArgument_inAnalysisContext.readProperty_semanticContext ().readProperty_mFilewrapperMap ().getter_locationForKey (temp_11.readProperty_mFilewrapperName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("expression-primary-filewrapper.galgas4", 87)) ;
       GalgasBool test_12 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_12) {
         const GGS_filewrapperInExpressionAST temp_13 = this ;
@@ -348,7 +348,7 @@ void cPtr_filewrapperInExpressionAST::method_analyzeSemanticExpression (const GG
     if (GalgasBool::boolTrue == test_22) {
       GGS_string joker_5294 ; // Joker input parameter
       GGS_u_33__32_ joker_5311 ; // Joker input parameter
-      var_filewrapperFileMap_3940.method_searchKey (GGS_lstring::init_21__21_ (var_fileName_3313, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("expression-primary-filewrapper.galgas4", 112)), inCompiler COMMA_HERE), joker_5294, var_isTextFile_5159, joker_5311, var_fileIndex_5135, inCompiler COMMA_SOURCE_FILE ("expression-primary-filewrapper.galgas4", 112)) ;
+      var_filewrapperFileMap_3940.method_searchKey (GGS_lstring::init_21__21_ (var_fileName_3313, GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("expression-primary-filewrapper.galgas4", 112)), inCompiler COMMA_HERE), joker_5294, var_isTextFile_5159, joker_5311, var_fileIndex_5135, inCompiler COMMA_SOURCE_FILE ("expression-primary-filewrapper.galgas4", 112)) ;
     }
   }
   if (GalgasBool::boolFalse == test_22) {
@@ -466,7 +466,7 @@ void routine_analyzeInitializerInvocation_3F__26__3F__3F__26__26__3F__3F__3F__21
                                                                                                GGS_localVarManager & ioArgument_ioVariableMap,
                                                                                                const GGS_lstring constinArgument_inTypeName,
                                                                                                const GGS__5B_actualOutputArgumentAST_5D_ constinArgument_inInvocationArguments,
-                                                                                               const GGS_location constinArgument_inEndOfExpressions,
+                                                                                               const GGS_Location constinArgument_inEndOfExpressions,
                                                                                                GGS_unifiedTypeMapEntry & outArgument_outInstanciedType,
                                                                                                GGS_lstring & outArgument_outInitializerName,
                                                                                                GGS__5B_semanticExpressionForGeneration_5D_ & outArgument_outConstructorEffectiveParameterList,
@@ -2739,7 +2739,7 @@ void cPtr_functionCallExpressionAST::method_analyzeSemanticExpression (const GGS
     test_2 = var_isInternal_3788.boolEnum () ;
     if (GalgasBool::boolTrue == test_2) {
       const GGS_functionCallExpressionAST temp_3 = this ;
-      GGS_location var_procDeclarationLocation_3861 = constinArgument_inAnalysisContext.readProperty_semanticContext ().readProperty_mFunctionMap ().getter_locationForKey (temp_3.readProperty_mFunctionName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("expression-function-call.galgas4", 77)) ;
+      GGS_Location var_procDeclarationLocation_3861 = constinArgument_inAnalysisContext.readProperty_semanticContext ().readProperty_mFunctionMap ().getter_locationForKey (temp_3.readProperty_mFunctionName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("expression-function-call.galgas4", 77)) ;
       GalgasBool test_4 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_4) {
         const GGS_functionCallExpressionAST temp_5 = this ;
@@ -3286,7 +3286,7 @@ void cPtr_getterCallExpressionAST::method_analyzeSemanticExpression (const GGS_l
           GGS__5B_string_5D_ var_fieldList_6181 = GGS__5B_string_5D_::init (HERE) ;
           UpEnumerator__5B_typedProperty_5D_ enumerator_6245 (extensionGetter_definition (var_receiverType_3026, inCompiler COMMA_SOURCE_FILE ("expression-getter-call.galgas4", 116)).readProperty_currentTypedPropertyList ()) ;
           while (enumerator_6245.hasCurrentObject ()) {
-            GGS_unifiedTypeMapEntry var_propertyType_6287 = extensionGetter_typeMapEntryForLKey (ioArgument_ioTypeMap, GGS_lstring::init_21__21_ (extensionGetter_definition (enumerator_6245.current (HERE).readProperty_typeEntry (), inCompiler COMMA_SOURCE_FILE ("expression-getter-call.galgas4", 117)).readProperty_typeName ().readProperty_string (), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("expression-getter-call.galgas4", 117)), inCompiler COMMA_HERE), inCompiler COMMA_SOURCE_FILE ("expression-getter-call.galgas4", 117)) ;
+            GGS_unifiedTypeMapEntry var_propertyType_6287 = extensionGetter_typeMapEntryForLKey (ioArgument_ioTypeMap, GGS_lstring::init_21__21_ (extensionGetter_definition (enumerator_6245.current (HERE).readProperty_typeEntry (), inCompiler COMMA_SOURCE_FILE ("expression-getter-call.galgas4", 117)).readProperty_typeName ().readProperty_string (), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("expression-getter-call.galgas4", 117)), inCompiler COMMA_HERE), inCompiler COMMA_SOURCE_FILE ("expression-getter-call.galgas4", 117)) ;
             GGS_getterMap var_aMap_6404 = extensionGetter_definition (var_propertyType_6287, inCompiler COMMA_SOURCE_FILE ("expression-getter-call.galgas4", 118)).readProperty_getterMap () ;
             GalgasBool test_35 = GalgasBool::boolTrue ;
             if (GalgasBool::boolTrue == test_35) {
@@ -3872,7 +3872,7 @@ void cPtr_overridingExtensionGetterAST::method_semanticAnalysis (GGS__5B_lstring
   GGS_unifiedTypeMapEntry var_superType_8234 = extensionGetter_definition (var_selfType_7850, inCompiler COMMA_SOURCE_FILE ("extension-overriding-getter.galgas4", 175)).readProperty_superType () ;
   GGS__5B_functionSignatureElement_5D_ var_inheritedSignature_8310 = GGS__5B_functionSignatureElement_5D_::init (HERE) ;
   GGS_unifiedTypeMapEntry var_inheritedReturnType_8341 = GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("extension-overriding-getter.galgas4", 177)) ;
-  GGS_location var_inheritedDeclarationLocation_8405 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("extension-overriding-getter.galgas4", 178)) ;
+  GGS_Location var_inheritedDeclarationLocation_8405 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("extension-overriding-getter.galgas4", 178)) ;
   bool loop_8453 = true ;
   while (loop_8453) {
     GalgasBool test_7 = GalgasBool::boolTrue ;
@@ -4762,7 +4762,7 @@ void cPtr_overridingAbstractExtensionMethodAST::method_semanticAnalysis (GGS__5B
   GGS_string var_baseTypeName_7399 = GGS_string::makeEmptyString () ;
   GGS_unifiedTypeMapEntry var_superType_7444 = extensionGetter_definition (var_selfType_6847, inCompiler COMMA_SOURCE_FILE ("extension-overriding-abstract-method.galgas4", 159)).readProperty_superType () ;
   GGS__5B_formalParameterSignatureElement_5D_ var_inheritedSignature_7492 = GGS__5B_formalParameterSignatureElement_5D_::init (HERE) ;
-  GGS_location var_inheritedDeclarationLocation_7567 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("extension-overriding-abstract-method.galgas4", 161)) ;
+  GGS_Location var_inheritedDeclarationLocation_7567 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("extension-overriding-abstract-method.galgas4", 161)) ;
   bool loop_7615 = true ;
   while (loop_7615) {
     GalgasBool test_7 = GalgasBool::boolTrue ;
@@ -5538,7 +5538,7 @@ void routine_analyzeInitializerBody_3F__26__3F__26__3F__3F__3F__21__21_ (const G
                                                                          GGS_unifiedTypeMap & ioArgument_ioTypeMap,
                                                                          const GGS__5B_formalInputParameterAST_5D_ constinArgument_inFormalArgumentListAST,
                                                                          const GGS__5B_semanticInstructionAST_5D_ constinArgument_inInstructionList,
-                                                                         const GGS_location constinArgument_inEndOfMethodLocation,
+                                                                         const GGS_Location constinArgument_inEndOfMethodLocation,
                                                                          GGS__5B_semanticInstructionForGeneration_5D_ & outArgument_outSemanticInstructionListForGeneration,
                                                                          GGS__5B_formalInputParameterForGeneration_5D_ & outArgument_outSignatureForGeneration,
                                                                          Compiler * inCompiler
@@ -6479,7 +6479,7 @@ void cPtr_overridingExtensionMethodAST::method_semanticAnalysis (GGS__5B_lstring
   GGS_string var_baseTypeName_7859 = GGS_string::makeEmptyString () ;
   GGS_unifiedTypeMapEntry var_superType_7904 = extensionGetter_definition (var_selfType_7520, inCompiler COMMA_SOURCE_FILE ("extension-overriding-method.galgas4", 167)).readProperty_superType () ;
   GGS__5B_formalParameterSignatureElement_5D_ var_inheritedSignature_7952 = GGS__5B_formalParameterSignatureElement_5D_::init (HERE) ;
-  GGS_location var_inheritedDeclarationLocation_8027 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("extension-overriding-method.galgas4", 169)) ;
+  GGS_Location var_inheritedDeclarationLocation_8027 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("extension-overriding-method.galgas4", 169)) ;
   bool loop_8075 = true ;
   while (loop_8075) {
     GalgasBool test_7 = GalgasBool::boolTrue ;
@@ -7079,7 +7079,7 @@ void cPtr_overridingAbstractExtensionGetterAST::method_semanticAnalysis (GGS__5B
   GGS_unifiedTypeMapEntry var_superType_7618 = extensionGetter_definition (var_selfType_6910, inCompiler COMMA_SOURCE_FILE ("extension-overriding-abstract-getter.galgas4", 160)).readProperty_superType () ;
   GGS__5B_functionSignatureElement_5D_ var_inheritedSignature_7694 = GGS__5B_functionSignatureElement_5D_::init (HERE) ;
   GGS_unifiedTypeMapEntry var_inheritedReturnType_7746 = GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("extension-overriding-abstract-getter.galgas4", 162)) ;
-  GGS_location var_inheritedDeclarationLocation_7790 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("extension-overriding-abstract-getter.galgas4", 163)) ;
+  GGS_Location var_inheritedDeclarationLocation_7790 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("extension-overriding-abstract-getter.galgas4", 163)) ;
   bool loop_7838 = true ;
   while (loop_7838) {
     GalgasBool test_8 = GalgasBool::boolTrue ;
@@ -7311,7 +7311,7 @@ void routine_handleEquatableComparableExtension_26__3F__26__3F_acceptEquatable_3
       test_0 = GalgasBool::boolFalse ;
     }
     if (GalgasBool::boolTrue == test_0) {
-      GGS_location var_location_2667 = ioArgument_ioEquatableExtensionMap.getter_locationForKey (constinArgument_inTypeName.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("extension-equatable-comparable.galgas4", 66)) ;
+      GGS_Location var_location_2667 = ioArgument_ioEquatableExtensionMap.getter_locationForKey (constinArgument_inTypeName.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("extension-equatable-comparable.galgas4", 66)) ;
       {
       GGS_equatableComparableExtension joker_2783 ; // Joker input parameter
       ioArgument_ioEquatableExtensionMap.setter_removeKey (constinArgument_inTypeName, joker_2783, inCompiler COMMA_SOURCE_FILE ("extension-equatable-comparable.galgas4", 67)) ;

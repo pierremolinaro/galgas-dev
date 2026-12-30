@@ -43,7 +43,7 @@ syntax extension galgas4Syntax {
                                                          ?prefixedBySelf: let @Bool inHasSelfPrefix,
                                                          !@semanticInstructionAST outInstruction) {
     $identifier$ (?let @lstring receiverName)
-    let instructionLocation = @location.here
+    let instructionLocation = @Location.here
     var [@lstring] propertyList = @()
     repeat
     while
@@ -151,7 +151,7 @@ syntax extension galgas4Syntax {
           )
         else
           !?propertyList.removeLast (?let methodName)
-          var @semanticExpressionAST receiverExpression = @selfInExpressionAST (@location.here)
+          var @semanticExpressionAST receiverExpression = @selfInExpressionAST (@Location.here)
           receiverExpression = @structPropertyAccessExpressionAST (receiverName.location, receiverExpression, receiverName)
           for entry in propertyList do
             receiverExpression = @structPropertyAccessExpressionAST (entry.location, receiverExpression, entry)
@@ -452,7 +452,7 @@ final class @plusPlusEqualElementInstructionAST : @semanticInstructionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @opAssignInstructionForGeneration : @semanticInstructionForGeneration {
-  private let @location mInstructionLocation
+  private let @Location mInstructionLocation
   private let @unifiedTypeMapEntry mTargetType
   private let @string mTargetVariableCppName
   private let @string mNameForCheckingFormalParameterUsing
@@ -494,7 +494,7 @@ final class @opAssignInstructionForGeneration : @semanticInstructionForGeneratio
 //--------------------------------------------------------------------------------------------------
 
 final class @plusPlusAssignInstructionForGeneration : @semanticInstructionForGeneration {
-  private let @location mInstructionLocation
+  private let @Location mInstructionLocation
   private let @unifiedTypeMapEntry mTargetType
   private let @string mTargetVariableCppName
   private let @string mNameForCheckingFormalParameterUsing

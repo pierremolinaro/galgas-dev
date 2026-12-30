@@ -39,7 +39,7 @@ proc appendPredefinedTypesASTs (?!@galgasDeclarationAST ioDeclarations) {
   ioDeclarations.mDeclarationList ++= @DataTypeDeclarationAST (!isPredefined: true)
   ioDeclarations.mDeclarationList ++= @F64TypeDeclarationAST (!isPredefined: true)
   ioDeclarations.mDeclarationList ++= @filewrapperTypeDeclarationAST (!isPredefined: true)
-  ioDeclarations.mDeclarationList ++= @locationTypeDeclarationAST (!isPredefined: true)
+  ioDeclarations.mDeclarationList ++= @LocationTypeDeclarationAST (!isPredefined: true)
   ioDeclarations.mDeclarationList ++= @S32TypeDeclarationAST (!isPredefined: true)
   ioDeclarations.mDeclarationList ++= @S64TypeDeclarationAST (!isPredefined: true)
   ioDeclarations.mDeclarationList ++= @stringTypeDeclarationAST (!isPredefined: true)
@@ -94,7 +94,7 @@ private proc appendStructASTForTypeWithLocation (?![@semanticDeclarationAST] ioD
   )
   propertyList ++= @(
     !mutability: .mutableProperty,
-    !typeName: "location".here,
+    !typeName: "Location".here,
     !name: "location".here,
     .publicAccess,
     !hasSelector: false,

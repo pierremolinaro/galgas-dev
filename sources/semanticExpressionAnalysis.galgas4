@@ -75,7 +75,7 @@ struct @analysisContext {
 
 proc checkAssignmentTypeWithImplicitGetterCall (?targetType: @unifiedTypeMapEntry inTargetType,
                                                 ?sourceType: @unifiedTypeMapEntry inSourceType,
-                                                let @location inErrorLocation,
+                                                let @Location inErrorLocation,
                                                 ?!@semanticExpressionForGeneration ioExpression ) {
 //--- Target is optional ?
   let targetTypeDef = inTargetType.definition
@@ -113,19 +113,19 @@ proc checkAssignmentTypeWithImplicitGetterCall (?targetType: @unifiedTypeMapEntr
       ok = inTargetType == sourceType
     end
   //--- Check for a direct property access or for a conversion func
-    if not ok, let prop = inSourceType.definition.propertyMap [targetTypeDef.typeName.string] then
+    if not ok, let prop = inSourceType.definition.propertyMap [targetTypeDef.typeName.string.lowercased] then
       prop.mAccessControl.checkSetAccess (.none, inErrorLocation)
       let conversionExpression = @propertyAccessExpressionForGeneration (
         prop.mPropertyType,
         inErrorLocation,
         ioExpression,
-        targetTypeDef.typeName.string
+        targetTypeDef.typeName.string.lowercased
       )
       ioExpression = conversionExpression
       ok = prop.mPropertyType == inTargetType
-    elsif (not ok) && inSourceType.definition.getterMap.contains (targetTypeDef.typeName.string) then
+    elsif (not ok) && inSourceType.definition.getterMap.contains (targetTypeDef.typeName.string.lowercased) then
       inSourceType.definition.getterMap.searchKey (
-        targetTypeDef.typeName,
+        targetTypeDef.typeName.string.lowercased.nowhere,
         ?let kind,
         ?let [@functionSignatureElement] argumentTypeList,
         ?*,
@@ -164,7 +164,7 @@ proc checkAssignmentTypeWithImplicitGetterCall (?targetType: @unifiedTypeMapEntr
 
 proc checkDiadicOperator (?operatorIsHandled: let @Bool inOperandIsHandled,
                           let @string inOperatorNameForErrorMessage,
-                          let @location inErrorLocation,
+                          let @Location inErrorLocation,
                           ?!@semanticExpressionForGeneration ioLeftExpression,
                           ?!@semanticExpressionForGeneration ioRightExpression) {
   let leftResultType  = ioLeftExpression.mResultType
@@ -196,9 +196,9 @@ proc checkDiadicOperator (?operatorIsHandled: let @Bool inOperandIsHandled,
       )
       ioRightExpression = conversionExpression
       ok = prop.mPropertyType == leftResultType
-    elsif (not ok) && rightType.definition.getterMap.contains (leftResultType.definition.typeName.string) then
+    elsif (not ok) && rightType.definition.getterMap.contains (leftResultType.definition.typeName.string.lowercased) then
       rightType.definition.getterMap.searchKey (
-        leftResultType.definition.typeName,
+        @(leftResultType.definition.typeName.string.lowercased, leftResultType.definition.typeName.location),
         ?let kind,
         ?let [@functionSignatureElement] argumentTypeList,
         ?*,
@@ -240,28 +240,28 @@ private proc convertBigInt (?!@Bool ioHandled,
     if "U8" == inType.definition.typeName then
       let bigIntValue = bigIntSource.mValue
       if (bigIntValue < 0) | (bigIntValue > @U8.max.bigint) then
-        error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an @U8"
+        error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an U8"
       end
       ioExpression = @literalU8ExpressionForGeneration (inType, ioExpression.mLocation, bigIntValue.u8)
       ioHandled = true
     elsif "U16" == inType.definition.typeName then
       let bigIntValue = bigIntSource.mValue
       if (bigIntValue < 0) | (bigIntValue > @U16.max.bigint) then
-        error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an @U16"
+        error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an U16"
       end
       ioExpression = @literalU16ExpressionForGeneration (inType, ioExpression.mLocation, bigIntValue.u16)
       ioHandled = true
     elsif "u32" == inType.definition.typeName then
       let bigIntValue = bigIntSource.mValue
       if (bigIntValue < 0) | (bigIntValue > @u32.max.bigint) then
-        error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an @u32"
+        error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an u32"
       end
       ioExpression = @literalU32ExpressionForGeneration (inType, ioExpression.mLocation, bigIntValue.u32)
       ioHandled = true
     elsif "S32" == inType.definition.typeName then
       let bigIntValue = bigIntSource.mValue
       if (bigIntValue < -(1 << 31)) | (bigIntValue >= (1 << 31)) then
-        error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an @S32"
+        error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an S32"
       end
       ioExpression = @literalS32ExpressionForGeneration (inType, ioExpression.mLocation, bigIntValue.s32)
       ioHandled = true

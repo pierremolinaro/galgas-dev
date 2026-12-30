@@ -29,7 +29,7 @@ syntax extension galgas4Syntax {
   //--- Initializer name
     $identifier$ (?let @lstring classFuncName)
   //--- Actual arguments
-    let startOfExpression = @location.here
+    let startOfExpression = @Location.here
     let [@actualOutputArgumentAST] expressionList
     select
       expressionList = @()

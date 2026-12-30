@@ -38,7 +38,7 @@ class BinaryDecisionDiagramRelation ;
 //--------------------------------------------------------------------------------------------------
 
 void useful_symbols_computations (Compiler * inCompiler,
-                                  const GGS_location & inErrorLocation,
+                                  const GGS_Location & inErrorLocation,
                                   const GGS_unusedNonTerminalSymbolMapForGrammarAnalysis & inUnusedNonTerminalSymbolsForGrammar,
                                   const PureBNFproductionsList & inPureBNFproductions,
                                   const BinaryDecisionDiagramRelationSingleType & inVocabularyBDDType,

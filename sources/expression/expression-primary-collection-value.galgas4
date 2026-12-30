@@ -23,7 +23,7 @@ syntax extension galgas4Syntax {
 
   rule <primary> (?!@galgasDeclarationAST ioDeclarations,
                  !@semanticExpressionAST outExpression ) {
-    let startLocation = @location.here
+    let startLocation = @Location.here
     $[$
     var [@collectionValueElementAST] expressionList = @()
     select
@@ -67,7 +67,7 @@ syntax extension galgas4Syntax {
 
 struct @collectionValueElementAST {
   public let @semanticExpressionAST mExpression
-  public let @location location
+  public let @Location location
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -75,7 +75,7 @@ struct @collectionValueElementAST {
 final class @collectionValueAST : @semanticExpressionAST {
   public let @lstring mTypeName // Empty string if infered
   public let [@collectionValueElementAST] mExpressionList
-  public let @location mEndOfCollectionValue
+  public let @Location mEndOfCollectionValue
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -168,7 +168,7 @@ final class @collectionValueAST : @semanticExpressionAST {
 
 struct @collectionValueElementForGeneration {
   public let @semanticExpressionForGeneration expression
-  public let @location location
+  public let @Location location
 }
 
 //--------------------------------------------------------------------------------------------------

@@ -21,7 +21,7 @@ void routine_analyzeInitializerInvocation_3F__26__3F__3F__26__26__3F__3F__3F__21
                                                                                                class GGS_localVarManager & ioArgument5,
                                                                                                const class GGS_lstring constinArgument6,
                                                                                                const class GGS__5B_actualOutputArgumentAST_5D_ constinArgument7,
-                                                                                               const class GGS_location constinArgument8,
+                                                                                               const class GGS_Location constinArgument8,
                                                                                                class GGS_unifiedTypeMapEntry & outArgument9,
                                                                                                class GGS_lstring & outArgument10,
                                                                                                class GGS__5B_semanticExpressionForGeneration_5D_ & outArgument11,
@@ -50,7 +50,7 @@ void routine_analyzeFunctionBody_3F__26__3F__26__3F__3F__3F__3F__21_signatureIR_
                                                                                              const class GGS__5B_formalInputParameterAST_5D_ constinArgument4,
                                                                                              const class GGS__5B_semanticInstructionAST_5D_ constinArgument5,
                                                                                              const class GGS_lstring constinArgument6,
-                                                                                             const class GGS_location constinArgument7,
+                                                                                             const class GGS_Location constinArgument7,
                                                                                              class GGS__5B_formalInputParameterForGeneration_5D_ & outArgument8,
                                                                                              class GGS_unifiedTypeMapEntry & outArgument9,
                                                                                              class GGS_string & outArgument10,
@@ -64,10 +64,10 @@ void routine_analyzeFunctionBody_3F__26__3F__26__3F__3F__3F__3F__21_signatureIR_
 
 void routine_checkGetterSignatures_3F__3F__3F__3F__3F__3F_ (const class GGS__5B_formalInputParameterForGeneration_5D_ constinArgument0,
                                                             const class GGS_unifiedTypeMapEntry constinArgument1,
-                                                            const class GGS_location constinArgument2,
+                                                            const class GGS_Location constinArgument2,
                                                             const class GGS__5B_functionSignatureElement_5D_ constinArgument3,
                                                             const class GGS_unifiedTypeMapEntry constinArgument4,
-                                                            const class GGS_location constinArgument5,
+                                                            const class GGS_Location constinArgument5,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) ;
 
@@ -128,9 +128,9 @@ void routine_buildLocalVariableMapAndSignature_3F__26__3F__26__21_ (const class 
 //--------------------------------------------------------------------------------------------------
 
 void routine_checkMethodSignatures_3F__3F__3F__3F_ (const class GGS__5B_formalParameterForGeneration_5D_ constinArgument0,
-                                                    const class GGS_location constinArgument1,
+                                                    const class GGS_Location constinArgument1,
                                                     const class GGS__5B_formalParameterSignatureElement_5D_ constinArgument2,
-                                                    const class GGS_location constinArgument3,
+                                                    const class GGS_Location constinArgument3,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) ;
 
@@ -164,7 +164,7 @@ void routine_analyzeInitializerBody_3F__26__3F__26__3F__3F__3F__21__21_ (const c
                                                                          class GGS_unifiedTypeMap & ioArgument3,
                                                                          const class GGS__5B_formalInputParameterAST_5D_ constinArgument4,
                                                                          const class GGS__5B_semanticInstructionAST_5D_ constinArgument5,
-                                                                         const class GGS_location constinArgument6,
+                                                                         const class GGS_Location constinArgument6,
                                                                          class GGS__5B_semanticInstructionForGeneration_5D_ & outArgument7,
                                                                          class GGS__5B_formalInputParameterForGeneration_5D_ & outArgument8,
                                                                          Compiler * inCompiler

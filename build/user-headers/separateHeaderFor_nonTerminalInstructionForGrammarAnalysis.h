@@ -9,7 +9,7 @@
 class cPtr_nonTerminalInstructionForGrammarAnalysis : public cPtr_abstractSyntaxInstructionForGrammarAnalysis {
 
 //--------------------------------- Initializers
-  public: void nonTerminalInstructionForGrammarAnalysis_init_21__21__21_ (const class GGS_location & inOperand0,
+  public: void nonTerminalInstructionForGrammarAnalysis_init_21__21__21_ (const class GGS_Location & inOperand0,
                                                                           const class GGS_lstring & inOperand1,
                                                                           const class GGS_u_33__32_ & inOperand2,
                                                                           Compiler * inCompiler) ;
@@ -58,7 +58,7 @@ class cPtr_nonTerminalInstructionForGrammarAnalysis : public cPtr_abstractSyntax
   public: cPtr_nonTerminalInstructionForGrammarAnalysis (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_nonTerminalInstructionForGrammarAnalysis (const GGS_location & in_mStartLocation,
+  public: cPtr_nonTerminalInstructionForGrammarAnalysis (const GGS_Location & in_mStartLocation,
                                                          const GGS_lstring & in_mNonterminalSymbolName,
                                                          const GGS_u_33__32_ & in_mNonterminalSymbolIndex,
                                                          Compiler * inCompiler

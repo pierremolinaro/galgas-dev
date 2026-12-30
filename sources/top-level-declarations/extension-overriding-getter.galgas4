@@ -25,7 +25,7 @@ final class @overridingExtensionGetterAST : @semanticDeclarationAST {
   private let [@formalInputParameterAST] mOverridingExtensionGetterFormalInputParameterList
   private let @lstring mOverridingExtensionGetterReturnedTypeName
   private let [@semanticInstructionAST] mOverridingExtensionGetterInstructionList
-  private let @location mEndOfReaderLocation
+  private let @Location mEndOfReaderLocation
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -53,7 +53,7 @@ syntax extension galgas4Syntax {
     <type_definition> (!?ioDeclarations, ?let returnedTypeName)
     ${$
     <semantic_instruction_list> (!?ioDeclarations, ?let [@semanticInstructionAST] routineInstructionList)
-    let @location endOfInstructionList = .here
+    let @Location endOfInstructionList = .here
     $}$
     ioDeclarations.mDeclarationList ++= @overridingExtensionGetterAST (
       !isPredefined: false,
@@ -78,7 +78,7 @@ syntax extension galgas4Syntax {
     <type_definition> (!?ioDeclarations, ?let returnedTypeName)
     ${$
     <semantic_instruction_list> (!?ioDeclarations, ?let [@semanticInstructionAST] routineInstructionList)
-    let @location endOfInstructionList = .here
+    let @Location endOfInstructionList = .here
     $}$
     ioDeclarations.mDeclarationList ++= @overridingExtensionGetterAST (
       !isPredefined: false,
@@ -175,7 +175,7 @@ override proc @overridingExtensionGetterAST.semanticAnalysis (
   var @unifiedTypeMapEntry superType = selfType.definition.superType
   var [@functionSignatureElement] inheritedSignature = @()
   var inheritedReturnType = @unifiedTypeMapEntry.null
-  var @location inheritedDeclarationLocation = @location.here
+  var @Location inheritedDeclarationLocation = @Location.here
   loop while (superType != .null) & (baseTypeName == "") do
     if superType.definition.getterMap.contains (self.mOverridingExtensionGetterName.string) then
        superType.definition.getterMap.searchKey (

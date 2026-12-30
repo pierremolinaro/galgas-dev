@@ -28,7 +28,7 @@ syntax extension galgas4Syntax {
     <expression_or> (!?ioDeclarations, ?outExpression)
     select
     or
-      let endOfReceiverExpression = @location.here
+      let endOfReceiverExpression = @Location.here
       $is$
       select
         $@type$ (?let typeName)
@@ -46,7 +46,7 @@ syntax extension galgas4Syntax {
         )
       end
     or
-      let endOfReceiverExpression = @location.here
+      let endOfReceiverExpression = @Location.here
       $as$
       if @string.separatorString != "" then
         error .here : "no separator allowed between 'as' and '!'"
@@ -71,7 +71,7 @@ syntax extension galgas4Syntax {
 
 final class @asClassCastingInExpressionAST : @semanticExpressionAST {
   private let @semanticExpressionAST mReceiverExpression
-  private let @location mEndOfReceiverExpression
+  private let @Location mEndOfReceiverExpression
   private let @lstring mTypeName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -141,7 +141,7 @@ final class @asClassCastingInExpressionAST : @semanticExpressionAST {
 
 final class @isInstanceOfClassInExpressionAST : @semanticExpressionAST {
   private let @semanticExpressionAST mReceiverExpression
-  private let @location mEndOfReceiverExpression
+  private let @Location mEndOfReceiverExpression
   private let @lstring mTypeName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -207,7 +207,7 @@ final class @isInstanceOfClassInExpressionAST : @semanticExpressionAST {
 
 final class @isInstanceOfEnumInExpressionAST : @semanticExpressionAST {
   private let @semanticExpressionAST mReceiverExpression
-  private let @location mEndOfReceiverExpression
+  private let @Location mEndOfReceiverExpression
   private let @lstring mEnumConstantName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

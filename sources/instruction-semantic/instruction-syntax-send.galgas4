@@ -24,7 +24,7 @@ syntax extension galgas4Syntax {
   rule <syntax_instruction> (?!@galgasDeclarationAST ioDeclarations,
                              !@syntaxInstructionAST outInstruction) {
     $send$
-    let instructionLocation = @location.here
+    let instructionLocation = @Location.here
     <expression> (!?ioDeclarations, ?let @semanticExpressionAST sentExpression)
     outInstruction = @syntaxSendInstructionAST (
       instructionLocation,

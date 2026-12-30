@@ -330,7 +330,7 @@ int mainForLIBPM (int inArgc, const char * inArgv []) {
       for (int32_t i=0 ; i<sourceFilesArray.count () ; i++) {
         const String fileExtension = sourceFilesArray (i COMMA_HERE).pathExtension () ;
         const GGS_string sfp = GGS_string (sourceFilesArray (i COMMA_HERE)) ;
-        const GGS_location location = commonCompiler->here () ;
+        const GGS_Location location = commonCompiler->here () ;
         const GGS_lstring sourceFilePath (sfp, location) ;
 #(if build_rule_array.count > 0 then
 )#        int r = 0 ;

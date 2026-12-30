@@ -30,7 +30,7 @@ graph @usefulEntitiesGraph : @lstring {
 
 map @uselessEntityLocationMap {
   public let @string mUnusedEntityName
-  public let @location mLocation
+  public let @Location mLocation
   #insertSetter insertKey #errorMessage "--- %K INTERNAL ERROR ---"
 }
 
@@ -150,7 +150,7 @@ func typeNameForUsefulEntitiesGraph (?let @lstring inTypeName) -> @lstring {
 
 //--------------------------------------------------------------------------------------------------
 
-func beforeNameForUsefulEntitiesGraph (?let @location inLocation) -> @lstring {
+func beforeNameForUsefulEntitiesGraph (?let @Location inLocation) -> @lstring {
   result = @("before", inLocation)
 }
 

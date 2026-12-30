@@ -23,9 +23,9 @@
 //--------------------------------------------------------------------------------------------------
 
 proc checkMethodSignatures (let [@formalParameterForGeneration] inTestedSignature,
-                            let @location inErrorLocation,
+                            let @Location inErrorLocation,
                             let [@formalParameterSignatureElement] inReferenceSignature,
-                            let @location inReferenceLocation) {
+                            let @Location inReferenceLocation) {
   if inTestedSignature.count != inReferenceSignature.count then
     error inErrorLocation:"this proc declares " + inTestedSignature.count.string
     + " formal parameter(s), but overriden proc declares " + inReferenceSignature.count.string
@@ -68,10 +68,10 @@ proc checkMethodSignatures (let [@formalParameterForGeneration] inTestedSignatur
 
 proc checkGetterSignatures (let [@formalInputParameterForGeneration] inTestedSignature,
                             let @unifiedTypeMapEntry inReturnType,
-                            let @location inErrorLocation,
+                            let @Location inErrorLocation,
                             let [@functionSignatureElement] inReferenceSignature,
                             let @unifiedTypeMapEntry inInheritedReturnType,
-                            let @location inReferenceLocation) {
+                            let @Location inReferenceLocation) {
   if inReturnType.definition.typeName.string != inInheritedReturnType.definition.typeName.string then
     error inErrorLocation : "the return type is '@"
     + inReturnType.definition.typeName.string + "', but overriden func names '@"
@@ -196,7 +196,7 @@ proc analyzeRoutineBody (let @lstring inUsefulnessCallerEntityName,
                          ?!@unifiedTypeMap ioTypeMap,
                          let [@formalParameterAST] inRoutineSignatureAST,
                          let [@semanticInstructionAST] inInstructionList,
-                         let @location inEndOfMethodLocation,
+                         let @Location inEndOfMethodLocation,
                          ![@semanticInstructionForGeneration] outSemanticInstructionListForGeneration,
                          ![@formalParameterForGeneration] outRoutineSignature ) {
   var variableMap = @localVarManager (inAnalysisContext.semanticContext.mGlobalConstantMap)
@@ -250,7 +250,7 @@ proc analyzeFunctionBody (let @lstring inUsefulnessCallerEntityName,
                           let [@formalInputParameterAST] inFunctionSignature,
                           let [@semanticInstructionAST] inInstructionList,
                           let @lstring inResultTypeName,
-                          let @location inEndOfFunctionLocation,
+                          let @Location inEndOfFunctionLocation,
                           !signatureIR: [@formalInputParameterForGeneration] outSignatureForGeneration,
                           !@unifiedTypeMapEntry outReturnedType,
                           !@string outResultVariableCppName,
@@ -380,7 +380,7 @@ override proc @galgas3SyntaxComponentAST.semanticAnalysis
 
 func buildPredefinedTypes (?let @unifiedTypeMap inTypeMap) -> @predefinedTypes {
   result = @(
-    inTypeMap.typeMapEntryForLKey ("location".here),
+    inTypeMap.typeMapEntryForLKey ("Location".here),
     inTypeMap.typeMapEntryForLKey ("Bool".here),
     inTypeMap.typeMapEntryForLKey ("Char".here),
     inTypeMap.typeMapEntryForLKey ("string".here),
@@ -414,7 +414,7 @@ func buildPredefinedTypes (?let @unifiedTypeMap inTypeMap) -> @predefinedTypes {
 map @nonterminalLabelMap {
   public let [@formalParameterForGeneration] mSignatureForGeneration
   public let [@formalParameterSignatureElement] mSignature
-  public let @location mEndOfArgumentLocation
+  public let @Location mEndOfArgumentLocation
   #insertSetter insertKey #errorMessage "the '%K' nonterminal label has been already declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' nonterminal label is not declared"
 }
@@ -433,7 +433,7 @@ struct @ruleLabelImplementationAST {
   public let @lstring mLabelName
   public let [@formalParameterForGeneration] mSignatureForGeneration
   public let [@formalParameterSignatureElement] mSignature
-  public let @location mEndOfArgumentLocation
+  public let @Location mEndOfArgumentLocation
   public let [@semanticInstructionForGeneration] mInstructionListForGeneration
 }
 
@@ -834,7 +834,7 @@ proc analyzeSyntaxInstructionList
   let @nonterminalMap inNonterminalMap,
   let @string  inComponentName,
   let [@syntaxInstructionAST] inSyntaxInstructionListAST,
-  let @location inEndOfBranchLocation,
+  let @Location inEndOfBranchLocation,
   let @StringSet inIndexNameSet,
   ?!@localVarManager ioVariableMap,
   ?!@u32 ioSelectMethodCount,
@@ -882,7 +882,7 @@ proc semanticAnalysisOfRuleLabel
   let @string inLexiqueName,
   let @nonterminalMap inNonterminalMap,
   let @string inComponentName,
-  let @location inEndOfInstructionList,
+  let @Location inEndOfInstructionList,
   let @StringSet inIndexNameSet,
   ?!@u32 ioSelectMethodCount,
   ![@formalParameterForGeneration] outSignatureForGeneration,

@@ -6067,7 +6067,7 @@ class GGS_constantIndexMap final {
   public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
+  public: class GGS_Location getter_locationForKey (const class GGS_string & constinOperand0,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const ;
 
@@ -6571,7 +6571,7 @@ class GGS_propertyMap final {
   public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
+  public: class GGS_Location getter_locationForKey (const class GGS_string & constinOperand0,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const ;
 
@@ -6639,10 +6639,10 @@ class GGS_AccessControl final {
   public: void getAssociatedValuesFor_privateSetAccess (class GGS_unifiedTypeMapEntry & out_declaringType) const ;
 
   public: class GGS_AccessControl_2D_fileprivateAccess_3F_ getOptional_fileprivateAccess (void) const ;
-  public: void getAssociatedValuesFor_fileprivateAccess (class GGS_location & out_declarationLocation) const ;
+  public: void getAssociatedValuesFor_fileprivateAccess (class GGS_Location & out_declarationLocation) const ;
 
   public: class GGS_AccessControl_2D_fileprivateSetAccess_3F_ getOptional_fileprivateSetAccess (void) const ;
-  public: void getAssociatedValuesFor_fileprivateSetAccess (class GGS_location & out_declarationLocation) const ;
+  public: void getAssociatedValuesFor_fileprivateSetAccess (class GGS_Location & out_declarationLocation) const ;
 
 //--------------------------------- Accessors
   public: inline Enumeration enumValue (void) const { return mEnumerationValue ; }
@@ -6655,10 +6655,10 @@ class GGS_AccessControl final {
 
 //--------------------------------- Initializers
 //--------------------------------- GALGAS class functions
-  public: static class GGS_AccessControl class_func_fileprivateAccess (const class GGS_location & inOperand0
+  public: static class GGS_AccessControl class_func_fileprivateAccess (const class GGS_Location & inOperand0
                                                                        COMMA_LOCATION_ARGS) ;
 
-  public: static class GGS_AccessControl class_func_fileprivateSetAccess (const class GGS_location & inOperand0
+  public: static class GGS_AccessControl class_func_fileprivateSetAccess (const class GGS_Location & inOperand0
                                                                           COMMA_LOCATION_ARGS) ;
 
   public: static class GGS_AccessControl class_func_privateAccess (const class GGS_unifiedTypeMapEntry & inOperand0
@@ -7000,7 +7000,7 @@ class GGS_initializerMap final {
   public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
+  public: class GGS_Location getter_locationForKey (const class GGS_string & constinOperand0,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const ;
 
@@ -7504,7 +7504,7 @@ class GGS_classFunctionMap final {
   public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
+  public: class GGS_Location getter_locationForKey (const class GGS_string & constinOperand0,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const ;
 
@@ -7701,7 +7701,7 @@ class DownEnumerator_getterMap final {
 
   public: class GGS__5B_functionSignatureElement_5D_ current_mArgumentTypeList (LOCATION_ARGS) const ;
 
-  public: class GGS_location current_mDeclarationLocation (LOCATION_ARGS) const ;
+  public: class GGS_Location current_mDeclarationLocation (LOCATION_ARGS) const ;
 
   public: class GGS_Bool current_mHasCompilerArgument (LOCATION_ARGS) const ;
 
@@ -7734,7 +7734,7 @@ class UpEnumerator_getterMap final {
   public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
   public: class GGS_methodKind current_mKind (LOCATION_ARGS) const ;
   public: class GGS__5B_functionSignatureElement_5D_ current_mArgumentTypeList (LOCATION_ARGS) const ;
-  public: class GGS_location current_mDeclarationLocation (LOCATION_ARGS) const ;
+  public: class GGS_Location current_mDeclarationLocation (LOCATION_ARGS) const ;
   public: class GGS_Bool current_mHasCompilerArgument (LOCATION_ARGS) const ;
   public: class GGS_unifiedTypeMapEntry current_mReturnedType (LOCATION_ARGS) const ;
   public: class GGS_methodQualifier current_mQualifier (LOCATION_ARGS) const ;
@@ -7808,7 +7808,7 @@ class GGS_getterMap final {
   public: void setter_insertKey (class GGS_lstring constinArgument0,
                                  class GGS_methodKind constinArgument1,
                                  class GGS__5B_functionSignatureElement_5D_ constinArgument2,
-                                 class GGS_location constinArgument3,
+                                 class GGS_Location constinArgument3,
                                  class GGS_Bool constinArgument4,
                                  class GGS_unifiedTypeMapEntry constinArgument5,
                                  class GGS_methodQualifier constinArgument6,
@@ -7818,7 +7818,7 @@ class GGS_getterMap final {
   public: void setter_insertOrReplace (class GGS_lstring constinArgument0,
                                        class GGS_methodKind constinArgument1,
                                        class GGS__5B_functionSignatureElement_5D_ constinArgument2,
-                                       class GGS_location constinArgument3,
+                                       class GGS_Location constinArgument3,
                                        class GGS_Bool constinArgument4,
                                        class GGS_unifiedTypeMapEntry constinArgument5,
                                        class GGS_methodQualifier constinArgument6
@@ -7829,7 +7829,7 @@ class GGS_getterMap final {
                                                   Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMDeclarationLocationForKey (class GGS_location constinArgument0,
+  public: void setter_setMDeclarationLocationForKey (class GGS_Location constinArgument0,
                                                      class GGS_string constinArgument1,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
@@ -7859,7 +7859,7 @@ class GGS_getterMap final {
   public: void method_searchKey (class GGS_lstring constinArgument0,
                                  class GGS_methodKind & outArgument1,
                                  class GGS__5B_functionSignatureElement_5D_ & outArgument2,
-                                 class GGS_location & outArgument3,
+                                 class GGS_Location & outArgument3,
                                  class GGS_Bool & outArgument4,
                                  class GGS_unifiedTypeMapEntry & outArgument5,
                                  class GGS_methodQualifier & outArgument6,
@@ -7879,7 +7879,7 @@ class GGS_getterMap final {
   public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
+  public: class GGS_Location getter_locationForKey (const class GGS_string & constinOperand0,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const ;
 
@@ -7996,8 +7996,8 @@ class GGS_getterMap_2D_element final {
     return mProperty_mArgumentTypeList ;
   }
 
-  public: GGS_location mProperty_mDeclarationLocation ;
-  public: inline GGS_location readProperty_mDeclarationLocation (void) const {
+  public: GGS_Location mProperty_mDeclarationLocation ;
+  public: inline GGS_Location readProperty_mDeclarationLocation (void) const {
     return mProperty_mDeclarationLocation ;
   }
 
@@ -8036,7 +8036,7 @@ class GGS_getterMap_2D_element final {
     mProperty_mArgumentTypeList = inValue ;
   }
 
-  public: inline void setter_setMDeclarationLocation (const GGS_location & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMDeclarationLocation (const GGS_Location & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mDeclarationLocation = inValue ;
   }
 
@@ -8059,7 +8059,7 @@ class GGS_getterMap_2D_element final {
   public: GGS_getterMap_2D_element (const GGS_lstring & in_lkey,
                                     const GGS_methodKind & in_mKind,
                                     const GGS__5B_functionSignatureElement_5D_ & in_mArgumentTypeList,
-                                    const GGS_location & in_mDeclarationLocation,
+                                    const GGS_Location & in_mDeclarationLocation,
                                     const GGS_Bool & in_mHasCompilerArgument,
                                     const GGS_unifiedTypeMapEntry & in_mReturnedType,
                                     const GGS_methodQualifier & in_mQualifier) ;
@@ -8076,7 +8076,7 @@ class GGS_getterMap_2D_element final {
   public: static GGS_getterMap_2D_element init_21__21__21__21__21__21__21_ (const class GGS_lstring & inOperand0,
                                                                             const class GGS_methodKind & inOperand1,
                                                                             const class GGS__5B_functionSignatureElement_5D_ & inOperand2,
-                                                                            const class GGS_location & inOperand3,
+                                                                            const class GGS_Location & inOperand3,
                                                                             const class GGS_Bool & inOperand4,
                                                                             const class GGS_unifiedTypeMapEntry & inOperand5,
                                                                             const class GGS_methodQualifier & inOperand6,
@@ -8342,7 +8342,7 @@ class GGS_setterMap final {
   public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
+  public: class GGS_Location getter_locationForKey (const class GGS_string & constinOperand0,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const ;
 
@@ -8550,7 +8550,7 @@ class DownEnumerator_instanceMethodMap final {
 
   public: class GGS__5B_formalParameterSignatureElement_5D_ current_mParameterList (LOCATION_ARGS) const ;
 
-  public: class GGS_location current_mDeclarationLocation (LOCATION_ARGS) const ;
+  public: class GGS_Location current_mDeclarationLocation (LOCATION_ARGS) const ;
 
   public: class GGS_Bool current_mHasCompilerArgument (LOCATION_ARGS) const ;
 
@@ -8581,7 +8581,7 @@ class UpEnumerator_instanceMethodMap final {
   public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
   public: class GGS_methodKind current_mKind (LOCATION_ARGS) const ;
   public: class GGS__5B_formalParameterSignatureElement_5D_ current_mParameterList (LOCATION_ARGS) const ;
-  public: class GGS_location current_mDeclarationLocation (LOCATION_ARGS) const ;
+  public: class GGS_Location current_mDeclarationLocation (LOCATION_ARGS) const ;
   public: class GGS_Bool current_mHasCompilerArgument (LOCATION_ARGS) const ;
   public: class GGS_methodQualifier current_mQualifier (LOCATION_ARGS) const ;
   public: class GGS_instanceMethodMap_2D_element current (LOCATION_ARGS) const ;
@@ -8654,13 +8654,13 @@ class GGS_instanceMethodMap final {
   public: void setter_insertKey (class GGS_lstring constinArgument0,
                                  class GGS_methodKind constinArgument1,
                                  class GGS__5B_formalParameterSignatureElement_5D_ constinArgument2,
-                                 class GGS_location constinArgument3,
+                                 class GGS_Location constinArgument3,
                                  class GGS_Bool constinArgument4,
                                  class GGS_methodQualifier constinArgument5,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMDeclarationLocationForKey (class GGS_location constinArgument0,
+  public: void setter_setMDeclarationLocationForKey (class GGS_Location constinArgument0,
                                                      class GGS_string constinArgument1,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
@@ -8690,7 +8690,7 @@ class GGS_instanceMethodMap final {
   public: void method_searchInheritedKey (class GGS_lstring constinArgument0,
                                           class GGS_methodKind & outArgument1,
                                           class GGS__5B_formalParameterSignatureElement_5D_ & outArgument2,
-                                          class GGS_location & outArgument3,
+                                          class GGS_Location & outArgument3,
                                           class GGS_Bool & outArgument4,
                                           class GGS_methodQualifier & outArgument5,
                                           Compiler * inCompiler
@@ -8699,7 +8699,7 @@ class GGS_instanceMethodMap final {
   public: void method_searchKey (class GGS_lstring constinArgument0,
                                  class GGS_methodKind & outArgument1,
                                  class GGS__5B_formalParameterSignatureElement_5D_ & outArgument2,
-                                 class GGS_location & outArgument3,
+                                 class GGS_Location & outArgument3,
                                  class GGS_Bool & outArgument4,
                                  class GGS_methodQualifier & outArgument5,
                                  Compiler * inCompiler
@@ -8718,7 +8718,7 @@ class GGS_instanceMethodMap final {
   public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
+  public: class GGS_Location getter_locationForKey (const class GGS_string & constinOperand0,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const ;
 
@@ -8758,8 +8758,8 @@ class GGS_instanceMethodMap_2D_element final {
     return mProperty_mParameterList ;
   }
 
-  public: GGS_location mProperty_mDeclarationLocation ;
-  public: inline GGS_location readProperty_mDeclarationLocation (void) const {
+  public: GGS_Location mProperty_mDeclarationLocation ;
+  public: inline GGS_Location readProperty_mDeclarationLocation (void) const {
     return mProperty_mDeclarationLocation ;
   }
 
@@ -8793,7 +8793,7 @@ class GGS_instanceMethodMap_2D_element final {
     mProperty_mParameterList = inValue ;
   }
 
-  public: inline void setter_setMDeclarationLocation (const GGS_location & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMDeclarationLocation (const GGS_Location & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mDeclarationLocation = inValue ;
   }
 
@@ -8812,7 +8812,7 @@ class GGS_instanceMethodMap_2D_element final {
   public: GGS_instanceMethodMap_2D_element (const GGS_lstring & in_lkey,
                                             const GGS_methodKind & in_mKind,
                                             const GGS__5B_formalParameterSignatureElement_5D_ & in_mParameterList,
-                                            const GGS_location & in_mDeclarationLocation,
+                                            const GGS_Location & in_mDeclarationLocation,
                                             const GGS_Bool & in_mHasCompilerArgument,
                                             const GGS_methodQualifier & in_mQualifier) ;
 
@@ -8828,7 +8828,7 @@ class GGS_instanceMethodMap_2D_element final {
   public: static GGS_instanceMethodMap_2D_element init_21__21__21__21__21__21_ (const class GGS_lstring & inOperand0,
                                                                                 const class GGS_methodKind & inOperand1,
                                                                                 const class GGS__5B_formalParameterSignatureElement_5D_ & inOperand2,
-                                                                                const class GGS_location & inOperand3,
+                                                                                const class GGS_Location & inOperand3,
                                                                                 const class GGS_Bool & inOperand4,
                                                                                 const class GGS_methodQualifier & inOperand5,
                                                                                 Compiler * inCompiler
@@ -9071,7 +9071,7 @@ class GGS_classMethodMap final {
   public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
+  public: class GGS_Location getter_locationForKey (const class GGS_string & constinOperand0,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const ;
 
@@ -9386,7 +9386,7 @@ class GGS_readSubscriptMap final {
   public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
+  public: class GGS_Location getter_locationForKey (const class GGS_string & constinOperand0,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const ;
 
@@ -9701,7 +9701,7 @@ class GGS_writeSubscriptMap final {
   public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
+  public: class GGS_Location getter_locationForKey (const class GGS_string & constinOperand0,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const ;
 

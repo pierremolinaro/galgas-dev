@@ -36,7 +36,7 @@ syntax extension galgas4Syntax {
   rule <semantic_instruction> (?!@galgasDeclarationAST ioDeclarations,
                                !@semanticInstructionAST outInstruction) {
     $warning$
-    let instructionLocation = @location.here
+    let instructionLocation = @Location.here
     <expression> (!?ioDeclarations, ?let @semanticExpressionAST mReceiverExpression)
     $:$
     <expression> (!?ioDeclarations, ?let @semanticExpressionAST mWarningExpression)
@@ -104,7 +104,7 @@ override proc @warningInstructionAST.analyzeSemanticInstruction (
 //--------------------------------------------------------------------------------------------------
 
 final class @warningInstructionForGeneration : @semanticInstructionForGeneration {
-  public let @location mInstructionLocation
+  public let @Location mInstructionLocation
   public let @semanticExpressionForGeneration mReceiverExpression
   public let @semanticExpressionForGeneration mWarningExpression
   public let [@fixitElementForGeneration] mFixitListForGeneration

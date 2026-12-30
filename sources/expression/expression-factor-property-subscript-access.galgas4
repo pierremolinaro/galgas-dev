@@ -50,10 +50,10 @@ syntax extension galgas4Syntax {
         )
       or //--- Getter call ?
         let getterName = structFieldName
-        let startLocation = @location.next
+        let startLocation = @Location.next
         $($
         <output_expression_list> (!?ioDeclarations, ?let [@actualOutputArgumentAST] expressionList)
-        let endLocation = @location.here
+        let endLocation = @Location.here
         $)$
         outExpression = @getterCallExpressionAST (
           outExpression,
@@ -74,7 +74,7 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class @structPropertyAccessExpressionAST : @semanticExpressionAST {
-  private let @location operatorLocation
+  private let @Location operatorLocation
   private let @semanticExpressionAST mExpression
   private let @lstring propertyName
 
@@ -198,7 +198,7 @@ final class @propertyAccessExpressionForGeneration : @semanticExpressionForGener
 final class @subcriptReadAccessExpressionAST : @semanticExpressionAST {
   private let @semanticExpressionAST mExpression
   private let [@actualOutputArgumentAST] actualArgumentList
-  private let @location endOfArgsLocation
+  private let @Location endOfArgsLocation
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

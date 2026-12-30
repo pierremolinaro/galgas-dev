@@ -235,7 +235,7 @@ final class @optionSetDeclarationAST : @semanticDeclarationAST {
                                   ?![@semanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
   //--- Check flags count
     if self.mFlagList.count > 64 then
-      let @location s = self.mFlagList [64]
+      let @Location s = self.mFlagList [64]
       error s : "max flags count is 64 (here: " + self.mFlagList.count + ")"
     end
   //--- Useful entities graph

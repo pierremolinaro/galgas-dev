@@ -39,7 +39,7 @@ syntax extension galgas4Syntax {
     <type_definition> (!?ioDeclarations, ?let returnedTypeName)
     ${$
     <semantic_instruction_list> (!?ioDeclarations, ?let [@semanticInstructionAST] routineInstructionList)
-    let @location endOfInstructionList = @location.here
+    let @Location endOfInstructionList = @Location.here
     $}$
     ioDeclarations.mDeclarationList ++= @extensionGetterAST (
       !isPredefined: false,
@@ -70,7 +70,7 @@ syntax extension galgas4Syntax {
     <type_definition> (!?ioDeclarations, ?let returnedTypeName)
     ${$
     <semantic_instruction_list> (!?ioDeclarations, ?let [@semanticInstructionAST] routineInstructionList)
-    let endOfInstructionList = @location.here
+    let endOfInstructionList = @Location.here
     $}$
     ioDeclarations.mDeclarationList ++= @extensionGetterAST (
       !isPredefined: false,
@@ -97,7 +97,7 @@ final class @extensionGetterAST : @semanticDeclarationAST {
   private let [@formalInputParameterAST] mExtensionGetterFormalInputParameterList
   private let @lstring mExtensionGetterReturnedTypeName
   private let [@semanticInstructionAST] mExtensionGetterInstructionList
-  private let @location mEndOfReaderLocation
+  private let @Location mEndOfReaderLocation
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

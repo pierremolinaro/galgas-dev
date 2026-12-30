@@ -52,7 +52,7 @@ syntax extension galgas4Syntax {
     while
       $,$
     end
-    let location = @location.here
+    let location = @Location.here
     $)$
     $in$
     <expression> (!?ioDeclarations, ?let @semanticExpressionAST enumeratedExpression)
@@ -86,7 +86,7 @@ syntax extension galgas4Syntax {
       typeName,
       enumerationVariable,
       enumeratedExpression,
-      @location.here
+      @Location.here
     )
   }
 
@@ -95,7 +95,7 @@ syntax extension galgas4Syntax {
   rule <semantic_instruction> (?!@galgasDeclarationAST ioDeclarations,
                                !@semanticInstructionAST outInstruction) {
     $for$
-    let instructionLocation = @location.here
+    let instructionLocation = @Location.here
     var enumeratedObjectList = [@forInstructionEnumeratedObjectAST] ()
     repeat
       let @Bool ascending
@@ -112,12 +112,12 @@ syntax extension galgas4Syntax {
     end
     let @semanticExpressionAST whileExpression
     select
-      whileExpression = @trueExpressionAST (@location.here)
+      whileExpression = @trueExpressionAST (@Location.here)
     or
       $while$
       <expression> (!?ioDeclarations, ? whileExpression)
     end
-    let endof_while_expression = @location.here
+    let endof_while_expression = @Location.here
     let [@semanticInstructionAST] beforeInstructionList
     select
       beforeInstructionList = []
@@ -125,18 +125,18 @@ syntax extension galgas4Syntax {
       $before$
       <semantic_instruction_list> (!?ioDeclarations, ? beforeInstructionList)
     end
-    let endof_before_branch = @location.here
+    let endof_before_branch = @Location.here
     $do$
     let @lstring indexVariableName
     select
-      indexVariableName = @lstring ("", @location.here)
+      indexVariableName = @lstring ("", @Location.here)
     or
       $($
       $identifier$ (?indexVariableName)
       $)$
     end
     <semantic_instruction_list> (!?ioDeclarations, ?let doInstructionList)
-    let endof_do_branch = @location.here
+    let endof_do_branch = @Location.here
     let [@semanticInstructionAST] betweenInstructionList
     select
       betweenInstructionList = []
@@ -144,7 +144,7 @@ syntax extension galgas4Syntax {
       $between$
       <semantic_instruction_list> (!?ioDeclarations, ? betweenInstructionList)
     end
-    let endof_between_branch = @location.here
+    let endof_between_branch = @Location.here
     let [@semanticInstructionAST] afterInstructionList
     select
       afterInstructionList = []
@@ -152,9 +152,9 @@ syntax extension galgas4Syntax {
       $after$
       <semantic_instruction_list> (!?ioDeclarations, ? afterInstructionList)
     end
-    let endof_after_branch = @location.here
+    let endof_after_branch = @Location.here
     $end$
-    let endof_foreach_instruction = @location.here
+    let endof_foreach_instruction = @Location.here
     outInstruction = @forInstructionAST (
       instructionLocation,
       enumeratedObjectList,
@@ -216,7 +216,7 @@ final class @enumeratedCollectionVarInExpAST : @abstractEnumeratedCollectionAST 
   private let @lstring mEnumerationOptionalTypeName // Empty string if implicit
   private let @lstring mEnumerationVariable  // Empty string if joker
   private let @semanticExpressionAST mEnumeratedExpression
-  private let @location mEndOfEnumerationExpression
+  private let @Location mEndOfEnumerationExpression
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -270,7 +270,7 @@ final class @enumeratedCollectionVarInExpAST : @abstractEnumeratedCollectionAST 
 final class @enumeratedCollectionCstListInExpAST : @abstractEnumeratedCollectionAST {
   private let [@forInstructionEnumeratedObjectElementAST] mElementList
   private let @semanticExpressionAST mEnumeratedExpression
-  private let @location mEndOfEnumerationExpression
+  private let @Location mEndOfEnumerationExpression
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -366,16 +366,16 @@ final class @forInstructionAST : @semanticInstructionAST {
   private let [@forInstructionEnumeratedObjectAST] mEnumeratedObjectList
   private let @lstring mIndexVariableName
   private let @semanticExpressionAST mWhileExpression
-  private let @location mEndOf_while_expression
+  private let @Location mEndOf_while_expression
   private let [@semanticInstructionAST] mBeforeInstructionList
-  private let @location mEndOf_before_branch
+  private let @Location mEndOf_before_branch
   private let [@semanticInstructionAST] mBetweenInstructionList
-  private let @location mEndOf_between_branch
+  private let @Location mEndOf_between_branch
   private let [@semanticInstructionAST] mDoInstructionList
-  private let @location mEndOf_do_branch
+  private let @Location mEndOf_do_branch
   private let [@semanticInstructionAST] mAfterInstructionList
-  private let @location mEndOf_after_branch
-  private let @location mEndOf_foreach_instruction
+  private let @Location mEndOf_after_branch
+  private let @Location mEndOf_foreach_instruction
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -555,7 +555,7 @@ struct @forInstructionEnumeratedObjectForGeneration {
 //--------------------------------------------------------------------------------------------------
 
 final class @forInstructionForGeneration : @semanticInstructionForGeneration {
-  private let @location mInstructionLocation
+  private let @Location mInstructionLocation
   private let [@forInstructionEnumeratedObjectForGeneration] mEnumeratedObjectList
   private let @string mIndexVariableCppName  // Empty string if no index
   private let @semanticExpressionForGeneration mWhileExpression

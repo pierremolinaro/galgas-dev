@@ -288,7 +288,7 @@ class GGS_lstring function_typeNameForUsefulEntitiesGraph (const class GGS_lstri
 //  Function beforeNameForUsefulEntitiesGraph
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lstring function_beforeNameForUsefulEntitiesGraph (const class GGS_location & constinArgument0,
+class GGS_lstring function_beforeNameForUsefulEntitiesGraph (const class GGS_Location & constinArgument0,
                                                              Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) ;
 
@@ -658,7 +658,7 @@ void routine_analyzeSyntaxInstructionList_3F__26__3F__26__3F__3F__3F__3F__3F__3F
                                                                                                        const class GGS_nonterminalMap constinArgument7,
                                                                                                        const class GGS_string constinArgument8,
                                                                                                        const class GGS__5B_syntaxInstructionAST_5D_ constinArgument9,
-                                                                                                       const class GGS_location constinArgument10,
+                                                                                                       const class GGS_Location constinArgument10,
                                                                                                        const class GGS_StringSet constinArgument11,
                                                                                                        class GGS_localVarManager & ioArgument12,
                                                                                                        class GGS_u_33__32_ & ioArgument13,
@@ -672,7 +672,7 @@ void routine_analyzeSyntaxInstructionList_3F__26__3F__26__3F__3F__3F__3F__3F__3F
 
 class GGS_Bool function_compareSyntaxSignature (const class GGS__5B_semanticInstructionForGeneration_5D_ & constinArgument0,
                                                 const class GGS__5B_semanticInstructionForGeneration_5D_ & constinArgument1,
-                                                const class GGS_location & constinArgument2,
+                                                const class GGS_Location & constinArgument2,
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) ;
 

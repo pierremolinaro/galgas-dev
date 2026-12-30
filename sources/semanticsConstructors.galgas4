@@ -32,7 +32,7 @@ proc enterClassFunctionWithoutArgument (?!@classFunctionMap ioClassFunctionMap,
     ?let @unifiedTypeMapEntry returnedTypeIndex
   )
   !?ioClassFunctionMap.insertOrReplace
-    (@lstring (inClassFunctionName, @location.here),
+    (@lstring (inClassFunctionName, @Location.here),
     !argumentTypeList: [],
     !hasCompilerArgument: inHasLexiqueArgument,
     !returnedType: returnedTypeIndex
@@ -52,7 +52,7 @@ proc enterClassFunctionWithArgument (
   !?ioUnifiedTypeMap.makeEntryFromString (inReturnedTypeName, ?let returnedTypeIndex)
   !?ioUnifiedTypeMap.makeEntryFromString (inArgument1TypeName, ?let t)
   !?ioClassFunctionMap.insertOrReplace
-    (@lstring (inClassFunctionName, @location.here),
+    (@lstring (inClassFunctionName, @Location.here),
     !argumentTypeList: [@functionSignatureElement] [@("".nowhere, t, inArgument1Name, true)],
     !hasCompilerArgument: inHasLexiqueArgument,
     !returnedType: returnedTypeIndex
@@ -80,7 +80,7 @@ proc enterClassFunctionWith2Arguments (?!@classFunctionMap ioClassFunctionMap,
   !?ioUnifiedTypeMap.makeEntryFromString (inArgument2TypeName, ?t)
   argumentTypeList ++= @(inArgumentLabel2.nowhere, t, inArgument2Name, true)
   !?ioClassFunctionMap.insertOrReplace
-    (@lstring (inClassFunctionName, @location.here),
+    (@lstring (inClassFunctionName, @Location.here),
     !argumentTypeList: argumentTypeList,
     !hasCompilerArgument: inHasLexiqueArgument,
     !returnedType: returnedTypeIndex

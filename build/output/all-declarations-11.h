@@ -167,7 +167,7 @@ void extensionSetter_insertMutableProperty (class GGS_localVarManager & ioObject
 
 void extensionSetter_insertInitializerSelfProperty (class GGS_localVarManager & ioObject,
                                                     const class GGS_string constin_inPropertyName,
-                                                    const class GGS_location constin_inErrorLocation,
+                                                    const class GGS_Location constin_inErrorLocation,
                                                     const class GGS_unifiedTypeMapEntry constin_inType,
                                                     const class GGS_string constin_inCppName,
                                                     const class GGS_string constin_inNameForCheckingFormalParameterUsing,
@@ -188,7 +188,7 @@ void extensionSetter_openOverrideForRepeatBlock (class GGS_localVarManager & ioO
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_closeOverride (class GGS_localVarManager & ioObject,
-                                    const class GGS_location constin__5F_inEndOfBranchLocation,
+                                    const class GGS_Location constin__5F_inEndOfBranchLocation,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
@@ -197,7 +197,7 @@ void extensionSetter_closeOverride (class GGS_localVarManager & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_closeBranch (class GGS_localVarManager & ioObject,
-                                  const class GGS_location constin_inEndOfBranchLocation,
+                                  const class GGS_Location constin_inEndOfBranchLocation,
                                   Compiler * inCompiler
                                   COMMA_LOCATION_ARGS) ;
 
@@ -206,7 +206,7 @@ void extensionSetter_closeBranch (class GGS_localVarManager & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_checkSelfObjectIsFullyInitialized (const class GGS_localVarManager inObject,
-                                                        const class GGS_location constin_inErrorLocation,
+                                                        const class GGS_Location constin_inErrorLocation,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) ;
 
@@ -272,7 +272,7 @@ void extensionSetter_searchForReadWriteAccess (class GGS_localVarManager & ioObj
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_checkAutomatonStates (const class GGS_localVarManager inObject,
-                                           const class GGS_location constin_inErrorLocation,
+                                           const class GGS_Location constin_inErrorLocation,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) ;
 
@@ -318,7 +318,7 @@ void routine_analyzeErrorOrWarningInstruction_3F__26__3F__26__3F__3F__3F__3F__3F
                                                                                                    const class GGS_semanticExpressionAST constinArgument4,
                                                                                                    const class GGS_semanticExpressionAST constinArgument5,
                                                                                                    const class GGS__5B_fixitElementAST_5D_ constinArgument6,
-                                                                                                   const class GGS_location constinArgument7,
+                                                                                                   const class GGS_Location constinArgument7,
                                                                                                    const class GGS_string constinArgument8,
                                                                                                    class GGS_localVarManager & ioArgument9,
                                                                                                    class GGS_semanticExpressionForGeneration & outArgument10,
@@ -368,7 +368,7 @@ void routine_analyzeSemanticInstructionList_3F__26__3F__26__3F_localConstantList
                                                                                                   class GGS_unifiedTypeMap & ioArgument3,
                                                                                                   const class GGS__5B_localConstant_5D_ constinArgument4,
                                                                                                   const class GGS__5B_semanticInstructionAST_5D_ constinArgument5,
-                                                                                                  const class GGS_location constinArgument6,
+                                                                                                  const class GGS_Location constinArgument6,
                                                                                                   class GGS_localVarManager & ioArgument7,
                                                                                                   class GGS__5B_semanticInstructionForGeneration_5D_ & outArgument8,
                                                                                                   Compiler * inCompiler

@@ -303,7 +303,7 @@ analyzeGrammar (Compiler * inCompiler,
                 const GGS_lstring & inGrammarClass,
                 const GGS_u_33__32_ & inOriginalGrammarStartSymbol,
                 const String & inLexiqueName,
-                const GGS_location & inErrorLocation,
+                const GGS_Location & inErrorLocation,
                 const GGS_terminalSymbolsMapForGrammarAnalysis & inTerminalSymbolMap,
                 const GGS__5B_syntaxComponentForGrammarAnalysis_5D_ & inSyntaxComponentsList,
                 const GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis & inNonTerminalSymbolSortedListForGrammarAnalysis,
@@ -754,7 +754,7 @@ routine_grammarAnalysisAndGeneration_3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__21_
 //    swiftDescription.appendHyphenLineComment ("//") ;
 //
   //--- Analyze
-    const GGS_location inErrorLocation = inTargetFileName.mProperty_location ;
+    const GGS_Location inErrorLocation = inTargetFileName.mProperty_location ;
     HTMLString HTMLHelperFileContents ;
     String CppFileContents ;
     const bool populateHTMLHelperString = gBuildOption_outputHTMLgrammarFile.mValue ;

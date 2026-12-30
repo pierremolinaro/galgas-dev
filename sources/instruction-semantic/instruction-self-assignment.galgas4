@@ -35,7 +35,7 @@ syntax extension galgas4Syntax {
   rule <semantic_instruction> (?!@galgasDeclarationAST ioDeclarations,
                                !@semanticInstructionAST outInstruction) {
     $self$
-    let instructionLocation = @location.here
+    let instructionLocation = @Location.here
     let @assignmentSupplementAST supplement
     select
       supplement = .none

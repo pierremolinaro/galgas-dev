@@ -46,7 +46,7 @@ syntax extension galgas4Syntax {
     var [@mapAccessorAST] mSearchMethodList = @()
     var [@mapAccessorAST] mRemoveSetterList = @()
     var [@mapAccessorAST] replaceMethodList = @()
-    var [@location] insertOrReplaceDeclarationListAST = @()
+    var [@Location] insertOrReplaceDeclarationListAST = @()
     var [@mapAccessorAST] searchSubcriptListAST = @()
     repeat
     while
@@ -124,7 +124,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <insert_or_replace_declaration> (?![@location] ioInsertOrReplaceDeclarationListAST) {
+  rule <insert_or_replace_declaration> (?![@Location] ioInsertOrReplaceDeclarationListAST) {
     $#insertOrReplaceSetter$
     ioInsertOrReplaceDeclarationListAST ++= .here
   }
@@ -138,7 +138,7 @@ syntax extension galgas4Syntax {
     $"string"$ (?let @lstring mErrorMessage)
     let @lstring mShadowErrorMessage
     select
-      mShadowErrorMessage = @lstring ("", @location.here)
+      mShadowErrorMessage = @lstring ("", @Location.here)
     or
       $,$
       $"string"$ (? mShadowErrorMessage)
@@ -192,7 +192,7 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
   private let [@mapAccessorAST] mSearchSubcriptList
   private let [@mapAccessorAST] mRemoveSetterList
   private let [@mapAccessorAST] mReplaceSetterList
-  private let [@location] mInsertOrReplaceDeclarationListAST
+  private let [@Location] mInsertOrReplaceDeclarationListAST
   private let @Bool equatable #initArgLabel
   private let @Bool overridable #initArgLabel
 
@@ -348,7 +348,7 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
       !getterName: "locationForKey",
       !argumentTypeName: "string",
       !argumentName: "inKey",
-      !returnedTypeName: "location",
+      !returnedTypeName: "Location",
       !hasCompilerArgument: true
     )
     enterBaseGetterWithoutArgument (
@@ -1105,10 +1105,10 @@ GGS_u_33__32_ GGS_#(!type_identifier)#::getter_count (UNUSED_LOCATION_ARGS) cons
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_#(!type_identifier)#::getter_locationForKey (#(?^)#const GGS_string & inKey,
+GGS_Location GGS_#(!type_identifier)#::getter_locationForKey (#(?^)#const GGS_string & inKey,
             #(!^)#Compiler * inCompiler
             #(!^)#COMMA_LOCATION_ARGS) const {
-  GGS_location result ;
+  GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
     const SharedGenericPtrWithValueSemantics <GGS_#(!element_type_identifier)#> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
@@ -1171,12 +1171,12 @@ void GGS_#(!type_identifier)#::performInsert (const GGS_#(!element_type_identifi
     ) ;
     const GGS_lstring lkey = inElement.mProperty_lkey ;
     if (existingNode.isNotNil ()) {
-      const GGS_location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
+      const GGS_Location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
       inCompiler->semanticErrorWith_K_L_message (lkey, inInsertErrorMessage, lstring_existingKey_location COMMA_THERE) ;
     }else if ((inShadowErrorMessage != nullptr) && (mSharedRoot->overriddenRoot ().isNotNil ())) {
       const auto existingInfo = mSharedRoot->overriddenRoot ()->infoForKey (lkey.mProperty_string.stringValue()) ;
       if (existingInfo.isNotNil ()) {
-        const GGS_location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
+        const GGS_Location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
         inCompiler->semanticErrorWith_K_L_message (lkey, inShadowErrorMessage, lstring_existingKey_location COMMA_THERE) ;
       }
     }

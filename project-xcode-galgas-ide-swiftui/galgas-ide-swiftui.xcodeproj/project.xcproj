@@ -771,7 +771,7 @@
                 "galgas4-debug/compile-sources",
               ],
             }, {
-              "path": "GGS_location.cpp",
+              "path": "GGS_Location.cpp",
               "target-membership": [
                 "galgas4/compile-sources",
                 "galgas4-debug/compile-sources",

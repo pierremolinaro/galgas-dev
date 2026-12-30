@@ -20,7 +20,7 @@
 //--------------------------------------------------------------------------------------------------
 
 final class @ifExpressionAST : @semanticExpressionAST {
-  public let @location mOperatorLocation
+  public let @Location mOperatorLocation
   public let @semanticExpressionAST mIfExpression
   public let @semanticExpressionAST mThenExpression
   public let @semanticExpressionAST mElseExpression
@@ -38,7 +38,7 @@ final class @ifExpressionAST : @semanticExpressionAST {
 //                      !@semanticExpressionAST outExpression ) {
 //    $if$
 //    <expression_ggs3> (!?ioDeclarations, ?let ifExpression)
-//    let operatorLocation = @location.here
+//    let operatorLocation = @Location.here
 //    $then$
 //    <expression_ggs3> (!?ioDeclarations, ?let thenExpression)
 //    $else$
@@ -66,7 +66,7 @@ syntax extension galgas4Syntax {
                  !@semanticExpressionAST outExpression ) {
     $if$
     <expression> (!?ioDeclarations, ?let ifExpression)
-    let operatorLocation = @location.here
+    let operatorLocation = @Location.here
     $then$
     <expression> (!?ioDeclarations, ?let thenExpression)
     $else$
@@ -85,7 +85,7 @@ syntax extension galgas4Syntax {
 //  rule <primary> !@semanticExpressionAST outExpression {
 //    $if$
 //    <expression> ?let ifExpression
-//    let operatorLocation = @location.here
+//    let operatorLocation = @Location.here
 //    ${$
 //    <expression> ?let thenExpression
 //    $}$

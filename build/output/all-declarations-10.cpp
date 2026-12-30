@@ -938,7 +938,7 @@ void extensionSetter_addGroupWithFiles (GGS_XcodeProjectDescriptor & ioObject,
                     }
                     if (GalgasBool::boolFalse == test_14) {
                       GenericArray <FixItDescription> fixItArray15 ;
-                      inCompiler->emitSemanticError (GGS_location::class_func_nowhere (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 292)), GGS_string ("unhandled extension for file '").add_operation (enumerator_9809.current (HERE), inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 292)).add_operation (GGS_string ("'"), inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 292)), fixItArray15  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 292)) ;
+                      inCompiler->emitSemanticError (GGS_Location::class_func_nowhere (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 292)), GGS_string ("unhandled extension for file '").add_operation (enumerator_9809.current (HERE), inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 292)).add_operation (GGS_string ("'"), inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 292)), fixItArray15  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 292)) ;
                     }
                   }
                 }
@@ -1649,7 +1649,7 @@ GGS_string GGS_currentVarManager::getter_description (UNUSED_LOCATION_ARGS) cons
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_checkSelfObjectIsFullyInitialized (const GGS_currentVarManager inObject,
-                                                        const GGS_location constinArgument_inErrorLocation,
+                                                        const GGS_Location constinArgument_inErrorLocation,
                                                         Compiler * inCompiler
                                                         COMMA_UNUSED_LOCATION_ARGS) {
   GGS_Bool var_fullyInitialized_18880 = GGS_Bool (true) ;
@@ -1943,7 +1943,7 @@ void extensionSetter_openScope (GGS_currentVarManager & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_closeScope (GGS_currentVarManager & ioObject,
-                                 const GGS_location constinArgument_inErrorLocation,
+                                 const GGS_Location constinArgument_inErrorLocation,
                                  Compiler * inCompiler
                                  COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_currentVarManager temp_0 = ioObject ;
@@ -1994,7 +1994,7 @@ void extensionSetter_insertKey (GGS_currentVarManager & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_checkAutomatonStates (const GGS_currentVarManager inObject,
-                                           const GGS_location constinArgument_inErrorLocation,
+                                           const GGS_Location constinArgument_inErrorLocation,
                                            Compiler * inCompiler
                                            COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_currentVarManager temp_0 = inObject ;
@@ -2008,7 +2008,7 @@ void extensionMethod_checkAutomatonStates (const GGS_currentVarManager inObject,
 
 void extensionSetter_combineManagerWith (GGS_currentVarManager & ioObject,
                                          const GGS_currentVarManager constinArgument_inOtherManager,
-                                         const GGS_location constinArgument_inErrorLocation,
+                                         const GGS_Location constinArgument_inErrorLocation,
                                          Compiler * inCompiler
                                          COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string var_s_42233 = GGS_string::makeEmptyString () ;
@@ -2221,7 +2221,7 @@ void extensionSetter_makeEntryFromString (GGS_unifiedTypeMap & ioObject,
     if (GalgasBool::boolFalse == test_1) {
       GGS_unifiedTypeMapElementClass var_newElement_4350 = GGS_unifiedTypeMapElementClass::init_21_ (GGS_typeDefinition::class_func_unsolved (SOURCE_FILE ("unified-type-map.galgas4", 93)), inCompiler COMMA_HERE) ;
       {
-      ioObject.mProperty_mMapEx.setter_internalInsertKey (GGS_lstring::init_21__21_ (constinArgument_inKey, GGS_location::class_func_nowhere (SOURCE_FILE ("unified-type-map.galgas4", 94)), inCompiler COMMA_HERE), var_newElement_4350, inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 94)) ;
+      ioObject.mProperty_mMapEx.setter_internalInsertKey (GGS_lstring::init_21__21_ (constinArgument_inKey, GGS_Location::class_func_nowhere (SOURCE_FILE ("unified-type-map.galgas4", 94)), inCompiler COMMA_HERE), var_newElement_4350, inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 94)) ;
       }
       outArgument_outEntry = GGS_unifiedTypeMapEntry::class_func_element (var_newElement_4350  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 95)) ;
     }
@@ -2524,7 +2524,7 @@ GGS_unifiedTypeDefinition cPtr_unifiedTypeMapElementClass::getter_definition (Co
   case GGS_typeDefinition::Enumeration::enum_unsolved:
     {
       GenericArray <FixItDescription> fixItArray1 ;
-      inCompiler->emitSemanticError (GGS_location::class_func_nowhere (SOURCE_FILE ("unified-type-map.galgas4", 202)), GGS_string ("unsolved type"), fixItArray1  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 202)) ;
+      inCompiler->emitSemanticError (GGS_Location::class_func_nowhere (SOURCE_FILE ("unified-type-map.galgas4", 202)), GGS_string ("unsolved type"), fixItArray1  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 202)) ;
       result.drop () ; // Release error dropped variable
     }
     break ;
@@ -2819,11 +2819,11 @@ void extensionMethod_searchForFormalParameters (const GGS_routineMap inObject,
 //  Extension Getter @routineMap.locationForKey
 //--------------------------------------------------------------------------------------------------
 
-GGS_location extensionGetter_locationForKey (const GGS_routineMap & inObject,
+GGS_Location extensionGetter_locationForKey (const GGS_routineMap & inObject,
                                              const GGS_string & constinArgument_inKey,
                                              Compiler * inCompiler
                                              COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_location result ; // Returned variable
+  GGS_Location result ; // Returned variable
   const GGS_routineMap temp_0 = inObject ;
   result = temp_0.readProperty_mInternalRoutineMap ().getter_locationForKey (constinArgument_inKey, inCompiler COMMA_SOURCE_FILE ("routineMap.galgas4", 196)) ;
 //---
@@ -3608,7 +3608,7 @@ GGS_sortedNonTerminalSymbolForGrammarAnalysis UpEnumerator_nonTerminalSymbolSort
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_checkCompatibilityWithLet (const GGS_AccessControlAST inObject,
-                                                const GGS_location constinArgument_inLocation,
+                                                const GGS_Location constinArgument_inLocation,
                                                 Compiler * inCompiler
                                                 COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_AccessControlAST temp_0 = inObject ;
@@ -3637,7 +3637,7 @@ void extensionMethod_checkCompatibilityWithLet (const GGS_AccessControlAST inObj
     break ;
   case GGS_AccessControlAST::Enumeration::enum_fileprivateSetAccess:
     {
-      GGS_location extractedValue_3664__0 ;
+      GGS_Location extractedValue_3664__0 ;
       temp_0.getAssociatedValuesFor_fileprivateSetAccess (extractedValue_3664__0) ;
       GenericArray <FixItDescription> fixItArray3 ;
       inCompiler->emitSemanticError (constinArgument_inLocation, GGS_string ("'private(set)' and 'let' are incompatible"), fixItArray3  COMMA_SOURCE_FILE ("accessControl.galgas4", 103)) ;
@@ -5026,7 +5026,7 @@ GGS_semanticInstructionAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_superMethodCallInstructionAST GGS_superMethodCallInstructionAST::
-init_21__21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
                   const GGS_lstring & in_mMethodName,
                   const GGS__5B_actualParameterAST_5D_ & in_mActualParameterList,
                   Compiler * inCompiler
@@ -5042,7 +5042,7 @@ init_21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_superMethodCallInstructionAST::
-superMethodCallInstructionAST_init_21__21__21_ (const GGS_location & in_mInstructionLocation,
+superMethodCallInstructionAST_init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
                                                 const GGS_lstring & in_mMethodName,
                                                 const GGS__5B_actualParameterAST_5D_ & in_mActualParameterList,
                                                 Compiler * /* inCompiler */) {
@@ -5093,7 +5093,7 @@ mProperty_mActualParameterList () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_superMethodCallInstructionAST::cPtr_superMethodCallInstructionAST (const GGS_location & in_mInstructionLocation,
+cPtr_superMethodCallInstructionAST::cPtr_superMethodCallInstructionAST (const GGS_Location & in_mInstructionLocation,
                                                                         const GGS_lstring & in_mMethodName,
                                                                         const GGS__5B_actualParameterAST_5D_ & in_mActualParameterList,
                                                                         Compiler * inCompiler
@@ -39663,7 +39663,7 @@ void cGrammar_galgas_34_Grammar::nt_grammar_5F_instruction_5F_core_indexing (Lex
 }
 
 void cGrammar_galgas_34_Grammar::nt_grammar_5F_instruction_5F_core_ (GGS_galgasDeclarationAST &  parameter_1,
-                                const GGS_location  parameter_2,
+                                const GGS_Location  parameter_2,
                                 const GGS__5B_actualParameterAST_5D_  parameter_3,
                                 const GGS_lstring  parameter_4,
                                 const GGS_lstring  parameter_5,
@@ -40549,7 +40549,7 @@ void cGrammar_galgas_34_Grammar::performSourceFileParsing_ (Compiler * inCompile
         message.appendString ("the '") ;
         message.appendString (filePath) ;
         message.appendString ("' file exists, but cannot be read") ;
-        const GGS_location errorLocation (inFilePath.readProperty_location ()) ;
+        const GGS_Location errorLocation (inFilePath.readProperty_location ()) ;
         inCompiler->semanticErrorAtLocation (errorLocation, message, GenericArray <FixItDescription> () COMMA_THERE) ;
       }
       macroDetachSharedObject (scanner) ;
@@ -40558,7 +40558,7 @@ void cGrammar_galgas_34_Grammar::performSourceFileParsing_ (Compiler * inCompile
       message.appendString ("the '") ;
       message.appendString (filePath) ;
       message.appendString ("' file does not exist") ;
-      const GGS_location errorLocation (inFilePath.readProperty_location ()) ;
+      const GGS_Location errorLocation (inFilePath.readProperty_location ()) ;
       inCompiler->semanticErrorAtLocation (errorLocation, message, GenericArray <FixItDescription> () COMMA_THERE) ;
     }
   }
@@ -41690,7 +41690,7 @@ void cGrammar_galgas_34_Grammar::nt_insert_5F_or_5F_replace_5F_declaration_index
   }
 }
 
-void cGrammar_galgas_34_Grammar::nt_insert_5F_or_5F_replace_5F_declaration_ (GGS__5B_location_5D_ &  parameter_1,
+void cGrammar_galgas_34_Grammar::nt_insert_5F_or_5F_replace_5F_declaration_ (GGS__5B_Location_5D_ &  parameter_1,
                                 Lexique_galgasScanner_34_ * inLexique) {
   if (inLexique->nextProductionIndex () == 194) {
   rule_galgas_34_Syntax_insert_5F_or_5F_replace_5F_declaration_i194_(parameter_1, inLexique) ;

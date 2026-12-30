@@ -49,7 +49,7 @@ proc generateInstructionList
 
 abstract class @semanticExpressionForGeneration {
   public let @unifiedTypeMapEntry mResultType
-  public let @location mLocation
+  public let @Location mLocation
   
   abstract proc generateExpression (?!@string ioGeneratedCode,
                                     ?!@StringSet ioInclusionSet,
@@ -157,7 +157,7 @@ final class @semanticBlockInstructionForGeneration : @semanticInstructionForGene
 
 struct @semanticInstructionListForGeneration {
   public let [@semanticInstructionForGeneration] mInstructionList
-  public let @location mEndOfInstructionList
+  public let @Location mEndOfInstructionList
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -337,7 +337,7 @@ struct @nonTerminalToAdd {
 //--------------------------------------------------------------------------------------------------
 
 abstract class @syntaxInstructionForGeneration : @semanticInstructionForGeneration {
-  public let @location mInstructionLocation
+  public let @Location mInstructionLocation
 }
 
 //--------------------------------------------------------------------------------------------------

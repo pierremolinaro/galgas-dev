@@ -174,7 +174,7 @@ final class @lexicalUnsignedInputArgumentAST : @lexicalRoutineOrFunctionFormalIn
 //--------------------------------------------------------------------------------------------------
 
 final class @lexicalCurrentCharacterInputArgumentAST : @lexicalRoutineOrFunctionFormalInputArgumentAST {
-  private let @location mLocation
+  private let @Location mLocation
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

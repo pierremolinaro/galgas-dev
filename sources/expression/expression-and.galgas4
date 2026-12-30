@@ -20,7 +20,7 @@
 //--------------------------------------------------------------------------------------------------
 
 final class @andShortExpressionAST : @semanticExpressionAST {
-  public let @location mOperatorLocation
+  public let @Location mOperatorLocation
   public let @semanticExpressionAST mLeftExpression
   public let @semanticExpressionAST mRightExpression
 }
@@ -28,7 +28,7 @@ final class @andShortExpressionAST : @semanticExpressionAST {
 //································································································
 
 final class @andExpressionAST : @semanticExpressionAST {
-  public let @location mOperatorLocation
+  public let @Location mOperatorLocation
   public let @semanticExpressionAST mLeftExpression
   public let @semanticExpressionAST mRightExpression
 }
@@ -46,13 +46,13 @@ final class @andExpressionAST : @semanticExpressionAST {
 //    <relation_factor_ggs3> (!?ioDeclarations, ? outExpression)
 //    repeat
 //    while
-//      let operatorLocation = @location.here
+//      let operatorLocation = @Location.here
 //      $&$
 //      let leftOperand = outExpression
 //      <relation_factor_ggs3> (!?ioDeclarations, ?let @semanticExpressionAST rightOperand)
 //      outExpression = @andExpressionAST (!operatorLocation, leftOperand, rightOperand)
 //    while
-//      let operatorLocation = @location.here
+//      let operatorLocation = @Location.here
 //      $&&$
 //      let leftOperand = outExpression
 //      <relation_factor_ggs3> (!?ioDeclarations, ?let @semanticExpressionAST rightOperand)
@@ -75,13 +75,13 @@ syntax extension galgas4Syntax {
     <relation_factor> (!?ioDeclarations, ? outExpression)
     repeat
     while
-      let operatorLocation = @location.here
+      let operatorLocation = @Location.here
       $&$
       let leftOperand = outExpression
       <relation_factor> (!?ioDeclarations, ?let @semanticExpressionAST rightOperand)
       outExpression = @andExpressionAST (operatorLocation, leftOperand, rightOperand)
     while
-      let operatorLocation = @location.here
+      let operatorLocation = @Location.here
       $&&$
       let leftOperand = outExpression
       <relation_factor> (!?ioDeclarations, ?let @semanticExpressionAST rightOperand)

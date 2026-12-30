@@ -109,7 +109,7 @@ final class @filewrapperInExpressionAST : @semanticExpressionAST {
     let @u32 fileIndex
     let @Bool isTextFile
     if filewrapperFileMap.contains (fileName) then
-      filewrapperFileMap.searchKey (@lstring (fileName, @location.here), ?*, ?isTextFile, ?*, ?fileIndex)
+      filewrapperFileMap.searchKey (@lstring (fileName, @Location.here), ?*, ?isTextFile, ?*, ?fileIndex)
     else
       error self.mFilewrapperPath
       : "the '" + fileName + "' file does not exist in the '" + builtPath + "' directory of '" + self.mFilewrapperName + "' filewrapper"

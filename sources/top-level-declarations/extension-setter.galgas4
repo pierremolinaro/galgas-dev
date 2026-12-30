@@ -24,7 +24,7 @@ final class @extensionSetterAST : @semanticDeclarationAST {
   private let @lstring mExtensionSetterName
   private let [@formalParameterAST] mExtensionSetterFormalParameterList
   private let [@semanticInstructionAST] mExtensionSetterInstructionList
-  private let @location mEndOfSetterDeclarationLocation
+  private let @Location mEndOfSetterDeclarationLocation
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -50,7 +50,7 @@ syntax extension galgas4Syntax {
     <formal_parameter_list> (!?ioDeclarations, ?let [@formalParameterAST] formalParameterList)
     ${$
     <semantic_instruction_list> (!?ioDeclarations, ?let [@semanticInstructionAST] routineInstructionList)
-    let @location endOfSetterLocation = @location.here
+    let @Location endOfSetterLocation = @Location.here
     $}$
     ioDeclarations.mDeclarationList ++= @extensionSetterAST (
       !isPredefined: false,
@@ -72,7 +72,7 @@ syntax extension galgas4Syntax {
     <formal_parameter_list> (!?ioDeclarations, ?let [@formalParameterAST] formalParameterList)
     ${$
     <semantic_instruction_list> (!?ioDeclarations, ?let [@semanticInstructionAST] routineInstructionList)
-    let @location endOfSetterLocation = @location.here
+    let @Location endOfSetterLocation = @Location.here
     $}$
     ioDeclarations.mDeclarationList ++= @extensionSetterAST (
       !isPredefined: false,

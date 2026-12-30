@@ -25,11 +25,11 @@ syntax extension galgas4Syntax {
 
   rule <if_instruction_core> (?!@galgasDeclarationAST ioDeclarations,
                              !@semanticInstructionAST outInstruction ) {
-    let instructionLocation = @location.here
+    let instructionLocation = @Location.here
     <comma_separated_expression> (!?ioDeclarations, ?let testExpression)
     $then$
     <semantic_instruction_list> (!?ioDeclarations, ?let then_instructionList)
-    let endOf_then_branchLocation = @location.here
+    let endOf_then_branchLocation = @Location.here
     let [@semanticInstructionAST] else_instructionList
     select
       else_instructionList = @()
@@ -71,9 +71,9 @@ syntax extension galgas4Syntax {
 final class @ifInstructionAST : @semanticInstructionAST {
   public let [@CommaSeparatedExpressionElement] mExpressions
   public let [@semanticInstructionAST] m_then_instructionList
-  public let @location mEndOf_then_branch
+  public let @Location mEndOf_then_branch
   public let [@semanticInstructionAST] m_else_instructionList
-  public let @location mEndOf_if_instruction
+  public let @Location mEndOf_if_instruction
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -190,7 +190,7 @@ final class @ifInstructionAST : @semanticInstructionAST {
 //································································································
 
 final class @ifInstructionForGeneration : @semanticInstructionForGeneration {
-  private let @location mInstructionLocation
+  private let @Location mInstructionLocation
   private let [@CommaSeparatedExpressionElementForGeneration] mExpressions
   private let [@semanticInstructionForGeneration] m_then_instructionList
   private let [@semanticInstructionForGeneration] m_else_instructionList

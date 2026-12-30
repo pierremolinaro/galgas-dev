@@ -26,7 +26,7 @@ syntax extension galgas4Syntax {
 
   rule <lexical_instruction> (?![@lexicalInstructionAST] ioInstructionList) {
     $repeat$
-    let location = @location.here
+    let location = @Location.here
     var [@lexicalInstructionAST] repeatedInstructionList = @()
     repeat
     while
@@ -70,7 +70,7 @@ syntax extension galgas4Syntax {
 final class @lexicalRepeatInstructionAST : @lexicalInstructionAST {
   private let [@lexicalInstructionAST] mRepeatedInstructionList
   private let [@lexicalWhileBranchAST] mLexicalWhileBranchList
-  private let @location mLocation
+  private let @Location mLocation
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

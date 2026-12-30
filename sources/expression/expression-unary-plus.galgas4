@@ -20,7 +20,7 @@
 //--------------------------------------------------------------------------------------------------
 
 final class @unaryPlusExpressionAST : @semanticExpressionAST {
-  private let @location mOperatorLocation
+  private let @Location mOperatorLocation
   private let @semanticExpressionAST mExpression
 }
 
@@ -32,7 +32,7 @@ syntax extension galgas4Syntax {
 
   rule <factor> (?!@galgasDeclarationAST ioDeclarations,
                 !@semanticExpressionAST outExpression ) {
-    let operatorLocation = @location.here
+    let operatorLocation = @Location.here
     $+$
     <factor> (!?ioDeclarations, ? outExpression)
     outExpression = @unaryPlusExpressionAST (operatorLocation, outExpression)

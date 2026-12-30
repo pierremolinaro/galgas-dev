@@ -44,7 +44,7 @@ syntax extension galgas4Syntax {
       <semantic_instruction_list> (!?ioDeclarations, ?functionInstructionList)
       $}$
     end
-    let endOfFunctionInstructionList = @location.here
+    let endOfFunctionInstructionList = @Location.here
     ioDeclarations.mDeclarationList ++= @globalConstantDeclarationAST (
       !isPredefined: false,
       functionName,
@@ -79,7 +79,7 @@ syntax extension galgas4Syntax {
       <semantic_instruction_list> (!?ioDeclarations, ?functionInstructionList)
       $}$
     end
-    let endOfFunctionInstructionList = @location.here
+    let endOfFunctionInstructionList = @Location.here
     ioDeclarations.mDeclarationList ++= @globalConstantDeclarationAST (
       !isPredefined: false,
       functionName,
@@ -103,7 +103,7 @@ final class @globalConstantDeclarationAST : @semanticDeclarationAST {
   private let @lstring mGlobalConstanteName
   private let @lstring mResultTypeName
   private let [@semanticInstructionAST] mFunctionInstructionList
-  private let @location mEndOfFunctionInstructionList
+  private let @Location mEndOfFunctionInstructionList
   private let @Bool isPrivate #initArgLabel
   private let @Bool mIsUsefull
 

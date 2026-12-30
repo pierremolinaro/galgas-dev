@@ -1277,7 +1277,7 @@ GGS_lstring & GGS_lstring::operator = (const GGS_lstring & inSource) {
 //---Synthetized initializer -----------------------------------------------------------------------
 
 GGS_lstring GGS_lstring::init_21__21_ (const GGS_string & in_string,
-                                       const GGS_location & in_location,
+                                       const GGS_Location & in_location,
                                        Compiler * inCompiler
                                        COMMA_UNUSED_LOCATION_ARGS) {
   GGS_lstring result ;
@@ -1295,7 +1295,7 @@ void GGS_lstring::setInitializedProperties (Compiler * /* inCompiler */) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_lstring::GGS_lstring (const GGS_string & inOperand0,
-                          const GGS_location & inOperand1) :
+                          const GGS_Location & inOperand1) :
 mProperty_string (inOperand0),
 mProperty_location (inOperand1) {
 }
@@ -2177,7 +2177,7 @@ GGS_lBool & GGS_lBool::operator = (const GGS_lBool & inSource) {
 //---Synthetized initializer -----------------------------------------------------------------------
 
 GGS_lBool GGS_lBool::init_21__21_ (const GGS_Bool & in_bool,
-                                   const GGS_location & in_location,
+                                   const GGS_Location & in_location,
                                    Compiler * inCompiler
                                    COMMA_UNUSED_LOCATION_ARGS) {
   GGS_lBool result ;
@@ -2195,7 +2195,7 @@ void GGS_lBool::setInitializedProperties (Compiler * /* inCompiler */) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_lBool::GGS_lBool (const GGS_Bool & inOperand0,
-                      const GGS_location & inOperand1) :
+                      const GGS_Location & inOperand1) :
 mProperty_bool (inOperand0),
 mProperty_location (inOperand1) {
 }
@@ -2263,7 +2263,7 @@ GGS_lBigInt & GGS_lBigInt::operator = (const GGS_lBigInt & inSource) {
 //---Synthetized initializer -----------------------------------------------------------------------
 
 GGS_lBigInt GGS_lBigInt::init_21__21_ (const GGS_BigInt & in_bigint,
-                                       const GGS_location & in_location,
+                                       const GGS_Location & in_location,
                                        Compiler * inCompiler
                                        COMMA_UNUSED_LOCATION_ARGS) {
   GGS_lBigInt result ;
@@ -2281,7 +2281,7 @@ void GGS_lBigInt::setInitializedProperties (Compiler * /* inCompiler */) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_lBigInt::GGS_lBigInt (const GGS_BigInt & inOperand0,
-                          const GGS_location & inOperand1) :
+                          const GGS_Location & inOperand1) :
 mProperty_bigint (inOperand0),
 mProperty_location (inOperand1) {
 }
@@ -2349,7 +2349,7 @@ GGS_lChar & GGS_lChar::operator = (const GGS_lChar & inSource) {
 //---Synthetized initializer -----------------------------------------------------------------------
 
 GGS_lChar GGS_lChar::init_21__21_ (const GGS_Char & in_char,
-                                   const GGS_location & in_location,
+                                   const GGS_Location & in_location,
                                    Compiler * inCompiler
                                    COMMA_UNUSED_LOCATION_ARGS) {
   GGS_lChar result ;
@@ -2367,7 +2367,7 @@ void GGS_lChar::setInitializedProperties (Compiler * /* inCompiler */) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_lChar::GGS_lChar (const GGS_Char & inOperand0,
-                      const GGS_location & inOperand1) :
+                      const GGS_Location & inOperand1) :
 mProperty_char (inOperand0),
 mProperty_location (inOperand1) {
 }
@@ -2435,7 +2435,7 @@ GGS_lF_36__34_ & GGS_lF_36__34_::operator = (const GGS_lF_36__34_ & inSource) {
 //---Synthetized initializer -----------------------------------------------------------------------
 
 GGS_lF_36__34_ GGS_lF_36__34_::init_21__21_ (const GGS_F_36__34_ & in_f_36__34_,
-                                             const GGS_location & in_location,
+                                             const GGS_Location & in_location,
                                              Compiler * inCompiler
                                              COMMA_UNUSED_LOCATION_ARGS) {
   GGS_lF_36__34_ result ;
@@ -2453,7 +2453,7 @@ void GGS_lF_36__34_::setInitializedProperties (Compiler * /* inCompiler */) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_lF_36__34_::GGS_lF_36__34_ (const GGS_F_36__34_ & inOperand0,
-                                const GGS_location & inOperand1) :
+                                const GGS_Location & inOperand1) :
 mProperty_f_36__34_ (inOperand0),
 mProperty_location (inOperand1) {
 }
@@ -2521,7 +2521,7 @@ GGS_lS_33__32_ & GGS_lS_33__32_::operator = (const GGS_lS_33__32_ & inSource) {
 //---Synthetized initializer -----------------------------------------------------------------------
 
 GGS_lS_33__32_ GGS_lS_33__32_::init_21__21_ (const GGS_S_33__32_ & in_s_33__32_,
-                                             const GGS_location & in_location,
+                                             const GGS_Location & in_location,
                                              Compiler * inCompiler
                                              COMMA_UNUSED_LOCATION_ARGS) {
   GGS_lS_33__32_ result ;
@@ -2539,7 +2539,7 @@ void GGS_lS_33__32_::setInitializedProperties (Compiler * /* inCompiler */) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_lS_33__32_::GGS_lS_33__32_ (const GGS_S_33__32_ & inOperand0,
-                                const GGS_location & inOperand1) :
+                                const GGS_Location & inOperand1) :
 mProperty_s_33__32_ (inOperand0),
 mProperty_location (inOperand1) {
 }
@@ -2607,7 +2607,7 @@ GGS_lS_36__34_ & GGS_lS_36__34_::operator = (const GGS_lS_36__34_ & inSource) {
 //---Synthetized initializer -----------------------------------------------------------------------
 
 GGS_lS_36__34_ GGS_lS_36__34_::init_21__21_ (const GGS_S_36__34_ & in_s_36__34_,
-                                             const GGS_location & in_location,
+                                             const GGS_Location & in_location,
                                              Compiler * inCompiler
                                              COMMA_UNUSED_LOCATION_ARGS) {
   GGS_lS_36__34_ result ;
@@ -2625,7 +2625,7 @@ void GGS_lS_36__34_::setInitializedProperties (Compiler * /* inCompiler */) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_lS_36__34_::GGS_lS_36__34_ (const GGS_S_36__34_ & inOperand0,
-                                const GGS_location & inOperand1) :
+                                const GGS_Location & inOperand1) :
 mProperty_s_36__34_ (inOperand0),
 mProperty_location (inOperand1) {
 }
@@ -2693,7 +2693,7 @@ GGS_lu_33__32_ & GGS_lu_33__32_::operator = (const GGS_lu_33__32_ & inSource) {
 //---Synthetized initializer -----------------------------------------------------------------------
 
 GGS_lu_33__32_ GGS_lu_33__32_::init_21__21_ (const GGS_u_33__32_ & in_u_33__32_,
-                                             const GGS_location & in_location,
+                                             const GGS_Location & in_location,
                                              Compiler * inCompiler
                                              COMMA_UNUSED_LOCATION_ARGS) {
   GGS_lu_33__32_ result ;
@@ -2711,7 +2711,7 @@ void GGS_lu_33__32_::setInitializedProperties (Compiler * /* inCompiler */) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_lu_33__32_::GGS_lu_33__32_ (const GGS_u_33__32_ & inOperand0,
-                                const GGS_location & inOperand1) :
+                                const GGS_Location & inOperand1) :
 mProperty_u_33__32_ (inOperand0),
 mProperty_location (inOperand1) {
 }
@@ -2779,7 +2779,7 @@ GGS_lU_36__34_ & GGS_lU_36__34_::operator = (const GGS_lU_36__34_ & inSource) {
 //---Synthetized initializer -----------------------------------------------------------------------
 
 GGS_lU_36__34_ GGS_lU_36__34_::init_21__21_ (const GGS_U_36__34_ & in_u_36__34_,
-                                             const GGS_location & in_location,
+                                             const GGS_Location & in_location,
                                              Compiler * inCompiler
                                              COMMA_UNUSED_LOCATION_ARGS) {
   GGS_lU_36__34_ result ;
@@ -2797,7 +2797,7 @@ void GGS_lU_36__34_::setInitializedProperties (Compiler * /* inCompiler */) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_lU_36__34_::GGS_lU_36__34_ (const GGS_U_36__34_ & inOperand0,
-                                const GGS_location & inOperand1) :
+                                const GGS_Location & inOperand1) :
 mProperty_u_36__34_ (inOperand0),
 mProperty_location (inOperand1) {
 }

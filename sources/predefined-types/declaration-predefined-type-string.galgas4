@@ -1018,7 +1018,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       "writeToFileWhenDifferentContents".nowhere,
       @methodKind.definedAsMember,
       argList,
-      @location.here,
+      @Location.here,
       true,
       @methodQualifier.isBasic
     )
@@ -1026,7 +1026,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       "writeToExecutableFileWhenDifferentContents".nowhere,
       @methodKind.definedAsMember,
       argList,
-      @location.here,
+      @Location.here,
       true,
       @methodQualifier.isBasic
     ) 

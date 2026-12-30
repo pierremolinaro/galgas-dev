@@ -582,7 +582,7 @@ void callExtensionMethod_enterInSemanticContext (class cPtr_abstractTemplateStri
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_checkSelfObjectIsFullyInitialized (const class GGS_currentVarManager inObject,
-                                                        const class GGS_location constin_inErrorLocation,
+                                                        const class GGS_Location constin_inErrorLocation,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) ;
 
@@ -656,7 +656,7 @@ void extensionSetter_openScope (class GGS_currentVarManager & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_closeScope (class GGS_currentVarManager & ioObject,
-                                 const class GGS_location constin_inErrorLocation,
+                                 const class GGS_Location constin_inErrorLocation,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
@@ -679,7 +679,7 @@ void extensionSetter_insertKey (class GGS_currentVarManager & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_checkAutomatonStates (const class GGS_currentVarManager inObject,
-                                           const class GGS_location constin_inErrorLocation,
+                                           const class GGS_Location constin_inErrorLocation,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) ;
 
@@ -689,7 +689,7 @@ void extensionMethod_checkAutomatonStates (const class GGS_currentVarManager inO
 
 void extensionSetter_combineManagerWith (class GGS_currentVarManager & ioObject,
                                          const class GGS_currentVarManager constin_inOtherManager,
-                                         const class GGS_location constin_inErrorLocation,
+                                         const class GGS_Location constin_inErrorLocation,
                                          Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) ;
 
@@ -820,7 +820,7 @@ void extensionMethod_searchForFormalParameters (const class GGS_routineMap inObj
 //  Extension func @routineMap.locationForKey (as function)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_location extensionGetter_locationForKey (const class GGS_routineMap & inObject,
+class GGS_Location extensionGetter_locationForKey (const class GGS_routineMap & inObject,
                                                    const class GGS_string & constinArgument0,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) ;
@@ -1888,7 +1888,7 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
 
 //----------- '' label
   public: virtual void nt_grammar_5F_instruction_5F_core_ (GGS_galgasDeclarationAST & ioArgument0,
-                                                           const GGS_location inArgument1,
+                                                           const GGS_Location inArgument1,
                                                            const GGS__5B_actualParameterAST_5D_ inArgument2,
                                                            const GGS_lstring inArgument3,
                                                            const GGS_lstring inArgument4,
@@ -1935,7 +1935,7 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_insert_5F_or_5F_replace_5F_declaration_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_insert_5F_or_5F_replace_5F_declaration_ (GGS__5B_location_5D_ & ioArgument0,
+  public: virtual void nt_insert_5F_or_5F_replace_5F_declaration_ (GGS__5B_Location_5D_ & ioArgument0,
                                                                    Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'issue_fixit' non terminal

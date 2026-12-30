@@ -31,12 +31,12 @@ syntax extension galgas4Syntax {
     repeat
     while
       $!$
-      let passingModeLocation = @location.here
+      let passingModeLocation = @Location.here
       <lexical_output_effective_argument> (?let @lexicalRoutineOrFunctionFormalInputArgumentAST arg)
       actualArgumentList ++= @lexicalFormalInputArgumentAST (passingModeLocation, arg)
     while
       $!?$
-      let passingModeLocation = @location.here
+      let passingModeLocation = @Location.here
       $identifier$ (?let @lstring attributeName)
       actualArgumentList ++= @lexicalAttributeInputOutputArgumentAST (passingModeLocation, attributeName)
     end
@@ -71,7 +71,7 @@ abstract class @abstractLexicalRoutineActualArgumentAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  protected let @location mActualPassingModeLocation
+  protected let @Location mActualPassingModeLocation
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

@@ -692,9 +692,9 @@ void routine_handleNonTerminalDeclarations_26__3F_ (class GGS_nonTerminalSymbolM
 //   Routine checkLabelMap????
 //--------------------------------------------------------------------------------------------------
 
-void routine_checkLabelMap_3F__3F__3F__3F_ (const class GGS_location constinArgument0,
+void routine_checkLabelMap_3F__3F__3F__3F_ (const class GGS_Location constinArgument0,
                                             const class GGS__5B_nonTerminalLabelAST_5D_ constinArgument1,
-                                            const class GGS_location constinArgument2,
+                                            const class GGS_Location constinArgument2,
                                             const class GGS_nonterminalSymbolLabelMapForGrammarAnalysis constinArgument3,
                                             Compiler * inCompiler
                                             COMMA_LOCATION_ARGS) ;
@@ -744,7 +744,7 @@ void routine_analyzeRoutineBody_3F__26__3F__26__3F__3F__3F__21__21_ (const class
                                                                      class GGS_unifiedTypeMap & ioArgument3,
                                                                      const class GGS__5B_formalParameterAST_5D_ constinArgument4,
                                                                      const class GGS__5B_semanticInstructionAST_5D_ constinArgument5,
-                                                                     const class GGS_location constinArgument6,
+                                                                     const class GGS_Location constinArgument6,
                                                                      class GGS__5B_semanticInstructionForGeneration_5D_ & outArgument7,
                                                                      class GGS__5B_formalParameterForGeneration_5D_ & outArgument8,
                                                                      Compiler * inCompiler

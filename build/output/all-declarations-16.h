@@ -66,7 +66,7 @@ void routine_semanticAnalysisOfRuleLabel_3F__26__3F__3F__3F__26__3F__3F__3F__3F_
                                                                                                               const class GGS_string constinArgument8,
                                                                                                               const class GGS_nonterminalMap constinArgument9,
                                                                                                               const class GGS_string constinArgument10,
-                                                                                                              const class GGS_location constinArgument11,
+                                                                                                              const class GGS_Location constinArgument11,
                                                                                                               const class GGS_StringSet constinArgument12,
                                                                                                               class GGS_u_33__32_ & ioArgument13,
                                                                                                               class GGS__5B_formalParameterForGeneration_5D_ & outArgument14,

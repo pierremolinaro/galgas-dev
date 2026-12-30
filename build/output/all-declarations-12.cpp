@@ -83,7 +83,7 @@ void routine_enterClassMethodWithInputArgument_26__26__3F_methodName_3F_argType_
   GGS__5B_formalParameterSignatureElement_5D_ var_argList_1821 = GGS__5B_formalParameterSignatureElement_5D_::init (HERE) ;
   var_argList_1821.plusPlusAssignOperation (GGS_formalParameterSignatureElement::init_21__21__21__21_ (GGS_string::makeEmptyString ().getter_nowhere (SOURCE_FILE ("semanticsTypeMethods.galgas4", 35)), var_argumentTypeIndex_1761, GGS_formalArgumentPassingModeAST::class_func_argumentConstantIn (SOURCE_FILE ("semanticsTypeMethods.galgas4", 35)), constinArgument_inArgumentName, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("semanticsTypeMethods.galgas4", 35)) ;
   {
-  ioArgument_ioClassMethodMap.setter_insertOrReplace (GGS_lstring::init_21__21_ (constinArgument_inClassMethodName, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("semanticsTypeMethods.galgas4", 37)), inCompiler COMMA_HERE), var_argList_1821, constinArgument_inHasCompilerArgument COMMA_SOURCE_FILE ("semanticsTypeMethods.galgas4", 36)) ;
+  ioArgument_ioClassMethodMap.setter_insertOrReplace (GGS_lstring::init_21__21_ (constinArgument_inClassMethodName, GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("semanticsTypeMethods.galgas4", 37)), inCompiler COMMA_HERE), var_argList_1821, constinArgument_inHasCompilerArgument COMMA_SOURCE_FILE ("semanticsTypeMethods.galgas4", 36)) ;
   }
 }
 
@@ -106,7 +106,7 @@ void routine_enterClassMethodWithStringInputArgument_26__26__3F_classMethod_3F_a
   GGS__5B_formalParameterSignatureElement_5D_ var_argList_4236 = GGS__5B_formalParameterSignatureElement_5D_::init (HERE) ;
   var_argList_4236.plusPlusAssignOperation (GGS_formalParameterSignatureElement::init_21__21__21__21_ (GGS_string::makeEmptyString ().getter_nowhere (SOURCE_FILE ("semanticsTypeMethods.galgas4", 80)), var_argumentTypeIndex_4176, GGS_formalArgumentPassingModeAST::class_func_argumentConstantIn (SOURCE_FILE ("semanticsTypeMethods.galgas4", 80)), constinArgument_inStringArgumentName, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("semanticsTypeMethods.galgas4", 80)) ;
   {
-  ioArgument_ioClassMethodMap.setter_insertOrReplace (GGS_lstring::init_21__21_ (constinArgument_inClassMethodName, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("semanticsTypeMethods.galgas4", 82)), inCompiler COMMA_HERE), var_argList_4236, constinArgument_inHasCompilerArgument COMMA_SOURCE_FILE ("semanticsTypeMethods.galgas4", 81)) ;
+  ioArgument_ioClassMethodMap.setter_insertOrReplace (GGS_lstring::init_21__21_ (constinArgument_inClassMethodName, GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("semanticsTypeMethods.galgas4", 82)), inCompiler COMMA_HERE), var_argList_4236, constinArgument_inHasCompilerArgument COMMA_SOURCE_FILE ("semanticsTypeMethods.galgas4", 81)) ;
   }
 }
 
@@ -2442,7 +2442,7 @@ void routine_analyzeSemanticInstructionList_3F__26__3F__26__3F_localConstantList
                                                                                                   GGS_unifiedTypeMap & ioArgument_ioTypeMap,
                                                                                                   const GGS__5B_localConstant_5D_ constinArgument_inLocalConstantList,
                                                                                                   const GGS__5B_semanticInstructionAST_5D_ constinArgument_inSemanticInstructionListAST,
-                                                                                                  const GGS_location constinArgument_inEndOfBranchLocation,
+                                                                                                  const GGS_Location constinArgument_inEndOfBranchLocation,
                                                                                                   GGS_localVarManager & ioArgument_ioVariableMap,
                                                                                                   GGS__5B_semanticInstructionForGeneration_5D_ & outArgument_outInstructionListForGeneration,
                                                                                                   Compiler * inCompiler
@@ -2507,7 +2507,7 @@ void routine_analyzeSemanticInstructionListWithoutBranch_3F__26__3F__26__3F_loca
 //--------------------------------------------------------------------------------------------------
 
 void routine_checkExpressionIsBoolean_3F__3F__3F__21_ (const GGS_analysisContext constinArgument_inAnalysisContext,
-                                                       const GGS_location constinArgument_inErrorLocation,
+                                                       const GGS_Location constinArgument_inErrorLocation,
                                                        const GGS_semanticExpressionForGeneration constinArgument_inExpression,
                                                        GGS_semanticExpressionForGeneration & outArgument_outExpression,
                                                        Compiler * inCompiler
@@ -3308,7 +3308,7 @@ void routine_checkUsefulEntities_3F__3F__3F_ (const GGS_usefulEntitiesGraph cons
               enumerator_2642.gotoNextObject () ;
             }
             GenericArray <FixItDescription> fixItArray2 ;
-            inCompiler->emitSemanticError (GGS_location::class_func_nowhere (SOURCE_FILE ("useful-entities-computation.galgas4", 59)), var_s_2544, fixItArray2  COMMA_SOURCE_FILE ("useful-entities-computation.galgas4", 59)) ;
+            inCompiler->emitSemanticError (GGS_Location::class_func_nowhere (SOURCE_FILE ("useful-entities-computation.galgas4", 59)), var_s_2544, fixItArray2  COMMA_SOURCE_FILE ("useful-entities-computation.galgas4", 59)) ;
           }
         }
         if (GalgasBool::boolFalse == test_1) {
@@ -3319,13 +3319,13 @@ void routine_checkUsefulEntities_3F__3F__3F_ (const GGS_usefulEntitiesGraph cons
           GGS_uselessEntityLocationMap var_uselessEntityLocationMap_3134 = GGS_uselessEntityLocationMap::init (HERE) ;
           UpEnumerator_StringSet enumerator_3182 (var_unusedEntities_3049) ;
           while (enumerator_3182.hasCurrentObject ()) {
-            GGS_location var_loc_3212 = constinArgument_inUsefulEntitiesGraph.getter_locationForKey (enumerator_3182.current (HERE), inCompiler COMMA_SOURCE_FILE ("useful-entities-computation.galgas4", 68)) ;
+            GGS_Location var_loc_3212 = constinArgument_inUsefulEntitiesGraph.getter_locationForKey (enumerator_3182.current (HERE), inCompiler COMMA_SOURCE_FILE ("useful-entities-computation.galgas4", 68)) ;
             GalgasBool test_3 = GalgasBool::boolTrue ;
             if (GalgasBool::boolTrue == test_3) {
-              test_3 = GGS_Bool (ComparisonKind::equal, var_loc_3212.objectCompare (GGS_location::class_func_nowhere (SOURCE_FILE ("useful-entities-computation.galgas4", 69)))).boolEnum () ;
+              test_3 = GGS_Bool (ComparisonKind::equal, var_loc_3212.objectCompare (GGS_Location::class_func_nowhere (SOURCE_FILE ("useful-entities-computation.galgas4", 69)))).boolEnum () ;
               if (GalgasBool::boolTrue == test_3) {
                 GenericArray <FixItDescription> fixItArray4 ;
-                inCompiler->emitSemanticWarning (GGS_location::class_func_nowhere (SOURCE_FILE ("useful-entities-computation.galgas4", 70)), GGS_string ("unused entity, '").add_operation (enumerator_3182.current (HERE), inCompiler COMMA_SOURCE_FILE ("useful-entities-computation.galgas4", 70)).add_operation (GGS_string ("' (due to option --"), inCompiler COMMA_SOURCE_FILE ("useful-entities-computation.galgas4", 70)).add_operation (GGS_buildOptionInvocationString::class_func_checkEntityUsefulness (SOURCE_FILE ("useful-entities-computation.galgas4", 71)), inCompiler COMMA_SOURCE_FILE ("useful-entities-computation.galgas4", 71)).add_operation (GGS_string (")"), inCompiler COMMA_SOURCE_FILE ("useful-entities-computation.galgas4", 71)), fixItArray4  COMMA_SOURCE_FILE ("useful-entities-computation.galgas4", 70)) ;
+                inCompiler->emitSemanticWarning (GGS_Location::class_func_nowhere (SOURCE_FILE ("useful-entities-computation.galgas4", 70)), GGS_string ("unused entity, '").add_operation (enumerator_3182.current (HERE), inCompiler COMMA_SOURCE_FILE ("useful-entities-computation.galgas4", 70)).add_operation (GGS_string ("' (due to option --"), inCompiler COMMA_SOURCE_FILE ("useful-entities-computation.galgas4", 70)).add_operation (GGS_buildOptionInvocationString::class_func_checkEntityUsefulness (SOURCE_FILE ("useful-entities-computation.galgas4", 71)), inCompiler COMMA_SOURCE_FILE ("useful-entities-computation.galgas4", 71)).add_operation (GGS_string (")"), inCompiler COMMA_SOURCE_FILE ("useful-entities-computation.galgas4", 71)), fixItArray4  COMMA_SOURCE_FILE ("useful-entities-computation.galgas4", 70)) ;
               }
             }
             if (GalgasBool::boolFalse == test_3) {
@@ -3516,7 +3516,7 @@ GGS_lstring function_typeNameForUsefulEntitiesGraph (const GGS_lstring & constin
 //   Function beforeNameForUsefulEntitiesGraph
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring function_beforeNameForUsefulEntitiesGraph (const GGS_location & constinArgument_inLocation,
+GGS_lstring function_beforeNameForUsefulEntitiesGraph (const GGS_Location & constinArgument_inLocation,
                                                        Compiler * inCompiler
                                                        COMMA_UNUSED_LOCATION_ARGS) {
   GGS_lstring result ; // Returned variable
@@ -3672,7 +3672,7 @@ void routine_buildGalgasSemanticContext_3F__3F__21__21__21_ (const GGS_galgasDec
           enumerator_5490.gotoNextObject () ;
         }
         GenericArray <FixItDescription> fixItArray4 ;
-        inCompiler->emitSemanticError (GGS_location::class_func_nowhere (SOURCE_FILE ("galgasSemanticDeclarationCompilation.galgas4", 128)), var_s_5320, fixItArray4  COMMA_SOURCE_FILE ("galgasSemanticDeclarationCompilation.galgas4", 128)) ;
+        inCompiler->emitSemanticError (GGS_Location::class_func_nowhere (SOURCE_FILE ("galgasSemanticDeclarationCompilation.galgas4", 128)), var_s_5320, fixItArray4  COMMA_SOURCE_FILE ("galgasSemanticDeclarationCompilation.galgas4", 128)) ;
         outArgument_outSemanticContext.drop () ; // Release error dropped variable
         outArgument_outTypeMap.drop () ; // Release error dropped variable
       }
@@ -4716,7 +4716,7 @@ void routine_buildFromGalgas_34_Source_3F_sourceFilePath (const GGS_string const
     test_1 = GGS_Bool (ComparisonKind::equal, var_candidateProjectFiles_2965.getter_count (SOURCE_FILE ("galgasProgram.galgas4", 72)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_1) {
       GenericArray <FixItDescription> fixItArray2 ;
-      inCompiler->emitSemanticError (GGS_location::class_func_nowhere (SOURCE_FILE ("galgasProgram.galgas4", 73)), GGS_string ("no project file in parent directory of source file"), fixItArray2  COMMA_SOURCE_FILE ("galgasProgram.galgas4", 73)) ;
+      inCompiler->emitSemanticError (GGS_Location::class_func_nowhere (SOURCE_FILE ("galgasProgram.galgas4", 73)), GGS_string ("no project file in parent directory of source file"), fixItArray2  COMMA_SOURCE_FILE ("galgasProgram.galgas4", 73)) ;
     }
   }
   if (GalgasBool::boolFalse == test_1) {
@@ -4731,7 +4731,7 @@ void routine_buildFromGalgas_34_Source_3F_sourceFilePath (const GGS_string const
           enumerator_3320.gotoNextObject () ;
         }
         GenericArray <FixItDescription> fixItArray4 ;
-        inCompiler->emitSemanticError (GGS_location::class_func_nowhere (SOURCE_FILE ("galgasProgram.galgas4", 79)), var_s_3242, fixItArray4  COMMA_SOURCE_FILE ("galgasProgram.galgas4", 79)) ;
+        inCompiler->emitSemanticError (GGS_Location::class_func_nowhere (SOURCE_FILE ("galgasProgram.galgas4", 79)), var_s_3242, fixItArray4  COMMA_SOURCE_FILE ("galgasProgram.galgas4", 79)) ;
       }
     }
     if (GalgasBool::boolFalse == test_3) {
@@ -4794,7 +4794,7 @@ void routine_compileProject_3F__3F__3F_ (const GGS_lstring constinArgument_inPro
   UpEnumerator__5B_string_5D_ enumerator_6390 (var_projectSourceList_6274) ;
   while (enumerator_6390.hasCurrentObject ()) {
     GGS_string var_absoluteSourcePath_6419 = enumerator_6390.current (HERE).getter_absolutePathFromPath (var_sourceDirectory_6180 COMMA_SOURCE_FILE ("galgasProgram.galgas4", 146)) ;
-    cGrammar_galgas_34_Grammar::performSourceFileParsing_ (inCompiler, GGS_lstring::init_21__21_ (var_absoluteSourcePath_6419, GGS_location::class_func_nowhere (SOURCE_FILE ("galgasProgram.galgas4", 147)), inCompiler COMMA_HERE), var_declarationAST_5406  COMMA_SOURCE_FILE ("galgasProgram.galgas4", 147)) ;
+    cGrammar_galgas_34_Grammar::performSourceFileParsing_ (inCompiler, GGS_lstring::init_21__21_ (var_absoluteSourcePath_6419, GGS_Location::class_func_nowhere (SOURCE_FILE ("galgasProgram.galgas4", 147)), inCompiler COMMA_HERE), var_declarationAST_5406  COMMA_SOURCE_FILE ("galgasProgram.galgas4", 147)) ;
     enumerator_6390.gotoNextObject () ;
   }
   GGS_string var_toolCppDirectory_6632 = var_sourceDirectory_6180.add_operation (GGS_string ("/tool-sources"), inCompiler COMMA_SOURCE_FILE ("galgasProgram.galgas4", 150)) ;
@@ -8213,7 +8213,7 @@ void cPtr_nonterminalCallInstruction::method_analyzeSyntaxInstruction (const GGS
   constinArgument_inNonterminalMap.method_searchKey (temp_0.readProperty_mNonterminalName (), var_labelMap_4956, inCompiler COMMA_SOURCE_FILE ("instruction-non-terminal.galgas4", 87)) ;
   GGS__5B_formalParameterSignatureElement_5D_ var_signature_5009 ;
   GGS__5B_formalParameterForGeneration_5D_ joker_5055 ; // Joker input parameter
-  GGS_location joker_5071 ; // Joker input parameter
+  GGS_Location joker_5071 ; // Joker input parameter
   var_labelMap_4956.method_searchKey (GGS_string::makeEmptyString ().getter_nowhere (SOURCE_FILE ("instruction-non-terminal.galgas4", 89)), joker_5055, var_signature_5009, joker_5071, inCompiler COMMA_SOURCE_FILE ("instruction-non-terminal.galgas4", 89)) ;
   GGS__5B_actualParameterForGeneration_5D_ var_actualParameterListForGeneration_5520 ;
   const GGS_nonterminalCallInstruction temp_1 = this ;

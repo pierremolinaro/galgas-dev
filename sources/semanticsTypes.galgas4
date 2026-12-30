@@ -142,7 +142,7 @@ struct @optionalMethodSignatureElement {
 map @getterMap {
   public let @methodKind mKind
   public let [@functionSignatureElement] mArgumentTypeList
-  public let @location mDeclarationLocation
+  public let @Location mDeclarationLocation
   public let @Bool mHasCompilerArgument
   public let @unifiedTypeMapEntry mReturnedType
   public let @methodQualifier mQualifier
@@ -188,7 +188,7 @@ map @setterMap {
 map @instanceMethodMap {
   public let @methodKind mKind
   public let [@formalParameterSignatureElement] mParameterList
-  public let @location mDeclarationLocation
+  public let @Location mDeclarationLocation
   public let @Bool mHasCompilerArgument
   public let @methodQualifier mQualifier
 

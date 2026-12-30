@@ -4,7 +4,7 @@ abstract class @A_A {
 
   abstract func aReader( ?var @u32 inA, ?let @string inB) -> @string
 
-  abstract func location() -> @location
+  abstract func location() -> @Location
 
 }
 
@@ -20,7 +20,7 @@ func @B_B.otherReader( ?var @u32 inA, ?let @string inB) -> @string {
   result = inB + inA + self.aReader (inA, inB) + self.aReader (inA, inB)
 }
 
-override func @B_B.location() -> @location { result = .here}
+override func @B_B.location() -> @Location { result = .here}
 
 func @u32.carré () -> @u32 {
   result = self * self

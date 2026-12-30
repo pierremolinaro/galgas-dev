@@ -460,7 +460,7 @@ void extensionSetter_insertMutableProperty (GGS_localVarManager & ioObject,
 
 void extensionSetter_insertInitializerSelfProperty (GGS_localVarManager & ioObject,
                                                     const GGS_string constinArgument_inPropertyName,
-                                                    const GGS_location constinArgument_inErrorLocation,
+                                                    const GGS_Location constinArgument_inErrorLocation,
                                                     const GGS_unifiedTypeMapEntry constinArgument_inType,
                                                     const GGS_string constinArgument_inCppName,
                                                     const GGS_string constinArgument_inNameForCheckingFormalParameterUsing,
@@ -509,7 +509,7 @@ void extensionSetter_openOverrideForRepeatBlock (GGS_localVarManager & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_closeOverride (GGS_localVarManager & ioObject,
-                                    const GGS_location /* constinArgument__5F_inEndOfBranchLocation */,
+                                    const GGS_Location /* constinArgument__5F_inEndOfBranchLocation */,
                                     Compiler * inCompiler
                                     COMMA_UNUSED_LOCATION_ARGS) {
   GalgasBool test_0 = GalgasBool::boolTrue ;
@@ -560,7 +560,7 @@ void extensionSetter_openBranch (GGS_localVarManager & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_closeBranch (GGS_localVarManager & ioObject,
-                                  const GGS_location constinArgument_inEndOfBranchLocation,
+                                  const GGS_Location constinArgument_inEndOfBranchLocation,
                                   Compiler * inCompiler
                                   COMMA_UNUSED_LOCATION_ARGS) {
   {
@@ -617,7 +617,7 @@ void extensionSetter_closeBranch (GGS_localVarManager & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_checkSelfObjectIsFullyInitialized (const GGS_localVarManager inObject,
-                                                        const GGS_location constinArgument_inErrorLocation,
+                                                        const GGS_Location constinArgument_inErrorLocation,
                                                         Compiler * inCompiler
                                                         COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_localVarManager temp_0 = inObject ;
@@ -724,7 +724,7 @@ void extensionSetter_searchForReadWriteAccess (GGS_localVarManager & ioObject,
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_checkAutomatonStates (const GGS_localVarManager inObject,
-                                           const GGS_location constinArgument_inErrorLocation,
+                                           const GGS_Location constinArgument_inErrorLocation,
                                            Compiler * inCompiler
                                            COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_localVarManager temp_0 = inObject ;
@@ -931,7 +931,7 @@ void cPtr_superMethodCallInstructionAST::method_analyzeSemanticInstruction (cons
   GGS_Bool var_hasCompilerArgument_3824 ;
   const GGS_superMethodCallInstructionAST temp_5 = this ;
   GGS_methodKind joker_3758 ; // Joker input parameter
-  GGS_location joker_3809 ; // Joker input parameter
+  GGS_Location joker_3809 ; // Joker input parameter
   GGS_methodQualifier joker_3851 ; // Joker input parameter
   extensionGetter_definition (var_selfType_3209, inCompiler COMMA_SOURCE_FILE ("instruction-super-method-call.galgas4", 80)).readProperty_instanceMethodMap ().method_searchKey (temp_5.readProperty_mMethodName (), joker_3758, var_routineSignature_3785, joker_3809, var_hasCompilerArgument_3824, joker_3851, inCompiler COMMA_SOURCE_FILE ("instruction-super-method-call.galgas4", 80)) ;
   GGS__5B_actualParameterForGeneration_5D_ var_actualParameterListForGeneration_4309 ;
@@ -1169,7 +1169,7 @@ void routine_analyzeErrorOrWarningInstruction_3F__26__3F__26__3F__3F__3F__3F__3F
                                                                                                    const GGS_semanticExpressionAST constinArgument_inLocationExpression,
                                                                                                    const GGS_semanticExpressionAST constinArgument_inMessageExpression,
                                                                                                    const GGS__5B_fixitElementAST_5D_ constinArgument_inFixitListAST,
-                                                                                                   const GGS_location constinArgument_inErrorLocation,
+                                                                                                   const GGS_Location constinArgument_inErrorLocation,
                                                                                                    const GGS_string constinArgument_inErrorOrWarningString,
                                                                                                    GGS_localVarManager & ioArgument_ioVariableMap,
                                                                                                    GGS_semanticExpressionForGeneration & outArgument_outLocationExpression,
@@ -1199,7 +1199,7 @@ void routine_analyzeErrorOrWarningInstruction_3F__26__3F__26__3F__3F__3F__3F__3F
     case GGS_fixitElementAST::Enumeration::enum_fixItReplace:
       {
         GGS_semanticExpressionAST extractedValue_8055_exp_0 ;
-        GGS_location extractedValue_8060_errorLocation_1 ;
+        GGS_Location extractedValue_8060_errorLocation_1 ;
         enumerator_7925.current (HERE).getAssociatedValuesFor_fixItReplace (extractedValue_8055_exp_0, extractedValue_8060_errorLocation_1) ;
         GGS_semanticExpressionForGeneration var_expression_8377 ;
         callExtensionMethod_analyzeSemanticExpression ((cPtr_semanticExpressionAST *) extractedValue_8055_exp_0.ptr (), constinArgument_inUsefulnessCallerEntityName, ioArgument_ioUsefulEntitiesGraph, constinArgument_inAnalysisContext.readProperty_predefinedTypes ().readProperty_mStringArrayType (), constinArgument_inAnalysisContext, ioArgument_ioTypeMap, ioArgument_ioVariableMap, var_expression_8377, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 204)) ;
@@ -1229,7 +1229,7 @@ void routine_analyzeErrorOrWarningInstruction_3F__26__3F__26__3F__3F__3F__3F__3F
     case GGS_fixitElementAST::Enumeration::enum_fixItInsertBefore:
       {
         GGS_semanticExpressionAST extractedValue_9046_exp_0 ;
-        GGS_location extractedValue_9051_errorLocation_1 ;
+        GGS_Location extractedValue_9051_errorLocation_1 ;
         enumerator_7925.current (HERE).getAssociatedValuesFor_fixItInsertBefore (extractedValue_9046_exp_0, extractedValue_9051_errorLocation_1) ;
         GGS_semanticExpressionForGeneration var_expression_9368 ;
         callExtensionMethod_analyzeSemanticExpression ((cPtr_semanticExpressionAST *) extractedValue_9046_exp_0.ptr (), constinArgument_inUsefulnessCallerEntityName, ioArgument_ioUsefulEntitiesGraph, constinArgument_inAnalysisContext.readProperty_predefinedTypes ().readProperty_mStringArrayType (), constinArgument_inAnalysisContext, ioArgument_ioTypeMap, ioArgument_ioVariableMap, var_expression_9368, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 223)) ;
@@ -1259,7 +1259,7 @@ void routine_analyzeErrorOrWarningInstruction_3F__26__3F__26__3F__3F__3F__3F__3F
     case GGS_fixitElementAST::Enumeration::enum_fixItInsertAfter:
       {
         GGS_semanticExpressionAST extractedValue_10041_exp_0 ;
-        GGS_location extractedValue_10046_errorLocation_1 ;
+        GGS_Location extractedValue_10046_errorLocation_1 ;
         enumerator_7925.current (HERE).getAssociatedValuesFor_fixItInsertAfter (extractedValue_10041_exp_0, extractedValue_10046_errorLocation_1) ;
         GGS_semanticExpressionForGeneration var_expression_10363 ;
         callExtensionMethod_analyzeSemanticExpression ((cPtr_semanticExpressionAST *) extractedValue_10041_exp_0.ptr (), constinArgument_inUsefulnessCallerEntityName, ioArgument_ioUsefulEntitiesGraph, constinArgument_inAnalysisContext.readProperty_predefinedTypes ().readProperty_mStringArrayType (), constinArgument_inAnalysisContext, ioArgument_ioTypeMap, ioArgument_ioVariableMap, var_expression_10363, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 242)) ;
@@ -1417,7 +1417,7 @@ void cPtr_procCallInstructionAST::method_analyzeSemanticInstruction (const GGS_l
     test_2 = var_isFilePrivate_2669.boolEnum () ;
     if (GalgasBool::boolTrue == test_2) {
       const GGS_procCallInstructionAST temp_3 = this ;
-      GGS_location var_procDeclarationLocation_2997 = extensionGetter_locationForKey (constinArgument_inAnalysisContext.readProperty_semanticContext ().readProperty_mRoutineMap (), temp_3.readProperty_mRoutineName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("instruction-proc-call.galgas4", 55)) ;
+      GGS_Location var_procDeclarationLocation_2997 = extensionGetter_locationForKey (constinArgument_inAnalysisContext.readProperty_semanticContext ().readProperty_mRoutineMap (), temp_3.readProperty_mRoutineName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("instruction-proc-call.galgas4", 55)) ;
       GalgasBool test_4 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_4) {
         const GGS_procCallInstructionAST temp_5 = this ;
@@ -2569,7 +2569,7 @@ void cPtr_methodCallInstructionAST::method_analyzeSemanticInstruction (const GGS
   GGS__5B_formalParameterSignatureElement_5D_ var_routineSignature_3062 ;
   GGS_Bool var_hasCompilerArgument_3101 ;
   const GGS_methodCallInstructionAST temp_4 = this ;
-  GGS_location joker_3086 ; // Joker input parameter
+  GGS_Location joker_3086 ; // Joker input parameter
   GGS_methodQualifier joker_3128 ; // Joker input parameter
   extensionGetter_definition (var_receiverExpression_2878.readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("instruction-method-call.galgas4", 58)).readProperty_instanceMethodMap ().method_searchKey (temp_4.readProperty_mMethodName (), var_kind_3045, var_routineSignature_3062, joker_3086, var_hasCompilerArgument_3101, joker_3128, inCompiler COMMA_SOURCE_FILE ("instruction-method-call.galgas4", 58)) ;
   GGS__5B_actualParameterForGeneration_5D_ var_actualParameterListForGeneration_3587 ;
@@ -3953,7 +3953,7 @@ void cPtr_setterCallInstructionAST::method_analyzeSemanticInstruction (const GGS
   }
   GGS_Bool var_ok_6572 = GGS_Bool (true) ;
   const GGS_setterCallInstructionAST temp_15 = this ;
-  GGS_location var_errorLocation_6588 = temp_15.readProperty_mReceiverName ().readProperty_location () ;
+  GGS_Location var_errorLocation_6588 = temp_15.readProperty_mReceiverName ().readProperty_location () ;
   const GGS_setterCallInstructionAST temp_16 = this ;
   UpEnumerator__5B_lstring_5D_ enumerator_6652 (temp_16.readProperty_mReceiverStructProperties ()) ;
   bool bool_17 = var_ok_6572.isValidAndTrue () ;
@@ -4712,7 +4712,7 @@ void cPtr_selfAssignmentInstructionAST::method_analyzeSemanticInstruction (const
       case GGS_assignmentSupplementAST::Enumeration::enum_subcript:
         {
           GGS__5B_actualOutputArgumentAST_5D_ extractedValue_4626_subcriptArgs_0 ;
-          GGS_location extractedValue_4640_errorLocation_1 ;
+          GGS_Location extractedValue_4640_errorLocation_1 ;
           temp_4.readProperty_mSupplement ().getAssociatedValuesFor_subcript (extractedValue_4626_subcriptArgs_0, extractedValue_4640_errorLocation_1) ;
           GGS_writeSubscriptMap var_writeSubcriptMap_4667 = extensionGetter_definition (var_targetType_4022, inCompiler COMMA_SOURCE_FILE ("instruction-self-assignment.galgas4", 101)).readProperty_writeSubscriptMap () ;
           GGS_lstring var_lkey_4736 = GGS_lstring::init_21__21_ (extensionGetter_subcriptSignature (extractedValue_4626_subcriptArgs_0, inCompiler COMMA_SOURCE_FILE ("instruction-self-assignment.galgas4", 102)), extractedValue_4640_errorLocation_1, inCompiler COMMA_HERE) ;
@@ -5101,7 +5101,7 @@ void cPtr_assignmentInstructionAST::method_analyzeSemanticInstruction (const GGS
   case GGS_assignmentSupplementAST::Enumeration::enum_subcript:
     {
       GGS__5B_actualOutputArgumentAST_5D_ extractedValue_5720_subcriptArgs_0 ;
-      GGS_location extractedValue_5734_errorLocation_1 ;
+      GGS_Location extractedValue_5734_errorLocation_1 ;
       temp_1.readProperty_mSupplement ().getAssociatedValuesFor_subcript (extractedValue_5720_subcriptArgs_0, extractedValue_5734_errorLocation_1) ;
       GGS_writeSubscriptMap var_writeSubcriptMap_5761 = extensionGetter_definition (var_targetType_5122, inCompiler COMMA_SOURCE_FILE ("instruction-assignment.galgas4", 141)).readProperty_writeSubscriptMap () ;
       GGS_lstring var_lkey_5830 = GGS_lstring::init_21__21_ (extensionGetter_subcriptSignature (extractedValue_5720_subcriptArgs_0, inCompiler COMMA_SOURCE_FILE ("instruction-assignment.galgas4", 142)), extractedValue_5734_errorLocation_1, inCompiler COMMA_HERE) ;
@@ -5173,7 +5173,7 @@ void cPtr_assignmentInstructionAST::method_analyzeSemanticInstruction (const GGS
   case GGS_assignmentSupplementAST::Enumeration::enum_subcript:
     {
       GGS__5B_actualOutputArgumentAST_5D_ extractedValue_8397__0 ;
-      GGS_location extractedValue_8400__1 ;
+      GGS_Location extractedValue_8400__1 ;
       temp_9.readProperty_mSupplement ().getAssociatedValuesFor_subcript (extractedValue_8397__0, extractedValue_8400__1) ;
       {
       const GGS_assignmentInstructionAST temp_12 = this ;
@@ -5277,7 +5277,7 @@ void cPtr_selfPropertyAssignmentInstructionAST::method_analyzeSemanticInstructio
       case GGS_assignmentSupplementAST::Enumeration::enum_subcript:
         {
           GGS__5B_actualOutputArgumentAST_5D_ extractedValue_11701_subcriptArgs_0 ;
-          GGS_location extractedValue_11715_errorLocation_1 ;
+          GGS_Location extractedValue_11715_errorLocation_1 ;
           temp_9.readProperty_mSupplement ().getAssociatedValuesFor_subcript (extractedValue_11701_subcriptArgs_0, extractedValue_11715_errorLocation_1) ;
           GGS_writeSubscriptMap var_writeSubcriptMap_11744 = extensionGetter_definition (var_targetType_10696, inCompiler COMMA_SOURCE_FILE ("instruction-assignment.galgas4", 279)).readProperty_writeSubscriptMap () ;
           GGS_lstring var_lkey_11815 = GGS_lstring::init_21__21_ (extensionGetter_subcriptSignature (extractedValue_11701_subcriptArgs_0, inCompiler COMMA_SOURCE_FILE ("instruction-assignment.galgas4", 280)), extractedValue_11715_errorLocation_1, inCompiler COMMA_HERE) ;
@@ -6143,7 +6143,7 @@ GGS_string function_implementationZone_32_Galgas_33_ (const GGS_string & constin
   str0.appendCString ("  macroValidSharedObject (ptr, cTokenFor_") ;
   str0.plusAssignOperation (constinArgument_lexique_5F_identifier, inCompiler COMMA_HERE) ;
   str0.appendCString (") ;\n") ;
-  str0.appendCString ("  GGS_location currentLocation (ptr->mStartLocation, ptr->mEndLocation, sourceText ()) ;\n") ;
+  str0.appendCString ("  GGS_Location currentLocation (ptr->mStartLocation, ptr->mEndLocation, sourceText ()) ;\n") ;
   str0.appendCString ("  GGS_") ;
   str0.plusAssignOperation (extensionGetter_lexicalTypeBaseName (enumerator_40853.current_mLexicalType (HERE), inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 965)).getter_identifierRepresentation (SOURCE_FILE ("lexique-component.galgas4", 965)), inCompiler COMMA_HERE) ;
   str0.appendCString (" value (ptr->mLexicalAttribute_") ;
@@ -7097,7 +7097,7 @@ void routine_updateGalgasTargets_3F_absoluteBuildDir_3F_buildDirName_3F__3F__3F_
       temp_34.plusPlusAssignOperation (GGS_string ("GGS_data.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 592)) ;
       temp_34.plusPlusAssignOperation (GGS_string ("GGS_f64.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 593)) ;
       temp_34.plusPlusAssignOperation (GGS_string ("GGS_filewrapper.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 594)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("GGS_location.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 595)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("GGS_Location.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 595)) ;
       temp_34.plusPlusAssignOperation (GGS_string ("GGS_s32.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 596)) ;
       temp_34.plusPlusAssignOperation (GGS_string ("GGS_s64.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 597)) ;
       temp_34.plusPlusAssignOperation (GGS_string ("GGS_string.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 598)) ;
@@ -7612,7 +7612,7 @@ GGS_string function_json_5F_file_5F_list (const GGS_StringSet & constinArgument_
   str0.appendCString ("\",\n") ;
     enumerator_50915.gotoNextObject () ;
   }
-  str0.appendCString ("    \"AbstractCommandLineOption.cpp\",\n    \"BoolCommandLineOption.cpp\",\n    \"UIntCommandLineOption.cpp\",\n    \"StringCommandLineOption.cpp\",\n    \"analyzeCommandLineOptions.cpp\",\n    \"F_mainForLIBPM.cpp\",\n    \"BinaryDecisionDiagram.cpp\",\n    \"BinaryDecisionDiagramRelationSingleType.cpp\",\n    \"BinaryDecisionDiagramRelationConfiguration.cpp\",\n    \"BinaryDecisionDiagramRelation.cpp\",\n    \"FileManager.cpp\",\n    \"AbstractFileHandle.cpp\",\n    \"TextFileWrite.cpp\",\n    \"HTMLFileWrite.cpp\",\n    \"BinaryFileWrite.cpp\",\n    \"AbstractOutputStream.cpp\",\n    \"ColoredConsole.cpp\",\n    \"ConsoleOut.cpp\",\n    \"utf32.cpp\",\n    \"String-class-getters.cpp\",\n    \"String-class.cpp\",\n    \"HTMLString.cpp\",\n    \"GALGAS_print.cpp\",\n    \"Timer.cpp\",\n    \"DateTime.cpp\",\n    \"PrologueEpilogue.cpp\",\n    \"SharedObject.cpp\",\n    \"BigSigned-add.cpp\",\n    \"BigSigned-bit.cpp\",\n    \"BigSigned-chunk-operations.cpp\",\n    \"BigSigned-constructors.cpp\",\n    \"BigSigned-conversions.cpp\",\n    \"BigSigned-divide.cpp\",\n    \"BigSigned-logic-operations.cpp\",\n    \"BigSigned-multiply.cpp\",\n    \"BigSigned-print.cpp\",\n    \"BigSigned-shifts.cpp\",\n    \"BigSigned-subtract.cpp\",\n    \"BigSigned-utilities.cpp\",\n    \"BigSigned.cpp\",\n    \"BigUnsigned-add.cpp\",\n    \"BigUnsigned-bit.cpp\",\n    \"BigUnsigned-chunk-operations.cpp\",\n    \"BigUnsigned-constructors.cpp\",\n    \"BigUnsigned-conversions.cpp\",\n    \"BigUnsigned-divide-naive.cpp\",\n    \"BigUnsigned-divide.cpp\",\n    \"BigUnsigned-logic-operations.cpp\",\n    \"BigUnsigned-multiply.cpp\",\n    \"BigUnsigned-print.cpp\",\n    \"BigUnsigned-shifts.cpp\",\n    \"BigUnsigned-subtract.cpp\",\n    \"BigUnsigned-utilities.cpp\",\n    \"ChunkSharedArray.cpp\",\n    \"UInt128.cpp\",\n    \"U8Data.cpp\",\n    \"F_DisplayException.cpp\",\n    \"macroAssert.cpp\",\n    \"F_GetPrime.cpp\",\n    \"MF_MemoryControl.cpp\",\n    \"cpp-allocation.cpp\",\n    \"basic-allocation.cpp\",\n    \"UInt32Set.cpp\",\n    \"DirectedGraph.cpp\",\n    \"md5.cpp\",\n    \"SHA256.cpp\",\n    \"galgas-random.cpp\",\n    \"execution-mode.cpp\",\n    \"filewrapper-utilities.cpp\",\n    \"Compiler.cpp\",\n    \"Lexique.cpp\",\n    \"Lexique-parsing.cpp\",\n    \"LocationInSource.cpp\",\n    \"SourceTextInString.cpp\",\n    \"galgas-input-output.cpp\",\n    \"IssueWithFixIt.cpp\",\n    \"Enumerator_range.cpp\",\n    \"IndexingDictionary.cpp\",\n    \"IssueDescriptor.cpp\",\n    \"LexiqueIntrospection.cpp\",\n    \"AC_GALGAS_reference_class.cpp\",\n    \"AbstractStrongPtrClass.cpp\",\n    \"GGS_application.cpp\",\n    \"GGS_BigInt.cpp\",\n    \"GGS_binaryset.cpp\",\n    \"GGS_Bool.cpp\",\n    \"GGS_Char.cpp\",\n    \"GGS_data.cpp\",\n    \"GGS_f64.cpp\",\n    \"GGS_filewrapper.cpp\",\n    \"GGS_location.cpp\",\n    \"GGS_s32.cpp\",\n    \"GGS_s64.cpp\",\n    \"GGS_string.cpp\",\n    \"GGS_string-getters.cpp\",\n    \"GGS_StringSet.cpp\",\n    \"GGS_timer.cpp\",\n    \"GGS_u8.cpp\",\n    \"GGS_u16.cpp\",\n    \"GGS_u32.cpp\",\n    \"GGS_u64.cpp\"\n  ],\n  \"USER_LINK_OPTIONS\" : [") ;
+  str0.appendCString ("    \"AbstractCommandLineOption.cpp\",\n    \"BoolCommandLineOption.cpp\",\n    \"UIntCommandLineOption.cpp\",\n    \"StringCommandLineOption.cpp\",\n    \"analyzeCommandLineOptions.cpp\",\n    \"F_mainForLIBPM.cpp\",\n    \"BinaryDecisionDiagram.cpp\",\n    \"BinaryDecisionDiagramRelationSingleType.cpp\",\n    \"BinaryDecisionDiagramRelationConfiguration.cpp\",\n    \"BinaryDecisionDiagramRelation.cpp\",\n    \"FileManager.cpp\",\n    \"AbstractFileHandle.cpp\",\n    \"TextFileWrite.cpp\",\n    \"HTMLFileWrite.cpp\",\n    \"BinaryFileWrite.cpp\",\n    \"AbstractOutputStream.cpp\",\n    \"ColoredConsole.cpp\",\n    \"ConsoleOut.cpp\",\n    \"utf32.cpp\",\n    \"String-class-getters.cpp\",\n    \"String-class.cpp\",\n    \"HTMLString.cpp\",\n    \"GALGAS_print.cpp\",\n    \"Timer.cpp\",\n    \"DateTime.cpp\",\n    \"PrologueEpilogue.cpp\",\n    \"SharedObject.cpp\",\n    \"BigSigned-add.cpp\",\n    \"BigSigned-bit.cpp\",\n    \"BigSigned-chunk-operations.cpp\",\n    \"BigSigned-constructors.cpp\",\n    \"BigSigned-conversions.cpp\",\n    \"BigSigned-divide.cpp\",\n    \"BigSigned-logic-operations.cpp\",\n    \"BigSigned-multiply.cpp\",\n    \"BigSigned-print.cpp\",\n    \"BigSigned-shifts.cpp\",\n    \"BigSigned-subtract.cpp\",\n    \"BigSigned-utilities.cpp\",\n    \"BigSigned.cpp\",\n    \"BigUnsigned-add.cpp\",\n    \"BigUnsigned-bit.cpp\",\n    \"BigUnsigned-chunk-operations.cpp\",\n    \"BigUnsigned-constructors.cpp\",\n    \"BigUnsigned-conversions.cpp\",\n    \"BigUnsigned-divide-naive.cpp\",\n    \"BigUnsigned-divide.cpp\",\n    \"BigUnsigned-logic-operations.cpp\",\n    \"BigUnsigned-multiply.cpp\",\n    \"BigUnsigned-print.cpp\",\n    \"BigUnsigned-shifts.cpp\",\n    \"BigUnsigned-subtract.cpp\",\n    \"BigUnsigned-utilities.cpp\",\n    \"ChunkSharedArray.cpp\",\n    \"UInt128.cpp\",\n    \"U8Data.cpp\",\n    \"F_DisplayException.cpp\",\n    \"macroAssert.cpp\",\n    \"F_GetPrime.cpp\",\n    \"MF_MemoryControl.cpp\",\n    \"cpp-allocation.cpp\",\n    \"basic-allocation.cpp\",\n    \"UInt32Set.cpp\",\n    \"DirectedGraph.cpp\",\n    \"md5.cpp\",\n    \"SHA256.cpp\",\n    \"galgas-random.cpp\",\n    \"execution-mode.cpp\",\n    \"filewrapper-utilities.cpp\",\n    \"Compiler.cpp\",\n    \"Lexique.cpp\",\n    \"Lexique-parsing.cpp\",\n    \"LocationInSource.cpp\",\n    \"SourceTextInString.cpp\",\n    \"galgas-input-output.cpp\",\n    \"IssueWithFixIt.cpp\",\n    \"Enumerator_range.cpp\",\n    \"IndexingDictionary.cpp\",\n    \"IssueDescriptor.cpp\",\n    \"LexiqueIntrospection.cpp\",\n    \"AC_GALGAS_reference_class.cpp\",\n    \"AbstractStrongPtrClass.cpp\",\n    \"GGS_application.cpp\",\n    \"GGS_BigInt.cpp\",\n    \"GGS_binaryset.cpp\",\n    \"GGS_Bool.cpp\",\n    \"GGS_Char.cpp\",\n    \"GGS_data.cpp\",\n    \"GGS_f64.cpp\",\n    \"GGS_filewrapper.cpp\",\n    \"GGS_Location.cpp\",\n    \"GGS_s32.cpp\",\n    \"GGS_s64.cpp\",\n    \"GGS_string.cpp\",\n    \"GGS_string-getters.cpp\",\n    \"GGS_StringSet.cpp\",\n    \"GGS_timer.cpp\",\n    \"GGS_u8.cpp\",\n    \"GGS_u16.cpp\",\n    \"GGS_u32.cpp\",\n    \"GGS_u64.cpp\"\n  ],\n  \"USER_LINK_OPTIONS\" : [") ;
   UpEnumerator__5B_string_5D_ enumerator_53810 (constinArgument_tool_5F_link_5F_list) ;
   while (enumerator_53810.hasCurrentObject ()) {
   str0.appendCString ("\n    \"") ;

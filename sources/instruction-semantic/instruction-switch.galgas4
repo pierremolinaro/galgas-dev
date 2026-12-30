@@ -26,9 +26,9 @@ syntax extension galgas4Syntax {
   rule <semantic_instruction> (?!@galgasDeclarationAST ioDeclarations,
                                !@semanticInstructionAST outInstruction) {
     $switch$
-    let instructionLocation = @location.here
+    let instructionLocation = @Location.here
     <expression> (!?ioDeclarations, ?let switchExpression)
-    let endOfSwitchExpression = @location.here
+    let endOfSwitchExpression = @Location.here
     var [@switchBranchAST] switchBranches = @()
     repeat
       $case$
@@ -38,11 +38,11 @@ syntax extension galgas4Syntax {
         ?let [@switchExtractedValuesAST] associatedValuesExtraction)
       $:$
       <semantic_instruction_list> (!?ioDeclarations, ?let instructions)
-      switchBranches ++= @(constantNameList, associatedValuesExtraction, instructions, @location.here)
+      switchBranches ++= @(constantNameList, associatedValuesExtraction, instructions, @Location.here)
     while
     end
     $end$
-    let endOfSwitchInstruction = @location.here
+    let endOfSwitchInstruction = @Location.here
     outInstruction = @switchInstructionAST (
       instructionLocation,
       switchExpression,
@@ -123,16 +123,16 @@ struct @switchBranchAST {
   public let [@lstring] mSwitchConstantList
   public let [@switchExtractedValuesAST] mAssociatedValuesExtraction
   public let [@semanticInstructionAST] mInstructions
-  public let @location mEndOfBranch
+  public let @Location mEndOfBranch
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class @switchInstructionAST : @semanticInstructionAST {
   private let @semanticExpressionAST mSwitchExpression
-  private let @location mEndOfSwitchExpression
+  private let @Location mEndOfSwitchExpression
   private let [@switchBranchAST] mBranches
-  private let @location mEndOf_switch_instruction
+  private let @Location mEndOf_switch_instruction
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

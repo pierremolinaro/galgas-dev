@@ -24,12 +24,12 @@ syntax extension galgas4Syntax {
   rule <method_declaration>  (let @lstring inTypeName,
                               ?!@galgasDeclarationAST ioDeclarations) {
     $init$
-    let initLocation = @location.here
+    let initLocation = @Location.here
     <formal_input_parameter_list> (!?ioDeclarations, ?let formalParameterList)
     ${$
     <semantic_instruction_list> (!?ioDeclarations, ?let routineInstructionList)
     $}$
-    let endOfMethodLocation = @location.here
+    let endOfMethodLocation = @Location.here
     ioDeclarations.mDeclarationList ++= @initializerAST (
       !isPredefined: false,
       @(inTypeName.string, initLocation),
@@ -51,7 +51,7 @@ final class @initializerAST : @semanticDeclarationAST {
   private let @lstring mTypeName
   private let [@formalInputParameterAST] mFormalParameterList
   private let [@semanticInstructionAST] mInstructionList
-  private let @location mEndOfInitializerLocation
+  private let @Location mEndOfInitializerLocation
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -175,7 +175,7 @@ private proc analyzeInitializerBody (let @lstring inUsefulnessCallerEntityName,
                         ?!@unifiedTypeMap ioTypeMap,
                         let [@formalInputParameterAST] inFormalArgumentListAST,
                         let [@semanticInstructionAST] inInstructionList,
-                        let @location inEndOfMethodLocation,
+                        let @Location inEndOfMethodLocation,
                         ![@semanticInstructionForGeneration] outSemanticInstructionListForGeneration,
                         ![@formalInputParameterForGeneration] outSignatureForGeneration) {
   var variableMap = @localVarManager (inAnalysisContext.semanticContext.mGlobalConstantMap)

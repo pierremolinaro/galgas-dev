@@ -20,13 +20,13 @@
 //--------------------------------------------------------------------------------------------------
 
 final class @trueExpressionAST : @semanticExpressionAST {
-  private let @location mLocation
+  private let @Location mLocation
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class @falseExpressionAST : @semanticExpressionAST {
-  private let @location mLocation
+  private let @Location mLocation
 }
 
 //--------------------------------------------------------------------------------------------------
