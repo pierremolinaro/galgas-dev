@@ -184,17 +184,6 @@ lexique galgasScanner4 {
     send #searchString tokenString in galgasKeyWordList default $identifier$
   }
 
-//  #errorMessage upperCase : "Upper case !!!"
-//
-//  rule isUpperCaseUnicodeLetter {
-//    repeat
-//     enterCharacterIntoString (!?tokenString !toLower (!*))
-//    while isUnicodeLetter | '_' | '0'->'9' :
-//    end
-//    warning upperCase
-//    send $identifier$
-//  }
-
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   //   INTEGER, FLOAT LITERAL
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -545,7 +534,12 @@ lexique galgasScanner4 {
   
   rule '@' {
     select
-    case 'a'->'z' | 'A'->'Z' : // | '_' | '0'->'9' :
+    case 'A'->'Z' :
+      repeat
+        enterCharacterIntoString (!?tokenString !* )
+      while 'a'->'z' | 'A'->'Z' | '-' | '_' | '0'->'9' :
+      end
+    case 'a'->'z' :
       repeat
         enterCharacterIntoString (!?tokenString !* )
       while 'a'->'z' | 'A'->'Z' | '-' | '_' | '0'->'9' :
@@ -555,6 +549,18 @@ lexique galgasScanner4 {
     end
     send $@type$
   }
+
+
+//  #errorMessage upperCase : "Upper case !!!"
+//
+//  rule isUpperCaseUnicodeLetter {
+//    repeat
+//     enterCharacterIntoString (!?tokenString !toLower (!*))
+//    while isUnicodeLetter | '_' | '0'->'9' :
+//    end
+//    warning upperCase
+//    send $identifier$
+//  }
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   //   PARAMETER LABELS, DELIMITORS
