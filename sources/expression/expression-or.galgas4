@@ -327,7 +327,7 @@ override proc @closedSliceExpressionAST.analyzeSemanticExpression
   end
 //--- Generate expression
   outExpression = @closedSliceExpressionForGeneration (
-    ioTypeMap.typeMapEntryForLKey (@("range", leftExpression.mLocation)),
+    ioTypeMap.typeMapEntryForLKey (@("Range", leftExpression.mLocation)),
     self.mOperatorLocation,
     leftExpression,
     rightExpression
@@ -388,7 +388,7 @@ override proc @openedSliceExpressionAST.analyzeSemanticExpression
   )
 //--- Generate expression
   outExpression = @openedSliceExpressionForGeneration (
-    ioTypeMap.typeMapEntryForLKey (@("range", leftExpression.mLocation)),
+    ioTypeMap.typeMapEntryForLKey (@("Range", leftExpression.mLocation)),
     self.mOperatorLocation,
     leftExpression,
     rightExpression
@@ -482,7 +482,7 @@ override proc @closedSliceExpressionForGeneration.generateExpression
   )
 //--- Generate Comparison
   outCppExpression =
-   "GGS_range (" + leftTemporaryOperand + ", "
+   "GGS_Range (" + leftTemporaryOperand + ", "
    +  rightTemporaryOperand + ".subtract_operation (" + leftTemporaryOperand + ", " + gCompilerCppName + self.mLocation.commaSourceFile + ").add_operation (GGS_U_33__32_ (1), " + gCompilerCppName + self.mLocation.commaSourceFile + "))"
 }
 
@@ -515,7 +515,7 @@ override proc @openedSliceExpressionForGeneration.generateExpression
 //--- Generate Comparison
   !?ioUnusedVariableCppNameSet.removeKey (gCompilerCppName)
   outCppExpression =
-   "GGS_range (" + leftTemporaryOperand + ", "
+   "GGS_Range (" + leftTemporaryOperand + ", "
    +  rightTemporaryOperand + ".subtract_operation (" + leftTemporaryOperand + ", " + gCompilerCppName
    + self.mLocation.commaSourceFile + "))"
 }

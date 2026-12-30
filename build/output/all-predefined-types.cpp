@@ -2842,21 +2842,21 @@ GGS_String GGS_lU_36__34_::getter_description (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_range::GGS_range (void) :
+GGS_Range::GGS_Range (void) :
 mProperty_start (),
 mProperty_length () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_range::GGS_range (const GGS_range & inSource) :
+GGS_Range::GGS_Range (const GGS_Range & inSource) :
 mProperty_start (inSource.mProperty_start),
 mProperty_length (inSource.mProperty_length) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_range & GGS_range::operator = (const GGS_range & inSource) {
+GGS_Range & GGS_Range::operator = (const GGS_Range & inSource) {
   mProperty_start = inSource.mProperty_start ;
   mProperty_length = inSource.mProperty_length ;
   return *this ;
@@ -2864,11 +2864,11 @@ GGS_range & GGS_range::operator = (const GGS_range & inSource) {
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_range GGS_range::init_21__21_ (const GGS_U_33__32_ & in_start,
+GGS_Range GGS_Range::init_21__21_ (const GGS_U_33__32_ & in_start,
                                    const GGS_U_33__32_ & in_length,
                                    Compiler * inCompiler
                                    COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_range result ;
+  GGS_Range result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_start = in_start ;
   result.mProperty_length = in_length ;
@@ -2877,12 +2877,12 @@ GGS_range GGS_range::init_21__21_ (const GGS_U_33__32_ & in_start,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_range::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_Range::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_range::GGS_range (const GGS_U_33__32_ & inOperand0,
+GGS_Range::GGS_Range (const GGS_U_33__32_ & inOperand0,
                       const GGS_U_33__32_ & inOperand1) :
 mProperty_start (inOperand0),
 mProperty_length (inOperand1) {
@@ -2890,7 +2890,7 @@ mProperty_length (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_range::objectCompare (const GGS_range & inOperand) const {
+ComparisonResult GGS_Range::objectCompare (const GGS_Range & inOperand) const {
    ComparisonResult result = ComparisonResult::operandEqual ;
   if (result == ComparisonResult::operandEqual) {
     result = mProperty_start.objectCompare (inOperand.mProperty_start) ;
@@ -2903,25 +2903,25 @@ ComparisonResult GGS_range::objectCompare (const GGS_range & inOperand) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_range::isValid (void) const {
+bool GGS_Range::isValid (void) const {
   return mProperty_start.isValid () && mProperty_length.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_range::drop (void) {
+void GGS_Range::drop (void) {
   mProperty_start.drop () ;
   mProperty_length.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_range::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_Range::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@range" ;
+    s = "@Range" ;
   }
   return GGS_String (s) ;
 }

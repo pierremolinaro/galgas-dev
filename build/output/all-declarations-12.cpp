@@ -2808,7 +2808,7 @@ GGS_String function_escapeForTex (const GGS_String & constinArgument_inString,
                                   COMMA_UNUSED_LOCATION_ARGS) {
   GGS_String result ; // Returned variable
   result = GGS_String::makeEmptyString () ;
-  UpEnumerator_range enumerator_3946 (GGS_range (GGS_U_33__32_ (uint32_t (0U)), constinArgument_inString.getter_count (SOURCE_FILE ("production-rules-in-tex.galgas4", 111)).subtract_operation (GGS_U_33__32_ (uint32_t (0U)), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 111)))) ;
+  UpEnumerator_Range enumerator_3946 (GGS_Range (GGS_U_33__32_ (uint32_t (0U)), constinArgument_inString.getter_count (SOURCE_FILE ("production-rules-in-tex.galgas4", 111)).subtract_operation (GGS_U_33__32_ (uint32_t (0U)), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 111)))) ;
   while (enumerator_3946.hasCurrentObject ()) {
     GGS_Char var_c_3963 = constinArgument_inString.getter_characterAtIndex (enumerator_3946.current (HERE), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 112)) ;
     GalgasBool test_0 = GalgasBool::boolTrue ;

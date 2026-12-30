@@ -196,7 +196,7 @@ private proc appendStructASTForRangeType (?![@semanticDeclarationAST] ioDeclarat
   )
   ioDeclarationListASTs ++= @structDeclarationAST (
     !isPredefined: true,
-    "range".here,
+    "Range".here,
     propertyList,
     !enumeratedElementTypeName: "U32",
     !comparison: .equatable,

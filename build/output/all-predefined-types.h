@@ -4589,10 +4589,10 @@ class GGS_lU_36__34_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @range struct
+// Phase 1: @Range struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_range final {
+class GGS_Range final {
 //--------------------------------- Properties
   public: GGS_U_33__32_ mProperty_start ;
   public: inline GGS_U_33__32_ readProperty_start (void) const {
@@ -4609,7 +4609,7 @@ class GGS_range final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_range (void) ;
+  public: GGS_Range (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setStart (const GGS_U_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -4624,19 +4624,19 @@ class GGS_range final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_range (const GGS_U_33__32_ & in_start,
+  public: GGS_Range (const GGS_U_33__32_ & in_start,
                      const GGS_U_33__32_ & in_length) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_range (const GGS_range & inSource) ;
+  public: GGS_Range (const GGS_Range & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_range & operator = (const GGS_range & inSource) ;
+  public: GGS_Range & operator = (const GGS_Range & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_range init_21__21_ (const class GGS_U_33__32_ & inOperand0,
+  public: static GGS_Range init_21__21_ (const class GGS_U_33__32_ & inOperand0,
                                          const class GGS_U_33__32_ & inOperand1,
                                          Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) ;
@@ -4645,7 +4645,7 @@ class GGS_range final {
   public: GGS_String getter_description (LOCATION_ARGS) const ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_range & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_Range & inOperand) const ;
 
 //--------------------------------- Setters
 
