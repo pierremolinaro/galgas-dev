@@ -97,7 +97,7 @@ final class @multiLineLiteralStringExpressionForGeneration : @semanticExpression
 
   override proc generateExpression (?!@String _ioGeneratedCode,
                                     ?!@StringSet _ioInclusionSet,
-                                    ?!@u32 _ioTemporaryVariableIndex,
+                                    ?!@U32 _ioTemporaryVariableIndex,
                                     ?!@StringSet _ioUnusedVariableCppNameSet,
                                     !@String outCppExpression) {
     if self.mStringArray.count == 0 then

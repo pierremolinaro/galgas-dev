@@ -2,7 +2,7 @@
 
 abstract class @A_A {
 
-  abstract func aReader( ?var @u32 inA, ?let @String inB) -> @String
+  abstract func aReader( ?var @U32 inA, ?let @String inB) -> @String
 
   abstract func location() -> @Location
 
@@ -10,19 +10,19 @@ abstract class @A_A {
 
 final class @B_B : @A_A { }
 
-override func @B_B.aReader( ?var @u32 inA, ?let @String inB) -> @String {
+override func @B_B.aReader( ?var @U32 inA, ?let @String inB) -> @String {
   inA += 1
   result = inB + inA
 }
 
-func @B_B.otherReader( ?var @u32 inA, ?let @String inB) -> @String {
+func @B_B.otherReader( ?var @U32 inA, ?let @String inB) -> @String {
   inA += 1
   result = inB + inA + self.aReader (inA, inB) + self.aReader (inA, inB)
 }
 
 override func @B_B.location() -> @Location { result = .here}
 
-func @u32.carré () -> @u32 {
+func @U32.carré () -> @U32 {
   result = self * self
 }
 
@@ -35,7 +35,7 @@ proc testsuite_extension_readers() {
   if false then
     error b : "non displayed message"
   end
-  let @u32 a = 9
+  let @U32 a = 9
   println ("Carré de 9: " + a.carré + "")
 }
 

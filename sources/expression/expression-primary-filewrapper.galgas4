@@ -106,7 +106,7 @@ final class @filewrapperInExpressionAST : @semanticExpressionAST {
         directoryList = [] // For exiting loop
       end
     end
-    let @u32 fileIndex
+    let @U32 fileIndex
     let @Bool isTextFile
     if filewrapperFileMap.contains (fileName) then
       filewrapperFileMap.searchKey (@lString (fileName, @Location.here), ?*, ?isTextFile, ?*, ?fileIndex)
@@ -142,14 +142,14 @@ final class @filewrapperInExpressionAST : @semanticExpressionAST {
 final class @filewrapperStaticPathInExpressionForGeneration : @semanticExpressionForGeneration {
   private let @unifiedTypeMapEntry filewrapperType
   private let @String mFilewrapperName
-  private let @u32 mFilewrapperFileIndex
+  private let @U32 mFilewrapperFileIndex
   private let @Bool mIsTextFile
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc generateExpression (?!@String _ioGeneratedCode,
                                     ?!@StringSet ioInclusionSet,
-                                    ?!@u32 _ioTemporaryVariableIndex,
+                                    ?!@U32 _ioTemporaryVariableIndex,
                                     ?!@StringSet _ioUnusedVariableCppNameSet,
                                     !@String outCppExpression) {
   //---

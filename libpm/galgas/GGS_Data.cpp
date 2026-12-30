@@ -86,10 +86,10 @@ GGS_String GGS_Data::getter_description (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_Data::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS_Data::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mData.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mData.count ())) ;
   }
   return result ;
 }
@@ -149,7 +149,7 @@ void GGS_Data::setter_appendU_31__36_LE (GGS_U_31__36_ inArgument0,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_Data::setter_appendUIntBE (GGS_u_33__32_ inArgument0
+void GGS_Data::setter_appendUIntBE (GGS_U_33__32_ inArgument0
                                     COMMA_UNUSED_LOCATION_ARGS) {
   if (inArgument0.isValid ()) {
     const uint32_t value = inArgument0.u32 () ;
@@ -162,7 +162,7 @@ void GGS_Data::setter_appendUIntBE (GGS_u_33__32_ inArgument0
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_Data::setter_appendUIntLE (GGS_u_33__32_ inArgument0
+void GGS_Data::setter_appendUIntLE (GGS_U_33__32_ inArgument0
                                     COMMA_UNUSED_LOCATION_ARGS) {
   if (inArgument0.isValid ()) {
     const uint32_t value = inArgument0.u32 () ;

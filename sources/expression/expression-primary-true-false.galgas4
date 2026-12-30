@@ -109,7 +109,7 @@ final class @trueExpressionForGeneration : @semanticExpressionForGeneration {
 override proc @trueExpressionForGeneration.generateExpression
   (?!@String _ioGeneratedCode,
   ?!@StringSet _ioInclusionSet,
-  ?!@u32 _ioTemporaryVariableIndex,
+  ?!@U32 _ioTemporaryVariableIndex,
   ?!@StringSet _ioUnusedVariableCppNameSet,
   !@String outCppExpression ) {
   outCppExpression = "GGS_Bool (true)"
@@ -125,7 +125,7 @@ final class @falseExpressionForGeneration : @semanticExpressionForGeneration {
 override proc @falseExpressionForGeneration.generateExpression
   (?!@String _ioGeneratedCode,
   ?!@StringSet _ioInclusionSet,
-  ?!@u32 _ioTemporaryVariableIndex,
+  ?!@U32 _ioTemporaryVariableIndex,
   ?!@StringSet _ioUnusedVariableCppNameSet,
   !@String outCppExpression ) {
   outCppExpression = "GGS_Bool (false)"

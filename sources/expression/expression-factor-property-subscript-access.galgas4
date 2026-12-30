@@ -136,7 +136,7 @@ final class @structPropertyAccessExpressionAST : @semanticExpressionAST {
             theGetter.mKind,
             exprGeneration,
             @(),
-            self.propertyName.string,
+            !getterName: self.propertyName.string,
             @(),
             theGetter.mHasCompilerArgument
           )
@@ -170,7 +170,7 @@ final class @propertyAccessExpressionForGeneration : @semanticExpressionForGener
 
   override proc generateExpression (?!@String ioGeneratedCode,
                                       ?!@StringSet ioInclusionSet,
-                                      ?!@u32 ioTemporaryVariableIndex,
+                                      ?!@U32 ioTemporaryVariableIndex,
                                       ?!@StringSet ioUnusedVariableCppNameSet,
                                       !@String outCppExpression ) {
     self.mResultType.addHeaderFileName (!?ioInclusionSet)
@@ -290,7 +290,7 @@ final class @subcriptReadAccessExpressionForGeneration : @semanticExpressionForG
 
   override proc generateExpression (?!@String ioGeneratedCode,
                                       ?!@StringSet ioInclusionSet,
-                                      ?!@u32 ioTemporaryVariableIndex,
+                                      ?!@U32 ioTemporaryVariableIndex,
                                       ?!@StringSet ioUnusedVariableCppNameSet,
                                       !@String outCppExpression ) {
     self.mResultType.addHeaderFileName (!?ioInclusionSet)

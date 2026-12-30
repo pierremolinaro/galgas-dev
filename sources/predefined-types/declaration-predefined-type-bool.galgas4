@@ -89,7 +89,7 @@ final class @BoolTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "u32",
-      !returnedTypeName: "u32",
+      !returnedTypeName: "U32",
       !hasCompilerArgument: false
     )
     enterBaseFinalGetterWithoutArgument (

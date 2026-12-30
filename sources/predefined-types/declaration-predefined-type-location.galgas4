@@ -123,14 +123,14 @@ final class @LocationTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "startLocationIndex",
-      !returnedTypeName:"u32",
+      !returnedTypeName:"U32",
       !hasCompilerArgument:true
     )
     enterBaseGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName: "endLocationIndex",
-      !returnedTypeName:"u32",
+      !returnedTypeName:"U32",
       !hasCompilerArgument:true
     )
     enterBaseGetterWithoutArgument (
@@ -144,28 +144,28 @@ final class @LocationTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "startLine",
-      !returnedTypeName:"u32",
+      !returnedTypeName:"U32",
       !hasCompilerArgument:true
     )
     enterBaseGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName: "endLine",
-      !returnedTypeName:"u32",
+      !returnedTypeName:"U32",
       !hasCompilerArgument:true
     )
     enterBaseGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName: "startColumn",
-      !returnedTypeName:"u32",
+      !returnedTypeName:"U32",
       !hasCompilerArgument:true
     )
     enterBaseGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName: "endColumn",
-      !returnedTypeName:"u32",
+      !returnedTypeName:"U32",
       !hasCompilerArgument:true
     )
     enterBaseGetterWithoutArgument (
@@ -187,7 +187,7 @@ final class @LocationTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "advancing",
-      !argSelector: "by", !argType: "u32", !argName: "inAmount",
+      !argSelector: "by", !argType: "U32", !argName: "inAmount",
       !returnedTypeName: "Location",
       !hasCompilerArgument: false
     )
@@ -195,7 +195,7 @@ final class @LocationTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "setting",
-      !argSelector: "length", !argType: "u32", !argName: "inLength",
+      !argSelector: "length", !argType: "U32", !argName: "inLength",
       !returnedTypeName: "Location",
       !hasCompilerArgument: false
     )

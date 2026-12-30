@@ -113,7 +113,7 @@ final class @typeMethodCallInstructionForGeneration : @semanticInstructionForGen
 //································································································*
 
 override proc @typeMethodCallInstructionForGeneration.generateInstruction (?!@StringSet ioInclusionSet,
-                                    ?!@u32 ioTemporaryVariableIndex,
+                                    ?!@U32 ioTemporaryVariableIndex,
                                     ?!@StringSet ioUnusedVariableCppNameSet,
                                     let @Bool _inGenerateSyntaxDirectedTranslationString,
                                     ?!@String ioGeneratedCode) {

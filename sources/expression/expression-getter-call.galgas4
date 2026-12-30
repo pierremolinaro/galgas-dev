@@ -93,7 +93,7 @@ final class @getterCallExpressionAST : @semanticExpressionAST {
           aGetter.mKind,
           receiverExpression,
           @(),
-          self.mGetterName.string,
+          !getterName: self.mGetterName.string,
           constructorEffectiveParameterList,
           aGetter.mHasCompilerArgument
         )
@@ -106,7 +106,7 @@ final class @getterCallExpressionAST : @semanticExpressionAST {
       error self.mExpressionLocation : "use dot notation, instead of func call" spoil outExpression
   //-------------------------------------- not found, old style search
     else
-      var @u32 matchingReaderCount = 0
+      var @U32 matchingReaderCount = 0
       if receiverType.definition.typeKind is structType then
         var [@functionSignatureElement] getterFormalArgumentTypeList = @()
         var hasCompilerArgument = true
@@ -179,7 +179,7 @@ final class @getterCallExpressionAST : @semanticExpressionAST {
             kind,
             receiverExpression,
             fieldList,
-            self.mGetterName.string,
+            !getterName: self.mGetterName.string,
             constructorEffectiveParameterList,
             hasCompilerArgument
           )
@@ -209,7 +209,7 @@ final class @getterCallExpressionForGeneration : @semanticExpressionForGeneratio
   public let @methodKind mKind
   public let @semanticExpressionForGeneration mReceiverExpression
   public let [@String] mFieldList
-  public let @String mGetterName
+  public let @String getterName #initArgLabel
   public let [@semanticExpressionForGeneration] mActualArgumentList
   public let @Bool mHasCompilerArgument
 
@@ -218,7 +218,7 @@ final class @getterCallExpressionForGeneration : @semanticExpressionForGeneratio
   override proc generateExpression
     (?!@String ioGeneratedCode,
     ?!@StringSet ioInclusionSet,
-    ?!@u32 ioTemporaryVariableIndex,
+    ?!@U32 ioTemporaryVariableIndex,
     ?!@StringSet ioUnusedVariableCppNameSet,
     !@String outCppExpression
   ) {
@@ -252,7 +252,7 @@ final class @getterCallExpressionForGeneration : @semanticExpressionForGeneratio
       var @Bool searching = true
       loop while searching do
         if baseType.definition.superType != .null then
-          if baseType.definition.superType.definition.getterMap.contains (self.mGetterName) then
+          if baseType.definition.superType.definition.getterMap.contains (self.getterName) then
             baseType = baseType.definition.superType
           else
             searching = false
@@ -261,14 +261,14 @@ final class @getterCallExpressionForGeneration : @semanticExpressionForGeneratio
           searching = false
         end
       end
-      ioInclusionSet ++= "func-" + baseType.definition.typeName.string.fileNameRepresentation + "-" + self.mGetterName.fileNameRepresentation
+      ioInclusionSet ++= "func-" + baseType.definition.typeName.string.fileNameRepresentation + "-" + self.getterName.fileNameRepresentation
       !?ioUnusedVariableCppNameSet.removeKey (receiverCppName)
       if self.mReceiverExpression.mResultType.definition.typeKind is classType then
-        outCppExpression = "callExtensionGetter_" + self.mGetterName.identifierRepresentation
+        outCppExpression = "callExtensionGetter_" + self.getterName.identifierRepresentation
            + " ((const cPtr_" + self.mReceiverExpression.mResultType.identifierRepresentation + " *) " + receiverCppName + ".ptr (), "
       else
         self.mReceiverExpression.mResultType.addHeaderFileName (!?ioInclusionSet)
-        outCppExpression = "extensionGetter_" + self.mGetterName.identifierRepresentation + " (" + receiverCppName + ", "
+        outCppExpression = "extensionGetter_" + self.getterName.identifierRepresentation + " (" + receiverCppName + ", "
       end
     case definedAsMember :
       outCppExpression = receiverCppName
@@ -276,7 +276,7 @@ final class @getterCallExpressionForGeneration : @semanticExpressionForGeneratio
         outCppExpression += ".readProperty_" + value.identifierRepresentation + " ()"
       end
       self.mResultType.addHeaderFileName (!?ioInclusionSet)
-      outCppExpression +=  ".getter_" + self.mGetterName.identifierRepresentation + " ("
+      outCppExpression +=  ".getter_" + self.getterName.identifierRepresentation + " ("
     end
     for value in getterArgumentCppNameList
       do outCppExpression += value

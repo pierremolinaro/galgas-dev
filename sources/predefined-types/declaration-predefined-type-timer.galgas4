@@ -89,7 +89,7 @@ final class @timerTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"msFromStart",
-      !returnedTypeName:"u32",
+      !returnedTypeName:"U32",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (

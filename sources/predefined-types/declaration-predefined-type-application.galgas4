@@ -78,7 +78,7 @@ final class @ApplicationTypeDeclarationAST : @semanticDeclarationAST {
       !?classFunctionMap,
       !?ioTypeMap,
       !name: "compilationMode",
-      !resultTypeName: "u32",
+      !resultTypeName: "U32",
       !hasLexiqueArg:false
     )
     enterClassFunctionWithoutArgument (
@@ -99,14 +99,14 @@ final class @ApplicationTypeDeclarationAST : @semanticDeclarationAST {
       !?classFunctionMap,
       !?ioTypeMap,
       !name:"errorCount",
-      !resultTypeName:"u32",
+      !resultTypeName:"U32",
       !hasLexiqueArg:false
     )
     enterClassFunctionWithoutArgument (
       !?classFunctionMap,
       !?ioTypeMap,
       !name:"warningCount",
-      !resultTypeName:"u32",
+      !resultTypeName:"U32",
       !hasLexiqueArg:false
     )
     enterClassFunctionWithoutArgument (
@@ -155,7 +155,7 @@ final class @ApplicationTypeDeclarationAST : @semanticDeclarationAST {
       !?classMethodMap,
       !?ioTypeMap,
       !methodName: "exit",
-      !argType: "u32",
+      !argType: "U32",
       !argName: "inErrorCode",
       !compilerArgument:false
     )

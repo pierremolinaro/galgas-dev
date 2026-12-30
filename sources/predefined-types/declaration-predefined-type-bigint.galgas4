@@ -129,7 +129,7 @@ final class @BigIntTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"spacedString",
-      "u32", "inSeparation",
+      "U32", "inSeparation",
       !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
@@ -146,7 +146,7 @@ final class @BigIntTypeDeclarationAST : @semanticDeclarationAST {
       !getterName:"hexStringSeparatedBy",
       "Char",
       "inSeparator",
-      "u32",
+      "U32",
       "inGroupCount",
       !returnedTypeName:"String",
       !hasCompilerArgument:true
@@ -162,14 +162,14 @@ final class @BigIntTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"bitCountForSignedRepresentation",
-      !returnedTypeName:"u32",
+      !returnedTypeName:"U32",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName: "bitCountForUnsignedRepresentation",
-      !returnedTypeName: "u32",
+      !returnedTypeName: "U32",
       !hasCompilerArgument: false
     )
     enterBaseFinalGetterWithoutArgument (
@@ -190,7 +190,7 @@ final class @BigIntTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "u32",
-      !returnedTypeName: "u32",
+      !returnedTypeName: "U32",
       !hasCompilerArgument: true
     )
     enterBaseFinalGetterWithoutArgument (
@@ -225,7 +225,7 @@ final class @BigIntTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"bitAtIndex",
-      "u32", "inBitIndex",
+      "U32", "inBitIndex",
       !returnedTypeName:"Bool",
       !hasCompilerArgument:false
     )
@@ -247,28 +247,28 @@ final class @BigIntTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"extract8ForUnsignedRepresentation",
-      !returnedTypeName: "[u32]",
+      !returnedTypeName: "[U32]",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"extract8ForSignedRepresentation",
-      !returnedTypeName: "[u32]",
+      !returnedTypeName: "[U32]",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"extract32ForUnsignedRepresentation",
-      !returnedTypeName: "[u32]",
+      !returnedTypeName: "[U32]",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"extract32ForSignedRepresentation",
-      !returnedTypeName: "[u32]",
+      !returnedTypeName: "[U32]",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
@@ -294,7 +294,7 @@ final class @BigIntTypeDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap,
       !arg1TypeName:"Bool",
       !arg1Name:"inBit",
-      !arg2TypeName:"u32",
+      !arg2TypeName:"U32",
       !arg2Name:"inIndex",
       !setterName:"setBitAtIndex",
       !compilerArg:false
@@ -302,7 +302,7 @@ final class @BigIntTypeDeclarationAST : @semanticDeclarationAST {
     enterModifierWithInputArgument (
       !?setterMap,
       !?ioTypeMap,
-      !argTypeName:"u32",
+      !argTypeName:"U32",
       !argName:"inIndex",
       !setterName:"complementBitAtIndex",
       !compilerArg:false
@@ -326,7 +326,7 @@ final class @BigIntTypeDeclarationAST : @semanticDeclarationAST {
     var @initializerMap initializerMap = @()
     !?initializerMap.enter (!args: [], !hasCompilerArg: false, !?ioTypeMap)
     !?initializerMap.enter (
-      !args: [@("bit".nowhere, "u32".nowhere, "inBitIndex".nowhere, false, true)],
+      !args: [@("bit".nowhere, "U32".nowhere, "inBitIndex".nowhere, false, true)],
       !hasCompilerArg: false,
       !?ioTypeMap
     )

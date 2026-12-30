@@ -303,7 +303,7 @@ struct @extractedAssociatedValueForGeneration {
 struct @switchBranchForGeneration {
   public let [@lString] mSwitchConstantList
   public let [@extractedAssociatedValueForGeneration] mExtractedAssociatedValuesForGeneration
-  public let @u32 mEndOfBranchLocationIndex
+  public let @U32 mEndOfBranchLocationIndex
   public let [@semanticInstructionForGeneration] mInstructions
 }
 
@@ -317,7 +317,7 @@ final class @switchInstructionForGeneration : @semanticInstructionForGeneration 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc generateInstruction (?!@StringSet ioInclusionSet,
-                                       ?!@u32 ioTemporaryVariableIndex,
+                                       ?!@U32 ioTemporaryVariableIndex,
                                        ?!@StringSet ioUnusedVariableCppNameSet,
                                        let @Bool inGenerateSyntaxDirectedTranslationString,
                                        ?!@String ioGeneratedCode) {

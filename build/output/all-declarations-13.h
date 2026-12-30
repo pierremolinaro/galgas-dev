@@ -565,19 +565,19 @@ void routine_appendStructASTForRangeType_26_ (class GGS__5B_semanticDeclarationA
                                               COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Routine appendStructASTForTypeWithLocation&?
+//   Routine appendStructASTForTypeWithLocationEx&?
 //--------------------------------------------------------------------------------------------------
 
-void routine_appendStructASTForTypeWithLocation_26__3F_ (class GGS__5B_semanticDeclarationAST_5D_ & ioArgument0,
-                                                         const class GGS_String constinArgument1,
-                                                         Compiler * inCompiler
-                                                         COMMA_LOCATION_ARGS) ;
+void routine_appendStructASTForTypeWithLocationEx_26__3F_ (class GGS__5B_semanticDeclarationAST_5D_ & ioArgument0,
+                                                           const class GGS_String constinArgument1,
+                                                           Compiler * inCompiler
+                                                           COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Routine append_stringString_StructAST&
+//   Routine append_StringString_StructAST&
 //--------------------------------------------------------------------------------------------------
 
-void routine_append_5F_stringString_5F_StructAST_26_ (class GGS__5B_semanticDeclarationAST_5D_ & ioArgument0,
+void routine_append_5F_StringString_5F_StructAST_26_ (class GGS__5B_semanticDeclarationAST_5D_ & ioArgument0,
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) ;
 
@@ -717,7 +717,7 @@ void routine_buildRuleList_3F__3F__3F__26__26__26_ (const class GGS_nonTerminalS
                                                     const class GGS__5B_syntaxRuleAST_5D_ constinArgument2,
                                                     class GGS_terminalSymbolsMapForGrammarAnalysis & ioArgument3,
                                                     class GGS__5B_syntaxComponentForGrammarAnalysis_5D_ & ioArgument4,
-                                                    class GGS_u_33__32_ & ioArgument5,
+                                                    class GGS_U_33__32_ & ioArgument5,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) ;
 

@@ -15,8 +15,8 @@
 
 class GGS_XcodeProjectDescriptor final {
 //--------------------------------- Properties
-  public: GGS_u_33__32_ mProperty_mSequenceNumber ;
-  public: inline GGS_u_33__32_ readProperty_mSequenceNumber (void) const {
+  public: GGS_U_33__32_ mProperty_mSequenceNumber ;
+  public: inline GGS_U_33__32_ readProperty_mSequenceNumber (void) const {
     return mProperty_mSequenceNumber ;
   }
 
@@ -133,7 +133,7 @@ class GGS_XcodeProjectDescriptor final {
   public: GGS_XcodeProjectDescriptor (void) ;
 
 //--------------------------------- Property setters
-  public: inline void setter_setMSequenceNumber (const GGS_u_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMSequenceNumber (const GGS_U_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mSequenceNumber = inValue ;
   }
 
@@ -225,7 +225,7 @@ class GGS_XcodeProjectDescriptor final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_XcodeProjectDescriptor (const GGS_u_33__32_ & in_mSequenceNumber,
+  public: GGS_XcodeProjectDescriptor (const GGS_U_33__32_ & in_mSequenceNumber,
                                       const GGS_String & in_mMainGroupReference,
                                       const GGS__5B_String_5D_ & in_mMainGroupChildrenRefs,
                                       const GGS_String & in_mProjectObjectReference,
@@ -1021,8 +1021,8 @@ class GGS_sortedNonTerminalSymbolForGrammarAnalysis final {
     return mProperty_mNonTerminalSymbol ;
   }
 
-  public: GGS_u_33__32_ mProperty_mNonTerminalIndex ;
-  public: inline GGS_u_33__32_ readProperty_mNonTerminalIndex (void) const {
+  public: GGS_U_33__32_ mProperty_mNonTerminalIndex ;
+  public: inline GGS_U_33__32_ readProperty_mNonTerminalIndex (void) const {
     return mProperty_mNonTerminalIndex ;
   }
 
@@ -1043,7 +1043,7 @@ class GGS_sortedNonTerminalSymbolForGrammarAnalysis final {
     mProperty_mNonTerminalSymbol = inValue ;
   }
 
-  public: inline void setter_setMNonTerminalIndex (const GGS_u_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMNonTerminalIndex (const GGS_U_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mNonTerminalIndex = inValue ;
   }
 
@@ -1056,7 +1056,7 @@ class GGS_sortedNonTerminalSymbolForGrammarAnalysis final {
 
 //--------------------------------- Native constructor
   public: GGS_sortedNonTerminalSymbolForGrammarAnalysis (const GGS_lString & in_mNonTerminalSymbol,
-                                                         const GGS_u_33__32_ & in_mNonTerminalIndex,
+                                                         const GGS_U_33__32_ & in_mNonTerminalIndex,
                                                          const GGS_nonterminalSymbolLabelMapForGrammarAnalysis & in_mNonterminalSymbolParametersMap) ;
 
 //--------------------------------- Copy constructor
@@ -1069,7 +1069,7 @@ class GGS_sortedNonTerminalSymbolForGrammarAnalysis final {
 
 //--------------------------------- Initializers
   public: static GGS_sortedNonTerminalSymbolForGrammarAnalysis init_21__21__21_ (const class GGS_lString & inOperand0,
-                                                                                 const class GGS_u_33__32_ & inOperand1,
+                                                                                 const class GGS_U_33__32_ & inOperand1,
                                                                                  const class GGS_nonterminalSymbolLabelMapForGrammarAnalysis & inOperand2,
                                                                                  Compiler * inCompiler
                                                                                  COMMA_LOCATION_ARGS) ;
@@ -1202,7 +1202,7 @@ class GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis final {
                               COMMA_LOCATION_ARGS) ;
 
   public: void setter_remove (class GGS_sortedNonTerminalSymbolForGrammarAnalysis & outArgument0,
-                              class GGS_u_33__32_ constinArgument1,
+                              class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
@@ -1222,7 +1222,7 @@ class GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis final {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
   public: class GGS_sortedNonTerminalSymbolForGrammarAnalysis getter_first (Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) const ;
@@ -1230,18 +1230,18 @@ class GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis final {
   public: class GGS_sortedNonTerminalSymbolForGrammarAnalysis getter_last (Compiler * inCompiler
                                                                            COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis getter_removingFirst (const class GGS_u_33__32_ & constinOperand0,
+  public: class GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
                                                                                          Compiler * inCompiler
                                                                                          COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis getter_sublist (const class GGS_u_33__32_ & constinOperand0,
-                                                                                   const class GGS_u_33__32_ & constinOperand1,
+  public: class GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis getter_sublist (const class GGS_U_33__32_ & constinOperand0,
+                                                                                   const class GGS_U_33__32_ & constinOperand1,
                                                                                    Compiler * inCompiler
                                                                                    COMMA_LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_sortedNonTerminalSymbolForGrammarAnalysis readSubscript__3F_ (const class GGS_u_33__32_ & in0,
+  public: class GGS_sortedNonTerminalSymbolForGrammarAnalysis readSubscript__3F_ (const class GGS_U_33__32_ & in0,
                                                                                   Compiler * inCompiler
                                                                                   COMMA_LOCATION_ARGS) const ;
 
@@ -1277,7 +1277,7 @@ void extensionSetter_insertKey (class GGS_descendantClassListMap & ioObject,
 
 void callExtensionMethod_generateActualParameter (class cPtr_actualParameterForGeneration * inObject,
                                                   class GGS_StringSet & io_ioInclusionSet,
-                                                  class GGS_u_33__32_ & io_ioTemporaryVariableIndex,
+                                                  class GGS_U_33__32_ & io_ioTemporaryVariableIndex,
                                                   class GGS_String & io_ioImplementation,
                                                   class GGS__5B_String_5D_ & io_ioJokerParametersToReleaseList,
                                                   class GGS__5B_String_5D_ & io_ioOutputVariableList,
@@ -1351,7 +1351,7 @@ class cPtr_outputActualParameterForGeneration : public cPtr_actualParameterForGe
 
 //--- Extension proc generateActualParameter
   public: virtual void method_generateActualParameter (class GGS_StringSet & arg_ioInclusionSet,
-           class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
+           class GGS_U_33__32_ & arg_ioTemporaryVariableIndex,
            class GGS_String & arg_ioImplementation,
            class GGS__5B_String_5D_ & arg_ioJokerParametersToReleaseList,
            class GGS__5B_String_5D_ & arg_ioOutputVariableList,
@@ -1452,7 +1452,7 @@ class cPtr_outputInputActualParameterForGeneration : public cPtr_actualParameter
 
 //--- Extension proc generateActualParameter
   public: virtual void method_generateActualParameter (class GGS_StringSet & arg_ioInclusionSet,
-           class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
+           class GGS_U_33__32_ & arg_ioTemporaryVariableIndex,
            class GGS_String & arg_ioImplementation,
            class GGS__5B_String_5D_ & arg_ioJokerParametersToReleaseList,
            class GGS__5B_String_5D_ & arg_ioOutputVariableList,
@@ -1553,7 +1553,7 @@ class cPtr_inputActualParameterForGeneration : public cPtr_actualParameterForGen
 
 //--- Extension proc generateActualParameter
   public: virtual void method_generateActualParameter (class GGS_StringSet & arg_ioInclusionSet,
-           class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
+           class GGS_U_33__32_ & arg_ioTemporaryVariableIndex,
            class GGS_String & arg_ioImplementation,
            class GGS__5B_String_5D_ & arg_ioJokerParametersToReleaseList,
            class GGS__5B_String_5D_ & arg_ioOutputVariableList,
@@ -1652,7 +1652,7 @@ class cPtr_inputJokerParameterForGeneration : public cPtr_actualParameterForGene
 
 //--- Extension proc generateActualParameter
   public: virtual void method_generateActualParameter (class GGS_StringSet & arg_ioInclusionSet,
-           class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
+           class GGS_U_33__32_ & arg_ioTemporaryVariableIndex,
            class GGS_String & arg_ioImplementation,
            class GGS__5B_String_5D_ & arg_ioJokerParametersToReleaseList,
            class GGS__5B_String_5D_ & arg_ioOutputVariableList,

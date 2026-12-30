@@ -50,14 +50,14 @@ GGS_S_33__32_ GGS_S_33__32_::class_func_min (UNUSED_LOCATION_ARGS) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_S_33__32_::getter_u_33__32_ (Compiler * inCompiler
+GGS_U_33__32_ GGS_S_33__32_::getter_u_33__32_ (Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+  GGS_U_33__32_ result ;
   if (isValid ()) {
     if (mS32 < 0) {
       inCompiler->onTheFlyRunTimeError ("cannot convert a negative @s32 into unsigned value" COMMA_THERE) ;
     }else{
-      result = GGS_u_33__32_ (uint32_t (mS32)) ;
+      result = GGS_U_33__32_ (uint32_t (mS32)) ;
     }
   }
   return result ;
@@ -147,7 +147,7 @@ GGS_String GGS_S_33__32_::getter_hexString (UNUSED_LOCATION_ARGS) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_String GGS_S_33__32_::getter_hexStringSeparatedBy (const GGS_Char & inSeparator,
-                                                       const GGS_u_33__32_ & inGroup,
+                                                       const GGS_U_33__32_ & inGroup,
                                                        Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) const {
   GGS_String result ;
@@ -478,7 +478,7 @@ GGS_S_33__32_ GGS_S_33__32_::operator_unary_minus_no_ovf (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_S_33__32_ GGS_S_33__32_::left_shift_operation (const GGS_u_33__32_ inShiftOperand,
+GGS_S_33__32_ GGS_S_33__32_::left_shift_operation (const GGS_U_33__32_ inShiftOperand,
                                                    Compiler * /* inCompiler*/
                                                    COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_S_33__32_ result ;
@@ -506,7 +506,7 @@ GGS_S_33__32_ GGS_S_33__32_::left_shift_operation (const GGS_BigInt inShiftOpera
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_S_33__32_ GGS_S_33__32_::right_shift_operation (const GGS_u_33__32_ inShiftOperand,
+GGS_S_33__32_ GGS_S_33__32_::right_shift_operation (const GGS_U_33__32_ inShiftOperand,
                                                     Compiler * /* inCompiler*/
                                                     COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_S_33__32_ result ;

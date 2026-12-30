@@ -164,7 +164,7 @@ let @lexicalTypeMap gLexicalTypeMap = {
   result = @()
   !?result.insertKey ("String".nowhere, .lexicalType_string)
   !?result.insertKey ("Char".nowhere, .lexicalType_char)
-  !?result.insertKey ("u32".nowhere, .lexicalType_u32)
+  !?result.insertKey ("U32".nowhere, .lexicalType_u32)
   !?result.insertKey ("U64".nowhere, .lexicalType_u64)
   !?result.insertKey ("S32".nowhere, .lexicalType_s32)
   !?result.insertKey ("S64".nowhere, .lexicalType_s64)

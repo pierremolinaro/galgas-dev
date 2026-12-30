@@ -175,10 +175,10 @@ GGS_Bool GGS_StringSet::getter_contains (const GGS_String & inKey
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_StringSet::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS_StringSet::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedMap.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedMap.count ())) ;
   }
   return result ;
 }

@@ -44,7 +44,7 @@ GGS_BinarySet GGS_BinarySet::class_func_full (UNUSED_LOCATION_ARGS) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_BinarySet GGS_BinarySet::init_21_bit (const GGS_u_33__32_ & inBitIndex
+GGS_BinarySet GGS_BinarySet::init_21_bit (const GGS_U_33__32_ & inBitIndex
                                           COMMA_UNUSED_LOCATION_ARGS) {
   GGS_BinarySet result ;
   if (inBitIndex.isValid ()) {
@@ -113,10 +113,10 @@ GGS_BinarySet GGS_BinarySet::init_21_predicateString (const GGS_String & inBitSt
 //--------------------------------------------------------------------------------------------------
 
 static GGS_BinarySet binarySetWithComparison (Compiler * inCompiler,
-                                              const GGS_u_33__32_ & inLeftFirstIndex,
-                                              const GGS_u_33__32_ & inBitCount,
+                                              const GGS_U_33__32_ & inLeftFirstIndex,
+                                              const GGS_U_33__32_ & inBitCount,
                                               const BinaryDecisionDiagram::compareEnum inComparison,
-                                              const GGS_u_33__32_ & inRightFirstIndex
+                                              const GGS_U_33__32_ & inRightFirstIndex
                                               COMMA_LOCATION_ARGS) {
   GGS_BinarySet result ;
   if ((inLeftFirstIndex.isValid ()) && inBitCount.isValid () && (inRightFirstIndex.isValid ())) {
@@ -138,9 +138,9 @@ static GGS_BinarySet binarySetWithComparison (Compiler * inCompiler,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_BinarySet GGS_BinarySet::class_func_setFromEqualComparison (const GGS_u_33__32_ & inLeftFirstIndex,
-                                                                const GGS_u_33__32_ & inBitCount,
-                                                                const GGS_u_33__32_ & inRightFirstIndex,
+GGS_BinarySet GGS_BinarySet::class_func_setFromEqualComparison (const GGS_U_33__32_ & inLeftFirstIndex,
+                                                                const GGS_U_33__32_ & inBitCount,
+                                                                const GGS_U_33__32_ & inRightFirstIndex,
                                                                 Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) {
   return binarySetWithComparison (inCompiler,
@@ -153,9 +153,9 @@ GGS_BinarySet GGS_BinarySet::class_func_setFromEqualComparison (const GGS_u_33__
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_BinarySet GGS_BinarySet::class_func_setFromNotEqualComparison (const GGS_u_33__32_ & inLeftFirstIndex,
-                                                                   const GGS_u_33__32_ & inBitCount,
-                                                                   const GGS_u_33__32_ & inRightFirstIndex,
+GGS_BinarySet GGS_BinarySet::class_func_setFromNotEqualComparison (const GGS_U_33__32_ & inLeftFirstIndex,
+                                                                   const GGS_U_33__32_ & inBitCount,
+                                                                   const GGS_U_33__32_ & inRightFirstIndex,
                                                                    Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) {
   return binarySetWithComparison (inCompiler,
@@ -168,9 +168,9 @@ GGS_BinarySet GGS_BinarySet::class_func_setFromNotEqualComparison (const GGS_u_3
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_BinarySet GGS_BinarySet::class_func_setFromLowerOrEqualComparison (const GGS_u_33__32_ & inLeftFirstIndex,
-                                                                       const GGS_u_33__32_ & inBitCount,
-                                                                       const GGS_u_33__32_ & inRightFirstIndex,
+GGS_BinarySet GGS_BinarySet::class_func_setFromLowerOrEqualComparison (const GGS_U_33__32_ & inLeftFirstIndex,
+                                                                       const GGS_U_33__32_ & inBitCount,
+                                                                       const GGS_U_33__32_ & inRightFirstIndex,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) {
   return binarySetWithComparison (inCompiler,
@@ -183,9 +183,9 @@ GGS_BinarySet GGS_BinarySet::class_func_setFromLowerOrEqualComparison (const GGS
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_BinarySet GGS_BinarySet::class_func_setFromGreaterOrEqualComparison (const GGS_u_33__32_ & inLeftFirstIndex,
-                                                                         const GGS_u_33__32_ & inBitCount,
-                                                                         const GGS_u_33__32_ & inRightFirstIndex,
+GGS_BinarySet GGS_BinarySet::class_func_setFromGreaterOrEqualComparison (const GGS_U_33__32_ & inLeftFirstIndex,
+                                                                         const GGS_U_33__32_ & inBitCount,
+                                                                         const GGS_U_33__32_ & inRightFirstIndex,
                                                                          Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) {
   return binarySetWithComparison (inCompiler,
@@ -198,9 +198,9 @@ GGS_BinarySet GGS_BinarySet::class_func_setFromGreaterOrEqualComparison (const G
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_BinarySet GGS_BinarySet::class_func_setFromStrictLowerComparison (const GGS_u_33__32_ & inLeftFirstIndex,
-                                                                      const GGS_u_33__32_ & inBitCount,
-                                                                      const GGS_u_33__32_ & inRightFirstIndex,
+GGS_BinarySet GGS_BinarySet::class_func_setFromStrictLowerComparison (const GGS_U_33__32_ & inLeftFirstIndex,
+                                                                      const GGS_U_33__32_ & inBitCount,
+                                                                      const GGS_U_33__32_ & inRightFirstIndex,
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) {
   return binarySetWithComparison (inCompiler,
@@ -213,9 +213,9 @@ GGS_BinarySet GGS_BinarySet::class_func_setFromStrictLowerComparison (const GGS_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_BinarySet GGS_BinarySet::class_func_setFromStrictGreaterComparison (const GGS_u_33__32_ & inLeftFirstIndex,
-                                                                        const GGS_u_33__32_ & inBitCount,
-                                                                        const GGS_u_33__32_ & inRightFirstIndex,
+GGS_BinarySet GGS_BinarySet::class_func_setFromStrictGreaterComparison (const GGS_U_33__32_ & inLeftFirstIndex,
+                                                                        const GGS_U_33__32_ & inBitCount,
+                                                                        const GGS_U_33__32_ & inRightFirstIndex,
                                                                         Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) {
   return binarySetWithComparison (inCompiler,
@@ -229,8 +229,8 @@ GGS_BinarySet GGS_BinarySet::class_func_setFromStrictGreaterComparison (const GG
 //--------------------------------------------------------------------------------------------------
 
 static GGS_BinarySet binarySetWithComparisonWithConstant (Compiler * inCompiler,
-                                                          const GGS_u_33__32_ & inBitIndex,
-                                                          const GGS_u_33__32_ & inBitCount,
+                                                          const GGS_U_33__32_ & inBitIndex,
+                                                          const GGS_U_33__32_ & inBitCount,
                                                           const BinaryDecisionDiagram::compareEnum inComparison,
                                                           const GGS_U_36__34_ & inConstant
                                                           COMMA_LOCATION_ARGS) {
@@ -251,8 +251,8 @@ static GGS_BinarySet binarySetWithComparisonWithConstant (Compiler * inCompiler,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_BinarySet GGS_BinarySet::class_func_setFromEqualToConstant (const GGS_u_33__32_ & inBitIndex,
-                                                                const GGS_u_33__32_ & inBitCount,
+GGS_BinarySet GGS_BinarySet::class_func_setFromEqualToConstant (const GGS_U_33__32_ & inBitIndex,
+                                                                const GGS_U_33__32_ & inBitCount,
                                                                 const GGS_U_36__34_ & inConstant,
                                                                 Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) {
@@ -266,8 +266,8 @@ GGS_BinarySet GGS_BinarySet::class_func_setFromEqualToConstant (const GGS_u_33__
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_BinarySet GGS_BinarySet::class_func_setFromNotEqualToConstant (const GGS_u_33__32_ & inBitIndex,
-                                                                   const GGS_u_33__32_ & inBitCount,
+GGS_BinarySet GGS_BinarySet::class_func_setFromNotEqualToConstant (const GGS_U_33__32_ & inBitIndex,
+                                                                   const GGS_U_33__32_ & inBitCount,
                                                                    const GGS_U_36__34_ & inConstant,
                                                                    Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) {
@@ -281,8 +281,8 @@ GGS_BinarySet GGS_BinarySet::class_func_setFromNotEqualToConstant (const GGS_u_3
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_BinarySet GGS_BinarySet::class_func_setFromLowerOrEqualToConstant (const GGS_u_33__32_ & inBitIndex,
-                                                                       const GGS_u_33__32_ & inBitCount,
+GGS_BinarySet GGS_BinarySet::class_func_setFromLowerOrEqualToConstant (const GGS_U_33__32_ & inBitIndex,
+                                                                       const GGS_U_33__32_ & inBitCount,
                                                                        const GGS_U_36__34_ & inConstant,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) {
@@ -296,8 +296,8 @@ GGS_BinarySet GGS_BinarySet::class_func_setFromLowerOrEqualToConstant (const GGS
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_BinarySet GGS_BinarySet::class_func_setFromStrictLowerThanConstant (const GGS_u_33__32_ & inBitIndex,
-                                                                        const GGS_u_33__32_ & inBitCount,
+GGS_BinarySet GGS_BinarySet::class_func_setFromStrictLowerThanConstant (const GGS_U_33__32_ & inBitIndex,
+                                                                        const GGS_U_33__32_ & inBitCount,
                                                                         const GGS_U_36__34_ & inConstant,
                                                                         Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) {
@@ -311,8 +311,8 @@ GGS_BinarySet GGS_BinarySet::class_func_setFromStrictLowerThanConstant (const GG
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_BinarySet GGS_BinarySet::class_func_setFromGreaterOrEqualToConstant (const GGS_u_33__32_ & inBitIndex,
-                                                                         const GGS_u_33__32_ & inBitCount,
+GGS_BinarySet GGS_BinarySet::class_func_setFromGreaterOrEqualToConstant (const GGS_U_33__32_ & inBitIndex,
+                                                                         const GGS_U_33__32_ & inBitCount,
                                                                          const GGS_U_36__34_ & inConstant,
                                                                          Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) {
@@ -326,8 +326,8 @@ GGS_BinarySet GGS_BinarySet::class_func_setFromGreaterOrEqualToConstant (const G
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_BinarySet GGS_BinarySet::class_func_setFromStrictGreaterThanConstant (const GGS_u_33__32_ & inBitIndex,
-                                                                          const GGS_u_33__32_ & inBitCount,
+GGS_BinarySet GGS_BinarySet::class_func_setFromStrictGreaterThanConstant (const GGS_U_33__32_ & inBitIndex,
+                                                                          const GGS_U_33__32_ & inBitCount,
                                                                           const GGS_U_36__34_ & inConstant,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) {
@@ -412,8 +412,8 @@ GGS_String GGS_BinarySet::getter_description (UNUSED_LOCATION_ARGS) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_Bool GGS_BinarySet::getter_containsValue (const GGS_U_36__34_ & inValue,
-                                              const GGS_u_33__32_ & inFirstBit,
-                                              const GGS_u_33__32_ & inBitCount
+                                              const GGS_U_33__32_ & inFirstBit,
+                                              const GGS_U_33__32_ & inBitCount
                                               COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_Bool result ;
   if (isValid () && inValue.isValid () && inFirstBit.isValid () && inBitCount.isValid ()) {
@@ -536,17 +536,17 @@ GGS_Bool GGS_BinarySet::getter_isEmpty (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_BinarySet::getter_significantVariableCount (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS_BinarySet::getter_significantVariableCount (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (mBDD.significantVariableCount ()) ;
+    result = GGS_U_33__32_ (mBDD.significantVariableCount ()) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_U_36__34_ GGS_BinarySet::getter_valueCount (const GGS_u_33__32_ & inVariableCount,
+GGS_U_36__34_ GGS_BinarySet::getter_valueCount (const GGS_U_33__32_ & inVariableCount,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) const {
   GGS_U_36__34_ result ;
@@ -562,7 +562,7 @@ GGS_U_36__34_ GGS_BinarySet::getter_valueCount (const GGS_u_33__32_ & inVariable
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_BigInt GGS_BinarySet::getter_bigValueCount (const GGS_u_33__32_ & inVariableCount,
+GGS_BigInt GGS_BinarySet::getter_bigValueCount (const GGS_U_33__32_ & inVariableCount,
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) const {
   GGS_BigInt result ;
@@ -588,7 +588,7 @@ GGS_U_36__34_ GGS_BinarySet::getter_compressedValueCount (UNUSED_LOCATION_ARGS) 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_U_36__34__5D_ GGS_BinarySet::getter_uint_36__34_ValueList (const GGS_u_33__32_ & inVariableCount
+GGS__5B_U_36__34__5D_ GGS_BinarySet::getter_uint_36__34_ValueList (const GGS_U_33__32_ & inVariableCount
                                                                    COMMA_LOCATION_ARGS) const {
   GGS__5B_U_36__34__5D_ result ;
   if (isValid () && inVariableCount.isValid ()) {
@@ -605,7 +605,7 @@ GGS__5B_U_36__34__5D_ GGS_BinarySet::getter_uint_36__34_ValueList (const GGS_u_3
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_String_5D_ GGS_BinarySet::getter_stringValueListWithNameList (const GGS_u_33__32_ & inVariableCount,
+GGS__5B_String_5D_ GGS_BinarySet::getter_stringValueListWithNameList (const GGS_U_33__32_ & inVariableCount,
                                                                       const GGS__5B_String_5D_ & inStringList,
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) const {
@@ -616,7 +616,7 @@ GGS__5B_String_5D_ GGS_BinarySet::getter_stringValueListWithNameList (const GGS_
     result = GGS__5B_String_5D_::init (THERE) ;
     for (int32_t i=0 ; i<valuesArray.count () ; i++) {
       const uint32_t v = (uint32_t) (valuesArray (i COMMA_HERE) & UINT32_MAX) ;
-      GGS_u_33__32_ object = GGS_u_33__32_ (v) ;
+      GGS_U_33__32_ object = GGS_U_33__32_ (v) ;
       result.plusPlusAssignOperation (inStringList.readSubscript__3F_ (object, inCompiler COMMA_HERE) COMMA_HERE) ;
     }
   }
@@ -625,7 +625,7 @@ GGS__5B_String_5D_ GGS_BinarySet::getter_stringValueListWithNameList (const GGS_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_String_5D_ GGS_BinarySet::getter_compressedStringValueList (const GGS_u_33__32_ & inVariableCount,
+GGS__5B_String_5D_ GGS_BinarySet::getter_compressedStringValueList (const GGS_U_33__32_ & inVariableCount,
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) const {
   GGS__5B_String_5D_ result ;
@@ -655,7 +655,7 @@ GGS__5B_String_5D_ GGS_BinarySet::getter_compressedStringValueList (const GGS_u_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_String_5D_ GGS_BinarySet::getter_stringValueList (const GGS_u_33__32_ & inVariableCount
+GGS__5B_String_5D_ GGS_BinarySet::getter_stringValueList (const GGS_U_33__32_ & inVariableCount
                                                           COMMA_LOCATION_ARGS) const {
   GGS__5B_String_5D_ result ;
   if (isValid () && inVariableCount.isValid ()) {
@@ -678,7 +678,7 @@ GGS_String GGS_BinarySet::getter_predicateStringValue (LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_BinarySet GGS_BinarySet::getter_forAllOnBitIndex (const GGS_u_33__32_ & inVariableIndex
+GGS_BinarySet GGS_BinarySet::getter_forAllOnBitIndex (const GGS_U_33__32_ & inVariableIndex
                                                       COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_BinarySet result ;
   if (isValid()) {
@@ -689,7 +689,7 @@ GGS_BinarySet GGS_BinarySet::getter_forAllOnBitIndex (const GGS_u_33__32_ & inVa
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_BinarySet GGS_BinarySet::getter_forAllOnBitIndexAndBeyond (const GGS_u_33__32_ & inVariableIndex
+GGS_BinarySet GGS_BinarySet::getter_forAllOnBitIndexAndBeyond (const GGS_U_33__32_ & inVariableIndex
                                                                COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_BinarySet result ;
   if (isValid ()) {
@@ -700,7 +700,7 @@ GGS_BinarySet GGS_BinarySet::getter_forAllOnBitIndexAndBeyond (const GGS_u_33__3
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_BinarySet GGS_BinarySet::getter_existOnBitIndex (const GGS_u_33__32_ & inVariableIndex
+GGS_BinarySet GGS_BinarySet::getter_existOnBitIndex (const GGS_U_33__32_ & inVariableIndex
                                                      COMMA_UNUSED_LOCATION_ARGS)const  {
   GGS_BinarySet result ;
   if (isValid ()) {
@@ -711,7 +711,7 @@ GGS_BinarySet GGS_BinarySet::getter_existOnBitIndex (const GGS_u_33__32_ & inVar
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_BinarySet GGS_BinarySet::getter_existOnBitIndexAndBeyond (const GGS_u_33__32_ & inVariableIndex
+GGS_BinarySet GGS_BinarySet::getter_existOnBitIndexAndBeyond (const GGS_U_33__32_ & inVariableIndex
                                                               COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_BinarySet result ;
   if (isValid () && inVariableIndex.isValid ()) {
@@ -723,14 +723,14 @@ GGS_BinarySet GGS_BinarySet::getter_existOnBitIndexAndBeyond (const GGS_u_33__32
 //--------------------------------------------------------------------------------------------------
 
 GGS_String GGS_BinarySet::getter_print (const GGS__5B_String_5D_ & inVariableList,
-                                        const GGS__5B_u_33__32__5D_ & inBDDCount
+                                        const GGS__5B_U_33__32__5D_ & inBDDCount
                                         COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_String result ;
   if (isValid () && inVariableList.isValid () && inBDDCount.isValid ()) {
     GenericUniqueArray <String> variablesNames ;
     GenericUniqueArray <int32_t> bitCounts ;
     UpEnumerator__5B_String_5D_ variableEnumerator (inVariableList) ;
-    UpEnumerator__5B_u_33__32__5D_ bddCountEnumerator (inBDDCount) ;
+    UpEnumerator__5B_U_33__32__5D_ bddCountEnumerator (inBDDCount) ;
     while (variableEnumerator.hasCurrentObject () && bddCountEnumerator.hasCurrentObject ()) {
       const String name = variableEnumerator.current (HERE).stringValue () ;
       variablesNames.appendObject (name) ;
@@ -748,13 +748,13 @@ GGS_String GGS_BinarySet::getter_print (const GGS__5B_String_5D_ & inVariableLis
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_BinarySet GGS_BinarySet::getter_transformedBy (const GGS__5B_u_33__32__5D_ & inTransformationArray
+GGS_BinarySet GGS_BinarySet::getter_transformedBy (const GGS__5B_U_33__32__5D_ & inTransformationArray
                                                    COMMA_LOCATION_ARGS) const {
   GGS_BinarySet result ;
   if (isValid () && inTransformationArray.isValid ()) {
     uint32_t * substitutionArray = nullptr ;
     macroMyNewPODArray (substitutionArray, uint32_t, inTransformationArray.count ()) ;
-    UpEnumerator__5B_u_33__32__5D_ enumerator (inTransformationArray) ;
+    UpEnumerator__5B_U_33__32__5D_ enumerator (inTransformationArray) ;
     uint32_t idx = 0 ;
     while (enumerator.hasCurrentObject ()) {
       const uint32_t value = enumerator.current (HERE).u32 () ;
@@ -808,8 +808,8 @@ GGS_String GGS_BinarySet::getter_graphvizDump (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_BinarySet GGS_BinarySet::getter_swap_31__30_ (const GGS_u_33__32_ & inBitCount1,
-                                                  const GGS_u_33__32_ & inBitCount2
+GGS_BinarySet GGS_BinarySet::getter_swap_31__30_ (const GGS_U_33__32_ & inBitCount1,
+                                                  const GGS_U_33__32_ & inBitCount2
                                                   COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_BinarySet result ;
   if (isValid () && inBitCount1.isValid () && inBitCount2.isValid ()) {
@@ -822,9 +822,9 @@ GGS_BinarySet GGS_BinarySet::getter_swap_31__30_ (const GGS_u_33__32_ & inBitCou
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_BinarySet GGS_BinarySet::getter_swap_30__32__31_ (const GGS_u_33__32_ & inBitCount1,
-                                                      const GGS_u_33__32_ & inBitCount2,
-                                                      const GGS_u_33__32_ & inBitCount3
+GGS_BinarySet GGS_BinarySet::getter_swap_30__32__31_ (const GGS_U_33__32_ & inBitCount1,
+                                                      const GGS_U_33__32_ & inBitCount2,
+                                                      const GGS_U_33__32_ & inBitCount3
                                                       COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_BinarySet result ;
   if (isValid () && inBitCount1.isValid () && inBitCount2.isValid () && inBitCount3.isValid ()) {
@@ -838,9 +838,9 @@ GGS_BinarySet GGS_BinarySet::getter_swap_30__32__31_ (const GGS_u_33__32_ & inBi
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_BinarySet GGS_BinarySet::getter_swap_31__30__32_ (const GGS_u_33__32_ & inBitCount1,
-                                                      const GGS_u_33__32_ & inBitCount2,
-                                                      const GGS_u_33__32_ & inBitCount3
+GGS_BinarySet GGS_BinarySet::getter_swap_31__30__32_ (const GGS_U_33__32_ & inBitCount1,
+                                                      const GGS_U_33__32_ & inBitCount2,
+                                                      const GGS_U_33__32_ & inBitCount3
                                                       COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_BinarySet result ;
   if (isValid () && inBitCount1.isValid () && inBitCount2.isValid () && inBitCount3.isValid ()) {
@@ -854,9 +854,9 @@ GGS_BinarySet GGS_BinarySet::getter_swap_31__30__32_ (const GGS_u_33__32_ & inBi
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_BinarySet GGS_BinarySet::getter_swap_31__32__30_ (const GGS_u_33__32_ & inBitCount1,
-                                                      const GGS_u_33__32_ & inBitCount2,
-                                                      const GGS_u_33__32_ & inBitCount3
+GGS_BinarySet GGS_BinarySet::getter_swap_31__32__30_ (const GGS_U_33__32_ & inBitCount1,
+                                                      const GGS_U_33__32_ & inBitCount2,
+                                                      const GGS_U_33__32_ & inBitCount3
                                                       COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_BinarySet result ;
   if (isValid () && inBitCount1.isValid () && inBitCount2.isValid () && inBitCount3.isValid ()) {
@@ -870,9 +870,9 @@ GGS_BinarySet GGS_BinarySet::getter_swap_31__32__30_ (const GGS_u_33__32_ & inBi
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_BinarySet GGS_BinarySet::getter_swap_32__30__31_ (const GGS_u_33__32_ & inBitCount1,
-                                                      const GGS_u_33__32_ & inBitCount2,
-                                                      const GGS_u_33__32_ & inBitCount3
+GGS_BinarySet GGS_BinarySet::getter_swap_32__30__31_ (const GGS_U_33__32_ & inBitCount1,
+                                                      const GGS_U_33__32_ & inBitCount2,
+                                                      const GGS_U_33__32_ & inBitCount3
                                                       COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_BinarySet result ;
   if (isValid () && inBitCount1.isValid () && inBitCount2.isValid () && inBitCount3.isValid ()) {
@@ -886,9 +886,9 @@ GGS_BinarySet GGS_BinarySet::getter_swap_32__30__31_ (const GGS_u_33__32_ & inBi
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_BinarySet GGS_BinarySet::getter_swap_32__31__30_ (const GGS_u_33__32_ & inBitCount1,
-                                                      const GGS_u_33__32_ & inBitCount2,
-                                                      const GGS_u_33__32_ & inBitCount3
+GGS_BinarySet GGS_BinarySet::getter_swap_32__31__30_ (const GGS_U_33__32_ & inBitCount1,
+                                                      const GGS_U_33__32_ & inBitCount2,
+                                                      const GGS_U_33__32_ & inBitCount3
                                                       COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_BinarySet result ;
   if (isValid () && inBitCount1.isValid () && inBitCount2.isValid () && inBitCount3.isValid ()) {
@@ -902,7 +902,7 @@ GGS_BinarySet GGS_BinarySet::getter_swap_32__31__30_ (const GGS_u_33__32_ & inBi
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_BinarySet GGS_BinarySet::getter_transitiveClosure (const GGS_u_33__32_ & inBitCount
+GGS_BinarySet GGS_BinarySet::getter_transitiveClosure (const GGS_U_33__32_ & inBitCount
                                                        COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_BinarySet result ;
   if (isValid () && inBitCount.isValid ()) {
@@ -915,7 +915,7 @@ GGS_BinarySet GGS_BinarySet::getter_transitiveClosure (const GGS_u_33__32_ & inB
 //--------------------------------------------------------------------------------------------------
 
 GGS_BinarySet GGS_BinarySet::getter_accessibleStates (const GGS_BinarySet & inInitialStateSet,
-                                                      const GGS_u_33__32_ & inBitCount
+                                                      const GGS_U_33__32_ & inBitCount
                                                       COMMA_UNUSED_LOCATION_ARGS) const {
 //--- Current object is edge [x, y].
 //    Accessible states set is computed by:
@@ -931,8 +931,8 @@ GGS_BinarySet GGS_BinarySet::getter_accessibleStates (const GGS_BinarySet & inIn
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_BinarySet GGS_BinarySet::getter_binarySetByTranslatingFromIndex (const GGS_u_33__32_ & inFirstIndexToTranslate,
-                                                                     const GGS_u_33__32_ & inTranslation
+GGS_BinarySet GGS_BinarySet::getter_binarySetByTranslatingFromIndex (const GGS_U_33__32_ & inFirstIndexToTranslate,
+                                                                     const GGS_U_33__32_ & inTranslation
                                                                      COMMA_LOCATION_ARGS) const {
   GGS_BinarySet result ;
   if (isValid () && inFirstIndexToTranslate.isValid () && (inTranslation.isValid ())) {
@@ -959,8 +959,8 @@ GGS_BinarySet GGS_BinarySet::getter_binarySetByTranslatingFromIndex (const GGS_u
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_BinarySet GGS_BinarySet::getter_existsOnBitRange (const GGS_u_33__32_ & inFirstIndex,
-                                                      const GGS_u_33__32_ & inCount
+GGS_BinarySet GGS_BinarySet::getter_existsOnBitRange (const GGS_U_33__32_ & inFirstIndex,
+                                                      const GGS_U_33__32_ & inCount
                                                       COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_BinarySet result ;
   if (isValid () && inFirstIndex.isValid () && inCount.isValid ()) {
@@ -978,7 +978,7 @@ GGS_BinarySet GGS_BinarySet::getter_existsOnBitRange (const GGS_u_33__32_ & inFi
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_BinarySet GGS_BinarySet::getter_transposedBy (const GGS__5B_u_33__32__5D_ & inVector,
+GGS_BinarySet GGS_BinarySet::getter_transposedBy (const GGS__5B_U_33__32__5D_ & inVector,
                                                   Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) const {
   GGS_BinarySet result ;
@@ -987,7 +987,7 @@ GGS_BinarySet GGS_BinarySet::getter_transposedBy (const GGS__5B_u_33__32__5D_ & 
     uint32_t * substitionArray = nullptr ;
     macroMyNewArray (substitionArray, uint32_t, varCount) ;
     for (uint32_t i=0 ; i<varCount ; i++) {
-      const GGS_u_33__32_ v = inVector.readSubscript__3F_ (GGS_u_33__32_ (i), inCompiler COMMA_THERE) ;
+      const GGS_U_33__32_ v = inVector.readSubscript__3F_ (GGS_U_33__32_ (i), inCompiler COMMA_THERE) ;
       substitionArray [i] = v.u32 () ;
     }
     result = GGS_BinarySet (mBDD.substitution (substitionArray, varCount COMMA_THERE)) ;
@@ -998,7 +998,7 @@ GGS_BinarySet GGS_BinarySet::getter_transposedBy (const GGS__5B_u_33__32__5D_ & 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_BinarySet GGS_BinarySet::left_shift_operation (const GGS_u_33__32_ inLeftShiftCount,
+GGS_BinarySet GGS_BinarySet::left_shift_operation (const GGS_U_33__32_ inLeftShiftCount,
                                                    class Compiler * /* inCompiler */
                                                    COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_BinarySet result ;
@@ -1026,7 +1026,7 @@ GGS_BinarySet GGS_BinarySet::left_shift_operation (const GGS_BigInt inLeftShiftC
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_BinarySet GGS_BinarySet::right_shift_operation (const GGS_u_33__32_ inRightShiftCount,
+GGS_BinarySet GGS_BinarySet::right_shift_operation (const GGS_U_33__32_ inRightShiftCount,
                                                     class Compiler * /* inCompiler*/
                                                     COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_BinarySet result ;
@@ -1070,7 +1070,7 @@ ComparisonResult GGS_BinarySet::objectCompare (const GGS_BinarySet & inOperand) 
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_BinarySet::class_method_setNodeTableSize (class GGS_u_33__32_ inTableSize
+void GGS_BinarySet::class_method_setNodeTableSize (class GGS_U_33__32_ inTableSize
                                                    COMMA_UNUSED_LOCATION_ARGS) {
   if (inTableSize.isValid ()) {
     BinaryDecisionDiagram::setHashMapMaxSize (inTableSize.u32 ()) ;
@@ -1079,7 +1079,7 @@ void GGS_BinarySet::class_method_setNodeTableSize (class GGS_u_33__32_ inTableSi
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_BinarySet::class_method_setAndTableSize (class GGS_u_33__32_ inTableSize
+void GGS_BinarySet::class_method_setAndTableSize (class GGS_U_33__32_ inTableSize
                                                   COMMA_UNUSED_LOCATION_ARGS) {
   if (inTableSize.isValid ()) {
     BinaryDecisionDiagram::setANDOperationCacheMaxSize (inTableSize.u32 ()) ;

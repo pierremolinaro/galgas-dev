@@ -503,7 +503,7 @@ final class @lexiqueComponentAST : @semanticDeclarationAST {
     )
   //-------------------------------------- Build terminal map
     for terminal in self.mTerminalDeclarationListAST do
-      var @u32 terminalStyleIndex = 0
+      var @U32 terminalStyleIndex = 0
       if terminal.mStyle.string.count > 0 then
         inSemanticContext.projectSettings.lexicalStyleMap.search (terminal.mStyle, ?*, ?terminalStyleIndex)
       end
@@ -522,7 +522,7 @@ final class @lexiqueComponentAST : @semanticDeclarationAST {
       )
     end
     for property in self.mLexicalListDeclarationListAST do
-      var @u32 terminalStyleIndex = 0
+      var @U32 terminalStyleIndex = 0
       if property.mStyle.string.count > 0 then
         inSemanticContext.projectSettings.lexicalStyleMap.search (property.mStyle, ?*, ?terminalStyleIndex)
       end
@@ -1036,7 +1036,7 @@ end)#\n  } ;
                                           ?[@lexicalRoutineAST] lexical_routine_list,
                                           ?@lexiqueAnalysisContext lexique_analysis_context,
                                           ?[@indexingAST] indexing_list,
-                                          ?@u32 lexical_style_count) -> @String {
+                                          ?@U32 lexical_style_count) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //   LEXIQUE #(!lexique_class_name)#

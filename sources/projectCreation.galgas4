@@ -58,7 +58,7 @@ proc projectCreation (let @String inProjectPath ) {
   //--- First check the project name is correct (not empty, only letters, digits and '_')
     let @String projectName = inProjectPath.lastPathComponent
     var @Bool ok = projectName.characterAtIndex (0).isalpha
-    var @u32 idx = 1
+    var @U32 idx = 1
     loop while (idx < projectName.count) & ok do
       let @Char c = projectName.characterAtIndex (idx)
       ok = c.isalnum | (c == '_')
@@ -177,7 +177,7 @@ rule 'a'->'z' |  'A'->'Z' {
 //   Literal decimal integers
 //-----------------------------------------------------------------------------------------------------------------------
 
-var @u32 uint32value
+var @U32 uint32value
 case $integer$ !uint32value style integerStyle #errorMessage "a 32-bit unsigned decimal number"
 
 #errorMessage decimalNumberTooLarge : "decimal number too large"

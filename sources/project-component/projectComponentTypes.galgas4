@@ -40,7 +40,7 @@ optionset @projectTargets {
 
 map @lexicalStyleMap {
   public let @lString mComment
-  public let @u32 mStyleIndex // Always > 0
+  public let @U32 mStyleIndex // Always > 0
   #insertSetter insert #errorMessage "the '%K' style is already declared in %L"
   #searchMethod search #errorMessage "the '%K' style is not declared"
 }
@@ -67,9 +67,9 @@ struct @projectBuildSource {
 
 struct @projectSettings {
   let @String productName #initArgLabel
-  let @u32 majorVersion #initArgLabel
-  let @u32 minorVersion #initArgLabel
-  let @u32 revision #initArgLabel
+  let @U32 majorVersion #initArgLabel
+  let @U32 minorVersion #initArgLabel
+  let @U32 revision #initArgLabel
   let @projectTargets targets #initArgLabel
   let @lString libpmCustomPath #initArgLabel
   let @lString macAppBundleBaseName #initArgLabel

@@ -79,7 +79,7 @@ proc buildRuleList (let @nonTerminalSymbolMapForGrammarAnalysis inNonTerminalMap
                     let [@syntaxRuleAST] inRuleList,
                     ?!@terminalSymbolsMapForGrammarAnalysis ioActuallyUsedTerminalSymbolMap,
                     ?![@syntaxComponentForGrammarAnalysis] ioSyntaxComponentListForGrammarAnalysis,
-                    ?!@u32 ioAddedNonTerminalCount) {
+                    ?!@U32 ioAddedNonTerminalCount) {
   var productionRulesList = [@productionRuleForGrammarAnalysis] ()
   for aRule in inRuleList do
     inNonTerminalMapForGrammarAnalysis.searchKey (aRule.mNonterminalName, ?let nonTerminalIndex, ?*)

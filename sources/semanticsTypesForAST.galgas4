@@ -217,11 +217,11 @@ abstract class @syntaxInstructionAST {
                                           let @StringSet inIndexNameSet,
                                           ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
                                           ?!@localVarManager ioVariableMap,
-                                          ?!@u32 ioSelectMethodCount)
+                                          ?!@U32 ioSelectMethodCount)
 
   abstract proc transformInstructionForGrammarAnalysis (?!usedTerminalMap: @terminalSymbolsMapForGrammarAnalysis ioActuallyUsedTerminalSymbolMap,
                                                         ?nonTerminalSymbolMap:let @nonTerminalSymbolMapForGrammarAnalysis inNonTerminalSymbolMap,
-                                                        ?!addedTerminalIndex:@u32 ioAddedNonTerminalIndex,
+                                                        ?!addedTerminalIndex:@U32 ioAddedNonTerminalIndex,
                                                         ?![@abstractSyntaxInstructionForGrammarAnalysis] ioSyntaxInstructionList)
 
 }

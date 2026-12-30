@@ -380,7 +380,7 @@ void routine_analyzeSemanticInstructionList_3F__26__3F__26__3F_localConstantList
 
 void routine_generateInstructionList_26__3F__26__26__3F__26_ (class GGS_StringSet & ioArgument0,
                                                               const class GGS__5B_semanticInstructionForGeneration_5D_ constinArgument1,
-                                                              class GGS_u_33__32_ & ioArgument2,
+                                                              class GGS_U_33__32_ & ioArgument2,
                                                               class GGS_StringSet & ioArgument3,
                                                               const class GGS_Bool constinArgument4,
                                                               class GGS_String & ioArgument5,
@@ -460,7 +460,7 @@ class GGS_String function_lexiqueSwiftUIImplementationZone_32_ (const class GGS_
                                                                 const class GGS__5B_lexicalRoutineAST_5D_ & constinArgument3,
                                                                 const class GGS_lexiqueAnalysisContext & constinArgument4,
                                                                 const class GGS__5B_indexingAST_5D_ & constinArgument5,
-                                                                const class GGS_u_33__32_ & constinArgument6,
+                                                                const class GGS_U_33__32_ & constinArgument6,
                                                                 Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) ;
 
@@ -672,7 +672,7 @@ class GGS_nonterminalSymbolLabelMapForGrammarAnalysis function_transformLabelMap
 void routine_transformInstructionListForGrammarAnalysis_3F__26_usedTerminalMap_3F_nonTerminalSymbolMap_26_addedTerminalIndex_26_ (const class GGS__5B_syntaxInstructionAST_5D_ constinArgument0,
                                                                                                                                   class GGS_terminalSymbolsMapForGrammarAnalysis & ioArgument1,
                                                                                                                                   const class GGS_nonTerminalSymbolMapForGrammarAnalysis constinArgument2,
-                                                                                                                                  class GGS_u_33__32_ & ioArgument3,
+                                                                                                                                  class GGS_U_33__32_ & ioArgument3,
                                                                                                                                   class GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ & ioArgument4,
                                                                                                                                   Compiler * inCompiler
                                                                                                                                   COMMA_LOCATION_ARGS) ;

@@ -1438,7 +1438,7 @@ GGS_lexicalStyleMap_2D_element & GGS_lexicalStyleMap_2D_element::operator = (con
 
 GGS_lexicalStyleMap_2D_element GGS_lexicalStyleMap_2D_element::init_21__21__21_ (const GGS_lString & in_lkey,
                                                                                  const GGS_lString & in_mComment,
-                                                                                 const GGS_u_33__32_ & in_mStyleIndex,
+                                                                                 const GGS_U_33__32_ & in_mStyleIndex,
                                                                                  Compiler * inCompiler
                                                                                  COMMA_UNUSED_LOCATION_ARGS) {
   GGS_lexicalStyleMap_2D_element result ;
@@ -1458,7 +1458,7 @@ void GGS_lexicalStyleMap_2D_element::setInitializedProperties (Compiler * /* inC
 
 GGS_lexicalStyleMap_2D_element::GGS_lexicalStyleMap_2D_element (const GGS_lString & inOperand0,
                                                                 const GGS_lString & inOperand1,
-                                                                const GGS_u_33__32_ & inOperand2) :
+                                                                const GGS_U_33__32_ & inOperand2) :
 mProperty_lkey (inOperand0),
 mProperty_mComment (inOperand1),
 mProperty_mStyleIndex (inOperand2) {
@@ -3105,7 +3105,7 @@ GGS_extensionMap_2D_element & GGS_extensionMap_2D_element::operator = (const GGS
 
 GGS_extensionMap_2D_element GGS_extensionMap_2D_element::init_21__21__21_ (const GGS_lString & in_lkey,
                                                                            const GGS_String & in_mLexiqueName,
-                                                                           const GGS_u_33__32_ & in_mIndex,
+                                                                           const GGS_U_33__32_ & in_mIndex,
                                                                            Compiler * inCompiler
                                                                            COMMA_UNUSED_LOCATION_ARGS) {
   GGS_extensionMap_2D_element result ;
@@ -3125,7 +3125,7 @@ void GGS_extensionMap_2D_element::setInitializedProperties (Compiler * /* inComp
 
 GGS_extensionMap_2D_element::GGS_extensionMap_2D_element (const GGS_lString & inOperand0,
                                                           const GGS_String & inOperand1,
-                                                          const GGS_u_33__32_ & inOperand2) :
+                                                          const GGS_U_33__32_ & inOperand2) :
 mProperty_lkey (inOperand0),
 mProperty_mLexiqueName (inOperand1),
 mProperty_mIndex (inOperand2) {
@@ -4736,7 +4736,7 @@ GGS_constantIndexMap_2D_element & GGS_constantIndexMap_2D_element::operator = (c
 //---Synthetized initializer -----------------------------------------------------------------------
 
 GGS_constantIndexMap_2D_element GGS_constantIndexMap_2D_element::init_21__21__21_ (const GGS_lString & in_lkey,
-                                                                                   const GGS_u_33__32_ & in_mIndex,
+                                                                                   const GGS_U_33__32_ & in_mIndex,
                                                                                    const GGS__5B_associatedValueDescriptor_5D_ & in_mAssociatedTypeList,
                                                                                    Compiler * inCompiler
                                                                                    COMMA_UNUSED_LOCATION_ARGS) {
@@ -4756,7 +4756,7 @@ void GGS_constantIndexMap_2D_element::setInitializedProperties (Compiler * /* in
 //--------------------------------------------------------------------------------------------------
 
 GGS_constantIndexMap_2D_element::GGS_constantIndexMap_2D_element (const GGS_lString & inOperand0,
-                                                                  const GGS_u_33__32_ & inOperand1,
+                                                                  const GGS_U_33__32_ & inOperand1,
                                                                   const GGS__5B_associatedValueDescriptor_5D_ & inOperand2) :
 mProperty_lkey (inOperand0),
 mProperty_mIndex (inOperand1),
@@ -8513,7 +8513,7 @@ GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2D_element & GGS_unusedNonTermi
 //---Synthetized initializer -----------------------------------------------------------------------
 
 GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2D_element GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2D_element::init_21__21_ (const GGS_lString & in_lkey,
-                                                                                                                                       const GGS_u_33__32_ & in_mNonTerminalIndex,
+                                                                                                                                       const GGS_U_33__32_ & in_mNonTerminalIndex,
                                                                                                                                        Compiler * inCompiler
                                                                                                                                        COMMA_UNUSED_LOCATION_ARGS) {
   GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2D_element result ;
@@ -8531,7 +8531,7 @@ void GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2D_element::setInitialized
 //--------------------------------------------------------------------------------------------------
 
 GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2D_element::GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2D_element (const GGS_lString & inOperand0,
-                                                                                                                          const GGS_u_33__32_ & inOperand1) :
+                                                                                                                          const GGS_U_33__32_ & inOperand1) :
 mProperty_lkey (inOperand0),
 mProperty_mNonTerminalIndex (inOperand1) {
 }
@@ -8658,7 +8658,7 @@ GGS_terminalSymbolsMapForGrammarAnalysis_2D_element & GGS_terminalSymbolsMapForG
 //---Synthetized initializer -----------------------------------------------------------------------
 
 GGS_terminalSymbolsMapForGrammarAnalysis_2D_element GGS_terminalSymbolsMapForGrammarAnalysis_2D_element::init_21__21_ (const GGS_lString & in_lkey,
-                                                                                                                       const GGS_u_33__32_ & in_mTerminalIndex,
+                                                                                                                       const GGS_U_33__32_ & in_mTerminalIndex,
                                                                                                                        Compiler * inCompiler
                                                                                                                        COMMA_UNUSED_LOCATION_ARGS) {
   GGS_terminalSymbolsMapForGrammarAnalysis_2D_element result ;
@@ -8676,7 +8676,7 @@ void GGS_terminalSymbolsMapForGrammarAnalysis_2D_element::setInitializedProperti
 //--------------------------------------------------------------------------------------------------
 
 GGS_terminalSymbolsMapForGrammarAnalysis_2D_element::GGS_terminalSymbolsMapForGrammarAnalysis_2D_element (const GGS_lString & inOperand0,
-                                                                                                          const GGS_u_33__32_ & inOperand1) :
+                                                                                                          const GGS_U_33__32_ & inOperand1) :
 mProperty_lkey (inOperand0),
 mProperty_mTerminalIndex (inOperand1) {
 }
@@ -12385,8 +12385,8 @@ GGS_wrapperFileMap_2D_element & GGS_wrapperFileMap_2D_element::operator = (const
 GGS_wrapperFileMap_2D_element GGS_wrapperFileMap_2D_element::init_21__21__21__21__21_ (const GGS_lString & in_lkey,
                                                                                        const GGS_String & in_mAbsoluteFilePath,
                                                                                        const GGS_Bool & in_mIsTextFile,
-                                                                                       const GGS_u_33__32_ & in_mWrapperDirectoryIndex,
-                                                                                       const GGS_u_33__32_ & in_mWrapperFileIndex,
+                                                                                       const GGS_U_33__32_ & in_mWrapperDirectoryIndex,
+                                                                                       const GGS_U_33__32_ & in_mWrapperFileIndex,
                                                                                        Compiler * inCompiler
                                                                                        COMMA_UNUSED_LOCATION_ARGS) {
   GGS_wrapperFileMap_2D_element result ;
@@ -12409,8 +12409,8 @@ void GGS_wrapperFileMap_2D_element::setInitializedProperties (Compiler * /* inCo
 GGS_wrapperFileMap_2D_element::GGS_wrapperFileMap_2D_element (const GGS_lString & inOperand0,
                                                               const GGS_String & inOperand1,
                                                               const GGS_Bool & inOperand2,
-                                                              const GGS_u_33__32_ & inOperand3,
-                                                              const GGS_u_33__32_ & inOperand4) :
+                                                              const GGS_U_33__32_ & inOperand3,
+                                                              const GGS_U_33__32_ & inOperand4) :
 mProperty_lkey (inOperand0),
 mProperty_mAbsoluteFilePath (inOperand1),
 mProperty_mIsTextFile (inOperand2),
@@ -12551,7 +12551,7 @@ GGS_wrapperDirectoryMap_2D_element & GGS_wrapperDirectoryMap_2D_element::operato
 GGS_wrapperDirectoryMap_2D_element GGS_wrapperDirectoryMap_2D_element::init_21__21__21__21_ (const GGS_lString & in_lkey,
                                                                                              const GGS_wrapperFileMap & in_mRegularFileMap,
                                                                                              const GGS_wrapperDirectoryMap & in_mDirectoryMap,
-                                                                                             const GGS_u_33__32_ & in_mWrapperDirectoryIndex,
+                                                                                             const GGS_U_33__32_ & in_mWrapperDirectoryIndex,
                                                                                              Compiler * inCompiler
                                                                                              COMMA_UNUSED_LOCATION_ARGS) {
   GGS_wrapperDirectoryMap_2D_element result ;
@@ -12573,7 +12573,7 @@ void GGS_wrapperDirectoryMap_2D_element::setInitializedProperties (Compiler * /*
 GGS_wrapperDirectoryMap_2D_element::GGS_wrapperDirectoryMap_2D_element (const GGS_lString & inOperand0,
                                                                         const GGS_wrapperFileMap & inOperand1,
                                                                         const GGS_wrapperDirectoryMap & inOperand2,
-                                                                        const GGS_u_33__32_ & inOperand3) :
+                                                                        const GGS_U_33__32_ & inOperand3) :
 mProperty_lkey (inOperand0),
 mProperty_mRegularFileMap (inOperand1),
 mProperty_mDirectoryMap (inOperand2),
@@ -13407,7 +13407,7 @@ GGS_nonTerminalSymbolMapForGrammarAnalysis_2D_element & GGS_nonTerminalSymbolMap
 //---Synthetized initializer -----------------------------------------------------------------------
 
 GGS_nonTerminalSymbolMapForGrammarAnalysis_2D_element GGS_nonTerminalSymbolMapForGrammarAnalysis_2D_element::init_21__21__21_ (const GGS_lString & in_lkey,
-                                                                                                                               const GGS_u_33__32_ & in_mNonTerminalIndex,
+                                                                                                                               const GGS_U_33__32_ & in_mNonTerminalIndex,
                                                                                                                                const GGS_nonterminalSymbolLabelMapForGrammarAnalysis & in_mNonterminalSymbolParametersMap,
                                                                                                                                Compiler * inCompiler
                                                                                                                                COMMA_UNUSED_LOCATION_ARGS) {
@@ -13427,7 +13427,7 @@ void GGS_nonTerminalSymbolMapForGrammarAnalysis_2D_element::setInitializedProper
 //--------------------------------------------------------------------------------------------------
 
 GGS_nonTerminalSymbolMapForGrammarAnalysis_2D_element::GGS_nonTerminalSymbolMapForGrammarAnalysis_2D_element (const GGS_lString & inOperand0,
-                                                                                                              const GGS_u_33__32_ & inOperand1,
+                                                                                                              const GGS_U_33__32_ & inOperand1,
                                                                                                               const GGS_nonterminalSymbolLabelMapForGrammarAnalysis & inOperand2) :
 mProperty_lkey (inOperand0),
 mProperty_mNonTerminalIndex (inOperand1),
@@ -17122,7 +17122,7 @@ GGS_switchBranchForGeneration & GGS_switchBranchForGeneration::operator = (const
 
 GGS_switchBranchForGeneration GGS_switchBranchForGeneration::init_21__21__21__21_ (const GGS__5B_lString_5D_ & in_mSwitchConstantList,
                                                                                    const GGS__5B_extractedAssociatedValueForGeneration_5D_ & in_mExtractedAssociatedValuesForGeneration,
-                                                                                   const GGS_u_33__32_ & in_mEndOfBranchLocationIndex,
+                                                                                   const GGS_U_33__32_ & in_mEndOfBranchLocationIndex,
                                                                                    const GGS__5B_semanticInstructionForGeneration_5D_ & in_mInstructions,
                                                                                    Compiler * inCompiler
                                                                                    COMMA_UNUSED_LOCATION_ARGS) {
@@ -17144,7 +17144,7 @@ void GGS_switchBranchForGeneration::setInitializedProperties (Compiler * /* inCo
 
 GGS_switchBranchForGeneration::GGS_switchBranchForGeneration (const GGS__5B_lString_5D_ & inOperand0,
                                                               const GGS__5B_extractedAssociatedValueForGeneration_5D_ & inOperand1,
-                                                              const GGS_u_33__32_ & inOperand2,
+                                                              const GGS_U_33__32_ & inOperand2,
                                                               const GGS__5B_semanticInstructionForGeneration_5D_ & inOperand3) :
 mProperty_mSwitchConstantList (inOperand0),
 mProperty_mExtractedAssociatedValuesForGeneration (inOperand1),

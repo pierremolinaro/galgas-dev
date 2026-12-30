@@ -139,7 +139,7 @@ proc checkAssignmentTypeWithImplicitGetterCall (?targetType: @unifiedTypeMapEntr
         kind,
         ioExpression,
         @(),
-        targetTypeDef.typeName.string.lowercased,
+        !getterName: targetTypeDef.typeName.string.lowercased,
         @(),
         hasCompilerArgument
       )
@@ -212,7 +212,7 @@ proc checkDiadicOperator (?operatorIsHandled: let @Bool inOperandIsHandled,
         kind,
         ioRightExpression,
         @(),
-        leftResultType.definition.typeName.string.lowercased,
+        !getterName: leftResultType.definition.typeName.string.lowercased,
         @(),
         hasCompilerArgument
       )
@@ -249,10 +249,10 @@ private proc convertBigInt (?!@Bool ioHandled,
       end
       ioExpression = @literalU16ExpressionForGeneration (inType, ioExpression.mLocation, bigIntValue.u16)
       ioHandled = true
-    elsif "u32" == inType.definition.typeName then
+    elsif "U32" == inType.definition.typeName then
       let bigIntValue = bigIntSource.mValue
-      if (bigIntValue < 0) | (bigIntValue > @u32.max.bigint) then
-        error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an u32"
+      if (bigIntValue < 0) | (bigIntValue > @U32.max.bigint) then
+        error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an U32"
       end
       ioExpression = @literalU32ExpressionForGeneration (inType, ioExpression.mLocation, bigIntValue.u32)
       ioHandled = true

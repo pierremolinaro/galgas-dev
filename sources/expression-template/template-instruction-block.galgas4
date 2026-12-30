@@ -92,13 +92,13 @@ final class @templateStringBlockInstructionAST : @templateStringAbstractInstruct
         .definedAsMember,
         expression,
         @(),
-        "u32",
+        !getterName: "u32",
         @(),
         true
       )
       expression = conversionExpression
-    elsif expression.mResultType.definition.typeName.string != "u32" then
-      error self.mLocation:"expression type should be '@u32' (it is '@" + expression.mResultType.definition.typeName.string + "')"
+    elsif expression.mResultType.definition.typeName.string != "U32" then
+      error self.mLocation:"expression type should be 'U32' (it is '@" + expression.mResultType.definition.typeName.string + "')"
     end
     analyzeTemplateInstructionListWithoutBranch (
       inUsefulnessCallerEntityName,
@@ -133,7 +133,7 @@ final class @templateStringBlockInstructionForGeneration : @templateStringInstru
                                         @String inColumnVarCppName,
                                         ?!@String ioGeneratedCode,
                                         ?!@StringSet ioInclusionSet,
-                                        ?!@u32 ioTemporaryVariableIndex,
+                                        ?!@U32 ioTemporaryVariableIndex,
                                         ?!@StringSet ioUnusedVariableCppNameSet,
                                         ?!@Bool ioUseColumnMarker) {
   //--- Expression

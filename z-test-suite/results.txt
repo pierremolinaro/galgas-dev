@@ -238,7 +238,7 @@ Hello !Hello !
 49
 10
 Hello !
-@lstring
+@lString
 5 elements
 *************************************** begin of string test
 echo accentué
@@ -251,7 +251,7 @@ Range [4, 3] reverse enumeration: 6 5 4
 {1, -1}
 real 1
 imaginary -1
-*************************************** begin of @bigint test
+*************************************** begin of @BigInt test
 --- construction
 0
 1234

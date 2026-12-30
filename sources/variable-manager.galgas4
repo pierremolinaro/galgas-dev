@@ -481,7 +481,7 @@ mutating proc @currentVarManager.neutralAccess (let @lString inVarName,
 //--------------------------------------------------------------------------------------------------
 
 mutating proc [@scopeLocalVarMap].neutralAccess (let @lString inVarName,
-                                             let @u32 inIndex,
+                                             let @U32 inIndex,
                                              !@unifiedTypeMapEntry outType,
                                              !@String outCppName,
                                              !@String outNameForCheckingFormalParameterUsing) {
@@ -566,7 +566,7 @@ mutating proc @currentVarManager.searchForWriteAccess (let @lString inVarName,
 //--------------------------------------------------------------------------------------------------
 
 mutating proc [@scopeLocalVarMap].writeAccessInSubMap (let @lString inVarName,
-                                                   let @u32 inIndex,
+                                                   let @U32 inIndex,
                                                    !@unifiedTypeMapEntry outType,
                                                    !@String outCppName,
                                                    !@String outNameForCheckingFormalParameterUsing) {
@@ -658,7 +658,7 @@ mutating proc @currentVarManager.searchForReadAccess (let @lString inVarName,
 //--------------------------------------------------------------------------------------------------
 
 mutating proc [@scopeLocalVarMap].readAccess (let @lString inVarName,
-                                          let @u32 inIndex,
+                                          let @U32 inIndex,
                                           !@unifiedTypeMapEntry outType,
                                           !@String outCppName,
                                           !@String outNameForCheckingFormalParameterUsing) {
@@ -749,7 +749,7 @@ mutating proc @currentVarManager.searchForReadWriteAccess (let @lString inVarNam
 //--------------------------------------------------------------------------------------------------
 
 mutating proc [@scopeLocalVarMap].readWriteAccess (let @lString inVarName,
-                                               let @u32 inIndex,
+                                               let @U32 inIndex,
                                                !@unifiedTypeMapEntry outType,
                                                !@String outCppName,
                                                !@String outNameForCheckingFormalParameterUsing) {

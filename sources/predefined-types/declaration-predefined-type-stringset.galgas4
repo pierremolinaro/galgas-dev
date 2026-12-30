@@ -93,7 +93,7 @@ final class @StringSetTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "count",
-      !returnedTypeName: "u32",
+      !returnedTypeName: "U32",
       !hasCompilerArgument: false
     )
     enterBaseFinalGetterWithoutArgument (

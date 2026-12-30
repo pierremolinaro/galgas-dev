@@ -125,7 +125,7 @@ void GGS_String::incIndentation (const int32_t inIndendation) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_String GGS_String::init_21_repeating_21_count (const GGS_String & inString,
-                                                   const GGS_u_33__32_ & inCount
+                                                   const GGS_U_33__32_ & inCount
                                                    COMMA_UNUSED_LOCATION_ARGS) {
   GGS_String result ;
   if (inString.isValid () && inCount.isValid ()) {
@@ -224,7 +224,7 @@ GGS_String GGS_String::class_func_CppString (const GGS_String & inString
 //--------------------------------------------------------------------------------------------------
 
 GGS_String GGS_String::class_func_stringWithSequenceOfCharacters (const GGS_Char & inCharacter,
-                                                                        const GGS_u_33__32_ & inCount
+                                                                        const GGS_U_33__32_ & inCount
                                                                         COMMA_UNUSED_LOCATION_ARGS) {
   GGS_String result ;
   if ((inCount.isValid ()) && (inCharacter.isValid ())) {
@@ -638,7 +638,7 @@ void GGS_String::method_makeSymbolicLinkWithPath (GGS_String inPath,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_String::setter_appendSpacesUntilColumn (GGS_u_33__32_ inColumnIndex,
+void GGS_String::setter_appendSpacesUntilColumn (GGS_U_33__32_ inColumnIndex,
                                                     Compiler * /* inCompiler */
                                                     COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid () && inColumnIndex.isValid ()) {
@@ -648,7 +648,7 @@ void GGS_String::setter_appendSpacesUntilColumn (GGS_u_33__32_ inColumnIndex,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_String::setter_setCapacity (GGS_u_33__32_ inNewCapacity,
+void GGS_String::setter_setCapacity (GGS_U_33__32_ inNewCapacity,
                                         Compiler * inCompiler
                                         COMMA_LOCATION_ARGS) {
   if (isValid () && inNewCapacity.isValid ()) {
@@ -665,7 +665,7 @@ void GGS_String::setter_setCapacity (GGS_u_33__32_ inNewCapacity,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_String::setter_incIndentation (GGS_u_33__32_ inIndentation,
+void GGS_String::setter_incIndentation (GGS_U_33__32_ inIndentation,
                                            Compiler * /* inCompiler */
                                            COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid () && inIndentation.isValid ()) {
@@ -675,7 +675,7 @@ void GGS_String::setter_incIndentation (GGS_u_33__32_ inIndentation,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_String::setter_decIndentation (GGS_u_33__32_ inIndentation,
+void GGS_String::setter_decIndentation (GGS_U_33__32_ inIndentation,
                                            Compiler * /* inCompiler */
                                            COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid () && inIndentation.isValid ()) {
@@ -686,7 +686,7 @@ void GGS_String::setter_decIndentation (GGS_u_33__32_ inIndentation,
 //--------------------------------------------------------------------------------------------------
 
 void GGS_String::setter_setCharacterAtIndex (GGS_Char inCharacter,
-                                                GGS_u_33__32_ inIndex,
+                                                GGS_U_33__32_ inIndex,
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) {
   if (isValid () && (inCharacter.isValid ()) && (inIndex.isValid ())) {
@@ -708,7 +708,7 @@ void GGS_String::setter_setCharacterAtIndex (GGS_Char inCharacter,
 //--------------------------------------------------------------------------------------------------
 
 void GGS_String::setter_insertCharacterAtIndex (GGS_Char inCharacter,
-                                                   GGS_u_33__32_ inIndex,
+                                                   GGS_U_33__32_ inIndex,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) {
   if (isValid () && (inCharacter.isValid ()) && (inIndex.isValid ())) {
@@ -730,7 +730,7 @@ void GGS_String::setter_insertCharacterAtIndex (GGS_Char inCharacter,
 //--------------------------------------------------------------------------------------------------
 
 void GGS_String::setter_removeCharacterAtIndex (GGS_Char & outChar,
-                                                   GGS_u_33__32_ inIndex,
+                                                   GGS_U_33__32_ inIndex,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) {
   outChar.drop () ;

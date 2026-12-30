@@ -198,7 +198,7 @@ final class @ifInstructionForGeneration : @semanticInstructionForGeneration {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc generateInstruction (?!@StringSet ioInclusionSet,
-                                      ?!@u32 ioTemporaryVariableIndex,
+                                      ?!@U32 ioTemporaryVariableIndex,
                                       ?!@StringSet ioUnusedVariableCppNameSet,
                                       let @Bool inGenerateSyntaxDirectedTranslationString,
                                       ?!@String ioGeneratedCode ) {

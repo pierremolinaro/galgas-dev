@@ -23,7 +23,7 @@ struct @terminalAST {
   public let [@lexicalSentValue] mSentAttributeList
   public let @String mSyntaxErrorMessage
   public let @Bool atomicSelection #initArgLabel // True if atomic selection in source editor
-  public let @u32 mStyleIndex // 0 if default style
+  public let @U32 mStyleIndex // 0 if default style
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -38,7 +38,7 @@ map @lexicalExplicitTokenListMap {
 //--------------------------------------------------------------------------------------------------
 
 struct @sortedToken {
-  let @u32 mLength
+  let @U32 mLength
   let @String mName
   let @String mTerminalName
 }

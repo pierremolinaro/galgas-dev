@@ -566,7 +566,7 @@ final class @binaryOperatorExpressionForGeneration : @semanticExpressionForGener
 override proc @binaryOperatorExpressionForGeneration.generateExpression
   (?!@String ioGeneratedCode,
   ?!@StringSet ioInclusionSet,
-  ?!@u32 ioTemporaryVariableIndex,
+  ?!@U32 ioTemporaryVariableIndex,
   ?!@StringSet ioUnusedVariableCppNameSet,
   !@String outCppExpression ) {
   self.mLeftExpression.mResultType.addHeaderFileName (!?ioInclusionSet)

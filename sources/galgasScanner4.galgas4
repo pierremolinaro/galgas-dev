@@ -88,7 +88,7 @@ lexique galgasScanner4 {
   //   PROPERTIES
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  var @u32 uint32value
+  var @U32 uint32value
   var @Char charValue
   var @String tokenString
   var @F64 floatValue

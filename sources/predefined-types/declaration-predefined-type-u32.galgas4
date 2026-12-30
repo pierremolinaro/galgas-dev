@@ -22,11 +22,11 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-private let @lString u32_type_name = "u32".nowhere
+private let @lString u32_type_name = "U32".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
-final class @u32TypeDeclarationAST : @semanticDeclarationAST {
+final class @U32TypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -78,14 +78,14 @@ final class @u32TypeDeclarationAST : @semanticDeclarationAST {
       !?classFunctionMap,
       !?ioTypeMap,
       !name:"random",
-      !resultTypeName:"u32",
+      !resultTypeName:"U32",
       !hasLexiqueArg:false
     )
     enterClassFunctionWithoutArgument (
       !?classFunctionMap,
       !?ioTypeMap,
       !name:"max",
-      !resultTypeName:"u32",
+      !resultTypeName:"U32",
       !hasLexiqueArg:false
     )
     enterClassFunctionWith2Arguments (
@@ -93,12 +93,12 @@ final class @u32TypeDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap,
       !name:"valueWithMask",
       !argLabel1: "",
-      !argTypeName1:"u32",
+      !argTypeName1:"U32",
       !argName1:"inLowerIndex",
       !argLabel2: "",
-      !argTypeName2:"u32",
+      !argTypeName2:"U32",
       !argName2:"inUpperIndex",
-      !resultTypeName:"u32",
+      !resultTypeName:"U32",
       !hasLexiqueArg:true
     )
   //--- Features
@@ -151,21 +151,21 @@ final class @u32TypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"lsbIndex",
-      !returnedTypeName:"u32",
+      !returnedTypeName:"U32",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"significantBitCount",
-      !returnedTypeName:"u32",
+      !returnedTypeName:"U32",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"oneBitCount",
-      !returnedTypeName:"u32",
+      !returnedTypeName:"U32",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
@@ -188,7 +188,7 @@ final class @u32TypeDeclarationAST : @semanticDeclarationAST {
       !getterName:"hexStringSeparatedBy",
       "Char",
       "inSeparator",
-      "u32",
+      "U32",
       "inGroupCount",
       !returnedTypeName:"String",
       !hasCompilerArgument:true
@@ -210,28 +210,28 @@ final class @u32TypeDeclarationAST : @semanticDeclarationAST {
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
-      !getterName:"canAdd", "u32", "inOperand",
+      !getterName:"canAdd", "U32", "inOperand",
       !returnedTypeName:"Bool",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
-      !getterName:"canSubstract", "u32", "inOperand",
+      !getterName:"canSubstract", "U32", "inOperand",
       !returnedTypeName:"Bool",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
-      !getterName:"canMultiply", "u32", "inOperand",
+      !getterName:"canMultiply", "U32", "inOperand",
       !returnedTypeName:"Bool",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
-      !getterName:"canDivide", "u32", "inOperand",
+      !getterName:"canDivide", "U32", "inOperand",
       !returnedTypeName:"Bool",
       !hasCompilerArgument:false
     )
@@ -241,7 +241,7 @@ final class @u32TypeDeclarationAST : @semanticDeclarationAST {
       !?classMethodMap,
       !?ioTypeMap,
       !methodName:"setRandomSeed",
-      !argType:"u32",
+      !argType:"U32",
       !argName:"inSeed",
       !compilerArgument:false
     )
@@ -341,10 +341,10 @@ final class @u32TypeDeclarationAST : @semanticDeclarationAST {
 private func u32CppDeclarationString () -> @String {
     result = """
 //--------------------------------------------------------------------------------------------------
-//   @u32 type
+//   U32 type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_u_33__32_ final {
+class GGS_U_33__32_ final {
 //--------------------------------- Private data members
   private: bool mIsValid ;
   private: uint32_t mU32 ;
@@ -356,11 +356,11 @@ class GGS_u_33__32_ final {
   public: inline void increment (void) { mU32 += 1 ; }
 
 //--------------------------------- Default constructor
-  public: GGS_u_33__32_ (void) ;
+  public: GGS_U_33__32_ (void) ;
 
 //--------------------------------- Native constructors
-  public: GGS_u_33__32_ (const uint32_t inValue) ;
-  public: GGS_u_33__32_ (const bool inValid, const uint32_t inValue) ;
+  public: GGS_U_33__32_ (const uint32_t inValue) ;
+  public: GGS_U_33__32_ (const bool inValid, const uint32_t inValue) ;
 
 """
   }

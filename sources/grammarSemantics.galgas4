@@ -31,12 +31,12 @@ abstract class @abstractSyntaxInstructionForGrammarAnalysis #generatedInSeparate
   public let @Location mStartLocation
 
   abstract proc tikzNodeForSyntaxInstruction (?![@row] ioRowList,
-                                              ?fromRow:let @u32 inRow,
-                                              ?!column:@u32 ioColumn,
+                                              ?fromRow:let @U32 inRow,
+                                              ?!column:@U32 ioColumn,
                                               ?!node: @String ioCurrentNode,
                                               ?!arrowShape: @String ioArrowShape,
                                               ?!arrows:@String ioArrows,
-                                              ?!@u32 ioMaxUsedRowIndex,
+                                              ?!@U32 ioMaxUsedRowIndex,
                                               ?debug:let @Bool inDebug)
 }
 
@@ -48,15 +48,15 @@ abstract class @abstractSyntaxInstructionForGrammarAnalysis #generatedInSeparate
 
 struct @productionRuleForGrammarAnalysis {
   public let @lString mLeftNonterminalSymbol
-  public let @u32 mLeftNonterminalSymbolIndex
+  public let @U32 mLeftNonterminalSymbolIndex
   public let [@abstractSyntaxInstructionForGrammarAnalysis] mInstructionList
-  public let @u32 mProductionIndex
+  public let @U32 mProductionIndex
 }
 
 //--------------------------------------------------------------------------------------------------
 
 map @unusedNonTerminalSymbolMapForGrammarAnalysis {
-  public let @u32 mNonTerminalIndex
+  public let @U32 mNonTerminalIndex
   #insertSetter insertKey #errorMessage "the '<%K>' non terminal symbol has already been declared as unused in %L"
 }
 
@@ -68,7 +68,7 @@ map @unusedNonTerminalSymbolMapForGrammarAnalysis {
 
 struct @sortedNonTerminalSymbolForGrammarAnalysis {
   let @lString mNonTerminalSymbol
-  let @u32 mNonTerminalIndex
+  let @U32 mNonTerminalIndex
   let @nonterminalSymbolLabelMapForGrammarAnalysis mNonterminalSymbolParametersMap
 }
 
@@ -84,7 +84,7 @@ sortedarray @nonTerminalSymbolSortedArrayForGrammarAnalysis : @sortedNonTerminal
 
 final class @nonTerminalInstructionForGrammarAnalysis : @abstractSyntaxInstructionForGrammarAnalysis {
   public let @lString mNonterminalSymbolName
-  public let @u32 mNonterminalSymbolIndex
+  public let @U32 mNonterminalSymbolIndex
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -105,7 +105,7 @@ final class @nonTerminalInstructionForGrammarAnalysis : @abstractSyntaxInstructi
 
 final class @selectInstructionForGrammarAnalysis : @abstractSyntaxInstructionForGrammarAnalysis {
   public let [[@abstractSyntaxInstructionForGrammarAnalysis]] mSelectBranchList
-  public let @u32 mAddedNonTerminalSymbolIndex
+  public let @U32 mAddedNonTerminalSymbolIndex
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -116,7 +116,7 @@ final class @selectInstructionForGrammarAnalysis : @abstractSyntaxInstructionFor
 
 final class @repeatInstructionForGrammarAnalysis : @abstractSyntaxInstructionForGrammarAnalysis {
   public let [[@abstractSyntaxInstructionForGrammarAnalysis]] mRepeatBranchList
-  public let @u32 mAddedNonTerminalSymbolIndex
+  public let @U32 mAddedNonTerminalSymbolIndex
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -137,7 +137,7 @@ struct @syntaxComponentForGrammarAnalysis {
 //--------------------------------------------------------------------------------------------------
 
 map @terminalSymbolsMapForGrammarAnalysis {
-  public let @u32 mTerminalIndex
+  public let @U32 mTerminalIndex
   #insertSetter insertKey #errorMessage "the terminal symbol '$%K$' is already declared in %L"
   #searchMethod searchKey #errorMessage "the terminal symbol '$%K$' is not declared"
 }

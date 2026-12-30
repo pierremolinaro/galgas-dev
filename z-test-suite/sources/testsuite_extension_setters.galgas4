@@ -3,7 +3,7 @@
 proc testsuite_extension_setters() {
   println ("*************************************** begin of extension setter test")
   let v = @TestExtensionSetter (1, "Hello")
-  var @u32 u = 2
+  var @U32 u = 2
   let @String s = " World"
   v.setter2 (!?u, s)
   println (u.description)
@@ -15,7 +15,7 @@ proc testsuite_extension_setters() {
 }
 
 abstract class @abstractTestExtensionSetter {
-  public var @u32 mInteger
+  public var @U32 mInteger
 
   abstract proc m ()
 
@@ -25,23 +25,23 @@ class @TestExtensionSetter : @abstractTestExtensionSetter {
   public var @String mString
 }
 
-proc @TestExtensionSetter.setter3 (let @u32 inArg) {
+proc @TestExtensionSetter.setter3 (let @U32 inArg) {
   !?self.mString.appendSpacesUntilColumn (inArg)
 }
 
 
-proc @TestExtensionSetter.setter1 (?!@u32 ioArg) {
+proc @TestExtensionSetter.setter1 (?!@U32 ioArg) {
   self.mInteger = self.mInteger + ioArg
   ioArg += 1
 //--- Ces instructions doivent engendrer une erreur de compilation
 }
 
 final class @overridingTestExtensionSetter : @abstractOverridingTestExtensionSetter {
-  public let @u32 mOtherInteger
+  public let @U32 mOtherInteger
 }
 
 
-proc @TestExtensionSetter.setter2 (?!@u32 ioArg, let@String inS) {
+proc @TestExtensionSetter.setter2 (?!@U32 ioArg, let@String inS) {
   self.setter1 (!?ioArg)
   self.mString += inS
 }

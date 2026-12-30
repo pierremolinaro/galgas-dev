@@ -311,7 +311,7 @@ GGS_XcodeProjectDescriptor GGS_XcodeProjectDescriptor::init (Compiler * inCompil
 //--------------------------------------------------------------------------------------------------
 
 void GGS_XcodeProjectDescriptor::setInitializedProperties (Compiler * /* inCompiler */) {
-  mProperty_mSequenceNumber = GGS_u_33__32_ (uint32_t (0U)) ;
+  mProperty_mSequenceNumber = GGS_U_33__32_ (uint32_t (0U)) ;
   mProperty_mMainGroupReference = GGS_String::makeEmptyString () ;
   mProperty_mMainGroupChildrenRefs = GGS__5B_String_5D_::init (HERE) ;
   mProperty_mProjectObjectReference = GGS_String::makeEmptyString () ;
@@ -337,7 +337,7 @@ void GGS_XcodeProjectDescriptor::setInitializedProperties (Compiler * /* inCompi
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_XcodeProjectDescriptor::GGS_XcodeProjectDescriptor (const GGS_u_33__32_ & inOperand0,
+GGS_XcodeProjectDescriptor::GGS_XcodeProjectDescriptor (const GGS_U_33__32_ & inOperand0,
                                                         const GGS_String & inOperand1,
                                                         const GGS__5B_String_5D_ & inOperand2,
                                                         const GGS_String & inOperand3,
@@ -993,13 +993,13 @@ void extensionSetter_getReferenceKey (GGS_XcodeProjectDescriptor & ioObject,
     test_0 = GGS_Bool (ComparisonKind::equal, temp_1.readProperty_mProjectObjectReference ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
       const GGS_XcodeProjectDescriptor temp_2 = ioObject ;
-      ioObject.mProperty_mProjectObjectReference = temp_2.readProperty_mSequenceNumber ().getter_string (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 369)).getter_md_35_ (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 369)).getter_rightSubString (GGS_u_33__32_ (uint32_t (24U)) COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 369)) ;
-      ioObject.mProperty_mSequenceNumber.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 370)) ;
+      ioObject.mProperty_mProjectObjectReference = temp_2.readProperty_mSequenceNumber ().getter_string (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 369)).getter_md_35_ (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 369)).getter_rightSubString (GGS_U_33__32_ (uint32_t (24U)) COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 369)) ;
+      ioObject.mProperty_mSequenceNumber.plusAssignOperation(GGS_U_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 370)) ;
     }
   }
   const GGS_XcodeProjectDescriptor temp_3 = ioObject ;
-  outArgument_outRef = temp_3.readProperty_mSequenceNumber ().getter_string (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 372)).getter_md_35_ (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 372)).getter_rightSubString (GGS_u_33__32_ (uint32_t (24U)) COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 372)) ;
-  ioObject.mProperty_mSequenceNumber.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 373)) ;
+  outArgument_outRef = temp_3.readProperty_mSequenceNumber ().getter_string (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 372)).getter_md_35_ (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 372)).getter_rightSubString (GGS_U_33__32_ (uint32_t (24U)) COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 372)) ;
+  ioObject.mProperty_mSequenceNumber.plusAssignOperation(GGS_U_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 373)) ;
 }
 
 
@@ -1091,7 +1091,7 @@ GGS_String extensionGetter_generateSwiftCocoaCode (const GGS_lexicalRoutineAST &
   GGS_String result ; // Returned variable
   result = GGS_String::makeEmptyString () ;
   {
-  result.setter_incIndentation (GGS_u_33__32_ (uint32_t (4U)), inCompiler COMMA_SOURCE_FILE ("lexical-routine.galgas4", 49)) ;
+  result.setter_incIndentation (GGS_U_33__32_ (uint32_t (4U)), inCompiler COMMA_SOURCE_FILE ("lexical-routine.galgas4", 49)) ;
   }
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
@@ -1108,7 +1108,7 @@ GGS_String extensionGetter_generateSwiftCocoaCode (const GGS_lexicalRoutineAST &
     enumerator_2382.gotoNextObject () ;
   }
   {
-  result.setter_decIndentation (GGS_u_33__32_ (uint32_t (4U)), inCompiler COMMA_SOURCE_FILE ("lexical-routine.galgas4", 56)) ;
+  result.setter_decIndentation (GGS_U_33__32_ (uint32_t (4U)), inCompiler COMMA_SOURCE_FILE ("lexical-routine.galgas4", 56)) ;
   }
 //---
   return result ;
@@ -1128,7 +1128,7 @@ GGS_String extensionGetter_generateLexicalRuleCode (const GGS_lexicalRoutineAST 
   GGS_String result ; // Returned variable
   result = GGS_String::makeEmptyString () ;
   {
-  result.setter_incIndentation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("lexical-routine.galgas4", 64)) ;
+  result.setter_incIndentation (GGS_U_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("lexical-routine.galgas4", 64)) ;
   }
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
@@ -1145,7 +1145,7 @@ GGS_String extensionGetter_generateLexicalRuleCode (const GGS_lexicalRoutineAST 
     enumerator_2980.gotoNextObject () ;
   }
   {
-  result.setter_decIndentation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("lexical-routine.galgas4", 71)) ;
+  result.setter_decIndentation (GGS_U_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("lexical-routine.galgas4", 71)) ;
   }
 //---
   return result ;
@@ -1661,7 +1661,7 @@ void extensionMethod_checkSelfObjectIsFullyInitialized (const GGS_currentVarMana
       GGS__5B_String_5D_ var_keyComponents_18971 = enumerator_18924.current (HERE).readProperty_lkey ().readProperty_string ().getter_componentsSeparatedByString (GGS_String (".") COMMA_SOURCE_FILE ("variable-manager.galgas4", 434)) ;
       GalgasBool test_2 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_2) {
-        GGS_Bool test_3 = GGS_Bool (ComparisonKind::equal, var_keyComponents_18971.getter_count (SOURCE_FILE ("variable-manager.galgas4", 435)).objectCompare (GGS_u_33__32_ (uint32_t (2U)))) ;
+        GGS_Bool test_3 = GGS_Bool (ComparisonKind::equal, var_keyComponents_18971.getter_count (SOURCE_FILE ("variable-manager.galgas4", 435)).objectCompare (GGS_U_33__32_ (uint32_t (2U)))) ;
         if (GalgasBool::boolTrue == test_3.boolEnum ()) {
           test_3 = GGS_Bool (ComparisonKind::equal, var_keyComponents_18971.getter_first (inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 435)).objectCompare (GGS_String ("self"))) ;
         }
@@ -1716,7 +1716,7 @@ void extensionSetter_neutralAccess (GGS_currentVarManager & ioObject,
   }
   if (GalgasBool::boolFalse == test_0) {
     {
-    extensionSetter_neutralAccess (ioObject.mProperty_mSubMaps, constinArgument_inVarName, GGS_u_33__32_ (uint32_t (0U)), outArgument_outType, outArgument_outCppName, outArgument_outNameForCheckingFormalParameterUsing, inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 471)) ;
+    extensionSetter_neutralAccess (ioObject.mProperty_mSubMaps, constinArgument_inVarName, GGS_U_33__32_ (uint32_t (0U)), outArgument_outType, outArgument_outCppName, outArgument_outNameForCheckingFormalParameterUsing, inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 471)) ;
     }
   }
 }
@@ -1821,7 +1821,7 @@ void extensionSetter_searchForWriteAccess (GGS_currentVarManager & ioObject,
   }
   if (GalgasBool::boolFalse == test_0) {
     {
-    extensionSetter_writeAccessInSubMap (ioObject.mProperty_mSubMaps, constinArgument_inVarName, GGS_u_33__32_ (uint32_t (0U)), outArgument_outType, outArgument_outCppName, outArgument_outNameForCheckingFormalParameterUsing, inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 562)) ;
+    extensionSetter_writeAccessInSubMap (ioObject.mProperty_mSubMaps, constinArgument_inVarName, GGS_U_33__32_ (uint32_t (0U)), outArgument_outType, outArgument_outCppName, outArgument_outNameForCheckingFormalParameterUsing, inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 562)) ;
     }
   }
 }
@@ -1869,7 +1869,7 @@ void extensionSetter_searchForReadAccess (GGS_currentVarManager & ioObject,
   }
   if (GalgasBool::boolFalse == test_0) {
     {
-    extensionSetter_readAccess (ioObject.mProperty_mSubMaps, constinArgument_inVarName, GGS_u_33__32_ (uint32_t (0U)), outArgument_outType, outArgument_outCppName, outArgument_outNameForCheckingFormalParameterUsing, inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 654)) ;
+    extensionSetter_readAccess (ioObject.mProperty_mSubMaps, constinArgument_inVarName, GGS_U_33__32_ (uint32_t (0U)), outArgument_outType, outArgument_outCppName, outArgument_outNameForCheckingFormalParameterUsing, inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 654)) ;
     }
   }
 }
@@ -1917,7 +1917,7 @@ void extensionSetter_searchForReadWriteAccess (GGS_currentVarManager & ioObject,
   }
   if (GalgasBool::boolFalse == test_0) {
     {
-    extensionSetter_readWriteAccess (ioObject.mProperty_mSubMaps, constinArgument_inVarName, GGS_u_33__32_ (uint32_t (0U)), outArgument_outType, outArgument_outCppName, outArgument_outNameForCheckingFormalParameterUsing, inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 745)) ;
+    extensionSetter_readWriteAccess (ioObject.mProperty_mSubMaps, constinArgument_inVarName, GGS_U_33__32_ (uint32_t (0U)), outArgument_outType, outArgument_outCppName, outArgument_outNameForCheckingFormalParameterUsing, inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 745)) ;
     }
   }
 }
@@ -1932,7 +1932,7 @@ void extensionSetter_openScope (GGS_currentVarManager & ioObject,
                                 COMMA_UNUSED_LOCATION_ARGS) {
   {
   const GGS_currentVarManager temp_0 = ioObject ;
-  ioObject.mProperty_mSubMaps.setter_insert (temp_0.readProperty_mLocalVarMap (), GGS_u_33__32_ (uint32_t (0U)), inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 791)) ;
+  ioObject.mProperty_mSubMaps.setter_insert (temp_0.readProperty_mLocalVarMap (), GGS_U_33__32_ (uint32_t (0U)), inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 791)) ;
   }
   ioObject.mProperty_mLocalVarMap = GGS_scopeLocalVarMap::init (HERE) ;
 }
@@ -1951,7 +1951,7 @@ void extensionSetter_closeScope (GGS_currentVarManager & ioObject,
   GalgasBool test_1 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_1) {
     const GGS_currentVarManager temp_2 = ioObject ;
-    test_1 = GGS_Bool (ComparisonKind::equal, temp_2.readProperty_mSubMaps ().getter_count (SOURCE_FILE ("variable-manager.galgas4", 799)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+    test_1 = GGS_Bool (ComparisonKind::equal, temp_2.readProperty_mSubMaps ().getter_count (SOURCE_FILE ("variable-manager.galgas4", 799)).objectCompare (GGS_U_33__32_ (uint32_t (0U)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_1) {
       GenericArray <FixItDescription> fixItArray3 ;
       inCompiler->emitSemanticError (constinArgument_inErrorLocation, GGS_String ("EMPTY SUBMAPS"), fixItArray3  COMMA_SOURCE_FILE ("variable-manager.galgas4", 800)) ;
@@ -1960,7 +1960,7 @@ void extensionSetter_closeScope (GGS_currentVarManager & ioObject,
   GalgasBool test_4 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_4) {
     const GGS_currentVarManager temp_5 = ioObject ;
-    test_4 = GGS_Bool (ComparisonKind::greaterThan, temp_5.readProperty_mSubMaps ().getter_count (SOURCE_FILE ("variable-manager.galgas4", 802)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+    test_4 = GGS_Bool (ComparisonKind::greaterThan, temp_5.readProperty_mSubMaps ().getter_count (SOURCE_FILE ("variable-manager.galgas4", 802)).objectCompare (GGS_U_33__32_ (uint32_t (0U)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_4) {
       {
       ioObject.mProperty_mSubMaps.setter_removeFirst (ioObject.mProperty_mLocalVarMap, inCompiler COMMA_SOURCE_FILE ("variable-manager.galgas4", 803)) ;
@@ -2656,7 +2656,7 @@ void extensionMethod_searchKey (const GGS_routineMap inObject,
       }
       GalgasBool test_4 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_4) {
-        test_4 = GGS_Bool (ComparisonKind::equal, var_acceptableParameterList_4447.getter_count (SOURCE_FILE ("routineMap.galgas4", 117)).objectCompare (GGS_u_33__32_ (uint32_t (1U)))).boolEnum () ;
+        test_4 = GGS_Bool (ComparisonKind::equal, var_acceptableParameterList_4447.getter_count (SOURCE_FILE ("routineMap.galgas4", 117)).objectCompare (GGS_U_33__32_ (uint32_t (1U)))).boolEnum () ;
         if (GalgasBool::boolTrue == test_4) {
           GGS_acceptableParameter var_r_5086 = var_acceptableParameterList_4447.getter_first (inCompiler COMMA_SOURCE_FILE ("routineMap.galgas4", 118)) ;
           outArgument_outRoutineSignature = var_r_5086.readProperty_mRoutineSignature () ;
@@ -2667,7 +2667,7 @@ void extensionMethod_searchKey (const GGS_routineMap inObject,
       if (GalgasBool::boolFalse == test_4) {
         GalgasBool test_5 = GalgasBool::boolTrue ;
         if (GalgasBool::boolTrue == test_5) {
-          test_5 = GGS_Bool (ComparisonKind::equal, var_acceptableParameterList_4447.getter_count (SOURCE_FILE ("routineMap.galgas4", 122)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+          test_5 = GGS_Bool (ComparisonKind::equal, var_acceptableParameterList_4447.getter_count (SOURCE_FILE ("routineMap.galgas4", 122)).objectCompare (GGS_U_33__32_ (uint32_t (0U)))).boolEnum () ;
           if (GalgasBool::boolTrue == test_5) {
             GenericArray <FixItDescription> fixItArray6 ;
             inCompiler->emitSemanticError (constinArgument_inRoutineName.readProperty_location (), GGS_String ("cannot find any procedure with compatible formal argument list"), fixItArray6  COMMA_SOURCE_FILE ("routineMap.galgas4", 123)) ;
@@ -2769,7 +2769,7 @@ void extensionMethod_searchForFormalParameters (const GGS_routineMap inObject,
       }
       GalgasBool test_6 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_6) {
-        test_6 = GGS_Bool (ComparisonKind::equal, var_acceptableParameterList_6936.getter_count (SOURCE_FILE ("routineMap.galgas4", 168)).objectCompare (GGS_u_33__32_ (uint32_t (1U)))).boolEnum () ;
+        test_6 = GGS_Bool (ComparisonKind::equal, var_acceptableParameterList_6936.getter_count (SOURCE_FILE ("routineMap.galgas4", 168)).objectCompare (GGS_U_33__32_ (uint32_t (1U)))).boolEnum () ;
         if (GalgasBool::boolTrue == test_6) {
           GGS_acceptableParameter var_r_7721 = var_acceptableParameterList_6936.getter_first (inCompiler COMMA_SOURCE_FILE ("routineMap.galgas4", 169)) ;
           outArgument_outRoutineSignature = var_r_7721.readProperty_mRoutineSignature () ;
@@ -2780,7 +2780,7 @@ void extensionMethod_searchForFormalParameters (const GGS_routineMap inObject,
       if (GalgasBool::boolFalse == test_6) {
         GalgasBool test_7 = GalgasBool::boolTrue ;
         if (GalgasBool::boolTrue == test_7) {
-          test_7 = GGS_Bool (ComparisonKind::equal, var_acceptableParameterList_6936.getter_count (SOURCE_FILE ("routineMap.galgas4", 173)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+          test_7 = GGS_Bool (ComparisonKind::equal, var_acceptableParameterList_6936.getter_count (SOURCE_FILE ("routineMap.galgas4", 173)).objectCompare (GGS_U_33__32_ (uint32_t (0U)))).boolEnum () ;
           if (GalgasBool::boolTrue == test_7) {
             GenericArray <FixItDescription> fixItArray8 ;
             inCompiler->emitSemanticError (constinArgument_inRoutineName.readProperty_location (), GGS_String ("cannot find any procedure with compatible formal argument list"), fixItArray8  COMMA_SOURCE_FILE ("routineMap.galgas4", 174)) ;
@@ -3202,7 +3202,7 @@ GGS_sortedNonTerminalSymbolForGrammarAnalysis & GGS_sortedNonTerminalSymbolForGr
 //---Synthetized initializer -----------------------------------------------------------------------
 
 GGS_sortedNonTerminalSymbolForGrammarAnalysis GGS_sortedNonTerminalSymbolForGrammarAnalysis::init_21__21__21_ (const GGS_lString & in_mNonTerminalSymbol,
-                                                                                                               const GGS_u_33__32_ & in_mNonTerminalIndex,
+                                                                                                               const GGS_U_33__32_ & in_mNonTerminalIndex,
                                                                                                                const GGS_nonterminalSymbolLabelMapForGrammarAnalysis & in_mNonterminalSymbolParametersMap,
                                                                                                                Compiler * inCompiler
                                                                                                                COMMA_UNUSED_LOCATION_ARGS) {
@@ -3222,7 +3222,7 @@ void GGS_sortedNonTerminalSymbolForGrammarAnalysis::setInitializedProperties (Co
 //--------------------------------------------------------------------------------------------------
 
 GGS_sortedNonTerminalSymbolForGrammarAnalysis::GGS_sortedNonTerminalSymbolForGrammarAnalysis (const GGS_lString & inOperand0,
-                                                                                              const GGS_u_33__32_ & inOperand1,
+                                                                                              const GGS_U_33__32_ & inOperand1,
                                                                                               const GGS_nonterminalSymbolLabelMapForGrammarAnalysis & inOperand2) :
 mProperty_mNonTerminalSymbol (inOperand0),
 mProperty_mNonTerminalIndex (inOperand1),
@@ -3341,10 +3341,10 @@ void GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis::plusPlusAssignOperation
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -3401,7 +3401,7 @@ void GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis::setter_removeAll (Compi
 //--------------------------------------------------------------------------------------------------
 
 void GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis::setter_remove (GGS_sortedNonTerminalSymbolForGrammarAnalysis & outValue,
-                                                                        const GGS_u_33__32_ inRemoveIndex,
+                                                                        const GGS_U_33__32_ inRemoveIndex,
                                                                         Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) {
   outValue.drop () ;
@@ -3457,7 +3457,7 @@ void GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis::setter_removeLast (GGS_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis::getter_removingFirst (const GGS_u_33__32_ & inIndex,
+GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis::getter_removingFirst (const GGS_U_33__32_ & inIndex,
                                                                                                                              Compiler * inCompiler
                                                                                                                              COMMA_LOCATION_ARGS) const {
   GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis result ;
@@ -3482,8 +3482,8 @@ GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis GGS_nonTerminalSymbolSortedAr
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis::getter_sublist (const GGS_u_33__32_ & inStartIndex,
-                                                                                                                       const GGS_u_33__32_ & inLength,
+GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis::getter_sublist (const GGS_U_33__32_ & inStartIndex,
+                                                                                                                       const GGS_U_33__32_ & inLength,
                                                                                                                        Compiler * inCompiler
                                                                                                                        COMMA_LOCATION_ARGS) const {
   GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis result ;
@@ -3551,7 +3551,7 @@ GGS_sortedNonTerminalSymbolForGrammarAnalysis GGS_nonTerminalSymbolSortedArrayFo
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_sortedNonTerminalSymbolForGrammarAnalysis GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_sortedNonTerminalSymbolForGrammarAnalysis GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis::readSubscript__3F_ (const GGS_U_33__32_ & inIndex,
                                                                                                                       Compiler * inCompiler
                                                                                                                       COMMA_LOCATION_ARGS) const {
   GGS_sortedNonTerminalSymbolForGrammarAnalysis result ;
@@ -3759,7 +3759,7 @@ void extensionSetter_insertKey (GGS_descendantClassListMap & ioObject,
 
 void callExtensionMethod_generateActualParameter (cPtr_actualParameterForGeneration * inObject,
                                                   GGS_StringSet & io_ioInclusionSet,
-                                                  GGS_u_33__32_ & io_ioTemporaryVariableIndex,
+                                                  GGS_U_33__32_ & io_ioTemporaryVariableIndex,
                                                   GGS_String & io_ioImplementation,
                                                   GGS__5B_String_5D_ & io_ioJokerParametersToReleaseList,
                                                   GGS__5B_String_5D_ & io_ioOutputVariableList,

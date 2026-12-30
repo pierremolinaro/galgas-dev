@@ -27,7 +27,7 @@ final class @syntaxDeclarationForGeneration : @semanticDeclarationForGeneration 
   public let @String mLexiqueName
   public let @nonterminalMap mNonterminalDeclarationMap
   public let [@ruleDeclarationAST] mRuleDeclarationList
-  public let @u32 mSelectMethodCount
+  public let @U32 mSelectMethodCount
   public let @Bool mHasIndexing
   public let @Bool mHasTranslateFeature
 
@@ -60,8 +60,8 @@ final class @syntaxDeclarationForGeneration : @semanticDeclarationForGeneration 
   override proc appendDeclaration1 (?!@StringSet ioInclusionSet,
                                      !@String outHeader ) {
     ioInclusionSet ++= "lexique-" + self.mLexiqueName.fileNameRepresentation
-    var selectMethodList = [@u32] ()
-    var @u32 idx = 0
+    var selectMethodList = [@U32] ()
+    var @U32 idx = 0
     loop 
     while idx < self.mSelectMethodCount do
       selectMethodList ++= idx
@@ -174,7 +174,7 @@ proc generateProcedure
     end
   end
 //--- Generate body
-  var @u32 temporaryVariableIndex = 0
+  var @U32 temporaryVariableIndex = 0
   var routineBody = ""
   !?routineBody.incIndentation (2)
   for entry in inInstructionList do
@@ -197,7 +197,7 @@ proc generateProcedure
     outGeneratedCode += "static "
   end
   outGeneratedCode += "void " + inProcedureMangledName + " ("
-  let @u32 colRef = outGeneratedCode.currentColumn
+  let @U32 colRef = outGeneratedCode.currentColumn
 //---
   for formal in inFormalArgumentList do
     switch formal.mFormalArgumentPassingMode
@@ -289,7 +289,7 @@ proc generateFunction (let @String inFunctionCppRepresentationName,
     unusedVariableCppNameSet ++= formal.mFormalArgumentCppName
   end
 //--- Generate body
-  var @u32 temporaryVariableIndex = 0
+  var @U32 temporaryVariableIndex = 0
   var @String routineBody = ""
   !?routineBody.incIndentation (2)
   for entry in inInstructionList do
@@ -308,7 +308,7 @@ proc generateFunction (let @String inFunctionCppRepresentationName,
   end
   outGeneratedCode += "GGS_" + inResultType.identifierRepresentation + " "
   outGeneratedCode += inFunctionCppRepresentationName + " ("
-  let @u32 colRef = outGeneratedCode.currentColumn
+  let @U32 colRef = outGeneratedCode.currentColumn
 //---
   for formal in inFormalArgumentList do
     if formal.mIsConstant then
@@ -371,7 +371,7 @@ proc generateExtensionGetter (let @String inFunctionCppRepresentationName,
     unusedVariableCppNameSet ++= formal.mFormalArgumentCppName
   end
 //--- Generate body
-  var @u32 temporaryVariableIndex = 0
+  var @U32 temporaryVariableIndex = 0
   var @String routineBody = ""
   !?routineBody.incIndentation (2)
   for entry in inInstructionList do
@@ -387,7 +387,7 @@ proc generateExtensionGetter (let @String inFunctionCppRepresentationName,
 //--- Generate header
   outGeneratedCode += "GGS_" + inResultType.identifierRepresentation + " "
   outGeneratedCode += inFunctionCppRepresentationName + " ("
-  let @u32 colRef = outGeneratedCode.currentColumn
+  let @U32 colRef = outGeneratedCode.currentColumn
 //---
   for formal in inFormalArgumentList do
     if formal.mIsConstant then
@@ -444,7 +444,7 @@ proc generateExtensionMethodNew (let @unifiedTypeMapEntry inReceiverType,
     unusedVariableCppNameSet ++= entry.mFormalArgumentCppName
   end
 //--- Generate body
-  var @u32 temporaryVariableIndex = 0
+  var @U32 temporaryVariableIndex = 0
   var @String routineBody = ""
   !?routineBody.incIndentation (2)
   for entry in inInstructionList do
@@ -478,7 +478,7 @@ proc generateExtensionMethodNew (let @unifiedTypeMapEntry inReceiverType,
   end
 //--- Generate header
   outGeneratedCode = "void cPtr_" + className.identifierRepresentation + "::method_" + inMethodName.identifierRepresentation + " ("
-  let @u32 colRef = outGeneratedCode.currentColumn
+  let @U32 colRef = outGeneratedCode.currentColumn
 //---
   for formal in inFormalArgumentList do
     switch formal.mFormalArgumentPassingMode
@@ -594,13 +594,13 @@ end
 
 if supported_operators.contains (.infixShiftOperator) then
   )#//--------------------------------- << and >> shift operators\n#(
-  )#  public: GGS_#(!type_identifier)# left_shift_operation (#(?^)#const class GGS_u_33__32_ inShiftOperand,\n#(
+  )#  public: GGS_#(!type_identifier)# left_shift_operation (#(?^)#const class GGS_U_33__32_ inShiftOperand,\n#(
   !^)#Compiler * inCompiler\n#(
   !^)#COMMA_LOCATION_ARGS) const ;\n\n#(
   )#  public: GGS_#(!type_identifier)# left_shift_operation (#(?^)#const class GGS_BigInt inShiftOperand,\n#(
   !^)#Compiler * inCompiler\n#(
   !^)#COMMA_LOCATION_ARGS) const ;\n\n#(
-  )#  public: GGS_#(!type_identifier)# right_shift_operation (#(?^)#const class GGS_u_33__32_ inShiftOperand,\n#(
+  )#  public: GGS_#(!type_identifier)# right_shift_operation (#(?^)#const class GGS_U_33__32_ inShiftOperand,\n#(
   !^)#Compiler * inCompiler\n#(
   !^)#COMMA_LOCATION_ARGS) const ;\n\n#(
   )#  public: GGS_#(!type_identifier)# right_shift_operation (#(?^)#const class GGS_BigInt inShiftOperand,\n#(
@@ -1199,7 +1199,7 @@ private func syntaxAnalyserClassDeclaration (@String component_name,
                                              ?@String lexique_name,
                                              ?@nonterminalMap nonterminal_map,
                                              ?[@ruleDeclarationAST] rule_declaration_list,
-                                             ?[@u32] select_method_list,
+                                             ?[@U32] select_method_list,
                                              ?@Bool has_indexing,
                                              ?@Bool has_translate_feature) -> @String {
   result = """

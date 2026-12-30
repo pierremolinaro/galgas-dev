@@ -1,58 +1,58 @@
 //-----------------------------------------------------------------------------------------------
 
 class @classeA {
-  public let @u32 x
+  public let @U32 x
 }
 
 //-----------------------------------------------------------------------------------------------
 
 final class @classeB {
-  private let @u32 x
+  private let @U32 x
 
-  init (?@u32 inX) { self.x = inX }
-  init (?x: let @u32 inX) { self.x = inX }
+  init (?@U32 inX) { self.x = inX }
+  init (?x: let @U32 inX) { self.x = inX }
 }
 
 //-----------------------------------------------------------------------------------------------
 
 class @classeC {
-  public var @u32 x = 7
+  public var @U32 x = 7
 }
 
 //-----------------------------------------------------------------------------------------------
 
 final class @classeD {
-  public let @u32 x = 9
+  public let @U32 x = 9
 
-  init (?let @u32 inX) { self.x = inX }
-  init (?x: let @u32 inX) { self.x = inX }
+  init (?let @U32 inX) { self.x = inX }
+  init (?x: let @U32 inX) { self.x = inX }
 }
 
 //-----------------------------------------------------------------------------------------------
 
 class @classeE : @classeA {
-  private let @u32 y
+  private let @U32 y
 
 }
 
 //-----------------------------------------------------------------------------------------------
 
 final class @classeF : @classeC {
-  private let @u32 y
+  private let @U32 y
 }
 
 //-----------------------------------------------------------------------------------------------
 
 final class @classeG : @classeC {
-  private let @u32 y = 67
+  private let @U32 y = 67
 }
 
 //-----------------------------------------------------------------------------------------------
 
 final class @classeH : @classeA {
-  public let @u32 y
+  public let @U32 y
 
-  init (?let @u32 inX, ?let @u32 inY) {
+  init (?let @U32 inX, ?let @U32 inY) {
     self.y = inY
     super.init (inX)
   }
@@ -61,10 +61,10 @@ final class @classeH : @classeA {
 //-----------------------------------------------------------------------------------------------
 
 final class @classeI : @classeC {
-  public let @u32 y
+  public let @U32 y
   public var @classeH? z = nil
 
-  init (let @u32 inY) {
+  init (let @U32 inY) {
     self.y = inY
     super.init ()
   }

@@ -91,7 +91,7 @@ final class @templateEmitExpressionForGeneration : @templateStringInstructionFor
                                         @String _inColumnVarCppName,
                                         ?!@String ioGeneratedCode,
                                         ?!@StringSet ioInclusionSet,
-                                        ?!@u32 ioTemporaryVariableIndex,
+                                        ?!@U32 ioTemporaryVariableIndex,
                                         ?!@StringSet ioUnusedVariableCppNameSet,
                                         ?!@Bool _ioUseColumnMarker) {
     self.mExpression.generateExpression (

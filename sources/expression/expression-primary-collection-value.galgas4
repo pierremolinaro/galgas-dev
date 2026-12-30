@@ -181,7 +181,7 @@ final class @expressionCollectionForGeneration : @semanticExpressionForGeneratio
 
   override proc generateExpression (?!@String ioGeneratedCode,
                                       ?!@StringSet ioInclusionSet,
-                                      ?!@u32 ioTemporaryVariableIndex,
+                                      ?!@U32 ioTemporaryVariableIndex,
                                       ?!@StringSet ioUnusedVariableCppNameSet,
                                       !@String outCppExpression ) {
   //---

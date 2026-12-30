@@ -36,13 +36,13 @@ struct @guiCompoundAttributeAST {
 
 struct @terminalLabelAST {
   public let @lString mTerminal
-  public let @u32 mDisplayFlags
+  public let @U32 mDisplayFlags
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct @guiLabelAST {
-  public let @u32 mLeadingCharacterStrippedCount
+  public let @U32 mLeadingCharacterStrippedCount
   public let [@terminalLabelAST] mTerminalList
   public let @Location mLocation
 }
@@ -60,7 +60,7 @@ struct @withLexiqueAST {
 
 map @extensionMap {
   public let @String mLexiqueName
-  public let @u32 mIndex
+  public let @U32 mIndex
   #insertSetter insertKey #errorMessage "the '%K' extension is already declared in %L"
 }
 
@@ -75,7 +75,7 @@ struct @textMacroAST {
 
 struct @importedLexiqueAST {
   public let @String mLexiqueClassName
-  public let @u32 mIndex
+  public let @U32 mIndex
   public let @String mBlockComment
   public let @String mTitle
   public let [@textMacroAST] mTextMacroList
@@ -147,7 +147,7 @@ syntax extension galgas4Syntax {
     repeat
     while
       $label$
-      let @u32 displayStyle
+      let @U32 displayStyle
       select
         displayStyle = 0
       or
@@ -157,7 +157,7 @@ syntax extension galgas4Syntax {
       var [@terminalLabelAST] terminalList = @()
       repeat
         $\$terminal\$$ (?let  @lString terminal)
-        let @u32 displayFlags
+        let @U32 displayFlags
         select
           displayFlags = 0 // Default
         or

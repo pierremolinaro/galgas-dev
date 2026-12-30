@@ -384,7 +384,7 @@ func buildPredefinedTypes (?let @unifiedTypeMap inTypeMap) -> @predefinedTypes {
     inTypeMap.typeMapEntryForLKey ("Bool".here),
     inTypeMap.typeMapEntryForLKey ("Char".here),
     inTypeMap.typeMapEntryForLKey ("String".here),
-    inTypeMap.typeMapEntryForLKey ("u32".here),
+    inTypeMap.typeMapEntryForLKey ("U32".here),
     inTypeMap.typeMapEntryForLKey ("S32".here),
     inTypeMap.typeMapEntryForLKey ("U64".here),
     inTypeMap.typeMapEntryForLKey ("S64".here),
@@ -392,7 +392,7 @@ func buildPredefinedTypes (?let @unifiedTypeMap inTypeMap) -> @predefinedTypes {
     inTypeMap.typeMapEntryForLKey ("lBool".here),
     inTypeMap.typeMapEntryForLKey ("lChar".here),
     inTypeMap.typeMapEntryForLKey ("lString".here),
-    inTypeMap.typeMapEntryForLKey ("lu32".here),
+    inTypeMap.typeMapEntryForLKey ("lU32".here),
     inTypeMap.typeMapEntryForLKey ("lS32".here),
     inTypeMap.typeMapEntryForLKey ("lU64".here),
     inTypeMap.typeMapEntryForLKey ("lS64".here),
@@ -441,7 +441,7 @@ struct @ruleLabelImplementationAST {
 
 struct @ruleDeclarationAST {
   public let @String mNonterminalName
-  public let @u32 mRuleIndex
+  public let @U32 mRuleIndex
   public let [@ruleLabelImplementationAST] mLabelImplementationList
 }
 
@@ -539,7 +539,7 @@ override proc @semanticInstructionAST.analyzeSyntaxInstruction
   let @StringSet _inIndexNameSet,
   ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
   ?!@localVarManager ioVariableMap,
-  ?!@u32 _ioSelectMethodCount
+  ?!@U32 _ioSelectMethodCount
 ) {
   self.analyzeSemanticInstruction
     (inUsefulnessCallerEntityName,
@@ -837,7 +837,7 @@ proc analyzeSyntaxInstructionList
   let @Location inEndOfBranchLocation,
   let @StringSet inIndexNameSet,
   ?!@localVarManager ioVariableMap,
-  ?!@u32 ioSelectMethodCount,
+  ?!@U32 ioSelectMethodCount,
   ![@semanticInstructionForGeneration] outInstructionListForGeneration ) {
   outInstructionListForGeneration = [@semanticInstructionForGeneration] ()
 //--- Begin branch
@@ -884,7 +884,7 @@ proc semanticAnalysisOfRuleLabel
   let @String inComponentName,
   let @Location inEndOfInstructionList,
   let @StringSet inIndexNameSet,
-  ?!@u32 ioSelectMethodCount,
+  ?!@U32 ioSelectMethodCount,
   ![@formalParameterForGeneration] outSignatureForGeneration,
   ![@formalParameterSignatureElement] outSignature,
   ![@semanticInstructionForGeneration] outInstructionListForGeneration
@@ -983,13 +983,13 @@ private proc semanticAnalysisOfSyntaxComponent
     !selfObjectCppPrefixForAccessingProperty: ""
   )
 //--- Rule list
-  var @u32 selectMethodCount = 0
+  var @U32 selectMethodCount = 0
   var [@ruleDeclarationAST] ruleDeclarationList = @()
-  var @u32 newRuleIndex = 0
+  var @U32 newRuleIndex = 0
   for aRule in inRuleList do
   //---
     var [@ruleLabelImplementationAST] ruleLabelImplementationList = @()
-    var @u32 localSelectMethodCount = selectMethodCount
+    var @U32 localSelectMethodCount = selectMethodCount
     nonterminalMap.searchKey (aRule.mNonterminalName, ?*)
     for aLabel in aRule.mLabelList do
       localSelectMethodCount = selectMethodCount

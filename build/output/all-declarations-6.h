@@ -477,7 +477,7 @@ class cPtr_isInstanceOfClassInExpressionForGeneration : public cPtr_semanticExpr
 //--- Extension proc generateExpression
   public: virtual void method_generateExpression (class GGS_String & arg_ioGeneratedCode,
            class GGS_StringSet & arg_ioInclusionSet,
-           class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
+           class GGS_U_33__32_ & arg_ioTemporaryVariableIndex,
            class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            class GGS_String & arg_outCppExpression,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -576,7 +576,7 @@ class cPtr_isInstanceOfEnumInExpressionForGeneration : public cPtr_semanticExpre
 //--- Extension proc generateExpression
   public: virtual void method_generateExpression (class GGS_String & arg_ioGeneratedCode,
            class GGS_StringSet & arg_ioInclusionSet,
-           class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
+           class GGS_U_33__32_ & arg_ioTemporaryVariableIndex,
            class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            class GGS_String & arg_outCppExpression,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -677,7 +677,7 @@ class cPtr_asClassCastingInExpressionForGeneration : public cPtr_semanticExpress
 //--- Extension proc generateExpression
   public: virtual void method_generateExpression (class GGS_String & arg_ioGeneratedCode,
            class GGS_StringSet & arg_ioInclusionSet,
-           class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
+           class GGS_U_33__32_ & arg_ioTemporaryVariableIndex,
            class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            class GGS_String & arg_outCppExpression,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -1480,7 +1480,7 @@ class cPtr_binaryOperatorExpressionForGeneration : public cPtr_semanticExpressio
 //--- Extension proc generateExpression
   public: virtual void method_generateExpression (class GGS_String & arg_ioGeneratedCode,
            class GGS_StringSet & arg_ioInclusionSet,
-           class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
+           class GGS_U_33__32_ & arg_ioTemporaryVariableIndex,
            class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            class GGS_String & arg_outCppExpression,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -2082,7 +2082,7 @@ class cPtr_orShortExpressionForGeneration : public cPtr_semanticExpressionForGen
 //--- Extension proc generateExpression
   public: virtual void method_generateExpression (class GGS_String & arg_ioGeneratedCode,
            class GGS_StringSet & arg_ioInclusionSet,
-           class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
+           class GGS_U_33__32_ & arg_ioTemporaryVariableIndex,
            class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            class GGS_String & arg_outCppExpression,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -2177,7 +2177,7 @@ class cPtr_openedSliceExpressionForGeneration : public cPtr_semanticExpressionFo
 //--- Extension proc generateExpression
   public: virtual void method_generateExpression (class GGS_String & arg_ioGeneratedCode,
            class GGS_StringSet & arg_ioInclusionSet,
-           class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
+           class GGS_U_33__32_ & arg_ioTemporaryVariableIndex,
            class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            class GGS_String & arg_outCppExpression,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -2272,7 +2272,7 @@ class cPtr_closedSliceExpressionForGeneration : public cPtr_semanticExpressionFo
 //--- Extension proc generateExpression
   public: virtual void method_generateExpression (class GGS_String & arg_ioGeneratedCode,
            class GGS_StringSet & arg_ioInclusionSet,
-           class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
+           class GGS_U_33__32_ & arg_ioTemporaryVariableIndex,
            class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            class GGS_String & arg_outCppExpression,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -2468,7 +2468,7 @@ class cPtr_propertyAccessExpressionForGeneration : public cPtr_semanticExpressio
 //--- Extension proc generateExpression
   public: virtual void method_generateExpression (class GGS_String & arg_ioGeneratedCode,
            class GGS_StringSet & arg_ioInclusionSet,
-           class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
+           class GGS_U_33__32_ & arg_ioTemporaryVariableIndex,
            class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            class GGS_String & arg_outCppExpression,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -2668,7 +2668,7 @@ class cPtr_subcriptReadAccessExpressionForGeneration : public cPtr_semanticExpre
 //--- Extension proc generateExpression
   public: virtual void method_generateExpression (class GGS_String & arg_ioGeneratedCode,
            class GGS_StringSet & arg_ioInclusionSet,
-           class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
+           class GGS_U_33__32_ & arg_ioTemporaryVariableIndex,
            class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            class GGS_String & arg_outCppExpression,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -2856,7 +2856,7 @@ class cPtr_tildeExpressionForGeneration : public cPtr_semanticExpressionForGener
 //--- Extension proc generateExpression
   public: virtual void method_generateExpression (class GGS_String & arg_ioGeneratedCode,
            class GGS_StringSet & arg_ioInclusionSet,
-           class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
+           class GGS_U_33__32_ & arg_ioTemporaryVariableIndex,
            class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            class GGS_String & arg_outCppExpression,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -3138,7 +3138,7 @@ class cPtr_comparisonExpressionForGeneration : public cPtr_semanticExpressionFor
 //--- Extension proc generateExpression
   public: virtual void method_generateExpression (class GGS_String & arg_ioGeneratedCode,
            class GGS_StringSet & arg_ioInclusionSet,
-           class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
+           class GGS_U_33__32_ & arg_ioTemporaryVariableIndex,
            class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            class GGS_String & arg_outCppExpression,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -3320,7 +3320,7 @@ class cPtr_literalDoubleExpressionForGeneration : public cPtr_semanticExpression
 //--- Extension proc generateExpression
   public: virtual void method_generateExpression (class GGS_String & arg_ioGeneratedCode,
            class GGS_StringSet & arg_ioInclusionSet,
-           class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
+           class GGS_U_33__32_ & arg_ioTemporaryVariableIndex,
            class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            class GGS_String & arg_outCppExpression,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -3508,7 +3508,7 @@ class cPtr_functionCallExpressionForGeneration : public cPtr_semanticExpressionF
 //--- Extension proc generateExpression
   public: virtual void method_generateExpression (class GGS_String & arg_ioGeneratedCode,
            class GGS_StringSet & arg_ioInclusionSet,
-           class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
+           class GGS_U_33__32_ & arg_ioTemporaryVariableIndex,
            class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            class GGS_String & arg_outCppExpression,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -3805,7 +3805,7 @@ class cPtr_andShortExpressionForGeneration : public cPtr_semanticExpressionForGe
 //--- Extension proc generateExpression
   public: virtual void method_generateExpression (class GGS_String & arg_ioGeneratedCode,
            class GGS_StringSet & arg_ioInclusionSet,
-           class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
+           class GGS_U_33__32_ & arg_ioTemporaryVariableIndex,
            class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            class GGS_String & arg_outCppExpression,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -4011,7 +4011,7 @@ class cPtr_ifExpressionForGeneration : public cPtr_semanticExpressionForGenerati
 //--- Extension proc generateExpression
   public: virtual void method_generateExpression (class GGS_String & arg_ioGeneratedCode,
            class GGS_StringSet & arg_ioInclusionSet,
-           class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
+           class GGS_U_33__32_ & arg_ioTemporaryVariableIndex,
            class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            class GGS_String & arg_outCppExpression,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -4189,7 +4189,7 @@ class cPtr_nilExpressionForGeneration : public cPtr_semanticExpressionForGenerat
 //--- Extension proc generateExpression
   public: virtual void method_generateExpression (class GGS_String & arg_ioGeneratedCode,
            class GGS_StringSet & arg_ioInclusionSet,
-           class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
+           class GGS_U_33__32_ & arg_ioTemporaryVariableIndex,
            class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            class GGS_String & arg_outCppExpression,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -4343,7 +4343,7 @@ class GGS_getterCallExpressionForGeneration : public GGS_semanticExpressionForGe
 
   public: class GGS__5B_String_5D_ readProperty_mFieldList (void) const ;
 
-  public: class GGS_String readProperty_mGetterName (void) const ;
+  public: class GGS_String readProperty_getterName (void) const ;
 
   public: class GGS__5B_semanticExpressionForGeneration_5D_ readProperty_mActualArgumentList (void) const ;
 
@@ -4354,16 +4354,16 @@ class GGS_getterCallExpressionForGeneration : public GGS_semanticExpressionForGe
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_getterCallExpressionForGeneration init_21__21__21__21__21__21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                                             const class GGS_Location & inOperand1,
-                                                                                             const class GGS_methodKind & inOperand2,
-                                                                                             const class GGS_semanticExpressionForGeneration & inOperand3,
-                                                                                             const class GGS__5B_String_5D_ & inOperand4,
-                                                                                             const class GGS_String & inOperand5,
-                                                                                             const class GGS__5B_semanticExpressionForGeneration_5D_ & inOperand6,
-                                                                                             const class GGS_Bool & inOperand7,
-                                                                                             Compiler * inCompiler
-                                                                                             COMMA_LOCATION_ARGS) ;
+  public: static GGS_getterCallExpressionForGeneration init_21__21__21__21__21__21_getterName_21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
+                                                                                                       const class GGS_Location & inOperand1,
+                                                                                                       const class GGS_methodKind & inOperand2,
+                                                                                                       const class GGS_semanticExpressionForGeneration & inOperand3,
+                                                                                                       const class GGS__5B_String_5D_ & inOperand4,
+                                                                                                       const class GGS_String & inOperand5,
+                                                                                                       const class GGS__5B_semanticExpressionForGeneration_5D_ & inOperand6,
+                                                                                                       const class GGS_Bool & inOperand7,
+                                                                                                       Compiler * inCompiler
+                                                                                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_getterCallExpressionForGeneration & inOperand) const ;
@@ -4389,21 +4389,21 @@ class GGS_getterCallExpressionForGeneration : public GGS_semanticExpressionForGe
 class cPtr_getterCallExpressionForGeneration : public cPtr_semanticExpressionForGeneration {
 
 //--------------------------------- Initializers
-  public: void getterCallExpressionForGeneration_init_21__21__21__21__21__21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                                       const class GGS_Location & inOperand1,
-                                                                                       const class GGS_methodKind & inOperand2,
-                                                                                       const class GGS_semanticExpressionForGeneration & inOperand3,
-                                                                                       const class GGS__5B_String_5D_ & inOperand4,
-                                                                                       const class GGS_String & inOperand5,
-                                                                                       const class GGS__5B_semanticExpressionForGeneration_5D_ & inOperand6,
-                                                                                       const class GGS_Bool & inOperand7,
-                                                                                       Compiler * inCompiler) ;
+  public: void getterCallExpressionForGeneration_init_21__21__21__21__21__21_getterName_21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
+                                                                                                 const class GGS_Location & inOperand1,
+                                                                                                 const class GGS_methodKind & inOperand2,
+                                                                                                 const class GGS_semanticExpressionForGeneration & inOperand3,
+                                                                                                 const class GGS__5B_String_5D_ & inOperand4,
+                                                                                                 const class GGS_String & inOperand5,
+                                                                                                 const class GGS__5B_semanticExpressionForGeneration_5D_ & inOperand6,
+                                                                                                 const class GGS_Bool & inOperand7,
+                                                                                                 Compiler * inCompiler) ;
 
 
 //--- Extension proc generateExpression
   public: virtual void method_generateExpression (class GGS_String & arg_ioGeneratedCode,
            class GGS_StringSet & arg_ioInclusionSet,
-           class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
+           class GGS_U_33__32_ & arg_ioTemporaryVariableIndex,
            class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            class GGS_String & arg_outCppExpression,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -4413,7 +4413,7 @@ class cPtr_getterCallExpressionForGeneration : public cPtr_semanticExpressionFor
   public: GGS_methodKind mProperty_mKind ;
   public: GGS_semanticExpressionForGeneration mProperty_mReceiverExpression ;
   public: GGS__5B_String_5D_ mProperty_mFieldList ;
-  public: GGS_String mProperty_mGetterName ;
+  public: GGS_String mProperty_getterName ;
   public: GGS__5B_semanticExpressionForGeneration_5D_ mProperty_mActualArgumentList ;
   public: GGS_Bool mProperty_mHasCompilerArgument ;
 
@@ -4427,7 +4427,7 @@ class cPtr_getterCallExpressionForGeneration : public cPtr_semanticExpressionFor
                                                   const GGS_methodKind & in_mKind,
                                                   const GGS_semanticExpressionForGeneration & in_mReceiverExpression,
                                                   const GGS__5B_String_5D_ & in_mFieldList,
-                                                  const GGS_String & in_mGetterName,
+                                                  const GGS_String & in_getterName,
                                                   const GGS__5B_semanticExpressionForGeneration_5D_ & in_mActualArgumentList,
                                                   const GGS_Bool & in_mHasCompilerArgument,
                                                   Compiler * inCompiler

@@ -71,7 +71,7 @@ override proc @penDown.codeDisplay
 //--------------------------------------------------------------------------------------------------
 
 final class @rotate : @instruction {
-  public let @lu32 mAngle
+  public let @lU32 mAngle
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -89,7 +89,7 @@ override proc @rotate.codeDisplay
 //--------------------------------------------------------------------------------------------------
 
 final class @forward : @instruction {
-  public let @lu32 mLength
+  public let @lU32 mLength
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -101,8 +101,8 @@ override proc @forward.codeDisplay
   ?!@F64 ioAngle,
   ?!@String svg
 ) {
-  let @F64 x = ioX + self.mLength.f64 () * ioAngle.cosDegree
-  let @F64 y = ioY + self.mLength.f64 () * ioAngle.sinDegree
+  let @F64 x = ioX + self.mLength.u32.f64 * ioAngle.cosDegree
+  let @F64 y = ioY + self.mLength.u32.f64 * ioAngle.sinDegree
   if ioPenDown then
     svg += "<line x1=\"" + ioX + "\" y1=\"" + ioY + "\" x2=\"" + x + "\" y2=\""
         + y + "\" style=\"stroke:#1F56D2\" stroke-linecap=\"round\" />\n"

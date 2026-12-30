@@ -1,7 +1,7 @@
 
 struct @structTest {
   public var @String mString
-  public let @u32 mInt = 34
+  public let @U32 mInt = 34
 
   init (?let @String inString) {
     self.mString = inString

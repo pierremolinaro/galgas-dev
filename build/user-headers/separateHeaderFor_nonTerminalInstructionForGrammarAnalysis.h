@@ -11,7 +11,7 @@ class cPtr_nonTerminalInstructionForGrammarAnalysis : public cPtr_abstractSyntax
 //--------------------------------- Initializers
   public: void nonTerminalInstructionForGrammarAnalysis_init_21__21__21_ (const class GGS_Location & inOperand0,
                                                                           const class GGS_lString & inOperand1,
-                                                                          const class GGS_u_33__32_ & inOperand2,
+                                                                          const class GGS_U_33__32_ & inOperand2,
                                                                           Compiler * inCompiler) ;
 
 
@@ -20,12 +20,12 @@ class cPtr_nonTerminalInstructionForGrammarAnalysis : public cPtr_abstractSyntax
 
 //--- Extension proc tikzNodeForSyntaxInstruction
   public: virtual void method_tikzNodeForSyntaxInstruction (class GGS__5B_row_5D_ & arg_ioRowList,
-           const class GGS_u_33__32_ arg_inRow,
-           class GGS_u_33__32_ & arg_ioColumn,
+           const class GGS_U_33__32_ arg_inRow,
+           class GGS_U_33__32_ & arg_ioColumn,
            class GGS_String & arg_ioCurrentNode,
            class GGS_String & arg_ioArrowShape,
            class GGS_String & arg_ioArrows,
-           class GGS_u_33__32_ & arg_ioMaxUsedRowIndex,
+           class GGS_U_33__32_ & arg_ioMaxUsedRowIndex,
            const class GGS_Bool arg_inDebug,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -51,7 +51,7 @@ class cPtr_nonTerminalInstructionForGrammarAnalysis : public cPtr_abstractSyntax
 //--- END OF USER ZONE 2
 //--- Properties
   public: GGS_lString mProperty_mNonterminalSymbolName ;
-  public: GGS_u_33__32_ mProperty_mNonterminalSymbolIndex ;
+  public: GGS_U_33__32_ mProperty_mNonterminalSymbolIndex ;
 
 
 //--- Default constructor
@@ -60,7 +60,7 @@ class cPtr_nonTerminalInstructionForGrammarAnalysis : public cPtr_abstractSyntax
 //--- Constructor
   public: cPtr_nonTerminalInstructionForGrammarAnalysis (const GGS_Location & in_mStartLocation,
                                                          const GGS_lString & in_mNonterminalSymbolName,
-                                                         const GGS_u_33__32_ & in_mNonterminalSymbolIndex,
+                                                         const GGS_U_33__32_ & in_mNonterminalSymbolIndex,
                                                          Compiler * inCompiler
                                                          COMMA_LOCATION_ARGS) ;
 

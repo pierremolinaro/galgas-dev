@@ -256,7 +256,7 @@ final class @graphDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "undefinedNodeCount",
-      !returnedTypeName: "u32",
+      !returnedTypeName: "U32",
       !hasCompilerArgument:false // No compiler argument
     )
   //--- Getter 'undefinedNodeKeyList'
@@ -652,7 +652,7 @@ class GGS_#(!type_identifier)# final {
   protected: void makeNewEmptyGraph (LOCATION_ARGS) ;
 
 //--------------------------------- Getters
-  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
   public: class GGS_Bool getter_isNodeDefined (const GGS_String & inKey COMMA_LOCATION_ARGS) const ;
 
@@ -660,7 +660,7 @@ class GGS_#(!type_identifier)# final {
 
   public: class GGS_#(!lstring_array_type.identifierRepresentation)# getter_lkeyList (LOCATION_ARGS) const ;
 
-  public: class GGS_u_33__32_ getter_undefinedNodeCount (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ getter_undefinedNodeCount (LOCATION_ARGS) const ;
 
   public: class GGS__5B_String_5D_ getter_undefinedNodeKeyList (LOCATION_ARGS) const ;
 
@@ -1060,8 +1060,8 @@ uint32_t GGS_#(!type_identifier)#::count () const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_#(!type_identifier)#::getter_count (UNUSED_LOCATION_ARGS) const {
-  return GGS_u_33__32_ (count ()) ;
+GGS_U_33__32_ GGS_#(!type_identifier)#::getter_count (UNUSED_LOCATION_ARGS) const {
+  return GGS_U_33__32_ (count ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1753,12 +1753,12 @@ static void countUndefinedNodeCount (const GraphNode_#(!type_identifier)# * inNo
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_#(!type_identifier)#::getter_undefinedNodeCount (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS_#(!type_identifier)#::getter_undefinedNodeCount (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
     uint32_t undefinedNodeCount = 0 ;
     countUndefinedNodeCount (mSharedGraph->root (), undefinedNodeCount) ;
-    result = GGS_u_33__32_ (undefinedNodeCount) ;
+    result = GGS_U_33__32_ (undefinedNodeCount) ;
   }
   return result ;
 }

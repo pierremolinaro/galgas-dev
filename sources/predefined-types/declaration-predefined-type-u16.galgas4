@@ -180,15 +180,15 @@ final class @U16TypeDeclarationAST : @semanticDeclarationAST {
       !hasCompilerArgument:false
     )
   //--- Class Method map
-    var @classMethodMap classMethodMap = @()
-    enterClassMethodWithInputArgument (
-      !?classMethodMap,
-      !?ioTypeMap,
-      !methodName:"setRandomSeed",
-      !argType:"u32",
-      !argName:"inSeed",
-      !compilerArgument:false
-    )
+    let @classMethodMap classMethodMap = @()
+//    enterClassMethodWithInputArgument (
+//      !?classMethodMap,
+//      !?ioTypeMap,
+//      !methodName:"setRandomSeed",
+//      !argType:"U32",
+//      !argName:"inSeed",
+//      !compilerArgument:false
+//    )
   //--- Setter Map
     var @setterMap setterMap = @()
   //--- Instance method map

@@ -196,7 +196,7 @@ final class @templateStringIfInstructionForGeneration : @templateStringInstructi
                                         @String inColumnVarCppName,
                                         ?!@String ioGeneratedCode,
                                         ?!@StringSet ioInclusionSet,
-                                        ?!@u32 ioTemporaryVariableIndex,
+                                        ?!@U32 ioTemporaryVariableIndex,
                                         ?!@StringSet ioUnusedVariableCppNameSet,
                                         ?!@Bool ioUseColumnMarker) {
   //--- Generate test expression

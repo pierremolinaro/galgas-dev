@@ -376,7 +376,7 @@ mutating proc @XcodeProjectDescriptor.getReferenceKey
 //--------------------------------------------------------------------------------------------------
 
 struct @XcodeProjectDescriptor {
-  public var @u32 mSequenceNumber = 0
+  public var @U32 mSequenceNumber = 0
   public let @String mMainGroupReference = ""
   public var [@String] mMainGroupChildrenRefs = @()
   public var @String mProjectObjectReference = ""

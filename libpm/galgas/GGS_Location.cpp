@@ -251,14 +251,14 @@ GGS_String GGS_Location::getter_file (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_Location::getter_startLocationIndex (Compiler * inCompiler
+GGS_U_33__32_ GGS_Location::getter_startLocationIndex (Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+  GGS_U_33__32_ result ;
   if (isValid ()) {
     if (!mInternalLocation->mSourceText.isValid ()) {
       inCompiler->onTheFlyRunTimeError ("'startLocationIndex' reader cannot be called on a nowhere @location object" COMMA_THERE) ;
     }else{
-      result = GGS_u_33__32_ ((uint32_t) mInternalLocation->mStartLocation.index ()) ;
+      result = GGS_U_33__32_ ((uint32_t) mInternalLocation->mStartLocation.index ()) ;
     }
   }
   return result ;
@@ -266,14 +266,14 @@ GGS_u_33__32_ GGS_Location::getter_startLocationIndex (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_Location::getter_endLocationIndex (Compiler * inCompiler
+GGS_U_33__32_ GGS_Location::getter_endLocationIndex (Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+  GGS_U_33__32_ result ;
   if (isValid ()) {
     if (!mInternalLocation->mSourceText.isValid ()) {
       inCompiler->onTheFlyRunTimeError ("'endLocationIndex' reader cannot be called on a nowhere @location object" COMMA_THERE) ;
     }else{
-      result = GGS_u_33__32_ ((uint32_t) mInternalLocation->mEndLocation.index ()) ;
+      result = GGS_U_33__32_ ((uint32_t) mInternalLocation->mEndLocation.index ()) ;
     }
   }
   return result ;
@@ -281,14 +281,14 @@ GGS_u_33__32_ GGS_Location::getter_endLocationIndex (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_Location::getter_startColumn (Compiler * inCompiler
+GGS_U_33__32_ GGS_Location::getter_startColumn (Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+  GGS_U_33__32_ result ;
   if (isValid ()) {
     if (!mInternalLocation->mSourceText.isValid ()) {
       inCompiler->onTheFlyRunTimeError ("'startColumn' reader cannot be called on a nowhere @location object" COMMA_THERE) ;
     }else{
-      result = GGS_u_33__32_ ((uint32_t) mInternalLocation->mStartLocation.columnNumber ()) ;
+      result = GGS_U_33__32_ ((uint32_t) mInternalLocation->mStartLocation.columnNumber ()) ;
     }
   }
   return result ;
@@ -296,14 +296,14 @@ GGS_u_33__32_ GGS_Location::getter_startColumn (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_Location::getter_endColumn (Compiler * inCompiler
+GGS_U_33__32_ GGS_Location::getter_endColumn (Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+  GGS_U_33__32_ result ;
   if (isValid ()) {
     if (!mInternalLocation->mSourceText.isValid ()) {
       inCompiler->onTheFlyRunTimeError ("'endColumn' reader cannot be called on a nowhere @location object" COMMA_THERE) ;
     }else{
-      result = GGS_u_33__32_ ((uint32_t) mInternalLocation->mEndLocation.columnNumber ()) ;
+      result = GGS_U_33__32_ ((uint32_t) mInternalLocation->mEndLocation.columnNumber ()) ;
     }
   }
   return result ;
@@ -311,14 +311,14 @@ GGS_u_33__32_ GGS_Location::getter_endColumn (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_Location::getter_startLine (Compiler * inCompiler
+GGS_U_33__32_ GGS_Location::getter_startLine (Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+  GGS_U_33__32_ result ;
   if (isValid ()) {
     if (!mInternalLocation->mSourceText.isValid ()) {
       inCompiler->onTheFlyRunTimeError ("'startLine' getter cannot be called on a nowhere @location object" COMMA_THERE) ;
     }else{
-      result = GGS_u_33__32_ ((uint32_t) mInternalLocation->mEndLocation.lineNumber ()) ;
+      result = GGS_U_33__32_ ((uint32_t) mInternalLocation->mEndLocation.lineNumber ()) ;
     }
   }
   return result ;
@@ -326,14 +326,14 @@ GGS_u_33__32_ GGS_Location::getter_startLine (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_Location::getter_endLine (Compiler * inCompiler
+GGS_U_33__32_ GGS_Location::getter_endLine (Compiler * inCompiler
                                             COMMA_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+  GGS_U_33__32_ result ;
   if (isValid ()) {
     if (!mInternalLocation->mSourceText.isValid ()) {
       inCompiler->onTheFlyRunTimeError ("'endLine' getter cannot be called on a nowhere @location object" COMMA_THERE) ;
     }else{
-      result = GGS_u_33__32_ ((uint32_t) mInternalLocation->mEndLocation.lineNumber ()) ;
+      result = GGS_U_33__32_ ((uint32_t) mInternalLocation->mEndLocation.lineNumber ()) ;
     }
   }
   return result ;
@@ -365,7 +365,7 @@ GGS_Location GGS_Location::getter_union (const GGS_Location & inOtherLocation,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Location GGS_Location::getter_advancing (const GGS_u_33__32_ & inAmount
+GGS_Location GGS_Location::getter_advancing (const GGS_U_33__32_ & inAmount
                                              COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_Location result ;
   if (isValid () && inAmount.isValid ()) {
@@ -380,7 +380,7 @@ GGS_Location GGS_Location::getter_advancing (const GGS_u_33__32_ & inAmount
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Location GGS_Location::getter_setting (const GGS_u_33__32_ & inLength
+GGS_Location GGS_Location::getter_setting (const GGS_U_33__32_ & inLength
                                            COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_Location result ;
   if (isValid () && inLength.isValid ()) {

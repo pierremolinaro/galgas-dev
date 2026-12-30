@@ -170,8 +170,8 @@ final class @filewrapperDeclarationAST : @semanticDeclarationAST {
       spoil regularRootFileMap, wrapperDirectoryMap
     else
     //--- Enumerate paths
-      var @u32 wrapperFileIndex = 0
-      var @u32 wrapperDirectoryIndex = 0
+      var @U32 wrapperFileIndex = 0
+      var @U32 wrapperDirectoryIndex = 0
       recursivelyEnumerateDirectories (
        absoluteSourcePath,
        "/",
@@ -295,8 +295,8 @@ final class @filewrapperDeclarationAST : @semanticDeclarationAST {
         spoil regularRootFileMap, wrapperDirectoryMap
       else
       //--- Enumerate paths
-        var @u32 wrapperFileIndex = 0
-        var @u32 wrapperDirectoryIndex = 0
+        var @U32 wrapperFileIndex = 0
+        var @U32 wrapperDirectoryIndex = 0
         recursivelyEnumerateDirectories (
          absoluteSourcePath,
          "/",
@@ -427,8 +427,8 @@ GGS_AnyFilewrapper GGS_#(!type_identifier)#::class_func_contents (UNUSED_LOCATIO
 map @wrapperFileMap { // Key is file name
   public let @String mAbsoluteFilePath
   public let @Bool mIsTextFile // true: text file, false: binary file
-  public let @u32 mWrapperDirectoryIndex
-  public let @u32 mWrapperFileIndex
+  public let @U32 mWrapperDirectoryIndex
+  public let @U32 mWrapperFileIndex
   #insertSetter insertKey #errorMessage "INTERNAL ERROR"
   #searchMethod searchKey #errorMessage "INTERNAL ERROR"
 }
@@ -438,7 +438,7 @@ map @wrapperFileMap { // Key is file name
 map @wrapperDirectoryMap { // Key is directory name
   public let @wrapperFileMap mRegularFileMap
   public let @wrapperDirectoryMap mDirectoryMap
-  public let @u32 mWrapperDirectoryIndex
+  public let @U32 mWrapperDirectoryIndex
   #insertSetter insertKey #errorMessage "INTERNAL ERROR"
   #searchMethod searchKey #errorMessage "INTERNAL ERROR"
 }
@@ -447,7 +447,7 @@ map @wrapperDirectoryMap { // Key is directory name
 
 private proc generateWrapperContents (let @String inFilewrapperName,
                                       let @String inFilewrapperDirectory,
-                                      let @u32 inFilewrapperDirectoryIndex,
+                                      let @U32 inFilewrapperDirectoryIndex,
                                       let @wrapperFileMap inFilewrapperRegularFileMap,
                                       let @wrapperDirectoryMap inFilewrapperDirectoryMap,
                                       ?!@String ioImplementation) {
@@ -560,9 +560,9 @@ private proc recursivelyEnumerateDirectories (let @String inAbsoluteSourcePath,
                                               let @wrapperExtensionMap inBinaryFileExtensionMap,
                                               !@wrapperFileMap outWrapperFileMap,
                                               !@wrapperDirectoryMap outWrapperDirectoryMap,
-                                              ?!@u32 ioWrapperFileIndex,
-                                              ?!@u32 ioWrapperDirectoryIndex) {
-  let @u32 currentDirectoryIndex = ioWrapperDirectoryIndex
+                                              ?!@U32 ioWrapperFileIndex,
+                                              ?!@U32 ioWrapperDirectoryIndex) {
+  let @U32 currentDirectoryIndex = ioWrapperDirectoryIndex
   ioWrapperDirectoryIndex += 1
 //--- Enumerates regular files
   let [@String] files = inAbsoluteSourcePath.regularFiles (false)
@@ -594,7 +594,7 @@ private proc recursivelyEnumerateDirectories (let @String inAbsoluteSourcePath,
   let [@String] directories = inAbsoluteSourcePath.directories (false)
   outWrapperDirectoryMap = @()
   for value in directories do
-    let @u32 theDirectoryIndex = ioWrapperDirectoryIndex
+    let @U32 theDirectoryIndex = ioWrapperDirectoryIndex
     recursivelyEnumerateDirectories (
       inAbsoluteSourcePath + "/" + value,
       inPathInWrapper + value + "/",

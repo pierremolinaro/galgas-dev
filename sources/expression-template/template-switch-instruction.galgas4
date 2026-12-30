@@ -257,7 +257,7 @@ final class @templateStringInstructionSwitchAST : @templateStringAbstractInstruc
 struct @templateStringInstructionSwitchBranchForGeneration {
   public let [@lString] mConstantList
   public let [@extractedAssociatedValueForGeneration] mExtractedAssociatedValuesForGeneration
-  public let @u32 mEndOfBranchLocationIndex
+  public let @U32 mEndOfBranchLocationIndex
   public let [@templateStringInstructionForGeneration] mInstructionList
 }
 
@@ -274,7 +274,7 @@ final class @templateStringInstructionSwitchForGeneration : @templateStringInstr
                                         @String inColumnVarCppName,
                                         ?!@String ioGeneratedCode,
                                         ?!@StringSet ioInclusionSet,
-                                        ?!@u32 ioTemporaryVariableIndex,
+                                        ?!@U32 ioTemporaryVariableIndex,
                                         ?!@StringSet ioUnusedVariableCppNameSet,
                                         ?!@Bool ioUseColumnMarker) {
   //--- Expression

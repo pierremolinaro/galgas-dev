@@ -118,7 +118,7 @@ final class @dictionaryDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"count",
-      !returnedTypeName:"u32",
+      !returnedTypeName:"U32",
       !hasCompilerArgument:false
     )
   //--- Handle remove mutating proc
@@ -498,10 +498,10 @@ GGS_String GGS_#(!type_identifier)#::getter_description (UNUSED_LOCATION_ARGS) c
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_#(!type_identifier)#::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS_#(!type_identifier)#::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (count ())) ;
+    result = GGS_U_33__32_ (uint32_t (count ())) ;
   }
   return result ;
 }

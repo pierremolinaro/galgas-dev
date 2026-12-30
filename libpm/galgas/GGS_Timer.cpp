@@ -69,10 +69,10 @@ GGS_Bool GGS_Timer::getter_isRunning (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_Timer::getter_msFromStart (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS_Timer::getter_msFromStart (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (mTimer.msFromStart ()) ;
+    result = GGS_U_33__32_ (mTimer.msFromStart ()) ;
   }
   return result ;
 }

@@ -88,7 +88,7 @@ final class @varInExpressionForGeneration : @semanticExpressionForGeneration {
 
   override proc generateExpression (?!@String _ioGeneratedCode,
                                     ?!@StringSet ioInclusionSet,
-                                    ?!@u32 _ioTemporaryVariableIndex,
+                                    ?!@U32 _ioTemporaryVariableIndex,
                                     ?!@StringSet ioUnusedVariableCppNameSet,
                                     !@String outCppExpression) {
     self.mResultType.addHeaderFileName (!?ioInclusionSet)

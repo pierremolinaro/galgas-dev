@@ -183,7 +183,7 @@ GGS_U_36__34_ GGS_U_36__34_::modulo_operation (const GGS_U_36__34_ & inOperand2,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_U_36__34_ GGS_U_36__34_::left_shift_operation (const GGS_u_33__32_ inShiftOperand,
+GGS_U_36__34_ GGS_U_36__34_::left_shift_operation (const GGS_U_33__32_ inShiftOperand,
                                                    Compiler * /* inCompiler*/
                                                    COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_U_36__34_ result ;
@@ -211,7 +211,7 @@ GGS_U_36__34_ GGS_U_36__34_::left_shift_operation (const GGS_BigInt inShiftOpera
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_U_36__34_ GGS_U_36__34_::right_shift_operation (const GGS_u_33__32_ inShiftOperand,
+GGS_U_36__34_ GGS_U_36__34_::right_shift_operation (const GGS_U_33__32_ inShiftOperand,
                                                     Compiler * /* inCompiler*/
                                                     COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_U_36__34_ result ;
@@ -511,13 +511,13 @@ GGS_S_33__32_ GGS_U_36__34_::getter_s_33__32_ (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_U_36__34_::getter_u_33__32_ (Compiler * inCompiler
+GGS_U_33__32_ GGS_U_36__34_::getter_u_33__32_ (Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+  GGS_U_33__32_ result ;
   if (mU64 > ((uint64_t) UINT32_MAX)) {
     inCompiler->onTheFlyRunTimeError ("64-bit unsigned value to 32-bit unsigned value conversion overflow" COMMA_THERE) ;
   }else{
-    result = GGS_u_33__32_ (uint32_t (mU64 & UINT32_MAX)) ;
+    result = GGS_U_33__32_ (uint32_t (mU64 & UINT32_MAX)) ;
   }
   return result ;
 }
@@ -582,7 +582,7 @@ GGS_String GGS_U_36__34_::getter_hexString (UNUSED_LOCATION_ARGS) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_String GGS_U_36__34_::getter_hexStringSeparatedBy (const GGS_Char & inSeparator,
-                                                       const GGS_u_33__32_ & inGroup,
+                                                       const GGS_U_33__32_ & inGroup,
                                                        Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) const {
   GGS_String result ;
@@ -617,11 +617,11 @@ GGS_String GGS_U_36__34_::getter_xString (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_U_36__34_::getter_uintSlice (const GGS_u_33__32_ & inStartBit,
-                                               const GGS_u_33__32_ & inBitCount,
+GGS_U_33__32_ GGS_U_36__34_::getter_uintSlice (const GGS_U_33__32_ & inStartBit,
+                                               const GGS_U_33__32_ & inBitCount,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+  GGS_U_33__32_ result ;
   if (inStartBit.isValid () && inBitCount.isValid ()) {
     if (inBitCount.u32 () > 32) {
       inCompiler->onTheFlyRunTimeError ("bit count operand > 32" COMMA_THERE) ;
@@ -630,7 +630,7 @@ GGS_u_33__32_ GGS_U_36__34_::getter_uintSlice (const GGS_u_33__32_ & inStartBit,
     }else{
       uint64_t v = mU64 >> inStartBit.u32 () ;
       v &= ((1ULL << inBitCount.u32 ()) - 1ULL) ;
-      result = GGS_u_33__32_ (uint32_t (v & UINT32_MAX)) ;
+      result = GGS_U_33__32_ (uint32_t (v & UINT32_MAX)) ;
     }
   }
   return result ;

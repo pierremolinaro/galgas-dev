@@ -84,7 +84,7 @@ final class @CharTypeDeclarationAST : @semanticDeclarationAST {
       !?classFunctionMap,
       !?ioTypeMap,
       !name:"unicodeCharacterWithUnsigned",
-      !argTypeName:"u32",
+      !argTypeName:"U32",
       !argName:"inValue",
       !resultTypeName:"Char",
       !hasLexiqueArg:false
@@ -109,7 +109,7 @@ final class @CharTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"utf8Length",
-      !returnedTypeName:"u32",
+      !returnedTypeName:"U32",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
@@ -123,7 +123,7 @@ final class @CharTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"u32",
-      !returnedTypeName:"u32",
+      !returnedTypeName:"U32",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (

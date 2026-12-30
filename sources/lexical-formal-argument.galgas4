@@ -143,7 +143,7 @@ final class @lexicalUnsignedInputArgumentAST : @lexicalRoutineOrFunctionFormalIn
                                                    @lexicalTypeEnum inLexicalRoutineFormalArgumentType) {
   //--- Type check
     if @lexicalTypeEnum.lexicalType_u32 != inLexicalRoutineFormalArgumentType then
-      error self.mUnsigned:"type error, a literal unsigned value has @u32"
+      error self.mUnsigned:"type error, a literal unsigned value has @U32"
       + " type, but lexical routine prototype requires an @"
       + inLexicalRoutineFormalArgumentType.lexicalTypeBaseName
       + " type value"
@@ -157,7 +157,7 @@ final class @lexicalUnsignedInputArgumentAST : @lexicalRoutineOrFunctionFormalIn
                                                     @lexicalTypeEnum inLexicalRoutineFormalArgumentType) {
   //--- Type check
     if @lexicalTypeEnum.lexicalType_u32 != inLexicalRoutineFormalArgumentType then
-      error self.mUnsigned:"type error, a literal character has @u32"
+      error self.mUnsigned:"type error, a literal character has @U32"
       + " type, but lexical routine prototype requires an @"
       + inLexicalRoutineFormalArgumentType.lexicalTypeBaseName
       + " type value"

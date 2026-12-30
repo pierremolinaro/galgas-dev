@@ -404,7 +404,7 @@ override proc @grammarInStringInstructionAST.analyzeSemanticInstruction (
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc @grammarInstructionWithSourceFileForGeneration.generateInstruction (?!@StringSet ioInclusionSet,
-    ?!@u32 ioTemporaryVariableIndex,
+    ?!@U32 ioTemporaryVariableIndex,
     ?!@StringSet ioUnusedVariableCppNameSet,
     let @Bool _inGenerateSyntaxDirectedTranslationString,
     ?!@String ioGeneratedCode) {
@@ -473,7 +473,7 @@ final class @grammarInstructionWithSourceExpressionForGeneration : @semanticInst
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc generateInstruction (?!@StringSet ioInclusionSet,
-                                     ?!@u32 ioTemporaryVariableIndex,
+                                     ?!@U32 ioTemporaryVariableIndex,
                                      ?!@StringSet ioUnusedVariableCppNameSet,
                                      @Bool _inGenerateSyntaxDirectedTranslationString,
                                      ?!@String ioGeneratedCode) {

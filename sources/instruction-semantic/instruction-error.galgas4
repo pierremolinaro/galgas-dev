@@ -314,7 +314,7 @@ override proc @errorInstructionAST.analyzeSemanticInstruction (
 //--------------------------------------------------------------------------------------------------
 
 proc [@fixitElementForGeneration].generateFixIt (?!@StringSet ioInclusionSet,
-  ?!@u32 ioTemporaryVariableIndex,
+  ?!@U32 ioTemporaryVariableIndex,
   ?!@StringSet ioUnusedVariableCppNameSet,
   let @Bool _inGenerateSyntaxDirectedTranslationString,
   ?!@String ioGeneratedCode,
@@ -370,7 +370,7 @@ final class @errorInstructionForGeneration : @semanticInstructionForGeneration {
 //································································································*
 
 override proc @errorInstructionForGeneration.generateInstruction (?!@StringSet ioInclusionSet,
-  ?!@u32 ioTemporaryVariableIndex,
+  ?!@U32 ioTemporaryVariableIndex,
   ?!@StringSet ioUnusedVariableCppNameSet,
   let @Bool inGenerateSyntaxDirectedTranslationString,
   ?!@String ioGeneratedCode) {

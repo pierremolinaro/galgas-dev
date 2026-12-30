@@ -42,7 +42,7 @@ class GGS_String function_syntaxAnalyserClassDeclaration (const class GGS_String
                                                           const class GGS_String & constinArgument1,
                                                           const class GGS_nonterminalMap & constinArgument2,
                                                           const class GGS__5B_ruleDeclarationAST_5D_ & constinArgument3,
-                                                          const class GGS__5B_u_33__32__5D_ & constinArgument4,
+                                                          const class GGS__5B_U_33__32__5D_ & constinArgument4,
                                                           const class GGS_Bool & constinArgument5,
                                                           const class GGS_Bool & constinArgument6,
                                                           Compiler * inCompiler
@@ -431,7 +431,7 @@ void routine_buildHeader_3F__3F__3F__26__26_ (const class GGS_headerCompositionM
 //  Function gGroupAmount
 //--------------------------------------------------------------------------------------------------
 
-class GGS_u_33__32_ function_gGroupAmount (Compiler * inCompiler
+class GGS_U_33__32_ function_gGroupAmount (Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
@@ -661,7 +661,7 @@ void routine_analyzeSyntaxInstructionList_3F__26__3F__26__3F__3F__3F__3F__3F__3F
                                                                                                        const class GGS_Location constinArgument10,
                                                                                                        const class GGS_StringSet constinArgument11,
                                                                                                        class GGS_localVarManager & ioArgument12,
-                                                                                                       class GGS_u_33__32_ & ioArgument13,
+                                                                                                       class GGS_U_33__32_ & ioArgument13,
                                                                                                        class GGS__5B_semanticInstructionForGeneration_5D_ & outArgument14,
                                                                                                        Compiler * inCompiler
                                                                                                        COMMA_LOCATION_ARGS) ;

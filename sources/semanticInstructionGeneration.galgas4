@@ -24,7 +24,7 @@
 
 override proc @outputActualParameterForGeneration.generateActualParameter (
   ?!@StringSet ioInclusionSet,
-  ?!@u32 ioTemporaryVariableIndex,
+  ?!@U32 ioTemporaryVariableIndex,
   ?!@String ioImplementation,
   ?![@String] _ioJokerParametersToReleaseList,
   ?![@String] _ioOutputVariableList,
@@ -39,7 +39,7 @@ override proc @outputActualParameterForGeneration.generateActualParameter (
 
 override proc @outputInputActualParameterForGeneration.generateActualParameter (
   ?!@StringSet ioInclusionSet,
-  ?!@u32 _ioTemporaryVariableIndex,
+  ?!@U32 _ioTemporaryVariableIndex,
   ?!@String _ioImplementation,
   ?![@String] _ioJokerParametersToReleaseList,
   ?![@String] _ioOutputVariableList,
@@ -59,7 +59,7 @@ override proc @outputInputActualParameterForGeneration.generateActualParameter (
 
 override proc @inputActualParameterForGeneration.generateActualParameter (
   ?!@StringSet _ioInclusionSet,
-  ?!@u32 _ioTemporaryVariableIndex,
+  ?!@U32 _ioTemporaryVariableIndex,
   ?!@String _ioImplementation,
   ?![@String] _ioJokerParametersToReleaseList,
   ?![@String] ioOutputVariableList,
@@ -74,7 +74,7 @@ override proc @inputActualParameterForGeneration.generateActualParameter (
 
 override proc @inputJokerParameterForGeneration.generateActualParameter (
   ?!@StringSet ioInclusionSet,
-  ?!@u32 _ioTemporaryVariableIndex,
+  ?!@U32 _ioTemporaryVariableIndex,
   ?!@String ioImplementation,
   ?![@String] ioJokerParametersToReleaseList,
   ?![@String] ioOutputVariableList,
@@ -90,7 +90,7 @@ override proc @inputJokerParameterForGeneration.generateActualParameter (
 //--------------------------------------------------------------------------------------------------
 
 override proc @semanticBlockInstructionForGeneration.generateInstruction (?!@StringSet ioInclusionSet,
-                                     ?!@u32 ioTemporaryVariableIndex,
+                                     ?!@U32 ioTemporaryVariableIndex,
                                      ?!@StringSet ioUnusedVariableCppNameSet,
                                      let @Bool inGenerateSyntaxDirectedTranslationString,
                                      ?!@String ioGeneratedCode) {

@@ -287,7 +287,7 @@ final class @initializerCallForGeneration : @semanticExpressionForGeneration {
 
   override proc generateExpression (?!@String ioGeneratedCode,
                                     ?!@StringSet ioInclusionSet,
-                                    ?!@u32 ioTemporaryVariableIndex,
+                                    ?!@U32 ioTemporaryVariableIndex,
                                     ?!@StringSet ioUnusedVariableCppNameSet,
                                     !@String outCppExpression ) {
     self.mResultType.addHeaderFileName (!?ioInclusionSet)

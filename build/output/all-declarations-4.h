@@ -119,12 +119,12 @@ class GGS__5B_templateStringForInstructionEnumeratedElementAST_5D_ final {
                               COMMA_LOCATION_ARGS) ;
 
   public: void setter_insert (class GGS_templateStringForInstructionEnumeratedElementAST constinArgument0,
-                              class GGS_u_33__32_ constinArgument1,
+                              class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
   public: void setter_remove (class GGS_templateStringForInstructionEnumeratedElementAST & outArgument0,
-                              class GGS_u_33__32_ constinArgument1,
+                              class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
@@ -144,7 +144,7 @@ class GGS__5B_templateStringForInstructionEnumeratedElementAST_5D_ final {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
   public: class GGS_templateStringForInstructionEnumeratedElementAST getter_first (Compiler * inCompiler
                                                                                    COMMA_LOCATION_ARGS) const ;
@@ -152,29 +152,29 @@ class GGS__5B_templateStringForInstructionEnumeratedElementAST_5D_ final {
   public: class GGS_templateStringForInstructionEnumeratedElementAST getter_last (Compiler * inCompiler
                                                                                   COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_templateStringForInstructionEnumeratedElementAST_5D_ getter_removingFirst (const class GGS_u_33__32_ & constinOperand0,
+  public: class GGS__5B_templateStringForInstructionEnumeratedElementAST_5D_ getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
                                                                                                    Compiler * inCompiler
                                                                                                    COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_templateStringForInstructionEnumeratedElementAST_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+  public: class GGS__5B_templateStringForInstructionEnumeratedElementAST_5D_ getter_removingLast (const class GGS_U_33__32_ & constinOperand0,
                                                                                                   Compiler * inCompiler
                                                                                                   COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_templateStringForInstructionEnumeratedElementAST_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
-                                                                                             const class GGS_u_33__32_ & constinOperand1,
+  public: class GGS__5B_templateStringForInstructionEnumeratedElementAST_5D_ getter_sublist (const class GGS_U_33__32_ & constinOperand0,
+                                                                                             const class GGS_U_33__32_ & constinOperand1,
                                                                                              Compiler * inCompiler
                                                                                              COMMA_LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_templateStringForInstructionEnumeratedElementAST readSubscript__3F_ (const class GGS_u_33__32_ & in0,
+  public: class GGS_templateStringForInstructionEnumeratedElementAST readSubscript__3F_ (const class GGS_U_33__32_ & in0,
                                                                                          Compiler * inCompiler
                                                                                          COMMA_LOCATION_ARGS) const ;
 
 
 
 //--------------------------------- Write subcripts
-  public: void writeSubscript__3F_ (const class GGS_u_33__32_ in0,
+  public: void writeSubscript__3F_ (const class GGS_U_33__32_ in0,
                                     const class GGS_templateStringForInstructionEnumeratedElementAST inValue,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
@@ -639,12 +639,12 @@ class GGS__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ fina
                               COMMA_LOCATION_ARGS) ;
 
   public: void setter_insert (class GGS_templateStringForInstructionEnumeratedObjectForGeneration constinArgument0,
-                              class GGS_u_33__32_ constinArgument1,
+                              class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
   public: void setter_remove (class GGS_templateStringForInstructionEnumeratedObjectForGeneration & outArgument0,
-                              class GGS_u_33__32_ constinArgument1,
+                              class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
@@ -664,7 +664,7 @@ class GGS__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ fina
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
   public: class GGS_templateStringForInstructionEnumeratedObjectForGeneration getter_first (Compiler * inCompiler
                                                                                             COMMA_LOCATION_ARGS) const ;
@@ -672,29 +672,29 @@ class GGS__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ fina
   public: class GGS_templateStringForInstructionEnumeratedObjectForGeneration getter_last (Compiler * inCompiler
                                                                                            COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ getter_removingFirst (const class GGS_u_33__32_ & constinOperand0,
+  public: class GGS__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
                                                                                                             Compiler * inCompiler
                                                                                                             COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+  public: class GGS__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ getter_removingLast (const class GGS_U_33__32_ & constinOperand0,
                                                                                                            Compiler * inCompiler
                                                                                                            COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
-                                                                                                      const class GGS_u_33__32_ & constinOperand1,
+  public: class GGS__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ getter_sublist (const class GGS_U_33__32_ & constinOperand0,
+                                                                                                      const class GGS_U_33__32_ & constinOperand1,
                                                                                                       Compiler * inCompiler
                                                                                                       COMMA_LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_templateStringForInstructionEnumeratedObjectForGeneration readSubscript__3F_ (const class GGS_u_33__32_ & in0,
+  public: class GGS_templateStringForInstructionEnumeratedObjectForGeneration readSubscript__3F_ (const class GGS_U_33__32_ & in0,
                                                                                                   Compiler * inCompiler
                                                                                                   COMMA_LOCATION_ARGS) const ;
 
 
 
 //--------------------------------- Write subcripts
-  public: void writeSubscript__3F_ (const class GGS_u_33__32_ in0,
+  public: void writeSubscript__3F_ (const class GGS_U_33__32_ in0,
                                     const class GGS_templateStringForInstructionEnumeratedObjectForGeneration inValue,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
@@ -1034,7 +1034,7 @@ class cPtr_templateStringForInstructionForGeneration : public cPtr_templateStrin
            const class GGS_String arg_inColumnVarCppName,
            class GGS_String & arg_ioGeneratedCode,
            class GGS_StringSet & arg_ioInclusionSet,
-           class GGS_u_33__32_ & arg__ioTemporaryVariableIndex,
+           class GGS_U_33__32_ & arg__ioTemporaryVariableIndex,
            class GGS_StringSet & arg__ioUnusedVariableCppNameSet,
            class GGS_Bool & arg__ioUseColumnMarker,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -1187,12 +1187,12 @@ class GGS__5B_templateStringInstructionSwitchBranchAST_5D_ final {
                               COMMA_LOCATION_ARGS) ;
 
   public: void setter_insert (class GGS_templateStringInstructionSwitchBranchAST constinArgument0,
-                              class GGS_u_33__32_ constinArgument1,
+                              class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
   public: void setter_remove (class GGS_templateStringInstructionSwitchBranchAST & outArgument0,
-                              class GGS_u_33__32_ constinArgument1,
+                              class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
@@ -1212,7 +1212,7 @@ class GGS__5B_templateStringInstructionSwitchBranchAST_5D_ final {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
   public: class GGS_templateStringInstructionSwitchBranchAST getter_first (Compiler * inCompiler
                                                                            COMMA_LOCATION_ARGS) const ;
@@ -1220,29 +1220,29 @@ class GGS__5B_templateStringInstructionSwitchBranchAST_5D_ final {
   public: class GGS_templateStringInstructionSwitchBranchAST getter_last (Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_templateStringInstructionSwitchBranchAST_5D_ getter_removingFirst (const class GGS_u_33__32_ & constinOperand0,
+  public: class GGS__5B_templateStringInstructionSwitchBranchAST_5D_ getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
                                                                                            Compiler * inCompiler
                                                                                            COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_templateStringInstructionSwitchBranchAST_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+  public: class GGS__5B_templateStringInstructionSwitchBranchAST_5D_ getter_removingLast (const class GGS_U_33__32_ & constinOperand0,
                                                                                           Compiler * inCompiler
                                                                                           COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_templateStringInstructionSwitchBranchAST_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
-                                                                                     const class GGS_u_33__32_ & constinOperand1,
+  public: class GGS__5B_templateStringInstructionSwitchBranchAST_5D_ getter_sublist (const class GGS_U_33__32_ & constinOperand0,
+                                                                                     const class GGS_U_33__32_ & constinOperand1,
                                                                                      Compiler * inCompiler
                                                                                      COMMA_LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_templateStringInstructionSwitchBranchAST readSubscript__3F_ (const class GGS_u_33__32_ & in0,
+  public: class GGS_templateStringInstructionSwitchBranchAST readSubscript__3F_ (const class GGS_U_33__32_ & in0,
                                                                                  Compiler * inCompiler
                                                                                  COMMA_LOCATION_ARGS) const ;
 
 
 
 //--------------------------------- Write subcripts
-  public: void writeSubscript__3F_ (const class GGS_u_33__32_ in0,
+  public: void writeSubscript__3F_ (const class GGS_U_33__32_ in0,
                                     const class GGS_templateStringInstructionSwitchBranchAST inValue,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
@@ -1453,12 +1453,12 @@ class GGS__5B_templateStringInstructionSwitchBranchForGeneration_5D_ final {
                               COMMA_LOCATION_ARGS) ;
 
   public: void setter_insert (class GGS_templateStringInstructionSwitchBranchForGeneration constinArgument0,
-                              class GGS_u_33__32_ constinArgument1,
+                              class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
   public: void setter_remove (class GGS_templateStringInstructionSwitchBranchForGeneration & outArgument0,
-                              class GGS_u_33__32_ constinArgument1,
+                              class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
@@ -1478,7 +1478,7 @@ class GGS__5B_templateStringInstructionSwitchBranchForGeneration_5D_ final {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
   public: class GGS_templateStringInstructionSwitchBranchForGeneration getter_first (Compiler * inCompiler
                                                                                      COMMA_LOCATION_ARGS) const ;
@@ -1486,29 +1486,29 @@ class GGS__5B_templateStringInstructionSwitchBranchForGeneration_5D_ final {
   public: class GGS_templateStringInstructionSwitchBranchForGeneration getter_last (Compiler * inCompiler
                                                                                     COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_templateStringInstructionSwitchBranchForGeneration_5D_ getter_removingFirst (const class GGS_u_33__32_ & constinOperand0,
+  public: class GGS__5B_templateStringInstructionSwitchBranchForGeneration_5D_ getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
                                                                                                      Compiler * inCompiler
                                                                                                      COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_templateStringInstructionSwitchBranchForGeneration_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+  public: class GGS__5B_templateStringInstructionSwitchBranchForGeneration_5D_ getter_removingLast (const class GGS_U_33__32_ & constinOperand0,
                                                                                                     Compiler * inCompiler
                                                                                                     COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_templateStringInstructionSwitchBranchForGeneration_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
-                                                                                               const class GGS_u_33__32_ & constinOperand1,
+  public: class GGS__5B_templateStringInstructionSwitchBranchForGeneration_5D_ getter_sublist (const class GGS_U_33__32_ & constinOperand0,
+                                                                                               const class GGS_U_33__32_ & constinOperand1,
                                                                                                Compiler * inCompiler
                                                                                                COMMA_LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_templateStringInstructionSwitchBranchForGeneration readSubscript__3F_ (const class GGS_u_33__32_ & in0,
+  public: class GGS_templateStringInstructionSwitchBranchForGeneration readSubscript__3F_ (const class GGS_U_33__32_ & in0,
                                                                                            Compiler * inCompiler
                                                                                            COMMA_LOCATION_ARGS) const ;
 
 
 
 //--------------------------------- Write subcripts
-  public: void writeSubscript__3F_ (const class GGS_u_33__32_ in0,
+  public: void writeSubscript__3F_ (const class GGS_U_33__32_ in0,
                                     const class GGS_templateStringInstructionSwitchBranchForGeneration inValue,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
@@ -1532,8 +1532,8 @@ class GGS_templateStringInstructionSwitchBranchForGeneration final {
     return mProperty_mExtractedAssociatedValuesForGeneration ;
   }
 
-  public: GGS_u_33__32_ mProperty_mEndOfBranchLocationIndex ;
-  public: inline GGS_u_33__32_ readProperty_mEndOfBranchLocationIndex (void) const {
+  public: GGS_U_33__32_ mProperty_mEndOfBranchLocationIndex ;
+  public: inline GGS_U_33__32_ readProperty_mEndOfBranchLocationIndex (void) const {
     return mProperty_mEndOfBranchLocationIndex ;
   }
 
@@ -1558,7 +1558,7 @@ class GGS_templateStringInstructionSwitchBranchForGeneration final {
     mProperty_mExtractedAssociatedValuesForGeneration = inValue ;
   }
 
-  public: inline void setter_setMEndOfBranchLocationIndex (const GGS_u_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMEndOfBranchLocationIndex (const GGS_U_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mEndOfBranchLocationIndex = inValue ;
   }
 
@@ -1572,7 +1572,7 @@ class GGS_templateStringInstructionSwitchBranchForGeneration final {
 //--------------------------------- Native constructor
   public: GGS_templateStringInstructionSwitchBranchForGeneration (const GGS__5B_lString_5D_ & in_mConstantList,
                                                                   const GGS__5B_extractedAssociatedValueForGeneration_5D_ & in_mExtractedAssociatedValuesForGeneration,
-                                                                  const GGS_u_33__32_ & in_mEndOfBranchLocationIndex,
+                                                                  const GGS_U_33__32_ & in_mEndOfBranchLocationIndex,
                                                                   const GGS__5B_templateStringInstructionForGeneration_5D_ & in_mInstructionList) ;
 
 //--------------------------------- Copy constructor
@@ -1586,7 +1586,7 @@ class GGS_templateStringInstructionSwitchBranchForGeneration final {
 //--------------------------------- Initializers
   public: static GGS_templateStringInstructionSwitchBranchForGeneration init_21__21__21__21_ (const class GGS__5B_lString_5D_ & inOperand0,
                                                                                               const class GGS__5B_extractedAssociatedValueForGeneration_5D_ & inOperand1,
-                                                                                              const class GGS_u_33__32_ & inOperand2,
+                                                                                              const class GGS_U_33__32_ & inOperand2,
                                                                                               const class GGS__5B_templateStringInstructionForGeneration_5D_ & inOperand3,
                                                                                               Compiler * inCompiler
                                                                                               COMMA_LOCATION_ARGS) ;
@@ -1846,7 +1846,7 @@ class cPtr_templateStringInstructionSwitchForGeneration : public cPtr_templateSt
            const class GGS_String arg_inColumnVarCppName,
            class GGS_String & arg_ioGeneratedCode,
            class GGS_StringSet & arg_ioInclusionSet,
-           class GGS_u_33__32_ & arg__ioTemporaryVariableIndex,
+           class GGS_U_33__32_ & arg__ioTemporaryVariableIndex,
            class GGS_StringSet & arg__ioUnusedVariableCppNameSet,
            class GGS_Bool & arg__ioUseColumnMarker,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -2029,7 +2029,7 @@ class cPtr_templateEmitExpressionForGeneration : public cPtr_templateStringInstr
            const class GGS_String arg_inColumnVarCppName,
            class GGS_String & arg_ioGeneratedCode,
            class GGS_StringSet & arg_ioInclusionSet,
-           class GGS_u_33__32_ & arg__ioTemporaryVariableIndex,
+           class GGS_U_33__32_ & arg__ioTemporaryVariableIndex,
            class GGS_StringSet & arg__ioUnusedVariableCppNameSet,
            class GGS_Bool & arg__ioUseColumnMarker,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -2225,7 +2225,7 @@ class cPtr_templateStringExpressionForGeneration : public cPtr_semanticExpressio
 //--- Extension proc generateExpression
   public: virtual void method_generateExpression (class GGS_String & arg_ioGeneratedCode,
            class GGS_StringSet & arg_ioInclusionSet,
-           class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
+           class GGS_U_33__32_ & arg_ioTemporaryVariableIndex,
            class GGS_StringSet & arg_ioUnusedVariableCppNameSet,
            class GGS_String & arg_outCppExpression,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -2292,7 +2292,7 @@ void callExtensionMethod_templateCodeGeneration (class cPtr_templateStringInstru
                                                  const class GGS_String constin_inColumnVarCppName,
                                                  class GGS_String & io_ioGeneratedCode,
                                                  class GGS_StringSet & io_ioInclusionSet,
-                                                 class GGS_u_33__32_ & io__5F_ioTemporaryVariableIndex,
+                                                 class GGS_U_33__32_ & io__5F_ioTemporaryVariableIndex,
                                                  class GGS_StringSet & io__5F_ioUnusedVariableCppNameSet,
                                                  class GGS_Bool & io__5F_ioUseColumnMarker,
                                                  Compiler * inCompiler
@@ -2307,7 +2307,7 @@ void extensionMethod_generateTemplateCode (const class GGS__5B_templateStringIns
                                            const class GGS_String constin_inColumnVarCppName,
                                            class GGS_String & io_ioGeneratedCode,
                                            class GGS_StringSet & io_ioInclusionSet,
-                                           class GGS_u_33__32_ & io_ioTemporaryVariableIndex,
+                                           class GGS_U_33__32_ & io_ioTemporaryVariableIndex,
                                            class GGS_StringSet & io_ioUnusedVariableCppNameSet,
                                            class GGS_Bool & io_ioUseColumnMarker,
                                            Compiler * inCompiler
@@ -2445,7 +2445,7 @@ class cPtr_templateStringInstructionAcquireColumnForGeneration : public cPtr_tem
            const class GGS_String arg_inColumnVarCppName,
            class GGS_String & arg_ioGeneratedCode,
            class GGS_StringSet & arg_ioInclusionSet,
-           class GGS_u_33__32_ & arg__ioTemporaryVariableIndex,
+           class GGS_U_33__32_ & arg__ioTemporaryVariableIndex,
            class GGS_StringSet & arg__ioUnusedVariableCppNameSet,
            class GGS_Bool & arg__ioUseColumnMarker,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -2602,7 +2602,7 @@ class cPtr_templateStringInstructionApplyColumnForGeneration : public cPtr_templ
            const class GGS_String arg_inColumnVarCppName,
            class GGS_String & arg_ioGeneratedCode,
            class GGS_StringSet & arg_ioInclusionSet,
-           class GGS_u_33__32_ & arg__ioTemporaryVariableIndex,
+           class GGS_U_33__32_ & arg__ioTemporaryVariableIndex,
            class GGS_StringSet & arg__ioUnusedVariableCppNameSet,
            class GGS_Bool & arg__ioUseColumnMarker,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -2807,7 +2807,7 @@ class cPtr_templateStringIfInstructionForGeneration : public cPtr_templateString
            const class GGS_String arg_inColumnVarCppName,
            class GGS_String & arg_ioGeneratedCode,
            class GGS_StringSet & arg_ioInclusionSet,
-           class GGS_u_33__32_ & arg__ioTemporaryVariableIndex,
+           class GGS_U_33__32_ & arg__ioTemporaryVariableIndex,
            class GGS_StringSet & arg__ioUnusedVariableCppNameSet,
            class GGS_Bool & arg__ioUseColumnMarker,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -2986,7 +2986,7 @@ class cPtr_templateStringEmitStringForGeneration : public cPtr_templateStringIns
            const class GGS_String arg_inColumnVarCppName,
            class GGS_String & arg_ioGeneratedCode,
            class GGS_StringSet & arg_ioInclusionSet,
-           class GGS_u_33__32_ & arg__ioTemporaryVariableIndex,
+           class GGS_U_33__32_ & arg__ioTemporaryVariableIndex,
            class GGS_StringSet & arg__ioUnusedVariableCppNameSet,
            class GGS_Bool & arg__ioUseColumnMarker,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -4543,7 +4543,7 @@ class GGS_lexicalTypeMap final {
   public: class GGS_Bool getter_contains (const class GGS_String & constinOperand0
                                           COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
   public: class GGS__5B_lString_5D_ getter_keyList (LOCATION_ARGS) const ;
 
@@ -4811,12 +4811,12 @@ class GGS__5B_syntaxComponentAST_5D_ final {
                               COMMA_LOCATION_ARGS) ;
 
   public: void setter_insert (class GGS_syntaxComponentAST constinArgument0,
-                              class GGS_u_33__32_ constinArgument1,
+                              class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
   public: void setter_remove (class GGS_syntaxComponentAST & outArgument0,
-                              class GGS_u_33__32_ constinArgument1,
+                              class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
@@ -4836,7 +4836,7 @@ class GGS__5B_syntaxComponentAST_5D_ final {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
   public: class GGS_syntaxComponentAST getter_first (Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) const ;
@@ -4844,29 +4844,29 @@ class GGS__5B_syntaxComponentAST_5D_ final {
   public: class GGS_syntaxComponentAST getter_last (Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_syntaxComponentAST_5D_ getter_removingFirst (const class GGS_u_33__32_ & constinOperand0,
+  public: class GGS__5B_syntaxComponentAST_5D_ getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
                                                                      Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_syntaxComponentAST_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+  public: class GGS__5B_syntaxComponentAST_5D_ getter_removingLast (const class GGS_U_33__32_ & constinOperand0,
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_syntaxComponentAST_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
-                                                               const class GGS_u_33__32_ & constinOperand1,
+  public: class GGS__5B_syntaxComponentAST_5D_ getter_sublist (const class GGS_U_33__32_ & constinOperand0,
+                                                               const class GGS_U_33__32_ & constinOperand1,
                                                                Compiler * inCompiler
                                                                COMMA_LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_syntaxComponentAST readSubscript__3F_ (const class GGS_u_33__32_ & in0,
+  public: class GGS_syntaxComponentAST readSubscript__3F_ (const class GGS_U_33__32_ & in0,
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) const ;
 
 
 
 //--------------------------------- Write subcripts
-  public: void writeSubscript__3F_ (const class GGS_u_33__32_ in0,
+  public: void writeSubscript__3F_ (const class GGS_U_33__32_ in0,
                                     const class GGS_syntaxComponentAST inValue,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
@@ -5107,12 +5107,12 @@ class GGS__5B_lexicalSendSearchAST_5D_ final {
                               COMMA_LOCATION_ARGS) ;
 
   public: void setter_insert (class GGS_lexicalSendSearchAST constinArgument0,
-                              class GGS_u_33__32_ constinArgument1,
+                              class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
   public: void setter_remove (class GGS_lexicalSendSearchAST & outArgument0,
-                              class GGS_u_33__32_ constinArgument1,
+                              class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
@@ -5132,7 +5132,7 @@ class GGS__5B_lexicalSendSearchAST_5D_ final {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
   public: class GGS_lexicalSendSearchAST getter_first (Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) const ;
@@ -5140,29 +5140,29 @@ class GGS__5B_lexicalSendSearchAST_5D_ final {
   public: class GGS_lexicalSendSearchAST getter_last (Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_lexicalSendSearchAST_5D_ getter_removingFirst (const class GGS_u_33__32_ & constinOperand0,
+  public: class GGS__5B_lexicalSendSearchAST_5D_ getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_lexicalSendSearchAST_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+  public: class GGS__5B_lexicalSendSearchAST_5D_ getter_removingLast (const class GGS_U_33__32_ & constinOperand0,
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_lexicalSendSearchAST_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
-                                                                 const class GGS_u_33__32_ & constinOperand1,
+  public: class GGS__5B_lexicalSendSearchAST_5D_ getter_sublist (const class GGS_U_33__32_ & constinOperand0,
+                                                                 const class GGS_U_33__32_ & constinOperand1,
                                                                  Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_lexicalSendSearchAST readSubscript__3F_ (const class GGS_u_33__32_ & in0,
+  public: class GGS_lexicalSendSearchAST readSubscript__3F_ (const class GGS_U_33__32_ & in0,
                                                              Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) const ;
 
 
 
 //--------------------------------- Write subcripts
-  public: void writeSubscript__3F_ (const class GGS_u_33__32_ in0,
+  public: void writeSubscript__3F_ (const class GGS_U_33__32_ in0,
                                     const class GGS_lexicalSendSearchAST inValue,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
@@ -5379,12 +5379,12 @@ class GGS__5B_abstractLexicalRoutineActualArgumentAST_5D_ final {
                               COMMA_LOCATION_ARGS) ;
 
   public: void setter_insert (class GGS_abstractLexicalRoutineActualArgumentAST constinArgument0,
-                              class GGS_u_33__32_ constinArgument1,
+                              class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
   public: void setter_remove (class GGS_abstractLexicalRoutineActualArgumentAST & outArgument0,
-                              class GGS_u_33__32_ constinArgument1,
+                              class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
@@ -5404,7 +5404,7 @@ class GGS__5B_abstractLexicalRoutineActualArgumentAST_5D_ final {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
   public: class GGS_abstractLexicalRoutineActualArgumentAST getter_first (Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) const ;
@@ -5412,29 +5412,29 @@ class GGS__5B_abstractLexicalRoutineActualArgumentAST_5D_ final {
   public: class GGS_abstractLexicalRoutineActualArgumentAST getter_last (Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_abstractLexicalRoutineActualArgumentAST_5D_ getter_removingFirst (const class GGS_u_33__32_ & constinOperand0,
+  public: class GGS__5B_abstractLexicalRoutineActualArgumentAST_5D_ getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
                                                                                           Compiler * inCompiler
                                                                                           COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_abstractLexicalRoutineActualArgumentAST_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+  public: class GGS__5B_abstractLexicalRoutineActualArgumentAST_5D_ getter_removingLast (const class GGS_U_33__32_ & constinOperand0,
                                                                                          Compiler * inCompiler
                                                                                          COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_abstractLexicalRoutineActualArgumentAST_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
-                                                                                    const class GGS_u_33__32_ & constinOperand1,
+  public: class GGS__5B_abstractLexicalRoutineActualArgumentAST_5D_ getter_sublist (const class GGS_U_33__32_ & constinOperand0,
+                                                                                    const class GGS_U_33__32_ & constinOperand1,
                                                                                     Compiler * inCompiler
                                                                                     COMMA_LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_abstractLexicalRoutineActualArgumentAST readSubscript__3F_ (const class GGS_u_33__32_ & in0,
+  public: class GGS_abstractLexicalRoutineActualArgumentAST readSubscript__3F_ (const class GGS_U_33__32_ & in0,
                                                                                 Compiler * inCompiler
                                                                                 COMMA_LOCATION_ARGS) const ;
 
 
 
 //--------------------------------- Write subcripts
-  public: void writeSubscript__3F_ (const class GGS_u_33__32_ in0,
+  public: void writeSubscript__3F_ (const class GGS_U_33__32_ in0,
                                     const class GGS_abstractLexicalRoutineActualArgumentAST inValue,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
@@ -6080,12 +6080,12 @@ class GGS__5B_lexicalSelectBranchAST_5D_ final {
                               COMMA_LOCATION_ARGS) ;
 
   public: void setter_insert (class GGS_lexicalSelectBranchAST constinArgument0,
-                              class GGS_u_33__32_ constinArgument1,
+                              class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
   public: void setter_remove (class GGS_lexicalSelectBranchAST & outArgument0,
-                              class GGS_u_33__32_ constinArgument1,
+                              class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
@@ -6105,7 +6105,7 @@ class GGS__5B_lexicalSelectBranchAST_5D_ final {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
   public: class GGS_lexicalSelectBranchAST getter_first (Compiler * inCompiler
                                                          COMMA_LOCATION_ARGS) const ;
@@ -6113,29 +6113,29 @@ class GGS__5B_lexicalSelectBranchAST_5D_ final {
   public: class GGS_lexicalSelectBranchAST getter_last (Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_lexicalSelectBranchAST_5D_ getter_removingFirst (const class GGS_u_33__32_ & constinOperand0,
+  public: class GGS__5B_lexicalSelectBranchAST_5D_ getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
                                                                          Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_lexicalSelectBranchAST_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+  public: class GGS__5B_lexicalSelectBranchAST_5D_ getter_removingLast (const class GGS_U_33__32_ & constinOperand0,
                                                                         Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_lexicalSelectBranchAST_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
-                                                                   const class GGS_u_33__32_ & constinOperand1,
+  public: class GGS__5B_lexicalSelectBranchAST_5D_ getter_sublist (const class GGS_U_33__32_ & constinOperand0,
+                                                                   const class GGS_U_33__32_ & constinOperand1,
                                                                    Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_lexicalSelectBranchAST readSubscript__3F_ (const class GGS_u_33__32_ & in0,
+  public: class GGS_lexicalSelectBranchAST readSubscript__3F_ (const class GGS_U_33__32_ & in0,
                                                                Compiler * inCompiler
                                                                COMMA_LOCATION_ARGS) const ;
 
 
 
 //--------------------------------- Write subcripts
-  public: void writeSubscript__3F_ (const class GGS_u_33__32_ in0,
+  public: void writeSubscript__3F_ (const class GGS_U_33__32_ in0,
                                     const class GGS_lexicalSelectBranchAST inValue,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
@@ -6544,12 +6544,12 @@ class GGS__5B_lexicalWhileBranchAST_5D_ final {
                               COMMA_LOCATION_ARGS) ;
 
   public: void setter_insert (class GGS_lexicalWhileBranchAST constinArgument0,
-                              class GGS_u_33__32_ constinArgument1,
+                              class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
   public: void setter_remove (class GGS_lexicalWhileBranchAST & outArgument0,
-                              class GGS_u_33__32_ constinArgument1,
+                              class GGS_U_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
@@ -6569,7 +6569,7 @@ class GGS__5B_lexicalWhileBranchAST_5D_ final {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
   public: class GGS_lexicalWhileBranchAST getter_first (Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) const ;
@@ -6577,29 +6577,29 @@ class GGS__5B_lexicalWhileBranchAST_5D_ final {
   public: class GGS_lexicalWhileBranchAST getter_last (Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_lexicalWhileBranchAST_5D_ getter_removingFirst (const class GGS_u_33__32_ & constinOperand0,
+  public: class GGS__5B_lexicalWhileBranchAST_5D_ getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
                                                                         Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_lexicalWhileBranchAST_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+  public: class GGS__5B_lexicalWhileBranchAST_5D_ getter_removingLast (const class GGS_U_33__32_ & constinOperand0,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_lexicalWhileBranchAST_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
-                                                                  const class GGS_u_33__32_ & constinOperand1,
+  public: class GGS__5B_lexicalWhileBranchAST_5D_ getter_sublist (const class GGS_U_33__32_ & constinOperand0,
+                                                                  const class GGS_U_33__32_ & constinOperand1,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_lexicalWhileBranchAST readSubscript__3F_ (const class GGS_u_33__32_ & in0,
+  public: class GGS_lexicalWhileBranchAST readSubscript__3F_ (const class GGS_U_33__32_ & in0,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) const ;
 
 
 
 //--------------------------------- Write subcripts
-  public: void writeSubscript__3F_ (const class GGS_u_33__32_ in0,
+  public: void writeSubscript__3F_ (const class GGS_U_33__32_ in0,
                                     const class GGS_lexicalWhileBranchAST inValue,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
@@ -7161,7 +7161,7 @@ class GGS_grammarLabelMap final {
   public: class GGS_Bool getter_contains (const class GGS_String & constinOperand0
                                           COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
   public: class GGS__5B_lString_5D_ getter_keyList (LOCATION_ARGS) const ;
 
@@ -8135,7 +8135,7 @@ class DownEnumerator_wrapperDirectoryMap final {
 
   public: class GGS_wrapperDirectoryMap current_mDirectoryMap (LOCATION_ARGS) const ;
 
-  public: class GGS_u_33__32_ current_mWrapperDirectoryIndex (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ current_mWrapperDirectoryIndex (LOCATION_ARGS) const ;
 
   public: class GGS_wrapperDirectoryMap_2D_element current (LOCATION_ARGS) const ;
 
@@ -8162,7 +8162,7 @@ class UpEnumerator_wrapperDirectoryMap final {
   public: class GGS_lString current_lkey (LOCATION_ARGS) const ;
   public: class GGS_wrapperFileMap current_mRegularFileMap (LOCATION_ARGS) const ;
   public: class GGS_wrapperDirectoryMap current_mDirectoryMap (LOCATION_ARGS) const ;
-  public: class GGS_u_33__32_ current_mWrapperDirectoryIndex (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ current_mWrapperDirectoryIndex (LOCATION_ARGS) const ;
   public: class GGS_wrapperDirectoryMap_2D_element current (LOCATION_ARGS) const ;
 
   private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_wrapperDirectoryMap_2D_element>> mInfoArray ;
@@ -8233,7 +8233,7 @@ class GGS_wrapperDirectoryMap final {
   public: void setter_insertKey (class GGS_lString constinArgument0,
                                  class GGS_wrapperFileMap constinArgument1,
                                  class GGS_wrapperDirectoryMap constinArgument2,
-                                 class GGS_u_33__32_ constinArgument3,
+                                 class GGS_U_33__32_ constinArgument3,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
@@ -8247,7 +8247,7 @@ class GGS_wrapperDirectoryMap final {
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMWrapperDirectoryIndexForKey (class GGS_u_33__32_ constinArgument0,
+  public: void setter_setMWrapperDirectoryIndexForKey (class GGS_U_33__32_ constinArgument0,
                                                        class GGS_String constinArgument1,
                                                        Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) ;
@@ -8257,7 +8257,7 @@ class GGS_wrapperDirectoryMap final {
   public: void method_searchKey (class GGS_lString constinArgument0,
                                  class GGS_wrapperFileMap & outArgument1,
                                  class GGS_wrapperDirectoryMap & outArgument2,
-                                 class GGS_u_33__32_ & outArgument3,
+                                 class GGS_U_33__32_ & outArgument3,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) const ;
 
@@ -8267,7 +8267,7 @@ class GGS_wrapperDirectoryMap final {
   public: class GGS_Bool getter_contains (const class GGS_String & constinOperand0
                                           COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
   public: class GGS__5B_lString_5D_ getter_keyList (LOCATION_ARGS) const ;
 
@@ -8317,9 +8317,9 @@ class DownEnumerator_wrapperFileMap final {
 
   public: class GGS_Bool current_mIsTextFile (LOCATION_ARGS) const ;
 
-  public: class GGS_u_33__32_ current_mWrapperDirectoryIndex (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ current_mWrapperDirectoryIndex (LOCATION_ARGS) const ;
 
-  public: class GGS_u_33__32_ current_mWrapperFileIndex (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ current_mWrapperFileIndex (LOCATION_ARGS) const ;
 
   public: class GGS_wrapperFileMap_2D_element current (LOCATION_ARGS) const ;
 
@@ -8346,8 +8346,8 @@ class UpEnumerator_wrapperFileMap final {
   public: class GGS_lString current_lkey (LOCATION_ARGS) const ;
   public: class GGS_String current_mAbsoluteFilePath (LOCATION_ARGS) const ;
   public: class GGS_Bool current_mIsTextFile (LOCATION_ARGS) const ;
-  public: class GGS_u_33__32_ current_mWrapperDirectoryIndex (LOCATION_ARGS) const ;
-  public: class GGS_u_33__32_ current_mWrapperFileIndex (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ current_mWrapperDirectoryIndex (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ current_mWrapperFileIndex (LOCATION_ARGS) const ;
   public: class GGS_wrapperFileMap_2D_element current (LOCATION_ARGS) const ;
 
   private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_wrapperFileMap_2D_element>> mInfoArray ;
@@ -8418,8 +8418,8 @@ class GGS_wrapperFileMap final {
   public: void setter_insertKey (class GGS_lString constinArgument0,
                                  class GGS_String constinArgument1,
                                  class GGS_Bool constinArgument2,
-                                 class GGS_u_33__32_ constinArgument3,
-                                 class GGS_u_33__32_ constinArgument4,
+                                 class GGS_U_33__32_ constinArgument3,
+                                 class GGS_U_33__32_ constinArgument4,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
@@ -8433,12 +8433,12 @@ class GGS_wrapperFileMap final {
                                             Compiler * inCompiler
                                             COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMWrapperDirectoryIndexForKey (class GGS_u_33__32_ constinArgument0,
+  public: void setter_setMWrapperDirectoryIndexForKey (class GGS_U_33__32_ constinArgument0,
                                                        class GGS_String constinArgument1,
                                                        Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMWrapperFileIndexForKey (class GGS_u_33__32_ constinArgument0,
+  public: void setter_setMWrapperFileIndexForKey (class GGS_U_33__32_ constinArgument0,
                                                   class GGS_String constinArgument1,
                                                   Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) ;
@@ -8448,8 +8448,8 @@ class GGS_wrapperFileMap final {
   public: void method_searchKey (class GGS_lString constinArgument0,
                                  class GGS_String & outArgument1,
                                  class GGS_Bool & outArgument2,
-                                 class GGS_u_33__32_ & outArgument3,
-                                 class GGS_u_33__32_ & outArgument4,
+                                 class GGS_U_33__32_ & outArgument3,
+                                 class GGS_U_33__32_ & outArgument4,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) const ;
 
@@ -8459,7 +8459,7 @@ class GGS_wrapperFileMap final {
   public: class GGS_Bool getter_contains (const class GGS_String & constinOperand0
                                           COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
   public: class GGS__5B_lString_5D_ getter_keyList (LOCATION_ARGS) const ;
 
@@ -8792,7 +8792,7 @@ class GGS_extensionInitializerMapForType final {
   public: class GGS_Bool getter_contains (const class GGS_String & constinOperand0
                                           COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
   public: class GGS__5B_lString_5D_ getter_keyList (LOCATION_ARGS) const ;
 
@@ -9222,7 +9222,7 @@ class GGS_extensionMethodMapForType final {
   public: class GGS_Bool getter_contains (const class GGS_String & constinOperand0
                                           COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
   public: class GGS__5B_lString_5D_ getter_keyList (LOCATION_ARGS) const ;
 
@@ -9654,7 +9654,7 @@ class GGS_extensionSetterMapForType final {
   public: class GGS_Bool getter_contains (const class GGS_String & constinOperand0
                                           COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
   public: class GGS__5B_lString_5D_ getter_keyList (LOCATION_ARGS) const ;
 
@@ -10093,7 +10093,7 @@ class GGS_extensionGetterMapForType final {
   public: class GGS_Bool getter_contains (const class GGS_String & constinOperand0
                                           COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
   public: class GGS__5B_lString_5D_ getter_keyList (LOCATION_ARGS) const ;
 

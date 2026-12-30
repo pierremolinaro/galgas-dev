@@ -139,7 +139,7 @@ final class @functionCallExpressionForGeneration : @semanticExpressionForGenerat
 
   override proc generateExpression (?!@String ioGeneratedCode,
                                       ?!@StringSet ioInclusionSet,
-                                      ?!@u32 ioTemporaryVariableIndex,
+                                      ?!@U32 ioTemporaryVariableIndex,
                                       ?!@StringSet ioUnusedVariableCppNameSet,
                                       !@String outCppExpression ) {
   //--- Add return type header

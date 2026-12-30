@@ -36,7 +36,7 @@ void routine_emitClassGraphFile_3F__3F_ (const class GGS_String constinArgument0
 
 void routine_grammarAnalysisAndGeneration_3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__21__21__21_ (const class GGS_lString constinArgument0,
                                                                                                const class GGS_lString constinArgument1,
-                                                                                               const class GGS_u_33__32_ constinArgument2,
+                                                                                               const class GGS_U_33__32_ constinArgument2,
                                                                                                const class GGS_String constinArgument3,
                                                                                                const class GGS_terminalSymbolsMapForGrammarAnalysis constinArgument4,
                                                                                                const class GGS__5B_syntaxComponentForGrammarAnalysis_5D_ constinArgument5,

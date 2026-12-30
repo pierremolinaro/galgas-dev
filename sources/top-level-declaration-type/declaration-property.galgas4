@@ -102,7 +102,7 @@ proc [@propertyInCollectionAST].buildPropertyInitializationCode (let @lString in
                                         !@String outInitializationCode) {
   outInitializationCode = ""
   var inclusionSet = @StringSet ()
-  var @u32 temporaryVariableIndex = 0
+  var @U32 temporaryVariableIndex = 0
   outUnusedVariableCppNameSet = @StringSet [gCompilerCppName]
   for property in self do
    switch property.initialization

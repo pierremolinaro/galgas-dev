@@ -65,9 +65,9 @@ syntax extension galgas4Syntax {
 override proc @selectInstruction.transformInstructionForGrammarAnalysis
   (?!usedTerminalMap:@terminalSymbolsMapForGrammarAnalysis ioActuallyUsedTerminalSymbolMap,
   ?nonTerminalSymbolMap:let @nonTerminalSymbolMapForGrammarAnalysis inNonTerminalSymbolMap,
-  ?!addedTerminalIndex:@u32 ioAddedNonTerminalIndex,
+  ?!addedTerminalIndex:@U32 ioAddedNonTerminalIndex,
   ?![@abstractSyntaxInstructionForGrammarAnalysis] ioSyntaxInstructionList ) {
-  let @u32 addedNonTerminalIndex = ioAddedNonTerminalIndex
+  let @U32 addedNonTerminalIndex = ioAddedNonTerminalIndex
   ioAddedNonTerminalIndex += 1
 
   var selectBranchList = [[@abstractSyntaxInstructionForGrammarAnalysis]] ()
@@ -107,8 +107,8 @@ override proc @selectInstruction.analyzeSyntaxInstruction
   let @StringSet inIndexNameSet,
   ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
   ?!@localVarManager ioVariableMap,
-  ?!@u32 ioSelectMethodCount ) {
-  let @u32 choiceIndex = ioSelectMethodCount
+  ?!@U32 ioSelectMethodCount ) {
+  let @U32 choiceIndex = ioSelectMethodCount
   ioSelectMethodCount += 1
 //--- Begin block
   !?ioVariableMap.openOverrideForSelectBlock ()
@@ -150,7 +150,7 @@ override proc @selectInstruction.analyzeSyntaxInstruction
 
 final class @selectInstructionForGeneration : @syntaxInstructionForGeneration {
   public let @String mSyntaxComponentName
-  public let @u32 mChoiceIndex
+  public let @U32 mChoiceIndex
   public let [@semanticInstructionListForGeneration] mListOfSemanticInstructionListForGeneration
 }
 
@@ -216,7 +216,7 @@ override func @selectInstructionForGeneration.compareInstructionSyntaxSignature
 //--------------------------------------------------------------------------------------------------
 
 override proc @selectInstructionForGeneration.generateInstruction (?!@StringSet ioInclusionSet,
-                                       ?!@u32 ioTemporaryVariableIndex,
+                                       ?!@U32 ioTemporaryVariableIndex,
                                        ?!@StringSet ioUnusedVariableCppNameSet,
                                        let @Bool inGenerateSyntaxDirectedTranslationString,
                                        ?!@String ioGeneratedCode) {

@@ -146,7 +146,7 @@ final class @superInitInstructionForGeneration : @semanticInstructionForGenerati
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc generateInstruction (?!@StringSet ioInclusionSet,
-                                       ?!@u32 ioTemporaryVariableIndex,
+                                       ?!@U32 ioTemporaryVariableIndex,
                                        ?!@StringSet ioUnusedVariableCppNameSet,
                                        let @Bool _inGenerateSyntaxDirectedTranslationString,
                                        ?!@String ioGeneratedCode) {

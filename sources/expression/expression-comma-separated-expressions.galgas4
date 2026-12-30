@@ -359,7 +359,7 @@ enum @CommaSeparatedExpressionElementForGeneration {
 //--------------------------------------------------------------------------------------------------
 
 proc [@CommaSeparatedExpressionElementForGeneration].generateInstruction (?!@StringSet ioInclusionSet,
-                            ?!@u32 ioTemporaryVariableIndex,
+                            ?!@U32 ioTemporaryVariableIndex,
                             ?!@StringSet ioUnusedVariableCppNameSet,
                             ?!@String ioGeneratedCode,
                             !@String outTestVar) {

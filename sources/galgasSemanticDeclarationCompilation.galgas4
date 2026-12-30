@@ -435,7 +435,7 @@ private proc buildHeader (let @headerCompositionMap inHeaderCompositionMap,
 
 //--------------------------------------------------------------------------------------------------
 
-private let @u32 gGroupAmount = 50
+private let @U32 gGroupAmount = 50
 
 //--------------------------------------------------------------------------------------------------
 
@@ -446,7 +446,7 @@ private proc generateFewImplementationFiles (let @unifiedTypeMap inUnifiedTypeMa
                                              ?!@StringSet ioAllProductFileSet) {
   let useOneHugeHeader = @buildOptionValue.generateOneHeader
 //------------ all-declarations.cpp
-  var @u32 n = 0
+  var @U32 n = 0
   var fileIdx = 0
   var implementationString = ""
   var @StringSet inclusionSet = @()

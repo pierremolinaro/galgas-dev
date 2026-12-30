@@ -297,7 +297,7 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
         !?getterMap,
         !?ioTypeMap,
         !getterName: "levels",
-        !returnedTypeName: "u32",
+        !returnedTypeName: "U32",
         !hasCompilerArgument: false
       )
       enterBaseGetterWith2Arguments (
@@ -306,7 +306,7 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
         "containsAtLevel",
         "String",
         "inKey",
-        "u32",
+        "U32",
         "inLevel",
         !returnedTypeName: "Bool",
         !hasCompilerArgument: false
@@ -355,7 +355,7 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "count",
-      !returnedTypeName: "u32",
+      !returnedTypeName: "U32",
       !hasCompilerArgument: false
     )
   //--- Handle properties
@@ -1045,10 +1045,10 @@ GGS_#(!type_identifier)# GGS_#(!type_identifier)#::getter_overriddenMap (#(?^)#C
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_#(!type_identifier)#::getter_levels (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS_#(!type_identifier)#::getter_levels (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (mSharedRoot->levels ()) ;
+    result = GGS_U_33__32_ (mSharedRoot->levels ()) ;
   }
   return result ;
 }
@@ -1056,7 +1056,7 @@ GGS_u_33__32_ GGS_#(!type_identifier)#::getter_levels (UNUSED_LOCATION_ARGS) con
 //--------------------------------------------------------------------------------------------------
 
 GGS_Bool GGS_#(!type_identifier)#::getter_containsAtLevel (#(?^)#const GGS_String & inKey,
-            #(!^)#const GGS_u_33__32_ & inLevel
+            #(!^)#const GGS_U_33__32_ & inLevel
             #(!^)#COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_Bool result ;
   if (isValid () && inKey.isValid ()) {
@@ -1095,10 +1095,10 @@ GGS_Bool GGS_#(!type_identifier)#::getter_contains (#(?^)#const GGS_String & inK
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_#(!type_identifier)#::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS_#(!type_identifier)#::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedRoot->count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedRoot->count ())) ;
   }
   return result ;
 }

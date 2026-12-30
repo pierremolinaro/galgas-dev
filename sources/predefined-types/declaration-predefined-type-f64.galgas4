@@ -110,7 +110,7 @@ final class @F64TypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"u32",
-      !returnedTypeName:"u32",
+      !returnedTypeName:"U32",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWithoutArgument (

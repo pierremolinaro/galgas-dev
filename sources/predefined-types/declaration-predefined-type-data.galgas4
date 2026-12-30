@@ -82,7 +82,7 @@ final class @DataTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "count",
-      !returnedTypeName: "u32",
+      !returnedTypeName: "U32",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
@@ -123,7 +123,7 @@ final class @DataTypeDeclarationAST : @semanticDeclarationAST {
     enterModifierWithInputArgument (
       !?setterMap,
       !?ioTypeMap,
-      !argTypeName: "u32",
+      !argTypeName: "U32",
       !argName: "inValue",
       !setterName: "appendUIntBE",
       !compilerArg:false
@@ -131,7 +131,7 @@ final class @DataTypeDeclarationAST : @semanticDeclarationAST {
     enterModifierWithInputArgument (
       !?setterMap,
       !?ioTypeMap,
-      !argTypeName: "u32",
+      !argTypeName: "U32",
       !argName: "inValue",
       !setterName: "appendUIntLE",
       !compilerArg: false

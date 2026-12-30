@@ -40,7 +40,7 @@ func transformLabelMap (?let [@nonTerminalLabelAST] inLabels) -> @nonterminalSym
 override proc @semanticInstructionAST.transformInstructionForGrammarAnalysis
   (?!usedTerminalMap:@terminalSymbolsMapForGrammarAnalysis _ioActuallyUsedTerminalSymbolMap,
   ?nonTerminalSymbolMap:let @nonTerminalSymbolMapForGrammarAnalysis _inNonTerminalSymbolMap,
-  ?!addedTerminalIndex:@u32 _ioAddedNonTerminalIndex,
+  ?!addedTerminalIndex:@U32 _ioAddedNonTerminalIndex,
   ?![@abstractSyntaxInstructionForGrammarAnalysis] _ioSyntaxInstructionList ) {
 }
 
@@ -50,7 +50,7 @@ proc transformInstructionListForGrammarAnalysis
   (let [@syntaxInstructionAST] inInstructionList,
   ?!usedTerminalMap:@terminalSymbolsMapForGrammarAnalysis ioActuallyUsedTerminalSymbolMap,
   ?nonTerminalSymbolMap:let @nonTerminalSymbolMapForGrammarAnalysis inNonTerminalSymbolMap,
-  ?!addedTerminalIndex:@u32 ioAddedNonTerminalIndex,
+  ?!addedTerminalIndex:@U32 ioAddedNonTerminalIndex,
   ?![@abstractSyntaxInstructionForGrammarAnalysis] ioSyntaxInstructionList ) {
   for instruction in inInstructionList do
     instruction.transformInstructionForGrammarAnalysis (

@@ -1008,7 +1008,7 @@ final class @inputSingleJokerActualParameterAST : @actualParameterAST {
 
 final class @inputJokerActualParameterAST : @actualParameterAST {
   public let @Location mQualifierLocation
-  public let @u32 mJokerIndex
+  public let @U32 mJokerIndex
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

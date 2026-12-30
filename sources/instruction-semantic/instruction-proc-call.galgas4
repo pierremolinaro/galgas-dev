@@ -92,7 +92,7 @@ final class @procCallInstructionForGeneration : @semanticInstructionForGeneratio
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc generateInstruction (?!@StringSet ioInclusionSet,
-                                     ?!@u32 ioTemporaryVariableIndex,
+                                     ?!@U32 ioTemporaryVariableIndex,
                                      ?!@StringSet ioUnusedVariableCppNameSet,
                                      @Bool _inGenerateSyntaxDirectedTranslationString,
                                      ?!@String ioGeneratedCode) {

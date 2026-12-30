@@ -169,7 +169,7 @@ final class @localVariableDeclarationForGeneration : @semanticInstructionForGene
 //································································································
 
 override proc @localVariableDeclarationForGeneration.generateInstruction (?!@StringSet ioInclusionSet,
-  ?!@u32 _ioTemporaryVariableIndex,
+  ?!@U32 _ioTemporaryVariableIndex,
   ?!@StringSet _ioUnusedVariableCppNameSet,
   let @Bool _inGenerateSyntaxDirectedTranslationString,
   ?!@String ioGeneratedCode) {

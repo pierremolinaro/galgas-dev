@@ -4,7 +4,7 @@ abstract class @cExpression {
 }
 
 final class @cConst : @cExpression {
-  public let @lu32 mValue
+  public let @lU32 mValue
 }
 
 final class @cAdd : @cExpression {

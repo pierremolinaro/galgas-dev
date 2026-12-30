@@ -247,7 +247,7 @@ final class @localVariableOrConstantDeclarationWithSourceExpressionForGeneration
 
 override proc @undefinedLocalConstantDeclarationForGeneration.generateInstruction (
   ?!@StringSet ioInclusionSet,
-  ?!@u32 _ioTemporaryVariableIndex,
+  ?!@U32 _ioTemporaryVariableIndex,
   ?!@StringSet _ioUnusedVariableCppNameSet,
   let @Bool _inGenerateSyntaxDirectedTranslationString,
   ?!@String ioGeneratedCode) {
@@ -259,7 +259,7 @@ override proc @undefinedLocalConstantDeclarationForGeneration.generateInstructio
 
 override proc @localVariableOrConstantDeclarationWithSourceExpressionForGeneration.generateInstruction (
                                 ?!@StringSet ioInclusionSet,
-    								   ?!@u32 ioTemporaryVariableIndex,
+    								   ?!@U32 ioTemporaryVariableIndex,
                        			?!@StringSet ioUnusedVariableCppNameSet,
                                 let @Bool _inGenerateSyntaxDirectedTranslationString,
                                 ?!@String ioGeneratedCode) {

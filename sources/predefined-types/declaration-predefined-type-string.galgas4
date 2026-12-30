@@ -222,7 +222,7 @@ final class @StringTypeDeclarationAST : @semanticDeclarationAST {
       !argTypeName1:"Char",
       !argName1:"inChar",
       !argLabel2: "",
-      !argTypeName2:"u32",
+      !argTypeName2:"U32",
       !argName2:"inCount",
       !resultTypeName:"String",
       !hasLexiqueArg:false
@@ -297,7 +297,7 @@ final class @StringTypeDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap,
       !getterName: "removingFirst",
       !argSelector: "",
-      !argType: "u32",
+      !argType: "U32",
       !argName: "inCount",
       !returnedTypeName: "String",
       !hasCompilerArgument: true
@@ -327,7 +327,7 @@ final class @StringTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "count",
-      !returnedTypeName:"u32",
+      !returnedTypeName:"U32",
       !hasCompilerArgument: false
     )
     enterBaseGetterWithoutArgument (
@@ -411,7 +411,7 @@ final class @StringTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "utf8Length",
-      !returnedTypeName:"u32",
+      !returnedTypeName:"U32",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithArgument (
@@ -467,7 +467,7 @@ final class @StringTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "decimalUnsignedNumber",
-      !returnedTypeName:"u32",
+      !returnedTypeName:"U32",
       !hasCompilerArgument:true
     )
     enterBaseGetterWithoutArgument (
@@ -558,7 +558,7 @@ final class @StringTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "capacity",
-      !returnedTypeName: "u32",
+      !returnedTypeName: "U32",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
@@ -670,7 +670,7 @@ final class @StringTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "currentColumn",
-      !returnedTypeName:"u32",
+      !returnedTypeName:"U32",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
@@ -719,7 +719,7 @@ final class @StringTypeDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap,
       !getterName: "characterAtIndex",
       !argSelector: "",
-      !argType: "u32", !argName: "inIndex",
+      !argType: "U32", !argName: "inIndex",
       !returnedTypeName:"Char",
       !hasCompilerArgument:true
     )
@@ -750,7 +750,7 @@ final class @StringTypeDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap,
       !getterName: "removingCharacterAtIndex",
       !argSelector: "",
-      !argType: "u32", !argName: "inIndex",
+      !argType: "U32", !argName: "inIndex",
       !returnedTypeName:"String",
       !hasCompilerArgument:true
     )
@@ -759,7 +759,7 @@ final class @StringTypeDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap,
       !getterName: "subStringFromIndex",
       !argSelector: "",
-      !argType: "u32", !argName: "inIndex",
+      !argType: "U32", !argName: "inIndex",
       !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
@@ -768,7 +768,7 @@ final class @StringTypeDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap,
       !getterName: "rightSubString",
       !argSelector: "",
-      !argType: "u32", !argName: "inLength",
+      !argType: "U32", !argName: "inLength",
       !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
@@ -777,7 +777,7 @@ final class @StringTypeDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap,
       !getterName: "leftSubString",
       !argSelector: "",
-      !argType: "u32", !argName: "inLength",
+      !argType: "U32", !argName: "inLength",
       !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
@@ -785,8 +785,8 @@ final class @StringTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "subString",
-      !arg1Selector: "", !arg1TypeName: "u32", !arg1Name: "inStart",
-      !arg2Selector: "", !arg2TypeName: "u32", !arg2Name: "inLength",
+      !arg1Selector: "", !arg1TypeName: "U32", !arg1Name: "inStart",
+      !arg2Selector: "", !arg2TypeName: "U32", !arg2Name: "inLength",
       !returnedTypeName:"String",
       !hasCompilerArgument:false
     )
@@ -819,7 +819,7 @@ final class @StringTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "leftPadding",
-      !arg1Selector: "", !arg1TypeName: "u32", !arg1Name: "inPaddedStringLength",
+      !arg1Selector: "", !arg1TypeName: "U32", !arg1Name: "inPaddedStringLength",
       !arg2Selector: "", !arg2TypeName: "Char", !arg2Name: "inPaddingChar",
       !returnedTypeName:"String",
       !hasCompilerArgument:false
@@ -828,7 +828,7 @@ final class @StringTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "rightPadding",
-      !arg1Selector: "", !arg1TypeName: "u32", !arg1Name: "inPaddedStringLength",
+      !arg1Selector: "", !arg1TypeName: "U32", !arg1Name: "inPaddedStringLength",
       !arg2Selector: "", !arg2TypeName: "Char", !arg2Name: "inPaddingChar",
       !returnedTypeName:"String",
       !hasCompilerArgument:false
@@ -837,7 +837,7 @@ final class @StringTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "leftAndRightPadding",
-      !arg1Selector: "", !arg1TypeName: "u32", !arg1Name: "inPaddedStringLength",
+      !arg1Selector: "", !arg1TypeName: "U32", !arg1Name: "inPaddedStringLength",
       !arg2Selector: "", !arg2TypeName: "Char", !arg2Name: "inPaddingChar",
       !returnedTypeName:"String",
       !hasCompilerArgument:false
@@ -902,7 +902,7 @@ final class @StringTypeDeclarationAST : @semanticDeclarationAST {
     enterModifierWithInputArgument (
       !?setterMap,
       !?ioTypeMap,
-      !argTypeName:"u32",
+      !argTypeName:"U32",
       !argName:"inCapacity",
       !setterName:"setCapacity",
       !compilerArg:true
@@ -910,7 +910,7 @@ final class @StringTypeDeclarationAST : @semanticDeclarationAST {
     enterModifierWithInputArgument (
       !?setterMap,
       !?ioTypeMap,
-      !argTypeName:"u32",
+      !argTypeName:"U32",
       !argName:"inAmount",
       !setterName:"incIndentation",
       !compilerArg:true
@@ -918,7 +918,7 @@ final class @StringTypeDeclarationAST : @semanticDeclarationAST {
     enterModifierWithInputArgument (
       !?setterMap,
       !?ioTypeMap,
-      !argTypeName:"u32",
+      !argTypeName:"U32",
       !argName:"inAmount",
       !setterName:"decIndentation",
       !compilerArg:true
@@ -926,7 +926,7 @@ final class @StringTypeDeclarationAST : @semanticDeclarationAST {
     enterModifierWithInputArgument (
       !?setterMap,
       !?ioTypeMap,
-      !argTypeName:"u32",
+      !argTypeName:"U32",
       !argName:"inColumnIndex",
       !setterName:"appendSpacesUntilColumn",
       !compilerArg:true
@@ -936,7 +936,7 @@ final class @StringTypeDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap,
       !arg1TypeName:"Char",
       !arg1Name:"inChar",
-      !arg2TypeName:"u32",
+      !arg2TypeName:"U32",
       !arg2Name:"inIndex",
       !setterName:"setCharacterAtIndex",
       !compilerArg:true
@@ -946,7 +946,7 @@ final class @StringTypeDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap,
       !arg1TypeName:"Char",
       !arg1Name:"inChar",
-      !arg2TypeName:"u32",
+      !arg2TypeName:"U32",
       !arg2Name:"inIndex",
       !setterName:"insertCharacterAtIndex",
       !compilerArg:true
@@ -956,7 +956,7 @@ final class @StringTypeDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap,
       !outputArgTypeName:"Char",
       !outputArgName:"outChar",
-      !inputArgTypeName:"u32",
+      !inputArgTypeName:"U32",
       !inputArgName:"inIndex",
       !setterName:"removeCharacterAtIndex",
       !compilerArg:true
@@ -1035,7 +1035,7 @@ final class @StringTypeDeclarationAST : @semanticDeclarationAST {
     !?initializerMap.enter (
       !args: [
         @("repeating".nowhere, "String".nowhere, "inString".nowhere, false, true),
-        @("count".nowhere, "u32".nowhere, "inCount".nowhere, false, true)
+        @("count".nowhere, "U32".nowhere, "inCount".nowhere, false, true)
       ],
       !hasCompilerArg: false,
       !?ioTypeMap

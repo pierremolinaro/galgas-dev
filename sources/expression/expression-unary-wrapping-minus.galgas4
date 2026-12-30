@@ -100,7 +100,7 @@ final class @unaryWrappingMinusExpressionForGeneration : @semanticExpressionForG
 override proc @unaryWrappingMinusExpressionForGeneration.generateExpression
   (?!@String ioGeneratedCode,
   ?!@StringSet ioInclusionSet,
-  ?!@u32 ioTemporaryVariableIndex,
+  ?!@U32 ioTemporaryVariableIndex,
   ?!@StringSet ioUnusedVariableCppNameSet,
   !@String outCppExpression ) {
   self.mExpression.mResultType.addHeaderFileName (!?ioInclusionSet)

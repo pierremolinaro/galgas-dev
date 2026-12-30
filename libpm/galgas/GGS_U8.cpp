@@ -523,7 +523,7 @@ GGS_U_38_ GGS_U_38_::modulo_operation (const GGS_U_38_ & inOperand,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_U_38_ GGS_U_38_::left_shift_operation (const GGS_u_33__32_ inOperand,
+GGS_U_38_ GGS_U_38_::left_shift_operation (const GGS_U_33__32_ inOperand,
                                            class Compiler * /* inCompiler*/
                                            COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_U_38_ result ;
@@ -551,7 +551,7 @@ GGS_U_38_ GGS_U_38_::left_shift_operation (const GGS_BigInt inShiftOperand,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_U_38_ GGS_U_38_::right_shift_operation (const GGS_u_33__32_ inOperand,
+GGS_U_38_ GGS_U_38_::right_shift_operation (const GGS_U_33__32_ inOperand,
                                             Compiler * /* inCompiler*/
                                             COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_U_38_ result ;

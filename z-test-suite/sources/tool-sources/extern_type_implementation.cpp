@@ -24,7 +24,7 @@ void GGS_complex::drop (void) {
 
 //----------------------------------------------------------------------------------------
 
-GGS_string GGS_complex::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_complex::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (mIsValid) {
     s = "{" ;
@@ -35,7 +35,7 @@ GGS_string GGS_complex::getter_description (UNUSED_LOCATION_ARGS) const {
   }else{
     s = "<not built>" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //----------------------------------------------------------------------------------------

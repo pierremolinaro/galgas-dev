@@ -73,7 +73,7 @@ final class @buildOptionValueDeclarationAST : @semanticDeclarationAST {
         !returnedType: stringType
       )
     end  
-    !?ioTypeMap.makeEntry ("u32".nowhere, ?let u32Type)
+    !?ioTypeMap.makeEntry ("U32".nowhere, ?let u32Type)
     for u32Option in ioSemanticContext.projectSettings.u32BuildOptionArray do
       !?classFunctionMap.insertKey (
         u32Option.mIdentifier,
@@ -305,8 +305,8 @@ UIntCommandLineOption gBuildOption_#(!sortedOption.mIdentifier.string.identifier
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_#(!type_identifier)#::class_func_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
-  return GGS_u_33__32_ (gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)#.readProperty_value ()) ;
+GGS_U_33__32_ GGS_#(!type_identifier)#::class_func_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
+  return GGS_U_33__32_ (gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)#.readProperty_value ()) ;
 }
 
 #(end

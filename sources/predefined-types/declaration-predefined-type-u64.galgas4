@@ -148,16 +148,16 @@ final class @U64TypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"u32",
-      !returnedTypeName:"u32",
+      !returnedTypeName:"U32",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWith2Arguments (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"uintSlice",
-      "u32", "inStartBit",
-      "u32", "inBitCount",
-      !returnedTypeName:"u32",
+      "U32", "inStartBit",
+      "U32", "inBitCount",
+      !returnedTypeName:"U32",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWithoutArgument (
@@ -180,7 +180,7 @@ final class @U64TypeDeclarationAST : @semanticDeclarationAST {
       !getterName:"hexStringSeparatedBy",
       "Char",
       "inSeparator",
-      "u32",
+      "U32",
       "inGroupCount",
       !returnedTypeName:"String",
       !hasCompilerArgument:true

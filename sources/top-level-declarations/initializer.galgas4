@@ -309,7 +309,7 @@ private proc generateInitializer (let @unifiedTypeMapEntry inReceiverType,
     unusedVariableCppNameSet ++= formalArg.mFormalArgumentCppName
   end
 //--- Generate body
-  var @u32 temporaryVariableIndex = 0
+  var @U32 temporaryVariableIndex = 0
   var @String routineBody = ""
   !?routineBody.incIndentation (2)
   for entry in inInstructionList do
@@ -334,7 +334,7 @@ private proc generateInitializer (let @unifiedTypeMapEntry inReceiverType,
     outGeneratedCode = "GGS_" + className.identifierRepresentation
        + " GGS_" + className.identifierRepresentation
        + "::" + inInitializerName.identifierRepresentation + " ("
-    let @u32 colRef = outGeneratedCode.currentColumn
+    let @U32 colRef = outGeneratedCode.currentColumn
   //---
     for formalArg in inFormalArgumentList do
       if formalArg.mIsConstant then
@@ -364,7 +364,7 @@ private proc generateInitializer (let @unifiedTypeMapEntry inReceiverType,
     outGeneratedCode = "GGS_" + className.identifierRepresentation
        + " GGS_" + className.identifierRepresentation
        + "::" + inInitializerName.identifierRepresentation + " ("
-    let @u32 colRef = outGeneratedCode.currentColumn
+    let @U32 colRef = outGeneratedCode.currentColumn
   //---
     for formalArg in inFormalArgumentList do
       if formalArg.mIsConstant then

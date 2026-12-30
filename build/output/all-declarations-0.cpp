@@ -73,10 +73,10 @@ GGS_String GGS__5B_actualParameterAST_5D_::getter_description (UNUSED_LOCATION_A
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B_actualParameterAST_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS__5B_actualParameterAST_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -130,7 +130,7 @@ void GGS__5B_actualParameterAST_5D_::setter_removeAll (Compiler * /* inCompiler 
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_actualParameterAST_5D_::setter_insert (const GGS_actualParameterAST inValue,
-                                                    const GGS_u_33__32_ inInsertionIndex,
+                                                    const GGS_U_33__32_ inInsertionIndex,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
@@ -151,7 +151,7 @@ void GGS__5B_actualParameterAST_5D_::setter_insert (const GGS_actualParameterAST
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_actualParameterAST_5D_::setter_remove (GGS_actualParameterAST & outValue,
-                                                    const GGS_u_33__32_ inRemoveIndex,
+                                                    const GGS_U_33__32_ inRemoveIndex,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) {
   outValue.drop () ;
@@ -207,7 +207,7 @@ void GGS__5B_actualParameterAST_5D_::setter_removeLast (GGS_actualParameterAST &
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_actualParameterAST_5D_ GGS__5B_actualParameterAST_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+GGS__5B_actualParameterAST_5D_ GGS__5B_actualParameterAST_5D_::getter_removingFirst (const GGS_U_33__32_ & inCount,
                                                                                      Compiler * inCompiler
                                                                                      COMMA_LOCATION_ARGS) const {
   GGS__5B_actualParameterAST_5D_ result ;
@@ -236,7 +236,7 @@ GGS__5B_actualParameterAST_5D_ GGS__5B_actualParameterAST_5D_::getter_removingFi
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_actualParameterAST_5D_ GGS__5B_actualParameterAST_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+GGS__5B_actualParameterAST_5D_ GGS__5B_actualParameterAST_5D_::getter_removingLast (const GGS_U_33__32_ & inCount,
                                                                                     Compiler * inCompiler
                                                                                     COMMA_LOCATION_ARGS) const {
   GGS__5B_actualParameterAST_5D_ result ;
@@ -265,8 +265,8 @@ GGS__5B_actualParameterAST_5D_ GGS__5B_actualParameterAST_5D_::getter_removingLa
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_actualParameterAST_5D_ GGS__5B_actualParameterAST_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
-                                                                               const GGS_u_33__32_ & inLength,
+GGS__5B_actualParameterAST_5D_ GGS__5B_actualParameterAST_5D_::getter_sublist (const GGS_U_33__32_ & inStartIndex,
+                                                                               const GGS_U_33__32_ & inLength,
                                                                                Compiler * inCompiler
                                                                                COMMA_LOCATION_ARGS) const {
   GGS__5B_actualParameterAST_5D_ result ;
@@ -334,7 +334,7 @@ GGS_actualParameterAST GGS__5B_actualParameterAST_5D_::getter_last (Compiler * i
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_actualParameterAST GGS__5B_actualParameterAST_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_actualParameterAST GGS__5B_actualParameterAST_5D_::readSubscript__3F_ (const GGS_U_33__32_ & inIndex,
                                                                            Compiler * inCompiler
                                                                            COMMA_LOCATION_ARGS) const {
   GGS_actualParameterAST result ;
@@ -356,7 +356,7 @@ GGS_actualParameterAST GGS__5B_actualParameterAST_5D_::readSubscript__3F_ (const
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_actualParameterAST_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+void GGS__5B_actualParameterAST_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
                                                           const GGS_actualParameterAST inValue,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) {
@@ -530,10 +530,10 @@ GGS_String GGS__5B_semanticInstructionForGeneration_5D_::getter_description (UNU
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B_semanticInstructionForGeneration_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS__5B_semanticInstructionForGeneration_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -587,7 +587,7 @@ void GGS__5B_semanticInstructionForGeneration_5D_::setter_removeAll (Compiler * 
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_semanticInstructionForGeneration_5D_::setter_insert (const GGS_semanticInstructionForGeneration inValue,
-                                                                  const GGS_u_33__32_ inInsertionIndex,
+                                                                  const GGS_U_33__32_ inInsertionIndex,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
@@ -608,7 +608,7 @@ void GGS__5B_semanticInstructionForGeneration_5D_::setter_insert (const GGS_sema
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_semanticInstructionForGeneration_5D_::setter_remove (GGS_semanticInstructionForGeneration & outValue,
-                                                                  const GGS_u_33__32_ inRemoveIndex,
+                                                                  const GGS_U_33__32_ inRemoveIndex,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) {
   outValue.drop () ;
@@ -664,7 +664,7 @@ void GGS__5B_semanticInstructionForGeneration_5D_::setter_removeLast (GGS_semant
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_semanticInstructionForGeneration_5D_ GGS__5B_semanticInstructionForGeneration_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+GGS__5B_semanticInstructionForGeneration_5D_ GGS__5B_semanticInstructionForGeneration_5D_::getter_removingFirst (const GGS_U_33__32_ & inCount,
                                                                                                                  Compiler * inCompiler
                                                                                                                  COMMA_LOCATION_ARGS) const {
   GGS__5B_semanticInstructionForGeneration_5D_ result ;
@@ -693,7 +693,7 @@ GGS__5B_semanticInstructionForGeneration_5D_ GGS__5B_semanticInstructionForGener
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_semanticInstructionForGeneration_5D_ GGS__5B_semanticInstructionForGeneration_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+GGS__5B_semanticInstructionForGeneration_5D_ GGS__5B_semanticInstructionForGeneration_5D_::getter_removingLast (const GGS_U_33__32_ & inCount,
                                                                                                                 Compiler * inCompiler
                                                                                                                 COMMA_LOCATION_ARGS) const {
   GGS__5B_semanticInstructionForGeneration_5D_ result ;
@@ -722,8 +722,8 @@ GGS__5B_semanticInstructionForGeneration_5D_ GGS__5B_semanticInstructionForGener
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_semanticInstructionForGeneration_5D_ GGS__5B_semanticInstructionForGeneration_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
-                                                                                                           const GGS_u_33__32_ & inLength,
+GGS__5B_semanticInstructionForGeneration_5D_ GGS__5B_semanticInstructionForGeneration_5D_::getter_sublist (const GGS_U_33__32_ & inStartIndex,
+                                                                                                           const GGS_U_33__32_ & inLength,
                                                                                                            Compiler * inCompiler
                                                                                                            COMMA_LOCATION_ARGS) const {
   GGS__5B_semanticInstructionForGeneration_5D_ result ;
@@ -791,7 +791,7 @@ GGS_semanticInstructionForGeneration GGS__5B_semanticInstructionForGeneration_5D
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_semanticInstructionForGeneration GGS__5B_semanticInstructionForGeneration_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_semanticInstructionForGeneration GGS__5B_semanticInstructionForGeneration_5D_::readSubscript__3F_ (const GGS_U_33__32_ & inIndex,
                                                                                                        Compiler * inCompiler
                                                                                                        COMMA_LOCATION_ARGS) const {
   GGS_semanticInstructionForGeneration result ;
@@ -813,7 +813,7 @@ GGS_semanticInstructionForGeneration GGS__5B_semanticInstructionForGeneration_5D
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_semanticInstructionForGeneration_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+void GGS__5B_semanticInstructionForGeneration_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
                                                                         const GGS_semanticInstructionForGeneration inValue,
                                                                         Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) {
@@ -987,10 +987,10 @@ GGS_String GGS__5B_actualParameterForGeneration_5D_::getter_description (UNUSED_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B_actualParameterForGeneration_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS__5B_actualParameterForGeneration_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -1044,7 +1044,7 @@ void GGS__5B_actualParameterForGeneration_5D_::setter_removeAll (Compiler * /* i
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_actualParameterForGeneration_5D_::setter_insert (const GGS_actualParameterForGeneration inValue,
-                                                              const GGS_u_33__32_ inInsertionIndex,
+                                                              const GGS_U_33__32_ inInsertionIndex,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
@@ -1065,7 +1065,7 @@ void GGS__5B_actualParameterForGeneration_5D_::setter_insert (const GGS_actualPa
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_actualParameterForGeneration_5D_::setter_remove (GGS_actualParameterForGeneration & outValue,
-                                                              const GGS_u_33__32_ inRemoveIndex,
+                                                              const GGS_U_33__32_ inRemoveIndex,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) {
   outValue.drop () ;
@@ -1121,7 +1121,7 @@ void GGS__5B_actualParameterForGeneration_5D_::setter_removeLast (GGS_actualPara
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_actualParameterForGeneration_5D_ GGS__5B_actualParameterForGeneration_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+GGS__5B_actualParameterForGeneration_5D_ GGS__5B_actualParameterForGeneration_5D_::getter_removingFirst (const GGS_U_33__32_ & inCount,
                                                                                                          Compiler * inCompiler
                                                                                                          COMMA_LOCATION_ARGS) const {
   GGS__5B_actualParameterForGeneration_5D_ result ;
@@ -1150,7 +1150,7 @@ GGS__5B_actualParameterForGeneration_5D_ GGS__5B_actualParameterForGeneration_5D
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_actualParameterForGeneration_5D_ GGS__5B_actualParameterForGeneration_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+GGS__5B_actualParameterForGeneration_5D_ GGS__5B_actualParameterForGeneration_5D_::getter_removingLast (const GGS_U_33__32_ & inCount,
                                                                                                         Compiler * inCompiler
                                                                                                         COMMA_LOCATION_ARGS) const {
   GGS__5B_actualParameterForGeneration_5D_ result ;
@@ -1179,8 +1179,8 @@ GGS__5B_actualParameterForGeneration_5D_ GGS__5B_actualParameterForGeneration_5D
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_actualParameterForGeneration_5D_ GGS__5B_actualParameterForGeneration_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
-                                                                                                   const GGS_u_33__32_ & inLength,
+GGS__5B_actualParameterForGeneration_5D_ GGS__5B_actualParameterForGeneration_5D_::getter_sublist (const GGS_U_33__32_ & inStartIndex,
+                                                                                                   const GGS_U_33__32_ & inLength,
                                                                                                    Compiler * inCompiler
                                                                                                    COMMA_LOCATION_ARGS) const {
   GGS__5B_actualParameterForGeneration_5D_ result ;
@@ -1248,7 +1248,7 @@ GGS_actualParameterForGeneration GGS__5B_actualParameterForGeneration_5D_::gette
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_actualParameterForGeneration GGS__5B_actualParameterForGeneration_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_actualParameterForGeneration GGS__5B_actualParameterForGeneration_5D_::readSubscript__3F_ (const GGS_U_33__32_ & inIndex,
                                                                                                Compiler * inCompiler
                                                                                                COMMA_LOCATION_ARGS) const {
   GGS_actualParameterForGeneration result ;
@@ -1270,7 +1270,7 @@ GGS_actualParameterForGeneration GGS__5B_actualParameterForGeneration_5D_::readS
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_actualParameterForGeneration_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+void GGS__5B_actualParameterForGeneration_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
                                                                     const GGS_actualParameterForGeneration inValue,
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) {
@@ -1532,10 +1532,10 @@ GGS_String GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_::getter_descr
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -1589,7 +1589,7 @@ void GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_::setter_removeAll (
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_::setter_insert (const GGS_abstractSyntaxInstructionForGrammarAnalysis inValue,
-                                                                             const GGS_u_33__32_ inInsertionIndex,
+                                                                             const GGS_U_33__32_ inInsertionIndex,
                                                                              Compiler * inCompiler
                                                                              COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
@@ -1610,7 +1610,7 @@ void GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_::setter_insert (con
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_::setter_remove (GGS_abstractSyntaxInstructionForGrammarAnalysis & outValue,
-                                                                             const GGS_u_33__32_ inRemoveIndex,
+                                                                             const GGS_U_33__32_ inRemoveIndex,
                                                                              Compiler * inCompiler
                                                                              COMMA_LOCATION_ARGS) {
   outValue.drop () ;
@@ -1666,7 +1666,7 @@ void GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_::setter_removeLast 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_::getter_removingFirst (const GGS_U_33__32_ & inCount,
                                                                                                                                        Compiler * inCompiler
                                                                                                                                        COMMA_LOCATION_ARGS) const {
   GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ result ;
@@ -1695,7 +1695,7 @@ GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ GGS__5B_abstractSyntaxIn
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_::getter_removingLast (const GGS_U_33__32_ & inCount,
                                                                                                                                       Compiler * inCompiler
                                                                                                                                       COMMA_LOCATION_ARGS) const {
   GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ result ;
@@ -1724,8 +1724,8 @@ GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ GGS__5B_abstractSyntaxIn
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
-                                                                                                                                 const GGS_u_33__32_ & inLength,
+GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_::getter_sublist (const GGS_U_33__32_ & inStartIndex,
+                                                                                                                                 const GGS_U_33__32_ & inLength,
                                                                                                                                  Compiler * inCompiler
                                                                                                                                  COMMA_LOCATION_ARGS) const {
   GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ result ;
@@ -1793,7 +1793,7 @@ GGS_abstractSyntaxInstructionForGrammarAnalysis GGS__5B_abstractSyntaxInstructio
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_abstractSyntaxInstructionForGrammarAnalysis GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_abstractSyntaxInstructionForGrammarAnalysis GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_::readSubscript__3F_ (const GGS_U_33__32_ & inIndex,
                                                                                                                              Compiler * inCompiler
                                                                                                                              COMMA_LOCATION_ARGS) const {
   GGS_abstractSyntaxInstructionForGrammarAnalysis result ;
@@ -1815,7 +1815,7 @@ GGS_abstractSyntaxInstructionForGrammarAnalysis GGS__5B_abstractSyntaxInstructio
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+void GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
                                                                                    const GGS_abstractSyntaxInstructionForGrammarAnalysis inValue,
                                                                                    Compiler * inCompiler
                                                                                    COMMA_LOCATION_ARGS) {
@@ -2511,10 +2511,10 @@ GGS_String GGS__5B_fixitElementAST_5D_::getter_description (UNUSED_LOCATION_ARGS
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B_fixitElementAST_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS__5B_fixitElementAST_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -2568,7 +2568,7 @@ void GGS__5B_fixitElementAST_5D_::setter_removeAll (Compiler * /* inCompiler */
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_fixitElementAST_5D_::setter_insert (const GGS_fixitElementAST inValue,
-                                                 const GGS_u_33__32_ inInsertionIndex,
+                                                 const GGS_U_33__32_ inInsertionIndex,
                                                  Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
@@ -2589,7 +2589,7 @@ void GGS__5B_fixitElementAST_5D_::setter_insert (const GGS_fixitElementAST inVal
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_fixitElementAST_5D_::setter_remove (GGS_fixitElementAST & outValue,
-                                                 const GGS_u_33__32_ inRemoveIndex,
+                                                 const GGS_U_33__32_ inRemoveIndex,
                                                  Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) {
   outValue.drop () ;
@@ -2645,7 +2645,7 @@ void GGS__5B_fixitElementAST_5D_::setter_removeLast (GGS_fixitElementAST & outVa
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_fixitElementAST_5D_ GGS__5B_fixitElementAST_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+GGS__5B_fixitElementAST_5D_ GGS__5B_fixitElementAST_5D_::getter_removingFirst (const GGS_U_33__32_ & inCount,
                                                                                Compiler * inCompiler
                                                                                COMMA_LOCATION_ARGS) const {
   GGS__5B_fixitElementAST_5D_ result ;
@@ -2674,7 +2674,7 @@ GGS__5B_fixitElementAST_5D_ GGS__5B_fixitElementAST_5D_::getter_removingFirst (c
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_fixitElementAST_5D_ GGS__5B_fixitElementAST_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+GGS__5B_fixitElementAST_5D_ GGS__5B_fixitElementAST_5D_::getter_removingLast (const GGS_U_33__32_ & inCount,
                                                                               Compiler * inCompiler
                                                                               COMMA_LOCATION_ARGS) const {
   GGS__5B_fixitElementAST_5D_ result ;
@@ -2703,8 +2703,8 @@ GGS__5B_fixitElementAST_5D_ GGS__5B_fixitElementAST_5D_::getter_removingLast (co
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_fixitElementAST_5D_ GGS__5B_fixitElementAST_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
-                                                                         const GGS_u_33__32_ & inLength,
+GGS__5B_fixitElementAST_5D_ GGS__5B_fixitElementAST_5D_::getter_sublist (const GGS_U_33__32_ & inStartIndex,
+                                                                         const GGS_U_33__32_ & inLength,
                                                                          Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) const {
   GGS__5B_fixitElementAST_5D_ result ;
@@ -2772,7 +2772,7 @@ GGS_fixitElementAST GGS__5B_fixitElementAST_5D_::getter_last (Compiler * inCompi
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_fixitElementAST GGS__5B_fixitElementAST_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_fixitElementAST GGS__5B_fixitElementAST_5D_::readSubscript__3F_ (const GGS_U_33__32_ & inIndex,
                                                                      Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) const {
   GGS_fixitElementAST result ;
@@ -2794,7 +2794,7 @@ GGS_fixitElementAST GGS__5B_fixitElementAST_5D_::readSubscript__3F_ (const GGS_u
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_fixitElementAST_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+void GGS__5B_fixitElementAST_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
                                                        const GGS_fixitElementAST inValue,
                                                        Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) {
@@ -3172,10 +3172,10 @@ GGS_String GGS__5B_fixitElementForGeneration_5D_::getter_description (UNUSED_LOC
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B_fixitElementForGeneration_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS__5B_fixitElementForGeneration_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -3229,7 +3229,7 @@ void GGS__5B_fixitElementForGeneration_5D_::setter_removeAll (Compiler * /* inCo
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_fixitElementForGeneration_5D_::setter_insert (const GGS_fixitElementForGeneration inValue,
-                                                           const GGS_u_33__32_ inInsertionIndex,
+                                                           const GGS_U_33__32_ inInsertionIndex,
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
@@ -3250,7 +3250,7 @@ void GGS__5B_fixitElementForGeneration_5D_::setter_insert (const GGS_fixitElemen
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_fixitElementForGeneration_5D_::setter_remove (GGS_fixitElementForGeneration & outValue,
-                                                           const GGS_u_33__32_ inRemoveIndex,
+                                                           const GGS_U_33__32_ inRemoveIndex,
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) {
   outValue.drop () ;
@@ -3306,7 +3306,7 @@ void GGS__5B_fixitElementForGeneration_5D_::setter_removeLast (GGS_fixitElementF
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_fixitElementForGeneration_5D_ GGS__5B_fixitElementForGeneration_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+GGS__5B_fixitElementForGeneration_5D_ GGS__5B_fixitElementForGeneration_5D_::getter_removingFirst (const GGS_U_33__32_ & inCount,
                                                                                                    Compiler * inCompiler
                                                                                                    COMMA_LOCATION_ARGS) const {
   GGS__5B_fixitElementForGeneration_5D_ result ;
@@ -3335,7 +3335,7 @@ GGS__5B_fixitElementForGeneration_5D_ GGS__5B_fixitElementForGeneration_5D_::get
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_fixitElementForGeneration_5D_ GGS__5B_fixitElementForGeneration_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+GGS__5B_fixitElementForGeneration_5D_ GGS__5B_fixitElementForGeneration_5D_::getter_removingLast (const GGS_U_33__32_ & inCount,
                                                                                                   Compiler * inCompiler
                                                                                                   COMMA_LOCATION_ARGS) const {
   GGS__5B_fixitElementForGeneration_5D_ result ;
@@ -3364,8 +3364,8 @@ GGS__5B_fixitElementForGeneration_5D_ GGS__5B_fixitElementForGeneration_5D_::get
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_fixitElementForGeneration_5D_ GGS__5B_fixitElementForGeneration_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
-                                                                                             const GGS_u_33__32_ & inLength,
+GGS__5B_fixitElementForGeneration_5D_ GGS__5B_fixitElementForGeneration_5D_::getter_sublist (const GGS_U_33__32_ & inStartIndex,
+                                                                                             const GGS_U_33__32_ & inLength,
                                                                                              Compiler * inCompiler
                                                                                              COMMA_LOCATION_ARGS) const {
   GGS__5B_fixitElementForGeneration_5D_ result ;
@@ -3433,7 +3433,7 @@ GGS_fixitElementForGeneration GGS__5B_fixitElementForGeneration_5D_::getter_last
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_fixitElementForGeneration GGS__5B_fixitElementForGeneration_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_fixitElementForGeneration GGS__5B_fixitElementForGeneration_5D_::readSubscript__3F_ (const GGS_U_33__32_ & inIndex,
                                                                                          Compiler * inCompiler
                                                                                          COMMA_LOCATION_ARGS) const {
   GGS_fixitElementForGeneration result ;
@@ -3455,7 +3455,7 @@ GGS_fixitElementForGeneration GGS__5B_fixitElementForGeneration_5D_::readSubscri
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_fixitElementForGeneration_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+void GGS__5B_fixitElementForGeneration_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
                                                                  const GGS_fixitElementForGeneration inValue,
                                                                  Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) {
@@ -3511,7 +3511,7 @@ GGS_fixitElementForGeneration UpEnumerator__5B_fixitElementForGeneration_5D_::cu
 
 void extensionMethod_generateFixIt (const GGS__5B_fixitElementForGeneration_5D_ inObject,
                                     GGS_StringSet & ioArgument_ioInclusionSet,
-                                    GGS_u_33__32_ & ioArgument_ioTemporaryVariableIndex,
+                                    GGS_U_33__32_ & ioArgument_ioTemporaryVariableIndex,
                                     GGS_StringSet & ioArgument_ioUnusedVariableCppNameSet,
                                     const GGS_Bool /* constinArgument__5F_inGenerateSyntaxDirectedTranslationString */,
                                     GGS_String & ioArgument_ioGeneratedCode,
@@ -3520,7 +3520,7 @@ void extensionMethod_generateFixIt (const GGS__5B_fixitElementForGeneration_5D_ 
                                     COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outFixItArrayCppName.drop () ; // Release 'out' argument
   outArgument_outFixItArrayCppName = GGS_String ("fixItArray").add_operation (ioArgument_ioTemporaryVariableIndex.getter_string (SOURCE_FILE ("instruction-error.galgas4", 322)), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 322)) ;
-  ioArgument_ioTemporaryVariableIndex.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("instruction-error.galgas4", 323)) ;
+  ioArgument_ioTemporaryVariableIndex.plusAssignOperation(GGS_U_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("instruction-error.galgas4", 323)) ;
   ioArgument_ioGeneratedCode.plusAssignOperation(GGS_String ("GenericArray <FixItDescription> ").add_operation (outArgument_outFixItArrayCppName, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 324)).add_operation (GGS_String (" ;\n"), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 324)), inCompiler  COMMA_SOURCE_FILE ("instruction-error.galgas4", 324)) ;
   const GGS__5B_fixitElementForGeneration_5D_ temp_0 = inObject ;
   UpEnumerator__5B_fixitElementForGeneration_5D_ enumerator_13518 (temp_0) ;
@@ -3809,10 +3809,10 @@ GGS_String GGS__5B_formalParameterSignatureElement_5D_::getter_description (UNUS
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B_formalParameterSignatureElement_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS__5B_formalParameterSignatureElement_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -3866,7 +3866,7 @@ void GGS__5B_formalParameterSignatureElement_5D_::setter_removeAll (Compiler * /
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_formalParameterSignatureElement_5D_::setter_insert (const GGS_formalParameterSignatureElement inValue,
-                                                                 const GGS_u_33__32_ inInsertionIndex,
+                                                                 const GGS_U_33__32_ inInsertionIndex,
                                                                  Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
@@ -3887,7 +3887,7 @@ void GGS__5B_formalParameterSignatureElement_5D_::setter_insert (const GGS_forma
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_formalParameterSignatureElement_5D_::setter_remove (GGS_formalParameterSignatureElement & outValue,
-                                                                 const GGS_u_33__32_ inRemoveIndex,
+                                                                 const GGS_U_33__32_ inRemoveIndex,
                                                                  Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) {
   outValue.drop () ;
@@ -3943,7 +3943,7 @@ void GGS__5B_formalParameterSignatureElement_5D_::setter_removeLast (GGS_formalP
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_formalParameterSignatureElement_5D_ GGS__5B_formalParameterSignatureElement_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+GGS__5B_formalParameterSignatureElement_5D_ GGS__5B_formalParameterSignatureElement_5D_::getter_removingFirst (const GGS_U_33__32_ & inCount,
                                                                                                                Compiler * inCompiler
                                                                                                                COMMA_LOCATION_ARGS) const {
   GGS__5B_formalParameterSignatureElement_5D_ result ;
@@ -3972,7 +3972,7 @@ GGS__5B_formalParameterSignatureElement_5D_ GGS__5B_formalParameterSignatureElem
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_formalParameterSignatureElement_5D_ GGS__5B_formalParameterSignatureElement_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+GGS__5B_formalParameterSignatureElement_5D_ GGS__5B_formalParameterSignatureElement_5D_::getter_removingLast (const GGS_U_33__32_ & inCount,
                                                                                                               Compiler * inCompiler
                                                                                                               COMMA_LOCATION_ARGS) const {
   GGS__5B_formalParameterSignatureElement_5D_ result ;
@@ -4001,8 +4001,8 @@ GGS__5B_formalParameterSignatureElement_5D_ GGS__5B_formalParameterSignatureElem
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_formalParameterSignatureElement_5D_ GGS__5B_formalParameterSignatureElement_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
-                                                                                                         const GGS_u_33__32_ & inLength,
+GGS__5B_formalParameterSignatureElement_5D_ GGS__5B_formalParameterSignatureElement_5D_::getter_sublist (const GGS_U_33__32_ & inStartIndex,
+                                                                                                         const GGS_U_33__32_ & inLength,
                                                                                                          Compiler * inCompiler
                                                                                                          COMMA_LOCATION_ARGS) const {
   GGS__5B_formalParameterSignatureElement_5D_ result ;
@@ -4070,7 +4070,7 @@ GGS_formalParameterSignatureElement GGS__5B_formalParameterSignatureElement_5D_:
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_formalParameterSignatureElement GGS__5B_formalParameterSignatureElement_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_formalParameterSignatureElement GGS__5B_formalParameterSignatureElement_5D_::readSubscript__3F_ (const GGS_U_33__32_ & inIndex,
                                                                                                      Compiler * inCompiler
                                                                                                      COMMA_LOCATION_ARGS) const {
   GGS_formalParameterSignatureElement result ;
@@ -4092,7 +4092,7 @@ GGS_formalParameterSignatureElement GGS__5B_formalParameterSignatureElement_5D_:
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_formalParameterSignatureElement_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+void GGS__5B_formalParameterSignatureElement_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
                                                                        const GGS_formalParameterSignatureElement inValue,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) {
@@ -6187,10 +6187,10 @@ GGS_String GGS__5B_semanticInstructionAST_5D_::getter_description (UNUSED_LOCATI
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B_semanticInstructionAST_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS__5B_semanticInstructionAST_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -6244,7 +6244,7 @@ void GGS__5B_semanticInstructionAST_5D_::setter_removeAll (Compiler * /* inCompi
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_semanticInstructionAST_5D_::setter_insert (const GGS_semanticInstructionAST inValue,
-                                                        const GGS_u_33__32_ inInsertionIndex,
+                                                        const GGS_U_33__32_ inInsertionIndex,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
@@ -6265,7 +6265,7 @@ void GGS__5B_semanticInstructionAST_5D_::setter_insert (const GGS_semanticInstru
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_semanticInstructionAST_5D_::setter_remove (GGS_semanticInstructionAST & outValue,
-                                                        const GGS_u_33__32_ inRemoveIndex,
+                                                        const GGS_U_33__32_ inRemoveIndex,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) {
   outValue.drop () ;
@@ -6321,7 +6321,7 @@ void GGS__5B_semanticInstructionAST_5D_::setter_removeLast (GGS_semanticInstruct
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_semanticInstructionAST_5D_ GGS__5B_semanticInstructionAST_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+GGS__5B_semanticInstructionAST_5D_ GGS__5B_semanticInstructionAST_5D_::getter_removingFirst (const GGS_U_33__32_ & inCount,
                                                                                              Compiler * inCompiler
                                                                                              COMMA_LOCATION_ARGS) const {
   GGS__5B_semanticInstructionAST_5D_ result ;
@@ -6350,7 +6350,7 @@ GGS__5B_semanticInstructionAST_5D_ GGS__5B_semanticInstructionAST_5D_::getter_re
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_semanticInstructionAST_5D_ GGS__5B_semanticInstructionAST_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+GGS__5B_semanticInstructionAST_5D_ GGS__5B_semanticInstructionAST_5D_::getter_removingLast (const GGS_U_33__32_ & inCount,
                                                                                             Compiler * inCompiler
                                                                                             COMMA_LOCATION_ARGS) const {
   GGS__5B_semanticInstructionAST_5D_ result ;
@@ -6379,8 +6379,8 @@ GGS__5B_semanticInstructionAST_5D_ GGS__5B_semanticInstructionAST_5D_::getter_re
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_semanticInstructionAST_5D_ GGS__5B_semanticInstructionAST_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
-                                                                                       const GGS_u_33__32_ & inLength,
+GGS__5B_semanticInstructionAST_5D_ GGS__5B_semanticInstructionAST_5D_::getter_sublist (const GGS_U_33__32_ & inStartIndex,
+                                                                                       const GGS_U_33__32_ & inLength,
                                                                                        Compiler * inCompiler
                                                                                        COMMA_LOCATION_ARGS) const {
   GGS__5B_semanticInstructionAST_5D_ result ;
@@ -6448,7 +6448,7 @@ GGS_semanticInstructionAST GGS__5B_semanticInstructionAST_5D_::getter_last (Comp
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_semanticInstructionAST GGS__5B_semanticInstructionAST_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_semanticInstructionAST GGS__5B_semanticInstructionAST_5D_::readSubscript__3F_ (const GGS_U_33__32_ & inIndex,
                                                                                    Compiler * inCompiler
                                                                                    COMMA_LOCATION_ARGS) const {
   GGS_semanticInstructionAST result ;
@@ -6470,7 +6470,7 @@ GGS_semanticInstructionAST GGS__5B_semanticInstructionAST_5D_::readSubscript__3F
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_semanticInstructionAST_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+void GGS__5B_semanticInstructionAST_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
                                                               const GGS_semanticInstructionAST inValue,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) {
@@ -6594,10 +6594,10 @@ GGS_String GGS__5B_CommaSeparatedExpressionElement_5D_::getter_description (UNUS
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B_CommaSeparatedExpressionElement_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS__5B_CommaSeparatedExpressionElement_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -6651,7 +6651,7 @@ void GGS__5B_CommaSeparatedExpressionElement_5D_::setter_removeAll (Compiler * /
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_CommaSeparatedExpressionElement_5D_::setter_insert (const GGS_CommaSeparatedExpressionElement inValue,
-                                                                 const GGS_u_33__32_ inInsertionIndex,
+                                                                 const GGS_U_33__32_ inInsertionIndex,
                                                                  Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
@@ -6672,7 +6672,7 @@ void GGS__5B_CommaSeparatedExpressionElement_5D_::setter_insert (const GGS_Comma
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_CommaSeparatedExpressionElement_5D_::setter_remove (GGS_CommaSeparatedExpressionElement & outValue,
-                                                                 const GGS_u_33__32_ inRemoveIndex,
+                                                                 const GGS_U_33__32_ inRemoveIndex,
                                                                  Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) {
   outValue.drop () ;
@@ -6728,7 +6728,7 @@ void GGS__5B_CommaSeparatedExpressionElement_5D_::setter_removeLast (GGS_CommaSe
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_CommaSeparatedExpressionElement_5D_ GGS__5B_CommaSeparatedExpressionElement_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+GGS__5B_CommaSeparatedExpressionElement_5D_ GGS__5B_CommaSeparatedExpressionElement_5D_::getter_removingFirst (const GGS_U_33__32_ & inCount,
                                                                                                                Compiler * inCompiler
                                                                                                                COMMA_LOCATION_ARGS) const {
   GGS__5B_CommaSeparatedExpressionElement_5D_ result ;
@@ -6757,7 +6757,7 @@ GGS__5B_CommaSeparatedExpressionElement_5D_ GGS__5B_CommaSeparatedExpressionElem
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_CommaSeparatedExpressionElement_5D_ GGS__5B_CommaSeparatedExpressionElement_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+GGS__5B_CommaSeparatedExpressionElement_5D_ GGS__5B_CommaSeparatedExpressionElement_5D_::getter_removingLast (const GGS_U_33__32_ & inCount,
                                                                                                               Compiler * inCompiler
                                                                                                               COMMA_LOCATION_ARGS) const {
   GGS__5B_CommaSeparatedExpressionElement_5D_ result ;
@@ -6786,8 +6786,8 @@ GGS__5B_CommaSeparatedExpressionElement_5D_ GGS__5B_CommaSeparatedExpressionElem
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_CommaSeparatedExpressionElement_5D_ GGS__5B_CommaSeparatedExpressionElement_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
-                                                                                                         const GGS_u_33__32_ & inLength,
+GGS__5B_CommaSeparatedExpressionElement_5D_ GGS__5B_CommaSeparatedExpressionElement_5D_::getter_sublist (const GGS_U_33__32_ & inStartIndex,
+                                                                                                         const GGS_U_33__32_ & inLength,
                                                                                                          Compiler * inCompiler
                                                                                                          COMMA_LOCATION_ARGS) const {
   GGS__5B_CommaSeparatedExpressionElement_5D_ result ;
@@ -6855,7 +6855,7 @@ GGS_CommaSeparatedExpressionElement GGS__5B_CommaSeparatedExpressionElement_5D_:
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement GGS__5B_CommaSeparatedExpressionElement_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_CommaSeparatedExpressionElement GGS__5B_CommaSeparatedExpressionElement_5D_::readSubscript__3F_ (const GGS_U_33__32_ & inIndex,
                                                                                                      Compiler * inCompiler
                                                                                                      COMMA_LOCATION_ARGS) const {
   GGS_CommaSeparatedExpressionElement result ;
@@ -6877,7 +6877,7 @@ GGS_CommaSeparatedExpressionElement GGS__5B_CommaSeparatedExpressionElement_5D_:
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_CommaSeparatedExpressionElement_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+void GGS__5B_CommaSeparatedExpressionElement_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
                                                                        const GGS_CommaSeparatedExpressionElement inValue,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) {
@@ -7236,10 +7236,10 @@ GGS_String GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_::getter_desc
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -7293,7 +7293,7 @@ void GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_::setter_removeAll 
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_::setter_insert (const GGS_CommaSeparatedExpressionElementForGeneration inValue,
-                                                                              const GGS_u_33__32_ inInsertionIndex,
+                                                                              const GGS_U_33__32_ inInsertionIndex,
                                                                               Compiler * inCompiler
                                                                               COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
@@ -7314,7 +7314,7 @@ void GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_::setter_insert (co
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_::setter_remove (GGS_CommaSeparatedExpressionElementForGeneration & outValue,
-                                                                              const GGS_u_33__32_ inRemoveIndex,
+                                                                              const GGS_U_33__32_ inRemoveIndex,
                                                                               Compiler * inCompiler
                                                                               COMMA_LOCATION_ARGS) {
   outValue.drop () ;
@@ -7370,7 +7370,7 @@ void GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_::setter_removeLast
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_ GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_ GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_::getter_removingFirst (const GGS_U_33__32_ & inCount,
                                                                                                                                          Compiler * inCompiler
                                                                                                                                          COMMA_LOCATION_ARGS) const {
   GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_ result ;
@@ -7399,7 +7399,7 @@ GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_ GGS__5B_CommaSeparatedE
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_ GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_ GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_::getter_removingLast (const GGS_U_33__32_ & inCount,
                                                                                                                                         Compiler * inCompiler
                                                                                                                                         COMMA_LOCATION_ARGS) const {
   GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_ result ;
@@ -7428,8 +7428,8 @@ GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_ GGS__5B_CommaSeparatedE
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_ GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
-                                                                                                                                   const GGS_u_33__32_ & inLength,
+GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_ GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_::getter_sublist (const GGS_U_33__32_ & inStartIndex,
+                                                                                                                                   const GGS_U_33__32_ & inLength,
                                                                                                                                    Compiler * inCompiler
                                                                                                                                    COMMA_LOCATION_ARGS) const {
   GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_ result ;
@@ -7497,7 +7497,7 @@ GGS_CommaSeparatedExpressionElementForGeneration GGS__5B_CommaSeparatedExpressio
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_CommaSeparatedExpressionElementForGeneration GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_::readSubscript__3F_ (const GGS_U_33__32_ & inIndex,
                                                                                                                                Compiler * inCompiler
                                                                                                                                COMMA_LOCATION_ARGS) const {
   GGS_CommaSeparatedExpressionElementForGeneration result ;
@@ -7519,7 +7519,7 @@ GGS_CommaSeparatedExpressionElementForGeneration GGS__5B_CommaSeparatedExpressio
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+void GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
                                                                                     const GGS_CommaSeparatedExpressionElementForGeneration inValue,
                                                                                     Compiler * inCompiler
                                                                                     COMMA_LOCATION_ARGS) {
@@ -8237,10 +8237,10 @@ GGS_String GGS__5B_forInstructionEnumeratedObjectElementAST_5D_::getter_descript
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B_forInstructionEnumeratedObjectElementAST_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS__5B_forInstructionEnumeratedObjectElementAST_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -8294,7 +8294,7 @@ void GGS__5B_forInstructionEnumeratedObjectElementAST_5D_::setter_removeAll (Com
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_forInstructionEnumeratedObjectElementAST_5D_::setter_insert (const GGS_forInstructionEnumeratedObjectElementAST inValue,
-                                                                          const GGS_u_33__32_ inInsertionIndex,
+                                                                          const GGS_U_33__32_ inInsertionIndex,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
@@ -8315,7 +8315,7 @@ void GGS__5B_forInstructionEnumeratedObjectElementAST_5D_::setter_insert (const 
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_forInstructionEnumeratedObjectElementAST_5D_::setter_remove (GGS_forInstructionEnumeratedObjectElementAST & outValue,
-                                                                          const GGS_u_33__32_ inRemoveIndex,
+                                                                          const GGS_U_33__32_ inRemoveIndex,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) {
   outValue.drop () ;
@@ -8371,7 +8371,7 @@ void GGS__5B_forInstructionEnumeratedObjectElementAST_5D_::setter_removeLast (GG
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_forInstructionEnumeratedObjectElementAST_5D_ GGS__5B_forInstructionEnumeratedObjectElementAST_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+GGS__5B_forInstructionEnumeratedObjectElementAST_5D_ GGS__5B_forInstructionEnumeratedObjectElementAST_5D_::getter_removingFirst (const GGS_U_33__32_ & inCount,
                                                                                                                                  Compiler * inCompiler
                                                                                                                                  COMMA_LOCATION_ARGS) const {
   GGS__5B_forInstructionEnumeratedObjectElementAST_5D_ result ;
@@ -8400,7 +8400,7 @@ GGS__5B_forInstructionEnumeratedObjectElementAST_5D_ GGS__5B_forInstructionEnume
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_forInstructionEnumeratedObjectElementAST_5D_ GGS__5B_forInstructionEnumeratedObjectElementAST_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+GGS__5B_forInstructionEnumeratedObjectElementAST_5D_ GGS__5B_forInstructionEnumeratedObjectElementAST_5D_::getter_removingLast (const GGS_U_33__32_ & inCount,
                                                                                                                                 Compiler * inCompiler
                                                                                                                                 COMMA_LOCATION_ARGS) const {
   GGS__5B_forInstructionEnumeratedObjectElementAST_5D_ result ;
@@ -8429,8 +8429,8 @@ GGS__5B_forInstructionEnumeratedObjectElementAST_5D_ GGS__5B_forInstructionEnume
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_forInstructionEnumeratedObjectElementAST_5D_ GGS__5B_forInstructionEnumeratedObjectElementAST_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
-                                                                                                                           const GGS_u_33__32_ & inLength,
+GGS__5B_forInstructionEnumeratedObjectElementAST_5D_ GGS__5B_forInstructionEnumeratedObjectElementAST_5D_::getter_sublist (const GGS_U_33__32_ & inStartIndex,
+                                                                                                                           const GGS_U_33__32_ & inLength,
                                                                                                                            Compiler * inCompiler
                                                                                                                            COMMA_LOCATION_ARGS) const {
   GGS__5B_forInstructionEnumeratedObjectElementAST_5D_ result ;
@@ -8498,7 +8498,7 @@ GGS_forInstructionEnumeratedObjectElementAST GGS__5B_forInstructionEnumeratedObj
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_forInstructionEnumeratedObjectElementAST GGS__5B_forInstructionEnumeratedObjectElementAST_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_forInstructionEnumeratedObjectElementAST GGS__5B_forInstructionEnumeratedObjectElementAST_5D_::readSubscript__3F_ (const GGS_U_33__32_ & inIndex,
                                                                                                                        Compiler * inCompiler
                                                                                                                        COMMA_LOCATION_ARGS) const {
   GGS_forInstructionEnumeratedObjectElementAST result ;
@@ -8520,7 +8520,7 @@ GGS_forInstructionEnumeratedObjectElementAST GGS__5B_forInstructionEnumeratedObj
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_forInstructionEnumeratedObjectElementAST_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+void GGS__5B_forInstructionEnumeratedObjectElementAST_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
                                                                                 const GGS_forInstructionEnumeratedObjectElementAST inValue,
                                                                                 Compiler * inCompiler
                                                                                 COMMA_LOCATION_ARGS) {
@@ -8725,10 +8725,10 @@ GGS_String GGS__5B_forInstructionEnumeratedObjectAST_5D_::getter_description (UN
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B_forInstructionEnumeratedObjectAST_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS__5B_forInstructionEnumeratedObjectAST_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -8782,7 +8782,7 @@ void GGS__5B_forInstructionEnumeratedObjectAST_5D_::setter_removeAll (Compiler *
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_forInstructionEnumeratedObjectAST_5D_::setter_insert (const GGS_forInstructionEnumeratedObjectAST inValue,
-                                                                   const GGS_u_33__32_ inInsertionIndex,
+                                                                   const GGS_U_33__32_ inInsertionIndex,
                                                                    Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
@@ -8803,7 +8803,7 @@ void GGS__5B_forInstructionEnumeratedObjectAST_5D_::setter_insert (const GGS_for
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_forInstructionEnumeratedObjectAST_5D_::setter_remove (GGS_forInstructionEnumeratedObjectAST & outValue,
-                                                                   const GGS_u_33__32_ inRemoveIndex,
+                                                                   const GGS_U_33__32_ inRemoveIndex,
                                                                    Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) {
   outValue.drop () ;
@@ -8859,7 +8859,7 @@ void GGS__5B_forInstructionEnumeratedObjectAST_5D_::setter_removeLast (GGS_forIn
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_forInstructionEnumeratedObjectAST_5D_ GGS__5B_forInstructionEnumeratedObjectAST_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+GGS__5B_forInstructionEnumeratedObjectAST_5D_ GGS__5B_forInstructionEnumeratedObjectAST_5D_::getter_removingFirst (const GGS_U_33__32_ & inCount,
                                                                                                                    Compiler * inCompiler
                                                                                                                    COMMA_LOCATION_ARGS) const {
   GGS__5B_forInstructionEnumeratedObjectAST_5D_ result ;
@@ -8888,7 +8888,7 @@ GGS__5B_forInstructionEnumeratedObjectAST_5D_ GGS__5B_forInstructionEnumeratedOb
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_forInstructionEnumeratedObjectAST_5D_ GGS__5B_forInstructionEnumeratedObjectAST_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+GGS__5B_forInstructionEnumeratedObjectAST_5D_ GGS__5B_forInstructionEnumeratedObjectAST_5D_::getter_removingLast (const GGS_U_33__32_ & inCount,
                                                                                                                   Compiler * inCompiler
                                                                                                                   COMMA_LOCATION_ARGS) const {
   GGS__5B_forInstructionEnumeratedObjectAST_5D_ result ;
@@ -8917,8 +8917,8 @@ GGS__5B_forInstructionEnumeratedObjectAST_5D_ GGS__5B_forInstructionEnumeratedOb
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_forInstructionEnumeratedObjectAST_5D_ GGS__5B_forInstructionEnumeratedObjectAST_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
-                                                                                                             const GGS_u_33__32_ & inLength,
+GGS__5B_forInstructionEnumeratedObjectAST_5D_ GGS__5B_forInstructionEnumeratedObjectAST_5D_::getter_sublist (const GGS_U_33__32_ & inStartIndex,
+                                                                                                             const GGS_U_33__32_ & inLength,
                                                                                                              Compiler * inCompiler
                                                                                                              COMMA_LOCATION_ARGS) const {
   GGS__5B_forInstructionEnumeratedObjectAST_5D_ result ;
@@ -8986,7 +8986,7 @@ GGS_forInstructionEnumeratedObjectAST GGS__5B_forInstructionEnumeratedObjectAST_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_forInstructionEnumeratedObjectAST GGS__5B_forInstructionEnumeratedObjectAST_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_forInstructionEnumeratedObjectAST GGS__5B_forInstructionEnumeratedObjectAST_5D_::readSubscript__3F_ (const GGS_U_33__32_ & inIndex,
                                                                                                          Compiler * inCompiler
                                                                                                          COMMA_LOCATION_ARGS) const {
   GGS_forInstructionEnumeratedObjectAST result ;
@@ -9008,7 +9008,7 @@ GGS_forInstructionEnumeratedObjectAST GGS__5B_forInstructionEnumeratedObjectAST_
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_forInstructionEnumeratedObjectAST_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+void GGS__5B_forInstructionEnumeratedObjectAST_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
                                                                          const GGS_forInstructionEnumeratedObjectAST inValue,
                                                                          Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) {
@@ -9182,10 +9182,10 @@ GGS_String GGS__5B_localConstant_5D_::getter_description (UNUSED_LOCATION_ARGS) 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B_localConstant_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS__5B_localConstant_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -9239,7 +9239,7 @@ void GGS__5B_localConstant_5D_::setter_removeAll (Compiler * /* inCompiler */
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_localConstant_5D_::setter_insert (const GGS_localConstant inValue,
-                                               const GGS_u_33__32_ inInsertionIndex,
+                                               const GGS_U_33__32_ inInsertionIndex,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
@@ -9260,7 +9260,7 @@ void GGS__5B_localConstant_5D_::setter_insert (const GGS_localConstant inValue,
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_localConstant_5D_::setter_remove (GGS_localConstant & outValue,
-                                               const GGS_u_33__32_ inRemoveIndex,
+                                               const GGS_U_33__32_ inRemoveIndex,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) {
   outValue.drop () ;
@@ -9316,7 +9316,7 @@ void GGS__5B_localConstant_5D_::setter_removeLast (GGS_localConstant & outValue,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_localConstant_5D_ GGS__5B_localConstant_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+GGS__5B_localConstant_5D_ GGS__5B_localConstant_5D_::getter_removingFirst (const GGS_U_33__32_ & inCount,
                                                                            Compiler * inCompiler
                                                                            COMMA_LOCATION_ARGS) const {
   GGS__5B_localConstant_5D_ result ;
@@ -9345,7 +9345,7 @@ GGS__5B_localConstant_5D_ GGS__5B_localConstant_5D_::getter_removingFirst (const
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_localConstant_5D_ GGS__5B_localConstant_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+GGS__5B_localConstant_5D_ GGS__5B_localConstant_5D_::getter_removingLast (const GGS_U_33__32_ & inCount,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) const {
   GGS__5B_localConstant_5D_ result ;
@@ -9374,8 +9374,8 @@ GGS__5B_localConstant_5D_ GGS__5B_localConstant_5D_::getter_removingLast (const 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_localConstant_5D_ GGS__5B_localConstant_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
-                                                                     const GGS_u_33__32_ & inLength,
+GGS__5B_localConstant_5D_ GGS__5B_localConstant_5D_::getter_sublist (const GGS_U_33__32_ & inStartIndex,
+                                                                     const GGS_U_33__32_ & inLength,
                                                                      Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) const {
   GGS__5B_localConstant_5D_ result ;
@@ -9443,7 +9443,7 @@ GGS_localConstant GGS__5B_localConstant_5D_::getter_last (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_localConstant GGS__5B_localConstant_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_localConstant GGS__5B_localConstant_5D_::readSubscript__3F_ (const GGS_U_33__32_ & inIndex,
                                                                  Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) const {
   GGS_localConstant result ;
@@ -9465,7 +9465,7 @@ GGS_localConstant GGS__5B_localConstant_5D_::readSubscript__3F_ (const GGS_u_33_
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_localConstant_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+void GGS__5B_localConstant_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
                                                      const GGS_localConstant inValue,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) {
@@ -9984,10 +9984,10 @@ GGS_String GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_::getter_descr
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -10041,7 +10041,7 @@ void GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_::setter_removeAll (
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_::setter_insert (const GGS_forInstructionEnumeratedObjectForGeneration inValue,
-                                                                             const GGS_u_33__32_ inInsertionIndex,
+                                                                             const GGS_U_33__32_ inInsertionIndex,
                                                                              Compiler * inCompiler
                                                                              COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
@@ -10062,7 +10062,7 @@ void GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_::setter_insert (con
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_::setter_remove (GGS_forInstructionEnumeratedObjectForGeneration & outValue,
-                                                                             const GGS_u_33__32_ inRemoveIndex,
+                                                                             const GGS_U_33__32_ inRemoveIndex,
                                                                              Compiler * inCompiler
                                                                              COMMA_LOCATION_ARGS) {
   outValue.drop () ;
@@ -10118,7 +10118,7 @@ void GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_::setter_removeLast 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_ GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_ GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_::getter_removingFirst (const GGS_U_33__32_ & inCount,
                                                                                                                                        Compiler * inCompiler
                                                                                                                                        COMMA_LOCATION_ARGS) const {
   GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_ result ;
@@ -10147,7 +10147,7 @@ GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_ GGS__5B_forInstructionEn
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_ GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_ GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_::getter_removingLast (const GGS_U_33__32_ & inCount,
                                                                                                                                       Compiler * inCompiler
                                                                                                                                       COMMA_LOCATION_ARGS) const {
   GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_ result ;
@@ -10176,8 +10176,8 @@ GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_ GGS__5B_forInstructionEn
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_ GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
-                                                                                                                                 const GGS_u_33__32_ & inLength,
+GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_ GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_::getter_sublist (const GGS_U_33__32_ & inStartIndex,
+                                                                                                                                 const GGS_U_33__32_ & inLength,
                                                                                                                                  Compiler * inCompiler
                                                                                                                                  COMMA_LOCATION_ARGS) const {
   GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_ result ;
@@ -10245,7 +10245,7 @@ GGS_forInstructionEnumeratedObjectForGeneration GGS__5B_forInstructionEnumerated
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_forInstructionEnumeratedObjectForGeneration GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_forInstructionEnumeratedObjectForGeneration GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_::readSubscript__3F_ (const GGS_U_33__32_ & inIndex,
                                                                                                                              Compiler * inCompiler
                                                                                                                              COMMA_LOCATION_ARGS) const {
   GGS_forInstructionEnumeratedObjectForGeneration result ;
@@ -10267,7 +10267,7 @@ GGS_forInstructionEnumeratedObjectForGeneration GGS__5B_forInstructionEnumerated
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+void GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
                                                                                    const GGS_forInstructionEnumeratedObjectForGeneration inValue,
                                                                                    Compiler * inCompiler
                                                                                    COMMA_LOCATION_ARGS) {
@@ -10698,10 +10698,10 @@ GGS_String GGS__5B_switchBranchAST_5D_::getter_description (UNUSED_LOCATION_ARGS
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B_switchBranchAST_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS__5B_switchBranchAST_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -10755,7 +10755,7 @@ void GGS__5B_switchBranchAST_5D_::setter_removeAll (Compiler * /* inCompiler */
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_switchBranchAST_5D_::setter_insert (const GGS_switchBranchAST inValue,
-                                                 const GGS_u_33__32_ inInsertionIndex,
+                                                 const GGS_U_33__32_ inInsertionIndex,
                                                  Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
@@ -10776,7 +10776,7 @@ void GGS__5B_switchBranchAST_5D_::setter_insert (const GGS_switchBranchAST inVal
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_switchBranchAST_5D_::setter_remove (GGS_switchBranchAST & outValue,
-                                                 const GGS_u_33__32_ inRemoveIndex,
+                                                 const GGS_U_33__32_ inRemoveIndex,
                                                  Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) {
   outValue.drop () ;
@@ -10832,7 +10832,7 @@ void GGS__5B_switchBranchAST_5D_::setter_removeLast (GGS_switchBranchAST & outVa
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_switchBranchAST_5D_ GGS__5B_switchBranchAST_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+GGS__5B_switchBranchAST_5D_ GGS__5B_switchBranchAST_5D_::getter_removingFirst (const GGS_U_33__32_ & inCount,
                                                                                Compiler * inCompiler
                                                                                COMMA_LOCATION_ARGS) const {
   GGS__5B_switchBranchAST_5D_ result ;
@@ -10861,7 +10861,7 @@ GGS__5B_switchBranchAST_5D_ GGS__5B_switchBranchAST_5D_::getter_removingFirst (c
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_switchBranchAST_5D_ GGS__5B_switchBranchAST_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+GGS__5B_switchBranchAST_5D_ GGS__5B_switchBranchAST_5D_::getter_removingLast (const GGS_U_33__32_ & inCount,
                                                                               Compiler * inCompiler
                                                                               COMMA_LOCATION_ARGS) const {
   GGS__5B_switchBranchAST_5D_ result ;
@@ -10890,8 +10890,8 @@ GGS__5B_switchBranchAST_5D_ GGS__5B_switchBranchAST_5D_::getter_removingLast (co
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_switchBranchAST_5D_ GGS__5B_switchBranchAST_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
-                                                                         const GGS_u_33__32_ & inLength,
+GGS__5B_switchBranchAST_5D_ GGS__5B_switchBranchAST_5D_::getter_sublist (const GGS_U_33__32_ & inStartIndex,
+                                                                         const GGS_U_33__32_ & inLength,
                                                                          Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) const {
   GGS__5B_switchBranchAST_5D_ result ;
@@ -10959,7 +10959,7 @@ GGS_switchBranchAST GGS__5B_switchBranchAST_5D_::getter_last (Compiler * inCompi
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_switchBranchAST GGS__5B_switchBranchAST_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_switchBranchAST GGS__5B_switchBranchAST_5D_::readSubscript__3F_ (const GGS_U_33__32_ & inIndex,
                                                                      Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) const {
   GGS_switchBranchAST result ;
@@ -10981,7 +10981,7 @@ GGS_switchBranchAST GGS__5B_switchBranchAST_5D_::readSubscript__3F_ (const GGS_u
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_switchBranchAST_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+void GGS__5B_switchBranchAST_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
                                                        const GGS_switchBranchAST inValue,
                                                        Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) {
@@ -11105,10 +11105,10 @@ GGS_String GGS__5B_switchExtractedValuesAST_5D_::getter_description (UNUSED_LOCA
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B_switchExtractedValuesAST_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS__5B_switchExtractedValuesAST_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -11162,7 +11162,7 @@ void GGS__5B_switchExtractedValuesAST_5D_::setter_removeAll (Compiler * /* inCom
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_switchExtractedValuesAST_5D_::setter_insert (const GGS_switchExtractedValuesAST inValue,
-                                                          const GGS_u_33__32_ inInsertionIndex,
+                                                          const GGS_U_33__32_ inInsertionIndex,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
@@ -11183,7 +11183,7 @@ void GGS__5B_switchExtractedValuesAST_5D_::setter_insert (const GGS_switchExtrac
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_switchExtractedValuesAST_5D_::setter_remove (GGS_switchExtractedValuesAST & outValue,
-                                                          const GGS_u_33__32_ inRemoveIndex,
+                                                          const GGS_U_33__32_ inRemoveIndex,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) {
   outValue.drop () ;
@@ -11239,7 +11239,7 @@ void GGS__5B_switchExtractedValuesAST_5D_::setter_removeLast (GGS_switchExtracte
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_switchExtractedValuesAST_5D_ GGS__5B_switchExtractedValuesAST_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+GGS__5B_switchExtractedValuesAST_5D_ GGS__5B_switchExtractedValuesAST_5D_::getter_removingFirst (const GGS_U_33__32_ & inCount,
                                                                                                  Compiler * inCompiler
                                                                                                  COMMA_LOCATION_ARGS) const {
   GGS__5B_switchExtractedValuesAST_5D_ result ;
@@ -11268,7 +11268,7 @@ GGS__5B_switchExtractedValuesAST_5D_ GGS__5B_switchExtractedValuesAST_5D_::gette
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_switchExtractedValuesAST_5D_ GGS__5B_switchExtractedValuesAST_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+GGS__5B_switchExtractedValuesAST_5D_ GGS__5B_switchExtractedValuesAST_5D_::getter_removingLast (const GGS_U_33__32_ & inCount,
                                                                                                 Compiler * inCompiler
                                                                                                 COMMA_LOCATION_ARGS) const {
   GGS__5B_switchExtractedValuesAST_5D_ result ;
@@ -11297,8 +11297,8 @@ GGS__5B_switchExtractedValuesAST_5D_ GGS__5B_switchExtractedValuesAST_5D_::gette
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_switchExtractedValuesAST_5D_ GGS__5B_switchExtractedValuesAST_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
-                                                                                           const GGS_u_33__32_ & inLength,
+GGS__5B_switchExtractedValuesAST_5D_ GGS__5B_switchExtractedValuesAST_5D_::getter_sublist (const GGS_U_33__32_ & inStartIndex,
+                                                                                           const GGS_U_33__32_ & inLength,
                                                                                            Compiler * inCompiler
                                                                                            COMMA_LOCATION_ARGS) const {
   GGS__5B_switchExtractedValuesAST_5D_ result ;
@@ -11366,7 +11366,7 @@ GGS_switchExtractedValuesAST GGS__5B_switchExtractedValuesAST_5D_::getter_last (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_switchExtractedValuesAST GGS__5B_switchExtractedValuesAST_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_switchExtractedValuesAST GGS__5B_switchExtractedValuesAST_5D_::readSubscript__3F_ (const GGS_U_33__32_ & inIndex,
                                                                                        Compiler * inCompiler
                                                                                        COMMA_LOCATION_ARGS) const {
   GGS_switchExtractedValuesAST result ;
@@ -11388,7 +11388,7 @@ GGS_switchExtractedValuesAST GGS__5B_switchExtractedValuesAST_5D_::readSubscript
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_switchExtractedValuesAST_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+void GGS__5B_switchExtractedValuesAST_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
                                                                 const GGS_switchExtractedValuesAST inValue,
                                                                 Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) {
@@ -11593,10 +11593,10 @@ GGS_String GGS__5B_switchBranchForGeneration_5D_::getter_description (UNUSED_LOC
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B_switchBranchForGeneration_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS__5B_switchBranchForGeneration_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -11650,7 +11650,7 @@ void GGS__5B_switchBranchForGeneration_5D_::setter_removeAll (Compiler * /* inCo
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_switchBranchForGeneration_5D_::setter_insert (const GGS_switchBranchForGeneration inValue,
-                                                           const GGS_u_33__32_ inInsertionIndex,
+                                                           const GGS_U_33__32_ inInsertionIndex,
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
@@ -11671,7 +11671,7 @@ void GGS__5B_switchBranchForGeneration_5D_::setter_insert (const GGS_switchBranc
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_switchBranchForGeneration_5D_::setter_remove (GGS_switchBranchForGeneration & outValue,
-                                                           const GGS_u_33__32_ inRemoveIndex,
+                                                           const GGS_U_33__32_ inRemoveIndex,
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) {
   outValue.drop () ;
@@ -11727,7 +11727,7 @@ void GGS__5B_switchBranchForGeneration_5D_::setter_removeLast (GGS_switchBranchF
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_switchBranchForGeneration_5D_ GGS__5B_switchBranchForGeneration_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+GGS__5B_switchBranchForGeneration_5D_ GGS__5B_switchBranchForGeneration_5D_::getter_removingFirst (const GGS_U_33__32_ & inCount,
                                                                                                    Compiler * inCompiler
                                                                                                    COMMA_LOCATION_ARGS) const {
   GGS__5B_switchBranchForGeneration_5D_ result ;
@@ -11756,7 +11756,7 @@ GGS__5B_switchBranchForGeneration_5D_ GGS__5B_switchBranchForGeneration_5D_::get
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_switchBranchForGeneration_5D_ GGS__5B_switchBranchForGeneration_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+GGS__5B_switchBranchForGeneration_5D_ GGS__5B_switchBranchForGeneration_5D_::getter_removingLast (const GGS_U_33__32_ & inCount,
                                                                                                   Compiler * inCompiler
                                                                                                   COMMA_LOCATION_ARGS) const {
   GGS__5B_switchBranchForGeneration_5D_ result ;
@@ -11785,8 +11785,8 @@ GGS__5B_switchBranchForGeneration_5D_ GGS__5B_switchBranchForGeneration_5D_::get
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_switchBranchForGeneration_5D_ GGS__5B_switchBranchForGeneration_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
-                                                                                             const GGS_u_33__32_ & inLength,
+GGS__5B_switchBranchForGeneration_5D_ GGS__5B_switchBranchForGeneration_5D_::getter_sublist (const GGS_U_33__32_ & inStartIndex,
+                                                                                             const GGS_U_33__32_ & inLength,
                                                                                              Compiler * inCompiler
                                                                                              COMMA_LOCATION_ARGS) const {
   GGS__5B_switchBranchForGeneration_5D_ result ;
@@ -11854,7 +11854,7 @@ GGS_switchBranchForGeneration GGS__5B_switchBranchForGeneration_5D_::getter_last
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_switchBranchForGeneration GGS__5B_switchBranchForGeneration_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_switchBranchForGeneration GGS__5B_switchBranchForGeneration_5D_::readSubscript__3F_ (const GGS_U_33__32_ & inIndex,
                                                                                          Compiler * inCompiler
                                                                                          COMMA_LOCATION_ARGS) const {
   GGS_switchBranchForGeneration result ;
@@ -11876,7 +11876,7 @@ GGS_switchBranchForGeneration GGS__5B_switchBranchForGeneration_5D_::readSubscri
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_switchBranchForGeneration_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+void GGS__5B_switchBranchForGeneration_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
                                                                  const GGS_switchBranchForGeneration inValue,
                                                                  Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) {
@@ -12000,10 +12000,10 @@ GGS_String GGS__5B_extractedAssociatedValueForGeneration_5D_::getter_description
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B_extractedAssociatedValueForGeneration_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS__5B_extractedAssociatedValueForGeneration_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -12057,7 +12057,7 @@ void GGS__5B_extractedAssociatedValueForGeneration_5D_::setter_removeAll (Compil
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_extractedAssociatedValueForGeneration_5D_::setter_insert (const GGS_extractedAssociatedValueForGeneration inValue,
-                                                                       const GGS_u_33__32_ inInsertionIndex,
+                                                                       const GGS_U_33__32_ inInsertionIndex,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
@@ -12078,7 +12078,7 @@ void GGS__5B_extractedAssociatedValueForGeneration_5D_::setter_insert (const GGS
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_extractedAssociatedValueForGeneration_5D_::setter_remove (GGS_extractedAssociatedValueForGeneration & outValue,
-                                                                       const GGS_u_33__32_ inRemoveIndex,
+                                                                       const GGS_U_33__32_ inRemoveIndex,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) {
   outValue.drop () ;
@@ -12134,7 +12134,7 @@ void GGS__5B_extractedAssociatedValueForGeneration_5D_::setter_removeLast (GGS_e
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_extractedAssociatedValueForGeneration_5D_ GGS__5B_extractedAssociatedValueForGeneration_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+GGS__5B_extractedAssociatedValueForGeneration_5D_ GGS__5B_extractedAssociatedValueForGeneration_5D_::getter_removingFirst (const GGS_U_33__32_ & inCount,
                                                                                                                            Compiler * inCompiler
                                                                                                                            COMMA_LOCATION_ARGS) const {
   GGS__5B_extractedAssociatedValueForGeneration_5D_ result ;
@@ -12163,7 +12163,7 @@ GGS__5B_extractedAssociatedValueForGeneration_5D_ GGS__5B_extractedAssociatedVal
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_extractedAssociatedValueForGeneration_5D_ GGS__5B_extractedAssociatedValueForGeneration_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+GGS__5B_extractedAssociatedValueForGeneration_5D_ GGS__5B_extractedAssociatedValueForGeneration_5D_::getter_removingLast (const GGS_U_33__32_ & inCount,
                                                                                                                           Compiler * inCompiler
                                                                                                                           COMMA_LOCATION_ARGS) const {
   GGS__5B_extractedAssociatedValueForGeneration_5D_ result ;
@@ -12192,8 +12192,8 @@ GGS__5B_extractedAssociatedValueForGeneration_5D_ GGS__5B_extractedAssociatedVal
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_extractedAssociatedValueForGeneration_5D_ GGS__5B_extractedAssociatedValueForGeneration_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
-                                                                                                                     const GGS_u_33__32_ & inLength,
+GGS__5B_extractedAssociatedValueForGeneration_5D_ GGS__5B_extractedAssociatedValueForGeneration_5D_::getter_sublist (const GGS_U_33__32_ & inStartIndex,
+                                                                                                                     const GGS_U_33__32_ & inLength,
                                                                                                                      Compiler * inCompiler
                                                                                                                      COMMA_LOCATION_ARGS) const {
   GGS__5B_extractedAssociatedValueForGeneration_5D_ result ;
@@ -12261,7 +12261,7 @@ GGS_extractedAssociatedValueForGeneration GGS__5B_extractedAssociatedValueForGen
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_extractedAssociatedValueForGeneration GGS__5B_extractedAssociatedValueForGeneration_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_extractedAssociatedValueForGeneration GGS__5B_extractedAssociatedValueForGeneration_5D_::readSubscript__3F_ (const GGS_U_33__32_ & inIndex,
                                                                                                                  Compiler * inCompiler
                                                                                                                  COMMA_LOCATION_ARGS) const {
   GGS_extractedAssociatedValueForGeneration result ;
@@ -12283,7 +12283,7 @@ GGS_extractedAssociatedValueForGeneration GGS__5B_extractedAssociatedValueForGen
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_extractedAssociatedValueForGeneration_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+void GGS__5B_extractedAssociatedValueForGeneration_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
                                                                              const GGS_extractedAssociatedValueForGeneration inValue,
                                                                              Compiler * inCompiler
                                                                              COMMA_LOCATION_ARGS) {
@@ -13610,10 +13610,10 @@ GGS_String GGS__5B_actualOutputArgumentAST_5D_::getter_description (UNUSED_LOCAT
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B_actualOutputArgumentAST_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS__5B_actualOutputArgumentAST_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -13667,7 +13667,7 @@ void GGS__5B_actualOutputArgumentAST_5D_::setter_removeAll (Compiler * /* inComp
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_actualOutputArgumentAST_5D_::setter_insert (const GGS_actualOutputArgumentAST inValue,
-                                                         const GGS_u_33__32_ inInsertionIndex,
+                                                         const GGS_U_33__32_ inInsertionIndex,
                                                          Compiler * inCompiler
                                                          COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
@@ -13688,7 +13688,7 @@ void GGS__5B_actualOutputArgumentAST_5D_::setter_insert (const GGS_actualOutputA
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_actualOutputArgumentAST_5D_::setter_remove (GGS_actualOutputArgumentAST & outValue,
-                                                         const GGS_u_33__32_ inRemoveIndex,
+                                                         const GGS_U_33__32_ inRemoveIndex,
                                                          Compiler * inCompiler
                                                          COMMA_LOCATION_ARGS) {
   outValue.drop () ;
@@ -13744,7 +13744,7 @@ void GGS__5B_actualOutputArgumentAST_5D_::setter_removeLast (GGS_actualOutputArg
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_actualOutputArgumentAST_5D_ GGS__5B_actualOutputArgumentAST_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+GGS__5B_actualOutputArgumentAST_5D_ GGS__5B_actualOutputArgumentAST_5D_::getter_removingFirst (const GGS_U_33__32_ & inCount,
                                                                                                Compiler * inCompiler
                                                                                                COMMA_LOCATION_ARGS) const {
   GGS__5B_actualOutputArgumentAST_5D_ result ;
@@ -13773,7 +13773,7 @@ GGS__5B_actualOutputArgumentAST_5D_ GGS__5B_actualOutputArgumentAST_5D_::getter_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_actualOutputArgumentAST_5D_ GGS__5B_actualOutputArgumentAST_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+GGS__5B_actualOutputArgumentAST_5D_ GGS__5B_actualOutputArgumentAST_5D_::getter_removingLast (const GGS_U_33__32_ & inCount,
                                                                                               Compiler * inCompiler
                                                                                               COMMA_LOCATION_ARGS) const {
   GGS__5B_actualOutputArgumentAST_5D_ result ;
@@ -13802,8 +13802,8 @@ GGS__5B_actualOutputArgumentAST_5D_ GGS__5B_actualOutputArgumentAST_5D_::getter_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_actualOutputArgumentAST_5D_ GGS__5B_actualOutputArgumentAST_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
-                                                                                         const GGS_u_33__32_ & inLength,
+GGS__5B_actualOutputArgumentAST_5D_ GGS__5B_actualOutputArgumentAST_5D_::getter_sublist (const GGS_U_33__32_ & inStartIndex,
+                                                                                         const GGS_U_33__32_ & inLength,
                                                                                          Compiler * inCompiler
                                                                                          COMMA_LOCATION_ARGS) const {
   GGS__5B_actualOutputArgumentAST_5D_ result ;
@@ -13871,7 +13871,7 @@ GGS_actualOutputArgumentAST GGS__5B_actualOutputArgumentAST_5D_::getter_last (Co
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_actualOutputArgumentAST GGS__5B_actualOutputArgumentAST_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_actualOutputArgumentAST GGS__5B_actualOutputArgumentAST_5D_::readSubscript__3F_ (const GGS_U_33__32_ & inIndex,
                                                                                      Compiler * inCompiler
                                                                                      COMMA_LOCATION_ARGS) const {
   GGS_actualOutputArgumentAST result ;
@@ -13893,7 +13893,7 @@ GGS_actualOutputArgumentAST GGS__5B_actualOutputArgumentAST_5D_::readSubscript__
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_actualOutputArgumentAST_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+void GGS__5B_actualOutputArgumentAST_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
                                                                const GGS_actualOutputArgumentAST inValue,
                                                                Compiler * inCompiler
                                                                COMMA_LOCATION_ARGS) {
@@ -14098,10 +14098,10 @@ GGS_String GGS__5B_collectionValueElementForGeneration_5D_::getter_description (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B_collectionValueElementForGeneration_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS__5B_collectionValueElementForGeneration_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -14155,7 +14155,7 @@ void GGS__5B_collectionValueElementForGeneration_5D_::setter_removeAll (Compiler
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_collectionValueElementForGeneration_5D_::setter_insert (const GGS_collectionValueElementForGeneration inValue,
-                                                                     const GGS_u_33__32_ inInsertionIndex,
+                                                                     const GGS_U_33__32_ inInsertionIndex,
                                                                      Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
@@ -14176,7 +14176,7 @@ void GGS__5B_collectionValueElementForGeneration_5D_::setter_insert (const GGS_c
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_collectionValueElementForGeneration_5D_::setter_remove (GGS_collectionValueElementForGeneration & outValue,
-                                                                     const GGS_u_33__32_ inRemoveIndex,
+                                                                     const GGS_U_33__32_ inRemoveIndex,
                                                                      Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) {
   outValue.drop () ;
@@ -14232,7 +14232,7 @@ void GGS__5B_collectionValueElementForGeneration_5D_::setter_removeLast (GGS_col
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_collectionValueElementForGeneration_5D_ GGS__5B_collectionValueElementForGeneration_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+GGS__5B_collectionValueElementForGeneration_5D_ GGS__5B_collectionValueElementForGeneration_5D_::getter_removingFirst (const GGS_U_33__32_ & inCount,
                                                                                                                        Compiler * inCompiler
                                                                                                                        COMMA_LOCATION_ARGS) const {
   GGS__5B_collectionValueElementForGeneration_5D_ result ;
@@ -14261,7 +14261,7 @@ GGS__5B_collectionValueElementForGeneration_5D_ GGS__5B_collectionValueElementFo
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_collectionValueElementForGeneration_5D_ GGS__5B_collectionValueElementForGeneration_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+GGS__5B_collectionValueElementForGeneration_5D_ GGS__5B_collectionValueElementForGeneration_5D_::getter_removingLast (const GGS_U_33__32_ & inCount,
                                                                                                                       Compiler * inCompiler
                                                                                                                       COMMA_LOCATION_ARGS) const {
   GGS__5B_collectionValueElementForGeneration_5D_ result ;
@@ -14290,8 +14290,8 @@ GGS__5B_collectionValueElementForGeneration_5D_ GGS__5B_collectionValueElementFo
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_collectionValueElementForGeneration_5D_ GGS__5B_collectionValueElementForGeneration_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
-                                                                                                                 const GGS_u_33__32_ & inLength,
+GGS__5B_collectionValueElementForGeneration_5D_ GGS__5B_collectionValueElementForGeneration_5D_::getter_sublist (const GGS_U_33__32_ & inStartIndex,
+                                                                                                                 const GGS_U_33__32_ & inLength,
                                                                                                                  Compiler * inCompiler
                                                                                                                  COMMA_LOCATION_ARGS) const {
   GGS__5B_collectionValueElementForGeneration_5D_ result ;
@@ -14359,7 +14359,7 @@ GGS_collectionValueElementForGeneration GGS__5B_collectionValueElementForGenerat
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_collectionValueElementForGeneration GGS__5B_collectionValueElementForGeneration_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_collectionValueElementForGeneration GGS__5B_collectionValueElementForGeneration_5D_::readSubscript__3F_ (const GGS_U_33__32_ & inIndex,
                                                                                                              Compiler * inCompiler
                                                                                                              COMMA_LOCATION_ARGS) const {
   GGS_collectionValueElementForGeneration result ;
@@ -14381,7 +14381,7 @@ GGS_collectionValueElementForGeneration GGS__5B_collectionValueElementForGenerat
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_collectionValueElementForGeneration_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+void GGS__5B_collectionValueElementForGeneration_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
                                                                            const GGS_collectionValueElementForGeneration inValue,
                                                                            Compiler * inCompiler
                                                                            COMMA_LOCATION_ARGS) {
@@ -14578,10 +14578,10 @@ GGS_String GGS__5B_semanticExpressionForGeneration_5D_::getter_description (UNUS
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B_semanticExpressionForGeneration_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS__5B_semanticExpressionForGeneration_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -14635,7 +14635,7 @@ void GGS__5B_semanticExpressionForGeneration_5D_::setter_removeAll (Compiler * /
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_semanticExpressionForGeneration_5D_::setter_insert (const GGS_semanticExpressionForGeneration inValue,
-                                                                 const GGS_u_33__32_ inInsertionIndex,
+                                                                 const GGS_U_33__32_ inInsertionIndex,
                                                                  Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
@@ -14656,7 +14656,7 @@ void GGS__5B_semanticExpressionForGeneration_5D_::setter_insert (const GGS_seman
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_semanticExpressionForGeneration_5D_::setter_remove (GGS_semanticExpressionForGeneration & outValue,
-                                                                 const GGS_u_33__32_ inRemoveIndex,
+                                                                 const GGS_U_33__32_ inRemoveIndex,
                                                                  Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) {
   outValue.drop () ;
@@ -14712,7 +14712,7 @@ void GGS__5B_semanticExpressionForGeneration_5D_::setter_removeLast (GGS_semanti
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_semanticExpressionForGeneration_5D_ GGS__5B_semanticExpressionForGeneration_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+GGS__5B_semanticExpressionForGeneration_5D_ GGS__5B_semanticExpressionForGeneration_5D_::getter_removingFirst (const GGS_U_33__32_ & inCount,
                                                                                                                Compiler * inCompiler
                                                                                                                COMMA_LOCATION_ARGS) const {
   GGS__5B_semanticExpressionForGeneration_5D_ result ;
@@ -14741,7 +14741,7 @@ GGS__5B_semanticExpressionForGeneration_5D_ GGS__5B_semanticExpressionForGenerat
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_semanticExpressionForGeneration_5D_ GGS__5B_semanticExpressionForGeneration_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+GGS__5B_semanticExpressionForGeneration_5D_ GGS__5B_semanticExpressionForGeneration_5D_::getter_removingLast (const GGS_U_33__32_ & inCount,
                                                                                                               Compiler * inCompiler
                                                                                                               COMMA_LOCATION_ARGS) const {
   GGS__5B_semanticExpressionForGeneration_5D_ result ;
@@ -14770,8 +14770,8 @@ GGS__5B_semanticExpressionForGeneration_5D_ GGS__5B_semanticExpressionForGenerat
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_semanticExpressionForGeneration_5D_ GGS__5B_semanticExpressionForGeneration_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
-                                                                                                         const GGS_u_33__32_ & inLength,
+GGS__5B_semanticExpressionForGeneration_5D_ GGS__5B_semanticExpressionForGeneration_5D_::getter_sublist (const GGS_U_33__32_ & inStartIndex,
+                                                                                                         const GGS_U_33__32_ & inLength,
                                                                                                          Compiler * inCompiler
                                                                                                          COMMA_LOCATION_ARGS) const {
   GGS__5B_semanticExpressionForGeneration_5D_ result ;
@@ -14839,7 +14839,7 @@ GGS_semanticExpressionForGeneration GGS__5B_semanticExpressionForGeneration_5D_:
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_semanticExpressionForGeneration GGS__5B_semanticExpressionForGeneration_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_semanticExpressionForGeneration GGS__5B_semanticExpressionForGeneration_5D_::readSubscript__3F_ (const GGS_U_33__32_ & inIndex,
                                                                                                      Compiler * inCompiler
                                                                                                      COMMA_LOCATION_ARGS) const {
   GGS_semanticExpressionForGeneration result ;
@@ -14861,7 +14861,7 @@ GGS_semanticExpressionForGeneration GGS__5B_semanticExpressionForGeneration_5D_:
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_semanticExpressionForGeneration_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+void GGS__5B_semanticExpressionForGeneration_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
                                                                        const GGS_semanticExpressionForGeneration inValue,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) {
@@ -15657,10 +15657,10 @@ GGS_String GGS__5B_lexicalAttributeAST_5D_::getter_description (UNUSED_LOCATION_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B_lexicalAttributeAST_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS__5B_lexicalAttributeAST_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -15714,7 +15714,7 @@ void GGS__5B_lexicalAttributeAST_5D_::setter_removeAll (Compiler * /* inCompiler
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_lexicalAttributeAST_5D_::setter_insert (const GGS_lexicalAttributeAST inValue,
-                                                     const GGS_u_33__32_ inInsertionIndex,
+                                                     const GGS_U_33__32_ inInsertionIndex,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
@@ -15735,7 +15735,7 @@ void GGS__5B_lexicalAttributeAST_5D_::setter_insert (const GGS_lexicalAttributeA
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_lexicalAttributeAST_5D_::setter_remove (GGS_lexicalAttributeAST & outValue,
-                                                     const GGS_u_33__32_ inRemoveIndex,
+                                                     const GGS_U_33__32_ inRemoveIndex,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) {
   outValue.drop () ;
@@ -15791,7 +15791,7 @@ void GGS__5B_lexicalAttributeAST_5D_::setter_removeLast (GGS_lexicalAttributeAST
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lexicalAttributeAST_5D_ GGS__5B_lexicalAttributeAST_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+GGS__5B_lexicalAttributeAST_5D_ GGS__5B_lexicalAttributeAST_5D_::getter_removingFirst (const GGS_U_33__32_ & inCount,
                                                                                        Compiler * inCompiler
                                                                                        COMMA_LOCATION_ARGS) const {
   GGS__5B_lexicalAttributeAST_5D_ result ;
@@ -15820,7 +15820,7 @@ GGS__5B_lexicalAttributeAST_5D_ GGS__5B_lexicalAttributeAST_5D_::getter_removing
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lexicalAttributeAST_5D_ GGS__5B_lexicalAttributeAST_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+GGS__5B_lexicalAttributeAST_5D_ GGS__5B_lexicalAttributeAST_5D_::getter_removingLast (const GGS_U_33__32_ & inCount,
                                                                                       Compiler * inCompiler
                                                                                       COMMA_LOCATION_ARGS) const {
   GGS__5B_lexicalAttributeAST_5D_ result ;
@@ -15849,8 +15849,8 @@ GGS__5B_lexicalAttributeAST_5D_ GGS__5B_lexicalAttributeAST_5D_::getter_removing
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lexicalAttributeAST_5D_ GGS__5B_lexicalAttributeAST_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
-                                                                                 const GGS_u_33__32_ & inLength,
+GGS__5B_lexicalAttributeAST_5D_ GGS__5B_lexicalAttributeAST_5D_::getter_sublist (const GGS_U_33__32_ & inStartIndex,
+                                                                                 const GGS_U_33__32_ & inLength,
                                                                                  Compiler * inCompiler
                                                                                  COMMA_LOCATION_ARGS) const {
   GGS__5B_lexicalAttributeAST_5D_ result ;
@@ -15918,7 +15918,7 @@ GGS_lexicalAttributeAST GGS__5B_lexicalAttributeAST_5D_::getter_last (Compiler *
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lexicalAttributeAST GGS__5B_lexicalAttributeAST_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_lexicalAttributeAST GGS__5B_lexicalAttributeAST_5D_::readSubscript__3F_ (const GGS_U_33__32_ & inIndex,
                                                                              Compiler * inCompiler
                                                                              COMMA_LOCATION_ARGS) const {
   GGS_lexicalAttributeAST result ;
@@ -15940,7 +15940,7 @@ GGS_lexicalAttributeAST GGS__5B_lexicalAttributeAST_5D_::readSubscript__3F_ (con
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_lexicalAttributeAST_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+void GGS__5B_lexicalAttributeAST_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
                                                            const GGS_lexicalAttributeAST inValue,
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) {

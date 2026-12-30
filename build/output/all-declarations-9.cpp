@@ -2989,7 +2989,7 @@ GGS_ruleDeclarationAST & GGS_ruleDeclarationAST::operator = (const GGS_ruleDecla
 //---Synthetized initializer -----------------------------------------------------------------------
 
 GGS_ruleDeclarationAST GGS_ruleDeclarationAST::init_21__21__21_ (const GGS_String & in_mNonterminalName,
-                                                                 const GGS_u_33__32_ & in_mRuleIndex,
+                                                                 const GGS_U_33__32_ & in_mRuleIndex,
                                                                  const GGS__5B_ruleLabelImplementationAST_5D_ & in_mLabelImplementationList,
                                                                  Compiler * inCompiler
                                                                  COMMA_UNUSED_LOCATION_ARGS) {
@@ -3009,7 +3009,7 @@ void GGS_ruleDeclarationAST::setInitializedProperties (Compiler * /* inCompiler 
 //--------------------------------------------------------------------------------------------------
 
 GGS_ruleDeclarationAST::GGS_ruleDeclarationAST (const GGS_String & inOperand0,
-                                                const GGS_u_33__32_ & inOperand1,
+                                                const GGS_U_33__32_ & inOperand1,
                                                 const GGS__5B_ruleLabelImplementationAST_5D_ & inOperand2) :
 mProperty_mNonterminalName (inOperand0),
 mProperty_mRuleIndex (inOperand1),
@@ -3173,7 +3173,7 @@ init_21_infoMessage_21__21__21__21__21__21__21_ (const GGS_String & in_infoMessa
                                                  const GGS_String & in_mLexiqueName,
                                                  const GGS_nonterminalMap & in_mNonterminalDeclarationMap,
                                                  const GGS__5B_ruleDeclarationAST_5D_ & in_mRuleDeclarationList,
-                                                 const GGS_u_33__32_ & in_mSelectMethodCount,
+                                                 const GGS_U_33__32_ & in_mSelectMethodCount,
                                                  const GGS_Bool & in_mHasIndexing,
                                                  const GGS_Bool & in_mHasTranslateFeature,
                                                  Compiler * inCompiler
@@ -3194,7 +3194,7 @@ syntaxDeclarationForGeneration_init_21_infoMessage_21__21__21__21__21__21__21_ (
                                                                                 const GGS_String & in_mLexiqueName,
                                                                                 const GGS_nonterminalMap & in_mNonterminalDeclarationMap,
                                                                                 const GGS__5B_ruleDeclarationAST_5D_ & in_mRuleDeclarationList,
-                                                                                const GGS_u_33__32_ & in_mSelectMethodCount,
+                                                                                const GGS_U_33__32_ & in_mSelectMethodCount,
                                                                                 const GGS_Bool & in_mHasIndexing,
                                                                                 const GGS_Bool & in_mHasTranslateFeature,
                                                                                 Compiler * /* inCompiler */) {
@@ -3264,9 +3264,9 @@ GGS__5B_ruleDeclarationAST_5D_ GGS_syntaxDeclarationForGeneration::readProperty_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_syntaxDeclarationForGeneration::readProperty_mSelectMethodCount (void) const {
+GGS_U_33__32_ GGS_syntaxDeclarationForGeneration::readProperty_mSelectMethodCount (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_u_33__32_ () ;
+    return GGS_U_33__32_ () ;
   }else{
     cPtr_syntaxDeclarationForGeneration * p = (cPtr_syntaxDeclarationForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_syntaxDeclarationForGeneration) ;
@@ -3320,7 +3320,7 @@ cPtr_syntaxDeclarationForGeneration::cPtr_syntaxDeclarationForGeneration (const 
                                                                           const GGS_String & in_mLexiqueName,
                                                                           const GGS_nonterminalMap & in_mNonterminalDeclarationMap,
                                                                           const GGS__5B_ruleDeclarationAST_5D_ & in_mRuleDeclarationList,
-                                                                          const GGS_u_33__32_ & in_mSelectMethodCount,
+                                                                          const GGS_U_33__32_ & in_mSelectMethodCount,
                                                                           const GGS_Bool & in_mHasIndexing,
                                                                           const GGS_Bool & in_mHasTranslateFeature,
                                                                           Compiler * inCompiler
@@ -3878,17 +3878,17 @@ void extensionMethod_displayRule (const GGS_productionRuleForGrammarAnalysis inO
   GGS__5B_row_5D_ var_rowArray_7077 = temp_0 ;
   GGS_String var_arrows_7143 = GGS_String::makeEmptyString () ;
   GGS_String var_arrowStyle_7169 = GGS_String ("--") ;
-  GGS_u_33__32_ var_column_7198 = GGS_u_33__32_ (uint32_t (1U)) ;
-  GGS_u_33__32_ var_unusedMaxUsedRowIndex_7220 = GGS_u_33__32_ (uint32_t (0U)) ;
+  GGS_U_33__32_ var_column_7198 = GGS_U_33__32_ (uint32_t (1U)) ;
+  GGS_U_33__32_ var_unusedMaxUsedRowIndex_7220 = GGS_U_33__32_ (uint32_t (0U)) ;
   const GGS_productionRuleForGrammarAnalysis temp_2 = inObject ;
   UpEnumerator__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ enumerator_7282 (temp_2.readProperty_mInstructionList ()) ;
   while (enumerator_7282.hasCurrentObject ()) {
-    callExtensionMethod_tikzNodeForSyntaxInstruction ((cPtr_abstractSyntaxInstructionForGrammarAnalysis *) enumerator_7282.current (HERE).ptr (), var_rowArray_7077, GGS_u_33__32_ (uint32_t (0U)), var_column_7198, var_currentNode_7040, var_arrowStyle_7169, var_arrows_7143, var_unusedMaxUsedRowIndex_7220, GGS_Bool (false), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 194)) ;
+    callExtensionMethod_tikzNodeForSyntaxInstruction ((cPtr_abstractSyntaxInstructionForGrammarAnalysis *) enumerator_7282.current (HERE).ptr (), var_rowArray_7077, GGS_U_33__32_ (uint32_t (0U)), var_column_7198, var_currentNode_7040, var_arrowStyle_7169, var_arrows_7143, var_unusedMaxUsedRowIndex_7220, GGS_Bool (false), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 194)) ;
     enumerator_7282.gotoNextObject () ;
   }
   GGS_String var_lastNodeName_7670 ;
   {
-  extensionSetter_appendRow (var_rowArray_7077, GGS_String ("[lastPoint] ()"), GGS_u_33__32_ (uint32_t (0U)), var_column_7198, var_lastNodeName_7670, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 206)) ;
+  extensionSetter_appendRow (var_rowArray_7077, GGS_String ("[lastPoint] ()"), GGS_U_33__32_ (uint32_t (0U)), var_column_7198, var_lastNodeName_7670, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 206)) ;
   }
   var_arrows_7143.plusAssignOperation(GGS_String ("  \\draw[->] (").add_operation (var_currentNode_7040, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 207)).add_operation (GGS_String (") -- ("), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 207)).add_operation (var_lastNodeName_7670, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 207)).add_operation (GGS_String (") ;\n"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 207)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 207)) ;
   const GGS_productionRuleForGrammarAnalysis temp_3 = inObject ;
@@ -4384,7 +4384,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_5F_
       if (GalgasBool::boolTrue == test_1) {
         GalgasBool test_2 = GalgasBool::boolTrue ;
         if (GalgasBool::boolTrue == test_2) {
-          test_2 = GGS_Bool (ComparisonKind::equal, var_propertyList_2591.getter_count (SOURCE_FILE ("instruction-concat.galgas4", 145)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+          test_2 = GGS_Bool (ComparisonKind::equal, var_propertyList_2591.getter_count (SOURCE_FILE ("instruction-concat.galgas4", 145)).objectCompare (GGS_U_33__32_ (uint32_t (0U)))).boolEnum () ;
           if (GalgasBool::boolTrue == test_2) {
             outArgument_outInstruction = GGS_methodCallInstructionAST::init_21__21__21__21_ (var_instructionLocation_2535, GGS_selfInExpressionAST::init_21_ (var_instructionLocation_2535, inCompiler COMMA_HERE), var_receiverName_2513, var_actualParameterList_5223, inCompiler COMMA_HERE) ;
           }
@@ -4408,7 +4408,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_semantic_5F_instruction_5F_
     if (GalgasBool::boolFalse == test_1) {
       GalgasBool test_3 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_3) {
-        test_3 = GGS_Bool (ComparisonKind::equal, var_propertyList_2591.getter_count (SOURCE_FILE ("instruction-concat.galgas4", 166)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+        test_3 = GGS_Bool (ComparisonKind::equal, var_propertyList_2591.getter_count (SOURCE_FILE ("instruction-concat.galgas4", 166)).objectCompare (GGS_U_33__32_ (uint32_t (0U)))).boolEnum () ;
         if (GalgasBool::boolTrue == test_3) {
           outArgument_outInstruction = GGS_procCallInstructionAST::init_21__21__21_ (var_receiverName_2513.readProperty_location (), var_receiverName_2513, var_actualParameterList_5223, inCompiler COMMA_HERE) ;
         }
@@ -5234,7 +5234,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_switch_5F_extracted_5F_valu
         GGS_lBigInt var_n_3376 = inCompiler->synthetizedAttribute_bigintValue () ;
         inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_literalInt COMMA_SOURCE_FILE ("instruction-switch.galgas4", 80)) ;
         inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2A_ COMMA_SOURCE_FILE ("instruction-switch.galgas4", 81)) ;
-        UpEnumerator_range enumerator_3420 (GGS_range (GGS_u_33__32_ (uint32_t (0U)), var_n_3376.readProperty_bigint ().getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 82)).subtract_operation (GGS_u_33__32_ (uint32_t (0U)), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 82)))) ;
+        UpEnumerator_range enumerator_3420 (GGS_range (GGS_U_33__32_ (uint32_t (0U)), var_n_3376.readProperty_bigint ().getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 82)).subtract_operation (GGS_U_33__32_ (uint32_t (0U)), inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 82)))) ;
         while (enumerator_3420.hasCurrentObject ()) {
           outArgument_outAssociatedValuesExtraction.plusPlusAssignOperation (GGS_switchExtractedValuesAST::init_21__21__21_ (GGS_String::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 83)), GGS_String::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 83)), GGS_Bool (false), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 83)) ;
           enumerator_3420.gotoNextObject () ;
@@ -7326,7 +7326,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_actual_5F_parameter_i65_ (G
     GGS_lBigInt var_count_5651 = inCompiler->synthetizedAttribute_bigintValue () ;
     inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_literalInt COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 152)) ;
     inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2A_ COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 153)) ;
-    GGS_u_33__32_ var_n_5678 = var_count_5651.readProperty_bigint ().getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 154)) ;
+    GGS_U_33__32_ var_n_5678 = var_count_5651.readProperty_bigint ().getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 154)) ;
     GalgasBool test_0 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_0) {
       test_0 = GGS_Bool (ComparisonKind::notEqual, var_selector_5344.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
@@ -7338,7 +7338,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_actual_5F_parameter_i65_ (G
     }
     GalgasBool test_2 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_2) {
-      test_2 = GGS_Bool (ComparisonKind::equal, var_n_5678.objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+      test_2 = GGS_Bool (ComparisonKind::equal, var_n_5678.objectCompare (GGS_U_33__32_ (uint32_t (0U)))).boolEnum () ;
       if (GalgasBool::boolTrue == test_2) {
         GenericArray <FixItDescription> fixItArray3 ;
         inCompiler->emitSemanticError (var_count_5651.readProperty_location (), GGS_String ("the count value should be > 0"), fixItArray3  COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 159)) ;
@@ -7349,11 +7349,11 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_actual_5F_parameter_i65_ (G
       while (loop_5913) {
         GalgasBool test_4 = GalgasBool::boolTrue ;
         if (GalgasBool::boolTrue == test_4) {
-          test_4 = GGS_Bool (ComparisonKind::greaterThan, var_n_5678.objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+          test_4 = GGS_Bool (ComparisonKind::greaterThan, var_n_5678.objectCompare (GGS_U_33__32_ (uint32_t (0U)))).boolEnum () ;
           loop_5913 = test_4 == GalgasBool::boolTrue ;
           if (loop_5913) {
             ioArgument_ioActualParameterList.plusPlusAssignOperation (GGS_inputJokerActualParameterAST::init_21__21_ (var_selector_5344.readProperty_location (), var_n_5678, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 163)) ;
-            var_n_5678.minusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 164)) ;
+            var_n_5678.minusAssignOperation(GGS_U_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("parameterArgumentSyntax.galgas4", 164)) ;
           }
         }
       }
@@ -7887,14 +7887,14 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_gui_5F_with_5F_lexique_5F_d
     switch (select_galgas_34_Syntax_87 (inCompiler)) {
     case 2: {
       inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_label COMMA_SOURCE_FILE ("guiCompilation.galgas4", 149)) ;
-      GGS_u_33__32_ var_displayStyle_5305 ;
+      GGS_U_33__32_ var_displayStyle_5305 ;
       switch (select_galgas_34_Syntax_88 (inCompiler)) {
       case 1: {
-        var_displayStyle_5305 = GGS_u_33__32_ (uint32_t (0U)) ;
+        var_displayStyle_5305 = GGS_U_33__32_ (uint32_t (0U)) ;
       } break ;
       case 2: {
         inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2A_ COMMA_SOURCE_FILE ("guiCompilation.galgas4", 154)) ;
-        var_displayStyle_5305 = GGS_u_33__32_ (uint32_t (1U)) ;
+        var_displayStyle_5305 = GGS_U_33__32_ (uint32_t (1U)) ;
       } break ;
       default:
         break ;
@@ -7904,14 +7904,14 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_gui_5F_with_5F_lexique_5F_d
       while (repeatFlag_1) {
         GGS_lString var_terminal_5513 = inCompiler->synthetizedAttribute_tokenString () ;
         inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__24_terminal_24_ COMMA_SOURCE_FILE ("guiCompilation.galgas4", 159)) ;
-        GGS_u_33__32_ var_displayFlags_5540 ;
+        GGS_U_33__32_ var_displayFlags_5540 ;
         switch (select_galgas_34_Syntax_90 (inCompiler)) {
         case 1: {
-          var_displayFlags_5540 = GGS_u_33__32_ (uint32_t (0U)) ;
+          var_displayFlags_5540 = GGS_U_33__32_ (uint32_t (0U)) ;
         } break ;
         case 2: {
           inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2D_ COMMA_SOURCE_FILE ("guiCompilation.galgas4", 164)) ;
-          var_displayFlags_5540 = GGS_u_33__32_ (uint32_t (65535U)) ;
+          var_displayFlags_5540 = GGS_U_33__32_ (uint32_t (65535U)) ;
         } break ;
         case 3: {
           inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__28_ COMMA_SOURCE_FILE ("guiCompilation.galgas4", 167)) ;
@@ -9215,7 +9215,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_switch_5F_case_
         GGS_lBigInt var_n_3015 = inCompiler->synthetizedAttribute_bigintValue () ;
         inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_literalInt COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 71)) ;
         inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2A_ COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 72)) ;
-        UpEnumerator_range enumerator_3059 (GGS_range (GGS_u_33__32_ (uint32_t (0U)), var_n_3015.readProperty_bigint ().getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 73)).subtract_operation (GGS_u_33__32_ (uint32_t (0U)), inCompiler COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 73)))) ;
+        UpEnumerator_range enumerator_3059 (GGS_range (GGS_U_33__32_ (uint32_t (0U)), var_n_3015.readProperty_bigint ().getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 73)).subtract_operation (GGS_U_33__32_ (uint32_t (0U)), inCompiler COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 73)))) ;
         while (enumerator_3059.hasCurrentObject ()) {
           outArgument_outAssociatedValuesExtraction.plusPlusAssignOperation (GGS_switchExtractedValuesAST::init_21__21__21_ (GGS_String::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 74)), GGS_String::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 74)), GGS_Bool (false), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 74)) ;
           enumerator_3059.gotoNextObject () ;
@@ -13360,7 +13360,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i182_ (GGS_galg
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__7D_ COMMA_SOURCE_FILE ("declaration-type-enum.galgas4", 75)) ;
   GalgasBool test_7 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_7) {
-    test_7 = GGS_Bool (ComparisonKind::equal, var_constantList_2225.getter_count (SOURCE_FILE ("declaration-type-enum.galgas4", 76)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+    test_7 = GGS_Bool (ComparisonKind::equal, var_constantList_2225.getter_count (SOURCE_FILE ("declaration-type-enum.galgas4", 76)).objectCompare (GGS_U_33__32_ (uint32_t (0U)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_7) {
       GenericArray <FixItDescription> fixItArray8 ;
       inCompiler->emitSemanticError (var_enumTypeName_1529.readProperty_location (), GGS_String ("an enumerated type must define at least one case constant"), fixItArray8  COMMA_SOURCE_FILE ("declaration-type-enum.galgas4", 77)) ;
@@ -13470,7 +13470,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_declaration_i183_ (GGS_galg
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__7D_ COMMA_SOURCE_FILE ("declaration-type-optionset.galgas4", 46)) ;
   GalgasBool test_1 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_1) {
-    test_1 = GGS_Bool (ComparisonKind::equal, var_slotList_1739.getter_count (SOURCE_FILE ("declaration-type-optionset.galgas4", 47)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+    test_1 = GGS_Bool (ComparisonKind::equal, var_slotList_1739.getter_count (SOURCE_FILE ("declaration-type-optionset.galgas4", 47)).objectCompare (GGS_U_33__32_ (uint32_t (0U)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_1) {
       GenericArray <FixItDescription> fixItArray2 ;
       inCompiler->emitSemanticError (var_optionSetTypeName_1543.readProperty_location (), GGS_String ("an optionset type must define at least one case constant"), fixItArray2  COMMA_SOURCE_FILE ("declaration-type-optionset.galgas4", 48)) ;

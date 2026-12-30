@@ -108,7 +108,7 @@ final class @templateStringExpressionForGeneration : @semanticExpressionForGener
 
   override proc generateExpression (?!@String ioGeneratedCode,
                                     ?!@StringSet ioInclusionSet,
-                                    ?!@u32 ioTemporaryVariableIndex,
+                                    ?!@U32 ioTemporaryVariableIndex,
                                     ?!@StringSet ioUnusedVariableCppNameSet,
                                     !@String outCppExpression) {
     !?ioUnusedVariableCppNameSet.removeKey (gCompilerCppName)

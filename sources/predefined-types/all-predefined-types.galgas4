@@ -26,7 +26,7 @@ proc appendPredefinedTypesASTs (?!@galgasDeclarationAST ioDeclarations) {
   ioDeclarations.mDeclarationList ++= @U64TypeDeclarationAST (!isPredefined: true)
   appendPredefinedArrayTypeAST (!?ioDeclarations, "U64")
 
-  append_stringString_StructAST (!?ioDeclarations.mDeclarationList)
+  append_StringString_StructAST (!?ioDeclarations.mDeclarationList)
   appendPredefinedArrayTypeAST (!?ioDeclarations, "StringString")
 
   ioDeclarations.mDeclarationList ++= @U8TypeDeclarationAST (!isPredefined: true)
@@ -44,23 +44,23 @@ proc appendPredefinedTypesASTs (?!@galgasDeclarationAST ioDeclarations) {
   ioDeclarations.mDeclarationList ++= @S64TypeDeclarationAST (!isPredefined: true)
   ioDeclarations.mDeclarationList ++= @StringTypeDeclarationAST (!isPredefined: true)
   appendPredefinedArrayTypeAST (!?ioDeclarations, "String")
-  appendStructASTForTypeWithLocation (!?ioDeclarations.mDeclarationList, "String")
+  appendStructASTForTypeWithLocationEx (!?ioDeclarations.mDeclarationList, "String")
   appendPredefinedArrayTypeAST (!?ioDeclarations, "lString")
-  ioDeclarations.mDeclarationList ++= @u32TypeDeclarationAST (!isPredefined: true)
-  appendPredefinedArrayTypeAST (!?ioDeclarations, "u32")
+  ioDeclarations.mDeclarationList ++= @U32TypeDeclarationAST (!isPredefined: true)
+  appendPredefinedArrayTypeAST (!?ioDeclarations, "U32")
   ioDeclarations.mDeclarationList ++= @StringSetTypeDeclarationAST (!isPredefined: true)
   ioDeclarations.mDeclarationList ++= @timerTypeDeclarationAST (!isPredefined: true)
 
   ioDeclarations.mDeclarationList ++= @ApplicationTypeDeclarationAST (!isPredefined: true)
 
-  appendStructASTForTypeWithLocation (!?ioDeclarations.mDeclarationList, "Bool")
-  appendStructASTForTypeWithLocation (!?ioDeclarations.mDeclarationList, "BigInt")
-  appendStructASTForTypeWithLocation (!?ioDeclarations.mDeclarationList, "Char")
-  appendStructASTForTypeWithLocation (!?ioDeclarations.mDeclarationList, "F64")
-  appendStructASTForTypeWithLocation (!?ioDeclarations.mDeclarationList, "S32")
-  appendStructASTForTypeWithLocation (!?ioDeclarations.mDeclarationList, "S64")
-  appendStructASTForTypeWithLocation (!?ioDeclarations.mDeclarationList, "u32")
-  appendStructASTForTypeWithLocation (!?ioDeclarations.mDeclarationList, "U64")
+  appendStructASTForTypeWithLocationEx (!?ioDeclarations.mDeclarationList, "Bool")
+  appendStructASTForTypeWithLocationEx (!?ioDeclarations.mDeclarationList, "BigInt")
+  appendStructASTForTypeWithLocationEx (!?ioDeclarations.mDeclarationList, "Char")
+  appendStructASTForTypeWithLocationEx (!?ioDeclarations.mDeclarationList, "F64")
+  appendStructASTForTypeWithLocationEx (!?ioDeclarations.mDeclarationList, "S32")
+  appendStructASTForTypeWithLocationEx (!?ioDeclarations.mDeclarationList, "S64")
+  appendStructASTForTypeWithLocationEx (!?ioDeclarations.mDeclarationList, "U32")
+  appendStructASTForTypeWithLocationEx (!?ioDeclarations.mDeclarationList, "U64")
 
   appendStructASTForRangeType (!?ioDeclarations.mDeclarationList)
 }
@@ -81,8 +81,40 @@ private proc appendPredefinedArrayTypeAST (?!@galgasDeclarationAST ioDeclaration
 
 //--------------------------------------------------------------------------------------------------
 
-private proc appendStructASTForTypeWithLocation (?![@semanticDeclarationAST] ioDeclarationListASTs,
-                                                 let @String inElementTypeName) {
+//private proc appendStructASTForTypeWithLocation (?![@semanticDeclarationAST] ioDeclarationListASTs,
+//                                                   let @String inElementTypeName) {
+//  var propertyList = [@propertyInCollectionAST] ()
+//  propertyList ++= @(
+//    !mutability: .mutableProperty,
+//    !typeName: inElementTypeName.here,
+//    !name: inElementTypeName.lowercased.here,
+//    .publicAccess,
+//    !hasSelector: false,
+//    !initialization: .none
+//  )
+//  propertyList ++= @(
+//    !mutability: .mutableProperty,
+//    !typeName: "Location".here,
+//    !name: "location".here,
+//    .publicAccess,
+//    !hasSelector: false,
+//    !initialization: .none
+//  )
+//  let type = @structDeclarationAST (
+//    !isPredefined: true,
+//    @lString ("Located" + inElementTypeName, .here),
+//    propertyList,
+//    !enumeratedElementTypeName: "",
+//    !comparison: .equatable,
+//    !isUsefullStruct: true
+//  )
+//  ioDeclarationListASTs ++= type
+//}
+
+//--------------------------------------------------------------------------------------------------
+
+private proc appendStructASTForTypeWithLocationEx (?![@semanticDeclarationAST] ioDeclarationListASTs,
+                                                   let @String inElementTypeName) {
   var propertyList = [@propertyInCollectionAST] ()
   propertyList ++= @(
     !mutability: .mutableProperty,
@@ -113,7 +145,7 @@ private proc appendStructASTForTypeWithLocation (?![@semanticDeclarationAST] ioD
 
 //--------------------------------------------------------------------------------------------------
 
-private proc append_stringString_StructAST (?![@semanticDeclarationAST] ioDeclarationListASTs) {
+private proc append_StringString_StructAST (?![@semanticDeclarationAST] ioDeclarationListASTs) {
   var propertyList = [@propertyInCollectionAST] ()
   propertyList ++= @(
     !mutability: .mutableProperty,
@@ -148,7 +180,7 @@ private proc appendStructASTForRangeType (?![@semanticDeclarationAST] ioDeclarat
   var [@propertyInCollectionAST] propertyList = @()
   propertyList ++= @(
     !mutability: .mutableProperty,
-    !typeName: "u32".here,
+    !typeName: "U32".here,
     !name: "start".here,
     .publicAccess,
     !hasSelector: false,
@@ -156,7 +188,7 @@ private proc appendStructASTForRangeType (?![@semanticDeclarationAST] ioDeclarat
   )
   propertyList ++= @(
     !mutability: .mutableProperty,
-    !typeName: "u32".here,
+    !typeName: "U32".here,
     !name: "length".here,
     .publicAccess,
     !hasSelector: false,
@@ -166,7 +198,7 @@ private proc appendStructASTForRangeType (?![@semanticDeclarationAST] ioDeclarat
     !isPredefined: true,
     "range".here,
     propertyList,
-    !enumeratedElementTypeName: "u32",
+    !enumeratedElementTypeName: "U32",
     !comparison: .equatable,
     !isUsefullStruct: true
   )

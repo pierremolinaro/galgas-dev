@@ -151,10 +151,10 @@ GGS_String GGS_Bool::getter_description (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_Bool::getter_u_33__32_ (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS_Bool::getter_u_33__32_ (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ ((uint32_t) (mBoolValue ? 1 : 0)) ;
+    result = GGS_U_33__32_ ((uint32_t) (mBoolValue ? 1 : 0)) ;
   }
   return result ;
 }

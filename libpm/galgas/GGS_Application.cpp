@@ -26,23 +26,23 @@ GGS_String GGS_Application::class_func_system (UNUSED_LOCATION_ARGS) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_Application::class_func_errorCount (UNUSED_LOCATION_ARGS) {
-  return GGS_u_33__32_ (totalErrorCount ()) ;
+GGS_U_33__32_ GGS_Application::class_func_errorCount (UNUSED_LOCATION_ARGS) {
+  return GGS_U_33__32_ (totalErrorCount ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_Application::class_func_warningCount (UNUSED_LOCATION_ARGS) {
-  return GGS_u_33__32_ (totalWarningCount ()) ;
+GGS_U_33__32_ GGS_Application::class_func_warningCount (UNUSED_LOCATION_ARGS) {
+  return GGS_U_33__32_ (totalWarningCount ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_Application::class_func_compilationMode (UNUSED_LOCATION_ARGS) {
+GGS_U_33__32_ GGS_Application::class_func_compilationMode (UNUSED_LOCATION_ARGS) {
   #ifdef __LP64__
-    return GGS_u_33__32_ (64) ;
+    return GGS_U_33__32_ (64) ;
   #else
-    return GGS_u_33__32_ (32) ;
+    return GGS_U_33__32_ (32) ;
   #endif
 }
 
@@ -181,13 +181,13 @@ GGS_u_33__32_ GGS_Application::class_func_compilationMode (UNUSED_LOCATION_ARGS)
 
 //--------------------------------------------------------------------------------------------------
 
-//GGS_u_33__32_ GGS_Application::class_func_uintOptionValue (const GGS_String & inDomainName,
+//GGS_U_33__32_ GGS_Application::class_func_uintOptionValue (const GGS_String & inDomainName,
 //                                                      const GGS_String & inIdentifier
 //                                                      COMMA_UNUSED_LOCATION_ARGS) {
-//  GGS_u_33__32_ result ;
+//  GGS_U_33__32_ result ;
 //  if (inDomainName.isValid () && inIdentifier.isValid ()) {
 //    const uint32_t v = UIntCommandLineOption::getUIntOptionValue (inDomainName.stringValue (), inIdentifier.stringValue ()) ;
-//    result = GGS_u_33__32_ (v) ;
+//    result = GGS_U_33__32_ (v) ;
 //  }
 //  return result ;
 //}
@@ -196,7 +196,7 @@ GGS_u_33__32_ GGS_Application::class_func_compilationMode (UNUSED_LOCATION_ARGS)
 
 //void GGS_Application::class_method_setUIntOptionValue (GGS_String inDomainName,
 //                                                       GGS_String inIdentifier,
-//                                                       GGS_u_33__32_ inValue
+//                                                       GGS_U_33__32_ inValue
 //                                                       COMMA_UNUSED_LOCATION_ARGS) {
 //  if (inDomainName.isValid () && inIdentifier.isValid () && inValue.isValid ()) {
 //    UIntCommandLineOption::setUIntOptionValue (inDomainName.stringValue (),
@@ -207,7 +207,7 @@ GGS_u_33__32_ GGS_Application::class_func_compilationMode (UNUSED_LOCATION_ARGS)
 
 //--------------------------------------------------------------------------------------------------
 
-//void GGS_Application::class_method_exit (GGS_u_33__32_ inValue
+//void GGS_Application::class_method_exit (GGS_U_33__32_ inValue
 //                                         COMMA_UNUSED_LOCATION_ARGS) {
 //  if (inValue.isValid ()) {
 //    exit (int (inValue.u32 ())) ;
@@ -314,13 +314,13 @@ GGS_String GGS_Application::class_func_galgasVersionString (UNUSED_LOCATION_ARGS
 //  Command line arguments
 //--------------------------------------------------------------------------------------------------
 
-//GGS_u_33__32_ GGS_Application::class_func_commandLineArgumentCount (UNUSED_LOCATION_ARGS) {
-//  return GGS_u_33__32_ (commandLineArgumentCount ()) ;
+//GGS_U_33__32_ GGS_Application::class_func_commandLineArgumentCount (UNUSED_LOCATION_ARGS) {
+//  return GGS_U_33__32_ (commandLineArgumentCount ()) ;
 //}
 
 //--------------------------------------------------------------------------------------------------
 
-//GGS_String GGS_Application::class_func_commandLineArgumentAtIndex (const GGS_u_33__32_ & inIndex,
+//GGS_String GGS_Application::class_func_commandLineArgumentAtIndex (const GGS_U_33__32_ & inIndex,
 //                                                                   Compiler * inCompiler
 //                                                                   COMMA_LOCATION_ARGS) {
 //  GGS_String result ;

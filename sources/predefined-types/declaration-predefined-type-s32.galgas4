@@ -125,7 +125,7 @@ final class @S32TypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"u32",
-      !returnedTypeName:"u32",
+      !returnedTypeName:"U32",
       !hasCompilerArgument:true
     )
     enterBaseFinalGetterWithoutArgument (
@@ -155,7 +155,7 @@ final class @S32TypeDeclarationAST : @semanticDeclarationAST {
       !getterName:"hexStringSeparatedBy",
       "Char",
       "inSeparator",
-      "u32",
+      "U32",
       "inGroupCount",
       !returnedTypeName:"String",
       !hasCompilerArgument:true

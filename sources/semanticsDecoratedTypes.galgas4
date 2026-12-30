@@ -27,7 +27,7 @@
 proc generateInstructionList
   (?!@StringSet ioInclusionSet,
   let [@semanticInstructionForGeneration] inInstructionList,
-  ?!@u32 ioTemporaryVariableIndex,
+  ?!@U32 ioTemporaryVariableIndex,
   ?!@StringSet ioUnusedVariableCppNameSet,
   let @Bool inGenerateSyntaxDirectedTranslationString,
   ?!@String ioGeneratedCode
@@ -53,7 +53,7 @@ abstract class @semanticExpressionForGeneration {
   
   abstract proc generateExpression (?!@String ioGeneratedCode,
                                     ?!@StringSet ioInclusionSet,
-                                    ?!@u32 ioTemporaryVariableIndex,
+                                    ?!@U32 ioTemporaryVariableIndex,
                                     ?!@StringSet ioUnusedVariableCppNameSet,
                                     !@String outCppExpression)
 }
@@ -96,7 +96,7 @@ abstract class @actualParameterForGeneration {
   public let @unifiedTypeMapEntry mFormalArgumentType
   
   abstract proc generateActualParameter (?!@StringSet ioInclusionSet,
-                                         ?!@u32 ioTemporaryVariableIndex,
+                                         ?!@U32 ioTemporaryVariableIndex,
                                          ?!@String ioImplementation,
                                          ?![@String] ioJokerParametersToReleaseList,
                                          ?![@String] ioOutputVariableList,
@@ -140,7 +140,7 @@ final class @inputJokerParameterForGeneration : @actualParameterForGeneration {
 abstract class @semanticInstructionForGeneration {
   
   abstract proc generateInstruction (?!@StringSet ioInclusionSet,
-                                     ?!@u32 ioTemporaryVariableIndex,
+                                     ?!@U32 ioTemporaryVariableIndex,
                                      ?!@StringSet ioUnusedVariableCppNameSet,
                                      let @Bool inGenerateSyntaxDirectedTranslationString,
                                      ?!@String ioGeneratedCode)
@@ -316,7 +316,7 @@ map @nonterminalSymbolLabelMapForGrammarAnalysis {
 //--------------------------------------------------------------------------------------------------
 
 map @nonTerminalSymbolMapForGrammarAnalysis {
-  public let @u32 mNonTerminalIndex
+  public let @U32 mNonTerminalIndex
   public let @nonterminalSymbolLabelMapForGrammarAnalysis mNonterminalSymbolParametersMap
 
   #insertSetter insertKey #errorMessage "the '<%K>' non terminal symbol has already been declared in %L"
@@ -327,7 +327,7 @@ map @nonTerminalSymbolMapForGrammarAnalysis {
 
 struct @nonTerminalToAdd {
   public let @String mSyntaxComponentName
-  public let @u32 mNonTerminalToAddCount
+  public let @U32 mNonTerminalToAddCount
 }
 
 //--------------------------------------------------------------------------------------------------

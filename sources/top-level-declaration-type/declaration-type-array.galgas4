@@ -83,7 +83,7 @@ final class @arrayTypeDeclarationAST : @semanticDeclarationAST {
       ?!@unifiedTypeMap ioTypeMap,
       ?!@semanticContext ioSemanticContext) {
   //--- uint type
-    !?ioTypeMap.makeEntryFromString ("u32", ?let uintType)
+    !?ioTypeMap.makeEntryFromString ("U32", ?let uintType)
   //--- Element type
     !?ioTypeMap.makeEntry (self.elementTypeName, ?let elementType)
   //--- Getters
@@ -92,7 +92,7 @@ final class @arrayTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "count",
-      !returnedTypeName: "u32",
+      !returnedTypeName: "U32",
       !hasCompilerArgument: false
     )
     enterBaseGetterWithoutArgument (
@@ -113,7 +113,7 @@ final class @arrayTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "removingFirst",
-      !argSelector: "", !argType: "u32", !argName: "inCount",
+      !argSelector: "", !argType: "U32", !argName: "inCount",
       !returnedTypeName: self.arrayTypeName.string,
       !hasCompilerArgument: true
     )
@@ -121,7 +121,7 @@ final class @arrayTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "removingLast",
-      !argSelector: "", !argType: "u32", !argName: "inCount",
+      !argSelector: "", !argType: "U32", !argName: "inCount",
       !returnedTypeName: self.arrayTypeName.string,
       !hasCompilerArgument: true
     )
@@ -129,8 +129,8 @@ final class @arrayTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "sublist",
-      !arg1Selector: "from", !arg1TypeName: "u32", !arg1Name: "inStartIndex",
-      !arg2Selector: "count", !arg2TypeName: "u32", !arg2Name: "inCount",
+      !arg1Selector: "from", !arg1TypeName: "U32", !arg1Name: "inStartIndex",
+      !arg2Selector: "count", !arg2TypeName: "U32", !arg2Name: "inCount",
       !returnedTypeName: self.arrayTypeName.string,
       !hasCompilerArgument: true
     )
@@ -537,10 +537,10 @@ GGS_String GGS_#(!type_identifier)#::getter_description (UNUSED_LOCATION_ARGS) c
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_#(!type_identifier)#::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS_#(!type_identifier)#::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -594,7 +594,7 @@ void GGS_#(!type_identifier)#::setter_removeAll (#(?^)#Compiler * /* inCompiler 
 //--------------------------------------------------------------------------------------------------
 
 void GGS_#(!type_identifier)#::setter_insert (#(?^)#const GGS_#(!element_type_identifier)# inValue,
-      #(!^)#const GGS_u_33__32_ inInsertionIndex,
+      #(!^)#const GGS_U_33__32_ inInsertionIndex,
       #(!^)#Compiler * inCompiler
       #(!^)#COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
@@ -615,7 +615,7 @@ void GGS_#(!type_identifier)#::setter_insert (#(?^)#const GGS_#(!element_type_id
 //--------------------------------------------------------------------------------------------------
 
 void GGS_#(!type_identifier)#::setter_remove (#(?^)#GGS_#(!element_type_identifier)# & outValue,
-      #(!^)#const GGS_u_33__32_ inRemoveIndex,
+      #(!^)#const GGS_U_33__32_ inRemoveIndex,
       #(!^)#Compiler * inCompiler
       #(!^)#COMMA_LOCATION_ARGS) {
   outValue.drop () ;
@@ -671,7 +671,7 @@ void GGS_#(!type_identifier)#::setter_removeLast (#(?^)#GGS_#(!element_type_iden
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_#(!type_identifier)# GGS_#(!type_identifier)#::getter_removingFirst (#(?^)#const GGS_u_33__32_ & inCount,
+GGS_#(!type_identifier)# GGS_#(!type_identifier)#::getter_removingFirst (#(?^)#const GGS_U_33__32_ & inCount,
         #(!^)#Compiler * inCompiler
         #(!^)#COMMA_LOCATION_ARGS) const {
   GGS_#(!type_identifier)# result ;
@@ -700,7 +700,7 @@ GGS_#(!type_identifier)# GGS_#(!type_identifier)#::getter_removingFirst (#(?^)#c
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_#(!type_identifier)# GGS_#(!type_identifier)#::getter_removingLast (#(?^)#const GGS_u_33__32_ & inCount,
+GGS_#(!type_identifier)# GGS_#(!type_identifier)#::getter_removingLast (#(?^)#const GGS_U_33__32_ & inCount,
         #(!^)#Compiler * inCompiler
         #(!^)#COMMA_LOCATION_ARGS) const {
   GGS_#(!type_identifier)# result ;
@@ -729,8 +729,8 @@ GGS_#(!type_identifier)# GGS_#(!type_identifier)#::getter_removingLast (#(?^)#co
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_#(!type_identifier)# GGS_#(!type_identifier)#::getter_sublist (#(?^)#const GGS_u_33__32_ & inStartIndex,
-        #(!^)#const GGS_u_33__32_ & inLength,
+GGS_#(!type_identifier)# GGS_#(!type_identifier)#::getter_sublist (#(?^)#const GGS_U_33__32_ & inStartIndex,
+        #(!^)#const GGS_U_33__32_ & inLength,
         #(!^)#Compiler * inCompiler
         #(!^)#COMMA_LOCATION_ARGS) const {
   GGS_#(!type_identifier)# result ;
@@ -798,7 +798,7 @@ GGS_#(!element_type_identifier)# GGS_#(!type_identifier)#::getter_last (#(?^)#Co
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_#(!element_type_identifier)# GGS_#(!type_identifier)#::readSubscript__3F_ (#(?^)#const GGS_u_33__32_ & inIndex,
+GGS_#(!element_type_identifier)# GGS_#(!type_identifier)#::readSubscript__3F_ (#(?^)#const GGS_U_33__32_ & inIndex,
       #(!^)#Compiler * inCompiler
       #(!^)#COMMA_LOCATION_ARGS) const {
   GGS_#(!element_type_identifier)# result ;
@@ -820,7 +820,7 @@ GGS_#(!element_type_identifier)# GGS_#(!type_identifier)#::readSubscript__3F_ (#
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_#(!type_identifier)#::writeSubscript__3F_ (#(?^)#const GGS_u_33__32_ inIndex,
+void GGS_#(!type_identifier)#::writeSubscript__3F_ (#(?^)#const GGS_U_33__32_ inIndex,
       #(!^)#const GGS_#(!element_type_identifier)# inValue,
       #(!^)#Compiler * inCompiler
       #(!^)#COMMA_LOCATION_ARGS) {

@@ -463,7 +463,7 @@ final class @opAssignInstructionForGeneration : @semanticInstructionForGeneratio
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc generateInstruction (?!@StringSet ioInclusionSet,
-    ?!@u32 ioTemporaryVariableIndex,
+    ?!@U32 ioTemporaryVariableIndex,
     ?!@StringSet ioUnusedVariableCppNameSet,
     let @Bool _inGenerateSyntaxDirectedTranslationString,
     ?!@String ioGeneratedCode) {
@@ -504,7 +504,7 @@ final class @plusPlusAssignInstructionForGeneration : @semanticInstructionForGen
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc generateInstruction (?!@StringSet ioInclusionSet,
-    ?!@u32 ioTemporaryVariableIndex,
+    ?!@U32 ioTemporaryVariableIndex,
     ?!@StringSet ioUnusedVariableCppNameSet,
     let @Bool _inGenerateSyntaxDirectedTranslationString,
     ?!@String ioGeneratedCode) {

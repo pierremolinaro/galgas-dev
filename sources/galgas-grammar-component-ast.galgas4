@@ -304,11 +304,11 @@ final class @galgas3GrammarComponentAST : @semanticDeclarationAST {
     var @lString lexiqueComponentName =  "".nowhere // Empty string means unknown
     var [@syntaxComponentForGrammarAnalysis] syntaxComponentListForGrammarAnalysis = @()
     var [@nonTerminalToAdd] nonTerminalToAddList = @()
-    var @u32 addedNonTerminalCount = 0
+    var @U32 addedNonTerminalCount = 0
     for syntaxComponentName in self.mSyntaxComponents do
       let syntaxNameForUsefulness = syntaxNameForUsefulEntitiesGraph (syntaxComponentName)
       !?ioUsefulEntitiesGraph.addEdge (!from: grammarNameForUsefulness, !to: syntaxNameForUsefulness)
-      let @u32 addedNonTerminalCountRef = addedNonTerminalCount
+      let @U32 addedNonTerminalCountRef = addedNonTerminalCount
       inSemanticContext.mSyntaxComponentMapForSemanticAnalysis.searchKey (
         syntaxComponentName,
         ?let @lString lexiqueName,
@@ -351,7 +351,7 @@ final class @galgas3GrammarComponentAST : @semanticDeclarationAST {
         !?syntaxComponentListForGrammarAnalysis,
         !?addedNonTerminalCount
       )
-      var @u32 i = 0
+      var @U32 i = 0
       loop while i < (addedNonTerminalCount - addedNonTerminalCountRef) do
         nonTerminalToAddList ++= @(syntaxComponentName, i)
         i += 1
@@ -361,7 +361,7 @@ final class @galgas3GrammarComponentAST : @semanticDeclarationAST {
   //--- Search start symbol in non terminal map
     nonTerminalMapForGrammarAnalysis.searchKey (
       self.mStartSymbolName,
-      ?let @u32 startSymbolIndex,
+      ?let @U32 startSymbolIndex,
       ?let @nonterminalSymbolLabelMapForGrammarAnalysis startSymbolAltMap
     )
   //--- Check signatures
@@ -374,7 +374,7 @@ final class @galgas3GrammarComponentAST : @semanticDeclarationAST {
   //--------------------------------------------------------- Unused Non Terminal Symbols
     var @unusedNonTerminalSymbolMapForGrammarAnalysis unusedNonTerminalSymbolsForGrammar = @()
     for unusedNonterminal in self.mUnusedNonterminalList do
-      nonTerminalMapForGrammarAnalysis.searchKey (unusedNonterminal, ?let @u32 nonterminalIndex, ?*)
+      nonTerminalMapForGrammarAnalysis.searchKey (unusedNonterminal, ?let @U32 nonterminalIndex, ?*)
       !?unusedNonTerminalSymbolsForGrammar.insertKey (unusedNonterminal, nonterminalIndex)
     end
   //--------------------------------------------------------- Non terminal symbols, sorted by index
@@ -513,7 +513,7 @@ private proc emitClassGraphFile (let @String inDotDocumentFilePath,
 extern proc grammarAnalysisAndGeneration (
   let @lString inGrammarName,
   let @lString inGrammarClass,
-  let @u32 startSymbolIndex,
+  let @U32 startSymbolIndex,
   let @String inLexiqueName,
   let @terminalSymbolsMapForGrammarAnalysis inTerminalSymbolMap,
   let [@syntaxComponentForGrammarAnalysis] ioSyntaxComponentsList,

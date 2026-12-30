@@ -154,7 +154,7 @@ proc checkExpressionIsBoolean
           entry.mKind,
           inExpression,
           @(),
-          "bool",
+          !getterName: "bool",
           @(),
           entry.mHasCompilerArgument
         )

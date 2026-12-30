@@ -278,7 +278,7 @@ final class @isInstanceOfClassInExpressionForGeneration : @semanticExpressionFor
 
   override proc generateExpression (?!@String ioGeneratedCode,
                                     ?!@StringSet ioInclusionSet,
-                                    ?!@u32 ioTemporaryVariableIndex,
+                                    ?!@U32 ioTemporaryVariableIndex,
                                     ?!@StringSet ioUnusedVariableCppNameSet,
                                     !@String outCppExpression) {
     let typeNameRepresentation = self.mCastType.definition.typeName.string.identifierRepresentation
@@ -312,7 +312,7 @@ final class @isInstanceOfEnumInExpressionForGeneration : @semanticExpressionForG
 
   override proc generateExpression (?!@String ioGeneratedCode,
                                     ?!@StringSet ioInclusionSet,
-                                    ?!@u32 ioTemporaryVariableIndex,
+                                    ?!@U32 ioTemporaryVariableIndex,
                                     ?!@StringSet ioUnusedVariableCppNameSet,
                                     !@String outCppExpression) {
   //--- Receiver expression
@@ -342,7 +342,7 @@ final class @asClassCastingInExpressionForGeneration : @semanticExpressionForGen
 
   override proc generateExpression (?!@String ioGeneratedCode,
                                     ?!@StringSet ioInclusionSet,
-                                    ?!@u32 ioTemporaryVariableIndex,
+                                    ?!@U32 ioTemporaryVariableIndex,
                                     ?!@StringSet ioUnusedVariableCppNameSet,
                                     !@String outCppExpression) {
     self.mCastType.addHeaderFileName (!?ioInclusionSet)

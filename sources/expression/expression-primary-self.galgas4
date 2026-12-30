@@ -80,7 +80,7 @@ final class @selfInExpressionForGeneration : @semanticExpressionForGeneration {
 override proc @selfInExpressionForGeneration.generateExpression
   (?!@String ioGeneratedCode,
   ?!@StringSet _ioInclusionSet,
-  ?!@u32 ioTemporaryVariableIndex,
+  ?!@U32 ioTemporaryVariableIndex,
   ?!@StringSet ioUnusedVariableCppNameSet,
   !@String outCppExpression ) {
   outCppExpression = "temp_" + ioTemporaryVariableIndex.string

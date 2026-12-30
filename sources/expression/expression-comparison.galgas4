@@ -213,7 +213,7 @@ final class @comparisonExpressionForGeneration : @semanticExpressionForGeneratio
 override proc @comparisonExpressionForGeneration.generateExpression
   (?!@String ioGeneratedCode,
   ?!@StringSet ioInclusionSet,
-  ?!@u32 ioTemporaryVariableIndex,
+  ?!@U32 ioTemporaryVariableIndex,
   ?!@StringSet ioUnusedVariableCppNameSet,
   !@String outCppExpression
 ) {

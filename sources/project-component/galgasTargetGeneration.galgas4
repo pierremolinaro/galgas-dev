@@ -847,7 +847,7 @@ proc updateGalgasTargets (?absoluteBuildDir: let @String inAbsoluteBuildDirector
 struct @sortedLexicalStyle {
   let @String name
   let @String comment
-  let @u32 index
+  let @U32 index
 }
 
 sortedarray @sortedLexicalStyleArray : @sortedLexicalStyle { index < }
