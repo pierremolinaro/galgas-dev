@@ -292,7 +292,7 @@ final class @galgas3GrammarComponentAST : @semanticDeclarationAST {
                                   ?!@unifiedTypeMap ioTypeMap,
                                   let @predefinedTypes _inPredefinedTypes,
                                   ?![@semanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration ) {
-    if not @buildOptionValue.quiet then
+    if not @BuildOptionValue.quiet then
       println ("*** Analyzing '" + self.mGrammarComponentName + "' grammar")
     end
   //--- Useful entities graph
@@ -383,7 +383,7 @@ final class @galgas3GrammarComponentAST : @semanticDeclarationAST {
       nonTerminalSymbolSortedListForGrammarAnalysis ++= @(nonTerminal.lkey, nonTerminal.mNonTerminalIndex, nonTerminal.mNonterminalSymbolParametersMap)
     end
   //--------------------------------------------------------- Print an tex file for grammar rule list
-    if @buildOptionValue.emitSyntaxDiagrams then
+    if @BuildOptionValue.emitSyntaxDiagrams then
       emitProductionRulesInTexFile (
         inProductDirectory,
         self.mGrammarComponentName,
@@ -394,7 +394,7 @@ final class @galgas3GrammarComponentAST : @semanticDeclarationAST {
     end
   //--------------------------------------------------------- Emit class graph
     let dotDocumentFilePath = inProductDirectory + "/../graph-class/graph-class.dot"
-    if @buildOptionValue.emitClassGraph then
+    if @BuildOptionValue.emitClassGraph then
       emitClassGraphFile (
         dotDocumentFilePath,
         ioTypeMap
@@ -418,7 +418,7 @@ final class @galgas3GrammarComponentAST : @semanticDeclarationAST {
         end
       end
     end
-    if @buildOptionValue.generateOneHeader then
+    if @BuildOptionValue.generateOneHeader then
       implementationFileHeader = @()
     end
   //------ Analyze grammar
@@ -439,7 +439,7 @@ final class @galgas3GrammarComponentAST : @semanticDeclarationAST {
       ?let @String swiftGrammarDescription
     )
   //--------------------------------------------------------- Generate HTML grammar helper file
-    if @buildOptionValue.outputHTMLgrammarFile then
+    if @BuildOptionValue.outputHTMLgrammarFile then
       htmlfilepath.deletingLastPathComponent.makeDirectory ()
       grammarHTMLHelperContents.writeToFileWhenDifferentContents (htmlfilepath, ?*)
     else
@@ -447,7 +447,7 @@ final class @galgas3GrammarComponentAST : @semanticDeclarationAST {
     end
   //--------------------------------------------------------- Generate Swift description file
     let swiftFilePath = inProductDirectory + "/../helpers/" + self.mGrammarComponentName + ".swift"
-    if @buildOptionValue.outputGrammarSwiftDescriptionFile then
+    if @BuildOptionValue.outputGrammarSwiftDescriptionFile then
       swiftFilePath.deletingLastPathComponent.makeDirectory ()
       swiftGrammarDescription.writeToFileWhenDifferentContents (swiftFilePath, ?*)
     else

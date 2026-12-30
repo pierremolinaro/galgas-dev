@@ -257,7 +257,7 @@ proc checkExtensionGetterDefinitionForClass
 
 proc performGalgas3ProjectGlobalCheckings (?!@unifiedTypeMap ioTypeMap,
                                            let [@semanticDeclarationAST] inSemanticDeclarationList) {
-  if not @buildOptionValue.quiet then
+  if not @BuildOptionValue.quiet then
     println ("*** Perform global checkings")
   end
 //----- Build descendant type list map

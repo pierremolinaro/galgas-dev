@@ -201,10 +201,10 @@ lexique galgasScanner4 {
     end
     select
     case '0'->'9' | 'a'->'f' | 'A'->'F' :
-      enterCharacterIntoString (!?tokenString !* )
+      enterCharacterIntoString (!?tokenString !*)
       repeat
       while '0'->'9' | 'a'->'f' | 'A'->'F' :
-        enterCharacterIntoString (!?tokenString !* )
+        enterCharacterIntoString (!?tokenString !*)
       while '_' :
       end
       convertHexStringIntoBigInt (!tokenString !?bigintValue error internalError)
@@ -217,10 +217,10 @@ lexique galgasScanner4 {
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
   rule '0'->'9' {
-    enterCharacterIntoString (!?tokenString !* )
+    enterCharacterIntoString (!?tokenString !*)
     repeat
     while '0'->'9' :
-      enterCharacterIntoString (!?tokenString !* )
+      enterCharacterIntoString (!?tokenString !*)
     while '_' :
     end
     select
@@ -228,7 +228,7 @@ lexique galgasScanner4 {
       enterCharacterIntoString (!?tokenString !'.')
       repeat
       while '0'->'9' :
-        enterCharacterIntoString (!?tokenString !* )
+        enterCharacterIntoString (!?tokenString !*)
       while '_' :
       end
       convertStringToF64 (!tokenString !?floatValue error floatNumberConversionError )
@@ -282,7 +282,7 @@ lexique galgasScanner4 {
     select
     case isUnicodeLetter :
       repeat
-        enterCharacterIntoString (!?tokenString !* )
+        enterCharacterIntoString (!?tokenString !*)
       while isUnicodeLetter | '-' | '0'->'9' :
       end
     default
@@ -356,7 +356,7 @@ lexique galgasScanner4 {
     case '\\' :
       backSlashEscape ()
     case ' ' -> '\u{FFFD}' :
-      enterCharacterIntoCharacter (!?charValue !* )
+      enterCharacterIntoCharacter (!?charValue !*)
     default
       error incorrectCharConstant
     end
@@ -388,7 +388,7 @@ lexique galgasScanner4 {
       while "\\$" :
         enterCharacterIntoString (!?tokenString !'$')
       while '!' -> '#' | '%' -> '\u{FFFD}' :
-        enterCharacterIntoString (!?tokenString !* )
+        enterCharacterIntoString (!?tokenString !*)
       end
     case "\\$" :
       enterCharacterIntoString (!?tokenString !'$')
@@ -398,17 +398,17 @@ lexique galgasScanner4 {
       while "\\$" :
         enterCharacterIntoString (!?tokenString !'$')
       while '!' -> '#' | '%' -> '\u{FFFD}' :
-        enterCharacterIntoString (!?tokenString !* )
+        enterCharacterIntoString (!?tokenString !*)
       end
     case '!' -> '#' | '%' -> '\u{FFFD}'  : // All printable characters, but '$'
-      enterCharacterIntoString (!?tokenString !* )
+      enterCharacterIntoString (!?tokenString !*)
       repeat
       while "\\\\" :
         enterCharacterIntoString (!?tokenString !'\\')
       while "\\$" :
         enterCharacterIntoString (!?tokenString !'$')
       while '!' -> '#' | '%' -> '\u{FFFD}' :
-        enterCharacterIntoString (!?tokenString !* )
+        enterCharacterIntoString (!?tokenString !*)
       end
     default
       error incorrect_terminal_start
@@ -471,7 +471,7 @@ lexique galgasScanner4 {
       backSlashEscape ()
       enterCharacterIntoString (!?tokenString !charValue)
     while ~ ("\"\"\"", "#(") #noAdvanceOnMatch error incorrectMultiLineCharacterStringEnd :
-      enterCharacterIntoString (!?tokenString !* )
+      enterCharacterIntoString (!?tokenString !*)
     end
     select
     case "\"\"\"" :
@@ -491,7 +491,7 @@ lexique galgasScanner4 {
       backSlashEscape ()
       enterCharacterIntoString (!?tokenString !charValue)
     while ~ ("\"\"\"", "#(") #noAdvanceOnMatch error incorrectMultiLineCharacterStringEnd :
-      enterCharacterIntoString (!?tokenString !* )
+      enterCharacterIntoString (!?tokenString !*)
     end
     select
     case "\"\"\"" :
@@ -536,13 +536,15 @@ lexique galgasScanner4 {
     select
     case 'A'->'Z' :
       repeat
-        enterCharacterIntoString (!?tokenString !* )
+        enterCharacterIntoString (!?tokenString !*)
       while 'a'->'z' | 'A'->'Z' | '-' | '_' | '0'->'9' :
       end
     case 'a'->'z' :
+    //  enterCharacterIntoString (!?tokenString !toUpper (!*))
+      enterCharacterIntoString (!?tokenString !*)
       repeat
-        enterCharacterIntoString (!?tokenString !* )
       while 'a'->'z' | 'A'->'Z' | '-' | '_' | '0'->'9' :
+        enterCharacterIntoString (!?tokenString !*)
       end
     default
       error incorrectTypeNameError
@@ -583,7 +585,7 @@ lexique galgasScanner4 {
     select
     case isUnicodeLetter :
       repeat
-        enterCharacterIntoString (!?tokenString !* )
+        enterCharacterIntoString (!?tokenString !*)
       while isUnicodeLetter | '0' -> '9' | '_' :
       end
       select
@@ -603,7 +605,7 @@ lexique galgasScanner4 {
     select
     case isUnicodeLetter :
       repeat
-        enterCharacterIntoString (!?tokenString !* )
+        enterCharacterIntoString (!?tokenString !*)
       while isUnicodeLetter | '0' -> '9' | '_' :
       end
       select
@@ -623,7 +625,7 @@ lexique galgasScanner4 {
     select
     case isUnicodeLetter :
       repeat
-        enterCharacterIntoString (!?tokenString !* )
+        enterCharacterIntoString (!?tokenString !*)
       while isUnicodeLetter | '0' -> '9' | '_' :
       end
       select
@@ -643,7 +645,7 @@ lexique galgasScanner4 {
     select
     case isUnicodeLetter :
       repeat
-        enterCharacterIntoString (!?tokenString !* )
+        enterCharacterIntoString (!?tokenString !*)
       while isUnicodeLetter | '0' -> '9' | '_' :
       end
       select
@@ -676,7 +678,7 @@ lexique galgasScanner4 {
       send $<<$
     case isUnicodeLetter :
       repeat
-        enterCharacterIntoString (!?tokenString !* )
+        enterCharacterIntoString (!?tokenString !*)
       while isUnicodeLetter | '0' -> '9' | '_' :
       end
       select
@@ -704,7 +706,7 @@ lexique galgasScanner4 {
       backSlashEscape ()
       enterCharacterIntoString (!?tokenString !charValue)
     while ' ' | '!' | '#'-> '\u{FFFD}' :
-      enterCharacterIntoString (!?tokenString !* )
+      enterCharacterIntoString (!?tokenString !*)
     end
     select
     case '"' :

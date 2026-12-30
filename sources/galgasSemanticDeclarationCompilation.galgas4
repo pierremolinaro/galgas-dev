@@ -12,7 +12,7 @@ proc compileSemanticDeclarationsGalgas (?![@LocatedString] ioUsefulnessRootEntit
                             !@semanticContext outSemanticContext,
                             !@unifiedTypeMap outTypeMap,
                             ![@semanticDeclarationForGeneration] outSemanticDeclarationSortedListForGeneration) {
-  if not @buildOptionValue.quiet then
+  if not @BuildOptionValue.quiet then
     println ("*** Building semantic context")
   end
 //----- Build semantic context
@@ -24,7 +24,7 @@ proc compileSemanticDeclarationsGalgas (?![@LocatedString] ioUsefulnessRootEntit
     ?let [@semanticDeclarationAST] sortedSemanticDeclarationListAST
   )
 //---
-  if not @buildOptionValue.quiet then
+  if not @BuildOptionValue.quiet then
     println ("*** Semantic analysis")
   end
 //----- Check there is no undefined types
@@ -168,7 +168,7 @@ proc generateSemanticDeclarationsGalgas3 (let @unifiedTypeMap inUnifiedTypeMap,
   end
 //---
   if @Application.errorCount == 0 then
-    if @buildOptionValue.generateOneHeader & @buildOptionValue.generateManyFiles then
+    if @BuildOptionValue.generateOneHeader & @BuildOptionValue.generateManyFiles then
        generateOneBigHeader (
         inProductDirectory,
         inSemanticDeclarationSortedListForGeneration,
@@ -182,7 +182,7 @@ proc generateSemanticDeclarationsGalgas3 (let @unifiedTypeMap inUnifiedTypeMap,
         !?ioToolProductFileList,
         !?ioAllProductFileSet
       )
-    elsif @buildOptionValue.generateOneHeader & not @buildOptionValue.generateManyFiles then
+    elsif @BuildOptionValue.generateOneHeader & not @BuildOptionValue.generateManyFiles then
        generateOneBigHeader (
         inProductDirectory,
         inSemanticDeclarationSortedListForGeneration,
@@ -196,7 +196,7 @@ proc generateSemanticDeclarationsGalgas3 (let @unifiedTypeMap inUnifiedTypeMap,
         !?ioToolProductFileList,
         !?ioAllProductFileSet
       )
-    elsif (not @buildOptionValue.generateOneHeader) & @buildOptionValue.generateManyFiles then
+    elsif (not @BuildOptionValue.generateOneHeader) & @BuildOptionValue.generateManyFiles then
       generateManyHeaders (
         inProductDirectory,
         inSemanticDeclarationSortedListForGeneration,
@@ -444,7 +444,7 @@ private proc generateFewImplementationFiles (let @unifiedTypeMap inUnifiedTypeMa
                                              let [@semanticDeclarationForGeneration] inSemanticDeclarationSortedListForGeneration,
                                              ?![@String] ioToolProductFileList,
                                              ?!@StringSet ioAllProductFileSet) {
-  let useOneHugeHeader = @buildOptionValue.generateOneHeader
+  let useOneHugeHeader = @BuildOptionValue.generateOneHeader
 //------------ all-declarations.cpp
   var @U32 n = 0
   var fileIdx = 0
@@ -642,7 +642,7 @@ private proc generateManyImplementationFiles
   ?![@String] ioToolProductFileList,
   ?!@StringSet ioAllProductFileSet
 ) {
-  let useOneHugeHeader = @buildOptionValue.generateOneHeader
+  let useOneHugeHeader = @BuildOptionValue.generateOneHeader
 //--- Generation
   for declaration in inSemanticDeclarationSortedListForGeneration do
     var @StringSet inclusionSet = @()

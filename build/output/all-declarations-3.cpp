@@ -9799,10 +9799,10 @@ AbstractStrongPtrClass * cPtr_LocationTypeDeclarationAST::duplicate (Compiler * 
 }
 
 //--------------------------------------------------------------------------------------------------
-// @buildOptionValueDeclarationAST reference class
+// @BuildOptionValueDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_buildOptionValueDeclarationAST::objectCompare (const GGS_buildOptionValueDeclarationAST & inOperand) const {
+ComparisonResult GGS_BuildOptionValueDeclarationAST::objectCompare (const GGS_BuildOptionValueDeclarationAST & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {
     const size_t myObjectPtr = size_t (mObjectPtr) ;
@@ -9820,29 +9820,29 @@ ComparisonResult GGS_buildOptionValueDeclarationAST::objectCompare (const GGS_bu
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_buildOptionValueDeclarationAST::GGS_buildOptionValueDeclarationAST (void) :
+GGS_BuildOptionValueDeclarationAST::GGS_BuildOptionValueDeclarationAST (void) :
 GGS_semanticDeclarationAST () {
 }
 
 //--- Synthetized initializer ----------------------------------------------------------------------
 
-GGS_buildOptionValueDeclarationAST GGS_buildOptionValueDeclarationAST::
+GGS_BuildOptionValueDeclarationAST GGS_BuildOptionValueDeclarationAST::
 init_21_isPredefined_21_ (const GGS_Bool & in_isPredefined,
                           const GGS_LocatedString & in_buildOptionValueName,
                           Compiler * inCompiler
                           COMMA_LOCATION_ARGS) {
-  cPtr_buildOptionValueDeclarationAST * object = nullptr ;
-  macroMyNew (object, cPtr_buildOptionValueDeclarationAST (inCompiler COMMA_THERE)) ;
-  object->buildOptionValueDeclarationAST_init_21_isPredefined_21_ (in_isPredefined, in_buildOptionValueName, inCompiler) ;
-  const GGS_buildOptionValueDeclarationAST result (object) ;
+  cPtr_BuildOptionValueDeclarationAST * object = nullptr ;
+  macroMyNew (object, cPtr_BuildOptionValueDeclarationAST (inCompiler COMMA_THERE)) ;
+  object->BuildOptionValueDeclarationAST_init_21_isPredefined_21_ (in_isPredefined, in_buildOptionValueName, inCompiler) ;
+  const GGS_BuildOptionValueDeclarationAST result (object) ;
   macroDetachSharedObject (object) ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_buildOptionValueDeclarationAST::
-buildOptionValueDeclarationAST_init_21_isPredefined_21_ (const GGS_Bool & in_isPredefined,
+void cPtr_BuildOptionValueDeclarationAST::
+BuildOptionValueDeclarationAST_init_21_isPredefined_21_ (const GGS_Bool & in_isPredefined,
                                                          const GGS_LocatedString & in_buildOptionValueName,
                                                          Compiler * /* inCompiler */) {
   mProperty_isPredefined = in_isPredefined ;
@@ -9851,34 +9851,34 @@ buildOptionValueDeclarationAST_init_21_isPredefined_21_ (const GGS_Bool & in_isP
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_buildOptionValueDeclarationAST::GGS_buildOptionValueDeclarationAST (const cPtr_buildOptionValueDeclarationAST * inSourcePtr) :
+GGS_BuildOptionValueDeclarationAST::GGS_BuildOptionValueDeclarationAST (const cPtr_BuildOptionValueDeclarationAST * inSourcePtr) :
 GGS_semanticDeclarationAST (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_buildOptionValueDeclarationAST) ;
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_BuildOptionValueDeclarationAST) ;
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_LocatedString GGS_buildOptionValueDeclarationAST::readProperty_buildOptionValueName (void) const {
+GGS_LocatedString GGS_BuildOptionValueDeclarationAST::readProperty_buildOptionValueName (void) const {
   if (nullptr == mObjectPtr) {
     return GGS_LocatedString () ;
   }else{
-    cPtr_buildOptionValueDeclarationAST * p = (cPtr_buildOptionValueDeclarationAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_buildOptionValueDeclarationAST) ;
+    cPtr_BuildOptionValueDeclarationAST * p = (cPtr_BuildOptionValueDeclarationAST *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_BuildOptionValueDeclarationAST) ;
     return p->mProperty_buildOptionValueName ;
   }
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @buildOptionValueDeclarationAST class
+//Pointer class for @BuildOptionValueDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
-cPtr_buildOptionValueDeclarationAST::cPtr_buildOptionValueDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_BuildOptionValueDeclarationAST::cPtr_BuildOptionValueDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
 cPtr_semanticDeclarationAST (inCompiler COMMA_THERE),
 mProperty_buildOptionValueName () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_buildOptionValueDeclarationAST::cPtr_buildOptionValueDeclarationAST (const GGS_Bool & in_isPredefined,
+cPtr_BuildOptionValueDeclarationAST::cPtr_BuildOptionValueDeclarationAST (const GGS_Bool & in_isPredefined,
                                                                           const GGS_LocatedString & in_buildOptionValueName,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) :
@@ -9890,9 +9890,9 @@ mProperty_buildOptionValueName () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractStrongPtrClass * cPtr_buildOptionValueDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+AbstractStrongPtrClass * cPtr_BuildOptionValueDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
   AbstractStrongPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_buildOptionValueDeclarationAST (mProperty_isPredefined, mProperty_buildOptionValueName, inCompiler COMMA_THERE)) ;
+  macroMyNew (ptr, cPtr_BuildOptionValueDeclarationAST (mProperty_isPredefined, mProperty_buildOptionValueName, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
 
@@ -10117,10 +10117,10 @@ AbstractStrongPtrClass * cPtr_U_31__36_TypeDeclarationAST::duplicate (Compiler *
 }
 
 //--------------------------------------------------------------------------------------------------
-// @buildOptionInvocationStringDeclarationAST reference class
+// @BuildOptionInvocationStringDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_buildOptionInvocationStringDeclarationAST::objectCompare (const GGS_buildOptionInvocationStringDeclarationAST & inOperand) const {
+ComparisonResult GGS_BuildOptionInvocationStringDeclarationAST::objectCompare (const GGS_BuildOptionInvocationStringDeclarationAST & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {
     const size_t myObjectPtr = size_t (mObjectPtr) ;
@@ -10138,30 +10138,30 @@ ComparisonResult GGS_buildOptionInvocationStringDeclarationAST::objectCompare (c
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_buildOptionInvocationStringDeclarationAST::GGS_buildOptionInvocationStringDeclarationAST (void) :
+GGS_BuildOptionInvocationStringDeclarationAST::GGS_BuildOptionInvocationStringDeclarationAST (void) :
 GGS_semanticDeclarationAST () {
 }
 
 //--- Synthetized initializer ----------------------------------------------------------------------
 
-GGS_buildOptionInvocationStringDeclarationAST GGS_buildOptionInvocationStringDeclarationAST::
+GGS_BuildOptionInvocationStringDeclarationAST GGS_BuildOptionInvocationStringDeclarationAST::
 init_21_isPredefined_21_buildOptionStringName_21_buildOptionValueName (const GGS_Bool & in_isPredefined,
                                                                        const GGS_LocatedString & in_buildOptionStringName,
                                                                        const GGS_String & in_buildOptionValueName,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) {
-  cPtr_buildOptionInvocationStringDeclarationAST * object = nullptr ;
-  macroMyNew (object, cPtr_buildOptionInvocationStringDeclarationAST (inCompiler COMMA_THERE)) ;
-  object->buildOptionInvocationStringDeclarationAST_init_21_isPredefined_21_buildOptionStringName_21_buildOptionValueName (in_isPredefined, in_buildOptionStringName, in_buildOptionValueName, inCompiler) ;
-  const GGS_buildOptionInvocationStringDeclarationAST result (object) ;
+  cPtr_BuildOptionInvocationStringDeclarationAST * object = nullptr ;
+  macroMyNew (object, cPtr_BuildOptionInvocationStringDeclarationAST (inCompiler COMMA_THERE)) ;
+  object->BuildOptionInvocationStringDeclarationAST_init_21_isPredefined_21_buildOptionStringName_21_buildOptionValueName (in_isPredefined, in_buildOptionStringName, in_buildOptionValueName, inCompiler) ;
+  const GGS_BuildOptionInvocationStringDeclarationAST result (object) ;
   macroDetachSharedObject (object) ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_buildOptionInvocationStringDeclarationAST::
-buildOptionInvocationStringDeclarationAST_init_21_isPredefined_21_buildOptionStringName_21_buildOptionValueName (const GGS_Bool & in_isPredefined,
+void cPtr_BuildOptionInvocationStringDeclarationAST::
+BuildOptionInvocationStringDeclarationAST_init_21_isPredefined_21_buildOptionStringName_21_buildOptionValueName (const GGS_Bool & in_isPredefined,
                                                                                                                  const GGS_LocatedString & in_buildOptionStringName,
                                                                                                                  const GGS_String & in_buildOptionValueName,
                                                                                                                  Compiler * /* inCompiler */) {
@@ -10172,39 +10172,39 @@ buildOptionInvocationStringDeclarationAST_init_21_isPredefined_21_buildOptionStr
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_buildOptionInvocationStringDeclarationAST::GGS_buildOptionInvocationStringDeclarationAST (const cPtr_buildOptionInvocationStringDeclarationAST * inSourcePtr) :
+GGS_BuildOptionInvocationStringDeclarationAST::GGS_BuildOptionInvocationStringDeclarationAST (const cPtr_BuildOptionInvocationStringDeclarationAST * inSourcePtr) :
 GGS_semanticDeclarationAST (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_buildOptionInvocationStringDeclarationAST) ;
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_BuildOptionInvocationStringDeclarationAST) ;
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_LocatedString GGS_buildOptionInvocationStringDeclarationAST::readProperty_buildOptionStringName (void) const {
+GGS_LocatedString GGS_BuildOptionInvocationStringDeclarationAST::readProperty_buildOptionStringName (void) const {
   if (nullptr == mObjectPtr) {
     return GGS_LocatedString () ;
   }else{
-    cPtr_buildOptionInvocationStringDeclarationAST * p = (cPtr_buildOptionInvocationStringDeclarationAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_buildOptionInvocationStringDeclarationAST) ;
+    cPtr_BuildOptionInvocationStringDeclarationAST * p = (cPtr_BuildOptionInvocationStringDeclarationAST *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_BuildOptionInvocationStringDeclarationAST) ;
     return p->mProperty_buildOptionStringName ;
   }
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_buildOptionInvocationStringDeclarationAST::readProperty_buildOptionValueName (void) const {
+GGS_String GGS_BuildOptionInvocationStringDeclarationAST::readProperty_buildOptionValueName (void) const {
   if (nullptr == mObjectPtr) {
     return GGS_String () ;
   }else{
-    cPtr_buildOptionInvocationStringDeclarationAST * p = (cPtr_buildOptionInvocationStringDeclarationAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_buildOptionInvocationStringDeclarationAST) ;
+    cPtr_BuildOptionInvocationStringDeclarationAST * p = (cPtr_BuildOptionInvocationStringDeclarationAST *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_BuildOptionInvocationStringDeclarationAST) ;
     return p->mProperty_buildOptionValueName ;
   }
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @buildOptionInvocationStringDeclarationAST class
+//Pointer class for @BuildOptionInvocationStringDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
-cPtr_buildOptionInvocationStringDeclarationAST::cPtr_buildOptionInvocationStringDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_BuildOptionInvocationStringDeclarationAST::cPtr_BuildOptionInvocationStringDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
 cPtr_semanticDeclarationAST (inCompiler COMMA_THERE),
 mProperty_buildOptionStringName (),
 mProperty_buildOptionValueName () {
@@ -10212,7 +10212,7 @@ mProperty_buildOptionValueName () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_buildOptionInvocationStringDeclarationAST::cPtr_buildOptionInvocationStringDeclarationAST (const GGS_Bool & in_isPredefined,
+cPtr_BuildOptionInvocationStringDeclarationAST::cPtr_BuildOptionInvocationStringDeclarationAST (const GGS_Bool & in_isPredefined,
                                                                                                 const GGS_LocatedString & in_buildOptionStringName,
                                                                                                 const GGS_String & in_buildOptionValueName,
                                                                                                 Compiler * inCompiler
@@ -10227,9 +10227,9 @@ mProperty_buildOptionValueName () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractStrongPtrClass * cPtr_buildOptionInvocationStringDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+AbstractStrongPtrClass * cPtr_BuildOptionInvocationStringDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
   AbstractStrongPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_buildOptionInvocationStringDeclarationAST (mProperty_isPredefined, mProperty_buildOptionStringName, mProperty_buildOptionValueName, inCompiler COMMA_THERE)) ;
+  macroMyNew (ptr, cPtr_BuildOptionInvocationStringDeclarationAST (mProperty_isPredefined, mProperty_buildOptionStringName, mProperty_buildOptionValueName, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
 

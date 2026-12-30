@@ -43,7 +43,7 @@ proc performProjectCreation (let @String inProjectPath ) {
   let s8 = projectCreation_syntax (projectName)
   s8.writeToFile (galgas_sources_DIR +"/" +projectName +"-syntax.galgas4")
 //---
-  if not @buildOptionValue.quiet then
+  if not @BuildOptionValue.quiet then
     println ("*** DONE ***")
   end
 }
@@ -52,7 +52,7 @@ proc performProjectCreation (let @String inProjectPath ) {
 
 proc projectCreation (let @String inProjectPath ) {
   if inProjectPath.count > 0 then
-    if not @buildOptionValue.quiet then
+    if not @BuildOptionValue.quiet then
       println ("*** PERFORM PROJECT CREATION (--create-project=" + inProjectPath +" option) ***")
     end
   //--- First check the project name is correct (not empty, only letters, digits and '_')

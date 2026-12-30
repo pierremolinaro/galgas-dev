@@ -19908,9 +19908,10 @@ void Lexique_galgasScanner_34_::internalParseLexicalToken (cTokenFor_galgasScann
         }while (loop) ;
         loop = true ;
       }else if (testForInputUTF32CharRange (utf32 ('a'), utf32 ('z'))) {
+        proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
         do {
-          proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
           if (testForInputUTF32CharRange (utf32 ('a'), utf32 ('z')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('Z')) || testForInputUTF32Char (utf32 ('-')) || testForInputUTF32Char (utf32 ('_')) || testForInputUTF32CharRange (utf32 ('0'), utf32 ('9'))) {
+            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
           }else{
             loop = false ;
           }

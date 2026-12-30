@@ -23,14 +23,14 @@
 //--------------------------------------------------------------------------------------------------
 
 before { //--- Generate project
-  let creationProjectName = @buildOptionValue.create_project
+  let creationProjectName = @BuildOptionValue.create_project
   projectCreation (creationProjectName)
 }
 
 //--------------------------------------------------------------------------------------------------
 
 before { //--- Print predefined lexical action
-  if @buildOptionValue.printPredefinedLexicalActions then
+  if @BuildOptionValue.printPredefinedLexicalActions then
     printPredefinedLexicalActions ()
   end
 }
@@ -40,7 +40,7 @@ before { //--- Print predefined lexical action
 extern proc checkBigInteger ()
 
 before { //--- Check Big Int
-  if @buildOptionValue.check_big_int then
+  if @BuildOptionValue.check_big_int then
     checkBigInteger ()
   end
 }
@@ -50,7 +50,7 @@ before { //--- Check Big Int
 extern proc displayUnicodeLexicalTestFunctions ()
 
 before {
-  if @buildOptionValue.displayUnicodeLexicalTestFunctions then
+  if @BuildOptionValue.displayUnicodeLexicalTestFunctions then
     displayUnicodeLexicalTestFunctions ()
   end
 }
@@ -91,7 +91,7 @@ proc buildFromGalgas4Source (?sourceFilePath: @String inSourceFilePath) {
 
 private proc parseAndAnalyzeProject (let @LocatedString inProjectSourceFilePath,
                                      let @String inSourceToAnalyze) {
-  if not @buildOptionValue.quiet then
+  if not @BuildOptionValue.quiet then
     println ("*** Parsing project files")
   end
   grammar projectComponentGrammar (?let @projectSettings projectSettings) in inProjectSourceFilePath
@@ -124,11 +124,11 @@ private proc compileProject (let @LocatedString inProjectSourceFilePath,
                              let @projectSettings inProjectSettings) {
   var @galgasDeclarationAST declarationAST = @()
   appendPredefinedTypesASTs (!?declarationAST)
-  declarationAST.mDeclarationList ++= @buildOptionValueDeclarationAST (!isPredefined: true, "buildOptionValue".nowhere)
-  declarationAST.mDeclarationList ++= @buildOptionInvocationStringDeclarationAST (
+  declarationAST.mDeclarationList ++= @BuildOptionValueDeclarationAST (!isPredefined: true, "BuildOptionValue".nowhere)
+  declarationAST.mDeclarationList ++= @BuildOptionInvocationStringDeclarationAST (
     !isPredefined: true,
-    !buildOptionStringName: "buildOptionInvocationString".nowhere,
-    !buildOptionValueName: "buildOptionValue"
+    !buildOptionStringName: "BuildOptionInvocationString".nowhere,
+    !buildOptionValueName: "BuildOptionValue"
   )
 //--- Parse predefined type definitions
   let predefinedTypeDefinitions = """
@@ -222,7 +222,7 @@ extern proc #usefull print (let @String inString)
   checkUsefulEntities (usefulEntitiesGraph, usefulnessRootEntities, productDirectory)
 //----------------------------------- Build an HTML file that contains all declared types
   let typeDumpFilePath = productDirectory + "/../helpers/" + inProjectSourceFilePath.string.lastPathComponent + ".html"
-  if @buildOptionValue.outputHTMLTypeListFile then
+  if @BuildOptionValue.outputHTMLTypeListFile then
     var @StringSet firstLetterSet = @()
     for entry in typeMap.mMapEx do
       firstLetterSet ++= entry.lkey.string.characterAtIndex(0).string
@@ -289,7 +289,7 @@ private proc projectGeneration (let @unifiedTypeMap inTypeMap,
                                 let [@String] inHandCodedSourceToolFileList) {
   let appProductFileList = inAppProductFileList
 //--------------------------------- File generation
-  if not @buildOptionValue.quiet then
+  if not @BuildOptionValue.quiet then
     println ("*** Generating files")
   end
   var @StringSet allProductFileSet = @()

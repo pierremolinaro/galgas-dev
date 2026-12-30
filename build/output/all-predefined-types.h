@@ -4726,10 +4726,10 @@ extern StringCommandLineOption gBuildOption_mode ;
 extern StringCommandLineOption gBuildOption_create_5F_project ;
 
 //--------------------------------------------------------------------------------------------------
-//   Package buildOptionValue
+//   Package BuildOptionValue
 //--------------------------------------------------------------------------------------------------
 
-class GGS_buildOptionValue  {
+class GGS_BuildOptionValue  {
 
 //-- Start of package generic part
 
@@ -4791,10 +4791,10 @@ class GGS_buildOptionValue  {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   Package buildOptionInvocationString
+//   Package BuildOptionInvocationString
 //--------------------------------------------------------------------------------------------------
 
-class GGS_buildOptionInvocationString  {
+class GGS_BuildOptionInvocationString  {
 
 //-- Start of package generic part
 

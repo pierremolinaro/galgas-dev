@@ -2940,7 +2940,7 @@ BoolCommandLineOption gBuildOption_display_5F_version (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Bool GGS_buildOptionValue::class_func_display_5F_version (UNUSED_LOCATION_ARGS) {
+GGS_Bool GGS_BuildOptionValue::class_func_display_5F_version (UNUSED_LOCATION_ARGS) {
   return GGS_Bool (gBuildOption_display_5F_version.readProperty_value ()) ;
 }
 
@@ -2956,7 +2956,7 @@ BoolCommandLineOption gBuildOption_display_5F_help (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Bool GGS_buildOptionValue::class_func_display_5F_help (UNUSED_LOCATION_ARGS) {
+GGS_Bool GGS_BuildOptionValue::class_func_display_5F_help (UNUSED_LOCATION_ARGS) {
   return GGS_Bool (gBuildOption_display_5F_help.readProperty_value ()) ;
 }
 
@@ -2972,7 +2972,7 @@ BoolCommandLineOption gBuildOption_quiet (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Bool GGS_buildOptionValue::class_func_quiet (UNUSED_LOCATION_ARGS) {
+GGS_Bool GGS_BuildOptionValue::class_func_quiet (UNUSED_LOCATION_ARGS) {
   return GGS_Bool (gBuildOption_quiet.readProperty_value ()) ;
 }
 
@@ -2988,7 +2988,7 @@ BoolCommandLineOption gBuildOption_outputConcreteSyntaxTree (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Bool GGS_buildOptionValue::class_func_outputConcreteSyntaxTree (UNUSED_LOCATION_ARGS) {
+GGS_Bool GGS_BuildOptionValue::class_func_outputConcreteSyntaxTree (UNUSED_LOCATION_ARGS) {
   return GGS_Bool (gBuildOption_outputConcreteSyntaxTree.readProperty_value ()) ;
 }
 
@@ -3004,7 +3004,7 @@ BoolCommandLineOption gBuildOption_log_5F_file_5F_read (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Bool GGS_buildOptionValue::class_func_log_5F_file_5F_read (UNUSED_LOCATION_ARGS) {
+GGS_Bool GGS_BuildOptionValue::class_func_log_5F_file_5F_read (UNUSED_LOCATION_ARGS) {
   return GGS_Bool (gBuildOption_log_5F_file_5F_read.readProperty_value ()) ;
 }
 
@@ -3020,7 +3020,7 @@ BoolCommandLineOption gBuildOption_do_5F_not_5F_generate_5F_any_5F_file (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Bool GGS_buildOptionValue::class_func_do_5F_not_5F_generate_5F_any_5F_file (UNUSED_LOCATION_ARGS) {
+GGS_Bool GGS_BuildOptionValue::class_func_do_5F_not_5F_generate_5F_any_5F_file (UNUSED_LOCATION_ARGS) {
   return GGS_Bool (gBuildOption_do_5F_not_5F_generate_5F_any_5F_file.readProperty_value ()) ;
 }
 
@@ -3036,7 +3036,7 @@ BoolCommandLineOption gBuildOption_treat_5F_warnings_5F_as_5F_error (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Bool GGS_buildOptionValue::class_func_treat_5F_warnings_5F_as_5F_error (UNUSED_LOCATION_ARGS) {
+GGS_Bool GGS_BuildOptionValue::class_func_treat_5F_warnings_5F_as_5F_error (UNUSED_LOCATION_ARGS) {
   return GGS_Bool (gBuildOption_treat_5F_warnings_5F_as_5F_error.readProperty_value ()) ;
 }
 
@@ -3052,7 +3052,7 @@ BoolCommandLineOption gBuildOption_no_5F_color (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Bool GGS_buildOptionValue::class_func_no_5F_color (UNUSED_LOCATION_ARGS) {
+GGS_Bool GGS_BuildOptionValue::class_func_no_5F_color (UNUSED_LOCATION_ARGS) {
   return GGS_Bool (gBuildOption_no_5F_color.readProperty_value ()) ;
 }
 
@@ -3068,7 +3068,7 @@ BoolCommandLineOption gBuildOption_outputHTMLgrammarFile (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Bool GGS_buildOptionValue::class_func_outputHTMLgrammarFile (UNUSED_LOCATION_ARGS) {
+GGS_Bool GGS_BuildOptionValue::class_func_outputHTMLgrammarFile (UNUSED_LOCATION_ARGS) {
   return GGS_Bool (gBuildOption_outputHTMLgrammarFile.readProperty_value ()) ;
 }
 
@@ -3084,7 +3084,7 @@ BoolCommandLineOption gBuildOption_outputGrammarSwiftDescriptionFile (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Bool GGS_buildOptionValue::class_func_outputGrammarSwiftDescriptionFile (UNUSED_LOCATION_ARGS) {
+GGS_Bool GGS_BuildOptionValue::class_func_outputGrammarSwiftDescriptionFile (UNUSED_LOCATION_ARGS) {
   return GGS_Bool (gBuildOption_outputGrammarSwiftDescriptionFile.readProperty_value ()) ;
 }
 
@@ -3100,7 +3100,7 @@ BoolCommandLineOption gBuildOption_outputHTMLTypeListFile (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Bool GGS_buildOptionValue::class_func_outputHTMLTypeListFile (UNUSED_LOCATION_ARGS) {
+GGS_Bool GGS_BuildOptionValue::class_func_outputHTMLTypeListFile (UNUSED_LOCATION_ARGS) {
   return GGS_Bool (gBuildOption_outputHTMLTypeListFile.readProperty_value ()) ;
 }
 
@@ -3116,7 +3116,7 @@ BoolCommandLineOption gBuildOption_printPredefinedLexicalActions (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Bool GGS_buildOptionValue::class_func_printPredefinedLexicalActions (UNUSED_LOCATION_ARGS) {
+GGS_Bool GGS_BuildOptionValue::class_func_printPredefinedLexicalActions (UNUSED_LOCATION_ARGS) {
   return GGS_Bool (gBuildOption_printPredefinedLexicalActions.readProperty_value ()) ;
 }
 
@@ -3132,7 +3132,7 @@ BoolCommandLineOption gBuildOption_generateOneHeader (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Bool GGS_buildOptionValue::class_func_generateOneHeader (UNUSED_LOCATION_ARGS) {
+GGS_Bool GGS_BuildOptionValue::class_func_generateOneHeader (UNUSED_LOCATION_ARGS) {
   return GGS_Bool (gBuildOption_generateOneHeader.readProperty_value ()) ;
 }
 
@@ -3148,7 +3148,7 @@ BoolCommandLineOption gBuildOption_generateManyFiles (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Bool GGS_buildOptionValue::class_func_generateManyFiles (UNUSED_LOCATION_ARGS) {
+GGS_Bool GGS_BuildOptionValue::class_func_generateManyFiles (UNUSED_LOCATION_ARGS) {
   return GGS_Bool (gBuildOption_generateManyFiles.readProperty_value ()) ;
 }
 
@@ -3164,7 +3164,7 @@ BoolCommandLineOption gBuildOption_check_5F_big_5F_int (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Bool GGS_buildOptionValue::class_func_check_5F_big_5F_int (UNUSED_LOCATION_ARGS) {
+GGS_Bool GGS_BuildOptionValue::class_func_check_5F_big_5F_int (UNUSED_LOCATION_ARGS) {
   return GGS_Bool (gBuildOption_check_5F_big_5F_int.readProperty_value ()) ;
 }
 
@@ -3180,7 +3180,7 @@ BoolCommandLineOption gBuildOption_emitSyntaxDiagrams (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Bool GGS_buildOptionValue::class_func_emitSyntaxDiagrams (UNUSED_LOCATION_ARGS) {
+GGS_Bool GGS_BuildOptionValue::class_func_emitSyntaxDiagrams (UNUSED_LOCATION_ARGS) {
   return GGS_Bool (gBuildOption_emitSyntaxDiagrams.readProperty_value ()) ;
 }
 
@@ -3196,7 +3196,7 @@ BoolCommandLineOption gBuildOption_emitClassGraph (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Bool GGS_buildOptionValue::class_func_emitClassGraph (UNUSED_LOCATION_ARGS) {
+GGS_Bool GGS_BuildOptionValue::class_func_emitClassGraph (UNUSED_LOCATION_ARGS) {
   return GGS_Bool (gBuildOption_emitClassGraph.readProperty_value ()) ;
 }
 
@@ -3212,7 +3212,7 @@ BoolCommandLineOption gBuildOption_displayUnicodeLexicalTestFunctions (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Bool GGS_buildOptionValue::class_func_displayUnicodeLexicalTestFunctions (UNUSED_LOCATION_ARGS) {
+GGS_Bool GGS_BuildOptionValue::class_func_displayUnicodeLexicalTestFunctions (UNUSED_LOCATION_ARGS) {
   return GGS_Bool (gBuildOption_displayUnicodeLexicalTestFunctions.readProperty_value ()) ;
 }
 
@@ -3228,7 +3228,7 @@ BoolCommandLineOption gBuildOption_checkEntityUsefulness (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Bool GGS_buildOptionValue::class_func_checkEntityUsefulness (UNUSED_LOCATION_ARGS) {
+GGS_Bool GGS_BuildOptionValue::class_func_checkEntityUsefulness (UNUSED_LOCATION_ARGS) {
   return GGS_Bool (gBuildOption_checkEntityUsefulness.readProperty_value ()) ;
 }
 
@@ -3244,7 +3244,7 @@ BoolCommandLineOption gBuildOption_warnsOnOldStyleEnumeration (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Bool GGS_buildOptionValue::class_func_warnsOnOldStyleEnumeration (UNUSED_LOCATION_ARGS) {
+GGS_Bool GGS_BuildOptionValue::class_func_warnsOnOldStyleEnumeration (UNUSED_LOCATION_ARGS) {
   return GGS_Bool (gBuildOption_warnsOnOldStyleEnumeration.readProperty_value ()) ;
 }
 
@@ -3263,7 +3263,7 @@ UIntCommandLineOption gBuildOption_max_5F_errors (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_U_33__32_ GGS_buildOptionValue::class_func_max_5F_errors (UNUSED_LOCATION_ARGS) {
+GGS_U_33__32_ GGS_BuildOptionValue::class_func_max_5F_errors (UNUSED_LOCATION_ARGS) {
   return GGS_U_33__32_ (gBuildOption_max_5F_errors.readProperty_value ()) ;
 }
 
@@ -3280,7 +3280,7 @@ UIntCommandLineOption gBuildOption_max_5F_warnings (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_U_33__32_ GGS_buildOptionValue::class_func_max_5F_warnings (UNUSED_LOCATION_ARGS) {
+GGS_U_33__32_ GGS_BuildOptionValue::class_func_max_5F_warnings (UNUSED_LOCATION_ARGS) {
   return GGS_U_33__32_ (gBuildOption_max_5F_warnings.readProperty_value ()) ;
 }
 
@@ -3299,7 +3299,7 @@ StringCommandLineOption gBuildOption_emit_5F_issue_5F_json_5F_file (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_buildOptionValue::class_func_emit_5F_issue_5F_json_5F_file (UNUSED_LOCATION_ARGS) {
+GGS_String GGS_BuildOptionValue::class_func_emit_5F_issue_5F_json_5F_file (UNUSED_LOCATION_ARGS) {
   return GGS_String (gBuildOption_emit_5F_issue_5F_json_5F_file.readProperty_value ()) ;
 }
 //--------------------------------------------------------------------------------------------------
@@ -3315,7 +3315,7 @@ StringCommandLineOption gBuildOption_outputKeywordList (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_buildOptionValue::class_func_outputKeywordList (UNUSED_LOCATION_ARGS) {
+GGS_String GGS_BuildOptionValue::class_func_outputKeywordList (UNUSED_LOCATION_ARGS) {
   return GGS_String (gBuildOption_outputKeywordList.readProperty_value ()) ;
 }
 //--------------------------------------------------------------------------------------------------
@@ -3331,7 +3331,7 @@ StringCommandLineOption gBuildOption_mode (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_buildOptionValue::class_func_mode (UNUSED_LOCATION_ARGS) {
+GGS_String GGS_BuildOptionValue::class_func_mode (UNUSED_LOCATION_ARGS) {
   return GGS_String (gBuildOption_mode.readProperty_value ()) ;
 }
 //--------------------------------------------------------------------------------------------------
@@ -3347,7 +3347,7 @@ StringCommandLineOption gBuildOption_create_5F_project (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_buildOptionValue::class_func_create_5F_project (UNUSED_LOCATION_ARGS) {
+GGS_String GGS_BuildOptionValue::class_func_create_5F_project (UNUSED_LOCATION_ARGS) {
   return GGS_String (gBuildOption_create_5F_project.readProperty_value ()) ;
 }
 
@@ -3356,121 +3356,121 @@ GGS_String GGS_buildOptionValue::class_func_create_5F_project (UNUSED_LOCATION_A
 //                               Bool options
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_buildOptionInvocationString::class_func_display_5F_version (UNUSED_LOCATION_ARGS) {
+GGS_String GGS_BuildOptionInvocationString::class_func_display_5F_version (UNUSED_LOCATION_ARGS) {
   return GGS_String (gBuildOption_display_5F_version.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_buildOptionInvocationString::class_func_display_5F_help (UNUSED_LOCATION_ARGS) {
+GGS_String GGS_BuildOptionInvocationString::class_func_display_5F_help (UNUSED_LOCATION_ARGS) {
   return GGS_String (gBuildOption_display_5F_help.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_buildOptionInvocationString::class_func_quiet (UNUSED_LOCATION_ARGS) {
+GGS_String GGS_BuildOptionInvocationString::class_func_quiet (UNUSED_LOCATION_ARGS) {
   return GGS_String (gBuildOption_quiet.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_buildOptionInvocationString::class_func_outputConcreteSyntaxTree (UNUSED_LOCATION_ARGS) {
+GGS_String GGS_BuildOptionInvocationString::class_func_outputConcreteSyntaxTree (UNUSED_LOCATION_ARGS) {
   return GGS_String (gBuildOption_outputConcreteSyntaxTree.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_buildOptionInvocationString::class_func_log_5F_file_5F_read (UNUSED_LOCATION_ARGS) {
+GGS_String GGS_BuildOptionInvocationString::class_func_log_5F_file_5F_read (UNUSED_LOCATION_ARGS) {
   return GGS_String (gBuildOption_log_5F_file_5F_read.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_buildOptionInvocationString::class_func_do_5F_not_5F_generate_5F_any_5F_file (UNUSED_LOCATION_ARGS) {
+GGS_String GGS_BuildOptionInvocationString::class_func_do_5F_not_5F_generate_5F_any_5F_file (UNUSED_LOCATION_ARGS) {
   return GGS_String (gBuildOption_do_5F_not_5F_generate_5F_any_5F_file.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_buildOptionInvocationString::class_func_treat_5F_warnings_5F_as_5F_error (UNUSED_LOCATION_ARGS) {
+GGS_String GGS_BuildOptionInvocationString::class_func_treat_5F_warnings_5F_as_5F_error (UNUSED_LOCATION_ARGS) {
   return GGS_String (gBuildOption_treat_5F_warnings_5F_as_5F_error.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_buildOptionInvocationString::class_func_no_5F_color (UNUSED_LOCATION_ARGS) {
+GGS_String GGS_BuildOptionInvocationString::class_func_no_5F_color (UNUSED_LOCATION_ARGS) {
   return GGS_String (gBuildOption_no_5F_color.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_buildOptionInvocationString::class_func_outputHTMLgrammarFile (UNUSED_LOCATION_ARGS) {
+GGS_String GGS_BuildOptionInvocationString::class_func_outputHTMLgrammarFile (UNUSED_LOCATION_ARGS) {
   return GGS_String (gBuildOption_outputHTMLgrammarFile.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_buildOptionInvocationString::class_func_outputGrammarSwiftDescriptionFile (UNUSED_LOCATION_ARGS) {
+GGS_String GGS_BuildOptionInvocationString::class_func_outputGrammarSwiftDescriptionFile (UNUSED_LOCATION_ARGS) {
   return GGS_String (gBuildOption_outputGrammarSwiftDescriptionFile.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_buildOptionInvocationString::class_func_outputHTMLTypeListFile (UNUSED_LOCATION_ARGS) {
+GGS_String GGS_BuildOptionInvocationString::class_func_outputHTMLTypeListFile (UNUSED_LOCATION_ARGS) {
   return GGS_String (gBuildOption_outputHTMLTypeListFile.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_buildOptionInvocationString::class_func_printPredefinedLexicalActions (UNUSED_LOCATION_ARGS) {
+GGS_String GGS_BuildOptionInvocationString::class_func_printPredefinedLexicalActions (UNUSED_LOCATION_ARGS) {
   return GGS_String (gBuildOption_printPredefinedLexicalActions.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_buildOptionInvocationString::class_func_generateOneHeader (UNUSED_LOCATION_ARGS) {
+GGS_String GGS_BuildOptionInvocationString::class_func_generateOneHeader (UNUSED_LOCATION_ARGS) {
   return GGS_String (gBuildOption_generateOneHeader.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_buildOptionInvocationString::class_func_generateManyFiles (UNUSED_LOCATION_ARGS) {
+GGS_String GGS_BuildOptionInvocationString::class_func_generateManyFiles (UNUSED_LOCATION_ARGS) {
   return GGS_String (gBuildOption_generateManyFiles.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_buildOptionInvocationString::class_func_check_5F_big_5F_int (UNUSED_LOCATION_ARGS) {
+GGS_String GGS_BuildOptionInvocationString::class_func_check_5F_big_5F_int (UNUSED_LOCATION_ARGS) {
   return GGS_String (gBuildOption_check_5F_big_5F_int.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_buildOptionInvocationString::class_func_emitSyntaxDiagrams (UNUSED_LOCATION_ARGS) {
+GGS_String GGS_BuildOptionInvocationString::class_func_emitSyntaxDiagrams (UNUSED_LOCATION_ARGS) {
   return GGS_String (gBuildOption_emitSyntaxDiagrams.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_buildOptionInvocationString::class_func_emitClassGraph (UNUSED_LOCATION_ARGS) {
+GGS_String GGS_BuildOptionInvocationString::class_func_emitClassGraph (UNUSED_LOCATION_ARGS) {
   return GGS_String (gBuildOption_emitClassGraph.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_buildOptionInvocationString::class_func_displayUnicodeLexicalTestFunctions (UNUSED_LOCATION_ARGS) {
+GGS_String GGS_BuildOptionInvocationString::class_func_displayUnicodeLexicalTestFunctions (UNUSED_LOCATION_ARGS) {
   return GGS_String (gBuildOption_displayUnicodeLexicalTestFunctions.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_buildOptionInvocationString::class_func_checkEntityUsefulness (UNUSED_LOCATION_ARGS) {
+GGS_String GGS_BuildOptionInvocationString::class_func_checkEntityUsefulness (UNUSED_LOCATION_ARGS) {
   return GGS_String (gBuildOption_checkEntityUsefulness.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_buildOptionInvocationString::class_func_warnsOnOldStyleEnumeration (UNUSED_LOCATION_ARGS) {
+GGS_String GGS_BuildOptionInvocationString::class_func_warnsOnOldStyleEnumeration (UNUSED_LOCATION_ARGS) {
   return GGS_String (gBuildOption_warnsOnOldStyleEnumeration.invocationString ()) ;
 }
 
@@ -3478,13 +3478,13 @@ GGS_String GGS_buildOptionInvocationString::class_func_warnsOnOldStyleEnumeratio
 //                               U32 options
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_buildOptionInvocationString::class_func_max_5F_errors (UNUSED_LOCATION_ARGS) {
+GGS_String GGS_BuildOptionInvocationString::class_func_max_5F_errors (UNUSED_LOCATION_ARGS) {
   return GGS_String (gBuildOption_max_5F_errors.invocationString ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_buildOptionInvocationString::class_func_max_5F_warnings (UNUSED_LOCATION_ARGS) {
+GGS_String GGS_BuildOptionInvocationString::class_func_max_5F_warnings (UNUSED_LOCATION_ARGS) {
   return GGS_String (gBuildOption_max_5F_warnings.invocationString ()) ;
 }
 
@@ -3492,22 +3492,22 @@ GGS_String GGS_buildOptionInvocationString::class_func_max_5F_warnings (UNUSED_L
 //                              String options
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_buildOptionInvocationString::class_func_emit_5F_issue_5F_json_5F_file (UNUSED_LOCATION_ARGS) {
+GGS_String GGS_BuildOptionInvocationString::class_func_emit_5F_issue_5F_json_5F_file (UNUSED_LOCATION_ARGS) {
   return GGS_String (gBuildOption_emit_5F_issue_5F_json_5F_file.invocationString ()) ;
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_buildOptionInvocationString::class_func_outputKeywordList (UNUSED_LOCATION_ARGS) {
+GGS_String GGS_BuildOptionInvocationString::class_func_outputKeywordList (UNUSED_LOCATION_ARGS) {
   return GGS_String (gBuildOption_outputKeywordList.invocationString ()) ;
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_buildOptionInvocationString::class_func_mode (UNUSED_LOCATION_ARGS) {
+GGS_String GGS_BuildOptionInvocationString::class_func_mode (UNUSED_LOCATION_ARGS) {
   return GGS_String (gBuildOption_mode.invocationString ()) ;
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_buildOptionInvocationString::class_func_create_5F_project (UNUSED_LOCATION_ARGS) {
+GGS_String GGS_BuildOptionInvocationString::class_func_create_5F_project (UNUSED_LOCATION_ARGS) {
   return GGS_String (gBuildOption_create_5F_project.invocationString ()) ;
 }
 

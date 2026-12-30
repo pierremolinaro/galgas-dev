@@ -3316,13 +3316,13 @@ GGS_String function_locationCppDeclarationString (Compiler * /* inCompiler */
 
 
 //--------------------------------------------------------------------------------------------------
-//   Overriding extension func @buildOptionValueDeclarationAST.keyRepresentation
+//   Overriding extension func @BuildOptionValueDeclarationAST.keyRepresentation
 //--------------------------------------------------------------------------------------------------
 
-GGS_String cPtr_buildOptionValueDeclarationAST::getter_keyRepresentation (Compiler * inCompiler
+GGS_String cPtr_BuildOptionValueDeclarationAST::getter_keyRepresentation (Compiler * inCompiler
                                                                           COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_String result ; // Returned variable
-  const GGS_buildOptionValueDeclarationAST temp_0 = this ;
+  const GGS_BuildOptionValueDeclarationAST temp_0 = this ;
   result = GGS_String ("build option @").add_operation (temp_0.readProperty_buildOptionValueName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 29)) ;
 //---
   return result ;
@@ -3330,10 +3330,10 @@ GGS_String cPtr_buildOptionValueDeclarationAST::getter_keyRepresentation (Compil
 
 
 //--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @buildOptionValueDeclarationAST.enterDeclarationInGraph
+//   Overriding extension proc @BuildOptionValueDeclarationAST.enterDeclarationInGraph
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_buildOptionValueDeclarationAST::method_enterDeclarationInGraph (GGS_semanticTypePrecedenceGraph & ioArgument_ioSemanticTypePrecedenceGraph,
+void cPtr_BuildOptionValueDeclarationAST::method_enterDeclarationInGraph (GGS_semanticTypePrecedenceGraph & ioArgument_ioSemanticTypePrecedenceGraph,
                                                                           GGS_equatableExtensionMap & /* ioArgument__5F_ioEquatableExtensionMap */,
                                                                           GGS_extensionInitializerForBuildingContext & /* ioArgument__5F_ioExtensionInitializerForBuildingContext */,
                                                                           GGS_extensionMethodMapForBuildingContext & /* ioArgument__5F_ioExtensionMethodMapForBuildingContext */,
@@ -3342,20 +3342,20 @@ void cPtr_buildOptionValueDeclarationAST::method_enterDeclarationInGraph (GGS_se
                                                                           GGS__5B_semanticDeclarationAST_5D_ & /* ioArgument__5F_ioExtensionOverrideDefinitionList */,
                                                                           Compiler * inCompiler
                                                                           COMMA_UNUSED_LOCATION_ARGS) {
-  const GGS_buildOptionValueDeclarationAST temp_0 = this ;
-  const GGS_buildOptionValueDeclarationAST temp_1 = this ;
+  const GGS_BuildOptionValueDeclarationAST temp_0 = this ;
+  const GGS_BuildOptionValueDeclarationAST temp_1 = this ;
   GGS_LocatedString var_key_2396 = GGS_LocatedString::init_21__21_ (GGS_String ("@").add_operation (temp_0.readProperty_buildOptionValueName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 42)), temp_1.readProperty_buildOptionValueName ().readProperty_location (), inCompiler COMMA_HERE) ;
   {
-  const GGS_buildOptionValueDeclarationAST temp_2 = this ;
+  const GGS_BuildOptionValueDeclarationAST temp_2 = this ;
   ioArgument_ioSemanticTypePrecedenceGraph.setter_addNode (var_key_2396, temp_2, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 43)) ;
   }
 }
 
 //--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @buildOptionValueDeclarationAST.enterDeclarationInSemanticContext
+//   Overriding extension proc @BuildOptionValueDeclarationAST.enterDeclarationInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_buildOptionValueDeclarationAST::method_enterDeclarationInSemanticContext (GGS_equatableExtensionMap & /* ioArgument__5F_ioEquatableExtensionMap */,
+void cPtr_BuildOptionValueDeclarationAST::method_enterDeclarationInSemanticContext (GGS_equatableExtensionMap & /* ioArgument__5F_ioEquatableExtensionMap */,
                                                                                     const GGS_extensionInitializerForBuildingContext /* constinArgument__5F_inExtensionInitializerMapForBuildingContext */,
                                                                                     const GGS_extensionMethodMapForBuildingContext /* constinArgument__5F_inExtensionMethodMapForBuildingContext */,
                                                                                     const GGS_extensionGetterMapForBuildingContext /* constinArgument__5F_inExtensionGetterMapForBuildingContext */,
@@ -3406,9 +3406,9 @@ void cPtr_buildOptionValueDeclarationAST::method_enterDeclarationInSemanticConte
   GGS_getterMap var_getterMap_4368 = GGS_getterMap::init (HERE) ;
   GGS_initializerMap var_initializerMap_4408 = GGS_initializerMap::init (HERE) ;
   GGS_typeFeatures var_features_4437 = GGS_typeFeatures::init (HERE) ;
-  const GGS_buildOptionValueDeclarationAST temp_3 = this ;
-  const GGS_buildOptionValueDeclarationAST temp_4 = this ;
-  const GGS_buildOptionValueDeclarationAST temp_5 = this ;
+  const GGS_BuildOptionValueDeclarationAST temp_3 = this ;
+  const GGS_BuildOptionValueDeclarationAST temp_4 = this ;
+  const GGS_BuildOptionValueDeclarationAST temp_5 = this ;
   GGS_unifiedTypeDefinition var_typeDefinition_4504 = GGS_unifiedTypeDefinition::init_21_typeName_21_isPredefined_21_isConcrete_21_isFinal_21_superType_21_typeKind_21_enumConstantMap_21_supportArrayLiteral_21_allTypedPropertyList_21_propertyMap_21_currentTypedPropertyList_21_initializerMap_21_classFunctionMap_21_getterMap_21_setterMap_21_instanceMethodMap_21_classMethodMap_21_unwrappedType_21_readSubscriptMap_21_writeSubscriptMap_21_enumerationDescriptorList_21_features_21_generateHeaderInSeparateFile_21_typeForEnumeratedElement_21_headerFileName_21_headerKind (temp_3.readProperty_buildOptionValueName (), temp_4.readProperty_isPredefined (), GGS_Bool (true), GGS_Bool (true), GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 97)), GGS_typeKindEnum::class_func_nameSpaceType (SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 98)), GGS_constantIndexMap::init (HERE), GGS_Bool (false), GGS__5B_typedProperty_5D_::init (HERE), GGS_propertyMap::init (HERE), GGS__5B_typedProperty_5D_::init (HERE), var_initializerMap_4408, var_classFunctionMap_3251, var_getterMap_4368, var_setterMap_4282, var_instanceMethodMap_4325, GGS_classMethodMap::init (HERE), GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 110)), GGS_readSubscriptMap::init (HERE), GGS_writeSubscriptMap::init (HERE), GGS__5B_enumerationDescriptor_5D_::init (HERE), var_features_4437, GGS_Bool (false), GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 116)), GGS_String ("build-option-").add_operation (temp_5.readProperty_buildOptionValueName ().readProperty_string ().getter_fileNameRepresentation (SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 117)), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 117)), GGS_headerKind::class_func_oneHeader (SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 118)), inCompiler COMMA_HERE) ;
   {
   extensionSetter_insertType (ioArgument_ioTypeMap, var_typeDefinition_4504.readProperty_typeName (), var_typeDefinition_4504, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 120)) ;
@@ -3416,10 +3416,10 @@ void cPtr_buildOptionValueDeclarationAST::method_enterDeclarationInSemanticConte
 }
 
 //--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @buildOptionValueDeclarationAST.semanticAnalysis
+//   Overriding extension proc @BuildOptionValueDeclarationAST.semanticAnalysis
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_buildOptionValueDeclarationAST::method_semanticAnalysis (GGS__5B_LocatedString_5D_ & ioArgument_ioUsefulnessRootEntities,
+void cPtr_BuildOptionValueDeclarationAST::method_semanticAnalysis (GGS__5B_LocatedString_5D_ & ioArgument_ioUsefulnessRootEntities,
                                                                    GGS_usefulEntitiesGraph & ioArgument_ioUsefulEntitiesGraph,
                                                                    const GGS_String /* constinArgument__5F_inProductDirectory */,
                                                                    const GGS_semanticContext constinArgument_inSemanticContext,
@@ -3428,22 +3428,22 @@ void cPtr_buildOptionValueDeclarationAST::method_semanticAnalysis (GGS__5B_Locat
                                                                    GGS__5B_semanticDeclarationForGeneration_5D_ & ioArgument_ioSemanticDeclarationListForGeneration,
                                                                    Compiler * inCompiler
                                                                    COMMA_UNUSED_LOCATION_ARGS) {
-  const GGS_buildOptionValueDeclarationAST temp_0 = this ;
+  const GGS_BuildOptionValueDeclarationAST temp_0 = this ;
   GGS_LocatedString var_nameForUsefulness_6249 = function_typeNameForUsefulEntitiesGraph (temp_0.readProperty_buildOptionValueName (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 133)) ;
   {
   ioArgument_ioUsefulEntitiesGraph.setter_addNode (var_nameForUsefulness_6249, var_nameForUsefulness_6249, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 134)) ;
   }
   GalgasBool test_1 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_1) {
-    const GGS_buildOptionValueDeclarationAST temp_2 = this ;
+    const GGS_BuildOptionValueDeclarationAST temp_2 = this ;
     test_1 = temp_2.readProperty_isPredefined ().boolEnum () ;
     if (GalgasBool::boolTrue == test_1) {
       ioArgument_ioUsefulnessRootEntities.plusPlusAssignOperation (var_nameForUsefulness_6249  COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 136)) ;
     }
   }
-  const GGS_buildOptionValueDeclarationAST temp_3 = this ;
+  const GGS_BuildOptionValueDeclarationAST temp_3 = this ;
   GGS_unifiedTypeMapEntry var_selfType_6511 = extensionGetter_typeMapEntryForLKey (ioArgument_ioTypeMap, temp_3.readProperty_buildOptionValueName (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 139)) ;
-  const GGS_buildOptionValueDeclarationAST temp_4 = this ;
+  const GGS_BuildOptionValueDeclarationAST temp_4 = this ;
   ioArgument_ioSemanticDeclarationListForGeneration.plusPlusAssignOperation (GGS_buildOptionTypeForGeneration::init_21_infoMessage_21__21_boolBuildOptionArray_21_u_33__32_BuildOptionArray_21_stringBuildOptionArray (GGS_String ("build option ").add_operation (temp_4.readProperty_buildOptionValueName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 141)), var_selfType_6511, constinArgument_inSemanticContext.readProperty_projectSettings ().readProperty_boolBuildOptionArray (), constinArgument_inSemanticContext.readProperty_projectSettings ().readProperty_u_33__32_BuildOptionArray (), constinArgument_inSemanticContext.readProperty_projectSettings ().readProperty_stringBuildOptionArray (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 140)) ;
 }
 
@@ -3999,13 +3999,13 @@ GGS_String function_u_31__36_CppDeclarationString (Compiler * /* inCompiler */
 
 
 //--------------------------------------------------------------------------------------------------
-//   Overriding extension func @buildOptionInvocationStringDeclarationAST.keyRepresentation
+//   Overriding extension func @BuildOptionInvocationStringDeclarationAST.keyRepresentation
 //--------------------------------------------------------------------------------------------------
 
-GGS_String cPtr_buildOptionInvocationStringDeclarationAST::getter_keyRepresentation (Compiler * inCompiler
+GGS_String cPtr_BuildOptionInvocationStringDeclarationAST::getter_keyRepresentation (Compiler * inCompiler
                                                                                      COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_String result ; // Returned variable
-  const GGS_buildOptionInvocationStringDeclarationAST temp_0 = this ;
+  const GGS_BuildOptionInvocationStringDeclarationAST temp_0 = this ;
   result = GGS_String ("build option @").add_operation (temp_0.readProperty_buildOptionStringName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 30)) ;
 //---
   return result ;
@@ -4013,10 +4013,10 @@ GGS_String cPtr_buildOptionInvocationStringDeclarationAST::getter_keyRepresentat
 
 
 //--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @buildOptionInvocationStringDeclarationAST.enterDeclarationInGraph
+//   Overriding extension proc @BuildOptionInvocationStringDeclarationAST.enterDeclarationInGraph
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_buildOptionInvocationStringDeclarationAST::method_enterDeclarationInGraph (GGS_semanticTypePrecedenceGraph & ioArgument_ioSemanticTypePrecedenceGraph,
+void cPtr_BuildOptionInvocationStringDeclarationAST::method_enterDeclarationInGraph (GGS_semanticTypePrecedenceGraph & ioArgument_ioSemanticTypePrecedenceGraph,
                                                                                      GGS_equatableExtensionMap & /* ioArgument__5F_ioEquatableExtensionMap */,
                                                                                      GGS_extensionInitializerForBuildingContext & /* ioArgument__5F_ioExtensionInitializerForBuildingContext */,
                                                                                      GGS_extensionMethodMapForBuildingContext & /* ioArgument__5F_ioExtensionMethodMapForBuildingContext */,
@@ -4025,15 +4025,15 @@ void cPtr_buildOptionInvocationStringDeclarationAST::method_enterDeclarationInGr
                                                                                      GGS__5B_semanticDeclarationAST_5D_ & /* ioArgument__5F_ioExtensionOverrideDefinitionList */,
                                                                                      Compiler * inCompiler
                                                                                      COMMA_UNUSED_LOCATION_ARGS) {
-  const GGS_buildOptionInvocationStringDeclarationAST temp_0 = this ;
-  const GGS_buildOptionInvocationStringDeclarationAST temp_1 = this ;
+  const GGS_BuildOptionInvocationStringDeclarationAST temp_0 = this ;
+  const GGS_BuildOptionInvocationStringDeclarationAST temp_1 = this ;
   GGS_LocatedString var_key_2480 = GGS_LocatedString::init_21__21_ (GGS_String ("@").add_operation (temp_0.readProperty_buildOptionStringName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 43)), temp_1.readProperty_buildOptionStringName ().readProperty_location (), inCompiler COMMA_HERE) ;
   {
-  const GGS_buildOptionInvocationStringDeclarationAST temp_2 = this ;
+  const GGS_BuildOptionInvocationStringDeclarationAST temp_2 = this ;
   ioArgument_ioSemanticTypePrecedenceGraph.setter_addNode (var_key_2480, temp_2, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 44)) ;
   }
-  const GGS_buildOptionInvocationStringDeclarationAST temp_3 = this ;
-  const GGS_buildOptionInvocationStringDeclarationAST temp_4 = this ;
+  const GGS_BuildOptionInvocationStringDeclarationAST temp_3 = this ;
+  const GGS_BuildOptionInvocationStringDeclarationAST temp_4 = this ;
   GGS_LocatedString var_dep_2637 = GGS_LocatedString::init_21__21_ (GGS_String ("@").add_operation (temp_3.readProperty_buildOptionValueName (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 45)), temp_4.readProperty_buildOptionStringName ().readProperty_location (), inCompiler COMMA_HERE) ;
   {
   ioArgument_ioSemanticTypePrecedenceGraph.setter_addEdge (var_key_2480, var_dep_2637 COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 46)) ;
@@ -4041,10 +4041,10 @@ void cPtr_buildOptionInvocationStringDeclarationAST::method_enterDeclarationInGr
 }
 
 //--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @buildOptionInvocationStringDeclarationAST.enterDeclarationInSemanticContext
+//   Overriding extension proc @BuildOptionInvocationStringDeclarationAST.enterDeclarationInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_buildOptionInvocationStringDeclarationAST::method_enterDeclarationInSemanticContext (GGS_equatableExtensionMap & /* ioArgument__5F_ioEquatableExtensionMap */,
+void cPtr_BuildOptionInvocationStringDeclarationAST::method_enterDeclarationInSemanticContext (GGS_equatableExtensionMap & /* ioArgument__5F_ioEquatableExtensionMap */,
                                                                                                const GGS_extensionInitializerForBuildingContext /* constinArgument__5F_inExtensionInitializerMapForBuildingContext */,
                                                                                                const GGS_extensionMethodMapForBuildingContext /* constinArgument__5F_inExtensionMethodMapForBuildingContext */,
                                                                                                const GGS_extensionGetterMapForBuildingContext /* constinArgument__5F_inExtensionGetterMapForBuildingContext */,
@@ -4087,9 +4087,9 @@ void cPtr_buildOptionInvocationStringDeclarationAST::method_enterDeclarationInSe
   GGS_getterMap var_getterMap_4512 = GGS_getterMap::init (HERE) ;
   GGS_initializerMap var_initializerMap_4552 = GGS_initializerMap::init (HERE) ;
   GGS_typeFeatures var_features_4581 = GGS_typeFeatures::init (HERE) ;
-  const GGS_buildOptionInvocationStringDeclarationAST temp_3 = this ;
-  const GGS_buildOptionInvocationStringDeclarationAST temp_4 = this ;
-  const GGS_buildOptionInvocationStringDeclarationAST temp_5 = this ;
+  const GGS_BuildOptionInvocationStringDeclarationAST temp_3 = this ;
+  const GGS_BuildOptionInvocationStringDeclarationAST temp_4 = this ;
+  const GGS_BuildOptionInvocationStringDeclarationAST temp_5 = this ;
   GGS_unifiedTypeDefinition var_typeDefinition_4648 = GGS_unifiedTypeDefinition::init_21_typeName_21_isPredefined_21_isConcrete_21_isFinal_21_superType_21_typeKind_21_enumConstantMap_21_supportArrayLiteral_21_allTypedPropertyList_21_propertyMap_21_currentTypedPropertyList_21_initializerMap_21_classFunctionMap_21_getterMap_21_setterMap_21_instanceMethodMap_21_classMethodMap_21_unwrappedType_21_readSubscriptMap_21_writeSubscriptMap_21_enumerationDescriptorList_21_features_21_generateHeaderInSeparateFile_21_typeForEnumeratedElement_21_headerFileName_21_headerKind (temp_3.readProperty_buildOptionStringName (), temp_4.readProperty_isPredefined (), GGS_Bool (true), GGS_Bool (true), GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 98)), GGS_typeKindEnum::class_func_nameSpaceType (SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 99)), GGS_constantIndexMap::init (HERE), GGS_Bool (false), GGS__5B_typedProperty_5D_::init (HERE), GGS_propertyMap::init (HERE), GGS__5B_typedProperty_5D_::init (HERE), var_initializerMap_4552, var_classFunctionMap_3566, var_getterMap_4512, var_setterMap_4426, var_instanceMethodMap_4469, GGS_classMethodMap::init (HERE), GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 111)), GGS_readSubscriptMap::init (HERE), GGS_writeSubscriptMap::init (HERE), GGS__5B_enumerationDescriptor_5D_::init (HERE), var_features_4581, GGS_Bool (false), GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 117)), GGS_String ("option-").add_operation (temp_5.readProperty_buildOptionStringName ().readProperty_string ().getter_fileNameRepresentation (SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 118)), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 118)), GGS_headerKind::class_func_oneHeader (SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 119)), inCompiler COMMA_HERE) ;
   {
   extensionSetter_insertType (ioArgument_ioTypeMap, var_typeDefinition_4648.readProperty_typeName (), var_typeDefinition_4648, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 121)) ;
@@ -4097,10 +4097,10 @@ void cPtr_buildOptionInvocationStringDeclarationAST::method_enterDeclarationInSe
 }
 
 //--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @buildOptionInvocationStringDeclarationAST.semanticAnalysis
+//   Overriding extension proc @BuildOptionInvocationStringDeclarationAST.semanticAnalysis
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_buildOptionInvocationStringDeclarationAST::method_semanticAnalysis (GGS__5B_LocatedString_5D_ & ioArgument_ioUsefulnessRootEntities,
+void cPtr_BuildOptionInvocationStringDeclarationAST::method_semanticAnalysis (GGS__5B_LocatedString_5D_ & ioArgument_ioUsefulnessRootEntities,
                                                                               GGS_usefulEntitiesGraph & ioArgument_ioUsefulEntitiesGraph,
                                                                               const GGS_String /* constinArgument__5F_inProductDirectory */,
                                                                               const GGS_semanticContext constinArgument_inSemanticContext,
@@ -4109,22 +4109,22 @@ void cPtr_buildOptionInvocationStringDeclarationAST::method_semanticAnalysis (GG
                                                                               GGS__5B_semanticDeclarationForGeneration_5D_ & ioArgument_ioSemanticDeclarationListForGeneration,
                                                                               Compiler * inCompiler
                                                                               COMMA_UNUSED_LOCATION_ARGS) {
-  const GGS_buildOptionInvocationStringDeclarationAST temp_0 = this ;
+  const GGS_BuildOptionInvocationStringDeclarationAST temp_0 = this ;
   GGS_LocatedString var_nameForUsefulness_6389 = function_typeNameForUsefulEntitiesGraph (temp_0.readProperty_buildOptionStringName (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 134)) ;
   {
   ioArgument_ioUsefulEntitiesGraph.setter_addNode (var_nameForUsefulness_6389, var_nameForUsefulness_6389, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 135)) ;
   }
   GalgasBool test_1 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_1) {
-    const GGS_buildOptionInvocationStringDeclarationAST temp_2 = this ;
+    const GGS_BuildOptionInvocationStringDeclarationAST temp_2 = this ;
     test_1 = temp_2.readProperty_isPredefined ().boolEnum () ;
     if (GalgasBool::boolTrue == test_1) {
       ioArgument_ioUsefulnessRootEntities.plusPlusAssignOperation (var_nameForUsefulness_6389  COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 137)) ;
     }
   }
-  const GGS_buildOptionInvocationStringDeclarationAST temp_3 = this ;
+  const GGS_BuildOptionInvocationStringDeclarationAST temp_3 = this ;
   GGS_unifiedTypeMapEntry var_selfType_6652 = extensionGetter_typeMapEntryForLKey (ioArgument_ioTypeMap, temp_3.readProperty_buildOptionStringName (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 140)) ;
-  const GGS_buildOptionInvocationStringDeclarationAST temp_4 = this ;
+  const GGS_BuildOptionInvocationStringDeclarationAST temp_4 = this ;
   ioArgument_ioSemanticDeclarationListForGeneration.plusPlusAssignOperation (GGS_buildOptionStringTypeForGeneration::init_21_infoMessage_21__21_boolBuildOptionArray_21_u_33__32_BuildOptionArray_21_stringBuildOptionArray (GGS_String ("build option string ").add_operation (temp_4.readProperty_buildOptionStringName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 142)), var_selfType_6652, constinArgument_inSemanticContext.readProperty_projectSettings ().readProperty_boolBuildOptionArray (), constinArgument_inSemanticContext.readProperty_projectSettings ().readProperty_u_33__32_BuildOptionArray (), constinArgument_inSemanticContext.readProperty_projectSettings ().readProperty_stringBuildOptionArray (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 141)) ;
 }
 

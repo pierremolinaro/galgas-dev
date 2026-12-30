@@ -7308,15 +7308,15 @@ class cPtr_LocationTypeDeclarationAST : public cPtr_semanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @buildOptionValueDeclarationAST reference class
+// Phase 1: @BuildOptionValueDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_buildOptionValueDeclarationAST : public GGS_semanticDeclarationAST {
+class GGS_BuildOptionValueDeclarationAST : public GGS_semanticDeclarationAST {
 //--------------------------------- Default constructor
-  public: GGS_buildOptionValueDeclarationAST (void) ;
+  public: GGS_BuildOptionValueDeclarationAST (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_buildOptionValueDeclarationAST (const class cPtr_buildOptionValueDeclarationAST * inSourcePtr) ;
+  public: GGS_BuildOptionValueDeclarationAST (const class cPtr_BuildOptionValueDeclarationAST * inSourcePtr) ;
 
 //--------------------------------- Property access
   public: class GGS_LocatedString readProperty_buildOptionValueName (void) const ;
@@ -7326,13 +7326,13 @@ class GGS_buildOptionValueDeclarationAST : public GGS_semanticDeclarationAST {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_buildOptionValueDeclarationAST init_21_isPredefined_21_ (const class GGS_Bool & inOperand0,
+  public: static GGS_BuildOptionValueDeclarationAST init_21_isPredefined_21_ (const class GGS_Bool & inOperand0,
                                                                               const class GGS_LocatedString & inOperand1,
                                                                               Compiler * inCompiler
                                                                               COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_buildOptionValueDeclarationAST & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_BuildOptionValueDeclarationAST & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -7349,13 +7349,13 @@ class GGS_buildOptionValueDeclarationAST : public GGS_semanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @buildOptionValueDeclarationAST class
+// Phase 2: pointer class for @BuildOptionValueDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_buildOptionValueDeclarationAST : public cPtr_semanticDeclarationAST {
+class cPtr_BuildOptionValueDeclarationAST : public cPtr_semanticDeclarationAST {
 
 //--------------------------------- Initializers
-  public: void buildOptionValueDeclarationAST_init_21_isPredefined_21_ (const class GGS_Bool & inOperand0,
+  public: void BuildOptionValueDeclarationAST_init_21_isPredefined_21_ (const class GGS_Bool & inOperand0,
                                                                         const class GGS_LocatedString & inOperand1,
                                                                         Compiler * inCompiler) ;
 
@@ -7399,10 +7399,10 @@ class cPtr_buildOptionValueDeclarationAST : public cPtr_semanticDeclarationAST {
 
 
 //--- Default constructor
-  public: cPtr_buildOptionValueDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_BuildOptionValueDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_buildOptionValueDeclarationAST (const GGS_Bool & in_isPredefined,
+  public: cPtr_BuildOptionValueDeclarationAST (const GGS_Bool & in_isPredefined,
                                                const GGS_LocatedString & in_buildOptionValueName,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) ;
@@ -7411,7 +7411,7 @@ class cPtr_buildOptionValueDeclarationAST : public cPtr_semanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@buildOptionValueDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@BuildOptionValueDeclarationAST" ; }
 
 
 
@@ -7638,15 +7638,15 @@ class cPtr_U_31__36_TypeDeclarationAST : public cPtr_semanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @buildOptionInvocationStringDeclarationAST reference class
+// Phase 1: @BuildOptionInvocationStringDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_buildOptionInvocationStringDeclarationAST : public GGS_semanticDeclarationAST {
+class GGS_BuildOptionInvocationStringDeclarationAST : public GGS_semanticDeclarationAST {
 //--------------------------------- Default constructor
-  public: GGS_buildOptionInvocationStringDeclarationAST (void) ;
+  public: GGS_BuildOptionInvocationStringDeclarationAST (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_buildOptionInvocationStringDeclarationAST (const class cPtr_buildOptionInvocationStringDeclarationAST * inSourcePtr) ;
+  public: GGS_BuildOptionInvocationStringDeclarationAST (const class cPtr_BuildOptionInvocationStringDeclarationAST * inSourcePtr) ;
 
 //--------------------------------- Property access
   public: class GGS_LocatedString readProperty_buildOptionStringName (void) const ;
@@ -7658,14 +7658,14 @@ class GGS_buildOptionInvocationStringDeclarationAST : public GGS_semanticDeclara
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_buildOptionInvocationStringDeclarationAST init_21_isPredefined_21_buildOptionStringName_21_buildOptionValueName (const class GGS_Bool & inOperand0,
+  public: static GGS_BuildOptionInvocationStringDeclarationAST init_21_isPredefined_21_buildOptionStringName_21_buildOptionValueName (const class GGS_Bool & inOperand0,
                                                                                                                                       const class GGS_LocatedString & inOperand1,
                                                                                                                                       const class GGS_String & inOperand2,
                                                                                                                                       Compiler * inCompiler
                                                                                                                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_buildOptionInvocationStringDeclarationAST & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_BuildOptionInvocationStringDeclarationAST & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -7682,13 +7682,13 @@ class GGS_buildOptionInvocationStringDeclarationAST : public GGS_semanticDeclara
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @buildOptionInvocationStringDeclarationAST class
+// Phase 2: pointer class for @BuildOptionInvocationStringDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_buildOptionInvocationStringDeclarationAST : public cPtr_semanticDeclarationAST {
+class cPtr_BuildOptionInvocationStringDeclarationAST : public cPtr_semanticDeclarationAST {
 
 //--------------------------------- Initializers
-  public: void buildOptionInvocationStringDeclarationAST_init_21_isPredefined_21_buildOptionStringName_21_buildOptionValueName (const class GGS_Bool & inOperand0,
+  public: void BuildOptionInvocationStringDeclarationAST_init_21_isPredefined_21_buildOptionStringName_21_buildOptionValueName (const class GGS_Bool & inOperand0,
                                                                                                                                 const class GGS_LocatedString & inOperand1,
                                                                                                                                 const class GGS_String & inOperand2,
                                                                                                                                 Compiler * inCompiler) ;
@@ -7734,10 +7734,10 @@ class cPtr_buildOptionInvocationStringDeclarationAST : public cPtr_semanticDecla
 
 
 //--- Default constructor
-  public: cPtr_buildOptionInvocationStringDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_BuildOptionInvocationStringDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_buildOptionInvocationStringDeclarationAST (const GGS_Bool & in_isPredefined,
+  public: cPtr_BuildOptionInvocationStringDeclarationAST (const GGS_Bool & in_isPredefined,
                                                           const GGS_LocatedString & in_buildOptionStringName,
                                                           const GGS_String & in_buildOptionValueName,
                                                           Compiler * inCompiler
@@ -7747,7 +7747,7 @@ class cPtr_buildOptionInvocationStringDeclarationAST : public cPtr_semanticDecla
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@buildOptionInvocationStringDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@BuildOptionInvocationStringDeclarationAST" ; }
 
 
 
