@@ -19,19 +19,19 @@
 //! AST
 //--------------------------------------------------------------------------------------------------
 
-final class @setterCallInstructionAST : @semanticInstructionAST {
+final class @SetterCallInstructionAST : @SemanticInstructionAST {
   private let @Bool mPrefixedBySelf
   private let @LocatedString mReceiverName
   private let [@LocatedString] mReceiverStructProperties
   private let @LocatedString mSetterName
-  private let [@actualParameterAST] mActualParameterList
+  private let [@ActualParameterAST] mActualParameterList
 }
 
 //································································································*
 
-final class @selfSetterCallInstructionAST : @semanticInstructionAST {
+final class @SelfSetterCallInstructionAST : @SemanticInstructionAST {
   private let @LocatedString mSetterName
-  private let [@actualParameterAST] mActualParameterList
+  private let [@ActualParameterAST] mActualParameterList
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -42,8 +42,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction> (?!@galgasDeclarationAST ioDeclarations,
-                               !@semanticInstructionAST outInstruction) {
+  rule <semantic_instruction> (?!@GalgasDeclarationAST ioDeclarations,
+                               !@SemanticInstructionAST outInstruction) {
     let instructionLocation = @Location.here
     $!?$
     let @Bool prefixedBySelf
@@ -56,9 +56,9 @@ syntax extension galgas4Syntax {
     end
     $identifier$ (?let mReceiverName)
     select
-      <actual_parameter_list_with_parenthesis> (!?ioDeclarations, ?let [@actualParameterAST] actualParameterList)
+      <actual_parameter_list_with_parenthesis> (!?ioDeclarations, ?let [@ActualParameterAST] actualParameterList)
       if prefixedBySelf then
-        outInstruction = @selfSetterCallInstructionAST (
+        outInstruction = @SelfSetterCallInstructionAST (
           instructionLocation,
           mReceiverName,
           actualParameterList
@@ -75,8 +75,8 @@ syntax extension galgas4Syntax {
       while
       end
       !?receiverStructProperties.removeLast (?let setterName)
-      <actual_parameter_list_with_parenthesis> (!?ioDeclarations, ?let [@actualParameterAST] actualParameterList)
-      outInstruction = @setterCallInstructionAST (
+      <actual_parameter_list_with_parenthesis> (!?ioDeclarations, ?let [@ActualParameterAST] actualParameterList)
+      outInstruction = @SetterCallInstructionAST (
         instructionLocation,
         prefixedBySelf,
         mReceiverName,
@@ -95,7 +95,7 @@ syntax extension galgas4Syntax {
 //! CONTEXT
 //--------------------------------------------------------------------------------------------------
 
-override proc @setterCallInstructionAST.enterInstructionInSemanticContext (?!@unifiedTypeMap ioTypeMap) {
+override proc @SetterCallInstructionAST.enterInstructionInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
   for actual in self.mActualParameterList do
     actual.enterParameterInSemanticContext (!?ioTypeMap)
   end
@@ -103,7 +103,7 @@ override proc @setterCallInstructionAST.enterInstructionInSemanticContext (?!@un
 
 //································································································*
 
-override proc @selfSetterCallInstructionAST.enterInstructionInSemanticContext (?!@unifiedTypeMap ioTypeMap) {
+override proc @SelfSetterCallInstructionAST.enterInstructionInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
   for actual in self.mActualParameterList do
     actual.enterParameterInSemanticContext (!?ioTypeMap)
   end
@@ -113,14 +113,14 @@ override proc @selfSetterCallInstructionAST.enterInstructionInSemanticContext (?
 //! SEMANTICS
 //--------------------------------------------------------------------------------------------------
 
-override proc @setterCallInstructionAST.analyzeSemanticInstruction (
+override proc @SetterCallInstructionAST.analyzeSemanticInstruction (
                         let @LocatedString inUsefulnessCallerEntityName,
-                        ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                        let @analysisContext inAnalysisContext,
-                        ?!@unifiedTypeMap ioTypeMap,
-                        ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
-                        ?!@localVarManager ioVariableMap) {
-  var @unifiedTypeMapEntry receiverType
+                        ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                        let @AnalysisContext inAnalysisContext,
+                        ?!@UnifiedTypeMap ioTypeMap,
+                        ?![@SemanticInstructionForGeneration] ioInstructionListForGeneration,
+                        ?!@LocalVarManager ioVariableMap) {
+  var @UnifiedTypeMapEntry receiverType
   let @String targetVariableCppName
   let @String nameForCheckingFormalParameterUsing
   if self.mPrefixedBySelf then
@@ -187,7 +187,7 @@ override proc @setterCallInstructionAST.analyzeSemanticInstruction (
     routineSignature,
     !?ioVariableMap,
     !?ioInstructionListForGeneration,
-    ?let [@actualParameterForGeneration] actualParameterListForGeneration
+    ?let [@ActualParameterForGeneration] actualParameterListForGeneration
   )
 //--- Search base type that declares the proc
   var baseType = receiverType
@@ -206,7 +206,7 @@ override proc @setterCallInstructionAST.analyzeSemanticInstruction (
     end
   end
 //--- Generate instructions
-  ioInstructionListForGeneration ++= @setterCallInstructionForGeneration (
+  ioInstructionListForGeneration ++= @SetterCallInstructionForGeneration (
     self.mReceiverName.location,
     targetVariableCppName,
     nameForCheckingFormalParameterUsing,
@@ -222,13 +222,13 @@ override proc @setterCallInstructionAST.analyzeSemanticInstruction (
 
 //································································································*
 
-override proc @selfSetterCallInstructionAST.analyzeSemanticInstruction (
+override proc @SelfSetterCallInstructionAST.analyzeSemanticInstruction (
                         let @LocatedString inUsefulnessCallerEntityName,
-                        ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                        let @analysisContext inAnalysisContext,
-                        ?!@unifiedTypeMap ioTypeMap,
-                        ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
-                        ?!@localVarManager ioVariableMap) {
+                        ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                        let @AnalysisContext inAnalysisContext,
+                        ?!@UnifiedTypeMap ioTypeMap,
+                        ?![@SemanticInstructionForGeneration] ioInstructionListForGeneration,
+                        ?!@LocalVarManager ioVariableMap) {
 //--- Analyze "self", as receiver expression
   if let selfAvailable = inAnalysisContext.selfAvailability as? available then
     if not selfAvailable.selfMutability.selfIsMutable then
@@ -249,10 +249,10 @@ override proc @selfSetterCallInstructionAST.analyzeSemanticInstruction (
       routineSignature,
       !?ioVariableMap,
       !?ioInstructionListForGeneration,
-      ?let [@actualParameterForGeneration] actualParameterListForGeneration
+      ?let [@ActualParameterForGeneration] actualParameterListForGeneration
     )
   //--- Generate instructions
-    ioInstructionListForGeneration ++= @selfSetterCallInstructionForGeneration (
+    ioInstructionListForGeneration ++= @SelfSetterCallInstructionForGeneration (
       inAnalysisContext.selfObjectCppName,
       selfAvailable.type,
       self.mSetterName,
@@ -269,33 +269,33 @@ override proc @selfSetterCallInstructionAST.analyzeSemanticInstruction (
 //! GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @setterCallInstructionForGeneration : @semanticInstructionForGeneration {
+final class @SetterCallInstructionForGeneration : @SemanticInstructionForGeneration {
   private let @Location mInstructionLocation
   private let @String mReceiverCppName
   private let @String mReceiverBaseName
   private let [@LocatedString] mReceiverStructAttributes
-  private let @unifiedTypeMapEntry mReceiverType
+  private let @UnifiedTypeMapEntry mReceiverType
   private let @LocatedString mSetterName
-  private let @methodKind mKind
-  private let [@actualParameterForGeneration] mActualParameterList
+  private let @MethodKind mKind
+  private let [@ActualParameterForGeneration] mActualParameterList
   private let @Bool mHasCompilerArgument
-  private let @unifiedTypeMapEntry mMethodBaseType
+  private let @UnifiedTypeMapEntry mMethodBaseType
 }
 
 //································································································*
 
-final class @selfSetterCallInstructionForGeneration : @semanticInstructionForGeneration {
+final class @SelfSetterCallInstructionForGeneration : @SemanticInstructionForGeneration {
   private let @String mSelfCppName
-  private let @unifiedTypeMapEntry mReceiverType
+  private let @UnifiedTypeMapEntry mReceiverType
   private let @LocatedString mSetterName
-  private let @methodKind mKind
-  private let [@actualParameterForGeneration] mActualParameterList
+  private let @MethodKind mKind
+  private let [@ActualParameterForGeneration] mActualParameterList
   private let @Bool mHasCompilerArgument
 }
 
 //································································································*
 
-override proc @setterCallInstructionForGeneration.generateInstruction (?!@StringSet ioInclusionSet,
+override proc @SetterCallInstructionForGeneration.generateInstruction (?!@StringSet ioInclusionSet,
   ?!@U32 ioTemporaryVariableIndex,
   ?!@StringSet ioUnusedVariableCppNameSet,
   let @Bool _inGenerateSyntaxDirectedTranslationString,
@@ -363,7 +363,7 @@ override proc @setterCallInstructionForGeneration.generateInstruction (?!@String
 
 //································································································*
 
-override proc @selfSetterCallInstructionForGeneration.generateInstruction (?!@StringSet ioInclusionSet,
+override proc @SelfSetterCallInstructionForGeneration.generateInstruction (?!@StringSet ioInclusionSet,
   ?!@U32 ioTemporaryVariableIndex,
   ?!@StringSet ioUnusedVariableCppNameSet,
   let @Bool _inGenerateSyntaxDirectedTranslationString,

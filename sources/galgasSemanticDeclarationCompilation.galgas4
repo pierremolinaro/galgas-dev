@@ -5,13 +5,13 @@
 //--------------------------------------------------------------------------------------------------
 
 proc compileSemanticDeclarationsGalgas (?![@LocatedString] ioUsefulnessRootEntities,
-                            ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
+                            ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
                             let @String inProductDirectory,
-                            let @galgasDeclarationAST inSemanticDeclarations,
-                            let @projectSettings inProjectSettings,
-                            !@semanticContext outSemanticContext,
-                            !@unifiedTypeMap outTypeMap,
-                            ![@semanticDeclarationForGeneration] outSemanticDeclarationSortedListForGeneration) {
+                            let @GalgasDeclarationAST inSemanticDeclarations,
+                            let @ProjectSettings inProjectSettings,
+                            !@SemanticContext outSemanticContext,
+                            !@UnifiedTypeMap outTypeMap,
+                            ![@SemanticDeclarationForGeneration] outSemanticDeclarationSortedListForGeneration) {
   if not @BuildOptionValue.quiet then
     println ("*** Building semantic context")
   end
@@ -21,7 +21,7 @@ proc compileSemanticDeclarationsGalgas (?![@LocatedString] ioUsefulnessRootEntit
     inProjectSettings,
     ?outSemanticContext,
     ?outTypeMap,
-    ?let [@semanticDeclarationAST] sortedSemanticDeclarationListAST
+    ?let [@SemanticDeclarationAST] sortedSemanticDeclarationListAST
   )
 //---
   if not @BuildOptionValue.quiet then
@@ -35,7 +35,7 @@ proc compileSemanticDeclarationsGalgas (?![@LocatedString] ioUsefulnessRootEntit
 //----- Semantic Analysis
   outSemanticDeclarationSortedListForGeneration = []
   if @Application.errorCount == 0 then
-    let @predefinedTypes predefinedTypes = buildPredefinedTypes (outTypeMap)
+    let @PredefinedTypes predefinedTypes = buildPredefinedTypes (outTypeMap)
     for declaration in sortedSemanticDeclarationListAST do
       declaration.semanticAnalysis (
         !?ioUsefulnessRootEntities,
@@ -56,11 +56,11 @@ proc compileSemanticDeclarationsGalgas (?![@LocatedString] ioUsefulnessRootEntit
 //
 //--------------------------------------------------------------------------------------------------
 
-private proc buildGalgasSemanticContext (let @galgasDeclarationAST inDeclarations,
-                                         @projectSettings inProjectSettings,
-                                         !@semanticContext outSemanticContext,
-                                         !@unifiedTypeMap outTypeMap,
-                                         ![@semanticDeclarationAST] outSortedSemanticDeclarationListAST) {
+private proc buildGalgasSemanticContext (let @GalgasDeclarationAST inDeclarations,
+                                         @ProjectSettings inProjectSettings,
+                                         !@SemanticContext outSemanticContext,
+                                         !@UnifiedTypeMap outTypeMap,
+                                         ![@SemanticDeclarationAST] outSortedSemanticDeclarationListAST) {
   outTypeMap = @()
 //-----1- Add associated declarations
 //  for declaration in inDeclarations.mDeclarationList do
@@ -75,7 +75,7 @@ private proc buildGalgasSemanticContext (let @galgasDeclarationAST inDeclaration
   end
 
 //----- Create associated types for lists, maps, ...
-  var @galgasDeclarationAST semanticDeclarations = inDeclarations
+  var @GalgasDeclarationAST semanticDeclarations = inDeclarations
   for declaration in inDeclarations.mDeclarationList do
     declaration.addAssociatedElement (!?semanticDeclarations)
   end
@@ -83,13 +83,13 @@ private proc buildGalgasSemanticContext (let @galgasDeclarationAST inDeclaration
 //  - a class appears after its super class
 //  - a map index appears after its associated map
 //  - a list map appears after its associated list
-  var semanticTypePrecedenceGraph = @semanticTypePrecedenceGraph ()
-  var @extensionInitializerForBuildingContext extensionInitializerForBuildingContext = @()
-  var @equatableExtensionMap equatableExtensionMap = @()
-  var @extensionMethodMapForBuildingContext extensionMethodMapForBuildingContext = @()
-  var @extensionGetterMapForBuildingContext extensionGetterMapForBuildingContext = @()
-  var @extensionSetterMapForBuildingContext extensionSetterMapForBuildingContext = @()
-  var [@semanticDeclarationAST] extensionOverrideDefinitionList = @()
+  var semanticTypePrecedenceGraph = @SemanticTypePrecedenceGraph ()
+  var @ExtensionInitializerForBuildingContext extensionInitializerForBuildingContext = @()
+  var @EquatableExtensionMap equatableExtensionMap = @()
+  var @ExtensionMethodMapForBuildingContext extensionMethodMapForBuildingContext = @()
+  var @ExtensionGetterMapForBuildingContext extensionGetterMapForBuildingContext = @()
+  var @ExtensionSetterMapForBuildingContext extensionSetterMapForBuildingContext = @()
+  var [@SemanticDeclarationAST] extensionOverrideDefinitionList = @()
   for declaration in semanticDeclarations.mDeclarationList do
     declaration.enterDeclarationInGraph (
       !?semanticTypePrecedenceGraph,
@@ -117,7 +117,7 @@ private proc buildGalgasSemanticContext (let @galgasDeclarationAST inDeclaration
     semanticTypePrecedenceGraph.topologicalSort (
       ?outSortedSemanticDeclarationListAST,
       ?*,
-      ?let [@semanticDeclarationAST] unsortedSemanticDeclarationListAST,
+      ?let [@SemanticDeclarationAST] unsortedSemanticDeclarationListAST,
       ?*
     )
     if unsortedSemanticDeclarationListAST.count > 0 then
@@ -130,7 +130,7 @@ private proc buildGalgasSemanticContext (let @galgasDeclarationAST inDeclaration
     //--- Add extension override
       outSortedSemanticDeclarationListAST += extensionOverrideDefinitionList
     //--- Build initial semantic context
-      outSemanticContext = @semanticContext (inProjectSettings)
+      outSemanticContext = @SemanticContext (inProjectSettings)
     //--- Loop throught all declarations
       for declaration in outSortedSemanticDeclarationListAST do
         declaration.enterDeclarationInSemanticContext (
@@ -151,9 +151,9 @@ private proc buildGalgasSemanticContext (let @galgasDeclarationAST inDeclaration
 //! Generation
 //--------------------------------------------------------------------------------------------------
 
-proc generateSemanticDeclarationsGalgas3 (let @unifiedTypeMap inUnifiedTypeMap,
+proc generateSemanticDeclarationsGalgas3 (let @UnifiedTypeMap inUnifiedTypeMap,
                                           let @String inProductDirectory,
-                                   let [@semanticDeclarationForGeneration] inSemanticDeclarationSortedListForGeneration,
+                                   let [@SemanticDeclarationForGeneration] inSemanticDeclarationSortedListForGeneration,
                                           ?!swift: [@String] ioSwiftAppProductFileList,
                                           ?![@String] ioToolProductFileList,
                                           ?![@String] ioToolHeaderFileList,
@@ -240,7 +240,7 @@ proc generateSemanticDeclarationsGalgas3 (let @unifiedTypeMap inUnifiedTypeMap,
 //--------------------------------------------------------------------------------------------------
 
 private proc generateManyHeaders (let @String inProductDirectory,
-                                  let [@semanticDeclarationForGeneration] inSemanticDeclarationSortedListForGeneration,
+                                  let [@SemanticDeclarationForGeneration] inSemanticDeclarationSortedListForGeneration,
                                   ?!@StringSet ioAllProductFileSet,
                                   ?![@String] ioToolHeaderFileList) {
 //--- Header files
@@ -356,7 +356,7 @@ private proc generateManyHeaders (let @String inProductDirectory,
 //--------------------------------------------------------------------------------------------------
 
 private proc generateOneBigHeader (let @String inProductDirectory,
-                                   let [@semanticDeclarationForGeneration] inSemanticDeclarationSortedListForGeneration,
+                                   let [@SemanticDeclarationForGeneration] inSemanticDeclarationSortedListForGeneration,
                                    ?!@StringSet ioAllProductFileSet,
                                    ?![@String] ioToolHeaderFileList) {
   var headerString = semanticFileHeader ([])
@@ -385,7 +385,7 @@ private proc generateOneBigHeader (let @String inProductDirectory,
 
 //--------------------------------------------------------------------------------------------------
 
-map @headerCompositionMap {
+map @HeaderCompositionMap {
   public let @StringSet mInclusion
   public let @String mHeaderString
   #insertSetter insertKey #errorMessage "the '%K' key is already declared in %L"
@@ -394,7 +394,7 @@ map @headerCompositionMap {
 
 //--------------------------------------------------------------------------------------------------
 
-map @headerRepartitionMap {
+map @HeaderRepartitionMap {
   public let @String mHeaderFileName
   #insertSetter insertKey #errorMessage "the '%K' key is already declared in %L"
   #searchMethod searchKey #errorMessage "there is no '%K' key"
@@ -402,10 +402,10 @@ map @headerRepartitionMap {
 
 //--------------------------------------------------------------------------------------------------
 
-private proc buildHeader (let @headerCompositionMap inHeaderCompositionMap,
+private proc buildHeader (let @HeaderCompositionMap inHeaderCompositionMap,
                           let @String inHeaderFileName,
                           let @String inDeclarationName,
-                          ?!@headerRepartitionMap ioHeaderRepartitionMap,
+                          ?!@HeaderRepartitionMap ioHeaderRepartitionMap,
                           ?!@String ioHeaderString) {
 //---
   if not ioHeaderRepartitionMap.contains (inDeclarationName) then
@@ -439,9 +439,9 @@ private let @U32 gGroupAmount = 50
 
 //--------------------------------------------------------------------------------------------------
 
-private proc generateFewImplementationFiles (let @unifiedTypeMap inUnifiedTypeMap,
+private proc generateFewImplementationFiles (let @UnifiedTypeMap inUnifiedTypeMap,
                                              let @String inProductDirectory,
-                                             let [@semanticDeclarationForGeneration] inSemanticDeclarationSortedListForGeneration,
+                                             let [@SemanticDeclarationForGeneration] inSemanticDeclarationSortedListForGeneration,
                                              ?![@String] ioToolProductFileList,
                                              ?!@StringSet ioAllProductFileSet) {
   let useOneHugeHeader = @BuildOptionValue.generateOneHeader
@@ -504,13 +504,13 @@ private proc generateFewImplementationFiles (let @unifiedTypeMap inUnifiedTypeMa
 
 //--------------------------------------------------------------------------------------------------
 
-private proc generateFewImplementationFilesWithFewHeaders (@unifiedTypeMap inUnifiedTypeMap,
+private proc generateFewImplementationFilesWithFewHeaders (@UnifiedTypeMap inUnifiedTypeMap,
                                                            @String inProductDirectory,
-                                                           [@semanticDeclarationForGeneration] inSemanticDeclarationSortedListForGeneration,
+                                                           [@SemanticDeclarationForGeneration] inSemanticDeclarationSortedListForGeneration,
                                                            ?![@String] ioToolProductFileList,
                                                            ?!@StringSet ioAllProductFileSet,
                                                            ?![@String] ioToolHeaderFileList) {
-  var @headerCompositionMap headerCompositionMap = @()
+  var @HeaderCompositionMap headerCompositionMap = @()
   for declaration in inSemanticDeclarationSortedListForGeneration do
     if not declaration.isPredefined then
       var @StringSet inclusionSet1 = @()
@@ -534,7 +534,7 @@ private proc generateFewImplementationFilesWithFewHeaders (@unifiedTypeMap inUni
       end
     end
   end
-  var @headerRepartitionMap headerRepartitionMap = @()
+  var @HeaderRepartitionMap headerRepartitionMap = @()
   var fileIdx = 0
   var implementationString = ""
   var headerString = ""
@@ -636,9 +636,9 @@ private proc generateFewImplementationFilesWithFewHeaders (@unifiedTypeMap inUni
 //--------------------------------------------------------------------------------------------------
 
 private proc generateManyImplementationFiles
-  (let @unifiedTypeMap inUnifiedTypeMap,
+  (let @UnifiedTypeMap inUnifiedTypeMap,
   let @String inProductDirectory,
-  let [@semanticDeclarationForGeneration] inSemanticDeclarationSortedListForGeneration,
+  let [@SemanticDeclarationForGeneration] inSemanticDeclarationSortedListForGeneration,
   ?![@String] ioToolProductFileList,
   ?!@StringSet ioAllProductFileSet
 ) {

@@ -24,21 +24,21 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_instruction> (?![@lexicalInstructionAST] ioInstructionList) {
+  rule <lexical_instruction> (?![@LexicalInstructionAST] ioInstructionList) {
     $repeat$
     let location = @Location.here
-    var [@lexicalInstructionAST] repeatedInstructionList = @()
+    var [@LexicalInstructionAST] repeatedInstructionList = @()
     repeat
     while
       <lexical_instruction> (!?repeatedInstructionList)
     end
-    var [@lexicalWhileBranchAST] lexicalWhileBranchList = @()
+    var [@LexicalWhileBranchAST] lexicalWhileBranchList = @()
     repeat
       <repeat_while_branch> (!?lexicalWhileBranchList)
     while
     end
     $end$
-    ioInstructionList ++= @lexicalRepeatInstructionAST (
+    ioInstructionList ++= @LexicalRepeatInstructionAST (
       repeatedInstructionList,
       lexicalWhileBranchList,
       location
@@ -47,11 +47,11 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <repeat_while_branch> (?![@lexicalWhileBranchAST] ioLexicalWhileBranchList) {
+  rule <repeat_while_branch> (?![@LexicalWhileBranchAST] ioLexicalWhileBranchList) {
     $while$
-    <lexical_expression> (?let @lexicalExpressionAST whileExpression)
+    <lexical_expression> (?let @LexicalExpressionAST whileExpression)
     $:$
-    var [@lexicalInstructionAST] whileInstructionList = @()
+    var [@LexicalInstructionAST] whileInstructionList = @()
     repeat
     while
       <lexical_instruction> (!?whileInstructionList)
@@ -67,23 +67,23 @@ syntax extension galgas4Syntax {
 //! AST
 //--------------------------------------------------------------------------------------------------
 
-final class @lexicalRepeatInstructionAST : @lexicalInstructionAST {
-  private let [@lexicalInstructionAST] mRepeatedInstructionList
-  private let [@lexicalWhileBranchAST] mLexicalWhileBranchList
+final class @LexicalRepeatInstructionAST : @LexicalInstructionAST {
+  private let [@LexicalInstructionAST] mRepeatedInstructionList
+  private let [@LexicalWhileBranchAST] mLexicalWhileBranchList
   private let @Location mLocation
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalInstruction (?!@lexiqueAnalysisContext ioLexiqueAnalysisContext,
-                                         ?!@lexicalTagMap ioTagMap)  {
+  override proc checkLexicalInstruction (?!@LexiqueAnalysisContext ioLexiqueAnalysisContext,
+                                         ?!@LexicalTagMap ioTagMap)  {
     for lexicalWhileBranch in self.mLexicalWhileBranchList do
       lexicalWhileBranch.mWhileExpression.checkLexicalExpression (!?ioLexiqueAnalysisContext)
-      var tagMap = @lexicalTagMap (!overridenMap: ioTagMap)
+      var tagMap = @LexicalTagMap (!overridenMap: ioTagMap)
       for instr in lexicalWhileBranch.mWhileInstructionList do
         instr.checkLexicalInstruction (!?ioLexiqueAnalysisContext, !?tagMap)
       end
     end
-    var tagMap = @lexicalTagMap (!overridenMap: ioTagMap)
+    var tagMap = @LexicalTagMap (!overridenMap: ioTagMap)
     for entry in self.mRepeatedInstructionList do
       entry.checkLexicalInstruction (!?ioLexiqueAnalysisContext, !?tagMap)
     end
@@ -92,7 +92,7 @@ final class @lexicalRepeatInstructionAST : @lexicalInstructionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func generateSwiftInstructionCode (?let @String inScannerClassName,
-                                              ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
+                                              ?let @LexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
     result = "while (loop && scanningOk) {\n"
     !?result.incIndentation (2)
   //--- Repeated instruction
@@ -130,7 +130,7 @@ final class @lexicalRepeatInstructionAST : @lexicalInstructionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func generateLexicalInstructionCode (?let @String inScannerClassName,
-                                ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
+                                ?let @LexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
     result = "do {\n"
     !?result.incIndentation (2)
   //--- Repeated instruction

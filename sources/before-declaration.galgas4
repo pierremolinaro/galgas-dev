@@ -26,10 +26,10 @@ syntax extension galgas4Syntax {
   //   P R O L O G U E
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <declaration> (?!@galgasDeclarationAST ioDeclarations) {
+  rule <declaration> (?!@GalgasDeclarationAST ioDeclarations) {
     $before$
     ${$
-    <semantic_instruction_list> (!?ioDeclarations, ?let [@semanticInstructionAST] prologueInstructionList)
+    <semantic_instruction_list> (!?ioDeclarations, ?let [@SemanticInstructionAST] prologueInstructionList)
     let endOfPrologue = @Location.here
     $}$
     ioDeclarations.mPrologueDeclarationList ++= @(

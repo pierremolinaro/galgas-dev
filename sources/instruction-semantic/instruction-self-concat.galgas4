@@ -23,13 +23,13 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction> (?!@galgasDeclarationAST ioDeclarations,
-                               !@semanticInstructionAST outInstruction) {
+  rule <semantic_instruction> (?!@GalgasDeclarationAST ioDeclarations,
+                               !@SemanticInstructionAST outInstruction) {
     $self$
     let instructionLocation = @Location.here
     $++=$
-    <expression> (!?ioDeclarations, ?let @semanticExpressionAST expression)
-    outInstruction = @selfPlusPlusEqualExpressionInstructionAST (
+    <expression> (!?ioDeclarations, ?let @SemanticExpressionAST expression)
+    outInstruction = @SelfPlusPlusEqualExpressionInstructionAST (
       instructionLocation,
       expression
     )
@@ -37,13 +37,13 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction> (?!@galgasDeclarationAST ioDeclarations,
-                               !@semanticInstructionAST outInstruction) {
+  rule <semantic_instruction> (?!@GalgasDeclarationAST ioDeclarations,
+                               !@SemanticInstructionAST outInstruction) {
     $self$
     let instructionLocation = @Location.here
     $+=$
-    <expression> (!?ioDeclarations, ?let @semanticExpressionAST expression)
-    outInstruction = @selfPlusEqualExpressionInstructionAST (
+    <expression> (!?ioDeclarations, ?let @SemanticExpressionAST expression)
+    outInstruction = @SelfPlusEqualExpressionInstructionAST (
       instructionLocation,
       expression
     )
@@ -51,13 +51,13 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction> (?!@galgasDeclarationAST ioDeclarations,
-                               !@semanticInstructionAST outInstruction) {
+  rule <semantic_instruction> (?!@GalgasDeclarationAST ioDeclarations,
+                               !@SemanticInstructionAST outInstruction) {
     $self$
     let instructionLocation = @Location.here
     $-=$
-    <expression> (!?ioDeclarations, ?let @semanticExpressionAST expression)
-    outInstruction = @selfMinusEqualExpressionInstructionAST (
+    <expression> (!?ioDeclarations, ?let @SemanticExpressionAST expression)
+    outInstruction = @SelfMinusEqualExpressionInstructionAST (
       instructionLocation,
       expression
     )
@@ -65,13 +65,13 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction> (?!@galgasDeclarationAST ioDeclarations,
-                               !@semanticInstructionAST outInstruction) {
+  rule <semantic_instruction> (?!@GalgasDeclarationAST ioDeclarations,
+                               !@SemanticInstructionAST outInstruction) {
     $self$
     let instructionLocation = @Location.here
     $*=$
-    <expression> (!?ioDeclarations, ?let @semanticExpressionAST expression)
-    outInstruction = @selfMulEqualExpressionInstructionAST (
+    <expression> (!?ioDeclarations, ?let @SemanticExpressionAST expression)
+    outInstruction = @SelfMulEqualExpressionInstructionAST (
       instructionLocation,
       expression
     )
@@ -79,13 +79,13 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction> (?!@galgasDeclarationAST ioDeclarations,
-                               !@semanticInstructionAST outInstruction) {
+  rule <semantic_instruction> (?!@GalgasDeclarationAST ioDeclarations,
+                               !@SemanticInstructionAST outInstruction) {
     $self$
     let instructionLocation = @Location.here
     $/=$
-    <expression> (!?ioDeclarations, ?let @semanticExpressionAST expression)
-    outInstruction = @selfDivEqualExpressionInstructionAST (
+    <expression> (!?ioDeclarations, ?let @SemanticExpressionAST expression)
+    outInstruction = @SelfDivEqualExpressionInstructionAST (
       instructionLocation,
       expression
     )
@@ -99,12 +99,12 @@ syntax extension galgas4Syntax {
 //! @selfDivEqualExpressionInstructionAST
 //--------------------------------------------------------------------------------------------------
 
-final class @selfDivEqualExpressionInstructionAST : @semanticInstructionAST {
-  private let @semanticExpressionAST mExpression
+final class @SelfDivEqualExpressionInstructionAST : @SemanticInstructionAST {
+  private let @SemanticExpressionAST mExpression
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInstructionInSemanticContext (?!@unifiedTypeMap ioTypeMap) {
+  override proc enterInstructionInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
     self.mExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   }
 
@@ -112,11 +112,11 @@ final class @selfDivEqualExpressionInstructionAST : @semanticInstructionAST {
 
   override proc analyzeSemanticInstruction  (
                         let @LocatedString inUsefulnessCallerEntityName,
-                        ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                        let @analysisContext inAnalysisContext,
-                        ?!@unifiedTypeMap ioTypeMap,
-                        ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
-                        ?!@localVarManager ioVariableMap) {
+                        ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                        let @AnalysisContext inAnalysisContext,
+                        ?!@UnifiedTypeMap ioTypeMap,
+                        ?![@SemanticInstructionForGeneration] ioInstructionListForGeneration,
+                        ?!@LocalVarManager ioVariableMap) {
   //--- Analyze "self", as receiver expression
     if let selfAvailable = inAnalysisContext.selfAvailability as? available then
       if not selfAvailable.selfMutability.selfIsMutable then
@@ -137,7 +137,7 @@ final class @selfDivEqualExpressionInstructionAST : @semanticInstructionAST {
         inAnalysisContext,
         !?ioTypeMap,
         !?ioVariableMap,
-        ?@semanticExpressionForGeneration expression
+        ?@SemanticExpressionForGeneration expression
       )
     //--- Check assignment type compatibility
       checkAssignmentTypeWithImplicitGetterCall (
@@ -147,7 +147,7 @@ final class @selfDivEqualExpressionInstructionAST : @semanticInstructionAST {
         !?expression
       )
     //--- Generate instruction
-      ioInstructionListForGeneration ++= @opAssignInstructionForGeneration (
+      ioInstructionListForGeneration ++= @OpAssignInstructionForGeneration (
         self.mInstructionLocation,
         selfAvailable.type,
         inAnalysisContext.selfObjectCppName,
@@ -169,23 +169,23 @@ final class @selfDivEqualExpressionInstructionAST : @semanticInstructionAST {
 //! @selfPlusEqualExpressionInstructionAST
 //--------------------------------------------------------------------------------------------------
 
-final class @selfPlusEqualExpressionInstructionAST : @semanticInstructionAST {
-  private let @semanticExpressionAST mExpression
+final class @SelfPlusEqualExpressionInstructionAST : @SemanticInstructionAST {
+  private let @SemanticExpressionAST mExpression
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInstructionInSemanticContext (?!@unifiedTypeMap ioTypeMap) {
+  override proc enterInstructionInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
     self.mExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticInstruction  (@LocatedString inUsefulnessCallerEntityName,
-                                             ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                             @analysisContext inAnalysisContext,
-                                             ?!@unifiedTypeMap ioTypeMap,
-                                             ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
-                                             ?!@localVarManager ioVariableMap) {
+                                             ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                                             @AnalysisContext inAnalysisContext,
+                                             ?!@UnifiedTypeMap ioTypeMap,
+                                             ?![@SemanticInstructionForGeneration] ioInstructionListForGeneration,
+                                             ?!@LocalVarManager ioVariableMap) {
   //--- Analyze "self", as receiver expression
     if let selfAvailable = inAnalysisContext.selfAvailability as? available then
       if not selfAvailable.selfMutability.selfIsMutable then
@@ -206,7 +206,7 @@ final class @selfPlusEqualExpressionInstructionAST : @semanticInstructionAST {
         inAnalysisContext,
         !?ioTypeMap,
         !?ioVariableMap,
-        ?@semanticExpressionForGeneration expression
+        ?@SemanticExpressionForGeneration expression
       )
     //--- Check assignment type compatibility
       checkAssignmentTypeWithImplicitGetterCall (
@@ -216,7 +216,7 @@ final class @selfPlusEqualExpressionInstructionAST : @semanticInstructionAST {
         !?expression
       )
     //--- Generate instruction
-      ioInstructionListForGeneration ++= @opAssignInstructionForGeneration (
+      ioInstructionListForGeneration ++= @OpAssignInstructionForGeneration (
         self.mInstructionLocation,
         selfAvailable.type,
         inAnalysisContext.selfObjectCppName,
@@ -313,23 +313,23 @@ final class @selfPlusEqualExpressionInstructionAST : @semanticInstructionAST {
 //  }
 
 
-final class @selfPlusPlusEqualExpressionInstructionAST : @semanticInstructionAST {
-  private let @semanticExpressionAST mExpression
+final class @SelfPlusPlusEqualExpressionInstructionAST : @SemanticInstructionAST {
+  private let @SemanticExpressionAST mExpression
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInstructionInSemanticContext (?!@unifiedTypeMap ioTypeMap) {
+  override proc enterInstructionInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
     self.mExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticInstruction  (@LocatedString inUsefulnessCallerEntityName,
-                                             ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                             @analysisContext inAnalysisContext,
-                                             ?!@unifiedTypeMap ioTypeMap,
-                                             ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
-                                             ?!@localVarManager ioVariableMap) {
+                                             ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                                             @AnalysisContext inAnalysisContext,
+                                             ?!@UnifiedTypeMap ioTypeMap,
+                                             ?![@SemanticInstructionForGeneration] ioInstructionListForGeneration,
+                                             ?!@LocalVarManager ioVariableMap) {
   //--- Analyze "self", as receiver expression
     if let selfAvailable = inAnalysisContext.selfAvailability as? available then
       if not selfAvailable.selfMutability.selfIsMutable then
@@ -350,7 +350,7 @@ final class @selfPlusPlusEqualExpressionInstructionAST : @semanticInstructionAST
         inAnalysisContext,
         !?ioTypeMap,
         !?ioVariableMap,
-        ?@semanticExpressionForGeneration expression
+        ?@SemanticExpressionForGeneration expression
       )
     //--- Check assignment type compatibility
       checkAssignmentTypeWithImplicitGetterCall (
@@ -360,7 +360,7 @@ final class @selfPlusPlusEqualExpressionInstructionAST : @semanticInstructionAST
         !?expression
       )
     //--- Generate instruction
-      ioInstructionListForGeneration ++= @opAssignInstructionForGeneration (
+      ioInstructionListForGeneration ++= @OpAssignInstructionForGeneration (
         self.mInstructionLocation,
         selfAvailable.type,
         inAnalysisContext.selfObjectCppName,
@@ -382,12 +382,12 @@ final class @selfPlusPlusEqualExpressionInstructionAST : @semanticInstructionAST
 //! @selfMinusEqualExpressionInstructionAST
 //--------------------------------------------------------------------------------------------------
 
-final class @selfMinusEqualExpressionInstructionAST : @semanticInstructionAST {
-  private let @semanticExpressionAST mExpression
+final class @SelfMinusEqualExpressionInstructionAST : @SemanticInstructionAST {
+  private let @SemanticExpressionAST mExpression
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInstructionInSemanticContext (?!@unifiedTypeMap ioTypeMap) {
+  override proc enterInstructionInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
     self.mExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   }
 
@@ -395,11 +395,11 @@ final class @selfMinusEqualExpressionInstructionAST : @semanticInstructionAST {
 
   override proc analyzeSemanticInstruction  (
                         let @LocatedString inUsefulnessCallerEntityName,
-                        ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                        let @analysisContext inAnalysisContext,
-                        ?!@unifiedTypeMap ioTypeMap,
-                        ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
-                        ?!@localVarManager ioVariableMap) {
+                        ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                        let @AnalysisContext inAnalysisContext,
+                        ?!@UnifiedTypeMap ioTypeMap,
+                        ?![@SemanticInstructionForGeneration] ioInstructionListForGeneration,
+                        ?!@LocalVarManager ioVariableMap) {
   //--- Analyze "self", as receiver expression
     if let selfAvailable = inAnalysisContext.selfAvailability as? available then
       if not selfAvailable.selfMutability.selfIsMutable then
@@ -420,7 +420,7 @@ final class @selfMinusEqualExpressionInstructionAST : @semanticInstructionAST {
         inAnalysisContext,
         !?ioTypeMap,
         !?ioVariableMap,
-        ?@semanticExpressionForGeneration expression
+        ?@SemanticExpressionForGeneration expression
       )
     //--- Check assignment type compatibility
       checkAssignmentTypeWithImplicitGetterCall (
@@ -430,7 +430,7 @@ final class @selfMinusEqualExpressionInstructionAST : @semanticInstructionAST {
         !?expression
       )
     //--- Generate instruction
-      ioInstructionListForGeneration ++= @opAssignInstructionForGeneration (
+      ioInstructionListForGeneration ++= @OpAssignInstructionForGeneration (
         self.mInstructionLocation,
         selfAvailable.type,
         inAnalysisContext.selfObjectCppName,
@@ -452,12 +452,12 @@ final class @selfMinusEqualExpressionInstructionAST : @semanticInstructionAST {
 //! @selfMulEqualExpressionInstructionAST
 //--------------------------------------------------------------------------------------------------
 
-final class @selfMulEqualExpressionInstructionAST : @semanticInstructionAST {
-  private let @semanticExpressionAST mExpression
+final class @SelfMulEqualExpressionInstructionAST : @SemanticInstructionAST {
+  private let @SemanticExpressionAST mExpression
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInstructionInSemanticContext (?!@unifiedTypeMap ioTypeMap) {
+  override proc enterInstructionInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
     self.mExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   }
 
@@ -465,11 +465,11 @@ final class @selfMulEqualExpressionInstructionAST : @semanticInstructionAST {
 
   override proc analyzeSemanticInstruction  (
                         let @LocatedString inUsefulnessCallerEntityName,
-                        ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                        let @analysisContext inAnalysisContext,
-                        ?!@unifiedTypeMap ioTypeMap,
-                        ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
-                        ?!@localVarManager ioVariableMap) {
+                        ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                        let @AnalysisContext inAnalysisContext,
+                        ?!@UnifiedTypeMap ioTypeMap,
+                        ?![@SemanticInstructionForGeneration] ioInstructionListForGeneration,
+                        ?!@LocalVarManager ioVariableMap) {
   //--- Analyze "self", as receiver expression
     if let selfAvailable = inAnalysisContext.selfAvailability as? available then
       if not selfAvailable.selfMutability.selfIsMutable then
@@ -490,7 +490,7 @@ final class @selfMulEqualExpressionInstructionAST : @semanticInstructionAST {
         inAnalysisContext,
         !?ioTypeMap,
         !?ioVariableMap,
-        ?@semanticExpressionForGeneration expression
+        ?@SemanticExpressionForGeneration expression
       )
     //--- Check assignment type compatibility
       checkAssignmentTypeWithImplicitGetterCall (
@@ -500,7 +500,7 @@ final class @selfMulEqualExpressionInstructionAST : @semanticInstructionAST {
         !?expression
       )
     //--- Generate instruction
-      ioInstructionListForGeneration ++= @opAssignInstructionForGeneration (
+      ioInstructionListForGeneration ++= @OpAssignInstructionForGeneration (
         self.mInstructionLocation,
         selfAvailable.type,
         inAnalysisContext.selfObjectCppName,

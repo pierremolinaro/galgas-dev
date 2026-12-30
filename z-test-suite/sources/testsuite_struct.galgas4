@@ -1,5 +1,5 @@
 
-struct @structTest {
+struct @StructTest {
   public var @String mString
   public let @U32 mInt = 34
 
@@ -10,7 +10,7 @@ struct @structTest {
 
 proc testsuite_struct() {
   println ("*************************************** begin of struct logging")
-  let s = @structTest ("az")
+  let s = @StructTest ("az")
   println (s.description)
 }
 

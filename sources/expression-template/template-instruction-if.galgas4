@@ -23,8 +23,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <template_string_instruction> (?!@galgasDeclarationAST ioDeclarations,
-                                      !@templateStringAbstractInstructionAST outInstruction) {
+  rule <template_string_instruction> (?!@GalgasDeclarationAST ioDeclarations,
+                                      !@TemplateStringAbstractInstructionAST outInstruction) {
     $if$
     <template_string_if_instruction_core> (!?ioDeclarations, ?outInstruction)
     $end$
@@ -32,13 +32,13 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <template_string_if_instruction_core> (?!@galgasDeclarationAST ioDeclarations,
-                                              !@templateStringAbstractInstructionAST outInstruction ) {
+  rule <template_string_if_instruction_core> (?!@GalgasDeclarationAST ioDeclarations,
+                                              !@TemplateStringAbstractInstructionAST outInstruction ) {
     <comma_separated_expression> (!?ioDeclarations, ?let testExpression)
     $then$
     <template_string_instruction_list> (!?ioDeclarations, ?let then_instructionList)
     let endOf_then_branchLocation = @Location.here
-    let [@templateStringAbstractInstructionAST] else_instructionList
+    let [@TemplateStringAbstractInstructionAST] else_instructionList
     select
       else_instructionList = @()
     or
@@ -49,7 +49,7 @@ syntax extension galgas4Syntax {
       <template_string_if_instruction_core> (!?ioDeclarations, ?let instruction)
       else_instructionList = [instruction]
     end
-    outInstruction = @templateStringIfInstructionAST (
+    outInstruction = @TemplateStringIfInstructionAST (
       testExpression,
       then_instructionList,
       endOf_then_branchLocation,
@@ -66,16 +66,16 @@ syntax extension galgas4Syntax {
 //! AST
 //--------------------------------------------------------------------------------------------------
 
-final class @templateStringIfInstructionAST : @templateStringAbstractInstructionAST {
+final class @TemplateStringIfInstructionAST : @TemplateStringAbstractInstructionAST {
   public let [@CommaSeparatedExpressionElement] mExpressions
-  public let [@templateStringAbstractInstructionAST] m_then_instructionList
+  public let [@TemplateStringAbstractInstructionAST] m_then_instructionList
   public let @Location mEndOf_then_branch
-  public let [@templateStringAbstractInstructionAST] m_else_instructionList
+  public let [@TemplateStringAbstractInstructionAST] m_else_instructionList
   public let @Location mEndOf_if_instruction
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterExpressionInSemanticContext (?!@unifiedTypeMap ioTypeMap) {
+  override proc enterExpressionInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
     self.mExpressions.enterExpressionListInSemanticContext (!?ioTypeMap)
     for instruction in self.m_then_instructionList do
       instruction.enterExpressionInSemanticContext (!?ioTypeMap)
@@ -110,11 +110,11 @@ final class @templateStringIfInstructionAST : @templateStringAbstractInstruction
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc templateInstructionAnalysis (let @LocatedString inUsefulnessCallerEntityName,
-                                             ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                             let @analysisContext inAnalysisContext,
-                                             ?!@unifiedTypeMap ioTypeMap,
-                                             ?!@localVarManager ioVariableMap,
-                                             ?![@templateStringInstructionForGeneration] ioInstructionListForGeneration) {
+                                             ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                                             let @AnalysisContext inAnalysisContext,
+                                             ?!@UnifiedTypeMap ioTypeMap,
+                                             ?!@LocalVarManager ioVariableMap,
+                                             ?![@TemplateStringInstructionForGeneration] ioInstructionListForGeneration) {
   //--- Test expression
    self.mExpressions.analyzeSemanticExpressionList (
      inUsefulnessCallerEntityName,
@@ -151,7 +151,7 @@ final class @templateStringIfInstructionAST : @templateStringAbstractInstruction
     )
     !?ioVariableMap.closeOverride (self.mEndOf_if_instruction)
   //--- Generate instruction
-    ioInstructionListForGeneration ++= @templateStringIfInstructionForGeneration (
+    ioInstructionListForGeneration ++= @TemplateStringIfInstructionForGeneration (
       self.mEndOf_then_branch,
       testListForGeneration,
       then_instructionList,
@@ -184,11 +184,11 @@ final class @templateStringIfInstructionAST : @templateStringAbstractInstruction
 //
 //································································································
 
-final class @templateStringIfInstructionForGeneration : @templateStringInstructionForGeneration {
+final class @TemplateStringIfInstructionForGeneration : @TemplateStringInstructionForGeneration {
   private let @Location mInstructionLocation
   private let [@CommaSeparatedExpressionElementForGeneration] mExpressions
-  private let [@templateStringInstructionForGeneration] m_then_instructionList
-  private let [@templateStringInstructionForGeneration] m_else_instructionList
+  private let [@TemplateStringInstructionForGeneration] m_then_instructionList
+  private let [@TemplateStringInstructionForGeneration] m_else_instructionList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

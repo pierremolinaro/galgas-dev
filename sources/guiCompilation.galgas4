@@ -19,14 +19,14 @@
 //! AST
 //--------------------------------------------------------------------------------------------------
 
-struct @guiSimpleAttributeAST {
+struct @GuiSimpleAttributeAST {
   public let @LocatedString mKey
   public let @LocatedString mValue
 }
 
 //--------------------------------------------------------------------------------------------------
 
-struct @guiCompoundAttributeAST {
+struct @GuiCompoundAttributeAST {
   public let @LocatedString mKey
   public let @LocatedString mAttributeName
   public let @LocatedString mValue
@@ -34,31 +34,31 @@ struct @guiCompoundAttributeAST {
 
 //--------------------------------------------------------------------------------------------------
 
-struct @terminalLabelAST {
+struct @TerminalLabelAST {
   public let @LocatedString mTerminal
   public let @U32 mDisplayFlags
 }
 
 //--------------------------------------------------------------------------------------------------
 
-struct @guiLabelAST {
+struct @GuiLabelAST {
   public let @U32 mLeadingCharacterStrippedCount
-  public let [@terminalLabelAST] mTerminalList
+  public let [@TerminalLabelAST] mTerminalList
   public let @Location mLocation
 }
 
 //--------------------------------------------------------------------------------------------------
 
-struct @withLexiqueAST {
+struct @WithLexiqueAST {
   public let @LocatedString mLexiqueFileName
-  public let [@guiLabelAST] mLabels
-  public let [@guiSimpleAttributeAST] mSimpleAttributes
-  public let [@guiCompoundAttributeAST] mCompoundAttributes
+  public let [@GuiLabelAST] mLabels
+  public let [@GuiSimpleAttributeAST] mSimpleAttributes
+  public let [@GuiCompoundAttributeAST] mCompoundAttributes
 }
 
 //--------------------------------------------------------------------------------------------------
 
-map @extensionMap {
+map @ExtensionMap {
   public let @String mLexiqueName
   public let @U32 mIndex
   #insertSetter insertKey #errorMessage "the '%K' extension is already declared in %L"
@@ -66,36 +66,36 @@ map @extensionMap {
 
 //--------------------------------------------------------------------------------------------------
 
-struct @textMacroAST {
+struct @TextMacroAST {
   public let @String mKey
   public let @String mContents
 }
 
 //--------------------------------------------------------------------------------------------------
 
-struct @importedLexiqueAST {
+struct @ImportedLexiqueAST {
   public let @String mLexiqueClassName
   public let @U32 mIndex
   public let @String mBlockComment
   public let @String mTitle
-  public let [@textMacroAST] mTextMacroList
-  public let [@guiLabelAST] mLabels
+  public let [@TextMacroAST] mTextMacroList
+  public let [@GuiLabelAST] mLabels
 }
 
 //--------------------------------------------------------------------------------------------------
 
-struct @projectIndexingDescriptorAST {
+struct @ProjectIndexingDescriptorAST {
   let @LocatedString mProjectFileExtension
   let @LocatedString indexingPathSuffix
 }
 
 //--------------------------------------------------------------------------------------------------
 
-struct @galgasGUIComponentAST {
+struct @GalgasGUIComponentAST {
   public let @LocatedString mGUIComponentName
-  public let [@guiSimpleAttributeAST] mGlobalSimpleAttributeList
-  public let [@withLexiqueAST] mWithLexiqueList
-  public let [@projectIndexingDescriptorAST] mProjectIndexingDescriptorList
+  public let [@GuiSimpleAttributeAST] mGlobalSimpleAttributeList
+  public let [@WithLexiqueAST] mWithLexiqueList
+  public let [@ProjectIndexingDescriptorAST] mProjectIndexingDescriptorList
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -104,13 +104,13 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <declaration> (?!@galgasDeclarationAST ioDeclarations) {
+  rule <declaration> (?!@GalgasDeclarationAST ioDeclarations) {
     $gui$
     $identifier$ (?let @LocatedString mGUIName)
     ${$
-    var [@guiSimpleAttributeAST] simpleGlobalAttributes = @()
-    var [@withLexiqueAST] withLexiqueList = @()
-    var [@projectIndexingDescriptorAST] projectExtensionList = @()
+    var [@GuiSimpleAttributeAST] simpleGlobalAttributes = @()
+    var [@WithLexiqueAST] withLexiqueList = @()
+    var [@ProjectIndexingDescriptorAST] projectExtensionList = @()
     repeat
     while
       $project$
@@ -136,13 +136,13 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <gui_with_lexique_declaration> (?![@withLexiqueAST] ioWithLexiqueList ) {
+  rule <gui_with_lexique_declaration> (?![@WithLexiqueAST] ioWithLexiqueList ) {
     $with$
     $lexique$
     $identifier$ (?let @LocatedString lexiqueReference)
-    var [@guiLabelAST] labels = @()
-    var [@guiSimpleAttributeAST] simpleAttributes = @()
-    var [@guiCompoundAttributeAST] compoundAttributes = @()
+    var [@GuiLabelAST] labels = @()
+    var [@GuiSimpleAttributeAST] simpleAttributes = @()
+    var [@GuiCompoundAttributeAST] compoundAttributes = @()
     ${$
     repeat
     while
@@ -154,7 +154,7 @@ syntax extension galgas4Syntax {
         $*$
         displayStyle = 1
       end
-      var [@terminalLabelAST] terminalList = @()
+      var [@TerminalLabelAST] terminalList = @()
       repeat
         $\$terminal\$$ (?let  @LocatedString terminal)
         let @U32 displayFlags
@@ -205,7 +205,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <gui_attributes> (?![@guiSimpleAttributeAST] ioSimpleGlobalAttributes) {
+  rule <gui_attributes> (?![@GuiSimpleAttributeAST] ioSimpleGlobalAttributes) {
     $identifier$ (?let @LocatedString mKey)
     $:$
     var mValue = @LocatedString ("", .here)
@@ -225,28 +225,28 @@ syntax extension galgas4Syntax {
 //! SEMANTIC ANALYSIS
 //--------------------------------------------------------------------------------------------------
 
-struct @guiAnalysisContext {
+struct @GuiAnalysisContext {
   public var [@String] mImportedOptionComponentList = @()
   public var [@String] mNibAndClassList = @()
-  public var @extensionMap mExtensionMap = @()
-  public var [@importedLexiqueAST] mWithLexiqueList = @()
+  public var @ExtensionMap mExtensionMap = @()
+  public var [@ImportedLexiqueAST] mWithLexiqueList = @()
   public var @String mBuildRunOption = ""
-  public var [@projectIndexingDescriptorAST] mProjectIndexingDescriptorList = @()
+  public var [@ProjectIndexingDescriptorAST] mProjectIndexingDescriptorList = @()
 }
 
 //--------------------------------------------------------------------------------------------------
 
-map @optionComponentMapForGeneration {
-  public let @guiAnalysisContext mGuiComponentContext
+map @OptionComponentMapForGeneration {
+  public let @GuiAnalysisContext mGuiComponentContext
   #insertSetter insertKey #errorMessage "redefinition of the '%K' option component: it has been already declared in %L"
 }
 
 //--------------------------------------------------------------------------------------------------
 
 proc compileAllGuiComponentFromASTGalgas3 (
-  let [@galgasGUIComponentAST] inGuiComponentListAST,
-  let @semanticContext inSemanticContext,
-  !@optionComponentMapForGeneration outOptionComponentMapForGeneration ) {
+  let [@GalgasGUIComponentAST] inGuiComponentListAST,
+  let @SemanticContext inSemanticContext,
+  !@OptionComponentMapForGeneration outOptionComponentMapForGeneration ) {
   outOptionComponentMapForGeneration = @()
   for guiAST in inGuiComponentListAST do
     guiComponentSemanticAnalysis (
@@ -259,14 +259,14 @@ proc compileAllGuiComponentFromASTGalgas3 (
 
 //--------------------------------------------------------------------------------------------------
 
-private proc guiComponentSemanticAnalysis (let @galgasGUIComponentAST inGUIComponentAST,
-                                          let @semanticContext inSemanticContext,
-                                          ?!@optionComponentMapForGeneration ioOptionComponentMapForGeneration ) {
+private proc guiComponentSemanticAnalysis (let @GalgasGUIComponentAST inGUIComponentAST,
+                                          let @SemanticContext inSemanticContext,
+                                          ?!@OptionComponentMapForGeneration ioOptionComponentMapForGeneration ) {
   if inGUIComponentAST.mGUIComponentName.string != "cocoa" then
     error inGUIComponentAST.mGUIComponentName : "the gui name should be 'cocoa'"
   end
 //---
-  var @guiAnalysisContext context = @()
+  var @GuiAnalysisContext context = @()
   context.mProjectIndexingDescriptorList = inGUIComponentAST.mProjectIndexingDescriptorList
 //--- Check imported options components
 //  for value in inGUIComponentAST.mImportedOptionList do
@@ -298,7 +298,7 @@ private proc guiComponentSemanticAnalysis (let @galgasGUIComponentAST inGUICompo
   //--- Check lexique
     inSemanticContext.mLexiqueComponentMapForSemanticAnalysis.searchKey (
       withLexiqueEntry.mLexiqueFileName,
-      ?let @terminalMap terminalMap,
+      ?let @TerminalMap terminalMap,
       ?3*,
       ?*
     )
@@ -318,7 +318,7 @@ private proc guiComponentSemanticAnalysis (let @galgasGUIComponentAST inGUICompo
       end
     end
   //--- Compound attributes
-    var [@textMacroAST] textMacroList = @()
+    var [@TextMacroAST] textMacroList = @()
     for compoundAttribute in withLexiqueEntry.mCompoundAttributes do
       if compoundAttribute.mKey.string != "textMacro" then
         error compoundAttribute.mKey: "for a compound attribute, only the 'textMacro' key is valid"
@@ -378,7 +378,7 @@ private proc guiComponentSemanticAnalysis (let @galgasGUIComponentAST inGUICompo
 //! CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-proc generateAllGuiComponentsGalgas3 (let @optionComponentMapForGeneration inOptionComponentMapForGeneration,
+proc generateAllGuiComponentsGalgas3 (let @OptionComponentMapForGeneration inOptionComponentMapForGeneration,
                                       let @String inOutputDirectory,
                                       ?!swift: [@String] ioSwiftAllProductFileList) {
   for anOption in inOptionComponentMapForGeneration do
@@ -403,7 +403,7 @@ proc generateAllGuiComponentsGalgas3 (let @optionComponentMapForGeneration inOpt
 
 //--------------------------------------------------------------------------------------------------
 
-private func swiftui_gui_implementation (?@guiAnalysisContext gui_context) -> @String {
+private func swiftui_gui_implementation (?@GuiAnalysisContext gui_context) -> @String {
   result = """
 
 import SwiftUI

@@ -22,7 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-override proc @outputActualParameterForGeneration.generateActualParameter (
+override proc @OutputActualParameterForGeneration.generateActualParameter (
   ?!@StringSet ioInclusionSet,
   ?!@U32 ioTemporaryVariableIndex,
   ?!@String ioImplementation,
@@ -37,7 +37,7 @@ override proc @outputActualParameterForGeneration.generateActualParameter (
 
 //--------------------------------------------------------------------------------------------------
 
-override proc @outputInputActualParameterForGeneration.generateActualParameter (
+override proc @OutputInputActualParameterForGeneration.generateActualParameter (
   ?!@StringSet ioInclusionSet,
   ?!@U32 _ioTemporaryVariableIndex,
   ?!@String _ioImplementation,
@@ -57,7 +57,7 @@ override proc @outputInputActualParameterForGeneration.generateActualParameter (
 
 //--------------------------------------------------------------------------------------------------
 
-override proc @inputActualParameterForGeneration.generateActualParameter (
+override proc @InputActualParameterForGeneration.generateActualParameter (
   ?!@StringSet _ioInclusionSet,
   ?!@U32 _ioTemporaryVariableIndex,
   ?!@String _ioImplementation,
@@ -72,7 +72,7 @@ override proc @inputActualParameterForGeneration.generateActualParameter (
 
 //--------------------------------------------------------------------------------------------------
 
-override proc @inputJokerParameterForGeneration.generateActualParameter (
+override proc @InputJokerParameterForGeneration.generateActualParameter (
   ?!@StringSet ioInclusionSet,
   ?!@U32 _ioTemporaryVariableIndex,
   ?!@String ioImplementation,
@@ -89,7 +89,7 @@ override proc @inputJokerParameterForGeneration.generateActualParameter (
 
 //--------------------------------------------------------------------------------------------------
 
-override proc @semanticBlockInstructionForGeneration.generateInstruction (?!@StringSet ioInclusionSet,
+override proc @SemanticBlockInstructionForGeneration.generateInstruction (?!@StringSet ioInclusionSet,
                                      ?!@U32 ioTemporaryVariableIndex,
                                      ?!@StringSet ioUnusedVariableCppNameSet,
                                      let @Bool inGenerateSyntaxDirectedTranslationString,
@@ -108,21 +108,21 @@ override proc @semanticBlockInstructionForGeneration.generateInstruction (?!@Str
 
 //--------------------------------------------------------------------------------------------------
 
-override proc @outputInputActualParameterForGeneration.generatePoisonedVariables
+override proc @OutputInputActualParameterForGeneration.generatePoisonedVariables
   (?!@String _ioImplementation,
   ?!@StringSet _ioUnusedVariableCppNameSet ) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-override proc @outputActualParameterForGeneration.generatePoisonedVariables
+override proc @OutputActualParameterForGeneration.generatePoisonedVariables
   (?!@String _ioImplementation,
   ?!@StringSet _ioUnusedVariableCppNameSet ) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-override proc @inputJokerParameterForGeneration.generatePoisonedVariables
+override proc @InputJokerParameterForGeneration.generatePoisonedVariables
   (?!@String ioImplementation,
   ?!@StringSet ioUnusedVariableCppNameSet ) {
   if self.mPoisonedVarNameList.count > 0 then
@@ -137,7 +137,7 @@ override proc @inputJokerParameterForGeneration.generatePoisonedVariables
 
 //--------------------------------------------------------------------------------------------------
 
-override proc @inputActualParameterForGeneration.generatePoisonedVariables
+override proc @InputActualParameterForGeneration.generatePoisonedVariables
                         (?!@String ioImplementation,
                         ?!@StringSet ioUnusedVariableCppNameSet ) {
   if self.mPoisonedVarNameList.count > 0 then

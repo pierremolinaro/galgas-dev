@@ -29,10 +29,10 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <template_string_instruction> (?!@galgasDeclarationAST ioDeclarations,
-                                      !@templateStringAbstractInstructionAST outInstruction) {
+  rule <template_string_instruction> (?!@GalgasDeclarationAST ioDeclarations,
+                                      !@TemplateStringAbstractInstructionAST outInstruction) {
     $block$
-    <expression> (!?ioDeclarations, ?let @semanticExpressionAST expression)
+    <expression> (!?ioDeclarations, ?let @SemanticExpressionAST expression)
     $:$
   //--- Instruction list
     <template_string_instruction_list> (!?ioDeclarations, ?let blockInstructionList)
@@ -45,7 +45,7 @@ syntax extension galgas4Syntax {
 //    end
   //---
     $end$
-    outInstruction = @templateStringBlockInstructionAST (expression, .here, blockInstructionList)
+    outInstruction = @TemplateStringBlockInstructionAST (expression, .here, blockInstructionList)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -56,26 +56,26 @@ syntax extension galgas4Syntax {
 // AST
 //--------------------------------------------------------------------------------------------------
 
-final class @templateStringBlockInstructionAST : @templateStringAbstractInstructionAST {
+final class @TemplateStringBlockInstructionAST : @TemplateStringAbstractInstructionAST {
 
-  private let @semanticExpressionAST mExpression
+  private let @SemanticExpressionAST mExpression
   private let @Location mLocation
-  private let [@templateStringAbstractInstructionAST] mBlockInstructionList
+  private let [@TemplateStringAbstractInstructionAST] mBlockInstructionList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterExpressionInSemanticContext (?!@unifiedTypeMap ioTypeMap) {
+  override proc enterExpressionInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
     self.mExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc templateInstructionAnalysis (let @LocatedString inUsefulnessCallerEntityName,
-                                             ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                             let @analysisContext inAnalysisContext,
-                                             ?!@unifiedTypeMap ioTypeMap,
-                                             ?!@localVarManager ioVariableMap,
-                                             ?![@templateStringInstructionForGeneration] ioInstructionList) {
+                                             ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                                             let @AnalysisContext inAnalysisContext,
+                                             ?!@UnifiedTypeMap ioTypeMap,
+                                             ?!@LocalVarManager ioVariableMap,
+                                             ?![@TemplateStringInstructionForGeneration] ioInstructionList) {
     self.mExpression.analyzeSemanticExpression (
       !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
       !?ioUsefulEntitiesGraph,
@@ -83,10 +83,10 @@ final class @templateStringBlockInstructionAST : @templateStringAbstractInstruct
       inAnalysisContext,
       !?ioTypeMap,
       !?ioVariableMap,
-      ?var @semanticExpressionForGeneration expression
+      ?var @SemanticExpressionForGeneration expression
     )
     if expression.mResultType.definition.typeName.string == "BigInt" then
-      let conversionExpression = @getterCallExpressionForGeneration (
+      let conversionExpression = @GetterCallExpressionForGeneration (
         expression.mResultType,
         expression.mLocation,
         .definedAsMember,
@@ -110,7 +110,7 @@ final class @templateStringBlockInstructionAST : @templateStringAbstractInstruct
       !?ioVariableMap,
       ?let blockInstructionList
     )
-    ioInstructionList ++= @templateStringBlockInstructionForGeneration (expression, self.mLocation, blockInstructionList)
+    ioInstructionList ++= @TemplateStringBlockInstructionForGeneration (expression, self.mLocation, blockInstructionList)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -121,11 +121,11 @@ final class @templateStringBlockInstructionAST : @templateStringAbstractInstruct
 // CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @templateStringBlockInstructionForGeneration : @templateStringInstructionForGeneration {
+final class @TemplateStringBlockInstructionForGeneration : @TemplateStringInstructionForGeneration {
 
-  private let @semanticExpressionForGeneration mExpression
+  private let @SemanticExpressionForGeneration mExpression
   private let @Location mLocation
-  private let [@templateStringInstructionForGeneration] mBlockInstructionList
+  private let [@TemplateStringInstructionForGeneration] mBlockInstructionList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

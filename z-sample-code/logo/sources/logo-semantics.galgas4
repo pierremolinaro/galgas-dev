@@ -16,15 +16,15 @@ xmlns="http://www.w3.org/2000/svg">
 
 //--------------------------------------------------------------------------------------------------
 
-map @routineMap {
-  public let [@instruction] mInstructionList
+map @RoutineMap {
+  public let [@Instruction] mInstructionList
   #insertSetter insertKey #errorMessage "the '%K' routine has been already declared"
   #searchMethod searchKey #errorMessage "the '%K' routine is not declared"
 }
 
 //--------------------------------------------------------------------------------------------------
 
-abstract class @instruction {
+abstract class @Instruction {
 
   abstract proc codeDisplay (?!@Bool ioPenDown,
                              ?!@F64 _ioX,
@@ -36,12 +36,12 @@ abstract class @instruction {
 
 //--------------------------------------------------------------------------------------------------
 
-final class @penUp : @instruction {
+final class @PenUp : @Instruction {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-override proc @penUp.codeDisplay
+override proc @PenUp.codeDisplay
   (?!@Bool ioPenDown,
   ?!@F64 _ioX,
   ?!@F64 _ioY,
@@ -53,12 +53,12 @@ override proc @penUp.codeDisplay
 
 //--------------------------------------------------------------------------------------------------
 
-final class @penDown : @instruction {
+final class @PenDown : @Instruction {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-override proc @penDown.codeDisplay
+override proc @PenDown.codeDisplay
   (?!@Bool ioPenDown,
   ?!@F64 _ioX,
   ?!@F64 _ioY,
@@ -70,13 +70,13 @@ override proc @penDown.codeDisplay
 
 //--------------------------------------------------------------------------------------------------
 
-final class @rotate : @instruction {
+final class @Rotate : @Instruction {
   public let @LocatedU32 mAngle
 }
 
 //--------------------------------------------------------------------------------------------------
 
-override proc @rotate.codeDisplay
+override proc @Rotate.codeDisplay
   (?!@Bool _ioPenDown,
   ?!@F64 _ioX,
   ?!@F64 _ioY,
@@ -88,13 +88,13 @@ override proc @rotate.codeDisplay
 
 //--------------------------------------------------------------------------------------------------
 
-final class @forward : @instruction {
+final class @Forward : @Instruction {
   public let @LocatedU32 mLength
 }
 
 //--------------------------------------------------------------------------------------------------
 
-override proc @forward.codeDisplay
+override proc @Forward.codeDisplay
   (?!@Bool ioPenDown,
   ?!@F64 ioX,
   ?!@F64 ioY,

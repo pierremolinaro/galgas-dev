@@ -25,7 +25,7 @@
 indexing grammar galgas4Grammar "SLR" {
   syntax galgas4Syntax
 
-   <start_symbol> (?!@galgasDeclarationAST ioDeclarations)
+   <start_symbol> (?!@GalgasDeclarationAST ioDeclarations)
 }
 
 //--------------------------------------------------------------------------------------------------

@@ -22,10 +22,10 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-func transformLabelMap (?let [@nonTerminalLabelAST] inLabels) -> @nonterminalSymbolLabelMapForGrammarAnalysis {
+func transformLabelMap (?let [@NonTerminalLabelAST] inLabels) -> @NonterminalSymbolLabelMapForGrammarAnalysis {
   result = @()
   for aLabel in inLabels do
-    var [@signatureElementForGrammarAnalysis] formalParametersList = @()
+    var [@SignatureElementForGrammarAnalysis] formalParametersList = @()
     for formalArg in aLabel.mFormalArgumentList do
       formalParametersList ++= @(formalArg.mFormalArgumentPassingMode, formalArg.mFormalArgumentTypeName)
     end
@@ -37,21 +37,21 @@ func transformLabelMap (?let [@nonTerminalLabelAST] inLabels) -> @nonterminalSym
 //                     transformInstructionList
 //--------------------------------------------------------------------------------------------------
 
-override proc @semanticInstructionAST.transformInstructionForGrammarAnalysis
-  (?!usedTerminalMap:@terminalSymbolsMapForGrammarAnalysis _ioActuallyUsedTerminalSymbolMap,
-  ?nonTerminalSymbolMap:let @nonTerminalSymbolMapForGrammarAnalysis _inNonTerminalSymbolMap,
+override proc @SemanticInstructionAST.transformInstructionForGrammarAnalysis
+  (?!usedTerminalMap:@TerminalSymbolsMapForGrammarAnalysis _ioActuallyUsedTerminalSymbolMap,
+  ?nonTerminalSymbolMap:let @NonTerminalSymbolMapForGrammarAnalysis _inNonTerminalSymbolMap,
   ?!addedTerminalIndex:@U32 _ioAddedNonTerminalIndex,
-  ?![@abstractSyntaxInstructionForGrammarAnalysis] _ioSyntaxInstructionList ) {
+  ?![@AbstractSyntaxInstructionForGrammarAnalysis] _ioSyntaxInstructionList ) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
 proc transformInstructionListForGrammarAnalysis
-  (let [@syntaxInstructionAST] inInstructionList,
-  ?!usedTerminalMap:@terminalSymbolsMapForGrammarAnalysis ioActuallyUsedTerminalSymbolMap,
-  ?nonTerminalSymbolMap:let @nonTerminalSymbolMapForGrammarAnalysis inNonTerminalSymbolMap,
+  (let [@SyntaxInstructionAST] inInstructionList,
+  ?!usedTerminalMap:@TerminalSymbolsMapForGrammarAnalysis ioActuallyUsedTerminalSymbolMap,
+  ?nonTerminalSymbolMap:let @NonTerminalSymbolMapForGrammarAnalysis inNonTerminalSymbolMap,
   ?!addedTerminalIndex:@U32 ioAddedNonTerminalIndex,
-  ?![@abstractSyntaxInstructionForGrammarAnalysis] ioSyntaxInstructionList ) {
+  ?![@AbstractSyntaxInstructionForGrammarAnalysis] ioSyntaxInstructionList ) {
   for instruction in inInstructionList do
     instruction.transformInstructionForGrammarAnalysis (
       !?usedTerminalMap:ioActuallyUsedTerminalSymbolMap,

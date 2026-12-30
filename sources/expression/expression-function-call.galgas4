@@ -23,13 +23,13 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <primary> (?!@galgasDeclarationAST ioDeclarations,
-                 !@semanticExpressionAST outExpression ) {
+  rule <primary> (?!@GalgasDeclarationAST ioDeclarations,
+                 !@SemanticExpressionAST outExpression ) {
     $identifier$ (?let @LocatedString functionName) indexing (functionCall)
     $($
-    <output_expression_list> (!?ioDeclarations, ?let [@actualOutputArgumentAST] expressionList)
+    <output_expression_list> (!?ioDeclarations, ?let [@ActualOutputArgumentAST] expressionList)
     $)$
-    outExpression = @functionCallExpressionAST (functionName, expressionList)
+    outExpression = @FunctionCallExpressionAST (functionName, expressionList)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -40,14 +40,14 @@ syntax extension galgas4Syntax {
 //!   @functionCallExpressionAST
 //--------------------------------------------------------------------------------------------------
 
-final class @functionCallExpressionAST : @semanticExpressionAST {
+final class @FunctionCallExpressionAST : @SemanticExpressionAST {
   private let @LocatedString mFunctionName
-  private let [@actualOutputArgumentAST] mExpressionList
+  private let [@ActualOutputArgumentAST] mExpressionList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterExpressionInSemanticContext
-    (?!@unifiedTypeMap ioTypeMap
+    (?!@UnifiedTypeMap ioTypeMap
   ) {
     for expression in self.mExpressionList do
       expression.mExpression.enterExpressionInSemanticContext (!?ioTypeMap)
@@ -57,19 +57,19 @@ final class @functionCallExpressionAST : @semanticExpressionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
-                                           ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                           ?inferenceType: let @unifiedTypeMapEntry _inType,
-                                           let @analysisContext inAnalysisContext,
-                                           ?!@unifiedTypeMap ioTypeMap,
-                                           ?!@localVarManager ioVariableMap,
-                                           !@semanticExpressionForGeneration outExpression) {
+                                           ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                                           ?inferenceType: let @UnifiedTypeMapEntry _inType,
+                                           let @AnalysisContext inAnalysisContext,
+                                           ?!@UnifiedTypeMap ioTypeMap,
+                                           ?!@LocalVarManager ioVariableMap,
+                                           !@SemanticExpressionForGeneration outExpression) {
     let usefulnessName = functionNameForUsefulEntitiesGraph (self.mFunctionName)
     !?ioUsefulEntitiesGraph.addEdge (!from: inUsefulnessCallerEntityName, !to: usefulnessName)
   //--- Retrieve function features
     inAnalysisContext.semanticContext.mFunctionMap.searchKey (
       self.mFunctionName,
-      ?let [@functionSignatureElement] functionSignature,
-      ?let @unifiedTypeMapEntry resultType,
+      ?let [@FunctionSignatureElement] functionSignature,
+      ?let @UnifiedTypeMapEntry resultType,
       ?let @Bool isInternal
     )
   //--- Check internal
@@ -87,7 +87,7 @@ final class @functionCallExpressionAST : @semanticExpressionAST {
         + " effective argument(s)"
       spoil outExpression
     else
-      var semanticExpressionListForGeneration = [@semanticExpressionForGeneration] ()
+      var semanticExpressionListForGeneration = [@SemanticExpressionForGeneration] ()
       for formalArg in functionSignature, actualArg in self.mExpressionList do
         actualArg.mExpression.analyzeSemanticExpression
           (!usefulnessCallerEntityName: inUsefulnessCallerEntityName,
@@ -96,7 +96,7 @@ final class @functionCallExpressionAST : @semanticExpressionAST {
           inAnalysisContext,
           !?ioTypeMap,
           !?ioVariableMap,
-          ?@semanticExpressionForGeneration expression
+          ?@SemanticExpressionForGeneration expression
         )
         checkAssignmentTypeWithImplicitGetterCall (
           !targetType: formalArg.mFormalArgumentType,
@@ -114,7 +114,7 @@ final class @functionCallExpressionAST : @semanticExpressionAST {
         end
         semanticExpressionListForGeneration ++= expression
       end
-      outExpression = @functionCallExpressionForGeneration (
+      outExpression = @FunctionCallExpressionForGeneration (
         resultType,
         self.mFunctionName.location,
         self.mFunctionName.string,
@@ -131,9 +131,9 @@ final class @functionCallExpressionAST : @semanticExpressionAST {
 //! CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @functionCallExpressionForGeneration : @semanticExpressionForGeneration {
+final class @FunctionCallExpressionForGeneration : @SemanticExpressionForGeneration {
   private let @String mFunctionName
-  private let [@semanticExpressionForGeneration] mExpressions
+  private let [@SemanticExpressionForGeneration] mExpressions
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

@@ -24,11 +24,11 @@ private let @LocatedString filewrapper_type_name = "AnyFilewrapper".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
-final class @filewrapperTypeDeclarationAST : @semanticDeclarationAST {
+final class @FilewrapperTypeDeclarationAST : @SemanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc declareType (?!@unifiedTypeMap ioTypeMap) {
+  override proc declareType (?!@UnifiedTypeMap ioTypeMap) {
     !?ioTypeMap.declareNewType (
       !typeName: filewrapper_type_name,
       !isPredefined: self.isPredefined,
@@ -44,13 +44,13 @@ final class @filewrapperTypeDeclarationAST : @semanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInGraph
-    (?!@semanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
-    ?!@equatableExtensionMap _ioEquatableExtensionMap,
-    ?!@extensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
-    ?!@extensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
-    ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
-    ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
-    ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
+    (?!@SemanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
+    ?!@EquatableExtensionMap _ioEquatableExtensionMap,
+    ?!@ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
+    ?!@ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
+    ?!@ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
+    ?!@ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
+    ?![@SemanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
     let key = @LocatedString ("@" + filewrapper_type_name.string, .nowhere)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
@@ -63,19 +63,19 @@ final class @filewrapperTypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterDeclarationInSemanticContext (?!@equatableExtensionMap _ioEquatableExtensionMap,
-                                   @extensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
-                                   @extensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
-                                   @extensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
-                                   @extensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
-                                   ?!@unifiedTypeMap ioTypeMap,
-                                   ?!@semanticContext ioSemanticContext) {
+  override proc enterDeclarationInSemanticContext (?!@EquatableExtensionMap _ioEquatableExtensionMap,
+                                   @ExtensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
+                                   @ExtensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
+                                   @ExtensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
+                                   @ExtensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
+                                   ?!@UnifiedTypeMap ioTypeMap,
+                                   ?!@SemanticContext ioSemanticContext) {
   //--- Features
-    let features = @typeFeatures ()
+    let features = @TypeFeatures ()
   //--- Class func map
-    let @classFunctionMap classFunctionMap = @()
+    let @ClassFunctionMap classFunctionMap = @()
   //--- Getter map
-    commonGetterMapForAllTypes (!?ioTypeMap, ?var @getterMap getterMap)
+    commonGetterMapForAllTypes (!?ioTypeMap, ?var @GetterMap getterMap)
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
@@ -168,9 +168,9 @@ final class @filewrapperTypeDeclarationAST : @semanticDeclarationAST {
       !hasCompilerArgument: true
     )
   //--- Class Method map
-    let @classMethodMap classMethodMap = @()
+    let @ClassMethodMap classMethodMap = @()
   //--- Setter Map
-    var @setterMap setterMap = @()
+    var @SetterMap setterMap = @()
     enterModifierWithInputArgument (
       !?setterMap,
       !?ioTypeMap,
@@ -180,9 +180,9 @@ final class @filewrapperTypeDeclarationAST : @semanticDeclarationAST {
       !compilerArg:true
     )
   //--- Instance method map
-    var @instanceMethodMap instanceMethodMap = @()
+    var @InstanceMethodMap instanceMethodMap = @()
   //--- Initializer map
-    var @initializerMap initializerMap = @()
+    var @InitializerMap initializerMap = @()
   //--- Add extensions
     addExtensions (
       inExtensionInitializerMapForBuildingContext,
@@ -200,7 +200,7 @@ final class @filewrapperTypeDeclarationAST : @semanticDeclarationAST {
       !acceptSetters: true
     )
   //--- Enter type in type map
-    let typeDefinition = @unifiedTypeDefinition (
+    let typeDefinition = @UnifiedTypeDefinition (
       !typeName: filewrapper_type_name,
       !isPredefined: self.isPredefined,
       !isConcrete: true,
@@ -234,12 +234,12 @@ final class @filewrapperTypeDeclarationAST : @semanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc semanticAnalysis (?![@LocatedString] ioUsefulnessRootEntities,
-                                  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
+                                  ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
                                   let @String _inProductDirectory,
-                                  let @semanticContext _inSemanticContext,
-                                  ?!@unifiedTypeMap ioTypeMap,
-                                  let @predefinedTypes _inPredefinedTypes,
-                                  ?![@semanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
+                                  let @SemanticContext _inSemanticContext,
+                                  ?!@UnifiedTypeMap ioTypeMap,
+                                  let @PredefinedTypes _inPredefinedTypes,
+                                  ?![@SemanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
    let selfType = ioTypeMap.typeMapEntryForLKey (filewrapper_type_name)
   //--- Useful entities graph
     let nameForUsefulness = typeNameForUsefulEntitiesGraph (filewrapper_type_name)
@@ -255,7 +255,7 @@ final class @filewrapperTypeDeclarationAST : @semanticDeclarationAST {
       ioUsefulnessRootEntities ++= initializerNameForUsefulness
     end
   //---
-    ioSemanticDeclarationListForGeneration ++= @primitiveTypeForGeneration (
+    ioSemanticDeclarationListForGeneration ++= @PrimitiveTypeForGeneration (
       !infoMessage: "Predefined type " + filewrapper_type_name,
       selfType,
       filewrapper_type_name,

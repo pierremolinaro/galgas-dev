@@ -23,7 +23,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <declaration> (?!@galgasDeclarationAST ioDeclarations) {
+  rule <declaration> (?!@GalgasDeclarationAST ioDeclarations) {
     $graph$
     $@type$ (?let @LocatedString graphTypeName) indexing (graphDefinition)
     $:$
@@ -31,7 +31,7 @@ syntax extension galgas4Syntax {
     let arrayTypeName = makeArrayTypeLName (elementTypeName)
     if not ioDeclarations.implicitTypeDeclarationSet.contains (arrayTypeName.string) then
       ioDeclarations.implicitTypeDeclarationSet ++= arrayTypeName.string
-      ioDeclarations.mDeclarationList ++= @arrayTypeDeclarationAST (
+      ioDeclarations.mDeclarationList ++= @ArrayTypeDeclarationAST (
         !isPredefined: false,
         !arrayTypeName: arrayTypeName,
         !elementTypeName: elementTypeName,
@@ -42,7 +42,7 @@ syntax extension galgas4Syntax {
     let lstringArrayTypeName = makeArrayTypeName ("LocatedString")
     if not ioDeclarations.implicitTypeDeclarationSet.contains (lstringArrayTypeName) then
       ioDeclarations.implicitTypeDeclarationSet ++= lstringArrayTypeName
-      ioDeclarations.mDeclarationList ++= @arrayTypeDeclarationAST (
+      ioDeclarations.mDeclarationList ++= @ArrayTypeDeclarationAST (
         !isPredefined: false,
         !arrayTypeName: lstringArrayTypeName.nowhere,
         !elementTypeName: "LocatedString".nowhere,
@@ -50,7 +50,7 @@ syntax extension galgas4Syntax {
       )
     end
     ${$
-    var graphInsertModifierList = [@graphInsertModifier] ()
+    var graphInsertModifierList = [@GraphInsertModifier] ()
     repeat
     while
       $#insertSetter$
@@ -60,7 +60,7 @@ syntax extension galgas4Syntax {
       graphInsertModifierList ++= @(insertName, errorMessage)
     end
     $}$
-    ioDeclarations.mDeclarationList ++= @graphDeclarationAST (
+    ioDeclarations.mDeclarationList ++= @GraphDeclarationAST (
       !isPredefined: false,
       graphTypeName,
       arrayTypeName,
@@ -77,22 +77,22 @@ syntax extension galgas4Syntax {
 //   AST
 //--------------------------------------------------------------------------------------------------
 
-struct @graphInsertModifier {
+struct @GraphInsertModifier {
   let @LocatedString mInsertModifierName
   let @LocatedString mInsertErrorMessage
 }
 
 //--------------------------------------------------------------------------------------------------
 
-final class @graphDeclarationAST : @semanticDeclarationAST {
+final class @GraphDeclarationAST : @SemanticDeclarationAST {
   private let @LocatedString mGraphTypeName
   private let @LocatedString mAssociatedArrayTypeName
   private let @LocatedString mAssociatedElementTypeName
-  private let [@graphInsertModifier] mInsertModifierList
+  private let [@GraphInsertModifier] mInsertModifierList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc declareType (?!@unifiedTypeMap ioTypeMap) {
+  override proc declareType (?!@UnifiedTypeMap ioTypeMap) {
     !?ioTypeMap.declareNewType (
       !typeName: self.mGraphTypeName,
       !isPredefined: self.isPredefined,
@@ -114,13 +114,13 @@ final class @graphDeclarationAST : @semanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInGraph (
-    ?!@semanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
-    ?!@equatableExtensionMap _ioEquatableExtensionMap,
-    ?!@extensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
-    ?!@extensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
-    ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
-    ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
-    ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
+    ?!@SemanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
+    ?!@EquatableExtensionMap _ioEquatableExtensionMap,
+    ?!@ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
+    ?!@ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
+    ?!@ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
+    ?!@ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
+    ?![@SemanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
     let key = @LocatedString ("@" + self.mGraphTypeName, self.mGraphTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
     let arrayTypeKey = @LocatedString ("@" + self.mAssociatedArrayTypeName, self.mAssociatedArrayTypeName.location)
@@ -132,31 +132,31 @@ final class @graphDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterDeclarationInSemanticContext (?!@equatableExtensionMap ioEquatableExtensionMap,
-                 let @extensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
-                 let @extensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
-                 let @extensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
-                 let @extensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
-                 ?!@unifiedTypeMap ioTypeMap,
-                 ?!@semanticContext ioSemanticContext) {
+  override proc enterDeclarationInSemanticContext (?!@EquatableExtensionMap ioEquatableExtensionMap,
+                 let @ExtensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
+                 let @ExtensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
+                 let @ExtensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
+                 let @ExtensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
+                 ?!@UnifiedTypeMap ioTypeMap,
+                 ?!@SemanticContext ioSemanticContext) {
   //--- string type Entry
-    !?ioTypeMap.makeEntryFromString ("String", ?let @unifiedTypeMapEntry stringTypeEntry)
+    !?ioTypeMap.makeEntryFromString ("String", ?let @UnifiedTypeMapEntry stringTypeEntry)
   //--- lstring type Entry
-    !?ioTypeMap.makeEntryFromString ("LocatedString", ?let @unifiedTypeMapEntry lstringTypeEntry)
+    !?ioTypeMap.makeEntryFromString ("LocatedString", ?let @UnifiedTypeMapEntry lstringTypeEntry)
   //--- Graph type Entry
     !?ioTypeMap.makeEntry (self.mGraphTypeName, ?*)
   //--- Associated array type Entry
-    !?ioTypeMap.makeEntry (self.mAssociatedArrayTypeName, ?let @unifiedTypeMapEntry associatedArrayType)
+    !?ioTypeMap.makeEntry (self.mAssociatedArrayTypeName, ?let @UnifiedTypeMapEntry associatedArrayType)
   //--- Associated element type Entry
-    !?ioTypeMap.makeEntry (self.mAssociatedElementTypeName, ?let @unifiedTypeMapEntry associatedElementType)
+    !?ioTypeMap.makeEntry (self.mAssociatedElementTypeName, ?let @UnifiedTypeMapEntry associatedElementType)
   //--- [@LocatedString] type Entry
-    !?ioTypeMap.makeEntryFromString (makeArrayTypeLName ("LocatedString".nowhere), ?let @unifiedTypeMapEntry lstringArrayTypeEntry)
+    !?ioTypeMap.makeEntryFromString (makeArrayTypeLName ("LocatedString".nowhere), ?let @UnifiedTypeMapEntry lstringArrayTypeEntry)
   //---
-    commonGetterMapForAllTypes (!?ioTypeMap, ?var @getterMap getterMap )
-    var @setterMap setterMap = @()
-    var @instanceMethodMap instanceMethodMap = @()
+    commonGetterMapForAllTypes (!?ioTypeMap, ?var @GetterMap getterMap )
+    var @SetterMap setterMap = @()
+    var @InstanceMethodMap instanceMethodMap = @()
   //--- Methods 'topologicalSort', 'depthFirstTopologicalSort'
-    var formalParameterList = [@formalParameterSignatureElement] ()
+    var formalParameterList = [@FormalParameterSignatureElement] ()
     formalParameterList ++= @(
       "".nowhere,
       associatedArrayType,
@@ -383,7 +383,7 @@ final class @graphDeclarationAST : @semanticDeclarationAST {
       .isInherited
     )
   //--- mutating proc 'removeEdgesToNode'
-    formalParameterList = [@formalParameterSignatureElement] ()
+    formalParameterList = [@FormalParameterSignatureElement] ()
     formalParameterList ++= @("".nowhere, stringTypeEntry, .argumentVarIn, "inNodeName")
     !?setterMap.insertKey (
       "removeEdgesToNode".nowhere,
@@ -393,7 +393,7 @@ final class @graphDeclarationAST : @semanticDeclarationAST {
       .isInherited
     )
   //--- mutating proc 'addEdge'
-    formalParameterList = [@formalParameterSignatureElement] ()
+    formalParameterList = [@FormalParameterSignatureElement] ()
     formalParameterList ++= @("from".nowhere, lstringTypeEntry, .argumentVarIn, "inSourceNodeLKey")
     formalParameterList ++= @("to".nowhere, lstringTypeEntry, .argumentVarIn, "inTargetNodeLKey")
     !?setterMap.insertKey (
@@ -404,7 +404,7 @@ final class @graphDeclarationAST : @semanticDeclarationAST {
       .isInherited
     )
   //--- mutating proc 'noteNode'
-    formalParameterList = [@formalParameterSignatureElement] ()
+    formalParameterList = [@FormalParameterSignatureElement] ()
     formalParameterList ++= @(
        "".nowhere,
        lstringTypeEntry,
@@ -419,8 +419,8 @@ final class @graphDeclarationAST : @semanticDeclarationAST {
       .isInherited
     )
   //--- Add initializer without argument
-    var @initializerMap initializerMap = @()
-    let [@functionSignatureElement] constructorPropertyTypeList = @()
+    var @InitializerMap initializerMap = @()
+    let [@FunctionSignatureElement] constructorPropertyTypeList = @()
     !?initializerMap.insertKey (
       @(constructorPropertyTypeList.initializerSignature, self.mGraphTypeName),
       constructorPropertyTypeList,
@@ -442,7 +442,7 @@ final class @graphDeclarationAST : @semanticDeclarationAST {
       !?instanceMethodMap,
       !acceptSetters: true
     )
-    var features = @typeFeatures.doNotGenererateObjectCompare
+    var features = @TypeFeatures.doNotGenererateObjectCompare
       | .generateDescriptionGetterDeclaration
     handleEquatableComparableExtension (
       !?ioEquatableExtensionMap,
@@ -452,7 +452,7 @@ final class @graphDeclarationAST : @semanticDeclarationAST {
       !acceptComparable: false
     )
   //--- Enter type in type map
-    let typeDefinition = @unifiedTypeDefinition (
+    let typeDefinition = @UnifiedTypeDefinition (
       !typeName: self.mGraphTypeName,
       !isPredefined: self.isPredefined,
       !isConcrete: true,
@@ -486,12 +486,12 @@ final class @graphDeclarationAST : @semanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc semanticAnalysis (?![@LocatedString] ioUsefulnessRootEntities,
-                                  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
+                                  ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
                                   let @String _inProductDirectory,
-                                  let @semanticContext _inSemanticContext,
-                                  ?!@unifiedTypeMap ioTypeMap,
-                                  let @predefinedTypes _inPredefinedTypes,
-                                  ?![@semanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
+                                  let @SemanticContext _inSemanticContext,
+                                  ?!@UnifiedTypeMap ioTypeMap,
+                                  let @PredefinedTypes _inPredefinedTypes,
+                                  ?![@SemanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
   //--- Useful entities graph
     let nameForUsefulness = typeNameForUsefulEntitiesGraph (self.mGraphTypeName)
     !?ioUsefulEntitiesGraph.addNode (nameForUsefulness, nameForUsefulness)
@@ -506,7 +506,7 @@ final class @graphDeclarationAST : @semanticDeclarationAST {
   //--- Useful entities graph for initializer without any argument
     let initializerNameForUsefulness = initializerNameForUsefulEntitiesGraph (
       self.mGraphTypeName,
-      [@formalInputParameterAST] ().initializerSignature
+      [@FormalInputParameterAST] ().initializerSignature
     )
     !?ioUsefulEntitiesGraph.addNode (initializerNameForUsefulness, initializerNameForUsefulness)
     if self.isPredefined  then
@@ -528,7 +528,7 @@ final class @graphDeclarationAST : @semanticDeclarationAST {
       check_K_L_escapeCharacters (insertSetter.mInsertErrorMessage )
     end
   //---
-    ioSemanticDeclarationListForGeneration ++= @graphDeclarationForGeneration (
+    ioSemanticDeclarationListForGeneration ++= @GraphDeclarationForGeneration (
       !infoMessage: "graph " + self.mGraphTypeName,
       graphTypeEntry,
       associatedArrayType,
@@ -547,12 +547,12 @@ final class @graphDeclarationAST : @semanticDeclarationAST {
 //   CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @graphDeclarationForGeneration : @semanticTypeForGeneration {
-  private let @unifiedTypeMapEntry mAssociatedArrayTypeEntry
-  private let @unifiedTypeMapEntry mAssociatedElementTypeEntry
-  private let @unifiedTypeMapEntry mLStringArrayType
-  private let @unifiedTypeMapEntry mStringArrayType
-  private let [@graphInsertModifier] mInsertModifierList
+final class @GraphDeclarationForGeneration : @SemanticTypeForGeneration {
+  private let @UnifiedTypeMapEntry mAssociatedArrayTypeEntry
+  private let @UnifiedTypeMapEntry mAssociatedElementTypeEntry
+  private let @UnifiedTypeMapEntry mLStringArrayType
+  private let @UnifiedTypeMapEntry mStringArrayType
+  private let [@GraphInsertModifier] mInsertModifierList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -589,7 +589,7 @@ final class @graphDeclarationForGeneration : @semanticTypeForGeneration {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendSpecificImplementation (let @unifiedTypeMap _inTypeMap,
+  override proc appendSpecificImplementation (let @UnifiedTypeMap _inTypeMap,
                                               ?!@StringSet ioInclusionSet,
                                               !@String outImplementation) {
     self.mSelfTypeEntry.addHeaderFileName (!?ioInclusionSet)
@@ -613,10 +613,10 @@ final class @graphDeclarationForGeneration : @semanticTypeForGeneration {
 
 private func graphTypeHeader1 (@String type_name,
                                ?@String type_identifier,
-                               ?@unifiedTypeMapEntry associated_array_type,
-                               ?@unifiedTypeMapEntry associated_element_type,
-                               ?@unifiedTypeMapEntry lstring_array_type,
-                               ?@unifiedTypeMapEntry string_array_type) -> @String {
+                               ?@UnifiedTypeMapEntry associated_array_type,
+                               ?@UnifiedTypeMapEntry associated_element_type,
+                               ?@UnifiedTypeMapEntry lstring_array_type,
+                               ?@UnifiedTypeMapEntry string_array_type) -> @String {
   result =
  """
 //--------------------------------------------------------------------------------------------------
@@ -748,11 +748,11 @@ class GGS_#(!type_identifier)# final {
 //--------------------------------------------------------------------------------------------------
 
 private func graphTypeSpecificImplementation (?@String type_identifier,
-                                              ?@unifiedTypeMapEntry associated_array_type,
-                                              ?@unifiedTypeMapEntry associated_element_type,
-                                              ?[@graphInsertModifier] insert_modifier_list,
-                                              ?@unifiedTypeMapEntry lstring_array_type,
-                                              ?@unifiedTypeMapEntry string_array_type) -> @String {
+                                              ?@UnifiedTypeMapEntry associated_array_type,
+                                              ?@UnifiedTypeMapEntry associated_element_type,
+                                              ?[@GraphInsertModifier] insert_modifier_list,
+                                              ?@UnifiedTypeMapEntry lstring_array_type,
+                                              ?@UnifiedTypeMapEntry string_array_type) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //#(!"'@" + type_identifier + "' graph")#

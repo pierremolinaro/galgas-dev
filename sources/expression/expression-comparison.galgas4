@@ -19,7 +19,7 @@
 //!   AST
 //--------------------------------------------------------------------------------------------------
 
-enum @comparison {
+enum @Comparison {
   case equal // ==
   case notEqual // !=
   case lowerOrEqual
@@ -32,11 +32,11 @@ enum @comparison {
 
 //--------------------------------------------------------------------------------------------------
 
-final class @comparisonExpressionAST : @semanticExpressionAST {
+final class @ComparisonExpressionAST : @SemanticExpressionAST {
   public let @Location mOperatorLocation
-  public let @semanticExpressionAST mLeftExpression
-  public let @comparison mComparison
-  public let @semanticExpressionAST mRightExpression
+  public let @SemanticExpressionAST mLeftExpression
+  public let @Comparison mComparison
+  public let @SemanticExpressionAST mRightExpression
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -47,8 +47,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <relation_factor> (?!@galgasDeclarationAST ioDeclarations,
-                         !@semanticExpressionAST outExpression ) {
+  rule <relation_factor> (?!@GalgasDeclarationAST ioDeclarations,
+                         !@SemanticExpressionAST outExpression ) {
     <simple_expression> (!?ioDeclarations, ?outExpression)
     repeat
     while
@@ -56,49 +56,49 @@ syntax extension galgas4Syntax {
       $==$
       let leftOperand = outExpression
       <simple_expression> (!?ioDeclarations, ?let rightOperand)
-      outExpression = @comparisonExpressionAST (operatorLocation, leftOperand, .equal, rightOperand)
+      outExpression = @ComparisonExpressionAST (operatorLocation, leftOperand, .equal, rightOperand)
     while
       let operatorLocation = @Location.here
       $!=$
       let leftOperand = outExpression
       <simple_expression> (!?ioDeclarations, ?let rightOperand)
-      outExpression = @comparisonExpressionAST (operatorLocation, leftOperand, .notEqual, rightOperand)
+      outExpression = @ComparisonExpressionAST (operatorLocation, leftOperand, .notEqual, rightOperand)
     while
       let operatorLocation = @Location.here
       $<=$
       let leftOperand = outExpression
       <simple_expression> (!?ioDeclarations, ?let rightOperand)
-      outExpression = @comparisonExpressionAST (operatorLocation, leftOperand, .lowerOrEqual, rightOperand)
+      outExpression = @ComparisonExpressionAST (operatorLocation, leftOperand, .lowerOrEqual, rightOperand)
     while
       let operatorLocation = @Location.here
       $>=$
       let leftOperand = outExpression
       <simple_expression> (!?ioDeclarations, ?let rightOperand)
-      outExpression = @comparisonExpressionAST (operatorLocation, leftOperand, .greaterOrEqual, rightOperand)
+      outExpression = @ComparisonExpressionAST (operatorLocation, leftOperand, .greaterOrEqual, rightOperand)
     while
       let operatorLocation = @Location.here
       $>$
       let leftOperand = outExpression
       <simple_expression> (!?ioDeclarations, ?let rightOperand)
-      outExpression = @comparisonExpressionAST (operatorLocation, leftOperand, .greaterThan, rightOperand)
+      outExpression = @ComparisonExpressionAST (operatorLocation, leftOperand, .greaterThan, rightOperand)
     while
       let operatorLocation = @Location.here
       $<$
       let leftOperand = outExpression
       <simple_expression> (!?ioDeclarations, ?let rightOperand)
-      outExpression = @comparisonExpressionAST (operatorLocation, leftOperand, .lowerThan, rightOperand)
+      outExpression = @ComparisonExpressionAST (operatorLocation, leftOperand, .lowerThan, rightOperand)
     while
       let operatorLocation = @Location.here
       $===$
       let leftOperand = outExpression
       <simple_expression> (!?ioDeclarations, ?let rightOperand)
-      outExpression = @comparisonExpressionAST (operatorLocation, leftOperand, .sameInstance, rightOperand)
+      outExpression = @ComparisonExpressionAST (operatorLocation, leftOperand, .sameInstance, rightOperand)
     while
       let operatorLocation = @Location.here
       $!==$
       let leftOperand = outExpression
       <simple_expression> (!?ioDeclarations, ?let rightOperand)
-      outExpression = @comparisonExpressionAST (operatorLocation, leftOperand, .differentInstances, rightOperand)
+      outExpression = @ComparisonExpressionAST (operatorLocation, leftOperand, .differentInstances, rightOperand)
     end
   }
 
@@ -110,8 +110,8 @@ syntax extension galgas4Syntax {
 //! SEMANTICS
 //--------------------------------------------------------------------------------------------------
 
-override proc @comparisonExpressionAST.enterExpressionInSemanticContext
-  (?!@unifiedTypeMap ioTypeMap
+override proc @ComparisonExpressionAST.enterExpressionInSemanticContext
+  (?!@UnifiedTypeMap ioTypeMap
 ) {
   self.mLeftExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   self.mRightExpression.enterExpressionInSemanticContext (!?ioTypeMap)
@@ -119,14 +119,14 @@ override proc @comparisonExpressionAST.enterExpressionInSemanticContext
 
 //································································································
 
-override proc @comparisonExpressionAST.analyzeSemanticExpression
+override proc @ComparisonExpressionAST.analyzeSemanticExpression
   (?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
-  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-  ?inferenceType: let @unifiedTypeMapEntry inInferenceType,
-  let @analysisContext inAnalysisContext,
-                                ?!@unifiedTypeMap ioTypeMap,
-  ?!@localVarManager ioVariableMap,
-  !@semanticExpressionForGeneration outExpression
+  ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+  ?inferenceType: let @UnifiedTypeMapEntry inInferenceType,
+  let @AnalysisContext inAnalysisContext,
+                                ?!@UnifiedTypeMap ioTypeMap,
+  ?!@LocalVarManager ioVariableMap,
+  !@SemanticExpressionForGeneration outExpression
 ) {
 //--- Left expression analysis
   self.mLeftExpression.analyzeSemanticExpression
@@ -136,7 +136,7 @@ override proc @comparisonExpressionAST.analyzeSemanticExpression
     inAnalysisContext,
     !?ioTypeMap,
     !?ioVariableMap,
-    ?var @semanticExpressionForGeneration leftExpression
+    ?var @SemanticExpressionForGeneration leftExpression
   )
 //--- Right expression analysis
   self.mRightExpression.analyzeSemanticExpression
@@ -146,7 +146,7 @@ override proc @comparisonExpressionAST.analyzeSemanticExpression
     inAnalysisContext,
     !?ioTypeMap,
     !?ioVariableMap,
-    ?var @semanticExpressionForGeneration rightExpression
+    ?var @SemanticExpressionForGeneration rightExpression
   )
 //--- Operator name
   let isEquatable = leftExpression.mResultType.definition.features.contains (.equatable)
@@ -189,7 +189,7 @@ override proc @comparisonExpressionAST.analyzeSemanticExpression
     !?rightExpression
   )
 //--- Generate expression
-  outExpression = @comparisonExpressionForGeneration (
+  outExpression = @ComparisonExpressionForGeneration (
     inAnalysisContext.predefinedTypes.mBoolType,
     self.mOperatorLocation,
     leftExpression,
@@ -202,15 +202,15 @@ override proc @comparisonExpressionAST.analyzeSemanticExpression
 //! CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @comparisonExpressionForGeneration : @semanticExpressionForGeneration {
-  public let @semanticExpressionForGeneration mLeftExpression
-  public let @comparison mComparison
-  public let @semanticExpressionForGeneration mRightExpression
+final class @ComparisonExpressionForGeneration : @SemanticExpressionForGeneration {
+  public let @SemanticExpressionForGeneration mLeftExpression
+  public let @Comparison mComparison
+  public let @SemanticExpressionForGeneration mRightExpression
 }
 
 //································································································
 
-override proc @comparisonExpressionForGeneration.generateExpression
+override proc @ComparisonExpressionForGeneration.generateExpression
   (?!@String ioGeneratedCode,
   ?!@StringSet ioInclusionSet,
   ?!@U32 ioTemporaryVariableIndex,

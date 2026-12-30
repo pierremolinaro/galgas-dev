@@ -22,11 +22,11 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-final class @syntaxDeclarationForGeneration : @semanticDeclarationForGeneration {
+final class @SyntaxDeclarationForGeneration : @SemanticDeclarationForGeneration {
   public let @String mSyntaxComponentName
   public let @String mLexiqueName
-  public let @nonterminalMap mNonterminalDeclarationMap
-  public let [@ruleDeclarationAST] mRuleDeclarationList
+  public let @NonterminalMap mNonterminalDeclarationMap
+  public let [@RuleDeclarationAST] mRuleDeclarationList
   public let @U32 mSelectMethodCount
   public let @Bool mHasIndexing
   public let @Bool mHasTranslateFeature
@@ -45,7 +45,7 @@ final class @syntaxDeclarationForGeneration : @semanticDeclarationForGeneration 
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func headerKind () -> @headerKind {
+  override func headerKind () -> @HeaderKind {
     result = .oneHeader
   }
 
@@ -80,7 +80,7 @@ final class @syntaxDeclarationForGeneration : @semanticDeclarationForGeneration 
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendSpecificImplementation (let @unifiedTypeMap _inTypeMap,
+  override proc appendSpecificImplementation (let @UnifiedTypeMap _inTypeMap,
                                               ?!@StringSet ioInclusionSet,
                                               !@String outImplementation ) {
     ioInclusionSet ++= "syntax-" + self.mSyntaxComponentName.fileNameRepresentation
@@ -123,7 +123,7 @@ final class @syntaxDeclarationForGeneration : @semanticDeclarationForGeneration 
           !static:false,
           ruleName,
           !?ioInclusionSet,
-          [@formalParameterForGeneration] (),
+          [@FormalParameterForGeneration] (),
           syntaxSignatureOfInstructionList ("indexing", instructionList),
           false,
           lexiqueCppName,
@@ -151,8 +151,8 @@ proc generateProcedure
   (?static:let @Bool inGenerateStatic,
   let @String inProcedureMangledName,
   ?!@StringSet ioInclusionSet,
-  let [@formalParameterForGeneration] inFormalArgumentList,
-  let [@semanticInstructionForGeneration] inInstructionList,
+  let [@FormalParameterForGeneration] inFormalArgumentList,
+  let [@SemanticInstructionForGeneration] inInstructionList,
   let @Bool inProcedureIsConst,
   let @String inCompilerTypeName,
   let @Bool inGenerateLocationArgs,
@@ -270,10 +270,10 @@ proc generateProcedure
 
 proc generateFunction (let @String inFunctionCppRepresentationName,
                       ?!@StringSet ioInclusionSet,
-                      let [@formalInputParameterForGeneration] inFormalArgumentList,
-                      let [@semanticInstructionForGeneration] inInstructionList,
+                      let [@FormalInputParameterForGeneration] inFormalArgumentList,
+                      let [@SemanticInstructionForGeneration] inInstructionList,
                       let @String inCompilerTypeName,
-                      let @unifiedTypeMapEntry inResultType,
+                      let @UnifiedTypeMapEntry inResultType,
                       let @String inResultVariableCppName,
                       ?static: let @Bool inIsStatic,
                       ?const: let @Bool inIsConst,
@@ -354,10 +354,10 @@ proc generateFunction (let @String inFunctionCppRepresentationName,
 
 proc generateExtensionGetter (let @String inFunctionCppRepresentationName,
                                 ?!@StringSet ioInclusionSet,
-                                let [@formalInputParameterForGeneration] inFormalArgumentList,
-                                let [@semanticInstructionForGeneration] inInstructionList,
+                                let [@FormalInputParameterForGeneration] inFormalArgumentList,
+                                let [@SemanticInstructionForGeneration] inInstructionList,
                                 let @String inCompilerTypeName,
-                                let @unifiedTypeMapEntry inResultType,
+                                let @UnifiedTypeMapEntry inResultType,
                                 let @String inResultVariableCppName,
                                 !@String outGeneratedCode) {
   outGeneratedCode = ""
@@ -429,11 +429,11 @@ proc generateExtensionGetter (let @String inFunctionCppRepresentationName,
 // E X T E N S I O N    M E T H O D    I M P L E M E N T A T I O N
 //--------------------------------------------------------------------------------------------------
 
-proc generateExtensionMethodNew (let @unifiedTypeMapEntry inReceiverType,
+proc generateExtensionMethodNew (let @UnifiedTypeMapEntry inReceiverType,
                                 ?!@StringSet ioInclusionSet,
                                 let @String inMethodName,
-                                let [@formalParameterForGeneration] inFormalArgumentList,
-                                let [@semanticInstructionForGeneration] inInstructionList,
+                                let [@FormalParameterForGeneration] inFormalArgumentList,
+                                let [@SemanticInstructionForGeneration] inInstructionList,
                                 !@String outGeneratedCode ) {
   let className = inReceiverType.definition.typeName.string
 //--- Build unused variable set
@@ -458,7 +458,7 @@ proc generateExtensionMethodNew (let @unifiedTypeMapEntry inReceiverType,
   end
   !?routineBody.decIndentation (2)
 //--- Generate inclusions
-  var @unifiedTypeMapEntry baseType = inReceiverType
+  var @UnifiedTypeMapEntry baseType = inReceiverType
   var @Bool searching = true
   loop while searching do
     if baseType.definition.superType != .null then
@@ -521,17 +521,17 @@ proc generateExtensionMethodNew (let @unifiedTypeMapEntry inReceiverType,
 //--------------------------------------------------------------------------------------------------
 
 func unifiedClassBodyForType (?@String type_identifier,
-                              ?@initializerMap initializer_map,
-                              ?@classFunctionMap class_func_map,
-                              ?@getterMap getter_map,
-                              ?@setterMap modifier_map,
-                              ?@instanceMethodMap instance_method_map,
-                              @classMethodMap class_method_map,
-                              @readSubscriptMap read_subcript_map,
-                              @writeSubscriptMap write_subcript_map,
-                              [@enumerationDescriptor] enumeration_descriptor_list, // Empty List if cannot be enumerated
-                              @typeFeatures supported_operators,
-                              @unifiedTypeMapEntry enumerated_object_type,
+                              ?@InitializerMap initializer_map,
+                              ?@ClassFunctionMap class_func_map,
+                              ?@GetterMap getter_map,
+                              ?@SetterMap modifier_map,
+                              ?@InstanceMethodMap instance_method_map,
+                              @ClassMethodMap class_method_map,
+                              @ReadSubscriptMap read_subcript_map,
+                              @WriteSubscriptMap write_subcript_map,
+                              [@EnumerationDescriptor] enumeration_descriptor_list, // Empty List if cannot be enumerated
+                              @TypeFeatures supported_operators,
+                              @UnifiedTypeMapEntry enumerated_object_type,
                               @Bool support_array_literal_value) -> @String {
   result = """
 //-- Start of type generic part
@@ -947,8 +947,8 @@ if enumeration_descriptor_list.count > 0 then
 
 //--------------------------------------------------------------------------------------------------
 
-func unifiedClassBodyForPackage (?@classFunctionMap class_func_map,
-                                 ?@classMethodMap class_method_map) -> @String {
+func unifiedClassBodyForPackage (?@ClassFunctionMap class_func_map,
+                                 ?@ClassMethodMap class_method_map) -> @String {
   result = """
 //-- Start of package generic part
 
@@ -1018,7 +1018,7 @@ end
 //    L E X I Q U E    D E C L A R A T I O N
 //--------------------------------------------------------------------------------------------------
 
-final class @lexiqueDeclarationForGeneration : @semanticDeclarationWithHeaderForGeneration {
+final class @LexiqueDeclarationForGeneration : @SemanticDeclarationWithHeaderForGeneration {
   public let @String mLexiqueName
   public let @String mSuperLexiqueName
   public let @String mHeaderContents
@@ -1027,8 +1027,8 @@ final class @lexiqueDeclarationForGeneration : @semanticDeclarationWithHeaderFor
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func headerKind () ->@headerKind {
-    result = @headerKind.oneHeader
+  override func headerKind () ->@HeaderKind {
+    result = @HeaderKind.oneHeader
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -1045,7 +1045,7 @@ final class @lexiqueDeclarationForGeneration : @semanticDeclarationWithHeaderFor
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc appendSpecificImplementation
-    (let @unifiedTypeMap _inTypeMap,
+    (let @UnifiedTypeMap _inTypeMap,
     ?!@StringSet ioInclusionSet,
     !@String outHeader ) {
     ioInclusionSet ++= "lexique-" + self.mLexiqueName.fileNameRepresentation
@@ -1082,7 +1082,7 @@ final class @lexiqueDeclarationForGeneration : @semanticDeclarationWithHeaderFor
 //    P R I M I T I V E    T Y P E
 //--------------------------------------------------------------------------------------------------
 
-final class @primitiveTypeForGeneration : @semanticTypeForGeneration {
+final class @PrimitiveTypeForGeneration : @SemanticTypeForGeneration {
   public let @String mPredefinedTypeName
   public let @String mCppDeclarationString
   public let @Bool isPackage #initArgLabel
@@ -1125,8 +1125,8 @@ final class @primitiveTypeForGeneration : @semanticTypeForGeneration {
 //--------------------------------------------------------------------------------------------------
 
 proc generatePredefinedTypeFiles (let @String inDirectory,
-                                  let [@semanticDeclarationForGeneration] inSemanticDeclarationListForGeneration,
-                                  let @sortedLexicalStyleArray inLexicalStyleNameSortedArray,
+                                  let [@SemanticDeclarationForGeneration] inSemanticDeclarationListForGeneration,
+                                  let @SortedLexicalStyleArray inLexicalStyleNameSortedArray,
                                   ?![@String] ioToolHeaderFileList,
                                   ?![@String] ioToolCppFileList,
                                   ?!@StringSet ioAllProductFileSet) {
@@ -1197,8 +1197,8 @@ proc generatePredefinedTypeFiles (let @String inDirectory,
 
 private func syntaxAnalyserClassDeclaration (@String component_name,
                                              ?@String lexique_name,
-                                             ?@nonterminalMap nonterminal_map,
-                                             ?[@ruleDeclarationAST] rule_declaration_list,
+                                             ?@NonterminalMap nonterminal_map,
+                                             ?[@RuleDeclarationAST] rule_declaration_list,
                                              ?[@U32] select_method_list,
                                              ?@Bool has_indexing,
                                              ?@Bool has_translate_feature) -> @String {

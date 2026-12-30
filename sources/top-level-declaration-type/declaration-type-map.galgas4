@@ -23,7 +23,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <declaration> (?!@galgasDeclarationAST ioDeclarations) {
+  rule <declaration> (?!@GalgasDeclarationAST ioDeclarations) {
     $map$
     $@type$ (?let @LocatedString mapTypeName) indexing (mapDefinition, structDefinition ".element")
     let @Bool isEquatable
@@ -41,13 +41,13 @@ syntax extension galgas4Syntax {
       isOverridable = true
     end
     ${$
-    var propertyList = [@propertyInCollectionAST] ()
-    var mInsertSetterList = [@insertSetterAST] ()
-    var [@mapAccessorAST] mSearchMethodList = @()
-    var [@mapAccessorAST] mRemoveSetterList = @()
-    var [@mapAccessorAST] replaceMethodList = @()
+    var propertyList = [@PropertyInCollectionAST] ()
+    var mInsertSetterList = [@InsertSetterAST] ()
+    var [@MapAccessorAST] mSearchMethodList = @()
+    var [@MapAccessorAST] mRemoveSetterList = @()
+    var [@MapAccessorAST] replaceMethodList = @()
     var [@Location] insertOrReplaceDeclarationListAST = @()
-    var [@mapAccessorAST] searchSubcriptListAST = @()
+    var [@MapAccessorAST] searchSubcriptListAST = @()
     repeat
     while
       <property_declaration> (!?ioDeclarations, !? propertyList)
@@ -67,7 +67,7 @@ syntax extension galgas4Syntax {
       <method_declaration> (mapTypeName, !?ioDeclarations)
     end
     $}$
-    ioDeclarations.mDeclarationList ++= @mapDeclarationAST (
+    ioDeclarations.mDeclarationList ++= @MapDeclarationAST (
       !isPredefined: false,
       mapTypeName,
       propertyList,
@@ -84,7 +84,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <search_method_declaration> (?![@mapAccessorAST] ioMapSearchMethodListAST) {
+  rule <search_method_declaration> (?![@MapAccessorAST] ioMapSearchMethodListAST) {
     $#searchMethod$
     $identifier$ (?let @LocatedString methodName)
     $#errorMessage$
@@ -94,7 +94,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <search_subcript_declaration> (?![@mapAccessorAST] ioMapSearchSubcriptListAST) {
+  rule <search_subcript_declaration> (?![@MapAccessorAST] ioMapSearchSubcriptListAST) {
     $#searchSubscript$
     $identifier$ (?let @LocatedString methodName)
     $#errorMessage$
@@ -104,7 +104,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <remove_setter_declaration> (?![@mapAccessorAST] ioMapRemoveMethodListAST) {
+  rule <remove_setter_declaration> (?![@MapAccessorAST] ioMapRemoveMethodListAST) {
     $#removeSetter$
     $identifier$ (?let @LocatedString mMethodName)
     $#errorMessage$
@@ -114,7 +114,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <replace_setter_declaration> (?![@mapAccessorAST] ioMapReplaceMethodListAST) {
+  rule <replace_setter_declaration> (?![@MapAccessorAST] ioMapReplaceMethodListAST) {
     $#replaceSetter$
     $identifier$ (?let @LocatedString mMethodName)
     $#errorMessage$
@@ -131,7 +131,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <map_insert_setter_declaration> (?![@insertSetterAST] ioMapMethodList) {
+  rule <map_insert_setter_declaration> (?![@InsertSetterAST] ioMapMethodList) {
     $#insertSetter$
     $identifier$ (?let @LocatedString mMethodName)
     $#errorMessage$
@@ -157,7 +157,7 @@ syntax extension galgas4Syntax {
 //   AST
 //--------------------------------------------------------------------------------------------------
 
-struct @insertSetterAST {
+struct @InsertSetterAST {
   public let @LocatedString mInsertMethodName
   public let @LocatedString mErrorMessage
   public let @LocatedString mShadowErrorMessage
@@ -165,40 +165,40 @@ struct @insertSetterAST {
 
 //--------------------------------------------------------------------------------------------------
 
-struct @mapAccessorAST {
+struct @MapAccessorAST {
   public let @LocatedString mName
   public let @LocatedString mErrorMessage
 }
 
 //--------------------------------------------------------------------------------------------------
 
-map @insertMethodMap {
+map @InsertMethodMap {
   #insertSetter insertKey #errorMessage "the '%K' insert mutating proc is already declared"
 }
 
 //--------------------------------------------------------------------------------------------------
 
-map @searchMethodMap {
+map @SearchMethodMap {
   #insertSetter insertKey #errorMessage "the '%K' search proc is already declared"
 }
 
 //--------------------------------------------------------------------------------------------------
 
-final class @mapDeclarationAST : @semanticDeclarationAST {
+final class @MapDeclarationAST : @SemanticDeclarationAST {
   private let @LocatedString mMapTypeName
-  private let [@propertyInCollectionAST] mPropertyList
-  private let [@insertSetterAST] mInsertSetterList
-  private let [@mapAccessorAST] mSearchMethodList
-  private let [@mapAccessorAST] mSearchSubcriptList
-  private let [@mapAccessorAST] mRemoveSetterList
-  private let [@mapAccessorAST] mReplaceSetterList
+  private let [@PropertyInCollectionAST] mPropertyList
+  private let [@InsertSetterAST] mInsertSetterList
+  private let [@MapAccessorAST] mSearchMethodList
+  private let [@MapAccessorAST] mSearchSubcriptList
+  private let [@MapAccessorAST] mRemoveSetterList
+  private let [@MapAccessorAST] mReplaceSetterList
   private let [@Location] mInsertOrReplaceDeclarationListAST
   private let @Bool equatable #initArgLabel
   private let @Bool overridable #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc declareType (?!@unifiedTypeMap ioTypeMap) {
+  override proc declareType (?!@UnifiedTypeMap ioTypeMap) {
     !?ioTypeMap.declareNewType (
       !typeName: self.mMapTypeName,
       !isPredefined: self.isPredefined,
@@ -219,8 +219,8 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc addAssociatedElement (?!@galgasDeclarationAST ioDeclarations) {
-    var structAttributeList = [@propertyInCollectionAST] ()
+  override proc addAssociatedElement (?!@GalgasDeclarationAST ioDeclarations) {
+    var structAttributeList = [@PropertyInCollectionAST] ()
     structAttributeList ++= @(
       !mutability: .constantProperty,
       !typeName: "LocatedString".nowhere,
@@ -240,7 +240,7 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
       )
     end
     let elementTypeName = makeEmbeddedElementTypeLName (self.mMapTypeName)
-    ioDeclarations.mDeclarationList ++= @structDeclarationAST (
+    ioDeclarations.mDeclarationList ++= @StructDeclarationAST (
       !isPredefined: self.isPredefined,
       elementTypeName,
       structAttributeList,
@@ -254,13 +254,13 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterDeclarationInGraph (?!@semanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
-                                         ?!@equatableExtensionMap _ioEquatableExtensionMap,
-                                         ?!@extensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
-                                         ?!@extensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
-                                         ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
-                                         ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
-                                         ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
+  override proc enterDeclarationInGraph (?!@SemanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
+                                         ?!@EquatableExtensionMap _ioEquatableExtensionMap,
+                                         ?!@ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
+                                         ?!@ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
+                                         ?!@ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
+                                         ?!@ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
+                                         ?![@SemanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
     let key = @LocatedString ("@" + self.mMapTypeName, self.mMapTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
     for property in self.mPropertyList do
@@ -271,13 +271,13 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInSemanticContext (
-    ?!@equatableExtensionMap ioEquatableExtensionMap,
-    let @extensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
-    let @extensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
-    let @extensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
-    let @extensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
-    ?!@unifiedTypeMap ioTypeMap,
-    ?!@semanticContext ioSemanticContext) {
+    ?!@EquatableExtensionMap ioEquatableExtensionMap,
+    let @ExtensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
+    let @ExtensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
+    let @ExtensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
+    let @ExtensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
+    ?!@UnifiedTypeMap ioTypeMap,
+    ?!@SemanticContext ioSemanticContext) {
   //--- Map type Entry
     !?ioTypeMap.makeEntry (self.mMapTypeName, ?let selfType)
   //--- string type index
@@ -285,12 +285,12 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
   //--- lstring type index
     !?ioTypeMap.makeEntryFromString ("LocatedString", ?let lstringTypeIndex)
   //--- Enumeration description
-    var [@enumerationDescriptor] enumerationDescriptor = [@(lstringTypeIndex, "lkey")]
+    var [@EnumerationDescriptor] enumerationDescriptor = [@(lstringTypeIndex, "lkey")]
   //---
-    let @classFunctionMap classFunctionMap = @()
-    commonGetterMapForAllTypes (!?ioTypeMap, ?var @getterMap getterMap)
-    var @setterMap setterMap = @()
-    var @instanceMethodMap instanceMethodMap = @()
+    let @ClassFunctionMap classFunctionMap = @()
+    commonGetterMapForAllTypes (!?ioTypeMap, ?var @GetterMap getterMap)
+    var @SetterMap setterMap = @()
+    var @InstanceMethodMap instanceMethodMap = @()
   //--- Getters
     if self.overridable then
       enterBaseGetterWithoutArgument (
@@ -359,15 +359,15 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
       !hasCompilerArgument: false
     )
   //--- Handle properties
-    var insertMethodFormalArgumentList = [@formalParameterSignatureElement] ()
-    var typedPropertyList = [@typedProperty] ()
-    var [@optionalMethodSignatureElement] optionalMethodSignature = @()
+    var insertMethodFormalArgumentList = [@FormalParameterSignatureElement] ()
+    var typedPropertyList = [@TypedProperty] ()
+    var [@OptionalMethodSignatureElement] optionalMethodSignature = @()
     optionalMethodSignature ++= @(
       true,
       "".nowhere,
       stringTypeIndex,
       "inKey")
-    var [@functionSignatureElement] argumentTypeListForAddAssignWithFieldExpressionList = @()
+    var [@FunctionSignatureElement] argumentTypeListForAddAssignWithFieldExpressionList = @()
     argumentTypeListForAddAssignWithFieldExpressionList ++= @(
       "".nowhere,
       lstringTypeIndex,
@@ -376,15 +376,15 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
     insertMethodFormalArgumentList ++= @(
       "".nowhere,
       lstringTypeIndex,
-      @formalArgumentPassingModeAST.argumentConstantIn,
+      @FormalArgumentPassingModeAST.argumentConstantIn,
       "inLKey")
-    var [@formalParameterSignatureElement] removeMethodFormalArgumentList = @()
+    var [@FormalParameterSignatureElement] removeMethodFormalArgumentList = @()
     removeMethodFormalArgumentList ++= @(
       "".nowhere,
       lstringTypeIndex,
-      @formalArgumentPassingModeAST.argumentConstantIn,
+      @FormalArgumentPassingModeAST.argumentConstantIn,
       "inLKey")
-    var [@unifiedTypeMapEntry] typesToIncludeInHeaderCompilation = @()
+    var [@UnifiedTypeMapEntry] typesToIncludeInHeaderCompilation = @()
     for property in self.mPropertyList do
       if property.initialization is some then
         error property.name : "property initialization is not handled for a map"
@@ -431,11 +431,11 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
     let elementTypeName = makeEmbeddedElementTypeLName (self.mMapTypeName)
     !?ioTypeMap.makeEntry (
       elementTypeName,
-      ?let @unifiedTypeMapEntry elementTypeEntry
+      ?let @UnifiedTypeMapEntry elementTypeEntry
     )
   //--- Handle replace setters
     for entry in self.mReplaceSetterList do
-      let [@formalParameterSignatureElement] replaceSetterFormalArgumentList = [
+      let [@FormalParameterSignatureElement] replaceSetterFormalArgumentList = [
         @("with".nowhere, elementTypeEntry, .argumentConstantIn, "inEntry")
       ]
       !?setterMap.insertOrReplace (
@@ -492,29 +492,29 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
       )
       !?ioTypeMap.makeEntry
         (property.typeName,
-        ?let @unifiedTypeMapEntry attributeTypeIndex
+        ?let @UnifiedTypeMapEntry attributeTypeIndex
       )
-      var [@formalParameterSignatureElement] accessorFormalArgumentList = @()
+      var [@FormalParameterSignatureElement] accessorFormalArgumentList = @()
       accessorFormalArgumentList ++= @("".nowhere, attributeTypeIndex, .argumentConstantIn, property.name.string)
       accessorFormalArgumentList ++= @("".nowhere, stringTypeIndex, .argumentConstantIn, "key")
       !?setterMap.insertOrReplace (
         accessorName,
-        @methodKind.definedAsMember,
+        @MethodKind.definedAsMember,
         accessorFormalArgumentList,
         true,
-        @methodQualifier.isBasic
+        @MethodQualifier.isBasic
       )
     end
   //--- Add initializers
-    var @initializerMap initializerMap = @()
-    let [@functionSignatureElement] emptyArgumentList = @()
+    var @InitializerMap initializerMap = @()
+    let [@FunctionSignatureElement] emptyArgumentList = @()
     !?initializerMap.insertKey (
       @(emptyArgumentList.initializerSignature, self.mMapTypeName),
       emptyArgumentList,
       !hasCompilerArgument: false
     )
     if self.overridable then
-      let [@functionSignatureElement] argumentList = [@("overridenMap".nowhere, selfType, "inMap".nowhere, true)]
+      let [@FunctionSignatureElement] argumentList = [@("overridenMap".nowhere, selfType, "inMap".nowhere, true)]
       !?initializerMap.insertKey (
         @(argumentList.initializerSignature, self.mMapTypeName),
         argumentList,
@@ -522,7 +522,7 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
       )
     end
   //--- Features
-    var features = @typeFeatures.doNotGenererateObjectCompare | .generateDescriptionGetterDeclaration
+    var features = @TypeFeatures.doNotGenererateObjectCompare | .generateDescriptionGetterDeclaration
     if self.equatable then
       features |= .equatable
     end
@@ -553,18 +553,18 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
     let optionalElementTypeName = makeOptionalTypeLName (!forTypeNamed: elementTypeName)
     !?ioTypeMap.makeEntry (
       optionalElementTypeName,
-      ?let @unifiedTypeMapEntry optionalElementTypeEntry
+      ?let @UnifiedTypeMapEntry optionalElementTypeEntry
     )
   //--- Read subcripts
-    var @readSubscriptMap readSubcriptMap = @()
-    let [@functionSignatureElement] argumentTypeList = [@("".nowhere, stringTypeIndex, "inKey", true)]
+    var @ReadSubscriptMap readSubcriptMap = @()
+    let [@FunctionSignatureElement] argumentTypeList = [@("".nowhere, stringTypeIndex, "inKey", true)]
     !?readSubcriptMap.insertKey (
       @(argumentTypeList.subcriptSignature, .nowhere),
       argumentTypeList,
       optionalElementTypeEntry
     )
     for searchSubcript in self.mSearchSubcriptList do
-       let [@functionSignatureElement] subcriptArgumentTypeList = [@(searchSubcript.mName, lstringTypeIndex, "inKey", true)]
+       let [@FunctionSignatureElement] subcriptArgumentTypeList = [@(searchSubcript.mName, lstringTypeIndex, "inKey", true)]
        !?readSubcriptMap.insertKey (
         @(subcriptArgumentTypeList.subcriptSignature, .nowhere),
         subcriptArgumentTypeList,
@@ -572,7 +572,7 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
       )
     end
   //--- Enter in type map
-    let typeDefinition = @unifiedTypeDefinition (
+    let typeDefinition = @UnifiedTypeDefinition (
       !typeName: self.mMapTypeName,
       !isPredefined: self.isPredefined,
       !isConcrete: true,
@@ -606,12 +606,12 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc semanticAnalysis (?![@LocatedString] ioUsefulnessRootEntities,
-                                  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
+                                  ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
                                   @String _inProductDirectory,
-                                  @semanticContext _inSemanticContext,
-                                  ?!@unifiedTypeMap ioTypeMap,
-                                  @predefinedTypes _inPredefinedTypes,
-                                  ?![@semanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
+                                  @SemanticContext _inSemanticContext,
+                                  ?!@UnifiedTypeMap ioTypeMap,
+                                  @PredefinedTypes _inPredefinedTypes,
+                                  ?![@SemanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
   //--- Useful entities graph
     let nameForUsefulness = typeNameForUsefulEntitiesGraph (self.mMapTypeName)
     !?ioUsefulEntitiesGraph.addNode (nameForUsefulness, nameForUsefulness)
@@ -625,7 +625,7 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
   //--- Useful entities graph for initializer without any argument
     let initializerNameForUsefulness0 = initializerNameForUsefulEntitiesGraph (
       self.mMapTypeName,
-      [@formalInputParameterAST] ().initializerSignature
+      [@FormalInputParameterAST] ().initializerSignature
     )
     !?ioUsefulEntitiesGraph.addNode (initializerNameForUsefulness0, initializerNameForUsefulness0)
     !?ioUsefulEntitiesGraph.addEdge (!from: initializerNameForUsefulness0, !to: nameForUsefulness)
@@ -634,7 +634,7 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
     end
   //--- Useful entities graph for init (?overridenMap: inMap) initializer
     if self.overridable then
-      let [@formalInputParameterAST] formalParameterList = [@("overridenMap".nowhere, self.mMapTypeName, "inMap".nowhere, false, true)]
+      let [@FormalInputParameterAST] formalParameterList = [@("overridenMap".nowhere, self.mMapTypeName, "inMap".nowhere, false, true)]
        let initializerNameForUsefulness1 = initializerNameForUsefulEntitiesGraph (
         self.mMapTypeName,
         formalParameterList.initializerSignature
@@ -646,12 +646,12 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
       end
     end
   //----- Enter property
-    var [@typedProperty] typedAttributeList = @()
-    var @propertyIndexMap attributeMap = @()
+    var [@TypedProperty] typedAttributeList = @()
+    var @PropertyIndexMap attributeMap = @()
     for property in self.mPropertyList do
       let propertyTypeNameForUsefulness = typeNameForUsefulEntitiesGraph (property.typeName)
       !?ioUsefulEntitiesGraph.addEdge (!from: nameForUsefulness, !to: propertyTypeNameForUsefulness)
-      let @unifiedTypeMapEntry t = ioTypeMap.typeMapEntryForLKey (property.typeName)
+      let @UnifiedTypeMapEntry t = ioTypeMap.typeMapEntryForLKey (property.typeName)
       let hasSelector = false
       typedAttributeList ++= @(
         t,
@@ -670,14 +670,14 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
       !?attributeMap.insertKey (property.name, t)
     end
   //--- Enter insert setters
-    var @insertMethodMap insertMethodMap = @()
+    var @InsertMethodMap insertMethodMap = @()
     for insertSetter in self.mInsertSetterList do
       !?insertMethodMap.insertKey (insertSetter.mInsertMethodName)
       check_K_L_escapeCharacters (insertSetter.mErrorMessage )
       check_K_L_escapeCharacters (insertSetter.mShadowErrorMessage )
     end
   //--- Enter search methods
-    var @searchMethodMap searchMethodMap = @()
+    var @SearchMethodMap searchMethodMap = @()
     for searchMethod in self.mSearchMethodList do
       !?searchMethodMap.insertKey (searchMethod.mName)
       check_K_escapeCharacters (searchMethod.mErrorMessage )
@@ -705,7 +705,7 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
     let optionalElementTypeName = makeOptionalTypeLName (!forTypeNamed: elementTypeName)
     let optionalElementTypeEntry = ioTypeMap.typeMapEntryForLKey (optionalElementTypeName)
   //--- Enter map declaration
-    ioSemanticDeclarationListForGeneration ++= @mapTypeForGeneration (
+    ioSemanticDeclarationListForGeneration ++= @MapTypeForGeneration (
       !infoMessage: "map " + self.mMapTypeName,
       ioTypeMap.typeMapEntryForLKey (self.mMapTypeName),
       elementTypeEntry,
@@ -768,17 +768,17 @@ private let @StringSet kForbiddenKeysForMap = ["lkey", "description", "object"]
 //   CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @mapTypeForGeneration : @semanticTypeForGeneration {
-  private let @unifiedTypeMapEntry mElementTypeEntry
+final class @MapTypeForGeneration : @SemanticTypeForGeneration {
+  private let @UnifiedTypeMapEntry mElementTypeEntry
   private let @LocatedString mMapTypeName
-  private let [@typedProperty] mTypedAttributeList
-  private let [@insertSetterAST] mInsertSetterList
-  private let [@mapAccessorAST] mSearchMethodList
-  private let [@mapAccessorAST] mSearchSubcriptList
-  private let [@mapAccessorAST] mRemoveSetterList
-  private let [@mapAccessorAST] mReplaceSetterList
+  private let [@TypedProperty] mTypedAttributeList
+  private let [@InsertSetterAST] mInsertSetterList
+  private let [@MapAccessorAST] mSearchMethodList
+  private let [@MapAccessorAST] mSearchSubcriptList
+  private let [@MapAccessorAST] mRemoveSetterList
+  private let [@MapAccessorAST] mReplaceSetterList
   private let @Bool mHasInsertOrReplaceModifier
-  private let @unifiedTypeMapEntry mOptionalElementTypeEntry
+  private let @UnifiedTypeMapEntry mOptionalElementTypeEntry
   private let @Bool overridable
 
 
@@ -813,7 +813,7 @@ final class @mapTypeForGeneration : @semanticTypeForGeneration {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendSpecificImplementation (let @unifiedTypeMap _inTypeMap,
+  override proc appendSpecificImplementation (let @UnifiedTypeMap _inTypeMap,
                                                ?!@StringSet ioInclusionSet,
                                                !@String outImplementation ) {
     self.mElementTypeEntry.addHeaderFileName (!?ioInclusionSet)
@@ -843,8 +843,8 @@ final class @mapTypeForGeneration : @semanticTypeForGeneration {
 //--------------------------------------------------------------------------------------------------
 
 private func mapTypeHeader1 (?@String type_identifier,
-                             ?[@enumerationDescriptor] enumeration_descriptor_list,
-                             ?@unifiedTypeMapEntry enumerated_object_type,
+                             ?[@EnumerationDescriptor] enumeration_descriptor_list,
+                             ?@UnifiedTypeMapEntry enumerated_object_type,
                              ?@String element_type_identifier,
                              ?@Bool generate_comparison) -> @String {
   result = """
@@ -967,14 +967,14 @@ class GGS_#(!type_identifier)# final {
 //--------------------------------------------------------------------------------------------------
 
 private func mapTypeSpecificImplementation (@String type_identifier,
-                                            ?[@typedProperty] property_list,
+                                            ?[@TypedProperty] property_list,
                                             ?@String element_type_identifier,
-                                            ?insertSetters: [@insertSetterAST] insert_setter_list,
+                                            ?insertSetters: [@InsertSetterAST] insert_setter_list,
                                             ?optionalElementTypeIdentifier: @String optional_element_type_identifier,
-                                            ?searchMethods: [@mapAccessorAST] search_method_list,
-                                            ?searchSubscripts: [@mapAccessorAST] search_subcript_list,
-                                            ?removeSetters: [@mapAccessorAST] remove_setter_list,
-                                            ?replaceSetters: [@mapAccessorAST] replace_setter_list,
+                                            ?searchMethods: [@MapAccessorAST] search_method_list,
+                                            ?searchSubscripts: [@MapAccessorAST] search_subcript_list,
+                                            ?removeSetters: [@MapAccessorAST] remove_setter_list,
+                                            ?replaceSetters: [@MapAccessorAST] replace_setter_list,
                                             ?@Bool has_insert_or_replace,
                                             ?@Bool generate_comparison,
                                             ?@Bool overridable) -> @String {

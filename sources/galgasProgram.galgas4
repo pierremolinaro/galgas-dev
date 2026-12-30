@@ -59,7 +59,7 @@ before {
 //          PROJECT
 //--------------------------------------------------------------------------------------------------
 
-proc buildProject (let @projectSettings _inProjectSettings,
+proc buildProject (let @ProjectSettings _inProjectSettings,
                    ?sourceFilePath: @String inProjectFilePath) {
   parseAndAnalyzeProject (inProjectFilePath.nowhere, "")
 }
@@ -94,7 +94,7 @@ private proc parseAndAnalyzeProject (let @LocatedString inProjectSourceFilePath,
   if not @BuildOptionValue.quiet then
     println ("*** Parsing project files")
   end
-  grammar projectComponentGrammar (?let @projectSettings projectSettings) in inProjectSourceFilePath
+  grammar projectComponentGrammar (?let @ProjectSettings projectSettings) in inProjectSourceFilePath
 //  if option [mode.value] == "" then
     compileProject (inProjectSourceFilePath, inSourceToAnalyze, projectSettings)
   //--- C++ compilation
@@ -121,8 +121,8 @@ private proc parseAndAnalyzeProject (let @LocatedString inProjectSourceFilePath,
 
 private proc compileProject (let @LocatedString inProjectSourceFilePath,
                              let @String inSourceToAnalyze,
-                             let @projectSettings inProjectSettings) {
-  var @galgasDeclarationAST declarationAST = @()
+                             let @ProjectSettings inProjectSettings) {
+  var @GalgasDeclarationAST declarationAST = @()
   appendPredefinedTypesASTs (!?declarationAST)
   declarationAST.mDeclarationList ++= @BuildOptionValueDeclarationAST (!isPredefined: true, "BuildOptionValue".nowhere)
   declarationAST.mDeclarationList ++= @BuildOptionInvocationStringDeclarationAST (
@@ -163,15 +163,15 @@ extern proc #usefull print (let @String inString)
     !?declarationAST.mDeclarationList
   )
 //--------------------------------- Compile semantic declarations
-  var usefulEntitiesGraph = @usefulEntitiesGraph ()
+  var usefulEntitiesGraph = @UsefulEntitiesGraph ()
   let @String buildDirectoryName = "build"
   let absoluteBuildDirectory = inProjectSourceFilePath.string.deletingLastPathComponent + "/" + buildDirectoryName
   let productDirectory = absoluteBuildDirectory + "/output"
   let [@String] appProductFileList = @()
   var [@LocatedString] usefulnessRootEntities = @()
-  var @semanticContext semanticContext
-  var @unifiedTypeMap typeMap
-  var [@semanticDeclarationForGeneration] semanticDeclarationSortedListForGeneration
+  var @SemanticContext semanticContext
+  var @UnifiedTypeMap typeMap
+  var [@SemanticDeclarationForGeneration] semanticDeclarationSortedListForGeneration
   if @Application.errorCount == 0 then
     compileSemanticDeclarationsGalgas (
       !?usefulnessRootEntities,
@@ -185,11 +185,11 @@ extern proc #usefull print (let @String inString)
     )
   else
     semanticDeclarationSortedListForGeneration = @()
-    semanticContext = @semanticContext (inProjectSettings)
+    semanticContext = @SemanticContext (inProjectSettings)
     typeMap = @()
   end
 //--------------------------------- Compile GUI components
-  let @optionComponentMapForGeneration optionComponentMapForGeneration
+  let @OptionComponentMapForGeneration optionComponentMapForGeneration
   if @Application.errorCount == 0 then
     compileAllGuiComponentFromASTGalgas3 (
       declarationAST.mGUIComponentList,
@@ -212,7 +212,7 @@ extern proc #usefull print (let @String inString)
       inProjectSettings,
       !?typeMap,
       projectVersionString,
-      ?let @programComponentForGeneration programComponentForGeneration
+      ?let @ProgramComponentForGeneration programComponentForGeneration
     )
     semanticDeclarationSortedListForGeneration ++= programComponentForGeneration
   end
@@ -277,13 +277,13 @@ extern proc #usefull print (let @String inString)
 //          projectGeneration
 //--------------------------------------------------------------------------------------------------
 
-private proc projectGeneration (let @unifiedTypeMap inTypeMap,
+private proc projectGeneration (let @UnifiedTypeMap inTypeMap,
                                 ?absoluteBuildDir: let @String inAbsoluteBuildDirectory,
                                 ?buildDirName: let @String inBuildDirectoryName,
-                                let @optionComponentMapForGeneration inOptionComponentMapForGeneration,
+                                let @OptionComponentMapForGeneration inOptionComponentMapForGeneration,
                                 let [@String] inAppProductFileList,
-                                let [@semanticDeclarationForGeneration] inSemanticDeclarationSortedListForGeneration,
-                                let @projectSettings inProjectSettings,
+                                let [@SemanticDeclarationForGeneration] inSemanticDeclarationSortedListForGeneration,
+                                let @ProjectSettings inProjectSettings,
                                 let @String inProjectSourceFilePath,
                                 let @String inHandCodedSourceDirectory,
                                 let [@String] inHandCodedSourceToolFileList) {
@@ -307,7 +307,7 @@ private proc projectGeneration (let @unifiedTypeMap inTypeMap,
     )
   end
 //--------------------------------- Lexical Style Name Sorted Array
-  var @sortedLexicalStyleArray sortedLexicalStyleArray = @()
+  var @SortedLexicalStyleArray sortedLexicalStyleArray = @()
   for (name, comment, index) in inProjectSettings.lexicalStyleMap do
     sortedLexicalStyleArray ++= @(name.string, comment.string, index)
   end
@@ -389,7 +389,7 @@ func linkForType (?let @String inTypeName ) -> @String {
 //--------------------------------------------------------------------------------------------------
 
 private func typeDump (@String project_name,
-                       ?@unifiedTypeMap unified_type_map,
+                       ?@UnifiedTypeMap unified_type_map,
                        ?@StringSet first_letter_set,
                        ?@String table_of_types_string) -> @String {
   result = """

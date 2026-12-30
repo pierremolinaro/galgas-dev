@@ -22,18 +22,18 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-proc enterModifierWithInputArgument (?!@setterMap ioSetterMap,
-  ?!@unifiedTypeMap ioUnifiedTypeMap,
+proc enterModifierWithInputArgument (?!@SetterMap ioSetterMap,
+  ?!@UnifiedTypeMap ioUnifiedTypeMap,
   ?argTypeName:let @String inInputArgumentTypeName,
   ?argName:let @String inInputArgumentName,
   ?setterName:let @String inSetterName,
   ?compilerArg:let @Bool inHasCompilerArgument) {
   !?ioUnifiedTypeMap.makeEntryFromString (inInputArgumentTypeName, ?let argumentTypeIndex)
-  var [@formalParameterSignatureElement] argList = @()
+  var [@FormalParameterSignatureElement] argList = @()
   argList ++= @("".nowhere, argumentTypeIndex, .argumentConstantIn, inInputArgumentName)
   !?ioSetterMap.insertOrReplace (
     inSetterName.here,
-    @methodKind.definedAsMember,
+    @MethodKind.definedAsMember,
     argList,
     inHasCompilerArgument,
     .isBasic
@@ -42,8 +42,8 @@ proc enterModifierWithInputArgument (?!@setterMap ioSetterMap,
 
 //--------------------------------------------------------------------------------------------------
 
-proc enterModifierWithOutputAndInputArguments (?!@setterMap ioSetterMap,
-  ?!@unifiedTypeMap ioUnifiedTypeMap,
+proc enterModifierWithOutputAndInputArguments (?!@SetterMap ioSetterMap,
+  ?!@UnifiedTypeMap ioUnifiedTypeMap,
   ?outputArgTypeName:let @String inOutputArgumentTypeName,
   ?outputArgName:let @String inOutputArgumentName,
   ?inputArgTypeName:let @String inInputArgumentTypeName,
@@ -52,12 +52,12 @@ proc enterModifierWithOutputAndInputArguments (?!@setterMap ioSetterMap,
   ?compilerArg:let @Bool inHasCompilerArgument) {
   !?ioUnifiedTypeMap.makeEntryFromString (inOutputArgumentTypeName, ?let outputArgumentTypeIndex)
   !?ioUnifiedTypeMap.makeEntryFromString (inInputArgumentTypeName, ?let inputArgumentTypeIndex)
-  var [@formalParameterSignatureElement] argList = @()
+  var [@FormalParameterSignatureElement] argList = @()
   argList ++= @("".nowhere, outputArgumentTypeIndex, .argumentOut, inOutputArgumentName)
   argList ++= @("".nowhere, inputArgumentTypeIndex, .argumentConstantIn, inInputArgumentName)
   !?ioSetterMap.insertOrReplace (
     inSetterName.here,
-    @methodKind.definedAsMember,
+    @MethodKind.definedAsMember,
     argList,
     inHasCompilerArgument,
     .isBasic
@@ -66,22 +66,22 @@ proc enterModifierWithOutputAndInputArguments (?!@setterMap ioSetterMap,
 
 //--------------------------------------------------------------------------------------------------
 
-proc enterModifierWith2InputArguments (?!@setterMap ioSetterMap,
-  ?!@unifiedTypeMap ioUnifiedTypeMap,
+proc enterModifierWith2InputArguments (?!@SetterMap ioSetterMap,
+  ?!@UnifiedTypeMap ioUnifiedTypeMap,
   ?arg1TypeName:let @String inInputArgument1TypeName,
   ?arg1Name:let @String inInputArgument1Name,
   ?arg2TypeName:let @String inInputArgument2TypeName,
   ?arg2Name:let @String inInputArgument2Name,
   ?setterName:let @String inSetterName,
   ?compilerArg:let @Bool inHasCompilerArgument) {
-  var [@formalParameterSignatureElement] argList = @()
-  !?ioUnifiedTypeMap.makeEntryFromString (inInputArgument1TypeName, ?@unifiedTypeMapEntry argumentTypeIndex)
+  var [@FormalParameterSignatureElement] argList = @()
+  !?ioUnifiedTypeMap.makeEntryFromString (inInputArgument1TypeName, ?@UnifiedTypeMapEntry argumentTypeIndex)
   argList ++= @("".nowhere, argumentTypeIndex, .argumentConstantIn, inInputArgument1Name)
   !?ioUnifiedTypeMap.makeEntryFromString (inInputArgument2TypeName, ?argumentTypeIndex)
   argList ++= @("".nowhere, argumentTypeIndex, .argumentConstantIn, inInputArgument2Name)
   !?ioSetterMap.insertOrReplace (
     inSetterName.here,
-    @methodKind.definedAsMember,
+    @MethodKind.definedAsMember,
     argList,
     inHasCompilerArgument,
     .isBasic
@@ -90,13 +90,13 @@ proc enterModifierWith2InputArguments (?!@setterMap ioSetterMap,
 
 //--------------------------------------------------------------------------------------------------
 
-proc enterModifierWithoutArgument (?!@setterMap ioSetterMap,
+proc enterModifierWithoutArgument (?!@SetterMap ioSetterMap,
                                    @String inSetterName,
                                    ?compilerArg: @Bool inHasCompilerArgument) {
   !?ioSetterMap.insertOrReplace (
     inSetterName.nowhere,
-    @methodKind. definedAsMember,
-    [@formalParameterSignatureElement] (),
+    @MethodKind. definedAsMember,
+    [@FormalParameterSignatureElement] (),
     inHasCompilerArgument,
     .isBasic
   )

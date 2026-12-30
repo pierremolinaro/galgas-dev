@@ -25,7 +25,7 @@
 lexique galgasScanner4 {
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-  //   INDEXING KEYS
+  //!   INDEXING KEYS
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   indexing classDefinition : "Class Definition"
@@ -85,7 +85,7 @@ lexique galgasScanner4 {
   indexing indexingNameReference : "Indexing Name Reference"
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-  //   PROPERTIES
+  //!   PROPERTIES
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   var @U32 uint32value
@@ -95,7 +95,7 @@ lexique galgasScanner4 {
   var @BigInt bigintValue
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-  //   IDENTIFIER AND KEYWORDS
+  //!   IDENTIFIER AND KEYWORDS
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   case $identifier$ !tokenString #errorMessage "an identifier"
@@ -185,7 +185,7 @@ lexique galgasScanner4 {
   }
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-  //   INTEGER, FLOAT LITERAL
+  //!   INTEGER, FLOAT LITERAL
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   case $literalDouble$ !floatValue style floatStyle #errorMessage "a float number"
@@ -240,7 +240,7 @@ lexique galgasScanner4 {
   }
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-  //   ATTRIBUTE
+  //!   ATTRIBUTE
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   #errorMessage attributeError : "in an attribute name, a letter or a digit should follow the '#' character"
@@ -292,7 +292,7 @@ lexique galgasScanner4 {
   }
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-  //   BACK SLASH ESCAPE ROUTINE
+  //!   BACK SLASH ESCAPE ROUTINE
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   #errorMessage invalideUnicodeDefinition : "\\u{...} should contain hexadecimal digits"
@@ -342,7 +342,7 @@ lexique galgasScanner4 {
   }
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-  //   LITERAL CHARACTER
+  //!   LITERAL CHARACTER
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   case $'char'$ ! charValue style characterStyle #errorMessage "a character constant"
@@ -369,7 +369,7 @@ lexique galgasScanner4 {
   }
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-  //   TERMINAL SYMBOL
+  //!   TERMINAL SYMBOL
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   case $\$terminal\$$ ! tokenString style terminalStyle #errorMessage "a terminal symbol ($...$)"
@@ -422,7 +422,7 @@ lexique galgasScanner4 {
   }
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-  //   COMMENTS
+  //!   COMMENTS
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   case $comment$ style commentStyle #nonAtomicSelection #errorMessage "a comment"
@@ -455,7 +455,7 @@ lexique galgasScanner4 {
   }
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-  //   MULTI-LINE CHARACTER STRING
+  //!   MULTI-LINE CHARACTER STRING
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   case $"""multi-line-string"""$ ! tokenString style stringStyle #nonAtomicSelection #errorMessage "a multi-line character string constant \"\"\" ... \"\"\""
@@ -504,7 +504,7 @@ lexique galgasScanner4 {
   }
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-  //   DELIMITORS
+  //!   DELIMITORS
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   list galgasDelimitorsList style delimitersStyle #errorMessage "the '%K' delimitor" {
@@ -539,13 +539,14 @@ lexique galgasScanner4 {
         enterCharacterIntoString (!?tokenString !*)
       while 'a'->'z' | 'A'->'Z' | '-' | '_' | '0'->'9' :
       end
-    case 'a'->'z' :
-      enterCharacterIntoString (!?tokenString !toUpper (!*))
-  //    enterCharacterIntoString (!?tokenString !*)
-      repeat
-      while 'a'->'z' | 'A'->'Z' | '-' | '_' | '0'->'9' :
-        enterCharacterIntoString (!?tokenString !*)
-      end
+//    case 'a'->'z' :
+//      warning lowerCase
+//      enterCharacterIntoString (!?tokenString !toUpper (!*))
+//  //    enterCharacterIntoString (!?tokenString !*)
+//      repeat
+//      while 'a'->'z' | 'A'->'Z' | '-' | '_' | '0'->'9' :
+//        enterCharacterIntoString (!?tokenString !*)
+//      end
     default
       error incorrectTypeNameError
     end
@@ -553,19 +554,18 @@ lexique galgasScanner4 {
   }
 
 
-//  #errorMessage upperCase : "Upper case !!!"
-//
-//  rule isUpperCaseUnicodeLetter {
-//    repeat
-//     enterCharacterIntoString (!?tokenString !toLower (!*))
-//    while isUnicodeLetter | '_' | '0'->'9' :
-//    end
-//    warning upperCase
-//    send $identifier$
-//  }
+//  #errorMessage lowerCase : "Lower case !!!"
+
+  rule isUpperCaseUnicodeLetter {
+    repeat
+      enterCharacterIntoString (!?tokenString !*)
+    while isUnicodeLetter | '_' | '0'->'9' :
+    end
+    send $@type$
+  }
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-  //   PARAMETER LABELS, DELIMITORS
+  //!   PARAMETER LABELS, DELIMITORS
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   case $?selector:$ ! tokenString style argLabelStyle #errorMessage "the '\?selector:' delimitor"
@@ -661,7 +661,7 @@ lexique galgasScanner4 {
   }
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-  //   SPECIAL DELIMITORS, NON TERMINAL SYMBOL
+  //!   SPECIAL DELIMITORS, NON TERMINAL SYMBOL
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   case $<$ style delimitersStyle #errorMessage "the '<' delimitor"
@@ -693,7 +693,7 @@ lexique galgasScanner4 {
   }
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-  //   CHARACTER STRING
+  //!   CHARACTER STRING
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   case $literal-string$ ! tokenString style stringStyle #nonAtomicSelection #errorMessage "a character string constant \"...\""
@@ -717,7 +717,7 @@ lexique galgasScanner4 {
   }
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-  //   SEPARATORS
+  //!   SEPARATORS
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
   rule '\u{1}' -> ' ' {

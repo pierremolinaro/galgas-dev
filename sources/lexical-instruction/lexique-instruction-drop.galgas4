@@ -22,10 +22,10 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_instruction> (?![@lexicalInstructionAST] ioInstructionList) {
+  rule <lexical_instruction> (?![@LexicalInstructionAST] ioInstructionList) {
     $drop$
     $\$terminal\$$ (?let terminalName)
-    ioInstructionList ++= @lexicalDropInstructionAST (terminalName)
+    ioInstructionList ++= @LexicalDropInstructionAST (terminalName)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -36,20 +36,20 @@ syntax extension galgas4Syntax {
 //! AST
 //--------------------------------------------------------------------------------------------------
 
-final class @lexicalDropInstructionAST : @lexicalInstructionAST {
+final class @LexicalDropInstructionAST : @LexicalInstructionAST {
   private let @LocatedString mTerminalName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalInstruction (?!@lexiqueAnalysisContext ioLexiqueAnalysisContext,
-                                         ?!@lexicalTagMap _ioTagMap) {
+  override proc checkLexicalInstruction (?!@LexiqueAnalysisContext ioLexiqueAnalysisContext,
+                                         ?!@LexicalTagMap _ioTagMap) {
     ioLexiqueAnalysisContext.mTerminalMap.searchKey (self.mTerminalName, ?*)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func generateSwiftInstructionCode (?let @String inScannerClassName,
-                                              ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
+                                              ?let @LexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
     result = "tokenCode = " + inScannerClassName + "_1_" + self.mTerminalName.string.identifierRepresentation + "\n"
   }
 
@@ -62,7 +62,7 @@ final class @lexicalDropInstructionAST : @lexicalInstructionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func generateLexicalInstructionCode (?let @String _inScannerClassName,
-                                                ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
+                                                ?let @LexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
     result = "enterDroppedTerminal (kToken_" + self.mTerminalName.string.identifierRepresentation + ") ;\n"
   }
 

@@ -18,17 +18,17 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-abstract class @lexicalInstructionAST {
+abstract class @LexicalInstructionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  abstract proc checkLexicalInstruction (?!@lexiqueAnalysisContext ioLexiqueAnalysisContext,
-                                         ?!@lexicalTagMap _ioTagMap)
+  abstract proc checkLexicalInstruction (?!@LexiqueAnalysisContext ioLexiqueAnalysisContext,
+                                         ?!@LexicalTagMap _ioTagMap)
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   abstract func generateLexicalInstructionCode (?let @String inScannerClassName,
-                                                ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @String
+                                                ?let @LexiqueAnalysisContext inLexiqueAnalysisContext) -> @String
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -37,7 +37,7 @@ abstract class @lexicalInstructionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
    abstract func generateSwiftInstructionCode (?let @String inScannerClassName,
-                                               ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @String
+                                               ?let @LexiqueAnalysisContext inLexiqueAnalysisContext) -> @String
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

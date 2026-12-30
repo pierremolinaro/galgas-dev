@@ -1,9 +1,9 @@
-proc buildProject ([@declarationAST] declarationListAST,
+proc buildProject ([@DeclarationAST] declarationListAST,
                    ?sourceFilePath: @String inSourceFile) {
 //--- Build Abstract Syntax Tree
 //  grammar class_sample_language_grammar (?let declarationListAST) in inSourceFile
 //--- Build dependence graph
-  var inheritanceGraph = @inheritanceGraph ()
+  var inheritanceGraph = @InheritanceGraph ()
   for declaration in  declarationListAST do
     declaration.buildGraph (!?inheritanceGraph)
   end
@@ -15,7 +15,7 @@ proc buildProject ([@declarationAST] declarationListAST,
   else
   //--- Topologic sort
     inheritanceGraph.topologicalSort
-      (?let [@declarationAST] sortedDeclarationListAST,
+      (?let [@DeclarationAST] sortedDeclarationListAST,
       ?*,
       ?*,
       ?let circularDefinitionClassNameList

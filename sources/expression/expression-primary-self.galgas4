@@ -19,7 +19,7 @@
 //!   AST
 //--------------------------------------------------------------------------------------------------
 
-final class @selfInExpressionAST : @semanticExpressionAST {
+final class @SelfInExpressionAST : @SemanticExpressionAST {
   private let @Location mSelfLocation
 }
 
@@ -29,10 +29,10 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <primary> (?!@galgasDeclarationAST _ioDeclarations,
-                 !@semanticExpressionAST outExpression ) {
+  rule <primary> (?!@GalgasDeclarationAST _ioDeclarations,
+                 !@SemanticExpressionAST outExpression ) {
     $self$
-    outExpression = @selfInExpressionAST (@Location.here)
+    outExpression = @SelfInExpressionAST (@Location.here)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -43,25 +43,25 @@ syntax extension galgas4Syntax {
 //! SEMANTICS
 //--------------------------------------------------------------------------------------------------
 
-override proc @selfInExpressionAST.enterExpressionInSemanticContext
-  (?!@unifiedTypeMap _ioTypeMap
+override proc @SelfInExpressionAST.enterExpressionInSemanticContext
+  (?!@UnifiedTypeMap _ioTypeMap
 ) {
 }
 
 //································································································
 
-override proc @selfInExpressionAST.analyzeSemanticExpression
+override proc @SelfInExpressionAST.analyzeSemanticExpression
   (?usefulnessCallerEntityName: let @LocatedString _inUsefulnessCallerEntityName,
-  ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
-  ?inferenceType: let @unifiedTypeMapEntry _inType,
-  let @analysisContext inAnalysisContext,
-                                ?!@unifiedTypeMap _ioTypeMap,
-  ?!@localVarManager _ioVariableMap,
-  !@semanticExpressionForGeneration outExpression
+  ?!@UsefulEntitiesGraph _ioUsefulEntitiesGraph,
+  ?inferenceType: let @UnifiedTypeMapEntry _inType,
+  let @AnalysisContext inAnalysisContext,
+                                ?!@UnifiedTypeMap _ioTypeMap,
+  ?!@LocalVarManager _ioVariableMap,
+  !@SemanticExpressionForGeneration outExpression
 ) {
   if let selfAvailable = inAnalysisContext.selfAvailability as? available then
     let @String selfCppName = inAnalysisContext.selfObjectCppName
-    outExpression = @selfInExpressionForGeneration (selfAvailable.type, self.mSelfLocation, selfCppName)
+    outExpression = @SelfInExpressionForGeneration (selfAvailable.type, self.mSelfLocation, selfCppName)
   else
     error self.mSelfLocation : "'self' not available in this context" spoil outExpression
   end
@@ -71,13 +71,13 @@ override proc @selfInExpressionAST.analyzeSemanticExpression
 //! CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @selfInExpressionForGeneration : @semanticExpressionForGeneration {
+final class @SelfInExpressionForGeneration : @SemanticExpressionForGeneration {
   private let @String mSelfCppName
 }
 
 //································································································
 
-override proc @selfInExpressionForGeneration.generateExpression
+override proc @SelfInExpressionForGeneration.generateExpression
   (?!@String ioGeneratedCode,
   ?!@StringSet _ioInclusionSet,
   ?!@U32 ioTemporaryVariableIndex,

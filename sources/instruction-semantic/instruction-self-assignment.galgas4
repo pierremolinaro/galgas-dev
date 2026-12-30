@@ -19,9 +19,9 @@
 //! AST
 //--------------------------------------------------------------------------------------------------
 
-final class @selfAssignmentInstructionAST : @semanticInstructionAST {
-  private let @assignmentSupplementAST mSupplement
-  private let @semanticExpressionAST mSourceExpression
+final class @SelfAssignmentInstructionAST : @SemanticInstructionAST {
+  private let @AssignmentSupplementAST mSupplement
+  private let @SemanticExpressionAST mSourceExpression
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -32,25 +32,25 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction> (?!@galgasDeclarationAST ioDeclarations,
-                               !@semanticInstructionAST outInstruction) {
+  rule <semantic_instruction> (?!@GalgasDeclarationAST ioDeclarations,
+                               !@SemanticInstructionAST outInstruction) {
     $self$
     let instructionLocation = @Location.here
-    let @assignmentSupplementAST supplement
+    let @AssignmentSupplementAST supplement
     select
       supplement = .none
     or
       $[$
       <non_empty_output_expression_list> (
         !?ioDeclarations,
-        ?let [@actualOutputArgumentAST] subcriptsArguments
+        ?let [@ActualOutputArgumentAST] subcriptsArguments
       )
       supplement = .subcript (!subscriptArgs: subcriptsArguments, !errorLocation: .here)
       $]$
     end
     $=$
-    <expression> (!?ioDeclarations, ?let @semanticExpressionAST sourceExpression)
-    outInstruction = @selfAssignmentInstructionAST (
+    <expression> (!?ioDeclarations, ?let @SemanticExpressionAST sourceExpression)
+    outInstruction = @SelfAssignmentInstructionAST (
       instructionLocation,
       supplement,
       sourceExpression
@@ -65,7 +65,7 @@ syntax extension galgas4Syntax {
 //! CONTEXT
 //--------------------------------------------------------------------------------------------------
 
-override proc @selfAssignmentInstructionAST.enterInstructionInSemanticContext (?!@unifiedTypeMap ioTypeMap) {
+override proc @SelfAssignmentInstructionAST.enterInstructionInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
   self.mSourceExpression.enterExpressionInSemanticContext (!?ioTypeMap)
 }
 
@@ -73,19 +73,19 @@ override proc @selfAssignmentInstructionAST.enterInstructionInSemanticContext (?
 //! SEMANTICS
 //--------------------------------------------------------------------------------------------------
 
-override proc @selfAssignmentInstructionAST.analyzeSemanticInstruction (
+override proc @SelfAssignmentInstructionAST.analyzeSemanticInstruction (
                         let @LocatedString inUsefulnessCallerEntityName,
-                        ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                        let @analysisContext inAnalysisContext,
-                        ?!@unifiedTypeMap ioTypeMap,
-                        ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
-                        ?!@localVarManager ioVariableMap) {
+                        ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                        let @AnalysisContext inAnalysisContext,
+                        ?!@UnifiedTypeMap ioTypeMap,
+                        ?![@SemanticInstructionForGeneration] ioInstructionListForGeneration,
+                        ?!@LocalVarManager ioVariableMap) {
   if let selfAvailable = inAnalysisContext.selfAvailability as? available then
     if not selfAvailable.selfMutability.selfIsMutable then
       error self.mInstructionLocation : "'self' not mutable in this context"
     end
     var targetType = selfAvailable.type
-    let @assignmentSupplementIR supplementIR
+    let @AssignmentSupplementIR supplementIR
     switch self.mSupplement
     case none :
       supplementIR = .none
@@ -101,7 +101,7 @@ override proc @selfAssignmentInstructionAST.analyzeSemanticInstruction (
       let writeSubcriptMap = targetType.definition.writeSubscriptMap
       let lkey = @LocatedString (subcriptArgs.subcriptSignature, errorLocation)
       writeSubcriptMap.searchKey (lkey, ?let formalArgs, ?targetType)
-      var [@collectionValueElementForGeneration] expressionListForGeneration
+      var [@CollectionValueElementForGeneration] expressionListForGeneration
       if subcriptArgs.count != formalArgs.count then
         error errorLocation : formalArgs.count.string + "arguments are required" spoil expressionListForGeneration
       else
@@ -136,12 +136,12 @@ override proc @selfAssignmentInstructionAST.analyzeSemanticInstruction (
       inAnalysisContext,
       !?ioTypeMap,
       !?ioVariableMap,
-      ?@semanticExpressionForGeneration expression
+      ?@SemanticExpressionForGeneration expression
     )
   //--- Check assignment type compatibility
     checkAssignmentTypeWithImplicitGetterCall (!targetType: targetType, !sourceType: expression.mResultType, self.mInstructionLocation, !?expression)
   //--- Generate instruction
-    ioInstructionListForGeneration ++= @assignmentInstructionForGeneration (
+    ioInstructionListForGeneration ++= @AssignmentInstructionForGeneration (
       selfAvailable.type,
       selfAvailable.type,
       inAnalysisContext.selfObjectCppName,

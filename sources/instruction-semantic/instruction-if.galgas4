@@ -23,14 +23,14 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <if_instruction_core> (?!@galgasDeclarationAST ioDeclarations,
-                             !@semanticInstructionAST outInstruction ) {
+  rule <if_instruction_core> (?!@GalgasDeclarationAST ioDeclarations,
+                             !@SemanticInstructionAST outInstruction ) {
     let instructionLocation = @Location.here
     <comma_separated_expression> (!?ioDeclarations, ?let testExpression)
     $then$
     <semantic_instruction_list> (!?ioDeclarations, ?let then_instructionList)
     let endOf_then_branchLocation = @Location.here
-    let [@semanticInstructionAST] else_instructionList
+    let [@SemanticInstructionAST] else_instructionList
     select
       else_instructionList = @()
     or
@@ -41,7 +41,7 @@ syntax extension galgas4Syntax {
       <if_instruction_core> (!?ioDeclarations, ?let instruction)
       else_instructionList = [instruction]
     end
-    outInstruction = @ifInstructionAST (
+    outInstruction = @IfInstructionAST (
       instructionLocation,
       testExpression,
       then_instructionList,
@@ -53,8 +53,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction> (?!@galgasDeclarationAST ioDeclarations,
-                              !@semanticInstructionAST outInstruction ) {
+  rule <semantic_instruction> (?!@GalgasDeclarationAST ioDeclarations,
+                              !@SemanticInstructionAST outInstruction ) {
     $if$
     <if_instruction_core> (!?ioDeclarations, ?outInstruction)
     $end$
@@ -68,16 +68,16 @@ syntax extension galgas4Syntax {
 //! AST
 //--------------------------------------------------------------------------------------------------
 
-final class @ifInstructionAST : @semanticInstructionAST {
+final class @IfInstructionAST : @SemanticInstructionAST {
   public let [@CommaSeparatedExpressionElement] mExpressions
-  public let [@semanticInstructionAST] m_then_instructionList
+  public let [@SemanticInstructionAST] m_then_instructionList
   public let @Location mEndOf_then_branch
-  public let [@semanticInstructionAST] m_else_instructionList
+  public let [@SemanticInstructionAST] m_else_instructionList
   public let @Location mEndOf_if_instruction
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInstructionInSemanticContext (?!@unifiedTypeMap ioTypeMap ) {
+  override proc enterInstructionInSemanticContext (?!@UnifiedTypeMap ioTypeMap ) {
     self.mExpressions.enterExpressionListInSemanticContext (!?ioTypeMap)
     self.m_then_instructionList.enterInstructionListInSemanticContext (!?ioTypeMap)
     self.m_else_instructionList.enterInstructionListInSemanticContext (!?ioTypeMap)
@@ -110,11 +110,11 @@ final class @ifInstructionAST : @semanticInstructionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticInstruction (let @LocatedString inUsefulnessCallerEntityName,
-                            ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                            let @analysisContext inAnalysisContext,
-                            ?!@unifiedTypeMap ioTypeMap,
-                            ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
-                            ?!@localVarManager ioVariableMap ) {
+                            ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                            let @AnalysisContext inAnalysisContext,
+                            ?!@UnifiedTypeMap ioTypeMap,
+                            ?![@SemanticInstructionForGeneration] ioInstructionListForGeneration,
+                            ?!@LocalVarManager ioVariableMap ) {
   //--- Test expression
    self.mExpressions.analyzeSemanticExpressionList (
      inUsefulnessCallerEntityName,
@@ -156,7 +156,7 @@ final class @ifInstructionAST : @semanticInstructionAST {
     )
     !?ioVariableMap.closeOverride (self.mEndOf_if_instruction)
   //--- Generate instruction
-    ioInstructionListForGeneration ++= @ifInstructionForGeneration (
+    ioInstructionListForGeneration ++= @IfInstructionForGeneration (
       self.mEndOf_then_branch,
       testListForGeneration,
       then_instructionList,
@@ -189,11 +189,11 @@ final class @ifInstructionAST : @semanticInstructionAST {
 //
 //································································································
 
-final class @ifInstructionForGeneration : @semanticInstructionForGeneration {
+final class @IfInstructionForGeneration : @SemanticInstructionForGeneration {
   private let @Location mInstructionLocation
   private let [@CommaSeparatedExpressionElementForGeneration] mExpressions
-  private let [@semanticInstructionForGeneration] m_then_instructionList
-  private let [@semanticInstructionForGeneration] m_else_instructionList
+  private let [@SemanticInstructionForGeneration] m_then_instructionList
+  private let [@SemanticInstructionForGeneration] m_else_instructionList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

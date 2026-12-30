@@ -22,14 +22,14 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-proc enterClassFunctionWithoutArgument (?!@classFunctionMap ioClassFunctionMap,
-  ?!@unifiedTypeMap ioUnifiedTypeMap,
+proc enterClassFunctionWithoutArgument (?!@ClassFunctionMap ioClassFunctionMap,
+  ?!@UnifiedTypeMap ioUnifiedTypeMap,
   ?name:let @String inClassFunctionName,
   ?resultTypeName:let @String inReturnedTypeName,
   ?hasLexiqueArg:let @Bool inHasLexiqueArgument) {
   !?ioUnifiedTypeMap.makeEntryFromString (
     inReturnedTypeName,
-    ?let @unifiedTypeMapEntry returnedTypeIndex
+    ?let @UnifiedTypeMapEntry returnedTypeIndex
   )
   !?ioClassFunctionMap.insertOrReplace
     (@LocatedString (inClassFunctionName, @Location.here),
@@ -42,8 +42,8 @@ proc enterClassFunctionWithoutArgument (?!@classFunctionMap ioClassFunctionMap,
 //--------------------------------------------------------------------------------------------------
 
 proc enterClassFunctionWithArgument (
-  ?!@classFunctionMap ioClassFunctionMap,
-  ?!@unifiedTypeMap ioUnifiedTypeMap,
+  ?!@ClassFunctionMap ioClassFunctionMap,
+  ?!@UnifiedTypeMap ioUnifiedTypeMap,
   ?name:let @String inClassFunctionName,
   ?argTypeName:let @String inArgument1TypeName,
   ?argName:let @String inArgument1Name,
@@ -53,7 +53,7 @@ proc enterClassFunctionWithArgument (
   !?ioUnifiedTypeMap.makeEntryFromString (inArgument1TypeName, ?let t)
   !?ioClassFunctionMap.insertOrReplace
     (@LocatedString (inClassFunctionName, @Location.here),
-    !argumentTypeList: [@functionSignatureElement] [@("".nowhere, t, inArgument1Name, true)],
+    !argumentTypeList: [@FunctionSignatureElement] [@("".nowhere, t, inArgument1Name, true)],
     !hasCompilerArgument: inHasLexiqueArgument,
     !returnedType: returnedTypeIndex
   )
@@ -61,8 +61,8 @@ proc enterClassFunctionWithArgument (
 
 //--------------------------------------------------------------------------------------------------
 
-proc enterClassFunctionWith2Arguments (?!@classFunctionMap ioClassFunctionMap,
-                                       ?!@unifiedTypeMap ioUnifiedTypeMap,
+proc enterClassFunctionWith2Arguments (?!@ClassFunctionMap ioClassFunctionMap,
+                                       ?!@UnifiedTypeMap ioUnifiedTypeMap,
                                        ?name:let @String inClassFunctionName,
                                        ?argLabel1:let @String inArgumentLabel1,
                                        ?argTypeName1:let @String inArgument1TypeName,
@@ -73,8 +73,8 @@ proc enterClassFunctionWith2Arguments (?!@classFunctionMap ioClassFunctionMap,
                                        ?resultTypeName:let @String inReturnedTypeName,
                                        ?hasLexiqueArg:let @Bool inHasLexiqueArgument) {
   !?ioUnifiedTypeMap.makeEntryFromString (inReturnedTypeName, ?let returnedTypeIndex)
-  var argumentTypeList = [@functionSignatureElement] ()
-  var @unifiedTypeMapEntry t
+  var argumentTypeList = [@FunctionSignatureElement] ()
+  var @UnifiedTypeMapEntry t
   !?ioUnifiedTypeMap.makeEntryFromString (inArgument1TypeName, ?t)
   argumentTypeList ++= @(inArgumentLabel1.nowhere, t, inArgument1Name, true)
   !?ioUnifiedTypeMap.makeEntryFromString (inArgument2TypeName, ?t)
@@ -89,8 +89,8 @@ proc enterClassFunctionWith2Arguments (?!@classFunctionMap ioClassFunctionMap,
 
 //--------------------------------------------------------------------------------------------------
 
-proc enterClassFunctionWith3Arguments (?!@classFunctionMap ioClassFunctionMap,
-                                       ?!@unifiedTypeMap ioUnifiedTypeMap,
+proc enterClassFunctionWith3Arguments (?!@ClassFunctionMap ioClassFunctionMap,
+                                       ?!@UnifiedTypeMap ioUnifiedTypeMap,
                                        ?name:let @String inClassFunctionName,
                                        ?label1:let @String inLabel1,
                                        ?argTypeName1:let @String inArgument1TypeName,
@@ -105,7 +105,7 @@ proc enterClassFunctionWith3Arguments (?!@classFunctionMap ioClassFunctionMap,
                                        ?hasLexiqueArg:let @Bool inHasLexiqueArgument) {
   !?ioUnifiedTypeMap.makeEntryFromString (inReturnedTypeName, ?let returnedTypeIndex)
   !?ioUnifiedTypeMap.makeEntryFromString (inArgument1TypeName, ?var t)
-  var [@functionSignatureElement] argumentTypeList = @()
+  var [@FunctionSignatureElement] argumentTypeList = @()
   argumentTypeList ++= @(inLabel1.nowhere, t, inArgument1Name, true)
   !?ioUnifiedTypeMap.makeEntryFromString (inArgument2TypeName, ?t)
   argumentTypeList ++= @(inLabel2.nowhere, t, inArgument2Name, true)

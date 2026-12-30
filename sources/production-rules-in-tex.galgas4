@@ -141,8 +141,8 @@ func escapeForTex (let @String inString) -> @String {
 proc emitProductionRulesInTexFile
   (let @String inProductDirectory,
   let @String  inGrammarComponentName,
-  let @nonTerminalSymbolMapForGrammarAnalysis inNonTerminalMapForGrammarAnalysis,
-  let [@syntaxComponentForGrammarAnalysis] inSyntaxComponentListForGrammarAnalysis,
+  let @NonTerminalSymbolMapForGrammarAnalysis inNonTerminalMapForGrammarAnalysis,
+  let [@SyntaxComponentForGrammarAnalysis] inSyntaxComponentListForGrammarAnalysis,
   let @LocatedString inStartSymbol
 ) {
 //--------------------------------------------------------- Print an tex file for grammar rule list
@@ -182,10 +182,10 @@ proc emitProductionRulesInTexFile
 
 //--------------------------------------------------------------------------------------------------
 
-proc @productionRuleForGrammarAnalysis.displayRule (let @String inSyntaxComponentName,
+proc @ProductionRuleForGrammarAnalysis.displayRule (let @String inSyntaxComponentName,
                                                     ?!@String ioGeneratedCode) {
   var @String currentNode = "P0start"
-  var [@row] rowArray = [@([@(currentNode, "[firstPoint] ()")])]
+  var [@Row] rowArray = [@([@(currentNode, "[firstPoint] ()")])]
   var @String arrows = ""
   var @String arrowStyle = "--"
   var @U32 column = 1
@@ -234,10 +234,10 @@ proc @productionRuleForGrammarAnalysis.displayRule (let @String inSyntaxComponen
 
 //--------------------------------------------------------------------------------------------------
 
-proc @productionRuleForGrammarAnalysis.displayRuleVertically (let @String inSyntaxComponentName,
+proc @ProductionRuleForGrammarAnalysis.displayRuleVertically (let @String inSyntaxComponentName,
                                                               ?!@String ioGeneratedCode) {
   var @String currentNode = "P0start"
-  var [@row] rowArray = @()
+  var [@Row] rowArray = @()
   for * in 1 ..< self.mInstructionList.count do
     rowArray ++= @([@("", "")])
   end
@@ -294,8 +294,8 @@ proc @productionRuleForGrammarAnalysis.displayRuleVertically (let @String inSynt
 //! tikzNodeForSyntaxInstruction
 //--------------------------------------------------------------------------------------------------
 
-proc [@abstractSyntaxInstructionForGrammarAnalysis].tikzNodeForSyntaxInstruction
-  (?![@row] ioRowList,
+proc [@AbstractSyntaxInstructionForGrammarAnalysis].tikzNodeForSyntaxInstruction
+  (?![@Row] ioRowList,
   ?fromRow:let @U32 inRow,
   ?!column:@U32 ioColumn,
   ?!node: @String ioCurrentNode,
@@ -333,13 +333,13 @@ proc [@abstractSyntaxInstructionForGrammarAnalysis].tikzNodeForSyntaxInstruction
 
 //--------------------------------------------------------------------------------------------------
 
-struct @row {
+struct @Row {
   public let [@StringString] columns // Node name, node definition
 }
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc [@row].appendRow (
+mutating proc [@Row].appendRow (
   ?nodeDefinition:let @String inNodeDefinition,
   ?row:let @U32 inRow,
   ?column:let @U32 inColumn,
@@ -369,8 +369,8 @@ mutating proc [@row].appendRow (
 
 //--------------------------------------------------------------------------------------------------
 
-override proc @nonTerminalInstructionForGrammarAnalysis.tikzNodeForSyntaxInstruction
-  (?![@row] ioRowList,
+override proc @NonTerminalInstructionForGrammarAnalysis.tikzNodeForSyntaxInstruction
+  (?![@Row] ioRowList,
   ?fromRow:let @U32 inRow,
   ?!column:@U32 ioColumn,
   ?!node: @String ioCurrentNode,
@@ -395,8 +395,8 @@ override proc @nonTerminalInstructionForGrammarAnalysis.tikzNodeForSyntaxInstruc
 
 //--------------------------------------------------------------------------------------------------
 
-override proc @selectInstructionForGrammarAnalysis.tikzNodeForSyntaxInstruction
-  (?![@row] ioRowList,
+override proc @SelectInstructionForGrammarAnalysis.tikzNodeForSyntaxInstruction
+  (?![@Row] ioRowList,
   ?fromRow:let @U32 inRow,
   ?!column:@U32 ioColumn,
   ?!node: @String ioCurrentNode,
@@ -423,7 +423,7 @@ override proc @selectInstructionForGrammarAnalysis.tikzNodeForSyntaxInstruction
   ioColumn += 1
 //--- Enter branch zero
   var branches = self.mSelectBranchList
-  !?branches.removeFirst (?let [@abstractSyntaxInstructionForGrammarAnalysis] brancheZero)
+  !?branches.removeFirst (?let [@AbstractSyntaxInstructionForGrammarAnalysis] brancheZero)
   var branchZeroColumn = ioColumn
   var maxUsedRowIndex = inRow
   brancheZero.tikzNodeForSyntaxInstruction
@@ -489,8 +489,8 @@ override proc @selectInstructionForGrammarAnalysis.tikzNodeForSyntaxInstruction
 
 //--------------------------------------------------------------------------------------------------
 
-override proc @repeatInstructionForGrammarAnalysis.tikzNodeForSyntaxInstruction
-  (?![@row] ioRowList,
+override proc @RepeatInstructionForGrammarAnalysis.tikzNodeForSyntaxInstruction
+  (?![@Row] ioRowList,
   ?fromRow:let @U32 inRow,
   ?!column:@U32 ioColumn,
   ?!node: @String ioCurrentNode,
@@ -517,7 +517,7 @@ override proc @repeatInstructionForGrammarAnalysis.tikzNodeForSyntaxInstruction
   ioColumn += 1
 //--- Enter branch zero
   var branches = self.mRepeatBranchList
-  !?branches.removeFirst (?let [@abstractSyntaxInstructionForGrammarAnalysis] brancheZero)
+  !?branches.removeFirst (?let [@AbstractSyntaxInstructionForGrammarAnalysis] brancheZero)
   var maxUsedRowIndex = inRow
   brancheZero.tikzNodeForSyntaxInstruction
     (!?ioRowList,
@@ -599,7 +599,7 @@ override proc @repeatInstructionForGrammarAnalysis.tikzNodeForSyntaxInstruction
 //! isLinear
 //--------------------------------------------------------------------------------------------------
 
-func [@abstractSyntaxInstructionForGrammarAnalysis].displayVertically () -> @Bool {
+func [@AbstractSyntaxInstructionForGrammarAnalysis].displayVertically () -> @Bool {
   result = self.count > 4
   for instruction in self while result do
     result = instruction.isLinear
@@ -608,13 +608,13 @@ func [@abstractSyntaxInstructionForGrammarAnalysis].displayVertically () -> @Boo
 
 //--------------------------------------------------------------------------------------------------
 
-extension @abstractSyntaxInstructionForGrammarAnalysis {
+extension @AbstractSyntaxInstructionForGrammarAnalysis {
   abstract func isLinear () -> @Bool
 }
 
 //--------------------------------------------------------------------------------------------------
 
-extension @nonTerminalInstructionForGrammarAnalysis {
+extension @NonTerminalInstructionForGrammarAnalysis {
   override func isLinear () -> @Bool {
     result = true
   }
@@ -623,7 +623,7 @@ extension @nonTerminalInstructionForGrammarAnalysis {
 
 //--------------------------------------------------------------------------------------------------
 
-extension @selectInstructionForGrammarAnalysis {
+extension @SelectInstructionForGrammarAnalysis {
   override func isLinear () -> @Bool {
     result = false
   }
@@ -631,7 +631,7 @@ extension @selectInstructionForGrammarAnalysis {
 
 //--------------------------------------------------------------------------------------------------
 
-extension @repeatInstructionForGrammarAnalysis {
+extension @RepeatInstructionForGrammarAnalysis {
   override func isLinear () -> @Bool {
     result = false
   }

@@ -26,7 +26,7 @@ syntax extension galgas4Syntax {
   //          Start symbol
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <start_symbol> (?!@galgasDeclarationAST ioDeclarations) {
+  rule <start_symbol> (?!@GalgasDeclarationAST ioDeclarations) {
     repeat
     while
       <declaration> (!?ioDeclarations)
@@ -37,19 +37,19 @@ syntax extension galgas4Syntax {
   //          Rules prototypes
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <formal_parameter_list> (?!@galgasDeclarationAST ioDeclarations,
-                                ![@formalParameterAST] outFormalParameterList)
+  rule <formal_parameter_list> (?!@GalgasDeclarationAST ioDeclarations,
+                                ![@FormalParameterAST] outFormalParameterList)
 
-  rule <semantic_instruction_list> (?!@galgasDeclarationAST ioDeclarations,
-                                    ![@semanticInstructionAST] outInstructionsList)
+  rule <semantic_instruction_list> (?!@GalgasDeclarationAST ioDeclarations,
+                                    ![@SemanticInstructionAST] outInstructionsList)
 
-  rule <formal_input_parameter_list> (?!@galgasDeclarationAST ioDeclarations,
-                                      ![@formalInputParameterAST] outFormalInputParameterList)
+  rule <formal_input_parameter_list> (?!@GalgasDeclarationAST ioDeclarations,
+                                      ![@FormalInputParameterAST] outFormalInputParameterList)
 
-  rule <expression> (?!@galgasDeclarationAST ioDeclarations,
-                     !@semanticExpressionAST outExpression)
+  rule <expression> (?!@GalgasDeclarationAST ioDeclarations,
+                     !@SemanticExpressionAST outExpression)
 
-  rule <type_definition> (?!@galgasDeclarationAST ioDeclarations,
+  rule <type_definition> (?!@GalgasDeclarationAST ioDeclarations,
                           !@LocatedString outTypeName)
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

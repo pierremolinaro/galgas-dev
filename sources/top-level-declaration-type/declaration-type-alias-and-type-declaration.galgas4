@@ -85,7 +85,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <type_definition> (?!@galgasDeclarationAST ioDeclarations,
+  rule <type_definition> (?!@GalgasDeclarationAST ioDeclarations,
                           !@LocatedString outTypeName) {
     <simple_type_definition> (!?ioDeclarations, ?outTypeName)
     repeat
@@ -117,14 +117,14 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <simple_type_definition> (?!@galgasDeclarationAST _ioDeclarations,
+  rule <simple_type_definition> (?!@GalgasDeclarationAST _ioDeclarations,
                                 !@LocatedString outTypeName) {
     $@type$ (?outTypeName)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <simple_type_definition> (?!@galgasDeclarationAST ioDeclarations,
+  rule <simple_type_definition> (?!@GalgasDeclarationAST ioDeclarations,
                                  !@LocatedString outTypeName) {
     $[$
     <type_definition> (!?ioDeclarations, ?outTypeName)
@@ -133,7 +133,7 @@ syntax extension galgas4Syntax {
       outTypeName = makeArrayTypeLName (elementTypeName)
       if not ioDeclarations.implicitTypeDeclarationSet.contains (outTypeName.string) then
         ioDeclarations.implicitTypeDeclarationSet ++= outTypeName.string
-        ioDeclarations.mDeclarationList ++= @arrayTypeDeclarationAST (
+        ioDeclarations.mDeclarationList ++= @ArrayTypeDeclarationAST (
           !isPredefined: false,
           !arrayTypeName: outTypeName,
           !elementTypeName: elementTypeName,
@@ -147,7 +147,7 @@ syntax extension galgas4Syntax {
       outTypeName = makeDictionaryTypeLName (keyTypeName, valueTypeName)
       if not ioDeclarations.implicitTypeDeclarationSet.contains (outTypeName.string) then
         ioDeclarations.implicitTypeDeclarationSet ++= outTypeName.string
-        ioDeclarations.mDeclarationList ++= @dictionaryDeclarationAST (
+        ioDeclarations.mDeclarationList ++= @DictionaryDeclarationAST (
           !isPredefined: false,
           !dictionaryTypeName: outTypeName,
           !keyTypeName: keyTypeName,
@@ -161,7 +161,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <simple_type_definition> (?!@galgasDeclarationAST ioDeclarations,
+  rule <simple_type_definition> (?!@GalgasDeclarationAST ioDeclarations,
                                 !@LocatedString outTypeName) {
     $($
     repeat

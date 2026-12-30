@@ -25,19 +25,19 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <declaration> (?!@galgasDeclarationAST ioDeclarations) {
+  rule <declaration> (?!@GalgasDeclarationAST ioDeclarations) {
     $lexique$
   //--- Lexique Component Name
     $identifier$ (?let @LocatedString lexiqueComponentName)
     ${$
   //--- Parse lexique body
-    var [@lexicalAttributeAST] lexicalAttributeList = @()
-    var [@terminalDeclarationAST] terminalDeclarationList = @()
-    var [@lexicalMessageDeclarationAST] lexicalMessageDeclarationList = @()
-    var [@lexicalListDeclarationAST] lexicalListDeclarationList = @()
-    var [@abstractLexicalRuleAST] lexicalRuleList = @()
-    var [@indexingAST] indexingListAST = @()
-    var [@lexicalRoutineAST] lexicalRoutineAST = []
+    var [@LexicalAttributeAST] lexicalAttributeList = @()
+    var [@TerminalDeclarationAST] terminalDeclarationList = @()
+    var [@LexicalMessageDeclarationAST] lexicalMessageDeclarationList = @()
+    var [@LexicalListDeclarationAST] lexicalListDeclarationList = @()
+    var [@AbstractLexicalRuleAST] lexicalRuleList = @()
+    var [@IndexingAST] indexingListAST = @()
+    var [@LexicalRoutineAST] lexicalRoutineAST = []
     repeat
     while
       <lexical_property_declaration> (!? lexicalAttributeList)
@@ -57,7 +57,7 @@ syntax extension galgas4Syntax {
       <lexical_routine> (!?lexicalRoutineAST)
     end
     $}$
-    ioDeclarations.mDeclarationList ++= @lexiqueComponentAST (
+    ioDeclarations.mDeclarationList ++= @LexiqueComponentAST (
       !isPredefined: false, // Is not predefined
       lexiqueComponentName,
       lexicalAttributeList,
@@ -72,7 +72,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_indexing_declaration> (?![@indexingAST] ioIndexingListAST) {
+  rule <lexical_indexing_declaration> (?![@IndexingAST] ioIndexingListAST) {
     $indexing$
     $identifier$ (?let @LocatedString indexName) indexing (indexingNameDefinition)
     $:$
@@ -82,7 +82,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_message_declaration> (?![@lexicalMessageDeclarationAST] ioLexicalMessageDeclarationList) {
+  rule <lexical_message_declaration> (?![@LexicalMessageDeclarationAST] ioLexicalMessageDeclarationList) {
     $#errorMessage$
     $identifier$ (?let @LocatedString messageName)
     $:$
@@ -92,20 +92,20 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_implicit_rule> (?![@abstractLexicalRuleAST] ioLexicalImplicitRuleList) {
+  rule <lexical_implicit_rule> (?![@AbstractLexicalRuleAST] ioLexicalImplicitRuleList) {
     $rule$
     $list$
     $identifier$ (?let @LocatedString listName)
-    ioLexicalImplicitRuleList ++= @lexicalImplicitRuleAST (listName)
+    ioLexicalImplicitRuleList ++= @LexicalImplicitRuleAST (listName)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_routine> (?![@lexicalRoutineAST] ioLexicalRoutineListAST) {
+  rule <lexical_routine> (?![@LexicalRoutineAST] ioLexicalRoutineListAST) {
     $proc$
     $identifier$ (?let @LocatedString routineName)
     ${$
-    var [@lexicalInstructionAST] instructionList = @()
+    var [@LexicalInstructionAST] instructionList = @()
     repeat
     while
       <lexical_instruction> (!?instructionList)
@@ -116,97 +116,97 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_explicit_rule> (?![@abstractLexicalRuleAST] ioLexicalExplicitRuleList) {
+  rule <lexical_explicit_rule> (?![@AbstractLexicalRuleAST] ioLexicalExplicitRuleList) {
     $rule$
-    <lexical_expression> (?let @lexicalExpressionAST lexicalRuleExpression)
+    <lexical_expression> (?let @LexicalExpressionAST lexicalRuleExpression)
     ${$
-    var [@lexicalInstructionAST] instructionList = @()
+    var [@LexicalInstructionAST] instructionList = @()
     repeat
     while
       <lexical_instruction> (!?instructionList)
     end
     $}$
-    ioLexicalExplicitRuleList ++= @lexicalExplicitRuleAST (lexicalRuleExpression, instructionList)
+    ioLexicalExplicitRuleList ++= @LexicalExplicitRuleAST (lexicalRuleExpression, instructionList)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_instruction> (?![@lexicalInstructionAST] ioInstructionList) {
+  rule <lexical_instruction> (?![@LexicalInstructionAST] ioInstructionList) {
     $send$
-    <lexical_send_instruction> (?let @lexicalInstructionAST instruction)
+    <lexical_send_instruction> (?let @LexicalInstructionAST instruction)
     ioInstructionList ++= instruction
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_output_effective_argument> (!@lexicalRoutineOrFunctionFormalInputArgumentAST outEffectiveArgument) {
+  rule <lexical_output_effective_argument> (!@LexicalRoutineOrFunctionFormalInputArgumentAST outEffectiveArgument) {
     $'char'$ (?let  character)
-    outEffectiveArgument = @lexicalCharacterInputArgumentAST (character)
+    outEffectiveArgument = @LexicalCharacterInputArgumentAST (character)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_output_effective_argument> (!@lexicalRoutineOrFunctionFormalInputArgumentAST outEffectiveArgument) {
+  rule <lexical_output_effective_argument> (!@LexicalRoutineOrFunctionFormalInputArgumentAST outEffectiveArgument) {
     $literalInt$ (?let unsignedValue)
-    outEffectiveArgument = @lexicalUnsignedInputArgumentAST (unsignedValue)
+    outEffectiveArgument = @LexicalUnsignedInputArgumentAST (unsignedValue)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_output_effective_argument> (!@lexicalRoutineOrFunctionFormalInputArgumentAST outEffectiveArgument) {
+  rule <lexical_output_effective_argument> (!@LexicalRoutineOrFunctionFormalInputArgumentAST outEffectiveArgument) {
     let currentLocation = @Location.here
     $*$
-    outEffectiveArgument = @lexicalCurrentCharacterInputArgumentAST (currentLocation)
+    outEffectiveArgument = @LexicalCurrentCharacterInputArgumentAST (currentLocation)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_output_effective_argument> (!@lexicalRoutineOrFunctionFormalInputArgumentAST outEffectiveArgument) {
+  rule <lexical_output_effective_argument> (!@LexicalRoutineOrFunctionFormalInputArgumentAST outEffectiveArgument) {
     $identifier$ (?let idf)
     select
-      outEffectiveArgument = @lexicalAttributeInputArgumentAST (idf)
+      outEffectiveArgument = @LexicalAttributeInputArgumentAST (idf)
     or
       $($
-      var [@lexicalRoutineOrFunctionFormalInputArgumentAST] functionActualArgumentList = @()
+      var [@LexicalRoutineOrFunctionFormalInputArgumentAST] functionActualArgumentList = @()
       repeat
       while
         $!$
-        <lexical_output_effective_argument> (?let @lexicalRoutineOrFunctionFormalInputArgumentAST arg)
+        <lexical_output_effective_argument> (?let @LexicalRoutineOrFunctionFormalInputArgumentAST arg)
         functionActualArgumentList ++= arg
       end
       $)$
-      outEffectiveArgument = @lexicalFunctionInputArgumentAST (idf, functionActualArgumentList)
+      outEffectiveArgument = @LexicalFunctionInputArgumentAST (idf, functionActualArgumentList)
     end
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_expression> (!@lexicalExpressionAST outExpression) {
+  rule <lexical_expression> (!@LexicalExpressionAST outExpression) {
     <lexical_term> (?outExpression)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_term> (!@lexicalExpressionAST outExpression) {
+  rule <lexical_term> (!@LexicalExpressionAST outExpression) {
     <lexical_factor> (?outExpression)
     repeat
     while
       $|$
       <lexical_factor> (?let rightExpression)
-      outExpression = @lexicalOrExpressionAST (outExpression, rightExpression)
+      outExpression = @LexicalOrExpressionAST (outExpression, rightExpression)
     end
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_factor> (!@lexicalExpressionAST outExpression) {
+  rule <lexical_factor> (!@LexicalExpressionAST outExpression) {
     $literal-string$ (?let string)
-    outExpression = @lexicalStringMatchAST (string)
+    outExpression = @LexicalStringMatchAST (string)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_factor> (!@lexicalExpressionAST outExpression) {
+  rule <lexical_factor> (!@LexicalExpressionAST outExpression) {
     $~$
     $($
     var [@LocatedString] stringArray = []
@@ -226,35 +226,35 @@ syntax extension galgas4Syntax {
     end
     $error$
     $identifier$ (?let errorMessage)
-    outExpression = @lexicalStringNotMatchAST (stringArray, advanceOnMatch, errorMessage)
+    outExpression = @LexicalStringNotMatchAST (stringArray, advanceOnMatch, errorMessage)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_factor> (!@lexicalExpressionAST outExpression) {
+  rule <lexical_factor> (!@LexicalExpressionAST outExpression) {
     $'char'$ (?let  character)
     select
-      outExpression = @lexicalCharacterMatchAST (character)
+      outExpression = @LexicalCharacterMatchAST (character)
     or
       $->$
       $'char'$ (?let  upperBound)
-      outExpression = @lexicalCharacterIntervalMatchAST (character, upperBound)
+      outExpression = @LexicalCharacterIntervalMatchAST (character, upperBound)
     end
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_factor> (!@lexicalExpressionAST outExpression) {
+  rule <lexical_factor> (!@LexicalExpressionAST outExpression) {
     $identifier$ (?let @LocatedString characterSet)
-    outExpression = @lexicalCharacterSetMatchAST (characterSet)
+    outExpression = @LexicalCharacterSetMatchAST (characterSet)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_list_declaration> (?![@lexicalListDeclarationAST] ioLexicalListDeclarationList) {
+  rule <lexical_list_declaration> (?![@LexicalListDeclarationAST] ioLexicalListDeclarationList) {
     $list$
     $identifier$ (?let name)
-    var [@sentLexicalAttributeAST] sentAttributeList = @()
+    var [@SentLexicalAttributeAST] sentAttributeList = @()
     repeat
     while
       $!selector:$ (?let selector)
@@ -276,7 +276,7 @@ syntax extension galgas4Syntax {
     $#errorMessage$
     $literal-string$ (?let @LocatedString errorMessage)
     ${$
-    var entryList = [@lexicalListEntryAST] ()
+    var entryList = [@LexicalListEntryAST] ()
     repeat
       <lexical_list_entry> (!?entryList)
     while
@@ -288,7 +288,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_list_entry> (?![@lexicalListEntryAST] ioLexicalListEntryList) {
+  rule <lexical_list_entry> (?![@LexicalListEntryAST] ioLexicalListEntryList) {
     $literal-string$ (?let @LocatedString entrySpelling)
     var nonAtomicSelection = false
     repeat
@@ -312,7 +312,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_property_declaration> (?![@lexicalAttributeAST] ioLexicalAttributeList) {
+  rule <lexical_property_declaration> (?![@LexicalAttributeAST] ioLexicalAttributeList) {
     $var$
     $@type$ (?let @LocatedString typeName)
     $identifier$ (?let @LocatedString name)
@@ -321,10 +321,10 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <terminal_declaration> (?![@terminalDeclarationAST] ioTerminalDeclarationList) {
+  rule <terminal_declaration> (?![@TerminalDeclarationAST] ioTerminalDeclarationList) {
     $case$
     $\$terminal\$$ (?let @LocatedString name) indexing (terminalDeclaration)
-    var sentAttributeList = [@sentLexicalAttributeAST] ()
+    var sentAttributeList = [@SentLexicalAttributeAST] ()
     repeat
     while
       $!selector:$ (?let selector)
@@ -384,15 +384,15 @@ proc lexicalUnicodeTestFunctionAnalysis (!@StringSet outUnicodeTestFunctions) {
 
 //--------------------------------------------------------------------------------------------------
 
-final class @lexiqueComponentAST : @semanticDeclarationAST {
+final class @LexiqueComponentAST : @SemanticDeclarationAST {
   private let @LocatedString mLexiqueComponentName
-  private let [@lexicalAttributeAST] mLexicalPropertyListAST
-  private let [@terminalDeclarationAST] mTerminalDeclarationListAST
-  private let [@lexicalMessageDeclarationAST] mLexicalMessageDeclarationListAST
-  private let [@lexicalListDeclarationAST] mLexicalListDeclarationListAST
-  private let [@abstractLexicalRuleAST] mLexicalRuleListAST
-  private let [@lexicalRoutineAST] mLexicalRoutineListAST
-  private let [@indexingAST] mIndexingListAST
+  private let [@LexicalAttributeAST] mLexicalPropertyListAST
+  private let [@TerminalDeclarationAST] mTerminalDeclarationListAST
+  private let [@LexicalMessageDeclarationAST] mLexicalMessageDeclarationListAST
+  private let [@LexicalListDeclarationAST] mLexicalListDeclarationListAST
+  private let [@AbstractLexicalRuleAST] mLexicalRuleListAST
+  private let [@LexicalRoutineAST] mLexicalRoutineListAST
+  private let [@IndexingAST] mIndexingListAST
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
@@ -402,38 +402,38 @@ final class @lexiqueComponentAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterDeclarationInGraph (?!@semanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
-                                         ?!@equatableExtensionMap _ioEquatableExtensionMap,
-                                         ?!@extensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
-                                         ?!@extensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
-                                         ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
-                                         ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
-                                         ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
+  override proc enterDeclarationInGraph (?!@SemanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
+                                         ?!@EquatableExtensionMap _ioEquatableExtensionMap,
+                                         ?!@ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
+                                         ?!@ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
+                                         ?!@ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
+                                         ?!@ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
+                                         ?![@SemanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
     let key = @LocatedString ("lexique " + self.mLexiqueComponentName, self.mLexiqueComponentName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterDeclarationInSemanticContext (?!@equatableExtensionMap _ioEquatableExtensionMap,
-                                                   let @extensionInitializerForBuildingContext _inExtensionInitializerMapForBuildingContext,
-                                                   let @extensionMethodMapForBuildingContext _inExtensionMethodMapForBuildingContext,
-                                                   let @extensionGetterMapForBuildingContext _inExtensionGetterMapForBuildingContext,
-                                                   let @extensionSetterMapForBuildingContext _inExtensionSetterMapForBuildingContext,
-                                                   ?!@unifiedTypeMap _ioTypeMap,
-                                                   ?!@semanticContext ioSemanticContext) {
+  override proc enterDeclarationInSemanticContext (?!@EquatableExtensionMap _ioEquatableExtensionMap,
+                                                   let @ExtensionInitializerForBuildingContext _inExtensionInitializerMapForBuildingContext,
+                                                   let @ExtensionMethodMapForBuildingContext _inExtensionMethodMapForBuildingContext,
+                                                   let @ExtensionGetterMapForBuildingContext _inExtensionGetterMapForBuildingContext,
+                                                   let @ExtensionSetterMapForBuildingContext _inExtensionSetterMapForBuildingContext,
+                                                   ?!@UnifiedTypeMap _ioTypeMap,
+                                                   ?!@SemanticContext ioSemanticContext) {
   //-------------------------------------- Build lexical attribute map
-    let @lexicalTypeMap lexicalTypeMap = gLexicalTypeMap
-    var @lexicalAttributeMap lexicalAttributeMap = @()
+    let @LexicalTypeMap lexicalTypeMap = gLexicalTypeMap
+    var @LexicalAttributeMap lexicalAttributeMap = @()
     buildLexicalPropertyMap (
      lexicalTypeMap,
      self.mLexicalPropertyListAST,
      !?lexicalAttributeMap
     )
   //--------------------------------------
-    var @terminalMap terminalMap = @()
+    var @TerminalMap terminalMap = @()
     for terminal in self.mTerminalDeclarationListAST do
-      var argumentTypeList = [@lexicalSentValue] ()
+      var argumentTypeList = [@LexicalSentValue] ()
       for entry in terminal.mSentAttributeList do
         lexicalAttributeMap.searchKey (entry.mAttributeName, ?let attributeLexicalType)
         argumentTypeList ++= @(entry.mFormalSelector, entry.mAttributeName.string, attributeLexicalType)
@@ -442,7 +442,7 @@ final class @lexiqueComponentAST : @semanticDeclarationAST {
     end
   //---
     for lexicalList in self.mLexicalListDeclarationListAST do
-      var argumentTypeList = [@lexicalSentValue] ()
+      var argumentTypeList = [@LexicalSentValue] ()
       for entry in lexicalList.mSentAttributeList do
         lexicalAttributeMap.searchKey (entry.mAttributeName, ?let attributeLexicalType)
         argumentTypeList ++= @(entry.mFormalSelector, entry.mAttributeName.string, attributeLexicalType)
@@ -465,17 +465,17 @@ final class @lexiqueComponentAST : @semanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc semanticAnalysis (?![@LocatedString] _ioUsefulnessRootEntities,
-                                  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
+                                  ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
                                   let @String _inProductDirectory,
-                                  let @semanticContext inSemanticContext,
-                                  ?!@unifiedTypeMap _ioTypeMap,
-                                  let @predefinedTypes _inPredefinedTypes,
-                                  ?![@semanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
+                                  let @SemanticContext inSemanticContext,
+                                  ?!@UnifiedTypeMap _ioTypeMap,
+                                  let @PredefinedTypes _inPredefinedTypes,
+                                  ?![@SemanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
   //--- Useful entities graph
     let nameForUsefulness = lexiqueNameForUsefulEntitiesGraph (self.mLexiqueComponentName)
     !?ioUsefulEntitiesGraph.addNode (nameForUsefulness, nameForUsefulness)
   //-------------------------------------- Lexical attribute type name map
-    let @lexicalTypeMap lexicalTypeMap = gLexicalTypeMap
+    let @LexicalTypeMap lexicalTypeMap = gLexicalTypeMap
   //-------------------------------------- Build lexical routine map
     buildLexicalRoutineMap (?let lexicalRoutineMap)
   //-------------------------------------- Build lexical function map
@@ -483,15 +483,15 @@ final class @lexiqueComponentAST : @semanticDeclarationAST {
   //-------------------------------------- Unicode test functions
     lexicalUnicodeTestFunctionAnalysis (?let unicodeTestFunctions)
   //--------------------------------------
-    var @lexiqueAnalysisContext lexiqueAnalysisContext = @(
+    var @LexiqueAnalysisContext lexiqueAnalysisContext = @(
       self.mLexiqueComponentName.string,
       lexicalRoutineMap,
       lexicalFunctionMap,
-      @lexicalMessageMap (),
-      @terminalMap (),
-      [@terminalAST] (),
-      @lexicalAttributeMap (),
-      @lexicalExplicitTokenListMapMap (),
+      @LexicalMessageMap (),
+      @TerminalMap (),
+      [@TerminalAST] (),
+      @LexicalAttributeMap (),
+      @LexicalExplicitTokenListMapMap (),
       @(),
       unicodeTestFunctions
     )
@@ -507,7 +507,7 @@ final class @lexiqueComponentAST : @semanticDeclarationAST {
       if terminal.mStyle.string.count > 0 then
         inSemanticContext.projectSettings.lexicalStyleMap.search (terminal.mStyle, ?*, ?terminalStyleIndex)
       end
-      var argumentTypeList = [@lexicalSentValue] ()
+      var argumentTypeList = [@LexicalSentValue] ()
       for attribute in terminal.mSentAttributeList do
         lexiqueAnalysisContext.mLexicalAttributeMap.searchKey (attribute.mAttributeName, ?let attributeLexicalType)
         argumentTypeList ++= @(attribute.mFormalSelector, attribute.mAttributeName.string, attributeLexicalType)
@@ -526,13 +526,13 @@ final class @lexiqueComponentAST : @semanticDeclarationAST {
       if property.mStyle.string.count > 0 then
         inSemanticContext.projectSettings.lexicalStyleMap.search (property.mStyle, ?*, ?terminalStyleIndex)
       end
-      var argumentTypeList = [@lexicalSentValue] ()
+      var argumentTypeList = [@LexicalSentValue] ()
       for attribute in property.mSentAttributeList do
         lexiqueAnalysisContext.mLexicalAttributeMap.searchKey (attribute.mAttributeName, ?let attributeLexicalType)
         argumentTypeList ++= @(attribute.mFormalSelector, attribute.mAttributeName.string, attributeLexicalType)
       end
-      var @lexicalExplicitTokenListMap lexicalTokenListMap = @()
-      var tokenSortedlist = @sortedTokenArray ()
+      var @LexicalExplicitTokenListMap lexicalTokenListMap = @()
+      var tokenSortedlist = @SortedTokenArray ()
       for entry in property.mEntryList do
         let syntaxErrorMessage = property.mSyntaxErrorMessage.string.replacing ("%K", !by: entry.mTerminalSpelling.string)
         lexiqueAnalysisContext.mTerminalList ++= @(
@@ -606,7 +606,7 @@ final class @lexiqueComponentAST : @semanticDeclarationAST {
         inSemanticContext.projectSettings.lexicalStyleMap.count
       )
     //---
-      ioSemanticDeclarationListForGeneration ++= @lexiqueDeclarationForGeneration (
+      ioSemanticDeclarationListForGeneration ++= @LexiqueDeclarationForGeneration (
         !infoMessage: "",
         !generateHeader: true,
         !implementationCppFileName: "lexique-" + self.mLexiqueComponentName.string.fileNameRepresentation,
@@ -627,10 +627,10 @@ final class @lexiqueComponentAST : @semanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 private func headerZone2 (?@String lexique_identifier,
-                          ?[@lexicalListDeclarationAST] delimitor_list_list,
-                          ?@lexiqueAnalysisContext lexique_analysis_context,
-                          ?[@indexingAST] indexing_list,
-                          ?[@lexicalRoutineAST] lexical_routine_list) -> @String {
+                          ?[@LexicalListDeclarationAST] delimitor_list_list,
+                          ?@LexiqueAnalysisContext lexique_analysis_context,
+                          ?[@IndexingAST] indexing_list,
+                          ?[@LexicalRoutineAST] lexical_routine_list) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //   LEXIQUE  #(!lexique_identifier)#
@@ -739,14 +739,14 @@ class Lexique_#(!lexique_identifier)# : public Lexique {
 
 private func implementationZone2Galgas3 (?@String lexique_identifier,
                                          ?@Bool use_loop_local_variable,
-                                         ?@lexicalAttributeMap lexical_attribute_map,
-                                         ?@lexicalMessageMap lexical_message_map,
-                                         ?[@terminalAST] terminal_list,
-                                         ?@lexicalExplicitTokenListMapMap lexical_token_list_map,
+                                         ?@LexicalAttributeMap lexical_attribute_map,
+                                         ?@LexicalMessageMap lexical_message_map,
+                                         ?[@TerminalAST] terminal_list,
+                                         ?@LexicalExplicitTokenListMapMap lexical_token_list_map,
                                          ?@StringSet strings_in_explicit_rules,
-                                         ?[@abstractLexicalRuleAST] lexical_rule_list,
-                                         ?[@lexicalRoutineAST] lexical_routine_list,
-                                         ?@lexiqueAnalysisContext lexique_analysis_context,
+                                         ?[@AbstractLexicalRuleAST] lexical_rule_list,
+                                         ?[@LexicalRoutineAST] lexical_routine_list,
+                                         ?@LexiqueAnalysisContext lexique_analysis_context,
                                          ?@String lexique_component_name) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
@@ -1031,11 +1031,11 @@ end)#\n  } ;
 //--------------------------------------------------------------------------------------------------
 
  private func lexiqueSwiftUIImplementationZone2 (?@String lexique_class_name,
-                                          ?@lexicalAttributeMap lexical_attribute_map,
-                                          ?[@abstractLexicalRuleAST] lexical_rule_list,
-                                          ?[@lexicalRoutineAST] lexical_routine_list,
-                                          ?@lexiqueAnalysisContext lexique_analysis_context,
-                                          ?[@indexingAST] indexing_list,
+                                          ?@LexicalAttributeMap lexical_attribute_map,
+                                          ?[@AbstractLexicalRuleAST] lexical_rule_list,
+                                          ?[@LexicalRoutineAST] lexical_routine_list,
+                                          ?@LexiqueAnalysisContext lexique_analysis_context,
+                                          ?[@IndexingAST] indexing_list,
                                           ?@U32 lexical_style_count) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------

@@ -22,13 +22,13 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-graph @usefulEntitiesGraph : @LocatedString {
+graph @UsefulEntitiesGraph : @LocatedString {
   #insertSetter addNode #errorMessage "the '%K' entity is already declared at %L"
 }
 
 //--------------------------------------------------------------------------------------------------
 
-map @uselessEntityLocationMap {
+map @UselessEntityLocationMap {
   public let @String mUnusedEntityName
   public let @Location mLocation
   #insertSetter insertKey #errorMessage "--- %K INTERNAL ERROR ---"
@@ -45,7 +45,7 @@ func stringSetFrom (?lstringArray: [@LocatedString] inArray) -> @StringSet {
 
 //--------------------------------------------------------------------------------------------------
 
-proc checkUsefulEntities (let @usefulEntitiesGraph inUsefulEntitiesGraph,
+proc checkUsefulEntities (let @UsefulEntitiesGraph inUsefulEntitiesGraph,
                           let [@LocatedString] inRootEntities,
                           let @String _inProductDirectory) {
   if @BuildOptionValue.checkEntityUsefulness, @Application.errorCount == 0 then
@@ -63,7 +63,7 @@ proc checkUsefulEntities (let @usefulEntitiesGraph inUsefulEntitiesGraph,
       let usefullEntitySet = stringSetFrom (!lstringArray: usefullEntityList)
       let allEntitySet = @StringSet (!array: inUsefulEntitiesGraph.keyList)
       let unusedEntities = allEntitySet - usefullEntitySet
-      var @uselessEntityLocationMap uselessEntityLocationMap = @()
+      var @UselessEntityLocationMap uselessEntityLocationMap = @()
       for key in unusedEntities do
         let loc = inUsefulEntitiesGraph.locationForKey (key)
         if loc == .nowhere then

@@ -17,7 +17,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-filewrapper @libpmFileWrapper : "../libpm" {
+filewrapper @LibpmFileWrapper : "../libpm" {
   #textFileExtension "h"
   #textFileExtension "cpp"
   #textFileExtension "c"
@@ -34,7 +34,7 @@ filewrapper @libpmFileWrapper : "../libpm" {
 //--------------------------------------------------------------------------------------------------
 
 proc updateLIBPMatPath (let @String inLIBPMPath ) {
-  let fw = @libpmFileWrapper.contents ()
+  let fw = @LibpmFileWrapper.contents ()
 //--- Create directories
   for value in fw.allDirectoryPaths do
     let @String actualDirectory = inLIBPMPath + value

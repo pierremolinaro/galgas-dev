@@ -21,8 +21,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction> (?!@galgasDeclarationAST ioDeclarations,
-                               !@semanticInstructionAST outInstruction) {
+  rule <semantic_instruction> (?!@GalgasDeclarationAST ioDeclarations,
+                               !@SemanticInstructionAST outInstruction) {
     $super$
     $.$
     $init$
@@ -30,7 +30,7 @@ syntax extension galgas4Syntax {
     $($
     <output_expression_list> (!?ioDeclarations, ?let actualParameterList)
     $)$
-    outInstruction = @superInitInstructionAST (
+    outInstruction = @SuperInitInstructionAST (
       instructionLocation,
       actualParameterList
     )
@@ -42,12 +42,12 @@ syntax extension galgas4Syntax {
 
 //--------------------------------------------------------------------------------------------------
 
-final class @superInitInstructionAST : @semanticInstructionAST {
-  private let [@actualOutputArgumentAST] mActualParameterList
+final class @SuperInitInstructionAST : @SemanticInstructionAST {
+  private let [@ActualOutputArgumentAST] mActualParameterList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInstructionInSemanticContext (?!@unifiedTypeMap ioTypeMap) {
+  override proc enterInstructionInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
     for expression in self.mActualParameterList do
       expression.mExpression.enterExpressionInSemanticContext (!?ioTypeMap)
     end
@@ -57,11 +57,11 @@ final class @superInitInstructionAST : @semanticInstructionAST {
 
   override proc analyzeSemanticInstruction  (
                         let @LocatedString inUsefulnessCallerEntityName,
-                        ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                        let @analysisContext inAnalysisContext,
-                        ?!@unifiedTypeMap ioTypeMap,
-                        ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
-                        ?!@localVarManager ioVariableMap) {
+                        ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                        let @AnalysisContext inAnalysisContext,
+                        ?!@UnifiedTypeMap ioTypeMap,
+                        ?![@SemanticInstructionForGeneration] ioInstructionListForGeneration,
+                        ?!@LocalVarManager ioVariableMap) {
   //--- Check the call occurs in an class initializer
    if let selfAvailable = inAnalysisContext.selfAvailability as? available,
         selfAvailable.selfMutability == .initializer,
@@ -86,7 +86,7 @@ final class @superInitInstructionAST : @semanticInstructionAST {
      //--- Mark super initializer usefull (TODO)
 
      //--- Analyze argument list
-        var actualParameterListForGeneration = [@semanticExpressionForGeneration] ()
+        var actualParameterListForGeneration = [@SemanticExpressionForGeneration] ()
         for formalArg in formalSignature, actualArg in self.mActualParameterList do
           actualArg.mExpression.analyzeSemanticExpression
             (!usefulnessCallerEntityName: inUsefulnessCallerEntityName,
@@ -95,7 +95,7 @@ final class @superInitInstructionAST : @semanticInstructionAST {
             inAnalysisContext,
             !?ioTypeMap,
             !?ioVariableMap,
-            ?@semanticExpressionForGeneration expression
+            ?@SemanticExpressionForGeneration expression
           )
           checkAssignmentTypeWithImplicitGetterCall (
             !targetType: formalArg.mFormalArgumentType,
@@ -115,7 +115,7 @@ final class @superInitInstructionAST : @semanticInstructionAST {
           actualParameterListForGeneration ++= expression
         end
       //--- Generate instructions
-        ioInstructionListForGeneration ++= @superInitInstructionForGeneration (
+        ioInstructionListForGeneration ++= @SuperInitInstructionForGeneration (
           self.mInstructionLocation,
           formalSignature.initializerSignature,
           actualParameterListForGeneration,
@@ -137,10 +137,10 @@ final class @superInitInstructionAST : @semanticInstructionAST {
 //! GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @superInitInstructionForGeneration : @semanticInstructionForGeneration {
+final class @SuperInitInstructionForGeneration : @SemanticInstructionForGeneration {
   private let @Location mInstructionLocation
   private let @String mSuperInitializerSignature
-  private let [@semanticExpressionForGeneration] mActualParameterList
+  private let [@SemanticExpressionForGeneration] mActualParameterList
   private let @String mSuperTypeName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

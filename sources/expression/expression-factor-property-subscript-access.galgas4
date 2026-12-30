@@ -23,17 +23,17 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <factor> (?!@galgasDeclarationAST ioDeclarations,
-                !@semanticExpressionAST outExpression ) {
+  rule <factor> (?!@GalgasDeclarationAST ioDeclarations,
+                !@SemanticExpressionAST outExpression ) {
     <primary> (!?ioDeclarations, ?outExpression)
     repeat
     while
       $[$
       <non_empty_output_expression_list> (
         !?ioDeclarations,
-        ?let [@actualOutputArgumentAST] expressionList
+        ?let [@ActualOutputArgumentAST] expressionList
       )
-      outExpression = @subcriptReadAccessExpressionAST (
+      outExpression = @SubcriptReadAccessExpressionAST (
         outExpression,
         expressionList,
         .here
@@ -43,7 +43,7 @@ syntax extension galgas4Syntax {
       $.$
       $identifier$ (?let structFieldName)
       select
-        outExpression = @structPropertyAccessExpressionAST (
+        outExpression = @StructPropertyAccessExpressionAST (
           structFieldName.location,
           outExpression,
           structFieldName
@@ -52,10 +52,10 @@ syntax extension galgas4Syntax {
         let getterName = structFieldName
         let startLocation = @Location.next
         $($
-        <output_expression_list> (!?ioDeclarations, ?let [@actualOutputArgumentAST] expressionList)
+        <output_expression_list> (!?ioDeclarations, ?let [@ActualOutputArgumentAST] expressionList)
         let endLocation = @Location.here
         $)$
-        outExpression = @getterCallExpressionAST (
+        outExpression = @GetterCallExpressionAST (
           outExpression,
           getterName,
           expressionList,
@@ -73,26 +73,26 @@ syntax extension galgas4Syntax {
 //!   Property Access
 //--------------------------------------------------------------------------------------------------
 
-final class @structPropertyAccessExpressionAST : @semanticExpressionAST {
+final class @StructPropertyAccessExpressionAST : @SemanticExpressionAST {
   private let @Location operatorLocation
-  private let @semanticExpressionAST mExpression
+  private let @SemanticExpressionAST mExpression
   private let @LocatedString propertyName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterExpressionInSemanticContext (?!@unifiedTypeMap _ioTypeMap ) {
+  override proc enterExpressionInSemanticContext (?!@UnifiedTypeMap _ioTypeMap ) {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticExpression
                       (?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
-                      ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                      ?inferenceType: let @unifiedTypeMapEntry _inType,
-                      let @analysisContext inAnalysisContext,
-                      ?!@unifiedTypeMap ioTypeMap,
-                      ?!@localVarManager ioVariableMap,
-                      !@semanticExpressionForGeneration outExpressionGeneration ) {
+                      ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                      ?inferenceType: let @UnifiedTypeMapEntry _inType,
+                      let @AnalysisContext inAnalysisContext,
+                      ?!@UnifiedTypeMap ioTypeMap,
+                      ?!@LocalVarManager ioVariableMap,
+                      !@SemanticExpressionForGeneration outExpressionGeneration ) {
   //--- Expression analysis
     self.mExpression.analyzeSemanticExpression
       (!usefulnessCallerEntityName: inUsefulnessCallerEntityName,
@@ -101,13 +101,13 @@ final class @structPropertyAccessExpressionAST : @semanticExpressionAST {
       inAnalysisContext,
       !?ioTypeMap,
       !?ioVariableMap,
-      ?let @semanticExpressionForGeneration exprGeneration
+      ?let @SemanticExpressionForGeneration exprGeneration
     )
   //--- Check field access availability
-    let @unifiedTypeMapEntry expressionType = exprGeneration.mResultType
+    let @UnifiedTypeMapEntry expressionType = exprGeneration.mResultType
     let propertyMap = expressionType.definition.propertyMap
     if let prop = propertyMap [self.propertyName] then
-      if exprGeneration is @selfInExpressionForGeneration then
+      if exprGeneration is @SelfInExpressionForGeneration then
         !?ioVariableMap.searchForReadAccess
           (@("self." + self.propertyName, self.propertyName),
           ?3*
@@ -115,7 +115,7 @@ final class @structPropertyAccessExpressionAST : @semanticExpressionAST {
       end
       prop.mAccessControl.checkGetAccess (inAnalysisContext.selfAvailability, self.propertyName)
     //--- Generate expression
-      outExpressionGeneration = @propertyAccessExpressionForGeneration (
+      outExpressionGeneration = @PropertyAccessExpressionForGeneration (
         prop.mPropertyType,
         self.operatorLocation,
         exprGeneration,
@@ -130,7 +130,7 @@ final class @structPropertyAccessExpressionAST : @semanticExpressionAST {
           + theGetter.mArgumentTypeList.count + ")"
           spoil outExpressionGeneration
         else
-          outExpressionGeneration = @getterCallExpressionForGeneration (
+          outExpressionGeneration = @GetterCallExpressionForGeneration (
             theGetter.mReturnedType,
             self.propertyName.location,
             theGetter.mKind,
@@ -162,8 +162,8 @@ final class @structPropertyAccessExpressionAST : @semanticExpressionAST {
 
 //--------------------------------------------------------------------------------------------------
 
-final class @propertyAccessExpressionForGeneration : @semanticExpressionForGeneration {
-  private let @semanticExpressionForGeneration expression
+final class @PropertyAccessExpressionForGeneration : @SemanticExpressionForGeneration {
+  private let @SemanticExpressionForGeneration expression
   private let @String structFieldName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -195,14 +195,14 @@ final class @propertyAccessExpressionForGeneration : @semanticExpressionForGener
 //!   Subscript read Access
 //--------------------------------------------------------------------------------------------------
 
-final class @subcriptReadAccessExpressionAST : @semanticExpressionAST {
-  private let @semanticExpressionAST mExpression
-  private let [@actualOutputArgumentAST] actualArgumentList
+final class @SubcriptReadAccessExpressionAST : @SemanticExpressionAST {
+  private let @SemanticExpressionAST mExpression
+  private let [@ActualOutputArgumentAST] actualArgumentList
   private let @Location endOfArgsLocation
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterExpressionInSemanticContext (?!@unifiedTypeMap ioTypeMap) {
+  override proc enterExpressionInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
     for expression in self.actualArgumentList do
       expression.mExpression.enterExpressionInSemanticContext (!?ioTypeMap)
     end
@@ -212,12 +212,12 @@ final class @subcriptReadAccessExpressionAST : @semanticExpressionAST {
 
   override proc analyzeSemanticExpression
                                   (?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
-                                  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  ?inferenceType: let @unifiedTypeMapEntry _inType,
-                                  let @analysisContext inAnalysisContext,
-                                  ?!@unifiedTypeMap ioTypeMap,
-                                  ?!@localVarManager ioVariableMap,
-                                  !@semanticExpressionForGeneration outExpression ) {
+                                  ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                                  ?inferenceType: let @UnifiedTypeMapEntry _inType,
+                                  let @AnalysisContext inAnalysisContext,
+                                  ?!@UnifiedTypeMap ioTypeMap,
+                                  ?!@LocalVarManager ioVariableMap,
+                                  !@SemanticExpressionForGeneration outExpression ) {
   //--- Receiver analysis
     self.mExpression.analyzeSemanticExpression
       (!usefulnessCallerEntityName: inUsefulnessCallerEntityName,
@@ -226,16 +226,16 @@ final class @subcriptReadAccessExpressionAST : @semanticExpressionAST {
       inAnalysisContext,
       !?ioTypeMap,
       !?ioVariableMap,
-      ?let @semanticExpressionForGeneration expression
+      ?let @SemanticExpressionForGeneration expression
     )
-    let @unifiedTypeMapEntry expressionType = expression.mResultType
+    let @UnifiedTypeMapEntry expressionType = expression.mResultType
   //--- subcript invocation signature
     let invocationSignature = self.actualArgumentList.subcriptSignature
   //--- Check subcript availability
     let subcriptMap = expressionType.definition.readSubscriptMap
     if let aSubscript = subcriptMap [invocationSignature] then
     //--- Check effective argument list
-      var semanticExpressionListForGeneration = [@semanticExpressionForGeneration] ()
+      var semanticExpressionListForGeneration = [@SemanticExpressionForGeneration] ()
       for formalArg in aSubscript.argumentTypeList, actualArg in self.actualArgumentList do
         actualArg.mExpression.analyzeSemanticExpression (
           !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
@@ -244,7 +244,7 @@ final class @subcriptReadAccessExpressionAST : @semanticExpressionAST {
           inAnalysisContext,
           !?ioTypeMap,
           !?ioVariableMap,
-          ?@semanticExpressionForGeneration expression
+          ?@SemanticExpressionForGeneration expression
         )
         checkAssignmentTypeWithImplicitGetterCall (
           !targetType: formalArg.mFormalArgumentType,
@@ -263,7 +263,7 @@ final class @subcriptReadAccessExpressionAST : @semanticExpressionAST {
         semanticExpressionListForGeneration ++= expression
       end
     //--- Generate expression
-      outExpression = @subcriptReadAccessExpressionForGeneration (
+      outExpression = @SubcriptReadAccessExpressionForGeneration (
         aSubscript.valueType,
         self.endOfArgsLocation,
         expression,
@@ -281,10 +281,10 @@ final class @subcriptReadAccessExpressionAST : @semanticExpressionAST {
 
 //--------------------------------------------------------------------------------------------------
 
-final class @subcriptReadAccessExpressionForGeneration : @semanticExpressionForGeneration {
-  private let @semanticExpressionForGeneration expression
+final class @SubcriptReadAccessExpressionForGeneration : @SemanticExpressionForGeneration {
+  private let @SemanticExpressionForGeneration expression
   private let @String subcriptInvocationName
-  private let [@semanticExpressionForGeneration] actualExpressionList
+  private let [@SemanticExpressionForGeneration] actualExpressionList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

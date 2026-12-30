@@ -19,8 +19,8 @@
 //! AST
 //--------------------------------------------------------------------------------------------------
 
-final class @repeatInstruction : @syntaxInstructionAST {
-  private let [@syntaxInstructionAST] mRepeatedInstructionList
+final class @RepeatInstruction : @SyntaxInstructionAST {
+  private let [@SyntaxInstructionAST] mRepeatedInstructionList
   private let @Location mEndOf_repeated_instructions_branch
   private let [@SyntaxInstructionListAST] mRepeatBranchList
   private let @Location mEndOf_repeat_instruction
@@ -34,22 +34,22 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <syntax_instruction> (?!@galgasDeclarationAST ioDeclarations,
-                            !@syntaxInstructionAST outInstruction ) {
+  rule <syntax_instruction> (?!@GalgasDeclarationAST ioDeclarations,
+                            !@SyntaxInstructionAST outInstruction ) {
     $repeat$
     let mRepeatInstructionLocation = @Location.here
-    <syntax_instruction_list>(!?ioDeclarations, ?let [@syntaxInstructionAST] mRepeatedInstructionList)
+    <syntax_instruction_list>(!?ioDeclarations, ?let [@SyntaxInstructionAST] mRepeatedInstructionList)
     let endOf_repeated_instructions = @Location.here
     var mRepeatBranchList = [@SyntaxInstructionListAST] ()
     repeat
       $while$
-      <syntax_instruction_list> (!?ioDeclarations, ?let [@syntaxInstructionAST] mInstructionList)
+      <syntax_instruction_list> (!?ioDeclarations, ?let [@SyntaxInstructionAST] mInstructionList)
       mRepeatBranchList ++= @( mInstructionList, @Location.here)
     while
     end
     $end$
     let endOf_repeat_instruction = @Location.here
-    outInstruction = @repeatInstruction (
+    outInstruction = @RepeatInstruction (
       mRepeatInstructionLocation,
       mRepeatedInstructionList,
       endOf_repeated_instructions,
@@ -66,15 +66,15 @@ syntax extension galgas4Syntax {
 //! TRANSFORM
 //--------------------------------------------------------------------------------------------------
 
-override proc @repeatInstruction.transformInstructionForGrammarAnalysis
-  (?!usedTerminalMap:@terminalSymbolsMapForGrammarAnalysis ioActuallyUsedTerminalSymbolMap,
-  ?nonTerminalSymbolMap:let @nonTerminalSymbolMapForGrammarAnalysis inNonTerminalSymbolMap,
+override proc @RepeatInstruction.transformInstructionForGrammarAnalysis
+  (?!usedTerminalMap:@TerminalSymbolsMapForGrammarAnalysis ioActuallyUsedTerminalSymbolMap,
+  ?nonTerminalSymbolMap:let @NonTerminalSymbolMapForGrammarAnalysis inNonTerminalSymbolMap,
   ?!addedTerminalIndex:@U32 ioAddedNonTerminalIndex,
-  ?![@abstractSyntaxInstructionForGrammarAnalysis] ioSyntaxInstructionList ) {
+  ?![@AbstractSyntaxInstructionForGrammarAnalysis] ioSyntaxInstructionList ) {
   let @U32 addedNonTerminalIndex = ioAddedNonTerminalIndex
   ioAddedNonTerminalIndex += 1
 
-  var repeatedInstructionList = [@abstractSyntaxInstructionForGrammarAnalysis] ()
+  var repeatedInstructionList = [@AbstractSyntaxInstructionForGrammarAnalysis] ()
   transformInstructionListForGrammarAnalysis (
     self.mRepeatedInstructionList,
     !?usedTerminalMap:ioActuallyUsedTerminalSymbolMap,
@@ -82,10 +82,10 @@ override proc @repeatInstruction.transformInstructionForGrammarAnalysis
     !?addedTerminalIndex:ioAddedNonTerminalIndex,
     !?repeatedInstructionList
   )
-  var repeatBranchList = [[@abstractSyntaxInstructionForGrammarAnalysis]] [repeatedInstructionList]
+  var repeatBranchList = [[@AbstractSyntaxInstructionForGrammarAnalysis]] [repeatedInstructionList]
 
   for entry in self.mRepeatBranchList do
-    var syntaxInstructionList = [@abstractSyntaxInstructionForGrammarAnalysis] ()
+    var syntaxInstructionList = [@AbstractSyntaxInstructionForGrammarAnalysis] ()
     transformInstructionListForGrammarAnalysis (
       entry.mSyntaxInstructionList,
       !?usedTerminalMap:ioActuallyUsedTerminalSymbolMap,
@@ -96,7 +96,7 @@ override proc @repeatInstruction.transformInstructionForGrammarAnalysis
     repeatBranchList ++= syntaxInstructionList
   end
 
-  ioSyntaxInstructionList ++= @repeatInstructionForGrammarAnalysis (
+  ioSyntaxInstructionList ++= @RepeatInstructionForGrammarAnalysis (
     self.mInstructionLocation,
     repeatBranchList,
     addedNonTerminalIndex
@@ -107,19 +107,19 @@ override proc @repeatInstruction.transformInstructionForGrammarAnalysis
 //! SEMANTICS
 //--------------------------------------------------------------------------------------------------
 
-override proc @repeatInstruction.analyzeSyntaxInstruction
+override proc @RepeatInstruction.analyzeSyntaxInstruction
   (let @LocatedString inUsefulnessCallerEntityName,
-  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-  let @analysisContext inAnalysisContext,
-                                ?!@unifiedTypeMap ioTypeMap,
+  ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+  let @AnalysisContext inAnalysisContext,
+                                ?!@UnifiedTypeMap ioTypeMap,
   let @Bool inHasTranslateFeature,
-  let @terminalMap inTerminalMap,
+  let @TerminalMap inTerminalMap,
   let @String inLexiqueName,
-  let @nonterminalMap inNonterminalMap,
+  let @NonterminalMap inNonterminalMap,
   let @String inComponentName,
   let @StringSet inIndexNameSet,
-  ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
-  ?!@localVarManager ioVariableMap,
+  ?![@SemanticInstructionForGeneration] ioInstructionListForGeneration,
+  ?!@LocalVarManager ioVariableMap,
   ?!@U32 ioSelectMethodCount
 ) {
   let @U32 choiceIndex = ioSelectMethodCount
@@ -145,7 +145,7 @@ override proc @repeatInstruction.analyzeSyntaxInstruction
     ?let repeated_instructionList
   )
 //--- 'while' blocks
-  var [@semanticInstructionListForGeneration] listOfSemanticInstructionListForGeneration = @()
+  var [@SemanticInstructionListForGeneration] listOfSemanticInstructionListForGeneration = @()
   for repeatBranch in self.mRepeatBranchList do
     analyzeSyntaxInstructionList (
       inUsefulnessCallerEntityName,
@@ -169,7 +169,7 @@ override proc @repeatInstruction.analyzeSyntaxInstruction
 //--- End block
   !?ioVariableMap.closeOverride (self.mEndOf_repeat_instruction)
 //---
-  ioInstructionListForGeneration ++= @repeatInstructionForGeneration (
+  ioInstructionListForGeneration ++= @RepeatInstructionForGeneration (
     self.mInstructionLocation,
     inComponentName,
     choiceIndex,
@@ -183,31 +183,31 @@ override proc @repeatInstruction.analyzeSyntaxInstruction
 //! GENERATION TYPES
 //--------------------------------------------------------------------------------------------------
 
-final class @repeatInstructionForGeneration : @syntaxInstructionForGeneration {
+final class @RepeatInstructionForGeneration : @SyntaxInstructionForGeneration {
   private let @String mSyntaxComponentName
   private let @U32 mChoiceIndex
-  private let [@semanticInstructionForGeneration] m_repeated_instructionList
+  private let [@SemanticInstructionForGeneration] m_repeated_instructionList
   private let @Location mEndOfRepeatedInstructions
-  private let [@semanticInstructionListForGeneration] mListOfSemanticInstructionListForGeneration
+  private let [@SemanticInstructionListForGeneration] mListOfSemanticInstructionListForGeneration
 }
 
 //--------------------------------------------------------------------------------------------------
 //! SYNTAX SIGNATURE
 //--------------------------------------------------------------------------------------------------
 
-override proc @repeatInstructionForGeneration.appendSyntaxSignature
+override proc @RepeatInstructionForGeneration.appendSyntaxSignature
   (let @String inPosfix,
-  ?![@semanticInstructionForGeneration] ioInstructionListForGeneration
+  ?![@SemanticInstructionForGeneration] ioInstructionListForGeneration
 ) {
   let repeated_instructionList = syntaxSignatureOfInstructionList (inPosfix, self.m_repeated_instructionList)
-  var listOfSemanticInstructionListForGeneration = [@semanticInstructionListForGeneration] ()
+  var listOfSemanticInstructionListForGeneration = [@SemanticInstructionListForGeneration] ()
   for entry in self.mListOfSemanticInstructionListForGeneration do
     listOfSemanticInstructionListForGeneration ++= @(
       syntaxSignatureOfInstructionList (inPosfix, entry.mInstructionList),
       entry.mEndOfInstructionList)
   end
 //---
-  ioInstructionListForGeneration ++= @repeatInstructionForGeneration (
+  ioInstructionListForGeneration ++= @RepeatInstructionForGeneration (
     self.mInstructionLocation,
     self.mSyntaxComponentName,
     self.mChoiceIndex,
@@ -221,9 +221,9 @@ override proc @repeatInstructionForGeneration.appendSyntaxSignature
 //! COMPARE SYNTAX SIGNATURE
 //--------------------------------------------------------------------------------------------------
 
-override func @repeatInstructionForGeneration.compareInstructionSyntaxSignature
-  (?let @semanticInstructionForGeneration inTestedInstruction ) ->@Bool {
-  if let si = inTestedInstruction as? @repeatInstructionForGeneration then
+override func @RepeatInstructionForGeneration.compareInstructionSyntaxSignature
+  (?let @SemanticInstructionForGeneration inTestedInstruction ) ->@Bool {
+  if let si = inTestedInstruction as? @RepeatInstructionForGeneration then
     result = compareSyntaxSignature (self.m_repeated_instructionList, si.m_repeated_instructionList, si.mEndOfRepeatedInstructions)
     if result & (self.mListOfSemanticInstructionListForGeneration.count != si.mListOfSemanticInstructionListForGeneration.count) then
       error si.mInstructionLocation
@@ -236,7 +236,7 @@ override func @repeatInstructionForGeneration.compareInstructionSyntaxSignature
     for ref in self.mListOfSemanticInstructionListForGeneration, test in si.mListOfSemanticInstructionListForGeneration while result do
       result = compareSyntaxSignature (ref.mInstructionList, test.mInstructionList, test.mEndOfInstructionList)
     end
-  elsif let si = inTestedInstruction as? @syntaxInstructionForGeneration then
+  elsif let si = inTestedInstruction as? @SyntaxInstructionForGeneration then
     error si.mInstructionLocation
       :"syntax signature error; the expected syntax instruction here is a 'repeat' instruction"
     result = false
@@ -254,7 +254,7 @@ override func @repeatInstructionForGeneration.compareInstructionSyntaxSignature
 //! CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-override proc @repeatInstructionForGeneration.generateInstruction (?!@StringSet ioInclusionSet,
+override proc @RepeatInstructionForGeneration.generateInstruction (?!@StringSet ioInclusionSet,
                             ?!@U32 ioTemporaryVariableIndex,
                             ?!@StringSet ioUnusedVariableCppNameSet,
                             let @Bool inGenerateSyntaxDirectedTranslationString,

@@ -22,15 +22,15 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //----------------------------------------------------------------------------------------------
 
-struct @syntaxExtensions {
-  private(set) var [@String : [@galgas3SyntaxExtensionAST]] dictionary = @()
+struct @SyntaxExtensions {
+  private(set) var [@String : [@Galgas3SyntaxExtensionAST]] dictionary = @()
 
   //·····························································································
 
   mutating proc insertKey (let @String inKey,
                     let @LocatedString inSyntaxComponentName,
-                    let [@nonterminalDeclarationAST] inNonterminalDeclarationList,
-                    let [@syntaxRuleAST] inRuleList) {
+                    let [@NonterminalDeclarationAST] inNonterminalDeclarationList,
+                    let [@SyntaxRuleAST] inRuleList) {
     var array = self.dictionary [inKey, !default: []]
     array ++= @(inSyntaxComponentName, inNonterminalDeclarationList, inRuleList)
     self.dictionary [inKey] = array
@@ -38,7 +38,7 @@ struct @syntaxExtensions {
 
   //·····························································································
 
-  func listForKey (?let @String inKey) -> [@galgas3SyntaxExtensionAST] {
+  func listForKey (?let @String inKey) -> [@Galgas3SyntaxExtensionAST] {
     result = self.dictionary [inKey, !default: []]
   }
 
@@ -48,17 +48,17 @@ struct @syntaxExtensions {
 
 //--------------------------------------------------------------------------------------------------
 
-abstract class @semanticExpressionAST {
+abstract class @SemanticExpressionAST {
 
-  abstract proc enterExpressionInSemanticContext (?!@unifiedTypeMap ioTypeMap)
+  abstract proc enterExpressionInSemanticContext (?!@UnifiedTypeMap ioTypeMap)
 
   abstract proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
-                                           ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                           ?inferenceType: let @unifiedTypeMapEntry inType,
-                                           let @analysisContext inAnalysisContext,
-                                           ?!@unifiedTypeMap ioTypeMap,
-                                           ?!@localVarManager ioVariableMap,
-                                           !@semanticExpressionForGeneration outExpression)
+                                           ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                                           ?inferenceType: let @UnifiedTypeMapEntry inType,
+                                           let @AnalysisContext inAnalysisContext,
+                                           ?!@UnifiedTypeMap ioTypeMap,
+                                           ?!@LocalVarManager ioVariableMap,
+                                           !@SemanticExpressionForGeneration outExpression)
 
 }
 
@@ -68,7 +68,7 @@ abstract class @semanticExpressionAST {
 //
 //--------------------------------------------------------------------------------------------------
 
-enum @formalArgumentPassingModeAST #equatable {
+enum @FormalArgumentPassingModeAST #equatable {
   case argumentVarIn
   case argumentOut
   case argumentInOut
@@ -77,7 +77,7 @@ enum @formalArgumentPassingModeAST #equatable {
 
 //--------------------------------------------------------------------------------------------------
 
-func @formalArgumentPassingModeAST.string () -> @String {
+func @FormalArgumentPassingModeAST.string () -> @String {
   switch self
     case argumentConstantIn : result = "?let"
     case argumentVarIn : result = "?"
@@ -88,7 +88,7 @@ func @formalArgumentPassingModeAST.string () -> @String {
 
 //--------------------------------------------------------------------------------------------------
 
-func @formalArgumentPassingModeAST.formalArgumentMessage () -> @String {
+func @FormalArgumentPassingModeAST.formalArgumentMessage () -> @String {
   switch self
     case argumentConstantIn : result = "a constant input (?let) formal argument"
     case argumentVarIn : result = "an input (?) formal argument"
@@ -103,16 +103,16 @@ func @formalArgumentPassingModeAST.formalArgumentMessage () -> @String {
 //
 //--------------------------------------------------------------------------------------------------
 
-struct @formalParameterAST {
+struct @FormalParameterAST {
   public let @LocatedString mFormalSelector
-  public let @formalArgumentPassingModeAST mFormalArgumentPassingMode
+  public let @FormalArgumentPassingModeAST mFormalArgumentPassingMode
   public let @LocatedString mFormalArgumentTypeName
   public let @LocatedString mFormalArgumentName
   public let @Bool mIsUnused
 }
 
 
-func [@formalParameterAST].keyRepresentation () -> @String {
+func [@FormalParameterAST].keyRepresentation () -> @String {
   result = "("
     for parameter in self
   do
@@ -137,7 +137,7 @@ func [@formalParameterAST].keyRepresentation () -> @String {
 //
 //--------------------------------------------------------------------------------------------------
 
-struct @formalInputParameterAST {
+struct @FormalInputParameterAST {
   public let @LocatedString mFormalSelector
   public let @LocatedString mFormalArgumentTypeName
   public let @LocatedString mFormalArgumentName
@@ -145,7 +145,7 @@ struct @formalInputParameterAST {
   public let @Bool mIsConstant
 }
 
-func [@formalInputParameterAST].initializerSignature () -> @String {
+func [@FormalInputParameterAST].initializerSignature () -> @String {
   result = "init"
   for parameter in self do
     result += "!" + parameter.mFormalSelector
@@ -158,86 +158,86 @@ func [@formalInputParameterAST].initializerSignature () -> @String {
 //
 //--------------------------------------------------------------------------------------------------
 
-abstract class @abstractInputParameter {
+abstract class @AbstractInputParameter {
 
-  abstract proc analyzeInputParameter (let @analysisContext inAnalysisContext,
-                                       ?!@unifiedTypeMap ioTypeMap,
-                                       let @lexicalTypeEnum inRequiredLexicalType,
+  abstract proc analyzeInputParameter (let @AnalysisContext inAnalysisContext,
+                                       ?!@UnifiedTypeMap ioTypeMap,
+                                       let @LexicalTypeEnum inRequiredLexicalType,
                                        let @String inLexicalAttributeName,
-                                       ?![@terminalCheckAssignement] ioTerminalCheckAssignementList,
-                                       ?!@localVarManager ioVariableMap)
+                                       ?![@TerminalCheckAssignement] ioTerminalCheckAssignementList,
+                                       ?!@LocalVarManager ioVariableMap)
 }
 
 //--------------------------------------------------------------------------------------------------
 
-final class @inputParameterAnonymousVariable : @abstractInputParameter {
+final class @InputParameterAnonymousVariable : @AbstractInputParameter {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-final class @inputParameterVariable : @abstractInputParameter {
+final class @InputParameterVariable : @AbstractInputParameter {
   public let @LocatedString mActualParameterName
 }
 
 //--------------------------------------------------------------------------------------------------
 
-final class @inputParameterDeclaredVariable : @abstractInputParameter {
+final class @InputParameterDeclaredVariable : @AbstractInputParameter {
   public let @LocatedString mActualParameterTypeName
   public let @LocatedString mActualParameterName
 }
 
 //--------------------------------------------------------------------------------------------------
 
-final class @inputParameterDeclaredConstant : @abstractInputParameter {
+final class @InputParameterDeclaredConstant : @AbstractInputParameter {
   public let @LocatedString mActualParameterTypeName
   public let @LocatedString mActualParameterName
 }
 
 //--------------------------------------------------------------------------------------------------
 
-struct @actualInputParameterAST {
+struct @ActualInputParameterAST {
   public let @LocatedString mActualSelector
-  public let @abstractInputParameter mInputParameter
+  public let @AbstractInputParameter mInputParameter
 }
 
 //--------------------------------------------------------------------------------------------------
 
-abstract class @syntaxInstructionAST {
+abstract class @SyntaxInstructionAST {
   public let @Location mInstructionLocation
 
   abstract proc analyzeSyntaxInstruction (let @LocatedString inUsefulnessCallerEntityName,
-                                          ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                          let @analysisContext inAnalysisContext,
-                                          ?!@unifiedTypeMap ioTypeMap,
+                                          ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                                          let @AnalysisContext inAnalysisContext,
+                                          ?!@UnifiedTypeMap ioTypeMap,
                                           let @Bool inHasTranslateFeature,
-                                          let @terminalMap inTerminalMap,
+                                          let @TerminalMap inTerminalMap,
                                           let @String inLexiqueName,
-                                          let @nonterminalMap inNonterminalMap,
+                                          let @NonterminalMap inNonterminalMap,
                                           let @String inComponentName,
                                           let @StringSet inIndexNameSet,
-                                          ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
-                                          ?!@localVarManager ioVariableMap,
+                                          ?![@SemanticInstructionForGeneration] ioInstructionListForGeneration,
+                                          ?!@LocalVarManager ioVariableMap,
                                           ?!@U32 ioSelectMethodCount)
 
-  abstract proc transformInstructionForGrammarAnalysis (?!usedTerminalMap: @terminalSymbolsMapForGrammarAnalysis ioActuallyUsedTerminalSymbolMap,
-                                                        ?nonTerminalSymbolMap:let @nonTerminalSymbolMapForGrammarAnalysis inNonTerminalSymbolMap,
+  abstract proc transformInstructionForGrammarAnalysis (?!usedTerminalMap: @TerminalSymbolsMapForGrammarAnalysis ioActuallyUsedTerminalSymbolMap,
+                                                        ?nonTerminalSymbolMap:let @NonTerminalSymbolMapForGrammarAnalysis inNonTerminalSymbolMap,
                                                         ?!addedTerminalIndex:@U32 ioAddedNonTerminalIndex,
-                                                        ?![@abstractSyntaxInstructionForGrammarAnalysis] ioSyntaxInstructionList)
+                                                        ?![@AbstractSyntaxInstructionForGrammarAnalysis] ioSyntaxInstructionList)
 
 }
 
 //--------------------------------------------------------------------------------------------------
 
-abstract class @semanticInstructionAST : @syntaxInstructionAST {
+abstract class @SemanticInstructionAST : @SyntaxInstructionAST {
 
-  abstract proc enterInstructionInSemanticContext (?!@unifiedTypeMap ioTypeMap)
+  abstract proc enterInstructionInSemanticContext (?!@UnifiedTypeMap ioTypeMap)
 
   abstract proc analyzeSemanticInstruction (let @LocatedString inUsefulnessCallerEntityName,
-                                            ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                            let @analysisContext inAnalysisContext,
-                                            ?!@unifiedTypeMap ioTypeMap,
-                                            ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
-                                            ?!@localVarManager ioVariableMap)
+                                            ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                                            let @AnalysisContext inAnalysisContext,
+                                            ?!@UnifiedTypeMap ioTypeMap,
+                                            ?![@SemanticInstructionForGeneration] ioInstructionListForGeneration,
+                                            ?!@LocalVarManager ioVariableMap)
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -246,34 +246,34 @@ abstract class @semanticInstructionAST : @syntaxInstructionAST {
 //
 //--------------------------------------------------------------------------------------------------
 
-struct @nonTerminalLabelAST {
+struct @NonTerminalLabelAST {
   public let @LocatedString mLabelName
-  public let [@formalParameterAST] mFormalArgumentList
+  public let [@FormalParameterAST] mFormalArgumentList
   public let @Location mEndOfArgumentLocation
 }
 
 //--------------------------------------------------------------------------------------------------
 
-struct @nonterminalDeclarationAST {
+struct @NonterminalDeclarationAST {
   public let @LocatedString mNonterminalName
-  public let [@nonTerminalLabelAST] mLabels
+  public let [@NonTerminalLabelAST] mLabels
 }
 
 //--------------------------------------------------------------------------------------------------
 
-struct @syntaxRuleLabelAST {
+struct @SyntaxRuleLabelAST {
   public let @LocatedString mLabelName
-  public let [@formalParameterAST] mFormalArguments
+  public let [@FormalParameterAST] mFormalArguments
   public let @Location mEndOfArgumentLocation
-  public let [@syntaxInstructionAST] mSyntaxInstructionList
+  public let [@SyntaxInstructionAST] mSyntaxInstructionList
   public let @Location mEndOfInstructionList
 }
 
 //--------------------------------------------------------------------------------------------------
 
-struct @syntaxRuleAST {
+struct @SyntaxRuleAST {
   public let @LocatedString mNonterminalName
-  public let [@syntaxRuleLabelAST] mLabelList
+  public let [@SyntaxRuleLabelAST] mLabelList
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -283,29 +283,29 @@ struct @syntaxRuleAST {
 //--------------------------------------------------------------------------------------------------
 
 struct @SyntaxInstructionListAST {
-  public let [@syntaxInstructionAST] mSyntaxInstructionList
+  public let [@SyntaxInstructionAST] mSyntaxInstructionList
   public let @Location mEndOf_instructions
 }
 
 //--------------------------------------------------------------------------------------------------
 
-final class @galgas3SyntaxComponentAST : @semanticDeclarationAST {
+final class @Galgas3SyntaxComponentAST : @SemanticDeclarationAST {
   public let @LocatedString mSyntaxComponentName
   public let @LocatedString mLexiqueName
-  public let [@nonterminalDeclarationAST] mNonterminalDeclarationList
-  public let [@syntaxRuleAST] mRuleList
+  public let [@NonterminalDeclarationAST] mNonterminalDeclarationList
+  public let [@SyntaxRuleAST] mRuleList
   public let @Bool mHasTranslateFeature
 
  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInGraph
-    (?!@semanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
-    ?!@equatableExtensionMap _ioEquatableExtensionMap,
-    ?!@extensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
-    ?!@extensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
-    ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
-    ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
-    ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList ) {
+    (?!@SemanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
+    ?!@EquatableExtensionMap _ioEquatableExtensionMap,
+    ?!@ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
+    ?!@ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
+    ?!@ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
+    ?!@ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
+    ?![@SemanticDeclarationAST] _ioExtensionOverrideDefinitionList ) {
     let key = @LocatedString ("syntax " + self.mSyntaxComponentName, self.mSyntaxComponentName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
     !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: @("lexique " + self.mLexiqueName, self.mLexiqueName.location))
@@ -327,38 +327,38 @@ final class @galgas3SyntaxComponentAST : @semanticDeclarationAST {
 
 //--------------------------------------------------------------------------------------------------
 
-struct @syntaxComponentAST {
+struct @SyntaxComponentAST {
   public let @LocatedString mSyntaxComponentName
   public let @LocatedString mImportedLexiqueFilePath
-  public let [@nonterminalDeclarationAST] mNonterminalDeclarationList
-  public let [@syntaxRuleAST] mRuleList
+  public let [@NonterminalDeclarationAST] mNonterminalDeclarationList
+  public let [@SyntaxRuleAST] mRuleList
   public let @Bool mHasTranslateFeature
 }
 
 //--------------------------------------------------------------------------------------------------
 
-struct @galgas3SyntaxExtensionAST {
+struct @Galgas3SyntaxExtensionAST {
   public let @LocatedString mSyntaxComponentName
-  public let [@nonterminalDeclarationAST] mNonterminalDeclarationList
-  public let [@syntaxRuleAST] mRuleList
+  public let [@NonterminalDeclarationAST] mNonterminalDeclarationList
+  public let [@SyntaxRuleAST] mRuleList
 }
 
 //--------------------------------------------------------------------------------------------------
 
-struct @prologueEpilogueAST {
-  public let [@semanticInstructionAST] mInstructionList
+struct @PrologueEpilogueAST {
+  public let [@SemanticInstructionAST] mInstructionList
   public let @Location mEndOfInstructionList
 }
 
 //--------------------------------------------------------------------------------------------------
 
-struct @galgasDeclarationAST {
-  public var [@semanticDeclarationAST] mDeclarationList = @()
+struct @GalgasDeclarationAST {
+  public var [@SemanticDeclarationAST] mDeclarationList = @()
   public var @StringSet implicitTypeDeclarationSet = @()
-  public var [@syntaxComponentAST] mSyntaxComponentList = @()
-  public var @syntaxExtensions mSyntaxExtensions = @()
-  public var [@galgasGUIComponentAST] mGUIComponentList = @()
-  public var [@prologueEpilogueAST] mPrologueDeclarationList = @()
+  public var [@SyntaxComponentAST] mSyntaxComponentList = @()
+  public var @SyntaxExtensions mSyntaxExtensions = @()
+  public var [@GalgasGUIComponentAST] mGUIComponentList = @()
+  public var [@PrologueEpilogueAST] mPrologueDeclarationList = @()
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -368,7 +368,7 @@ struct @galgasDeclarationAST {
     outOptionalTypeName = makeOptionalTypeLName (!forTypeNamed: inTypeName)
     if not self.implicitTypeDeclarationSet.contains (outOptionalTypeName.string) then
       self.implicitTypeDeclarationSet ++= outOptionalTypeName.string
-      self.mDeclarationList ++= @optionalTypeDeclarationAST (
+      self.mDeclarationList ++= @OptionalTypeDeclarationAST (
         !isPredefined: inPredefined,
         !optionalTypeName: outOptionalTypeName,
         !unwrappedTypeName: inTypeName,

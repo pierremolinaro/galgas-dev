@@ -19907,19 +19907,20 @@ void Lexique_galgasScanner_34_::internalParseLexicalToken (cTokenFor_galgasScann
           }
         }while (loop) ;
         loop = true ;
-      }else if (testForInputUTF32CharRange (utf32 ('a'), utf32 ('z'))) {
-        proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, func_toUpper (previousChar ())) ;
-        do {
-          if (testForInputUTF32CharRange (utf32 ('a'), utf32 ('z')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('Z')) || testForInputUTF32Char (utf32 ('-')) || testForInputUTF32Char (utf32 ('_')) || testForInputUTF32CharRange (utf32 ('0'), utf32 ('9'))) {
-            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
-          }else{
-            loop = false ;
-          }
-        }while (loop) ;
-        loop = true ;
       }else{
         lexicalError (gLexicalMessage_galgasScanner_34__incorrectTypeNameError COMMA_LINE_AND_SOURCE_FILE) ;
       }
+      token.mTokenCode = kToken__40_type ;
+      enterToken (token) ;
+    }else if (testForChar_isUpperCaseUnicodeLetter ()) {
+      do {
+        proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
+        if (testForChar_isUnicodeLetter () || testForInputUTF32Char (utf32 ('_')) || testForInputUTF32CharRange (utf32 ('0'), utf32 ('9'))) {
+        }else{
+          loop = false ;
+        }
+      }while (loop) ;
+      loop = true ;
       token.mTokenCode = kToken__40_type ;
       enterToken (token) ;
     }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___3F__21_, true)) {

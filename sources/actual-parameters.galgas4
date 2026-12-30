@@ -20,16 +20,16 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-proc [@actualParameterAST].analyzeRoutineArguments (let @LocatedString inUsefulnessCallerEntityName,
-                                ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                let @analysisContext inAnalysisContext,
-                                ?!@unifiedTypeMap ioTypeMap,
+proc [@ActualParameterAST].analyzeRoutineArguments (let @LocatedString inUsefulnessCallerEntityName,
+                                ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                                let @AnalysisContext inAnalysisContext,
+                                ?!@UnifiedTypeMap ioTypeMap,
                                 let @LocatedString inRoutineName,
                                 ?invokedEntityNameForErrorSignaling: let @String inInvokedEntityName,
-                                let [@formalParameterSignatureElement] inRoutineSignature,
-                                ?!@localVarManager ioVariableMap,
-                                ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
-                                ![@actualParameterForGeneration] outActualParameterListForGeneration) {
+                                let [@FormalParameterSignatureElement] inRoutineSignature,
+                                ?!@LocalVarManager ioVariableMap,
+                                ?![@SemanticInstructionForGeneration] ioInstructionListForGeneration,
+                                ![@ActualParameterForGeneration] outActualParameterListForGeneration) {
   if inRoutineSignature.count != self.count then
     error inRoutineName
     : "the " + inInvokedEntityName + " defines " + inRoutineSignature.count
@@ -60,35 +60,35 @@ proc [@actualParameterAST].analyzeRoutineArguments (let @LocatedString inUsefuln
 
 //--------------------------------------------------------------------------------------------------
 
-abstract class @actualParameterAST {
+abstract class @ActualParameterAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  abstract proc enterParameterInSemanticContext (?!@unifiedTypeMap ioTypeMap)
+  abstract proc enterParameterInSemanticContext (?!@UnifiedTypeMap ioTypeMap)
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  abstract func isCompatibleWith (?let @formalArgumentPassingModeAST _inFormalPassingMode,
+  abstract func isCompatibleWith (?let @FormalArgumentPassingModeAST _inFormalPassingMode,
                                    ?let @String _inSelector) -> @Bool
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  abstract proc enterInActualOutputParameterList (?![@actualOutputArgumentAST] ioActualOutputArgumentList)
+  abstract proc enterInActualOutputParameterList (?![@ActualOutputArgumentAST] ioActualOutputArgumentList)
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   abstract proc checkAgainstFormalArgument (
     let @LocatedString inUsefulnessCallerEntityName,
-    ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-    let @analysisContext inAnalysisContext,
-    ?!@unifiedTypeMap ioTypeMap,
+    ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+    let @AnalysisContext inAnalysisContext,
+    ?!@UnifiedTypeMap ioTypeMap,
     let @LocatedString inFormalSelector,
-    let @unifiedTypeMapEntry inFormalArgumentType,
-    let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
-    ?!@localVarManager ioVariableMap,
-    ?![@actualParameterForGeneration] ioActualParameterListForGeneration,
+    let @UnifiedTypeMapEntry inFormalArgumentType,
+    let @FormalArgumentPassingModeAST inFormalArgumentPassingMode,
+    ?!@LocalVarManager ioVariableMap,
+    ?![@ActualParameterForGeneration] ioActualParameterListForGeneration,
     ?!@StringSet ioExclusiveVariableSet,
-    ?![@semanticInstructionForGeneration] ioInstructionListForGeneration)
+    ?![@SemanticInstructionForGeneration] ioInstructionListForGeneration)
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -96,20 +96,20 @@ abstract class @actualParameterAST {
 
 //--------------------------------------------------------------------------------------------------
 
-final class @outputActualParameterAST : @actualParameterAST {
+final class @OutputActualParameterAST : @ActualParameterAST {
   public let @LocatedString mActualSelector
-  public let @semanticExpressionAST mOutputActualParameterExpression
+  public let @SemanticExpressionAST mOutputActualParameterExpression
   public let @Location mEndOfExpressionLocation
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterParameterInSemanticContext (?!@unifiedTypeMap ioTypeMap) {
+  override proc enterParameterInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
     self.mOutputActualParameterExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func isCompatibleWith (?let @formalArgumentPassingModeAST inFormalPassingMode,
+  override func isCompatibleWith (?let @FormalArgumentPassingModeAST inFormalPassingMode,
                                     ?let @String inSelector) -> @Bool {
     result = (inFormalPassingMode == .argumentConstantIn) || (inFormalPassingMode == .argumentVarIn)
     if result then
@@ -119,7 +119,7 @@ final class @outputActualParameterAST : @actualParameterAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInActualOutputParameterList (?![@actualOutputArgumentAST] ioActualOutputArgumentList) {
+  override proc enterInActualOutputParameterList (?![@ActualOutputArgumentAST] ioActualOutputArgumentList) {
     ioActualOutputArgumentList ++= @(
       self.mActualSelector,
       self.mOutputActualParameterExpression,
@@ -131,16 +131,16 @@ final class @outputActualParameterAST : @actualParameterAST {
 
   override proc checkAgainstFormalArgument (
                                   let @LocatedString inUsefulnessCallerEntityName,
-                                  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  let @analysisContext inAnalysisContext,
-                                  ?!@unifiedTypeMap ioTypeMap,
+                                  ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                                  let @AnalysisContext inAnalysisContext,
+                                  ?!@UnifiedTypeMap ioTypeMap,
                                   let @LocatedString inFormalSelector,
-                                  let @unifiedTypeMapEntry inFormalArgumentType,
-                                  let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
-                                  ?!@localVarManager ioVariableMap,
-                                  ?![@actualParameterForGeneration] ioActualParameterListForGeneration,
+                                  let @UnifiedTypeMapEntry inFormalArgumentType,
+                                  let @FormalArgumentPassingModeAST inFormalArgumentPassingMode,
+                                  ?!@LocalVarManager ioVariableMap,
+                                  ?![@ActualParameterForGeneration] ioActualParameterListForGeneration,
                                   ?!@StringSet _ioExclusiveVariableSet,
-                                  ?![@semanticInstructionForGeneration] _ioInstructionListForGeneration) {
+                                  ?![@SemanticInstructionForGeneration] _ioInstructionListForGeneration) {
     if (inFormalArgumentPassingMode != .argumentVarIn)
      & (inFormalArgumentPassingMode != .argumentConstantIn) then
       error self.mActualSelector
@@ -159,7 +159,7 @@ final class @outputActualParameterAST : @actualParameterAST {
         inAnalysisContext,
         !?ioTypeMap,
         !?ioVariableMap,
-        ?@semanticExpressionForGeneration expression
+        ?@SemanticExpressionForGeneration expression
       )
     //--- Check effective expression type against formal argument type
       checkAssignmentTypeWithImplicitGetterCall (
@@ -169,7 +169,7 @@ final class @outputActualParameterAST : @actualParameterAST {
         !?expression
       )
     //--- Generate actual parameter
-      ioActualParameterListForGeneration ++= @outputActualParameterForGeneration (
+      ioActualParameterListForGeneration ++= @OutputActualParameterForGeneration (
         inFormalArgumentType,
         expression
       )
@@ -182,19 +182,19 @@ final class @outputActualParameterAST : @actualParameterAST {
 
 //--------------------------------------------------------------------------------------------------
 
-final class @outputInputActualParameterAST : @actualParameterAST {
+final class @OutputInputActualParameterAST : @ActualParameterAST {
   public let @LocatedString mActualSelector
   public let @LocatedString mOutputInputActualParameterName
   public let [@LocatedString] mStructAttributeList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterParameterInSemanticContext (?!@unifiedTypeMap _ioTypeMap) {
+  override proc enterParameterInSemanticContext (?!@UnifiedTypeMap _ioTypeMap) {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func isCompatibleWith (?let @formalArgumentPassingModeAST inFormalPassingMode,
+  override func isCompatibleWith (?let @FormalArgumentPassingModeAST inFormalPassingMode,
                                   ?let @String inSelector) -> @Bool {
     result = inFormalPassingMode == .argumentInOut
     if result then
@@ -204,7 +204,7 @@ final class @outputInputActualParameterAST : @actualParameterAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInActualOutputParameterList (?![@actualOutputArgumentAST] _ioActualOutputArgumentList) {
+  override proc enterInActualOutputParameterList (?![@ActualOutputArgumentAST] _ioActualOutputArgumentList) {
     error self.mActualSelector : "a func does not support output/input parameter"
   }
 
@@ -212,16 +212,16 @@ final class @outputInputActualParameterAST : @actualParameterAST {
 
   override proc checkAgainstFormalArgument (
                               let @LocatedString _inUsefulnessCallerEntityName,
-                              ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
-                              let @analysisContext inAnalysisContext,
-                              ?!@unifiedTypeMap _ioTypeMap,
+                              ?!@UsefulEntitiesGraph _ioUsefulEntitiesGraph,
+                              let @AnalysisContext inAnalysisContext,
+                              ?!@UnifiedTypeMap _ioTypeMap,
                               let @LocatedString inFormalSelector,
-                              let @unifiedTypeMapEntry inFormalArgumentType,
-                              let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
-                              ?!@localVarManager ioVariableMap,
-                              ?![@actualParameterForGeneration] ioActualParameterListForGeneration,
+                              let @UnifiedTypeMapEntry inFormalArgumentType,
+                              let @FormalArgumentPassingModeAST inFormalArgumentPassingMode,
+                              ?!@LocalVarManager ioVariableMap,
+                              ?![@ActualParameterForGeneration] ioActualParameterListForGeneration,
                               ?!@StringSet ioExclusiveVariableSet,
-                              ?![@semanticInstructionForGeneration] _ioInstructionListForGeneration) {
+                              ?![@SemanticInstructionForGeneration] _ioInstructionListForGeneration) {
     if inFormalArgumentPassingMode != .argumentInOut then
       error self.mActualSelector
       :"the corresponding formal argument has the '" + inFormalArgumentPassingMode.string
@@ -234,11 +234,11 @@ final class @outputInputActualParameterAST : @actualParameterAST {
   //--- Analyze input/output variable
     !?ioVariableMap.searchForReadWriteAccess (
       self.mOutputInputActualParameterName,
-      ?var @unifiedTypeMapEntry parameterType,
+      ?var @UnifiedTypeMapEntry parameterType,
       ?let variableCppName,
       ?*
     )
-    var typeList = [@unifiedTypeMapEntry] [parameterType]
+    var typeList = [@UnifiedTypeMapEntry] [parameterType]
     for value in self.mStructAttributeList do
       let propertyMap = parameterType.definition.propertyMap
       propertyMap.searchKey (
@@ -267,7 +267,7 @@ final class @outputInputActualParameterAST : @actualParameterAST {
     end
     ioExclusiveVariableSet ++= self.mOutputInputActualParameterName.string
   //--- Generate actual parameter
-    ioActualParameterListForGeneration ++= @outputInputActualParameterForGeneration (
+    ioActualParameterListForGeneration ++= @OutputInputActualParameterForGeneration (
       parameterType,
       variableCppName,
       self.mStructAttributeList,
@@ -281,19 +281,19 @@ final class @outputInputActualParameterAST : @actualParameterAST {
 
 //--------------------------------------------------------------------------------------------------
 
-final class @outputInputJokerParameterAST : @actualParameterAST {
+final class @OutputInputJokerParameterAST : @ActualParameterAST {
   public let @LocatedString mActualSelector
-  public let @semanticExpressionAST expression
+  public let @SemanticExpressionAST expression
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterParameterInSemanticContext (?!@unifiedTypeMap ioTypeMap) {
+  override proc enterParameterInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
     self.expression.enterExpressionInSemanticContext (!?ioTypeMap)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func isCompatibleWith (?let @formalArgumentPassingModeAST inFormalPassingMode,
+  override func isCompatibleWith (?let @FormalArgumentPassingModeAST inFormalPassingMode,
                                     ?let @String inSelector) -> @Bool {
     result = inFormalPassingMode == .argumentInOut
     if result then
@@ -303,7 +303,7 @@ final class @outputInputJokerParameterAST : @actualParameterAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInActualOutputParameterList (?![@actualOutputArgumentAST] _ioActualOutputArgumentList) {
+  override proc enterInActualOutputParameterList (?![@ActualOutputArgumentAST] _ioActualOutputArgumentList) {
     error self.mActualSelector : "a func does not support output/input parameter"
   }
 
@@ -311,16 +311,16 @@ final class @outputInputJokerParameterAST : @actualParameterAST {
 
   override proc checkAgainstFormalArgument (
                                   let @LocatedString inUsefulnessCallerEntityName,
-                                  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  let @analysisContext inAnalysisContext,
-                                  ?!@unifiedTypeMap ioTypeMap,
+                                  ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                                  let @AnalysisContext inAnalysisContext,
+                                  ?!@UnifiedTypeMap ioTypeMap,
                                   let @LocatedString inFormalSelector,
-                                  let @unifiedTypeMapEntry inFormalArgumentType,
-                                  let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
-                                  ?!@localVarManager ioVariableMap,
-                                  ?![@actualParameterForGeneration] ioActualParameterListForGeneration,
+                                  let @UnifiedTypeMapEntry inFormalArgumentType,
+                                  let @FormalArgumentPassingModeAST inFormalArgumentPassingMode,
+                                  ?!@LocalVarManager ioVariableMap,
+                                  ?![@ActualParameterForGeneration] ioActualParameterListForGeneration,
                                   ?!@StringSet _ioExclusiveVariableSet,
-                                  ?![@semanticInstructionForGeneration] ioInstructionListForGeneration) {
+                                  ?![@SemanticInstructionForGeneration] ioInstructionListForGeneration) {
     if inFormalArgumentPassingMode != .argumentInOut then
       error self.mActualSelector
       : "the corresponding formal argument has the '" + inFormalArgumentPassingMode.string
@@ -338,7 +338,7 @@ final class @outputInputJokerParameterAST : @actualParameterAST {
      inAnalysisContext,
      !?ioTypeMap,
      !?ioVariableMap,
-     ?var @semanticExpressionForGeneration expressionGeneration
+     ?var @SemanticExpressionForGeneration expressionGeneration
    )
 //--- Check assignment type compatibility
   checkAssignmentTypeWithImplicitGetterCall (
@@ -349,17 +349,17 @@ final class @outputInputJokerParameterAST : @actualParameterAST {
   )
   //--- Generate actual parameter
     let cppVarName = "joker_" + self.mActualSelector.location.startLocationIndex
-    ioInstructionListForGeneration ++= @localVariableOrConstantDeclarationWithSourceExpressionForGeneration (
+    ioInstructionListForGeneration ++= @LocalVariableOrConstantDeclarationWithSourceExpressionForGeneration (
       inFormalArgumentType,
       false, // Is not constant
       cppVarName,
       expressionGeneration
     )
-    ioActualParameterListForGeneration ++= @outputInputActualParameterForGeneration (
+    ioActualParameterListForGeneration ++= @OutputInputActualParameterForGeneration (
       inFormalArgumentType,
       cppVarName,
       @(),
-      [@unifiedTypeMapEntry] [inFormalArgumentType]
+      [@UnifiedTypeMapEntry] [inFormalArgumentType]
     )
   }
 
@@ -369,17 +369,17 @@ final class @outputInputJokerParameterAST : @actualParameterAST {
 
 //--------------------------------------------------------------------------------------------------
 
-final class @outputInputSelfParameterAST : @actualParameterAST {
+final class @OutputInputSelfParameterAST : @ActualParameterAST {
   public let @LocatedString mActualSelector
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterParameterInSemanticContext (?!@unifiedTypeMap _ioTypeMap) {
+  override proc enterParameterInSemanticContext (?!@UnifiedTypeMap _ioTypeMap) {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func isCompatibleWith (?let @formalArgumentPassingModeAST inFormalPassingMode,
+  override func isCompatibleWith (?let @FormalArgumentPassingModeAST inFormalPassingMode,
                                   ?let @String inSelector) -> @Bool {
     result = inFormalPassingMode == .argumentInOut
     if result then
@@ -389,7 +389,7 @@ final class @outputInputSelfParameterAST : @actualParameterAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInActualOutputParameterList (?![@actualOutputArgumentAST] _ioActualOutputArgumentList) {
+  override proc enterInActualOutputParameterList (?![@ActualOutputArgumentAST] _ioActualOutputArgumentList) {
     error self.mActualSelector : "a func does not support output/input parameter"
   }
 
@@ -397,16 +397,16 @@ final class @outputInputSelfParameterAST : @actualParameterAST {
 
   override proc checkAgainstFormalArgument (
                             let @LocatedString _inUsefulnessCallerEntityName,
-                            ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
-                            let @analysisContext inAnalysisContext,
-                                  ?!@unifiedTypeMap _ioTypeMap,
+                            ?!@UsefulEntitiesGraph _ioUsefulEntitiesGraph,
+                            let @AnalysisContext inAnalysisContext,
+                                  ?!@UnifiedTypeMap _ioTypeMap,
                             let @LocatedString inFormalSelector,
-                            let @unifiedTypeMapEntry inFormalArgumentType,
-                            let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
-                            ?!@localVarManager _ioVariableMap,
-                            ?![@actualParameterForGeneration] ioActualParameterListForGeneration,
+                            let @UnifiedTypeMapEntry inFormalArgumentType,
+                            let @FormalArgumentPassingModeAST inFormalArgumentPassingMode,
+                            ?!@LocalVarManager _ioVariableMap,
+                            ?![@ActualParameterForGeneration] ioActualParameterListForGeneration,
                             ?!@StringSet _ioExclusiveVariableSet,
-                            ?![@semanticInstructionForGeneration] _ioInstructionListForGeneration) {
+                            ?![@SemanticInstructionForGeneration] _ioInstructionListForGeneration) {
     if inFormalArgumentPassingMode != .argumentInOut then
       error self.mActualSelector
       :"the corresponding formal argument has the '" + inFormalArgumentPassingMode.string
@@ -428,11 +428,11 @@ final class @outputInputSelfParameterAST : @actualParameterAST {
         + "', it should be the same as the corresponding formal argument: '@"
         + inFormalArgumentType.definition.typeName.string + "'"
     end
-      ioActualParameterListForGeneration ++= @outputInputActualParameterForGeneration (
+      ioActualParameterListForGeneration ++= @OutputInputActualParameterForGeneration (
         inFormalArgumentType,
         "ioObject",
         @(),
-        [@unifiedTypeMapEntry] [inFormalArgumentType]
+        [@UnifiedTypeMapEntry] [inFormalArgumentType]
       )
     else
       error self.mActualSelector : "'self' not available in this context"
@@ -445,19 +445,19 @@ final class @outputInputSelfParameterAST : @actualParameterAST {
 
 //--------------------------------------------------------------------------------------------------
 
-final class @inputActualExistingVariableParameterAST : @actualParameterAST {
+final class @InputActualExistingVariableParameterAST : @ActualParameterAST {
   public let @LocatedString mActualSelector
   public let @LocatedString mInputActualParameterName
   public let [@LocatedString] mPoisonedVarNameList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterParameterInSemanticContext (?!@unifiedTypeMap _ioTypeMap) {
+  override proc enterParameterInSemanticContext (?!@UnifiedTypeMap _ioTypeMap) {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func isCompatibleWith (?let @formalArgumentPassingModeAST inFormalPassingMode,
+  override func isCompatibleWith (?let @FormalArgumentPassingModeAST inFormalPassingMode,
                                   ?let @String inSelector) -> @Bool {
     result = inFormalPassingMode == .argumentOut
     if result then
@@ -467,7 +467,7 @@ final class @inputActualExistingVariableParameterAST : @actualParameterAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInActualOutputParameterList (?![@actualOutputArgumentAST] _ioActualOutputArgumentList) {
+  override proc enterInActualOutputParameterList (?![@ActualOutputArgumentAST] _ioActualOutputArgumentList) {
     error self.mActualSelector : "a func does not support input parameter"
   }
 
@@ -475,16 +475,16 @@ final class @inputActualExistingVariableParameterAST : @actualParameterAST {
 
   override proc checkAgainstFormalArgument (
     let @LocatedString _inUsefulnessCallerEntityName,
-    ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
-    let @analysisContext _inAnalysisContext,
-                                  ?!@unifiedTypeMap _ioTypeMap,
+    ?!@UsefulEntitiesGraph _ioUsefulEntitiesGraph,
+    let @AnalysisContext _inAnalysisContext,
+                                  ?!@UnifiedTypeMap _ioTypeMap,
     let @LocatedString inFormalSelector,
-    let @unifiedTypeMapEntry inFormalArgumentType,
-    let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
-    ?!@localVarManager ioVariableMap,
-    ?![@actualParameterForGeneration] ioActualParameterListForGeneration,
+    let @UnifiedTypeMapEntry inFormalArgumentType,
+    let @FormalArgumentPassingModeAST inFormalArgumentPassingMode,
+    ?!@LocalVarManager ioVariableMap,
+    ?![@ActualParameterForGeneration] ioActualParameterListForGeneration,
     ?!@StringSet ioExclusiveVariableSet,
-    ?![@semanticInstructionForGeneration] _ioInstructionListForGeneration) {
+    ?![@SemanticInstructionForGeneration] _ioInstructionListForGeneration) {
     if inFormalArgumentPassingMode != .argumentOut then
       error self.mActualSelector
       :"the corresponding formal argument has the '" + inFormalArgumentPassingMode.string
@@ -522,7 +522,7 @@ final class @inputActualExistingVariableParameterAST : @actualParameterAST {
       )
       poisonedVarCppNameList ++= @(targetVariableCppName, nameForCheckingFormalParameterUsing)
     end
-    ioActualParameterListForGeneration ++= @inputActualParameterForGeneration (
+    ioActualParameterListForGeneration ++= @InputActualParameterForGeneration (
       parameterType,
       targetVariableCppName,
       poisonedVarCppNameList     
@@ -535,19 +535,19 @@ final class @inputActualExistingVariableParameterAST : @actualParameterAST {
 
 //--------------------------------------------------------------------------------------------------
 
-final class @inputActualSelfPropertyParameterAST : @actualParameterAST {
+final class @InputActualSelfPropertyParameterAST : @ActualParameterAST {
   public let @LocatedString mActualSelector
   public let @LocatedString mInputActualSelfPropertyName
   public let [@LocatedString] mPoisonedVarNameList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterParameterInSemanticContext (?!@unifiedTypeMap _ioTypeMap) {
+  override proc enterParameterInSemanticContext (?!@UnifiedTypeMap _ioTypeMap) {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func isCompatibleWith (?let @formalArgumentPassingModeAST inFormalPassingMode,
+  override func isCompatibleWith (?let @FormalArgumentPassingModeAST inFormalPassingMode,
                                   ?let @String inSelector) -> @Bool {
     result = inFormalPassingMode == .argumentOut
     if result then
@@ -557,7 +557,7 @@ final class @inputActualSelfPropertyParameterAST : @actualParameterAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInActualOutputParameterList (?![@actualOutputArgumentAST] _ioActualOutputArgumentList) {
+  override proc enterInActualOutputParameterList (?![@ActualOutputArgumentAST] _ioActualOutputArgumentList) {
     error self.mActualSelector : "a func does not support input parameter"
   }
 
@@ -565,16 +565,16 @@ final class @inputActualSelfPropertyParameterAST : @actualParameterAST {
 
   override proc checkAgainstFormalArgument (
     let @LocatedString _inUsefulnessCallerEntityName,
-    ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
-    let @analysisContext inAnalysisContext,
-                                  ?!@unifiedTypeMap _ioTypeMap,
+    ?!@UsefulEntitiesGraph _ioUsefulEntitiesGraph,
+    let @AnalysisContext inAnalysisContext,
+                                  ?!@UnifiedTypeMap _ioTypeMap,
     let @LocatedString inFormalSelector,
-    let @unifiedTypeMapEntry inFormalArgumentType,
-    let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
-    ?!@localVarManager ioVariableMap,
-    ?![@actualParameterForGeneration] ioActualParameterListForGeneration,
+    let @UnifiedTypeMapEntry inFormalArgumentType,
+    let @FormalArgumentPassingModeAST inFormalArgumentPassingMode,
+    ?!@LocalVarManager ioVariableMap,
+    ?![@ActualParameterForGeneration] ioActualParameterListForGeneration,
     ?!@StringSet _ioExclusiveVariableSet,
-    ?![@semanticInstructionForGeneration] _ioInstructionListForGeneration)
+    ?![@SemanticInstructionForGeneration] _ioInstructionListForGeneration)
   {
     if inFormalArgumentPassingMode != .argumentOut then
       error self.mActualSelector
@@ -610,7 +610,7 @@ final class @inputActualSelfPropertyParameterAST : @actualParameterAST {
         )
         poisonedVarCppNameList ++= @(targetVariableCppName, nameForCheckingFormalParameterUsing)
       end
-      ioActualParameterListForGeneration ++= @inputActualParameterForGeneration (
+      ioActualParameterListForGeneration ++= @InputActualParameterForGeneration (
         parameterType,
         targetVariableCppName,
         poisonedVarCppNameList
@@ -626,19 +626,19 @@ final class @inputActualSelfPropertyParameterAST : @actualParameterAST {
 
 //--------------------------------------------------------------------------------------------------
 
-final class @inputActualSelfParameterAST : @actualParameterAST {
+final class @InputActualSelfParameterAST : @ActualParameterAST {
   public let @LocatedString mActualSelector
   public let @Location mSelfLocation
   public let [@LocatedString] mPoisonedVarNameList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterParameterInSemanticContext (?!@unifiedTypeMap _ioTypeMap) {
+  override proc enterParameterInSemanticContext (?!@UnifiedTypeMap _ioTypeMap) {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func isCompatibleWith (?let @formalArgumentPassingModeAST inFormalPassingMode,
+  override func isCompatibleWith (?let @FormalArgumentPassingModeAST inFormalPassingMode,
                                   ?let @String inSelector) -> @Bool {
     result = inFormalPassingMode == .argumentOut
     if result then
@@ -648,7 +648,7 @@ final class @inputActualSelfParameterAST : @actualParameterAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInActualOutputParameterList (?![@actualOutputArgumentAST] _ioActualOutputArgumentList) {
+  override proc enterInActualOutputParameterList (?![@ActualOutputArgumentAST] _ioActualOutputArgumentList) {
     error self.mActualSelector : "a func does not support input parameter"
   }
 
@@ -656,16 +656,16 @@ final class @inputActualSelfParameterAST : @actualParameterAST {
 
   override proc checkAgainstFormalArgument (
     let @LocatedString _inUsefulnessCallerEntityName,
-    ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
-    let @analysisContext inAnalysisContext,
-                                  ?!@unifiedTypeMap _ioTypeMap,
+    ?!@UsefulEntitiesGraph _ioUsefulEntitiesGraph,
+    let @AnalysisContext inAnalysisContext,
+                                  ?!@UnifiedTypeMap _ioTypeMap,
     let @LocatedString inFormalSelector,
-    let @unifiedTypeMapEntry inFormalArgumentType,
-    let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
-    ?!@localVarManager ioVariableMap,
-    ?![@actualParameterForGeneration] ioActualParameterListForGeneration,
+    let @UnifiedTypeMapEntry inFormalArgumentType,
+    let @FormalArgumentPassingModeAST inFormalArgumentPassingMode,
+    ?!@LocalVarManager ioVariableMap,
+    ?![@ActualParameterForGeneration] ioActualParameterListForGeneration,
     ?!@StringSet _ioExclusiveVariableSet,
-    ?![@semanticInstructionForGeneration] _ioInstructionListForGeneration) {
+    ?![@SemanticInstructionForGeneration] _ioInstructionListForGeneration) {
     if inFormalArgumentPassingMode != .argumentOut then
       error self.mActualSelector
       :"the corresponding formal argument has the '" + inFormalArgumentPassingMode.string
@@ -698,7 +698,7 @@ final class @inputActualSelfParameterAST : @actualParameterAST {
         )
         poisonedVarCppNameList ++= @(targetVariableCppName, nameForCheckingFormalParameterUsing)
       end
-      ioActualParameterListForGeneration ++= @inputActualParameterForGeneration (
+      ioActualParameterListForGeneration ++= @InputActualParameterForGeneration (
         selfAvailable.type,
         targetVariableCppName,
         poisonedVarCppNameList
@@ -714,7 +714,7 @@ final class @inputActualSelfParameterAST : @actualParameterAST {
 
 //--------------------------------------------------------------------------------------------------
 
-final class @inputActualNewVariableParameterAST : @actualParameterAST {
+final class @InputActualNewVariableParameterAST : @ActualParameterAST {
   public let @LocatedString mActualSelector
   public let @LocatedString mInputOptionalActualTypeName
   public let @LocatedString mInputActualParameterName
@@ -722,12 +722,12 @@ final class @inputActualNewVariableParameterAST : @actualParameterAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterParameterInSemanticContext (?!@unifiedTypeMap _ioTypeMap) {
+  override proc enterParameterInSemanticContext (?!@UnifiedTypeMap _ioTypeMap) {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func isCompatibleWith (?let @formalArgumentPassingModeAST inFormalPassingMode,
+  override func isCompatibleWith (?let @FormalArgumentPassingModeAST inFormalPassingMode,
                                   ?let @String inSelector) -> @Bool {
     result = inFormalPassingMode == .argumentOut
     if result then
@@ -737,7 +737,7 @@ final class @inputActualNewVariableParameterAST : @actualParameterAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInActualOutputParameterList (?![@actualOutputArgumentAST] _ioActualOutputArgumentList) {
+  override proc enterInActualOutputParameterList (?![@ActualOutputArgumentAST] _ioActualOutputArgumentList) {
     error self.mActualSelector : "a func does not support input parameter"
   }
 
@@ -745,18 +745,18 @@ final class @inputActualNewVariableParameterAST : @actualParameterAST {
 
   override proc checkAgainstFormalArgument (
     let @LocatedString _inUsefulnessCallerEntityName,
-    ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
-    let @analysisContext _inAnalysisContext,
-    ?!@unifiedTypeMap ioTypeMap,
+    ?!@UsefulEntitiesGraph _ioUsefulEntitiesGraph,
+    let @AnalysisContext _inAnalysisContext,
+    ?!@UnifiedTypeMap ioTypeMap,
     let @LocatedString inFormalSelector,
-    let @unifiedTypeMapEntry inFormalArgumentType,
-    let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
-    ?!@localVarManager ioVariableMap,
-    ?![@actualParameterForGeneration] ioActualParameterListForGeneration,
+    let @UnifiedTypeMapEntry inFormalArgumentType,
+    let @FormalArgumentPassingModeAST inFormalArgumentPassingMode,
+    ?!@LocalVarManager ioVariableMap,
+    ?![@ActualParameterForGeneration] ioActualParameterListForGeneration,
     ?!@StringSet ioExclusiveVariableSet,
-    ?![@semanticInstructionForGeneration] ioInstructionListForGeneration) {
+    ?![@SemanticInstructionForGeneration] ioInstructionListForGeneration) {
   //--- Check passing mode
-    if inFormalArgumentPassingMode != @formalArgumentPassingModeAST.argumentOut then
+    if inFormalArgumentPassingMode != @FormalArgumentPassingModeAST.argumentOut then
       error self.mActualSelector
       :"the corresponding formal argument has the '" + inFormalArgumentPassingMode.string
       + "' passing mode: this parameter should be passed with '"
@@ -785,7 +785,7 @@ final class @inputActualNewVariableParameterAST : @actualParameterAST {
       targetVariableCppName
     )
   //--- Generate local variable declaration
-    ioInstructionListForGeneration ++= @localVariableDeclarationForGeneration (
+    ioInstructionListForGeneration ++= @LocalVariableDeclarationForGeneration (
       inFormalArgumentType,
       targetVariableCppName
     )
@@ -806,7 +806,7 @@ final class @inputActualNewVariableParameterAST : @actualParameterAST {
       )
       poisonedVarCppNameList ++= @(targetVariableCppName, nameForCheckingFormalParameterUsing)
     end
-    ioActualParameterListForGeneration ++= @inputActualParameterForGeneration (
+    ioActualParameterListForGeneration ++= @InputActualParameterForGeneration (
       inFormalArgumentType,
       targetVariableCppName,
       poisonedVarCppNameList
@@ -819,7 +819,7 @@ final class @inputActualNewVariableParameterAST : @actualParameterAST {
 
 //--------------------------------------------------------------------------------------------------
 
-final class @inputActualNewConstantParameterAST : @actualParameterAST {
+final class @InputActualNewConstantParameterAST : @ActualParameterAST {
   public let @LocatedString mActualSelector
   public let @LocatedString mInputOptionalActualTypeName
   public let @LocatedString mInputActualParameterName
@@ -828,12 +828,12 @@ final class @inputActualNewConstantParameterAST : @actualParameterAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterParameterInSemanticContext (?!@unifiedTypeMap _ioTypeMap) {
+  override proc enterParameterInSemanticContext (?!@UnifiedTypeMap _ioTypeMap) {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func isCompatibleWith (?let @formalArgumentPassingModeAST inFormalPassingMode,
+  override func isCompatibleWith (?let @FormalArgumentPassingModeAST inFormalPassingMode,
                                     ?let @String inSelector) -> @Bool {
     result = inFormalPassingMode == .argumentOut
     if result then
@@ -843,7 +843,7 @@ final class @inputActualNewConstantParameterAST : @actualParameterAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInActualOutputParameterList (?![@actualOutputArgumentAST] _ioActualOutputArgumentList) {
+  override proc enterInActualOutputParameterList (?![@ActualOutputArgumentAST] _ioActualOutputArgumentList) {
     error self.mActualSelector : "a func does not support input parameter"
   }
 
@@ -851,18 +851,18 @@ final class @inputActualNewConstantParameterAST : @actualParameterAST {
 
   override proc checkAgainstFormalArgument (
     let @LocatedString _inUsefulnessCallerEntityName,
-    ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
-    let @analysisContext _inAnalysisContext,
-                                  ?!@unifiedTypeMap ioTypeMap,
+    ?!@UsefulEntitiesGraph _ioUsefulEntitiesGraph,
+    let @AnalysisContext _inAnalysisContext,
+                                  ?!@UnifiedTypeMap ioTypeMap,
     let @LocatedString inFormalSelector,
-    let @unifiedTypeMapEntry inFormalArgumentType,
-    let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
-    ?!@localVarManager ioVariableMap,
-    ?![@actualParameterForGeneration] ioActualParameterListForGeneration,
+    let @UnifiedTypeMapEntry inFormalArgumentType,
+    let @FormalArgumentPassingModeAST inFormalArgumentPassingMode,
+    ?!@LocalVarManager ioVariableMap,
+    ?![@ActualParameterForGeneration] ioActualParameterListForGeneration,
     ?!@StringSet ioExclusiveVariableSet,
-    ?![@semanticInstructionForGeneration] ioInstructionListForGeneration) {
+    ?![@SemanticInstructionForGeneration] ioInstructionListForGeneration) {
   //--- Check passing mode
-    if inFormalArgumentPassingMode != @formalArgumentPassingModeAST. argumentOut then
+    if inFormalArgumentPassingMode != @FormalArgumentPassingModeAST. argumentOut then
       error self.mActualSelector
       :"the corresponding formal argument has the '" + inFormalArgumentPassingMode.string
       + "' passing mode: this parameter should be passed with '"
@@ -898,7 +898,7 @@ final class @inputActualNewConstantParameterAST : @actualParameterAST {
       )
     end
   //--- Generate local variable declaration
-    ioInstructionListForGeneration ++= @localVariableDeclarationForGeneration (
+    ioInstructionListForGeneration ++= @LocalVariableDeclarationForGeneration (
       inFormalArgumentType,
       targetVariableCppName
     )
@@ -919,7 +919,7 @@ final class @inputActualNewConstantParameterAST : @actualParameterAST {
       )
       poisonedVarCppNameList ++= @(targetVariableCppName, nameForCheckingFormalParameterUsing)
     end
-    ioActualParameterListForGeneration ++= @inputActualParameterForGeneration (
+    ioActualParameterListForGeneration ++= @InputActualParameterForGeneration (
       inFormalArgumentType,
       targetVariableCppName,
       poisonedVarCppNameList
@@ -932,18 +932,18 @@ final class @inputActualNewConstantParameterAST : @actualParameterAST {
 
 //--------------------------------------------------------------------------------------------------
 
-final class @inputSingleJokerActualParameterAST : @actualParameterAST {
+final class @InputSingleJokerActualParameterAST : @ActualParameterAST {
   public let @LocatedString mActualSelector
   public let [@LocatedString] mPoisonedVarNameList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterParameterInSemanticContext (?!@unifiedTypeMap _ioTypeMap) {
+  override proc enterParameterInSemanticContext (?!@UnifiedTypeMap _ioTypeMap) {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func isCompatibleWith (?let @formalArgumentPassingModeAST inFormalPassingMode,
+  override func isCompatibleWith (?let @FormalArgumentPassingModeAST inFormalPassingMode,
                                     ?let @String inSelector) -> @Bool {
     result = inFormalPassingMode == .argumentOut
     if result then
@@ -953,7 +953,7 @@ final class @inputSingleJokerActualParameterAST : @actualParameterAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInActualOutputParameterList (?![@actualOutputArgumentAST] _ioActualOutputArgumentList) {
+  override proc enterInActualOutputParameterList (?![@ActualOutputArgumentAST] _ioActualOutputArgumentList) {
     error self.mActualSelector : "a func does not support input parameter"
   }
 
@@ -961,17 +961,17 @@ final class @inputSingleJokerActualParameterAST : @actualParameterAST {
 
   override proc checkAgainstFormalArgument (
                                   let @LocatedString _inUsefulnessCallerEntityName,
-                                  ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
-                                  let @analysisContext _inAnalysisContext,
-                                  ?!@unifiedTypeMap _ioTypeMap,
+                                  ?!@UsefulEntitiesGraph _ioUsefulEntitiesGraph,
+                                  let @AnalysisContext _inAnalysisContext,
+                                  ?!@UnifiedTypeMap _ioTypeMap,
                                   let @LocatedString inFormalSelector,
-                                  let @unifiedTypeMapEntry inFormalArgumentType,
-                                  let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
-                                  ?!@localVarManager ioVariableMap,
-                                  ?![@actualParameterForGeneration] ioActualParameterListForGeneration,
+                                  let @UnifiedTypeMapEntry inFormalArgumentType,
+                                  let @FormalArgumentPassingModeAST inFormalArgumentPassingMode,
+                                  ?!@LocalVarManager ioVariableMap,
+                                  ?![@ActualParameterForGeneration] ioActualParameterListForGeneration,
                                   ?!@StringSet _ioExclusiveVariableSet,
-                                  ?![@semanticInstructionForGeneration] _ioInstructionListForGeneration) {
-    if inFormalArgumentPassingMode != @formalArgumentPassingModeAST. argumentOut then
+                                  ?![@SemanticInstructionForGeneration] _ioInstructionListForGeneration) {
+    if inFormalArgumentPassingMode != @FormalArgumentPassingModeAST. argumentOut then
       error self.mActualSelector
       :"the corresponding formal argument has the '" + inFormalArgumentPassingMode.string
       + "' passing mode: this parameter should be passed with '"
@@ -992,7 +992,7 @@ final class @inputSingleJokerActualParameterAST : @actualParameterAST {
         )
         poisonedVarCppNameList ++= @(targetVariableCppName, nameForCheckingFormalParameterUsing)
       end
-      ioActualParameterListForGeneration ++= @inputJokerParameterForGeneration (
+      ioActualParameterListForGeneration ++= @InputJokerParameterForGeneration (
         inFormalArgumentType,
         cppVarName,
         poisonedVarCppNameList
@@ -1006,49 +1006,49 @@ final class @inputSingleJokerActualParameterAST : @actualParameterAST {
 
 //--------------------------------------------------------------------------------------------------
 
-final class @inputJokerActualParameterAST : @actualParameterAST {
+final class @InputJokerActualParameterAST : @ActualParameterAST {
   public let @Location mQualifierLocation
   public let @U32 mJokerIndex
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterParameterInSemanticContext (?!@unifiedTypeMap _ioTypeMap) {
+  override proc enterParameterInSemanticContext (?!@UnifiedTypeMap _ioTypeMap) {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func isCompatibleWith (?let @formalArgumentPassingModeAST inFormalPassingMode,
+  override func isCompatibleWith (?let @FormalArgumentPassingModeAST inFormalPassingMode,
                                     ?let @String _inSelector) -> @Bool {
     result = inFormalPassingMode == .argumentOut
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInActualOutputParameterList (?![@actualOutputArgumentAST] _ioActualOutputArgumentList) {
+  override proc enterInActualOutputParameterList (?![@ActualOutputArgumentAST] _ioActualOutputArgumentList) {
     error self.mQualifierLocation : "a func does not support input parameter"
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc checkAgainstFormalArgument (let @LocatedString _inUsefulnessCallerEntityName,
-                                              ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
-                                              let @analysisContext _inAnalysisContext,
-                                              ?!@unifiedTypeMap _ioTypeMap,
+                                              ?!@UsefulEntitiesGraph _ioUsefulEntitiesGraph,
+                                              let @AnalysisContext _inAnalysisContext,
+                                              ?!@UnifiedTypeMap _ioTypeMap,
                                               let @LocatedString _inFormalSelector,
-                                              let @unifiedTypeMapEntry inFormalArgumentType,
-                                              let @formalArgumentPassingModeAST inFormalArgumentPassingMode,
-     				    		   ?!@localVarManager _ioVariableMap,
-                           ?![@actualParameterForGeneration] ioActualParameterListForGeneration,
+                                              let @UnifiedTypeMapEntry inFormalArgumentType,
+                                              let @FormalArgumentPassingModeAST inFormalArgumentPassingMode,
+     				    		   ?!@LocalVarManager _ioVariableMap,
+                           ?![@ActualParameterForGeneration] ioActualParameterListForGeneration,
                            ?!@StringSet _ioExclusiveVariableSet,
-    							  ?![@semanticInstructionForGeneration] _ioInstructionListForGeneration) {
-    if inFormalArgumentPassingMode != @formalArgumentPassingModeAST.argumentOut then
+    							  ?![@SemanticInstructionForGeneration] _ioInstructionListForGeneration) {
+    if inFormalArgumentPassingMode != @FormalArgumentPassingModeAST.argumentOut then
       error self.mQualifierLocation
       :"the corresponding formal argument has the '" + inFormalArgumentPassingMode.string
       + "' passing mode: this parameter should be passed with '" + inFormalArgumentPassingMode.correspondingEffectiveParameterString + "'"
     else
       let cppVarName = "joker_" + self.mQualifierLocation.startLocationIndex + "_" + self.mJokerIndex
     //--- Generate actual parameter
-      ioActualParameterListForGeneration ++= @inputJokerParameterForGeneration (
+      ioActualParameterListForGeneration ++= @InputJokerParameterForGeneration (
         inFormalArgumentType,
         cppVarName,
         @()

@@ -19,9 +19,9 @@
 //!   AST
 //--------------------------------------------------------------------------------------------------
 
-final class @notExpressionAST : @semanticExpressionAST {
+final class @NotExpressionAST : @SemanticExpressionAST {
   private let @Location mOperatorLocation
-  private let @semanticExpressionAST mExpression
+  private let @SemanticExpressionAST mExpression
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -50,12 +50,12 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <factor> (?!@galgasDeclarationAST ioDeclarations,
-                !@semanticExpressionAST outExpression ) {
+  rule <factor> (?!@GalgasDeclarationAST ioDeclarations,
+                !@SemanticExpressionAST outExpression ) {
     let operatorLocation = @Location.here
     $not$
     <factor> (!?ioDeclarations, ?outExpression)
-    outExpression = @notExpressionAST (operatorLocation, outExpression)
+    outExpression = @NotExpressionAST (operatorLocation, outExpression)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -66,45 +66,45 @@ syntax extension galgas4Syntax {
 //! SEMANTICS
 //--------------------------------------------------------------------------------------------------
 
-override proc @notExpressionAST.enterExpressionInSemanticContext
-  (?!@unifiedTypeMap ioTypeMap
+override proc @NotExpressionAST.enterExpressionInSemanticContext
+  (?!@UnifiedTypeMap ioTypeMap
 ) {
   self.mExpression.enterExpressionInSemanticContext (!?ioTypeMap)
 }
 
 //································································································
 
-override proc @notExpressionAST.analyzeSemanticExpression
+override proc @NotExpressionAST.analyzeSemanticExpression
   (?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
-  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-  ?inferenceType: let @unifiedTypeMapEntry _inType,
-  let @analysisContext inAnalysisContext,
-                                ?!@unifiedTypeMap ioTypeMap,
-  ?!@localVarManager ioVariableMap,
-  !@semanticExpressionForGeneration outExpression ) {
+  ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+  ?inferenceType: let @UnifiedTypeMapEntry _inType,
+  let @AnalysisContext inAnalysisContext,
+                                ?!@UnifiedTypeMap ioTypeMap,
+  ?!@LocalVarManager ioVariableMap,
+  !@SemanticExpressionForGeneration outExpression ) {
 //--- Expression analysis
   self.mExpression.analyzeSemanticExpression
     (!usefulnessCallerEntityName: inUsefulnessCallerEntityName,
     !?ioUsefulEntitiesGraph,
-    !inferenceType: @unifiedTypeMapEntry.null,
+    !inferenceType: @UnifiedTypeMapEntry.null,
     inAnalysisContext,
     !?ioTypeMap,
     !?ioVariableMap,
     ?let expression
   )
 //--- Check operator availability
-  let @unifiedTypeMapEntry type = expression.mResultType
-  if expression is @trueExpressionForGeneration then
-    outExpression = @falseExpressionForGeneration (inAnalysisContext.predefinedTypes.mBoolType, self.mOperatorLocation)
-  elsif expression is @falseExpressionForGeneration then
-    outExpression = @trueExpressionForGeneration (inAnalysisContext.predefinedTypes.mBoolType, self.mOperatorLocation)
+  let @UnifiedTypeMapEntry type = expression.mResultType
+  if expression is @TrueExpressionForGeneration then
+    outExpression = @FalseExpressionForGeneration (inAnalysisContext.predefinedTypes.mBoolType, self.mOperatorLocation)
+  elsif expression is @FalseExpressionForGeneration then
+    outExpression = @TrueExpressionForGeneration (inAnalysisContext.predefinedTypes.mBoolType, self.mOperatorLocation)
   elsif not type.definition.features.contains (.prefixNotOperator) then
     error self.mOperatorLocation
     : "operand type is '@" + type.definition.typeName.string + "' and does not support the 'not' operator"
     spoil outExpression
   else
   //--- Generate expression
-    outExpression = @notExpressionForGeneration (
+    outExpression = @NotExpressionForGeneration (
       type,
       self.mOperatorLocation,
       expression
@@ -116,13 +116,13 @@ override proc @notExpressionAST.analyzeSemanticExpression
 //! CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @notExpressionForGeneration : @semanticExpressionForGeneration {
-  private let @semanticExpressionForGeneration mExpression
+final class @NotExpressionForGeneration : @SemanticExpressionForGeneration {
+  private let @SemanticExpressionForGeneration mExpression
 }
 
 //································································································
 
-override proc @notExpressionForGeneration.generateExpression
+override proc @NotExpressionForGeneration.generateExpression
   (?!@String ioGeneratedCode,
   ?!@StringSet ioInclusionSet,
   ?!@U32 ioTemporaryVariableIndex,

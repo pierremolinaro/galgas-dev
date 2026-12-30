@@ -21,10 +21,10 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <primary> (?!@galgasDeclarationAST _ioDeclarations,
-                 !@semanticExpressionAST outExpression ) {
+  rule <primary> (?!@GalgasDeclarationAST _ioDeclarations,
+                 !@SemanticExpressionAST outExpression ) {
     $nil$
-    outExpression = @nilExpressionAST (.here)
+    outExpression = @NilExpressionAST (.here)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -33,24 +33,24 @@ syntax extension galgas4Syntax {
 
 //--------------------------------------------------------------------------------------------------
 
-final class @nilExpressionAST : @semanticExpressionAST {
+final class @NilExpressionAST : @SemanticExpressionAST {
   private let @Location mLocation
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterExpressionInSemanticContext (?!@unifiedTypeMap _ioTypeMap ) {
+  override proc enterExpressionInSemanticContext (?!@UnifiedTypeMap _ioTypeMap ) {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticExpression
                     (?usefulnessCallerEntityName: let @LocatedString _inUsefulnessCallerEntityName,
-                    ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
-                    ?inferenceType: let @unifiedTypeMapEntry inType,
-                    let @analysisContext _inAnalysisContext,
-                    ?!@unifiedTypeMap _ioTypeMap,
-                    ?!@localVarManager _ioVariableMap,
-                    !@semanticExpressionForGeneration outExpression ) {
+                    ?!@UsefulEntitiesGraph _ioUsefulEntitiesGraph,
+                    ?inferenceType: let @UnifiedTypeMapEntry inType,
+                    let @AnalysisContext _inAnalysisContext,
+                    ?!@UnifiedTypeMap _ioTypeMap,
+                    ?!@LocalVarManager _ioVariableMap,
+                    !@SemanticExpressionForGeneration outExpression ) {
     if inType == .null then
       error self.mLocation : "cannot infer type" spoil outExpression
     else
@@ -59,7 +59,7 @@ final class @nilExpressionAST : @semanticExpressionAST {
         error self.mLocation : "the inferred type @" + unwrappedType.typeName
          + " is not an optional type" spoil outExpression
       else
-        outExpression = @nilExpressionForGeneration (inType, self.mLocation)
+        outExpression = @NilExpressionForGeneration (inType, self.mLocation)
       end
     end
   }
@@ -72,7 +72,7 @@ final class @nilExpressionAST : @semanticExpressionAST {
 //! CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @nilExpressionForGeneration : @semanticExpressionForGeneration {
+final class @NilExpressionForGeneration : @SemanticExpressionForGeneration {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

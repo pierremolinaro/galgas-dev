@@ -23,8 +23,8 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-map @lexicalRoutineMap {
-  public let [@lexicalRoutineFormalArgumentAST] mLexicalRoutineFormalArgumentList
+map @LexicalRoutineMap {
+  public let [@LexicalRoutineFormalArgumentAST] mLexicalRoutineFormalArgumentList
   public let [@String] mErrorMessageList
   public let @Bool tokenArgument #initArgLabel
 
@@ -36,10 +36,10 @@ map @lexicalRoutineMap {
 //                         buildLexicalRoutineMap
 //--------------------------------------------------------------------------------------------------
 
-proc buildLexicalRoutineMap (!@lexicalRoutineMap outLexicalRoutineMap) {
+proc buildLexicalRoutineMap (!@LexicalRoutineMap outLexicalRoutineMap) {
   outLexicalRoutineMap = @()
 //--- enterHexDigitIntoASCIIcharacter
-  var [@lexicalRoutineFormalArgumentAST] lexicalRoutineFormalArgumentList = @()
+  var [@LexicalRoutineFormalArgumentAST] lexicalRoutineFormalArgumentList = @()
   var [@String] errorMessageList = @()
   lexicalRoutineFormalArgumentList ++= @(.lexicalInputOutputMode, .lexicalType_char, "ioASCIICharacter")
   lexicalRoutineFormalArgumentList ++= @(.lexicalInputMode, .lexicalType_char, "inHexDigitCharacter")
@@ -512,10 +512,10 @@ proc buildLexicalRoutineMap (!@lexicalRoutineMap outLexicalRoutineMap) {
 //                         buildLexicalFunctionMap
 //--------------------------------------------------------------------------------------------------
 
-proc buildLexicalFunctionMap (!@lexicalFunctionMap outLexicalFunctionMap ) {
+proc buildLexicalFunctionMap (!@LexicalFunctionMap outLexicalFunctionMap ) {
   outLexicalFunctionMap = @()
 //--- toLower
-  var lexicalTypeList = [@lexicalFunctionFormalArgumentAST] ()
+  var lexicalTypeList = [@LexicalFunctionFormalArgumentAST] ()
   lexicalTypeList ++= @(.lexicalType_char, "inCharacter")
   !?outLexicalFunctionMap.insertKey
     (@LocatedString ("toLower", .here),
@@ -523,7 +523,7 @@ proc buildLexicalFunctionMap (!@lexicalFunctionMap outLexicalFunctionMap ) {
     .lexicalType_char
   )
 //--- toUpper
-  lexicalTypeList = [@lexicalFunctionFormalArgumentAST] ()
+  lexicalTypeList = [@LexicalFunctionFormalArgumentAST] ()
   lexicalTypeList ++= @(.lexicalType_char, "inCharacter")
   !?outLexicalFunctionMap.insertKey
     (@LocatedString ("toUpper", .here),

@@ -1,51 +1,51 @@
 syntax ll1_expression_syntax : ll1_expression_lexique, #translatable {
 
 rule <StartSymbol> () {
-  <Expression> (?let @cExpression expressionTree, ?let @U32 value)
+  <Expression> (?let @CExpression expressionTree, ?let @U32 value)
   println (expressionTree.description)
   println (value)
 }
 
 rule <Constant>
-  (!@cExpression outExpressionTree,
+  (!@CExpression outExpressionTree,
   !@U32 outValue ) {
   $number$ (?let @LocatedU32 cst)
   send " "
-  outExpressionTree = @cConst ( cst)
+  outExpressionTree = @CConst ( cst)
   outValue = cst.u32
 }
 
 rule <Expression>
-  (!@cExpression outExpressionTree,
+  (!@CExpression outExpressionTree,
   !@U32 outValue ) {
   <Terme> (?outExpressionTree, ?outValue)
   repeat
   while
     $+$ :> (?let @String sep) (?let @String token)
     send sep
-    <Terme> (?let @cExpression rightOperand, ?let @U32 v)
+    <Terme> (?let @CExpression rightOperand, ?let @U32 v)
     send token
-    outExpressionTree = @cAdd (  outExpressionTree , rightOperand)
+    outExpressionTree = @CAdd (  outExpressionTree , rightOperand)
     outValue = outValue + v
   end
 }
 
 rule <Terme>
-  (!@cExpression outExpressionTree,
+  (!@CExpression outExpressionTree,
   !@U32 outValue ) {
   <Facteur> (?outExpressionTree, ?outValue)
   repeat
   while
     $*$ :> (?let @String sep) (?let @String token)
     send sep
-    <Facteur> (?let @cExpression rightOperand, ?let @U32 v)
+    <Facteur> (?let @CExpression rightOperand, ?let @U32 v)
     send token
-    outExpressionTree = @cMult (  outExpressionTree , rightOperand)
+    outExpressionTree = @CMult (  outExpressionTree , rightOperand)
     outValue = outValue * v
   end
 }
 
-rule <Facteur> (!@cExpression outExpressionTree,
+rule <Facteur> (!@CExpression outExpressionTree,
                 !@U32 outValue) {
   select
     $($ :> (?*) (?*)

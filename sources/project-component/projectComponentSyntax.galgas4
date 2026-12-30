@@ -27,8 +27,8 @@ syntax projectComponentSyntax : projectComponentScanner {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <project_component_start_symbol> (!@projectSettings outProject) {
-    var targets = @projectTargets ()
+  rule <project_component_start_symbol> (!@ProjectSettings outProject) {
+    var targets = @ProjectTargets ()
     var macAppBundleBaseName = "".nowhere
     var macAppBundleBaseNameDefined = false
     var libpmCustomPath = "".nowhere
@@ -41,10 +41,10 @@ syntax projectComponentSyntax : projectComponentScanner {
     var versionDefined = false
     var productName = "".nowhere
     var productNameDefined = false
-    var @lexicalStyleMap lexicalStyleMap = @()
-    var [@projectBuildOption] boolBuildOptionArray = @()
-    var [@projectBuildOption] stringBuildOptionArray = @()
-    var [@projectBuildOption] u32BuildOptionArray = @()
+    var @LexicalStyleMap lexicalStyleMap = @()
+    var [@ProjectBuildOption] boolBuildOptionArray = @()
+    var [@ProjectBuildOption] stringBuildOptionArray = @()
+    var [@ProjectBuildOption] u32BuildOptionArray = @()
   //--- Predefined options
     boolBuildOptionArray ++= @("display_version".here, @LocatedChar ('\0', .here), "version".here, "Display version".here)
   //---
@@ -131,7 +131,7 @@ syntax projectComponentSyntax : projectComponentScanner {
       "'lexical-only', 'syntax-only' or 'latex'".here
     )
   //---
-    var [@projectBuildSource] projectBuildSourceArray = []
+    var [@ProjectBuildSource] projectBuildSourceArray = []
     var @StringSet optionInvocationStringSet = @()
     var @StringSet optionInvocationCharSet = @()
     var @StringSet optionIdentifierSet = @()

@@ -23,7 +23,7 @@ syntax extension galgas4Syntax {
   //    R O U T I N E    D E C L A R A T I O N
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <declaration> (?!@galgasDeclarationAST ioDeclarations) {
+  rule <declaration> (?!@GalgasDeclarationAST ioDeclarations) {
     $proc$
     var isUsefull = false
     repeat
@@ -35,12 +35,12 @@ syntax extension galgas4Syntax {
       isUsefull = true
     end
     $identifier$ (?let routineName) indexing (routineDefinition)
-    <formal_parameter_list> (!?ioDeclarations, ?let [@formalParameterAST] formalParameterList)
+    <formal_parameter_list> (!?ioDeclarations, ?let [@FormalParameterAST] formalParameterList)
     ${$
-    <semantic_instruction_list> (!?ioDeclarations, ?let [@semanticInstructionAST] routineInstructionList)
+    <semantic_instruction_list> (!?ioDeclarations, ?let [@SemanticInstructionAST] routineInstructionList)
     $}$
     let endOfInstructionList = @Location.here
-    ioDeclarations.mDeclarationList ++= @procDeclarationAST (
+    ioDeclarations.mDeclarationList ++= @ProcDeclarationAST (
       !isPredefined: false,
       !isFilePrivate: false,
       routineName,
@@ -53,7 +53,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <declaration> (?!@galgasDeclarationAST ioDeclarations) {
+  rule <declaration> (?!@GalgasDeclarationAST ioDeclarations) {
     $private$
     $proc$
     var isUsefull = false
@@ -66,12 +66,12 @@ syntax extension galgas4Syntax {
       isUsefull = true
     end
     $identifier$ (?let routineName) indexing (routineDefinition)
-    <formal_parameter_list> (!?ioDeclarations, ?let [@formalParameterAST] formalParameterList)
+    <formal_parameter_list> (!?ioDeclarations, ?let [@FormalParameterAST] formalParameterList)
     ${$
-    <semantic_instruction_list> (!?ioDeclarations, ?let [@semanticInstructionAST] routineInstructionList)
+    <semantic_instruction_list> (!?ioDeclarations, ?let [@SemanticInstructionAST] routineInstructionList)
     $}$
     let endOfInstructionList = @Location.here
-    ioDeclarations.mDeclarationList ++= @procDeclarationAST (
+    ioDeclarations.mDeclarationList ++= @ProcDeclarationAST (
       !isPredefined: false,
       !isFilePrivate: true,
       routineName,
@@ -88,22 +88,22 @@ syntax extension galgas4Syntax {
 
 //--------------------------------------------------------------------------------------------------
 
-final class @procDeclarationAST : @externProcedureDeclarationAST {
-  private let [@semanticInstructionAST] mRoutineInstructionList
+final class @ProcDeclarationAST : @ExternProcedureDeclarationAST {
+  private let [@SemanticInstructionAST] mRoutineInstructionList
   private let @Location mEndOfRoutineInstructionList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInSemanticContext (
-    ?!@equatableExtensionMap _ioEquatableExtensionMap,
-    let @extensionInitializerForBuildingContext _inExtensionInitializerMapForBuildingContext,
-    let @extensionMethodMapForBuildingContext _inExtensionMethodMapForBuildingContext,
-    let @extensionGetterMapForBuildingContext _inExtensionGetterMapForBuildingContext,
-    let @extensionSetterMapForBuildingContext _inExtensionSetterMapForBuildingContext,
-    ?!@unifiedTypeMap ioTypeMap,
-    ?!@semanticContext ioSemanticContext ) {
+    ?!@EquatableExtensionMap _ioEquatableExtensionMap,
+    let @ExtensionInitializerForBuildingContext _inExtensionInitializerMapForBuildingContext,
+    let @ExtensionMethodMapForBuildingContext _inExtensionMethodMapForBuildingContext,
+    let @ExtensionGetterMapForBuildingContext _inExtensionGetterMapForBuildingContext,
+    let @ExtensionSetterMapForBuildingContext _inExtensionSetterMapForBuildingContext,
+    ?!@UnifiedTypeMap ioTypeMap,
+    ?!@SemanticContext ioSemanticContext ) {
   //--- Build signature
-    var routineSignature = [@formalParameterSignatureElement] ()
+    var routineSignature = [@FormalParameterSignatureElement] ()
     for argument in self.mFormalArgumentListAST do
       !?ioTypeMap.makeEntry (argument.mFormalArgumentTypeName, ?let parameterTypeIndex)
       routineSignature ++= @(
@@ -125,14 +125,14 @@ final class @procDeclarationAST : @externProcedureDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc semanticAnalysis (?![@LocatedString] ioUsefulnessRootEntities,
-                                  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
+                                  ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
                                   let @String _inProductDirectory,
-                                  let @semanticContext inSemanticContext,
-                                  ?!@unifiedTypeMap ioTypeMap,
-                                  let @predefinedTypes inPredefinedTypes,
-                                  ?![@semanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
+                                  let @SemanticContext inSemanticContext,
+                                  ?!@UnifiedTypeMap ioTypeMap,
+                                  let @PredefinedTypes inPredefinedTypes,
+                                  ?![@SemanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
   //---
-    var routineSignature = [@formalParameterSignatureElement] ()
+    var routineSignature = [@FormalParameterSignatureElement] ()
     for argument in self.mFormalArgumentListAST do
       let parameterType = ioTypeMap.typeMapEntryForLKey (argument.mFormalArgumentTypeName)
       routineSignature ++= @(
@@ -149,7 +149,7 @@ final class @procDeclarationAST : @externProcedureDeclarationAST {
       ioUsefulnessRootEntities ++= nameForUsefulness
     end
   //--- Instruction list
-    let analysisContext = @analysisContext (
+    let analysisContext = @AnalysisContext (
       inSemanticContext,
       inPredefinedTypes,
       !selfObjectCppName: "",
@@ -167,7 +167,7 @@ final class @procDeclarationAST : @externProcedureDeclarationAST {
       ?let instructionList,
       ?let formalArgumentList
     )
-    ioSemanticDeclarationListForGeneration ++= @routineImplementationForGeneration (
+    ioSemanticDeclarationListForGeneration ++= @RoutineImplementationForGeneration (
       !infoMessage: "proc " + mangledName,
       !generateHeader: true,
       !implementationCppFileName: "proc-" + mangledName.string.fileNameRepresentation,
@@ -186,13 +186,13 @@ final class @procDeclarationAST : @externProcedureDeclarationAST {
 //! GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @routineImplementationForGeneration : @routinePrototypeDeclarationForGeneration {
+final class @RoutineImplementationForGeneration : @RoutinePrototypeDeclarationForGeneration {
   private let @Bool mGenerateStatic
-  private let [@semanticInstructionForGeneration] mRoutineInstructionList
+  private let [@SemanticInstructionForGeneration] mRoutineInstructionList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendSpecificImplementation (let @unifiedTypeMap _inTypeMap,
+  override proc appendSpecificImplementation (let @UnifiedTypeMap _inTypeMap,
                                               ?!@StringSet ioInclusionSet,
                                               !@String outImplementation) {
     if self.generateHeader then

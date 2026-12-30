@@ -1,14 +1,14 @@
 
 
-abstract class @cExpression {
+abstract class @CExpression {
 }
 
-final class @cConst : @cExpression {
+final class @CConst : @CExpression {
   public let @LocatedU32 mValue
 }
 
-final class @cAdd : @cExpression {
-  public let @cExpression mLeftExpression
-  public let @cExpression mRightExpression
+final class @CAdd : @CExpression {
+  public let @CExpression mLeftExpression
+  public let @CExpression mRightExpression
 }
 

@@ -23,7 +23,7 @@ syntax extension galgas4Syntax {
   //    F U N C T I O N    D E C L A R A T I O N
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <declaration> (?!@galgasDeclarationAST ioDeclarations) {
+  rule <declaration> (?!@GalgasDeclarationAST ioDeclarations) {
     $func$
     var isUsefull = false
     repeat
@@ -35,14 +35,14 @@ syntax extension galgas4Syntax {
       isUsefull = true
     end
     $identifier$ (?let functionName) indexing (functionDefinition)
-    <formal_input_parameter_list> (!?ioDeclarations, ?let [@formalInputParameterAST] formalInputParameterList)
+    <formal_input_parameter_list> (!?ioDeclarations, ?let [@FormalInputParameterAST] formalInputParameterList)
     $->$
     <type_definition> (!?ioDeclarations, ?let resultTypeName)
     ${$
-    <semantic_instruction_list> (!?ioDeclarations, ?let [@semanticInstructionAST] functionInstructionList)
+    <semantic_instruction_list> (!?ioDeclarations, ?let [@SemanticInstructionAST] functionInstructionList)
     $}$
     let endOfFunctionInstructionList = @Location.here
-    ioDeclarations.mDeclarationList ++= @functionDeclarationAST (
+    ioDeclarations.mDeclarationList ++= @FunctionDeclarationAST (
       !isPredefined: false,
       functionName,
       formalInputParameterList,
@@ -56,7 +56,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <declaration> (?!@galgasDeclarationAST ioDeclarations) {
+  rule <declaration> (?!@GalgasDeclarationAST ioDeclarations) {
     $private$
     $func$
     var isUsefull = false
@@ -69,14 +69,14 @@ syntax extension galgas4Syntax {
       isUsefull = true
     end
     $identifier$ (?let functionName) indexing (functionDefinition)
-    <formal_input_parameter_list> (!?ioDeclarations, ?let [@formalInputParameterAST] formalInputParameterList)
+    <formal_input_parameter_list> (!?ioDeclarations, ?let [@FormalInputParameterAST] formalInputParameterList)
     $->$
     <type_definition> (!?ioDeclarations, ?let resultTypeName)
     ${$
-    <semantic_instruction_list> (!?ioDeclarations, ?let [@semanticInstructionAST] functionInstructionList)
+    <semantic_instruction_list> (!?ioDeclarations, ?let [@SemanticInstructionAST] functionInstructionList)
     $}$
     let endOfFunctionInstructionList = @Location.here
-    ioDeclarations.mDeclarationList ++= @functionDeclarationAST (
+    ioDeclarations.mDeclarationList ++= @FunctionDeclarationAST (
       !isPredefined: false,
       functionName,
       formalInputParameterList,
@@ -96,19 +96,19 @@ syntax extension galgas4Syntax {
 //! AST
 //--------------------------------------------------------------------------------------------------
 
-final class @functionDeclarationAST : @externFunctionDeclarationAST {
-  private let [@semanticInstructionAST] mFunctionInstructionList
+final class @FunctionDeclarationAST : @ExternFunctionDeclarationAST {
+  private let [@SemanticInstructionAST] mFunctionInstructionList
   private let @Location mEndOfFunctionInstructionList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc semanticAnalysis (?![@LocatedString] ioUsefulnessRootEntities,
-                                  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
+                                  ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
                                   let @String _inProductDirectory,
-                                  let @semanticContext inSemanticContext,
-                                  ?!@unifiedTypeMap ioTypeMap,
-                                  let @predefinedTypes inPredefinedTypes,
-                                  ?![@semanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
+                                  let @SemanticContext inSemanticContext,
+                                  ?!@UnifiedTypeMap ioTypeMap,
+                                  let @PredefinedTypes inPredefinedTypes,
+                                  ?![@SemanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
   //--- Useful entities graph
     let nameForUsefulness = functionNameForUsefulEntitiesGraph (self.mFunctionName)
     !?ioUsefulEntitiesGraph.addNode (nameForUsefulness, nameForUsefulness)
@@ -116,7 +116,7 @@ final class @functionDeclarationAST : @externFunctionDeclarationAST {
       ioUsefulnessRootEntities ++= nameForUsefulness
     end
   //--- Analyse function body
-    let analysisContext = @analysisContext (
+    let analysisContext = @AnalysisContext (
       inSemanticContext,
       inPredefinedTypes,
       !selfObjectCppName: "",
@@ -138,7 +138,7 @@ final class @functionDeclarationAST : @externFunctionDeclarationAST {
       ?let semanticInstructionListForGeneration
     )
   //---
-    ioSemanticDeclarationListForGeneration ++= @functionImplementationForGeneration (
+    ioSemanticDeclarationListForGeneration ++= @FunctionImplementationForGeneration (
       !infoMessage: "function " + self.mFunctionName,
       !generateHeader: true,
       !implementationCppFileName: "func-" + self.mFunctionName.string.fileNameRepresentation,
@@ -158,13 +158,13 @@ final class @functionDeclarationAST : @externFunctionDeclarationAST {
 //! GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @functionImplementationForGeneration : @functionPrototypeDeclarationForGeneration {
+final class @FunctionImplementationForGeneration : @FunctionPrototypeDeclarationForGeneration {
   public let @String mResultVariableCppName
-  public let [@semanticInstructionForGeneration] mFunctionInstructionList
+  public let [@SemanticInstructionForGeneration] mFunctionInstructionList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendSpecificImplementation (let @unifiedTypeMap _inTypeMap,
+  override proc appendSpecificImplementation (let @UnifiedTypeMap _inTypeMap,
                                               ?!@StringSet ioInclusionSet,
                                               !@String outImplementation) {
     ioInclusionSet ++= "func-" + self.mFunctionName.fileNameRepresentation

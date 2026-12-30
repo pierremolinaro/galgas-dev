@@ -18,15 +18,15 @@
 //--------------------------------------------------------------------------------------------------
 
 
-final class @getterCallExpressionAST : @semanticExpressionAST {
-  private let @semanticExpressionAST mReceiver
+final class @GetterCallExpressionAST : @SemanticExpressionAST {
+  private let @SemanticExpressionAST mReceiver
   private let @LocatedString mGetterName
-  private let [@actualOutputArgumentAST] mActualArgumentList
+  private let [@ActualOutputArgumentAST] mActualArgumentList
   private let @Location mExpressionLocation
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterExpressionInSemanticContext (?!@unifiedTypeMap ioTypeMap) {
+  override proc enterExpressionInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
     self.mReceiver.enterExpressionInSemanticContext (!?ioTypeMap)
     self.mActualArgumentList.enterInSemanticContext (!?ioTypeMap)
   }
@@ -35,27 +35,27 @@ final class @getterCallExpressionAST : @semanticExpressionAST {
 
   override proc analyzeSemanticExpression
                           (?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
-                          ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                          ?inferenceType: let @unifiedTypeMapEntry _inType,
-                          let @analysisContext inAnalysisContext,
-                          ?!@unifiedTypeMap ioTypeMap,
-                          ?!@localVarManager ioVariableMap,
-                          !@semanticExpressionForGeneration outExpression ) {
+                          ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                          ?inferenceType: let @UnifiedTypeMapEntry _inType,
+                          let @AnalysisContext inAnalysisContext,
+                          ?!@UnifiedTypeMap ioTypeMap,
+                          ?!@LocalVarManager ioVariableMap,
+                          !@SemanticExpressionForGeneration outExpression ) {
   //--- Check self is not inkoed before full initialization
-    if self.mReceiver is @selfInExpressionAST then
+    if self.mReceiver is @SelfInExpressionAST then
       ioVariableMap.checkSelfObjectIsFullyInitialized (self.mGetterName.location)
     end
   //-------------------------------------- Expression analysis
     self.mReceiver.analyzeSemanticExpression
       (!usefulnessCallerEntityName: inUsefulnessCallerEntityName,
       !?ioUsefulEntitiesGraph,
-      !inferenceType: @unifiedTypeMapEntry.null,
+      !inferenceType: @UnifiedTypeMapEntry.null,
       inAnalysisContext,
       !?ioTypeMap,
       !?ioVariableMap,
-      ?@semanticExpressionForGeneration receiverExpression
+      ?@SemanticExpressionForGeneration receiverExpression
     )
-    let @unifiedTypeMapEntry receiverType = receiverExpression.mResultType
+    let @UnifiedTypeMapEntry receiverType = receiverExpression.mResultType
   //-------------------------------------- Search func
     if let aGetter = receiverType.definition.getterMap [self.mGetterName] then
       if receiverType.definition.propertyMap.contains (self.mGetterName.string)
@@ -69,7 +69,7 @@ final class @getterCallExpressionAST : @semanticExpressionAST {
         + aGetter.mArgumentTypeList.count + " parameter(s), while this call has "
         + self.mActualArgumentList.count + " parameter(s)" spoil outExpression
       else
-        var [@semanticExpressionForGeneration] constructorEffectiveParameterList = @()
+        var [@SemanticExpressionForGeneration] constructorEffectiveParameterList = @()
         for actual in self.mActualArgumentList, formal in aGetter.mArgumentTypeList do
           actual.mExpression.analyzeSemanticExpression (
             !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
@@ -78,7 +78,7 @@ final class @getterCallExpressionAST : @semanticExpressionAST {
             inAnalysisContext,
             !?ioTypeMap,
             !?ioVariableMap,
-            ?@semanticExpressionForGeneration exp
+            ?@SemanticExpressionForGeneration exp
           )
           if formal.mFormalSelector.string != actual.mActualSelector.string then
             let @String s = "!" + if formal.mFormalSelector.string != "" then formal.mFormalSelector.string + ":" else "" end
@@ -87,7 +87,7 @@ final class @getterCallExpressionAST : @semanticExpressionAST {
           checkAssignmentTypeWithImplicitGetterCall (!targetType: formal.mFormalArgumentType, !sourceType: exp.mResultType, actual.mEndOfExpressionLocation, !?exp)
           constructorEffectiveParameterList ++= exp
         end
-        outExpression = @getterCallExpressionForGeneration (
+        outExpression = @GetterCallExpressionForGeneration (
           aGetter.mReturnedType,
           self.mGetterName.location,
           aGetter.mKind,
@@ -108,10 +108,10 @@ final class @getterCallExpressionAST : @semanticExpressionAST {
     else
       var @U32 matchingReaderCount = 0
       if receiverType.definition.typeKind is structType then
-        var [@functionSignatureElement] getterFormalArgumentTypeList = @()
+        var [@FunctionSignatureElement] getterFormalArgumentTypeList = @()
         var hasCompilerArgument = true
-        var returnedType = @unifiedTypeMapEntry.null
-        var kind = @methodKind.definedAsExtension
+        var returnedType = @UnifiedTypeMapEntry.null
+        var kind = @MethodKind.definedAsExtension
         let [@String] fieldList = @()
         for property in receiverType.definition.currentTypedPropertyList do
           let propertyType = ioTypeMap.typeMapEntryForLKey (@(property.typeEntry.definition.typeName.string, .here))
@@ -122,7 +122,7 @@ final class @getterCallExpressionAST : @semanticExpressionAST {
               getterFormalArgumentTypeList = entry.mArgumentTypeList
               hasCompilerArgument = entry.mHasCompilerArgument
               returnedType = entry.mReturnedType
-              receiverExpression = @propertyAccessExpressionForGeneration (
+              receiverExpression = @PropertyAccessExpressionForGeneration (
                 returnedType,
                 self.mGetterName.location,
                 receiverExpression,
@@ -155,7 +155,7 @@ final class @getterCallExpressionAST : @semanticExpressionAST {
           + getterFormalArgumentTypeList.count.string + " parameter(s), while this call has "
           + self.mActualArgumentList.count.string + " parameter(s)" spoil outExpression
         else
-          var [@semanticExpressionForGeneration] constructorEffectiveParameterList = @()
+          var [@SemanticExpressionForGeneration] constructorEffectiveParameterList = @()
           for actual in self.mActualArgumentList, formal in getterFormalArgumentTypeList do
             actual.mExpression.analyzeSemanticExpression (
               !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
@@ -164,7 +164,7 @@ final class @getterCallExpressionAST : @semanticExpressionAST {
               inAnalysisContext,
               !?ioTypeMap,
               !?ioVariableMap,
-              ?@semanticExpressionForGeneration exp
+              ?@SemanticExpressionForGeneration exp
             )
             if formal.mFormalSelector.string != actual.mActualSelector.string then
               let @String s = "!" + if formal.mFormalSelector.string != "" then formal.mFormalSelector.string + ":" else "" end
@@ -173,7 +173,7 @@ final class @getterCallExpressionAST : @semanticExpressionAST {
             checkAssignmentTypeWithImplicitGetterCall (!targetType: formal.mFormalArgumentType, !sourceType: exp.mResultType, actual.mEndOfExpressionLocation, !?exp)
             constructorEffectiveParameterList ++= exp
           end
-          outExpression = @getterCallExpressionForGeneration (
+          outExpression = @GetterCallExpressionForGeneration (
             returnedType,
             self.mGetterName.location,
             kind,
@@ -205,12 +205,12 @@ final class @getterCallExpressionAST : @semanticExpressionAST {
 //! CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @getterCallExpressionForGeneration : @semanticExpressionForGeneration {
-  public let @methodKind mKind
-  public let @semanticExpressionForGeneration mReceiverExpression
+final class @GetterCallExpressionForGeneration : @SemanticExpressionForGeneration {
+  public let @MethodKind mKind
+  public let @SemanticExpressionForGeneration mReceiverExpression
   public let [@String] mFieldList
   public let @String getterName #initArgLabel
-  public let [@semanticExpressionForGeneration] mActualArgumentList
+  public let [@SemanticExpressionForGeneration] mActualArgumentList
   public let @Bool mHasCompilerArgument
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -247,7 +247,7 @@ final class @getterCallExpressionForGeneration : @semanticExpressionForGeneratio
   //--- Generate Reader call
     switch self.mKind
     case definedAsExtension :
-      var @unifiedTypeMapEntry baseType = self.mReceiverExpression.mResultType
+      var @UnifiedTypeMapEntry baseType = self.mReceiverExpression.mResultType
      baseType.addHeaderFileName (!?ioInclusionSet)
       var @Bool searching = true
       loop while searching do

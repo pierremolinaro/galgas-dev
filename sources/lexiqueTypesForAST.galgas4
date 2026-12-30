@@ -23,23 +23,23 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-struct @lexicalMessageDeclarationAST {
+struct @LexicalMessageDeclarationAST {
   public let @LocatedString mMessageName
   public let @LocatedString mMessageValue
 }
 
 //--------------------------------------------------------------------------------------------------
 
-struct @lexicalAttributeAST {
+struct @LexicalAttributeAST {
   public let @LocatedString mTypeName
   public let @LocatedString mName
 }
 
 //--------------------------------------------------------------------------------------------------
 
-struct @terminalDeclarationAST {
+struct @TerminalDeclarationAST {
   public let @LocatedString mName
-  public let [@sentLexicalAttributeAST] mSentAttributeList
+  public let [@SentLexicalAttributeAST] mSentAttributeList
   public let @LocatedString mSyntaxErrorMessage
   public let @LocatedString mStyle // Empty string if no style
   public let @Bool nonAtomicSelection #initArgLabel
@@ -47,7 +47,7 @@ struct @terminalDeclarationAST {
 
 //--------------------------------------------------------------------------------------------------
 
-struct @lexicalListEntryAST {
+struct @LexicalListEntryAST {
   public let @LocatedString mEntrySpelling
   public let @LocatedString mTerminalSpelling
   public let @Bool nonAtomicSelection #initArgLabel
@@ -55,42 +55,42 @@ struct @lexicalListEntryAST {
 
 //--------------------------------------------------------------------------------------------------
 
-struct @sentLexicalAttributeAST {
+struct @SentLexicalAttributeAST {
   public let @LocatedString mFormalSelector
   public let @LocatedString mAttributeName
 }
 
 //--------------------------------------------------------------------------------------------------
 
-struct @lexicalListDeclarationAST {
+struct @LexicalListDeclarationAST {
   public let @LocatedString mName
   public let @LocatedString mStyle // Empty string if no style
   public let @LocatedString mSyntaxErrorMessage
-  public let [@sentLexicalAttributeAST] mSentAttributeList
-  public let [@lexicalListEntryAST] mEntryList
+  public let [@SentLexicalAttributeAST] mSentAttributeList
+  public let [@LexicalListEntryAST] mEntryList
 }
 
 //--------------------------------------------------------------------------------------------------
 
-struct @lexicalSendSearchAST {
+struct @LexicalSendSearchAST {
   let @LocatedString mAttributeName
   let @LocatedString mSearchListName
 }
 
 //--------------------------------------------------------------------------------------------------
 
-abstract class @lexicalSendDefaultActionAST {
+abstract class @LexicalSendDefaultActionAST {
 
-  abstract proc checkLexicalDefaultAction (?!@lexiqueAnalysisContext _ioLexiqueAnalysisContext)
+  abstract proc checkLexicalDefaultAction (?!@LexiqueAnalysisContext _ioLexiqueAnalysisContext)
 }
 
 //--------------------------------------------------------------------------------------------------
 
-final class @lexicalSendTerminalByDefaultAST : @lexicalSendDefaultActionAST {
+final class @LexicalSendTerminalByDefaultAST : @LexicalSendDefaultActionAST {
   private let @LocatedString mDefaultSentTerminal
 
   override proc checkLexicalDefaultAction
-    (?!@lexiqueAnalysisContext ioLexiqueAnalysisContext ) {
+    (?!@LexiqueAnalysisContext ioLexiqueAnalysisContext ) {
     ioLexiqueAnalysisContext.mTerminalMap.searchKey (self.mDefaultSentTerminal, ?*)
   }
 
@@ -98,10 +98,10 @@ final class @lexicalSendTerminalByDefaultAST : @lexicalSendDefaultActionAST {
 
 //--------------------------------------------------------------------------------------------------
 
-final class @lexicalErrorByDefaultAST : @lexicalSendDefaultActionAST {
+final class @LexicalErrorByDefaultAST : @LexicalSendDefaultActionAST {
   private let @LocatedString mDefaultErrorMessageName
 
-  override proc checkLexicalDefaultAction (?!@lexiqueAnalysisContext ioLexiqueAnalysisContext) {
+  override proc checkLexicalDefaultAction (?!@LexiqueAnalysisContext ioLexiqueAnalysisContext) {
     !?ioLexiqueAnalysisContext.mLexicalMessageMap.setMMessageIsUsedForKey (true, self.mDefaultErrorMessageName.string)
   }
 
@@ -109,21 +109,21 @@ final class @lexicalErrorByDefaultAST : @lexicalSendDefaultActionAST {
 
 //--------------------------------------------------------------------------------------------------
 
-struct @lexicalWhileBranchAST {
-  public let @lexicalExpressionAST mWhileExpression
-  public let [@lexicalInstructionAST] mWhileInstructionList
+struct @LexicalWhileBranchAST {
+  public let @LexicalExpressionAST mWhileExpression
+  public let [@LexicalInstructionAST] mWhileInstructionList
 }
 
 //--------------------------------------------------------------------------------------------------
 
-struct @lexicalSelectBranchAST {
-  public let @lexicalExpressionAST mSelectExpression
-  public let [@lexicalInstructionAST] mSelectInstructionList
+struct @LexicalSelectBranchAST {
+  public let @LexicalExpressionAST mSelectExpression
+  public let [@LexicalInstructionAST] mSelectInstructionList
 }
 
 //--------------------------------------------------------------------------------------------------
 
-struct @indexingAST {
+struct @IndexingAST {
   public let @LocatedString mIndexName
   public let @LocatedString mIndexComment
 }
@@ -134,16 +134,16 @@ struct @indexingAST {
 //
 //--------------------------------------------------------------------------------------------------
 
-struct @lexicalSentValue {
+struct @LexicalSentValue {
   public let @LocatedString mLexicalFormalSelector
   public let @String mLexicalAttributeName
-  public let @lexicalTypeEnum mLexicalType
+  public let @LexicalTypeEnum mLexicalType
 }
 
 //--------------------------------------------------------------------------------------------------
 
-map @terminalMap {
-  public let [@lexicalSentValue] mSentAttributeList
+map @TerminalMap {
+  public let [@LexicalSentValue] mSentAttributeList
   #insertSetter insertKey #errorMessage "the '%K' terminal has been already declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' terminal is not declared"
 }
@@ -152,15 +152,15 @@ map @terminalMap {
 //          B U I L D    L E X I C A L    T Y P E    M A P
 //--------------------------------------------------------------------------------------------------
 
-map @lexicalTypeMap {
-  public let @lexicalTypeEnum mLexicalType
+map @LexicalTypeMap {
+  public let @LexicalTypeEnum mLexicalType
   #insertSetter insertKey #errorMessage "the '@%K' lexical type is already declared in %L"
   #searchMethod searchKey #errorMessage "there is no '@%K' lexical type"
 }
 
 //--------------------------------------------------------------------------------------------------
 
-let @lexicalTypeMap gLexicalTypeMap = {
+let @LexicalTypeMap gLexicalTypeMap = {
   result = @()
   !?result.insertKey ("String".nowhere, .lexicalType_string)
   !?result.insertKey ("Char".nowhere, .lexicalType_char)
@@ -174,8 +174,8 @@ let @lexicalTypeMap gLexicalTypeMap = {
 
 //--------------------------------------------------------------------------------------------------
 
-map @lexicalAttributeMap {
-  public let @lexicalTypeEnum mLexicalType
+map @LexicalAttributeMap {
+  public let @LexicalTypeEnum mLexicalType
   #insertSetter insertKey #errorMessage "the '%K' lexical attribute has been already declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' lexical attribute is not declared"
 }
@@ -184,12 +184,12 @@ map @lexicalAttributeMap {
 //   B U I L D    L E X I C A L    A T T R I B U T E    M A P
 //--------------------------------------------------------------------------------------------------
 
-proc buildLexicalPropertyMap (let @lexicalTypeMap inLexicalTypeMap,
-                              let [@lexicalAttributeAST] inLexicalAttributeList,
-                              ?!@lexicalAttributeMap ioLexicalAttributeMap) {
+proc buildLexicalPropertyMap (let @LexicalTypeMap inLexicalTypeMap,
+                              let [@LexicalAttributeAST] inLexicalAttributeList,
+                              ?!@LexicalAttributeMap ioLexicalAttributeMap) {
   for lexicalAttribute in inLexicalAttributeList do
     if inLexicalTypeMap.contains (lexicalAttribute.mTypeName.string) then
-      inLexicalTypeMap.searchKey (lexicalAttribute.mTypeName, ?let @lexicalTypeEnum lexicalType)
+      inLexicalTypeMap.searchKey (lexicalAttribute.mTypeName, ?let @LexicalTypeEnum lexicalType)
       !?ioLexicalAttributeMap.insertKey (lexicalAttribute.mName, lexicalType)
     else
       var @String m = ""

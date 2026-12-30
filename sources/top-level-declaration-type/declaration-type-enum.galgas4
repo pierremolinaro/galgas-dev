@@ -23,10 +23,10 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <declaration> (?!@galgasDeclarationAST ioDeclarations) {
+  rule <declaration> (?!@GalgasDeclarationAST ioDeclarations) {
     $enum$
     $@type$ (?let enumTypeName) indexing (enumDefinition)
-    var @structComparison comparison = .none
+    var @StructComparison comparison = .none
     repeat
     while
       $#comparable$
@@ -50,12 +50,12 @@ syntax extension galgas4Syntax {
       end
     end
     ${$
-    var [@enumConstant] constantList = @()
+    var [@EnumConstant] constantList = @()
     repeat
     while
       $case$
       $identifier$ (?let constantName)
-      var [@associatedValue] associatedValueTypeList = @()
+      var [@AssociatedValue] associatedValueTypeList = @()
       select
       or
         $($
@@ -76,7 +76,7 @@ syntax extension galgas4Syntax {
     if constantList.count == 0 then
       error enumTypeName : "an enumerated type must define at least one case constant"
     end
-    ioDeclarations.mDeclarationList ++= @enumDeclarationAST (
+    ioDeclarations.mDeclarationList ++= @EnumDeclarationAST (
       !isPredefined: false,
       enumTypeName,
       constantList,
@@ -92,24 +92,24 @@ syntax extension galgas4Syntax {
 //!   AST
 //--------------------------------------------------------------------------------------------------
 
-struct @associatedValue {
+struct @AssociatedValue {
   public let @LocatedString typeName
   public let @LocatedString valueName
 }
 
 //--------------------------------------------------------------------------------------------------
 
-struct @enumConstant {
+struct @EnumConstant {
   public let @LocatedString name
-  public let [@associatedValue] associatedValueTypeList
+  public let [@AssociatedValue] associatedValueTypeList
 }
 
 //--------------------------------------------------------------------------------------------------
 
-final class @enumDeclarationAST : @semanticDeclarationAST {
+final class @EnumDeclarationAST : @SemanticDeclarationAST {
   private let @LocatedString enumTypeName
-  private let [@enumConstant] mConstantList
-  private let @structComparison comparison #initArgLabel
+  private let [@EnumConstant] mConstantList
+  private let @StructComparison comparison #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -129,7 +129,7 @@ final class @enumDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc declareType (?!@unifiedTypeMap ioTypeMap) {
+  override proc declareType (?!@UnifiedTypeMap ioTypeMap) {
     !?ioTypeMap.declareNewType (
       !typeName: self.enumTypeName,
       !isPredefined: self.isPredefined,
@@ -150,14 +150,14 @@ final class @enumDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc addAssociatedElement (?!@galgasDeclarationAST ioDeclarations) {
+  override proc addAssociatedElement (?!@GalgasDeclarationAST ioDeclarations) {
     for constant in self.mConstantList do
       if constant.associatedValueTypeList.count > 0 then
         let associatedTypeName = @LocatedString (
           makeEmbeddedTypeName (!outer: self.enumTypeName, !inner: constant.name),
           constant.name
         )
-        var [@propertyInCollectionAST] propertyListAST = @()
+        var [@PropertyInCollectionAST] propertyListAST = @()
         for associatedValue in constant.associatedValueTypeList do
           let associatedValueTypeName =  associatedValue.typeName
           propertyListAST ++= @(
@@ -168,7 +168,7 @@ final class @enumDeclarationAST : @semanticDeclarationAST {
             !hasSelector: false,
             !initialization: .none)
         end
-        let s = @structDeclarationAST (
+        let s = @StructDeclarationAST (
           !isPredefined: false,
           associatedTypeName,
           propertyListAST,
@@ -189,13 +189,13 @@ final class @enumDeclarationAST : @semanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInGraph
-        (?!@semanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
-        ?!@equatableExtensionMap _ioEquatableExtensionMap,
-        ?!@extensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
-        ?!@extensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
-        ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
-        ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
-        ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList ) {
+        (?!@SemanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
+        ?!@EquatableExtensionMap _ioEquatableExtensionMap,
+        ?!@ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
+        ?!@ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
+        ?!@ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
+        ?!@ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
+        ?![@SemanticDeclarationAST] _ioExtensionOverrideDefinitionList ) {
     let key = @LocatedString ("@" + self.enumTypeName, self.enumTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   //--- There is a circular reference if all constants names current type in associated values
@@ -228,24 +228,24 @@ final class @enumDeclarationAST : @semanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInSemanticContext (
-        ?!@equatableExtensionMap ioEquatableExtensionMap,
-        let @extensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
-        let @extensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
-        let @extensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
-        let @extensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
-        ?!@unifiedTypeMap ioTypeMap,
-        ?!@semanticContext ioSemanticContext) {
+        ?!@EquatableExtensionMap ioEquatableExtensionMap,
+        let @ExtensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
+        let @ExtensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
+        let @ExtensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
+        let @ExtensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
+        ?!@UnifiedTypeMap ioTypeMap,
+        ?!@SemanticContext ioSemanticContext) {
   //---
-    var @classFunctionMap classFunctionMap = @()
-    var @setterMap setterMap = @()
+    var @ClassFunctionMap classFunctionMap = @()
+    var @SetterMap setterMap = @()
   //--- currentType type index
     !?ioTypeMap.makeEntry (self.enumTypeName, ?let enumTypeEntry)
   //--- Class functions
-    var @constantIndexMap constantMap = @()
+    var @ConstantIndexMap constantMap = @()
     var @Bool hasAssociatedValues = false
     for constant in self.mConstantList do
-      var [@associatedValueDescriptor] associatedTypeList = @()
-      var [@functionSignatureElement] argumentTypeList = @()
+      var [@AssociatedValueDescriptor] associatedTypeList = @()
+      var [@FunctionSignatureElement] argumentTypeList = @()
       for associatedValue in constant.associatedValueTypeList do
         !?ioTypeMap.makeEntry (associatedValue.typeName, ?let associatedTypeEntry)
         argumentTypeList ++= @(associatedValue.valueName, associatedTypeEntry, associatedValue.typeName.string, true)
@@ -261,11 +261,11 @@ final class @enumDeclarationAST : @semanticDeclarationAST {
       )
     end
   //--- getters
-    commonGetterMapForAllTypes (!?ioTypeMap, ?var @getterMap getterMap)
+    commonGetterMapForAllTypes (!?ioTypeMap, ?var @GetterMap getterMap)
   //--- Methods
-    var @instanceMethodMap instanceMethodMap = @()
+    var @InstanceMethodMap instanceMethodMap = @()
   //--- Add Extensions
-    var @initializerMap initializerMap = @()
+    var @InitializerMap initializerMap = @()
     addExtensions (
       inExtensionInitializerMapForBuildingContext,
       inExtensionMethodMapForBuildingContext,
@@ -282,7 +282,7 @@ final class @enumDeclarationAST : @semanticDeclarationAST {
       !acceptSetters: true
     )
   //--- Features
-    var features = @typeFeatures.generateDescriptionGetterDeclaration
+    var features = @TypeFeatures.generateDescriptionGetterDeclaration
   //--- Comparison
     switch self.comparison
     case none :
@@ -299,7 +299,7 @@ final class @enumDeclarationAST : @semanticDeclarationAST {
       !acceptComparable: true
     )
   //--- Enter type in type map
-    let typeDefinition = @unifiedTypeDefinition (
+    let typeDefinition = @UnifiedTypeDefinition (
       !typeName: self.enumTypeName,
       !isPredefined: self.isPredefined,
       !isConcrete: true,
@@ -333,12 +333,12 @@ final class @enumDeclarationAST : @semanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc semanticAnalysis (?![@LocatedString] ioUsefulnessRootEntities,
-                                  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
+                                  ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
                                   @String _inProductDirectory,
-                                  @semanticContext _inSemanticContext,
-                                  ?!@unifiedTypeMap ioTypeMap,
-                                  @predefinedTypes _inPredefinedTypes,
-                                  ?![@semanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration ) {
+                                  @SemanticContext _inSemanticContext,
+                                  ?!@UnifiedTypeMap ioTypeMap,
+                                  @PredefinedTypes _inPredefinedTypes,
+                                  ?![@SemanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration ) {
   //--- Useful entities graph
     let nameForUsefulness = typeNameForUsefulEntitiesGraph (self.enumTypeName)
     !?ioUsefulEntitiesGraph.addNode (nameForUsefulness, nameForUsefulness)
@@ -346,10 +346,10 @@ final class @enumDeclarationAST : @semanticDeclarationAST {
       ioUsefulnessRootEntities ++= nameForUsefulness
     end
   //--- Constant list
-    var [@unifiedTypeMapEntry] associatedValuesTypes = @()
+    var [@UnifiedTypeMapEntry] associatedValuesTypes = @()
     var constantList = [@String] ()
-    var [@enumConstantForGeneration] enumConstantListForGeneration = @()
-    var constantMap = @constantIndexMap ()
+    var [@EnumConstantForGeneration] enumConstantListForGeneration = @()
+    var constantMap = @ConstantIndexMap ()
     for constant in self.mConstantList do
       if constant.associatedValueTypeList.count > 0 then
         let associatedTypeName = makeEmbeddedTypeName (!outer: self.enumTypeName, !inner: constant.name)
@@ -358,7 +358,7 @@ final class @enumDeclarationAST : @semanticDeclarationAST {
         !?associatedValuesTypes.append (associatedType)
       end
       constantList ++= constant.name.string
-      var [@associatedValueDescriptor] associatedTypeList = @()
+      var [@AssociatedValueDescriptor] associatedTypeList = @()
       var @StringSet associatedValueNameSet = @()
       for associatedValue in constant.associatedValueTypeList do
         let propertyTypeNameForUsefulness = typeNameForUsefulEntitiesGraph (associatedValue.typeName)
@@ -391,7 +391,7 @@ final class @enumDeclarationAST : @semanticDeclarationAST {
     end
   //---
     let selfType = ioTypeMap.typeMapEntryForLKey (self.enumTypeName)
-    ioSemanticDeclarationListForGeneration ++= @enumTypeForGeneration (
+    ioSemanticDeclarationListForGeneration ++= @EnumTypeForGeneration (
       !infoMessage: "enum " + self.enumTypeName,
       selfType,
       enumConstantListForGeneration,
@@ -407,16 +407,16 @@ final class @enumDeclarationAST : @semanticDeclarationAST {
 //!  CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-struct @enumConstantForGeneration {
+struct @EnumConstantForGeneration {
   public let @String name
-  public let [@associatedValueDescriptor] associatedValueTypeList
+  public let [@AssociatedValueDescriptor] associatedValueTypeList
 }
 
 //--------------------------------------------------------------------------------------------------
 
-final class @enumTypeForGeneration : @semanticTypeForGeneration {
-  private let [@enumConstantForGeneration] constantList
-  private let [@unifiedTypeMapEntry] associatedValuesTypes
+final class @EnumTypeForGeneration : @SemanticTypeForGeneration {
+  private let [@EnumConstantForGeneration] constantList
+  private let [@UnifiedTypeMapEntry] associatedValuesTypes
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -461,7 +461,7 @@ final class @enumTypeForGeneration : @semanticTypeForGeneration {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendSpecificImplementation (let @unifiedTypeMap _inTypeMap,
+  override proc appendSpecificImplementation (let @UnifiedTypeMap _inTypeMap,
                                               ?!@StringSet ioInclusionSet,
                                               !@String outImplementation) {
     for type in self.associatedValuesTypes do
@@ -499,7 +499,7 @@ final class @enumTypeForGeneration : @semanticTypeForGeneration {
 //--------------------------------------------------------------------------------------------------
 
 private func enumTypeHeader1NoAssociatedValues (?@String type_identifier,
-                                                ?[@enumConstantForGeneration] constant_list) -> @String {
+                                                ?[@EnumConstantForGeneration] constant_list) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //   enum @#(!type_identifier)# (no associated value)
@@ -544,7 +544,7 @@ class GGS_#(!type_identifier)# final {
 
 private func enumTypeSpecificImplementationNoAssociatedValues (@String type_name,
                                              ?@String type_identifier,
-                                             ?[@enumConstantForGeneration] constant_list,
+                                             ?[@EnumConstantForGeneration] constant_list,
                                              ?@Bool generate_comparison) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
@@ -622,7 +622,7 @@ ComparisonResult GGS_#(!type_identifier)#::objectCompare (const GGS_#(!type_iden
 
 private func enumTypeHeader1WithAssociatedValues (?@String type_identifier,
                                                   ?@String type_name,
-                                                  ?[@enumConstantForGeneration] constant_list) -> @String {
+                                                  ?[@EnumConstantForGeneration] constant_list) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //   enum @#(!type_identifier)# (with associated values)
@@ -683,7 +683,7 @@ end
 
 private func enumTypeSpecificImplementationWithAssociatedValues (@String type_name,
                                              ?@String type_identifier,
-                                             ?[@enumConstantForGeneration] constant_list,
+                                             ?[@EnumConstantForGeneration] constant_list,
                                              ?@Bool generate_comparison) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------

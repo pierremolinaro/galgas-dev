@@ -29,12 +29,12 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <template_string_instruction> (?!@galgasDeclarationAST ioDeclarations,
-                                      !@templateStringAbstractInstructionAST outInstruction) {
+  rule <template_string_instruction> (?!@GalgasDeclarationAST ioDeclarations,
+                                      !@TemplateStringAbstractInstructionAST outInstruction) {
     $!$
     let loc = @Location.here
     <expression> (!?ioDeclarations, ?let expression)
-    outInstruction = @templateEmitExpressionAST (expression, loc)
+    outInstruction = @TemplateEmitExpressionAST (expression, loc)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -43,24 +43,24 @@ syntax extension galgas4Syntax {
 
 //--------------------------------------------------------------------------------------------------
 
-final class @templateEmitExpressionAST : @templateStringAbstractInstructionAST {
-  private let @semanticExpressionAST mExpression
+final class @TemplateEmitExpressionAST : @TemplateStringAbstractInstructionAST {
+  private let @SemanticExpressionAST mExpression
   private let @Location mLocation
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterExpressionInSemanticContext (?!@unifiedTypeMap ioTypeMap) {
+  override proc enterExpressionInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
     self.mExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc templateInstructionAnalysis (let @LocatedString inUsefulnessCallerEntityName,
-                                             ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                             let @analysisContext inAnalysisContext,
-                                             ?!@unifiedTypeMap ioTypeMap,
-                                             ?!@localVarManager ioVariableMap,
-                                             ?![@templateStringInstructionForGeneration] ioInstructionList) {
+                                             ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                                             let @AnalysisContext inAnalysisContext,
+                                             ?!@UnifiedTypeMap ioTypeMap,
+                                             ?!@LocalVarManager ioVariableMap,
+                                             ?![@TemplateStringInstructionForGeneration] ioInstructionList) {
     self.mExpression.analyzeSemanticExpression (
       !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
       !?ioUsefulEntitiesGraph,
@@ -68,12 +68,12 @@ final class @templateEmitExpressionAST : @templateStringAbstractInstructionAST {
       inAnalysisContext,
       !?ioTypeMap,
       !?ioVariableMap,
-      ?let @semanticExpressionForGeneration expression
+      ?let @SemanticExpressionForGeneration expression
     )
     if expression.mResultType.definition.typeName.string != "String" then
       error self.mLocation : "expression type should be 'String' (it is an '" + expression.mResultType.definition.typeName.string + "')"
     end
-    ioInstructionList ++= @templateEmitExpressionForGeneration (expression)
+    ioInstructionList ++= @TemplateEmitExpressionForGeneration (expression)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -82,8 +82,8 @@ final class @templateEmitExpressionAST : @templateStringAbstractInstructionAST {
 
 //--------------------------------------------------------------------------------------------------
 
-final class @templateEmitExpressionForGeneration : @templateStringInstructionForGeneration {
-  private let @semanticExpressionForGeneration mExpression
+final class @TemplateEmitExpressionForGeneration : @TemplateStringInstructionForGeneration {
+  private let @SemanticExpressionForGeneration mExpression
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

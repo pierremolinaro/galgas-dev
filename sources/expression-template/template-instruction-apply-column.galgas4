@@ -29,10 +29,10 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <template_string_instruction> (?!@galgasDeclarationAST _ioDeclarations,
-                                      !@templateStringAbstractInstructionAST outInstruction) {
+  rule <template_string_instruction> (?!@GalgasDeclarationAST _ioDeclarations,
+                                      !@TemplateStringAbstractInstructionAST outInstruction) {
     $!^$
-    outInstruction = @templateStringInstructionApplyColumnAST ()
+    outInstruction = @TemplateStringInstructionApplyColumnAST ()
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -43,22 +43,22 @@ syntax extension galgas4Syntax {
 // AST
 //--------------------------------------------------------------------------------------------------
 
-final class @templateStringInstructionApplyColumnAST : @templateStringAbstractInstructionAST {
+final class @TemplateStringInstructionApplyColumnAST : @TemplateStringAbstractInstructionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterExpressionInSemanticContext (?!@unifiedTypeMap _ioTypeMap) {
+  override proc enterExpressionInSemanticContext (?!@UnifiedTypeMap _ioTypeMap) {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc templateInstructionAnalysis (let @LocatedString _inUsefulnessCallerEntityName,
-                                             ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
-                                             let @analysisContext _inAnalysisContext,
-                                             ?!@unifiedTypeMap _ioTypeMap,
-                                             ?!@localVarManager _ioVariableMap,
-                                             ?![@templateStringInstructionForGeneration] ioInstructionList) {
-    ioInstructionList ++= @templateStringInstructionApplyColumnForGeneration ()
+                                             ?!@UsefulEntitiesGraph _ioUsefulEntitiesGraph,
+                                             let @AnalysisContext _inAnalysisContext,
+                                             ?!@UnifiedTypeMap _ioTypeMap,
+                                             ?!@LocalVarManager _ioVariableMap,
+                                             ?![@TemplateStringInstructionForGeneration] ioInstructionList) {
+    ioInstructionList ++= @TemplateStringInstructionApplyColumnForGeneration ()
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -69,7 +69,7 @@ final class @templateStringInstructionApplyColumnAST : @templateStringAbstractIn
 // CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @templateStringInstructionApplyColumnForGeneration : @templateStringInstructionForGeneration {
+final class @TemplateStringInstructionApplyColumnForGeneration : @TemplateStringInstructionForGeneration {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

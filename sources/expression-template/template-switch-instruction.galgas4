@@ -23,20 +23,20 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <template_string_instruction> (?!@galgasDeclarationAST ioDeclarations,
-                                      !@templateStringAbstractInstructionAST outInstruction) {
+  rule <template_string_instruction> (?!@GalgasDeclarationAST ioDeclarations,
+                                      !@TemplateStringAbstractInstructionAST outInstruction) {
     $switch$
   //--- Switch expression
     <expression> (!?ioDeclarations, ?let switchExpression)
     let @Location endOfSwitchExpression = .here
   //--- Loop on "case" clauses
-    var [@templateStringInstructionSwitchBranchAST] templateInstructionSwitchBranchList = @()
+    var [@TemplateStringInstructionSwitchBranchAST] templateInstructionSwitchBranchList = @()
     repeat
     while
       $case$
       <template_switch_case> (
         ?let [@LocatedString] constantNameList,
-        ?let [@switchExtractedValuesAST] associatedValuesExtraction
+        ?let [@SwitchExtractedValuesAST] associatedValuesExtraction
       )
       $:$
       <template_string_instruction_list> (!?ioDeclarations, ?let instructionList)
@@ -44,7 +44,7 @@ syntax extension galgas4Syntax {
     end
     $end$
   //---
-    outInstruction = @templateStringInstructionSwitchAST (
+    outInstruction = @TemplateStringInstructionSwitchAST (
       switchExpression,
       endOfSwitchExpression,
       templateInstructionSwitchBranchList
@@ -54,7 +54,7 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <template_switch_case> (![@LocatedString] outConstantNameList,
-                               ![@switchExtractedValuesAST] outAssociatedValuesExtraction ) {
+                               ![@SwitchExtractedValuesAST] outAssociatedValuesExtraction ) {
     outConstantNameList = @()
     repeat
       $identifier$ (?let @LocatedString constantName)
@@ -101,23 +101,23 @@ syntax extension galgas4Syntax {
 //! AST
 //--------------------------------------------------------------------------------------------------
 
-struct @templateStringInstructionSwitchBranchAST {
+struct @TemplateStringInstructionSwitchBranchAST {
   public let [@LocatedString] constantList
-  public let [@switchExtractedValuesAST] associatedValuesExtraction
-  public let [@templateStringAbstractInstructionAST] instructionList
+  public let [@SwitchExtractedValuesAST] associatedValuesExtraction
+  public let [@TemplateStringAbstractInstructionAST] instructionList
   public let @Location endOfBranch
 }
 
 //--------------------------------------------------------------------------------------------------
 
-final class @templateStringInstructionSwitchAST : @templateStringAbstractInstructionAST {
-  private let @semanticExpressionAST mSwitchExpression
+final class @TemplateStringInstructionSwitchAST : @TemplateStringAbstractInstructionAST {
+  private let @SemanticExpressionAST mSwitchExpression
   private let @Location switchExpressionEndLocation
-  private let [@templateStringInstructionSwitchBranchAST] templateInstructionSwitchBranchList
+  private let [@TemplateStringInstructionSwitchBranchAST] templateInstructionSwitchBranchList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterExpressionInSemanticContext (?!@unifiedTypeMap ioTypeMap) {
+  override proc enterExpressionInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
     self.mSwitchExpression.enterExpressionInSemanticContext (!?ioTypeMap)
 //    for branch in self.templateInstructionSwitchBranchList do
 //      branch.instructionList.enterExpressionInSemanticContext (!?ioTypeMap)
@@ -128,11 +128,11 @@ final class @templateStringInstructionSwitchAST : @templateStringAbstractInstruc
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc templateInstructionAnalysis (let @LocatedString inUsefulnessCallerEntityName,
-                                             ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                             let @analysisContext inAnalysisContext,
-                                             ?!@unifiedTypeMap ioTypeMap,
-                                             ?!@localVarManager ioVariableMap,
-                                             ?![@templateStringInstructionForGeneration] ioInstructionList) {
+                                             ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                                             let @AnalysisContext inAnalysisContext,
+                                             ?!@UnifiedTypeMap ioTypeMap,
+                                             ?!@LocalVarManager ioVariableMap,
+                                             ?![@TemplateStringInstructionForGeneration] ioInstructionList) {
   //---
     self.mSwitchExpression.analyzeSemanticExpression (
       !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
@@ -141,15 +141,15 @@ final class @templateStringInstructionSwitchAST : @templateStringAbstractInstruc
       inAnalysisContext,
       !?ioTypeMap,
       !?ioVariableMap,
-      ?let @semanticExpressionForGeneration switchExpression
+      ?let @SemanticExpressionForGeneration switchExpression
     )
     if switchExpression.mResultType.definition.typeKind is enumType then
       let enumConstantMap = switchExpression.mResultType.definition.enumConstantMap
       var @StringSet constantsNamedInSwitchInstruction = @()
     //--- Analyze branches
-      var [@templateStringInstructionSwitchBranchForGeneration] templateInstructionSwitchBranchList = @()
+      var [@TemplateStringInstructionSwitchBranchForGeneration] templateInstructionSwitchBranchList = @()
       for templateInstructionSwitchBranch in self.templateInstructionSwitchBranchList do
-        var [@extractedAssociatedValueForGeneration] extractedAssociatedValuesForGeneration = @()
+        var [@ExtractedAssociatedValueForGeneration] extractedAssociatedValuesForGeneration = @()
         for constantName in templateInstructionSwitchBranch.constantList do
           if enumConstantMap.contains (constantName.string) then
             if constantsNamedInSwitchInstruction.contains (constantName.string) then
@@ -157,7 +157,7 @@ final class @templateStringInstructionSwitchAST : @templateStringAbstractInstruc
               :"the '" + constantName + "' constant is already named in this switch instruction"
             end
             constantsNamedInSwitchInstruction ++= constantName.string
-            enumConstantMap.searchKey (constantName, ?*, ?let [@associatedValueDescriptor] associatedTypeList)
+            enumConstantMap.searchKey (constantName, ?*, ?let [@AssociatedValueDescriptor] associatedTypeList)
             if (associatedTypeList.count > 0) & (templateInstructionSwitchBranch.associatedValuesExtraction.count == 0) then
               error constantName
                 :"the associated values of '" + constantName + "' constant should be extracted"
@@ -235,7 +235,7 @@ final class @templateStringInstructionSwitchAST : @templateStringAbstractInstruc
         : "the switch instruction should name all enumeration constants; missing constants are:" + s
       end
     //---
-      ioInstructionList ++= @templateStringInstructionSwitchForGeneration (
+      ioInstructionList ++= @TemplateStringInstructionSwitchForGeneration (
         switchExpression.mResultType,
         switchExpression,
         templateInstructionSwitchBranchList
@@ -254,19 +254,19 @@ final class @templateStringInstructionSwitchAST : @templateStringAbstractInstruc
 //! CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-struct @templateStringInstructionSwitchBranchForGeneration {
+struct @TemplateStringInstructionSwitchBranchForGeneration {
   public let [@LocatedString] mConstantList
-  public let [@extractedAssociatedValueForGeneration] mExtractedAssociatedValuesForGeneration
+  public let [@ExtractedAssociatedValueForGeneration] mExtractedAssociatedValuesForGeneration
   public let @U32 mEndOfBranchLocationIndex
-  public let [@templateStringInstructionForGeneration] mInstructionList
+  public let [@TemplateStringInstructionForGeneration] mInstructionList
 }
 
 //--------------------------------------------------------------------------------------------------
 
-final class @templateStringInstructionSwitchForGeneration : @templateStringInstructionForGeneration {
-  private let @unifiedTypeMapEntry enumType
-  private let @semanticExpressionForGeneration mSwitchExpression
-  private let [@templateStringInstructionSwitchBranchForGeneration] templateInstructionSwitchBranchList
+final class @TemplateStringInstructionSwitchForGeneration : @TemplateStringInstructionForGeneration {
+  private let @UnifiedTypeMapEntry enumType
+  private let @SemanticExpressionForGeneration mSwitchExpression
+  private let [@TemplateStringInstructionSwitchBranchForGeneration] templateInstructionSwitchBranchList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   

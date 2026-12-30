@@ -25,14 +25,14 @@ syntax extension galgas4Syntax {
   //! Filewrapper Declaration
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <declaration> (?!@galgasDeclarationAST ioDeclarations) {
+  rule <declaration> (?!@GalgasDeclarationAST ioDeclarations) {
     $filewrapper$
     <filewrapper_declaration> (!private: false, !?ioDeclarations)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <declaration> (?!@galgasDeclarationAST ioDeclarations) {
+  rule <declaration> (?!@GalgasDeclarationAST ioDeclarations) {
     $private$
     $filewrapper$
     <filewrapper_declaration> (!private: true, !?ioDeclarations)
@@ -40,7 +40,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <filewrapper_declaration> (?private: @Bool inIsPrivate, ?!@galgasDeclarationAST ioDeclarations) {
+  rule <filewrapper_declaration> (?private: @Bool inIsPrivate, ?!@GalgasDeclarationAST ioDeclarations) {
     $@type$ (?let @LocatedString filewrapperName) indexing (filewrapperDefinition)
     $:$
     $literal-string$ (?let @LocatedString filewrapperPath)
@@ -58,7 +58,7 @@ syntax extension galgas4Syntax {
       filewrapperBinaryFileExtensionList ++= pathExtension
     end
     $}$
-    ioDeclarations.mDeclarationList ++= @filewrapperDeclarationAST (
+    ioDeclarations.mDeclarationList ++= @FilewrapperDeclarationAST (
       !isPredefined: false, // Is not predefined
       inIsPrivate,
       @String.stringWithSourceFilePath,
@@ -77,11 +77,11 @@ syntax extension galgas4Syntax {
 //  AST
 //--------------------------------------------------------------------------------------------------
 
-map @filewrapperMap {
+map @FilewrapperMap {
   public let @LocatedString mFilewrapperPath
   public let [@LocatedString] mFilewrapperExtensionList
-  public let @wrapperFileMap mFilewrapperFileMap
-  public let @wrapperDirectoryMap mFilewrapperDirectoryMap
+  public let @WrapperFileMap mFilewrapperFileMap
+  public let @WrapperDirectoryMap mFilewrapperDirectoryMap
   public let @Bool mIsInternal
   #insertSetter insertKey #errorMessage "the '%K' filewrapper has been already declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' filewrapper is not declared"
@@ -89,13 +89,13 @@ map @filewrapperMap {
 
 //--------------------------------------------------------------------------------------------------
 
-map @wrapperExtensionMap {
+map @WrapperExtensionMap {
   #insertSetter insertKey #errorMessage "the '%K' extension has been already declared"
 }
 
 //--------------------------------------------------------------------------------------------------
 
-final class @filewrapperDeclarationAST : @semanticDeclarationAST {
+final class @FilewrapperDeclarationAST : @SemanticDeclarationAST {
   private let @Bool mIsInternal
   private let @String mSourceFileAbsolutePath
   private let @LocatedString mFilewrapperName
@@ -105,7 +105,7 @@ final class @filewrapperDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc declareType (?!@unifiedTypeMap ioTypeMap) {
+  override proc declareType (?!@UnifiedTypeMap ioTypeMap) {
     !?ioTypeMap.declareNewType (
       !typeName: self.mFilewrapperName,
       !isPredefined: self.isPredefined,
@@ -127,33 +127,33 @@ final class @filewrapperDeclarationAST : @semanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 
-  override proc enterDeclarationInGraph (?!@semanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
-                                         ?!@equatableExtensionMap _ioEquatableExtensionMap,
-                     ?!@extensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
-                     ?!@extensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
-                     ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
-                     ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
-                     ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
+  override proc enterDeclarationInGraph (?!@SemanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
+                                         ?!@EquatableExtensionMap _ioEquatableExtensionMap,
+                     ?!@ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
+                     ?!@ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
+                     ?!@ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
+                     ?!@ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
+                     ?![@SemanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
     let key = @LocatedString ("@" + self.mFilewrapperName, self.mFilewrapperName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterDeclarationInSemanticContext (?!@equatableExtensionMap _ioEquatableExtensionMap,
-                                  let @extensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
-                                  let @extensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
-                                  let @extensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
-                                  let @extensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
-                                  ?!@unifiedTypeMap ioTypeMap,
-                                  ?!@semanticContext ioSemanticContext) {
+  override proc enterDeclarationInSemanticContext (?!@EquatableExtensionMap _ioEquatableExtensionMap,
+                                  let @ExtensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
+                                  let @ExtensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
+                                  let @ExtensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
+                                  let @ExtensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
+                                  ?!@UnifiedTypeMap ioTypeMap,
+                                  ?!@SemanticContext ioSemanticContext) {
   //--- Build text file extension map
-    var @wrapperExtensionMap textExtensionMap = @()
+    var @WrapperExtensionMap textExtensionMap = @()
     for value in self.mFilewrapperTextFileExtensionList do
       !?textExtensionMap.insertKey (value)
     end
   //--- Build binary file extension map
-    var @wrapperExtensionMap binaryFileExtensionMap = @()
+    var @WrapperExtensionMap binaryFileExtensionMap = @()
     for value in self.mFilewrapperBinaryFileExtensionList do
       if textExtensionMap.contains (value.string) then
         error value: "the '" + value + "' extension is already used for text files"
@@ -162,8 +162,8 @@ final class @filewrapperDeclarationAST : @semanticDeclarationAST {
       end
     end
   //--- Enumerate filewrapper files
-    let @wrapperFileMap regularRootFileMap
-    let @wrapperDirectoryMap wrapperDirectoryMap
+    let @WrapperFileMap regularRootFileMap
+    let @WrapperDirectoryMap wrapperDirectoryMap
     let absoluteSourcePath = self.mSourceFileAbsolutePath.deletingLastPathComponent + "/" + self.mFilewrapperPath.string
     if not absoluteSourcePath.directoryExists then
       error self.mFilewrapperPath: "The '" + absoluteSourcePath + "' directory does not exist"
@@ -193,9 +193,9 @@ final class @filewrapperDeclarationAST : @semanticDeclarationAST {
       self.mIsInternal
     )
   //--- Getters
-    commonGetterMapForAllTypes (!?ioTypeMap, ?var @getterMap getterMap)
+    commonGetterMapForAllTypes (!?ioTypeMap, ?var @GetterMap getterMap)
   //--- Class function 'contents': returns an AnyFilewrapper instance
-    var @classFunctionMap classFunctionMap = @()
+    var @ClassFunctionMap classFunctionMap = @()
     !?ioTypeMap.makeEntryFromString ("AnyFilewrapper", ?let filewrapperType)
     !?classFunctionMap.insertKey (
        @("contents", self.mFilewrapperName.location),
@@ -204,9 +204,9 @@ final class @filewrapperDeclarationAST : @semanticDeclarationAST {
        !returnedType: filewrapperType
     )
   //--- Add extensions
-    var @setterMap setterMap = @()
-    var @instanceMethodMap instanceMethodMap = @()
-    var @initializerMap initializerMap = @()
+    var @SetterMap setterMap = @()
+    var @InstanceMethodMap instanceMethodMap = @()
+    var @InitializerMap initializerMap = @()
     addExtensions (
       inExtensionInitializerMapForBuildingContext,
       inExtensionMethodMapForBuildingContext,
@@ -222,9 +222,9 @@ final class @filewrapperDeclarationAST : @semanticDeclarationAST {
       !?instanceMethodMap,
       !acceptSetters: true
     )
-    let features = @typeFeatures ()
+    let features = @TypeFeatures ()
  //--- Enter in type map
-    let typeDefinition = @unifiedTypeDefinition (
+    let typeDefinition = @UnifiedTypeDefinition (
       !typeName: self.mFilewrapperName,
       !isPredefined: false,
       !isConcrete: true,
@@ -258,12 +258,12 @@ final class @filewrapperDeclarationAST : @semanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc semanticAnalysis (?![@LocatedString] _ioUsefulnessRootEntities,
-                                  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
+                                  ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
                                   let @String _inProductDirectory,
-                                  let @semanticContext _inSemanticContext,
-                                  ?!@unifiedTypeMap ioTypeMap,
-                                  let @predefinedTypes _inPredefinedTypes,
-                                  ?![@semanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
+                                  let @SemanticContext _inSemanticContext,
+                                  ?!@UnifiedTypeMap ioTypeMap,
+                                  let @PredefinedTypes _inPredefinedTypes,
+                                  ?![@SemanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
   //--- Useful entities graph
     let filewrapperNameForUsefulness = typeNameForUsefulEntitiesGraph (self.mFilewrapperName)
     !?ioUsefulEntitiesGraph.addNode (filewrapperNameForUsefulness, filewrapperNameForUsefulness)
@@ -273,12 +273,12 @@ final class @filewrapperDeclarationAST : @semanticDeclarationAST {
       error self.mFilewrapperPath: "The '" + absoluteSourcePath + "' directory does not exist"
     else
     //--- Build text file extension map
-      var @wrapperExtensionMap textExtensionMap = @()
+      var @WrapperExtensionMap textExtensionMap = @()
       for value in self.mFilewrapperTextFileExtensionList do
         !?textExtensionMap.insertKey (value)
       end
     //--- Build binary file extension map
-      var @wrapperExtensionMap binaryFileExtensionMap = @()
+      var @WrapperExtensionMap binaryFileExtensionMap = @()
       for value in self.mFilewrapperBinaryFileExtensionList do
         if textExtensionMap.contains (value.string) then
           error value: "the '" + value + "' extension is already used for text files"
@@ -287,8 +287,8 @@ final class @filewrapperDeclarationAST : @semanticDeclarationAST {
         end
       end
     //--- Enumerate filewrapper files
-      let @wrapperFileMap regularRootFileMap
-      let @wrapperDirectoryMap wrapperDirectoryMap
+      let @WrapperFileMap regularRootFileMap
+      let @WrapperDirectoryMap wrapperDirectoryMap
       let absoluteSourcePath = self.mSourceFileAbsolutePath.deletingLastPathComponent + "/" + self.mFilewrapperPath.string
       if not absoluteSourcePath.directoryExists then
         error self.mFilewrapperPath: "The '" + absoluteSourcePath + "' directory does not exist"
@@ -309,7 +309,7 @@ final class @filewrapperDeclarationAST : @semanticDeclarationAST {
        )
       end
     //---
-      ioSemanticDeclarationListForGeneration ++= @filewrapperTypeForGeneration (
+      ioSemanticDeclarationListForGeneration ++= @FilewrapperTypeForGeneration (
         !infoMessage: "filewrapper " + self.mFilewrapperName,
         ioTypeMap.typeMapEntryForLKey (self.mFilewrapperName),
         regularRootFileMap,
@@ -326,9 +326,9 @@ final class @filewrapperDeclarationAST : @semanticDeclarationAST {
 //   CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @filewrapperTypeForGeneration : @semanticTypeForGeneration {
-  private let @wrapperFileMap regularRootFileMap
-  private let @wrapperDirectoryMap wrapperDirectoryMap
+final class @FilewrapperTypeForGeneration : @SemanticTypeForGeneration {
+  private let @WrapperFileMap regularRootFileMap
+  private let @WrapperDirectoryMap wrapperDirectoryMap
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -387,7 +387,7 @@ class GGS_#(!filewrapper_name.identifierRepresentation)# final {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendSpecificImplementation (let @unifiedTypeMap _inTypeMap,
+  override proc appendSpecificImplementation (let @UnifiedTypeMap _inTypeMap,
                                               ?!@StringSet ioInclusionSet,
                                               !@String outImplementation) {
     self.mSelfTypeEntry.addHeaderFileName (!?ioInclusionSet)
@@ -424,7 +424,7 @@ GGS_AnyFilewrapper GGS_#(!type_identifier)#::class_func_contents (UNUSED_LOCATIO
 
 //--------------------------------------------------------------------------------------------------
 
-map @wrapperFileMap { // Key is file name
+map @WrapperFileMap { // Key is file name
   public let @String mAbsoluteFilePath
   public let @Bool mIsTextFile // true: text file, false: binary file
   public let @U32 mWrapperDirectoryIndex
@@ -435,9 +435,9 @@ map @wrapperFileMap { // Key is file name
 
 //--------------------------------------------------------------------------------------------------
 
-map @wrapperDirectoryMap { // Key is directory name
-  public let @wrapperFileMap mRegularFileMap
-  public let @wrapperDirectoryMap mDirectoryMap
+map @WrapperDirectoryMap { // Key is directory name
+  public let @WrapperFileMap mRegularFileMap
+  public let @WrapperDirectoryMap mDirectoryMap
   public let @U32 mWrapperDirectoryIndex
   #insertSetter insertKey #errorMessage "INTERNAL ERROR"
   #searchMethod searchKey #errorMessage "INTERNAL ERROR"
@@ -448,8 +448,8 @@ map @wrapperDirectoryMap { // Key is directory name
 private proc generateWrapperContents (let @String inFilewrapperName,
                                       let @String inFilewrapperDirectory,
                                       let @U32 inFilewrapperDirectoryIndex,
-                                      let @wrapperFileMap inFilewrapperRegularFileMap,
-                                      let @wrapperDirectoryMap inFilewrapperDirectoryMap,
+                                      let @WrapperFileMap inFilewrapperRegularFileMap,
+                                      let @WrapperDirectoryMap inFilewrapperDirectoryMap,
                                       ?!@String ioImplementation) {
 //--- Generate regular files
   for filewrapperRegularFile in inFilewrapperRegularFileMap do
@@ -556,10 +556,10 @@ private proc generateWrapperContents (let @String inFilewrapperName,
 
 private proc recursivelyEnumerateDirectories (let @String inAbsoluteSourcePath,
                                               let @String inPathInWrapper,
-                                              let @wrapperExtensionMap inTextFileExtensionMap,
-                                              let @wrapperExtensionMap inBinaryFileExtensionMap,
-                                              !@wrapperFileMap outWrapperFileMap,
-                                              !@wrapperDirectoryMap outWrapperDirectoryMap,
+                                              let @WrapperExtensionMap inTextFileExtensionMap,
+                                              let @WrapperExtensionMap inBinaryFileExtensionMap,
+                                              !@WrapperFileMap outWrapperFileMap,
+                                              !@WrapperDirectoryMap outWrapperDirectoryMap,
                                               ?!@U32 ioWrapperFileIndex,
                                               ?!@U32 ioWrapperDirectoryIndex) {
   let @U32 currentDirectoryIndex = ioWrapperDirectoryIndex
@@ -616,8 +616,8 @@ private proc recursivelyEnumerateDirectories (let @String inAbsoluteSourcePath,
 
 //--------------------------------------------------------------------------------------------------
 
-private proc recursivlyEnumerateRegularFile (let @wrapperFileMap inFilewrapperFileMap,
-                                             let @wrapperDirectoryMap inFilewrapperDirectoryMap,
+private proc recursivlyEnumerateRegularFile (let @WrapperFileMap inFilewrapperFileMap,
+                                             let @WrapperDirectoryMap inFilewrapperDirectoryMap,
                                              ?![@String] ioRegularFileIndexStringList,
                                              ?![@String] ioDirectoryIndexStringList,
                                              ?![@String] ioRegularTextContentIndexStringList,

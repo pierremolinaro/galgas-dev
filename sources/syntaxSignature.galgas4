@@ -26,17 +26,17 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-proc @semanticInstructionForGeneration.appendSyntaxSignature ( // Capture all semantic instructions
+proc @SemanticInstructionForGeneration.appendSyntaxSignature ( // Capture all semantic instructions
   let @String _inPosfix,
-  ?![@semanticInstructionForGeneration] _ioInstructionListForGeneration) {
+  ?![@SemanticInstructionForGeneration] _ioInstructionListForGeneration) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
 func syntaxSignatureOfInstructionList (
   ?let @String inPosfix,
-  ?let [@semanticInstructionForGeneration] inInstructionList)
-  -> [@semanticInstructionForGeneration]
+  ?let [@SemanticInstructionForGeneration] inInstructionList)
+  -> [@SemanticInstructionForGeneration]
 {
   result = @()
   for instruction in inInstructionList do
@@ -50,8 +50,8 @@ func syntaxSignatureOfInstructionList (
 //
 //--------------------------------------------------------------------------------------------------
 
-func @semanticInstructionForGeneration.compareInstructionSyntaxSignature
-  (?let @semanticInstructionForGeneration _inTestedInstruction)
+func @SemanticInstructionForGeneration.compareInstructionSyntaxSignature
+  (?let @SemanticInstructionForGeneration _inTestedInstruction)
   ->@Bool
 {
   result = true
@@ -60,8 +60,8 @@ func @semanticInstructionForGeneration.compareInstructionSyntaxSignature
 //--------------------------------------------------------------------------------------------------
 
 func compareSyntaxSignature (
-  ?let [@semanticInstructionForGeneration] inReferenceSignature,
-  ?let [@semanticInstructionForGeneration] inTestedSignature,
+  ?let [@SemanticInstructionForGeneration] inReferenceSignature,
+  ?let [@SemanticInstructionForGeneration] inTestedSignature,
   ?let @Location inErrorLocation)
   ->@Bool
 {
@@ -70,8 +70,8 @@ func compareSyntaxSignature (
      result = ref.compareInstructionSyntaxSignature (test)
   end
   if result & (inReferenceSignature.count < inTestedSignature.count) then
-    let @semanticInstructionForGeneration instruction = inTestedSignature [inReferenceSignature.count]
-    if let si = instruction as? @syntaxInstructionForGeneration then
+    let @SemanticInstructionForGeneration instruction = inTestedSignature [inReferenceSignature.count]
+    if let si = instruction as? @SyntaxInstructionForGeneration then
       error si.mInstructionLocation
       :"syntax signature error, exceeding instruction; this branch has more syntax instructions than reference branch"
     else
@@ -80,8 +80,8 @@ func compareSyntaxSignature (
   elsif result & (inReferenceSignature.count > inTestedSignature.count) then
     error inErrorLocation
     :"syntax signature error, missing instruction; this branch has less syntax instructions than reference branch"
-    let @semanticInstructionForGeneration instruction = inReferenceSignature [inTestedSignature.count]
-    if let si = instruction as? @syntaxInstructionForGeneration then
+    let @SemanticInstructionForGeneration instruction = inReferenceSignature [inTestedSignature.count]
+    if let si = instruction as? @SyntaxInstructionForGeneration then
       error si.mInstructionLocation
       :"this is the syntax instruction in reference branch that corresponds to the first missing instruction"
     else

@@ -3,19 +3,19 @@ syntax slr_expression_syntax : slr_expression_lexique {
 rule <StartSymbol> ()
 
 rule <Expression>
-  (!@cExpression outExpressionTree,
+  (!@CExpression outExpressionTree,
   !@U32 outValue)
 
 rule <Terme>
-  (!@cExpression outExpressionTree,
+  (!@CExpression outExpressionTree,
   !@U32 outValue)
 
 rule <Facteur>
-  (!@cExpression outExpressionTree,
+  (!@CExpression outExpressionTree,
   !@U32 outValue)
 
 rule <Constant>
-  (!@cExpression outExpressionTree,
+  (!@CExpression outExpressionTree,
   !@U32 outValue)
 
 rule <StartSymbol> () {
@@ -24,15 +24,15 @@ rule <StartSymbol> () {
 }
 
 rule <Constant>
-  (!@cExpression outExpressionTree,
+  (!@CExpression outExpressionTree,
   !@U32 outValue ) {
   $number$ (?let cst)
-  outExpressionTree = @cConst ( cst)
+  outExpressionTree = @CConst ( cst)
   outValue = cst.u32
 }
 
 rule <Expression>
-  (!@cExpression outExpressionTree,
+  (!@CExpression outExpressionTree,
   !@U32 outValue ) {
   select
     <Terme> (?outExpressionTree, ?outValue)
@@ -40,13 +40,13 @@ rule <Expression>
     <Expression> (?outExpressionTree, ?outValue)
     $+$
     <Terme> (?let rightOperand, ?let v)
-    outExpressionTree = @cAdd (  outExpressionTree , rightOperand)
+    outExpressionTree = @CAdd (  outExpressionTree , rightOperand)
     outValue = outValue + v
   end
 }
 
 rule <Terme>
-  (!@cExpression outExpressionTree,
+  (!@CExpression outExpressionTree,
   !@U32 outValue ) {
   select
     <Facteur> (?outExpressionTree, ?outValue)
@@ -54,13 +54,13 @@ rule <Terme>
     <Terme> (?outExpressionTree, ?outValue)
     $*$
     <Facteur> (?let rightOperand, ?let v)
-    outExpressionTree = @cAdd (  outExpressionTree , rightOperand)
+    outExpressionTree = @CAdd (  outExpressionTree , rightOperand)
     outValue = outValue * v
   end
 }
 
 rule <Facteur>
-  (!@cExpression outExpressionTree,
+  (!@CExpression outExpressionTree,
   !@U32 outValue ) {
   select
     $($

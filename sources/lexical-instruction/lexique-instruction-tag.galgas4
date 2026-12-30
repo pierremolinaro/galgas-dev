@@ -22,10 +22,10 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_instruction> (?![@lexicalInstructionAST] ioInstructionList) {
+  rule <lexical_instruction> (?![@LexicalInstructionAST] ioInstructionList) {
     $tag$
     $identifier$ (?let tagName)
-    ioInstructionList ++= @lexicalTagInstructionAST (tagName)
+    ioInstructionList ++= @LexicalTagInstructionAST (tagName)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -36,20 +36,20 @@ syntax extension galgas4Syntax {
 //! AST
 //--------------------------------------------------------------------------------------------------
 
-final class @lexicalTagInstructionAST : @lexicalInstructionAST {
+final class @LexicalTagInstructionAST : @LexicalInstructionAST {
   private let @LocatedString mLexicalTagName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalInstruction (?!@lexiqueAnalysisContext _ioLexiqueAnalysisContext,
-                                         ?!@lexicalTagMap ioTagMap) {
+  override proc checkLexicalInstruction (?!@LexiqueAnalysisContext _ioLexiqueAnalysisContext,
+                                         ?!@LexicalTagMap ioTagMap) {
     !?ioTagMap.insertKey (self.mLexicalTagName)
   }
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
   override func generateSwiftInstructionCode (?let @String _inScannerClassName,
-                                              ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
+                                              ?let @LexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
     result = "let locationForTag_" + self.mLexicalTagName + " = self.savedScanningPoint ()\n"
   }
   
@@ -62,7 +62,7 @@ final class @lexicalTagInstructionAST : @lexicalInstructionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
   override func generateLexicalInstructionCode (?let @String _inScannerClassName,
-                                 ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
+                                 ?let @LexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
     result = "const LocationInSource currentLocationForTag_" + self.mLexicalTagName + " = mCurrentLocation ;\n"
                       + "const LocationInSource endLocationForTag_" + self.mLexicalTagName + " = mTokenEndLocation ;\n"
                       + "const utf32 currentCharForTag_" + self.mLexicalTagName + " = mCurrentChar ;\n"

@@ -21,21 +21,21 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-struct @lexicalRoutineAST {
+struct @LexicalRoutineAST {
 
   let @LocatedString mLexicalRoutineName
-  let [@lexicalInstructionAST] mInstructionList
+  let [@LexicalInstructionAST] mInstructionList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  proc checkLexicalRule (?!@lexiqueAnalysisContext ioLexiqueAnalysisContext) {
+  proc checkLexicalRule (?!@LexiqueAnalysisContext ioLexiqueAnalysisContext) {
     !?ioLexiqueAnalysisContext.mLexicalRoutineMap.insertKey (
       self.mLexicalRoutineName,
       [],
       [],
       !tokenArgument: true
     )
-    var @lexicalTagMap tagMap = @()
+    var @LexicalTagMap tagMap = @()
     for entry in self.mInstructionList do
       entry.checkLexicalInstruction (!?ioLexiqueAnalysisContext, !?tagMap)
     end
@@ -44,7 +44,7 @@ struct @lexicalRoutineAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   func generateSwiftCocoaCode (?let @String inScannerClassName,
-                               ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
+                               ?let @LexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
     result = ""
     !?result.incIndentation (4)
     if self.lexicalRuleUsesLoopLocalVar then
@@ -59,7 +59,7 @@ struct @lexicalRoutineAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   func generateLexicalRuleCode (?let @String inScannerClassName,
-                                ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
+                                ?let @LexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
     result = ""
     !?result.incIndentation (2)
     if self.lexicalRuleUsesLoopLocalVar then

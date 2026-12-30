@@ -21,7 +21,7 @@
 //--------------------------------------------------------------------------------------------------
 
 func routineMangledName (?let @LocatedString inRoutineName,
-                        ?let [@formalParameterSignatureElement] inRoutineFormalParameters ) -> @LocatedString {
+                        ?let [@FormalParameterSignatureElement] inRoutineFormalParameters ) -> @LocatedString {
   var str = inRoutineName.string
   for parameter in inRoutineFormalParameters do
     switch parameter.mFormalArgumentPassingMode
@@ -39,7 +39,7 @@ func routineMangledName (?let @LocatedString inRoutineName,
 
 //--------------------------------------------------------------------------------------------------
 
-private func routineArgumentFromFormalParameters (?let [@formalParameterSignatureElement] inRoutineFormalParameters ) -> @String {
+private func routineArgumentFromFormalParameters (?let [@FormalParameterSignatureElement] inRoutineFormalParameters ) -> @String {
   result = "("
   for parameter in inRoutineFormalParameters
   do
@@ -60,15 +60,15 @@ private func routineArgumentFromFormalParameters (?let [@formalParameterSignatur
 
 //--------------------------------------------------------------------------------------------------
 
-struct @routineMap {
-  private var @internalRoutineMap mInternalRoutineMap = @()
+struct @RoutineMap {
+  private var @InternalRoutineMap mInternalRoutineMap = @()
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   mutating proc insertKey (let @LocatedString inRoutineName,
-                           let [@formalParameterSignatureElement] inRoutineSignature,
+                           let [@FormalParameterSignatureElement] inRoutineSignature,
                            ?isFilePrivate: let @Bool inIsFilePrivate) {
-    var @routineArgumentMap routineArgumentMap
+    var @RoutineArgumentMap routineArgumentMap
     if self.mInternalRoutineMap.contains (inRoutineName) then
       self.mInternalRoutineMap.searchKey (inRoutineName, ?routineArgumentMap)
     else
@@ -90,8 +90,8 @@ struct @routineMap {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   proc searchKey (let @LocatedString inRoutineName,
-                  ?actualParameters: [@actualParameterAST] inActualParameterList,
-                  ![@formalParameterSignatureElement] outRoutineSignature,
+                  ?actualParameters: [@ActualParameterAST] inActualParameterList,
+                  ![@FormalParameterSignatureElement] outRoutineSignature,
                   !isFilePrivate: @Bool outIsFilePrivate,
                   !routineMangledName: @LocatedString outRoutineMangledName) {
     if let routine = self.mInternalRoutineMap [inRoutineName] then
@@ -101,7 +101,7 @@ struct @routineMap {
         outIsFilePrivate = entry.mIsFilePrivate
         outRoutineSignature = entry.mRoutineSignature
       end
-      var [@acceptableParameter] acceptableParameterList = @()
+      var [@AcceptableParameter] acceptableParameterList = @()
       for entry in routine.mArgumentMap do
         var accept = inActualParameterList.count == entry.mRoutineSignature.count
         for formalParameter in entry.mRoutineSignature, actualParameter in inActualParameterList while accept do
@@ -142,8 +142,8 @@ struct @routineMap {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   proc searchForFormalParameters (let @LocatedString inRoutineName,
-                                  ?formalParameters: [@formalParameterSignatureElement] inFormalParameterList,
-                                  ![@formalParameterSignatureElement] outRoutineSignature,
+                                  ?formalParameters: [@FormalParameterSignatureElement] inFormalParameterList,
+                                  ![@FormalParameterSignatureElement] outRoutineSignature,
                                   !isFilePrivate: @Bool outIsFilePrivate,
                                   !routineMangledName: @LocatedString outRoutineMangledName) {
     if let routine = self.mInternalRoutineMap [inRoutineName] then
@@ -153,7 +153,7 @@ struct @routineMap {
         outIsFilePrivate = entry.mIsFilePrivate
         outRoutineSignature = entry.mRoutineSignature
       end
-      var [@acceptableParameter] acceptableParameterList = @()
+      var [@AcceptableParameter] acceptableParameterList = @()
       for entry in routine.mArgumentMap do
         var accept = inFormalParameterList.count == entry.mRoutineSignature.count
         for formalParameter in entry.mRoutineSignature, candidateParameter in inFormalParameterList while accept do
@@ -202,8 +202,8 @@ struct @routineMap {
 
 //--------------------------------------------------------------------------------------------------
 
-map @internalRoutineMap {
-  public var @routineArgumentMap mArgumentMap
+map @InternalRoutineMap {
+  public var @RoutineArgumentMap mArgumentMap
   #insertSetter insertKey #errorMessage "the '%K' routine has been already declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' routine is not declared"
   #insertOrReplaceSetter
@@ -211,8 +211,8 @@ map @internalRoutineMap {
 
 //--------------------------------------------------------------------------------------------------
 
-map @routineArgumentMap {
-  public let [@formalParameterSignatureElement] mRoutineSignature
+map @RoutineArgumentMap {
+  public let [@FormalParameterSignatureElement] mRoutineSignature
   public let @Bool mIsFilePrivate
   #insertSetter insertKey #errorMessage "-- internal error --"
   #searchMethod searchKey #errorMessage "-- internal error --"
@@ -220,8 +220,8 @@ map @routineArgumentMap {
 
 //--------------------------------------------------------------------------------------------------
 
-struct @acceptableParameter {
-  public let [@formalParameterSignatureElement] mRoutineSignature
+struct @AcceptableParameter {
+  public let [@FormalParameterSignatureElement] mRoutineSignature
   public let @Bool mIsFilePrivate
 }
 

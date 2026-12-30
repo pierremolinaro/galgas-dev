@@ -21,7 +21,7 @@ private let @String gSwiftLexicalStyleFileName = "LexicalStyles.swift"
 
 //--------------------------------------------------------------------------------------------------
 
-enum @xcodeProject #comparable {
+enum @XcodeProject #comparable {
   case none
   case swiftApp
 }
@@ -31,7 +31,7 @@ enum @xcodeProject #comparable {
 proc updateGalgasTargets (?absoluteBuildDir: let @String inAbsoluteBuildDirectory,
                           ?buildDirName: let @String inBuildDirectoryName,
                           let @String inProjectSourceFilePath,
-                          let @projectSettings inProjectSettings,
+                          let @ProjectSettings inProjectSettings,
                           let [@String] inToolCppFileList,
                           let [@String] inToolHeaderFileList,
                           ?appProductFileList: let [@String] inAppProductFileList,
@@ -70,7 +70,7 @@ proc updateGalgasTargets (?absoluteBuildDir: let @String inAbsoluteBuildDirector
     libpmPath = "../" + inBuildDirectoryName + "/libpm"
   end
 //--- Check xcode target architectures
-  var xcodeProject = @xcodeProject.none
+  var xcodeProject = @XcodeProject.none
   if inProjectSettings.targets.contains (.macSwiftApp) then
     xcodeProject = .swiftApp
   end
@@ -164,7 +164,7 @@ proc updateGalgasTargets (?absoluteBuildDir: let @String inAbsoluteBuildDirector
   jsonFileListContents.writeToFileWhenDifferentContents (jsonFileListPath, ?*)
   ioAllProductFileSet ++= "file-list.json"
 //--- Generate Swift lexical styles file
-  var @sortedLexicalStyleArray sortedLexicalStyleArray = @()
+  var @SortedLexicalStyleArray sortedLexicalStyleArray = @()
   for (name, comment, index) in inProjectSettings.lexicalStyleMap do
     sortedLexicalStyleArray ++= @(name.string, comment.string, index)
   end
@@ -844,17 +844,17 @@ proc updateGalgasTargets (?absoluteBuildDir: let @String inAbsoluteBuildDirector
 
 //--------------------------------------------------------------------------------------------------
 
-struct @sortedLexicalStyle {
+struct @SortedLexicalStyle {
   let @String name
   let @String comment
   let @U32 index
 }
 
-sortedarray @sortedLexicalStyleArray : @sortedLexicalStyle { index < }
+sortedarray @SortedLexicalStyleArray : @SortedLexicalStyle { index < }
 
 //--------------------------------------------------------------------------------------------------
 
-private func swiftUILexicalStyles (@sortedLexicalStyleArray lexical_style_sorted_array) -> @String {
+private func swiftUILexicalStyles (@SortedLexicalStyleArray lexical_style_sorted_array) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //   EDITOR SETTING VIEW

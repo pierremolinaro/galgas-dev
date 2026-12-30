@@ -21,12 +21,12 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <syntax_instruction> (?!@galgasDeclarationAST ioDeclarations,
-                             !@syntaxInstructionAST outInstruction) {
+  rule <syntax_instruction> (?!@GalgasDeclarationAST ioDeclarations,
+                             !@SyntaxInstructionAST outInstruction) {
     $send$
     let instructionLocation = @Location.here
-    <expression> (!?ioDeclarations, ?let @semanticExpressionAST sentExpression)
-    outInstruction = @syntaxSendInstructionAST (
+    <expression> (!?ioDeclarations, ?let @SemanticExpressionAST sentExpression)
+    outInstruction = @SyntaxSendInstructionAST (
       instructionLocation,
       sentExpression
     )
@@ -40,32 +40,32 @@ syntax extension galgas4Syntax {
 //! AST
 //--------------------------------------------------------------------------------------------------
 
-final class @syntaxSendInstructionAST : @syntaxInstructionAST {
-  private let @semanticExpressionAST mExpression
+final class @SyntaxSendInstructionAST : @SyntaxInstructionAST {
+  private let @SemanticExpressionAST mExpression
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc transformInstructionForGrammarAnalysis (
-    ?!usedTerminalMap:@terminalSymbolsMapForGrammarAnalysis _ioActuallyUsedTerminalSymbolMap,
-    ?nonTerminalSymbolMap:let @nonTerminalSymbolMapForGrammarAnalysis _inNonTerminalSymbolMap,
+    ?!usedTerminalMap:@TerminalSymbolsMapForGrammarAnalysis _ioActuallyUsedTerminalSymbolMap,
+    ?nonTerminalSymbolMap:let @NonTerminalSymbolMapForGrammarAnalysis _inNonTerminalSymbolMap,
     ?!addedTerminalIndex:@U32 _ioAddedNonTerminalIndex,
-    ?![@abstractSyntaxInstructionForGrammarAnalysis] _ioSyntaxInstructionList) {
+    ?![@AbstractSyntaxInstructionForGrammarAnalysis] _ioSyntaxInstructionList) {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSyntaxInstruction (let @LocatedString inUsefulnessCallerEntityName,
-                                  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  let @analysisContext inAnalysisContext,
-                                  ?!@unifiedTypeMap ioTypeMap,
+                                  ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                                  let @AnalysisContext inAnalysisContext,
+                                  ?!@UnifiedTypeMap ioTypeMap,
                                   let @Bool inHasTranslateFeature,
-                                  let @terminalMap _inTerminalMap,
+                                  let @TerminalMap _inTerminalMap,
                                   let @String _inLexiqueName,
-                                  let @nonterminalMap _inNonterminalMap,
+                                  let @NonterminalMap _inNonterminalMap,
                                   let @String _inComponentName,
                                   let @StringSet _inIndexNameSet,
-                                  ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
-                                  ?!@localVarManager ioVariableMap,
+                                  ?![@SemanticInstructionForGeneration] ioInstructionListForGeneration,
+                                  ?!@LocalVarManager ioVariableMap,
                                   ?!@U32 _ioSelectMethodCount) {
     if not inHasTranslateFeature then
       error self.mInstructionLocation
@@ -76,18 +76,18 @@ final class @syntaxSendInstructionAST : @syntaxInstructionAST {
     self.mExpression.analyzeSemanticExpression
       (!usefulnessCallerEntityName: inUsefulnessCallerEntityName,
       !?ioUsefulEntitiesGraph,
-      !inferenceType: @unifiedTypeMapEntry.null,
+      !inferenceType: @UnifiedTypeMapEntry.null,
       inAnalysisContext,
       !?ioTypeMap,
       !?ioVariableMap,
-      ?let @semanticExpressionForGeneration expression
+      ?let @SemanticExpressionForGeneration expression
     )
   //--- Check expression type
     if expression.mResultType != inAnalysisContext.predefinedTypes.mStringType  then
       error self.mInstructionLocation: "'send' expresion should be an @String expression"
     end
   //---
-    ioInstructionListForGeneration ++= @syntaxSendInstructionForGeneration (
+    ioInstructionListForGeneration ++= @SyntaxSendInstructionForGeneration (
       self.mInstructionLocation,
       expression
     )
@@ -101,8 +101,8 @@ final class @syntaxSendInstructionAST : @syntaxInstructionAST {
 //! @syntaxSendInstructionForGeneration
 //--------------------------------------------------------------------------------------------------
 
-final class @syntaxSendInstructionForGeneration : @syntaxInstructionForGeneration {
-  private let @semanticExpressionForGeneration mExpression
+final class @SyntaxSendInstructionForGeneration : @SyntaxInstructionForGeneration {
+  private let @SemanticExpressionForGeneration mExpression
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

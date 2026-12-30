@@ -24,12 +24,12 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_instruction> (?![@lexicalInstructionAST] ioInstructionList) {
+  rule <lexical_instruction> (?![@LexicalInstructionAST] ioInstructionList) {
     $rewind$
     $identifier$ (?let tagName)
     $send$
     $\$terminal\$$ (?let terminalName)
-    ioInstructionList ++= @lexicalRewindInstructionAST (tagName, terminalName)
+    ioInstructionList ++= @LexicalRewindInstructionAST (tagName, terminalName)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -40,14 +40,14 @@ syntax extension galgas4Syntax {
 //! AST
 //--------------------------------------------------------------------------------------------------
 
-final class @lexicalRewindInstructionAST : @lexicalInstructionAST {
+final class @LexicalRewindInstructionAST : @LexicalInstructionAST {
   private let @LocatedString mLexicalTagName
   private let @LocatedString mTerminalName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalInstruction (?!@lexiqueAnalysisContext ioLexiqueAnalysisContext,
-                                         ?!@lexicalTagMap ioTagMap) {
+  override proc checkLexicalInstruction (?!@LexiqueAnalysisContext ioLexiqueAnalysisContext,
+                                         ?!@LexicalTagMap ioTagMap) {
     ioTagMap.searchKey (self.mLexicalTagName)
     ioLexiqueAnalysisContext.mTerminalMap.searchKey (self.mTerminalName, ?*)
   }
@@ -55,7 +55,7 @@ final class @lexicalRewindInstructionAST : @lexicalInstructionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func generateSwiftInstructionCode (?let @String inScannerClassName,
-                                              ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext)-> @String {
+                                              ?let @LexiqueAnalysisContext _inLexiqueAnalysisContext)-> @String {
     result = "self.restoreScanningPoint (locationForTag_" + self.mLexicalTagName + ")\n"
     result += "tokenCode = " + inScannerClassName + "_1_" + self.mTerminalName.string.identifierRepresentation + "\n"
   }
@@ -69,7 +69,7 @@ final class @lexicalRewindInstructionAST : @lexicalInstructionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
   override func generateLexicalInstructionCode (?let @String _inScannerClassName,
-                                ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
+                                ?let @LexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
     result  = "mCurrentLocation = currentLocationForTag_" + self.mLexicalTagName + " ;\n"
     result += "mTokenEndLocation = endLocationForTag_" + self.mLexicalTagName + " ;\n"
     result += "mCurrentChar = currentCharForTag_" + self.mLexicalTagName + " ;\n"

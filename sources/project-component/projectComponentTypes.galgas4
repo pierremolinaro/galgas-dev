@@ -23,7 +23,7 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-optionset @projectTargets {
+optionset @ProjectTargets {
   case makefileUnix
   case makefileMacOS
   case makefileX86Linux32OnMac
@@ -38,7 +38,7 @@ optionset @projectTargets {
 
 //-----------------------------------------------------------------*
 
-map @lexicalStyleMap {
+map @LexicalStyleMap {
   public let @LocatedString mComment
   public let @U32 mStyleIndex // Always > 0
   #insertSetter insert #errorMessage "the '%K' style is already declared in %L"
@@ -47,7 +47,7 @@ map @lexicalStyleMap {
 
 //--------------------------------------------------------------------------------------------------
 
-struct @projectBuildOption {
+struct @ProjectBuildOption {
   let @LocatedString mIdentifier
   let @LocatedChar mInvocationChar
   let @LocatedString mInvocationString
@@ -56,7 +56,7 @@ struct @projectBuildOption {
 
 //--------------------------------------------------------------------------------------------------
 
-struct @projectBuildSource {
+struct @ProjectBuildSource {
   let @LocatedString mSourceExtension
   let @LocatedString mGrammar
   let @Bool mPerformParsing
@@ -65,20 +65,20 @@ struct @projectBuildSource {
 
 //--------------------------------------------------------------------------------------------------
 
-struct @projectSettings {
+struct @ProjectSettings {
   let @String productName #initArgLabel
   let @U32 majorVersion #initArgLabel
   let @U32 minorVersion #initArgLabel
   let @U32 revision #initArgLabel
-  let @projectTargets targets #initArgLabel
+  let @ProjectTargets targets #initArgLabel
   let @LocatedString libpmCustomPath #initArgLabel
   let @LocatedString macAppBundleBaseName #initArgLabel
   let @LocatedString macAppCodeSign #initArgLabel
-  let @lexicalStyleMap lexicalStyleMap #initArgLabel
-  let [@projectBuildOption] boolBuildOptionArray #initArgLabel
-  let [@projectBuildOption] stringBuildOptionArray #initArgLabel
-  let [@projectBuildOption] u32BuildOptionArray #initArgLabel
-  let [@projectBuildSource] projectBuildSourceArray #initArgLabel
+  let @LexicalStyleMap lexicalStyleMap #initArgLabel
+  let [@ProjectBuildOption] boolBuildOptionArray #initArgLabel
+  let [@ProjectBuildOption] stringBuildOptionArray #initArgLabel
+  let [@ProjectBuildOption] u32BuildOptionArray #initArgLabel
+  let [@ProjectBuildSource] projectBuildSourceArray #initArgLabel
 }
 
 //--------------------------------------------------------------------------------------------------

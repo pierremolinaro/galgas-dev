@@ -1,12 +1,12 @@
 //-----------------------------------------------------------------------------------------------
 
-class @classeA {
+class @ClasseA {
   public let @U32 x
 }
 
 //-----------------------------------------------------------------------------------------------
 
-final class @classeB {
+final class @ClasseB {
   private let @U32 x
 
   init (?@U32 inX) { self.x = inX }
@@ -15,13 +15,13 @@ final class @classeB {
 
 //-----------------------------------------------------------------------------------------------
 
-class @classeC {
+class @ClasseC {
   public var @U32 x = 7
 }
 
 //-----------------------------------------------------------------------------------------------
 
-final class @classeD {
+final class @ClasseD {
   public let @U32 x = 9
 
   init (?let @U32 inX) { self.x = inX }
@@ -30,26 +30,26 @@ final class @classeD {
 
 //-----------------------------------------------------------------------------------------------
 
-class @classeE : @classeA {
+class @ClasseE : @ClasseA {
   private let @U32 y
 
 }
 
 //-----------------------------------------------------------------------------------------------
 
-final class @classeF : @classeC {
+final class @ClasseF : @ClasseC {
   private let @U32 y
 }
 
 //-----------------------------------------------------------------------------------------------
 
-final class @classeG : @classeC {
+final class @ClasseG : @ClasseC {
   private let @U32 y = 67
 }
 
 //-----------------------------------------------------------------------------------------------
 
-final class @classeH : @classeA {
+final class @ClasseH : @ClasseA {
   public let @U32 y
 
   init (?let @U32 inX, ?let @U32 inY) {
@@ -60,9 +60,9 @@ final class @classeH : @classeA {
 
 //-----------------------------------------------------------------------------------------------
 
-final class @classeI : @classeC {
+final class @ClasseI : @ClasseC {
   public let @U32 y
-  public var @classeH? z = nil
+  public var @ClasseH? z = nil
 
   init (let @U32 inY) {
     self.y = inY
@@ -74,11 +74,11 @@ final class @classeI : @classeC {
 
 proc testsuite_reference_class () {
   println ("*************************************** begin of reference classe test")
-  var a = @classeI (5)
+  var a = @ClasseI (5)
   println (a.x)
   println (a.y)
-  a.z = @classeH (9, 11)
-  var @classeH? b = @classeH (13, 17)
+  a.z = @ClasseH (9, 11)
+  var @ClasseH? b = @ClasseH (13, 17)
   a.z = b
   a.z = nil
   b = a.z

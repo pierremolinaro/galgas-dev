@@ -19,13 +19,13 @@
 //! Class
 //--------------------------------------------------------------------------------------------------
 
-final class @procCallInstructionAST : @semanticInstructionAST {
+final class @ProcCallInstructionAST : @SemanticInstructionAST {
   private let @LocatedString mRoutineName
-  private let [@actualParameterAST] mActualParameterList
+  private let [@ActualParameterAST] mActualParameterList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInstructionInSemanticContext (?!@unifiedTypeMap ioTypeMap) {
+  override proc enterInstructionInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
     for actual in self.mActualParameterList do
       actual.enterParameterInSemanticContext (!?ioTypeMap)
     end
@@ -34,16 +34,16 @@ final class @procCallInstructionAST : @semanticInstructionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticInstruction (let @LocatedString inUsefulnessCallerEntityName,
-                                              ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                              let @analysisContext inAnalysisContext,
-                                              ?!@unifiedTypeMap ioTypeMap,
-                                              ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
-                                              ?!@localVarManager ioVariableMap) {
+                                              ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                                              let @AnalysisContext inAnalysisContext,
+                                              ?!@UnifiedTypeMap ioTypeMap,
+                                              ?![@SemanticInstructionForGeneration] ioInstructionListForGeneration,
+                                              ?!@LocalVarManager ioVariableMap) {
    //--- Get routine signature
     inAnalysisContext.semanticContext.mRoutineMap.searchKey (
        self.mRoutineName,
        !actualParameters: self.mActualParameterList,
-       ?let [@formalParameterSignatureElement] routineSignature,
+       ?let [@FormalParameterSignatureElement] routineSignature,
        ?isFilePrivate: let @Bool isFilePrivate,
        ?routineMangledName: let routineMangledName
      )
@@ -68,10 +68,10 @@ final class @procCallInstructionAST : @semanticInstructionAST {
       routineSignature,
       !?ioVariableMap,
       !?ioInstructionListForGeneration,
-      ?let [@actualParameterForGeneration] actualParameterListForGeneration
+      ?let [@ActualParameterForGeneration] actualParameterListForGeneration
     )
   //--- Generate instruction
-    ioInstructionListForGeneration ++= @procCallInstructionForGeneration (
+    ioInstructionListForGeneration ++= @ProcCallInstructionForGeneration (
       !routineMangledName: routineMangledName,
       actualParameterListForGeneration
     )
@@ -85,9 +85,9 @@ final class @procCallInstructionAST : @semanticInstructionAST {
 //! GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @procCallInstructionForGeneration : @semanticInstructionForGeneration {
+final class @ProcCallInstructionForGeneration : @SemanticInstructionForGeneration {
   private let @LocatedString routineMangledName #initArgLabel
-  private let [@actualParameterForGeneration] mActualParameterList
+  private let [@ActualParameterForGeneration] mActualParameterList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

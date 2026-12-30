@@ -256,18 +256,18 @@ void cPtr_Galgas_33_GrammarComponentAST::method_enterDeclarationInGraph (GGS_Sem
                                                                          COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_Galgas_33_GrammarComponentAST temp_0 = this ;
   const GGS_Galgas_33_GrammarComponentAST temp_1 = this ;
-  GGS_LocatedString var_key_10768 = GGS_LocatedString::init_21__21_ (GGS_String ("grammar ").add_operation (temp_0.readProperty_mGrammarComponentName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 279)), temp_1.readProperty_mGrammarComponentName ().readProperty_location (), inCompiler COMMA_HERE) ;
+  GGS_LocatedString var_key_10764 = GGS_LocatedString::init_21__21_ (GGS_String ("grammar ").add_operation (temp_0.readProperty_mGrammarComponentName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 279)), temp_1.readProperty_mGrammarComponentName ().readProperty_location (), inCompiler COMMA_HERE) ;
   {
   const GGS_Galgas_33_GrammarComponentAST temp_2 = this ;
-  ioArgument_ioSemanticTypePrecedenceGraph.setter_addNode (var_key_10768, temp_2, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 280)) ;
+  ioArgument_ioSemanticTypePrecedenceGraph.setter_addNode (var_key_10764, temp_2, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 280)) ;
   }
   const GGS_Galgas_33_GrammarComponentAST temp_3 = this ;
-  UpEnumerator__5B_LocatedString_5D_ enumerator_10946 (temp_3.readProperty_mSyntaxComponents ()) ;
-  while (enumerator_10946.hasCurrentObject ()) {
+  UpEnumerator__5B_LocatedString_5D_ enumerator_10942 (temp_3.readProperty_mSyntaxComponents ()) ;
+  while (enumerator_10942.hasCurrentObject ()) {
     {
-    ioArgument_ioSemanticTypePrecedenceGraph.setter_addEdge (var_key_10768, GGS_LocatedString::init_21__21_ (GGS_String ("syntax ").add_operation (enumerator_10946.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 282)), enumerator_10946.current (HERE).readProperty_location (), inCompiler COMMA_HERE) COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 282)) ;
+    ioArgument_ioSemanticTypePrecedenceGraph.setter_addEdge (var_key_10764, GGS_LocatedString::init_21__21_ (GGS_String ("syntax ").add_operation (enumerator_10942.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 282)), enumerator_10942.current (HERE).readProperty_location (), inCompiler COMMA_HERE) COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 282)) ;
     }
-    enumerator_10946.gotoNextObject () ;
+    enumerator_10942.gotoNextObject () ;
   }
 }
 
@@ -295,123 +295,123 @@ void cPtr_Galgas_33_GrammarComponentAST::method_semanticAnalysis (GGS__5B_Locate
     }
   }
   const GGS_Galgas_33_GrammarComponentAST temp_2 = this ;
-  GGS_LocatedString var_grammarNameForUsefulness_11900 = function_grammarNameForUsefulEntitiesGraph (temp_2.readProperty_mGrammarComponentName (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 299)) ;
+  GGS_LocatedString var_grammarNameForUsefulness_11896 = function_grammarNameForUsefulEntitiesGraph (temp_2.readProperty_mGrammarComponentName (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 299)) ;
   {
-  ioArgument_ioUsefulEntitiesGraph.setter_addNode (var_grammarNameForUsefulness_11900, var_grammarNameForUsefulness_11900, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 300)) ;
+  ioArgument_ioUsefulEntitiesGraph.setter_addNode (var_grammarNameForUsefulness_11896, var_grammarNameForUsefulness_11896, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 300)) ;
   }
-  GGS_TerminalSymbolsMapForGrammarAnalysis var_actuallyUsedTerminalSymbolMap_12211 = GGS_TerminalSymbolsMapForGrammarAnalysis::init (HERE) ;
-  GGS_NonTerminalSymbolMapForGrammarAnalysis var_nonTerminalMapForGrammarAnalysis_12295 = GGS_NonTerminalSymbolMapForGrammarAnalysis::init (HERE) ;
-  GGS_LocatedString var_lexiqueComponentName_12357 = GGS_String::makeEmptyString ().getter_nowhere (SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 304)) ;
-  GGS__5B_SyntaxComponentForGrammarAnalysis_5D_ var_syntaxComponentListForGrammarAnalysis_12467 = GGS__5B_SyntaxComponentForGrammarAnalysis_5D_::init (HERE) ;
-  GGS__5B_NonTerminalToAdd_5D_ var_nonTerminalToAddList_12539 = GGS__5B_NonTerminalToAdd_5D_::init (HERE) ;
-  GGS_U_33__32_ var_addedNonTerminalCount_12579 = GGS_U_33__32_ (uint32_t (0U)) ;
+  GGS_TerminalSymbolsMapForGrammarAnalysis var_actuallyUsedTerminalSymbolMap_12207 = GGS_TerminalSymbolsMapForGrammarAnalysis::init (HERE) ;
+  GGS_NonTerminalSymbolMapForGrammarAnalysis var_nonTerminalMapForGrammarAnalysis_12291 = GGS_NonTerminalSymbolMapForGrammarAnalysis::init (HERE) ;
+  GGS_LocatedString var_lexiqueComponentName_12353 = GGS_String::makeEmptyString ().getter_nowhere (SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 304)) ;
+  GGS__5B_SyntaxComponentForGrammarAnalysis_5D_ var_syntaxComponentListForGrammarAnalysis_12463 = GGS__5B_SyntaxComponentForGrammarAnalysis_5D_::init (HERE) ;
+  GGS__5B_NonTerminalToAdd_5D_ var_nonTerminalToAddList_12535 = GGS__5B_NonTerminalToAdd_5D_::init (HERE) ;
+  GGS_U_33__32_ var_addedNonTerminalCount_12575 = GGS_U_33__32_ (uint32_t (0U)) ;
   const GGS_Galgas_33_GrammarComponentAST temp_3 = this ;
-  UpEnumerator__5B_LocatedString_5D_ enumerator_12641 (temp_3.readProperty_mSyntaxComponents ()) ;
-  while (enumerator_12641.hasCurrentObject ()) {
-    GGS_LocatedString var_syntaxNameForUsefulness_12672 = function_syntaxNameForUsefulEntitiesGraph (enumerator_12641.current (HERE), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 309)) ;
+  UpEnumerator__5B_LocatedString_5D_ enumerator_12637 (temp_3.readProperty_mSyntaxComponents ()) ;
+  while (enumerator_12637.hasCurrentObject ()) {
+    GGS_LocatedString var_syntaxNameForUsefulness_12668 = function_syntaxNameForUsefulEntitiesGraph (enumerator_12637.current (HERE), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 309)) ;
     {
-    ioArgument_ioUsefulEntitiesGraph.setter_addEdge (var_grammarNameForUsefulness_11900, var_syntaxNameForUsefulness_12672 COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 310)) ;
+    ioArgument_ioUsefulEntitiesGraph.setter_addEdge (var_grammarNameForUsefulness_11896, var_syntaxNameForUsefulness_12668 COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 310)) ;
     }
-    GGS_U_33__32_ var_addedNonTerminalCountRef_12870 = var_addedNonTerminalCount_12579 ;
-    GGS_LocatedString var_lexiqueName_13051 ;
-    GGS__5B_NonterminalDeclarationAST_5D_ var_nonterminalDeclarationList_13106 ;
-    GGS__5B_SyntaxRuleAST_5D_ var_ruleList_13164 ;
-    GGS_Bool var_hasTranslateFeature_13193 ;
-    constinArgument_inSemanticContext.readProperty_mSyntaxComponentMapForSemanticAnalysis ().method_searchKey (enumerator_12641.current (HERE), var_lexiqueName_13051, var_nonterminalDeclarationList_13106, var_ruleList_13164, var_hasTranslateFeature_13193, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 312)) ;
-    GGS_LocatedString var_lexiqueNameForUsefulness_13231 = function_lexiqueNameForUsefulEntitiesGraph (var_lexiqueName_13051, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 319)) ;
+    GGS_U_33__32_ var_addedNonTerminalCountRef_12866 = var_addedNonTerminalCount_12575 ;
+    GGS_LocatedString var_lexiqueName_13047 ;
+    GGS__5B_NonterminalDeclarationAST_5D_ var_nonterminalDeclarationList_13102 ;
+    GGS__5B_SyntaxRuleAST_5D_ var_ruleList_13160 ;
+    GGS_Bool var_hasTranslateFeature_13189 ;
+    constinArgument_inSemanticContext.readProperty_mSyntaxComponentMapForSemanticAnalysis ().method_searchKey (enumerator_12637.current (HERE), var_lexiqueName_13047, var_nonterminalDeclarationList_13102, var_ruleList_13160, var_hasTranslateFeature_13189, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 312)) ;
+    GGS_LocatedString var_lexiqueNameForUsefulness_13227 = function_lexiqueNameForUsefulEntitiesGraph (var_lexiqueName_13047, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 319)) ;
     {
-    ioArgument_ioUsefulEntitiesGraph.setter_addEdge (var_grammarNameForUsefulness_11900, var_lexiqueNameForUsefulness_13231 COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 320)) ;
+    ioArgument_ioUsefulEntitiesGraph.setter_addEdge (var_grammarNameForUsefulness_11896, var_lexiqueNameForUsefulness_13227 COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 320)) ;
     }
     GalgasBool test_4 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_4) {
       const GGS_Galgas_33_GrammarComponentAST temp_5 = this ;
-      test_4 = temp_5.readProperty_mHasTranslateFeature ().operator_and (var_hasTranslateFeature_13193.operator_not (SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 322)) COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 322)).boolEnum () ;
+      test_4 = temp_5.readProperty_mHasTranslateFeature ().operator_and (var_hasTranslateFeature_13189.operator_not (SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 322)) COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 322)).boolEnum () ;
       if (GalgasBool::boolTrue == test_4) {
         const GGS_Galgas_33_GrammarComponentAST temp_6 = this ;
         GenericArray <FixItDescription> fixItArray7 ;
-        inCompiler->emitSemanticError (enumerator_12641.current (HERE).readProperty_location (), GGS_String ("as '").add_operation (temp_6.readProperty_mGrammarComponentName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 323)).add_operation (GGS_String ("' grammar declares 'translate' feature, this syntax component should do so"), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 323)), fixItArray7  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 323)) ;
+        inCompiler->emitSemanticError (enumerator_12637.current (HERE).readProperty_location (), GGS_String ("as '").add_operation (temp_6.readProperty_mGrammarComponentName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 323)).add_operation (GGS_String ("' grammar declares 'translate' feature, this syntax component should do so"), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 323)), fixItArray7  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 323)) ;
       }
     }
     if (GalgasBool::boolFalse == test_4) {
       GalgasBool test_8 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_8) {
         const GGS_Galgas_33_GrammarComponentAST temp_9 = this ;
-        test_8 = var_hasTranslateFeature_13193.operator_and (temp_9.readProperty_mHasTranslateFeature ().operator_not (SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 324)) COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 324)).boolEnum () ;
+        test_8 = var_hasTranslateFeature_13189.operator_and (temp_9.readProperty_mHasTranslateFeature ().operator_not (SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 324)) COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 324)).boolEnum () ;
         if (GalgasBool::boolTrue == test_8) {
           const GGS_Galgas_33_GrammarComponentAST temp_10 = this ;
           GenericArray <FixItDescription> fixItArray11 ;
-          inCompiler->emitSemanticError (temp_10.readProperty_mGrammarComponentName ().readProperty_location (), GGS_String ("as '").add_operation (enumerator_12641.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 325)).add_operation (GGS_String ("' syntax component declares 'translate' feature, this grammar should do so"), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 325)), fixItArray11  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 325)) ;
+          inCompiler->emitSemanticError (temp_10.readProperty_mGrammarComponentName ().readProperty_location (), GGS_String ("as '").add_operation (enumerator_12637.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 325)).add_operation (GGS_String ("' syntax component declares 'translate' feature, this grammar should do so"), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 325)), fixItArray11  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 325)) ;
         }
       }
     }
     GalgasBool test_12 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_12) {
-      test_12 = GGS_Bool (ComparisonKind::equal, var_lexiqueComponentName_12357.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
+      test_12 = GGS_Bool (ComparisonKind::equal, var_lexiqueComponentName_12353.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
       if (GalgasBool::boolTrue == test_12) {
-        var_lexiqueComponentName_12357 = var_lexiqueName_13051 ;
+        var_lexiqueComponentName_12353 = var_lexiqueName_13047 ;
       }
     }
     if (GalgasBool::boolFalse == test_12) {
       GalgasBool test_13 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_13) {
-        test_13 = GGS_Bool (ComparisonKind::notEqual, var_lexiqueName_13051.readProperty_string ().objectCompare (var_lexiqueComponentName_12357.readProperty_string ())).boolEnum () ;
+        test_13 = GGS_Bool (ComparisonKind::notEqual, var_lexiqueName_13047.readProperty_string ().objectCompare (var_lexiqueComponentName_12353.readProperty_string ())).boolEnum () ;
         if (GalgasBool::boolTrue == test_13) {
           GenericArray <FixItDescription> fixItArray14 ;
-          inCompiler->emitSemanticError (enumerator_12641.current (HERE).readProperty_location (), GGS_String ("this syntax component uses '").add_operation (var_lexiqueName_13051.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 331)).add_operation (GGS_String ("' lexique component, but the first syntax component uses the '"), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 332)).add_operation (var_lexiqueComponentName_12357.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 332)).add_operation (GGS_String ("' lexique component (they should be the same)"), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 333)), fixItArray14  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 331)) ;
+          inCompiler->emitSemanticError (enumerator_12637.current (HERE).readProperty_location (), GGS_String ("this syntax component uses '").add_operation (var_lexiqueName_13047.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 331)).add_operation (GGS_String ("' lexique component, but the first syntax component uses the '"), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 332)).add_operation (var_lexiqueComponentName_12353.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 332)).add_operation (GGS_String ("' lexique component (they should be the same)"), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 333)), fixItArray14  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 331)) ;
         }
       }
     }
     {
-    routine_handleNonTerminalDeclarations_26__3F_ (var_nonTerminalMapForGrammarAnalysis_12295, var_nonterminalDeclarationList_13106, inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 336)) ;
+    routine_handleNonTerminalDeclarations_26__3F_ (var_nonTerminalMapForGrammarAnalysis_12291, var_nonterminalDeclarationList_13102, inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 336)) ;
     }
     {
-    routine_handleNonTerminalDeclarationsFromRuleList_26__3F_ (var_nonTerminalMapForGrammarAnalysis_12295, var_ruleList_13164, inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 341)) ;
+    routine_handleNonTerminalDeclarationsFromRuleList_26__3F_ (var_nonTerminalMapForGrammarAnalysis_12291, var_ruleList_13160, inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 341)) ;
     }
     {
-    routine_buildRuleList_3F__3F__3F__26__26__26_ (var_nonTerminalMapForGrammarAnalysis_12295, enumerator_12641.current (HERE), var_ruleList_13164, var_actuallyUsedTerminalSymbolMap_12211, var_syntaxComponentListForGrammarAnalysis_12467, var_addedNonTerminalCount_12579, inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 346)) ;
+    routine_buildRuleList_3F__3F__3F__26__26__26_ (var_nonTerminalMapForGrammarAnalysis_12291, enumerator_12637.current (HERE), var_ruleList_13160, var_actuallyUsedTerminalSymbolMap_12207, var_syntaxComponentListForGrammarAnalysis_12463, var_addedNonTerminalCount_12575, inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 346)) ;
     }
-    GGS_U_33__32_ var_i_14962 = GGS_U_33__32_ (uint32_t (0U)) ;
-    bool loop_14974 = true ;
-    while (loop_14974) {
+    GGS_U_33__32_ var_i_14958 = GGS_U_33__32_ (uint32_t (0U)) ;
+    bool loop_14970 = true ;
+    while (loop_14970) {
       GalgasBool test_15 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_15) {
-        test_15 = GGS_Bool (ComparisonKind::lowerThan, var_i_14962.objectCompare (var_addedNonTerminalCount_12579.subtract_operation (var_addedNonTerminalCountRef_12870, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 355)))).boolEnum () ;
-        loop_14974 = test_15 == GalgasBool::boolTrue ;
-        if (loop_14974) {
-          var_nonTerminalToAddList_12539.plusPlusAssignOperation (GGS_NonTerminalToAdd::init_21__21_ (enumerator_12641.current (HERE).readProperty_string (), var_i_14962, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 356)) ;
-          var_i_14962.plusAssignOperation(GGS_U_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 357)) ;
+        test_15 = GGS_Bool (ComparisonKind::lowerThan, var_i_14958.objectCompare (var_addedNonTerminalCount_12575.subtract_operation (var_addedNonTerminalCountRef_12866, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 355)))).boolEnum () ;
+        loop_14970 = test_15 == GalgasBool::boolTrue ;
+        if (loop_14970) {
+          var_nonTerminalToAddList_12535.plusPlusAssignOperation (GGS_NonTerminalToAdd::init_21__21_ (enumerator_12637.current (HERE).readProperty_string (), var_i_14958, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 356)) ;
+          var_i_14958.plusAssignOperation(GGS_U_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 357)) ;
         }
       }
     }
-    enumerator_12641.gotoNextObject () ;
+    enumerator_12637.gotoNextObject () ;
   }
-  GGS_U_33__32_ var_startSymbolIndex_15352 ;
-  GGS_NonterminalSymbolLabelMapForGrammarAnalysis var_startSymbolAltMap_15426 ;
+  GGS_U_33__32_ var_startSymbolIndex_15348 ;
+  GGS_NonterminalSymbolLabelMapForGrammarAnalysis var_startSymbolAltMap_15422 ;
   const GGS_Galgas_33_GrammarComponentAST temp_16 = this ;
-  var_nonTerminalMapForGrammarAnalysis_12295.method_searchKey (temp_16.readProperty_mStartSymbolName (), var_startSymbolIndex_15352, var_startSymbolAltMap_15426, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 362)) ;
+  var_nonTerminalMapForGrammarAnalysis_12291.method_searchKey (temp_16.readProperty_mStartSymbolName (), var_startSymbolIndex_15348, var_startSymbolAltMap_15422, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 362)) ;
   {
   const GGS_Galgas_33_GrammarComponentAST temp_17 = this ;
   const GGS_Galgas_33_GrammarComponentAST temp_18 = this ;
   const GGS_Galgas_33_GrammarComponentAST temp_19 = this ;
-  routine_checkLabelMap_3F__3F__3F__3F_ (temp_17.readProperty_mStartSymbolName ().readProperty_location (), temp_18.readProperty_mStartSymbolLabelList (), var_nonTerminalMapForGrammarAnalysis_12295.getter_locationForKey (temp_19.readProperty_mStartSymbolName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 371)), var_startSymbolAltMap_15426, inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 368)) ;
+  routine_checkLabelMap_3F__3F__3F__3F_ (temp_17.readProperty_mStartSymbolName ().readProperty_location (), temp_18.readProperty_mStartSymbolLabelList (), var_nonTerminalMapForGrammarAnalysis_12291.getter_locationForKey (temp_19.readProperty_mStartSymbolName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 371)), var_startSymbolAltMap_15422, inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 368)) ;
   }
-  GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis var_unusedNonTerminalSymbolsForGrammar_15827 = GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis::init (HERE) ;
+  GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis var_unusedNonTerminalSymbolsForGrammar_15823 = GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis::init (HERE) ;
   const GGS_Galgas_33_GrammarComponentAST temp_20 = this ;
-  UpEnumerator__5B_LocatedString_5D_ enumerator_15902 (temp_20.readProperty_mUnusedNonterminalList ()) ;
-  while (enumerator_15902.hasCurrentObject ()) {
-    GGS_U_33__32_ var_nonterminalIndex_16007 ;
-    GGS_NonterminalSymbolLabelMapForGrammarAnalysis joker_16025 ; // Joker input parameter
-    var_nonTerminalMapForGrammarAnalysis_12295.method_searchKey (enumerator_15902.current (HERE), var_nonterminalIndex_16007, joker_16025, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 377)) ;
+  UpEnumerator__5B_LocatedString_5D_ enumerator_15898 (temp_20.readProperty_mUnusedNonterminalList ()) ;
+  while (enumerator_15898.hasCurrentObject ()) {
+    GGS_U_33__32_ var_nonterminalIndex_16003 ;
+    GGS_NonterminalSymbolLabelMapForGrammarAnalysis joker_16021 ; // Joker input parameter
+    var_nonTerminalMapForGrammarAnalysis_12291.method_searchKey (enumerator_15898.current (HERE), var_nonterminalIndex_16003, joker_16021, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 377)) ;
     {
-    var_unusedNonTerminalSymbolsForGrammar_15827.setter_insertKey (enumerator_15902.current (HERE), var_nonterminalIndex_16007, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 378)) ;
+    var_unusedNonTerminalSymbolsForGrammar_15823.setter_insertKey (enumerator_15898.current (HERE), var_nonterminalIndex_16003, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 378)) ;
     }
-    enumerator_15902.gotoNextObject () ;
+    enumerator_15898.gotoNextObject () ;
   }
-  GGS_NonTerminalSymbolSortedArrayForGrammarAnalysis var_nonTerminalSymbolSortedListForGrammarAnalysis_16284 = GGS_NonTerminalSymbolSortedArrayForGrammarAnalysis::init (HERE) ;
-  UpEnumerator_NonTerminalSymbolMapForGrammarAnalysis enumerator_16359 (var_nonTerminalMapForGrammarAnalysis_12295) ;
-  while (enumerator_16359.hasCurrentObject ()) {
-    var_nonTerminalSymbolSortedListForGrammarAnalysis_16284.plusPlusAssignOperation (GGS_SortedNonTerminalSymbolForGrammarAnalysis::init_21__21__21_ (enumerator_16359.current (HERE).readProperty_lkey (), enumerator_16359.current (HERE).readProperty_mNonTerminalIndex (), enumerator_16359.current (HERE).readProperty_mNonterminalSymbolParametersMap (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 383)) ;
-    enumerator_16359.gotoNextObject () ;
+  GGS_NonTerminalSymbolSortedArrayForGrammarAnalysis var_nonTerminalSymbolSortedListForGrammarAnalysis_16280 = GGS_NonTerminalSymbolSortedArrayForGrammarAnalysis::init (HERE) ;
+  UpEnumerator_NonTerminalSymbolMapForGrammarAnalysis enumerator_16355 (var_nonTerminalMapForGrammarAnalysis_12291) ;
+  while (enumerator_16355.hasCurrentObject ()) {
+    var_nonTerminalSymbolSortedListForGrammarAnalysis_16280.plusPlusAssignOperation (GGS_SortedNonTerminalSymbolForGrammarAnalysis::init_21__21__21_ (enumerator_16355.current (HERE).readProperty_lkey (), enumerator_16355.current (HERE).readProperty_mNonTerminalIndex (), enumerator_16355.current (HERE).readProperty_mNonterminalSymbolParametersMap (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 383)) ;
+    enumerator_16355.gotoNextObject () ;
   }
   GalgasBool test_21 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_21) {
@@ -420,64 +420,64 @@ void cPtr_Galgas_33_GrammarComponentAST::method_semanticAnalysis (GGS__5B_Locate
       {
       const GGS_Galgas_33_GrammarComponentAST temp_22 = this ;
       const GGS_Galgas_33_GrammarComponentAST temp_23 = this ;
-      routine_emitProductionRulesInTexFile_3F__3F__3F__3F__3F_ (constinArgument_inProductDirectory, temp_22.readProperty_mGrammarComponentName ().readProperty_string (), var_nonTerminalMapForGrammarAnalysis_12295, var_syntaxComponentListForGrammarAnalysis_12467, temp_23.readProperty_mStartSymbolName (), inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 387)) ;
+      routine_emitProductionRulesInTexFile_3F__3F__3F__3F__3F_ (constinArgument_inProductDirectory, temp_22.readProperty_mGrammarComponentName ().readProperty_string (), var_nonTerminalMapForGrammarAnalysis_12291, var_syntaxComponentListForGrammarAnalysis_12463, temp_23.readProperty_mStartSymbolName (), inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 387)) ;
       }
     }
   }
-  GGS_String var_dotDocumentFilePath_17029 = constinArgument_inProductDirectory.add_operation (GGS_String ("/../graph-class/graph-class.dot"), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 396)) ;
+  GGS_String var_dotDocumentFilePath_17025 = constinArgument_inProductDirectory.add_operation (GGS_String ("/../graph-class/graph-class.dot"), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 396)) ;
   GalgasBool test_24 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_24) {
     test_24 = GGS_BuildOptionValue::class_func_emitClassGraph (SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 397)).boolEnum () ;
     if (GalgasBool::boolTrue == test_24) {
       {
-      routine_emitClassGraphFile_3F__3F_ (var_dotDocumentFilePath_17029, ioArgument_ioTypeMap, inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 398)) ;
+      routine_emitClassGraphFile_3F__3F_ (var_dotDocumentFilePath_17025, ioArgument_ioTypeMap, inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 398)) ;
       }
     }
   }
   if (GalgasBool::boolFalse == test_24) {
     {
-    GGS_String::class_method_deleteFileIfExists (var_dotDocumentFilePath_17029, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 403)) ;
+    GGS_String::class_method_deleteFileIfExists (var_dotDocumentFilePath_17025, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 403)) ;
     }
   }
-  GGS_StringSet var_implementationFileHeader_17609 = GGS_StringSet::init (HERE) ;
-  UpEnumerator_NonTerminalSymbolMapForGrammarAnalysis enumerator_17663 (var_nonTerminalMapForGrammarAnalysis_12295) ;
-  while (enumerator_17663.hasCurrentObject ()) {
-    UpEnumerator_NonterminalSymbolLabelMapForGrammarAnalysis enumerator_17738 (enumerator_17663.current (HERE).readProperty_mNonterminalSymbolParametersMap ()) ;
-    while (enumerator_17738.hasCurrentObject ()) {
-      UpEnumerator__5B_SignatureElementForGrammarAnalysis_5D_ enumerator_17809 (enumerator_17738.current (HERE).readProperty_mFormalParametersList ()) ;
-      while (enumerator_17809.hasCurrentObject ()) {
-        switch (enumerator_17809.current (HERE).readProperty_mFormalArgumentPassingModeForGrammarAnalysis ().enumValue ()) {
+  GGS_StringSet var_implementationFileHeader_17605 = GGS_StringSet::init (HERE) ;
+  UpEnumerator_NonTerminalSymbolMapForGrammarAnalysis enumerator_17659 (var_nonTerminalMapForGrammarAnalysis_12291) ;
+  while (enumerator_17659.hasCurrentObject ()) {
+    UpEnumerator_NonterminalSymbolLabelMapForGrammarAnalysis enumerator_17734 (enumerator_17659.current (HERE).readProperty_mNonterminalSymbolParametersMap ()) ;
+    while (enumerator_17734.hasCurrentObject ()) {
+      UpEnumerator__5B_SignatureElementForGrammarAnalysis_5D_ enumerator_17805 (enumerator_17734.current (HERE).readProperty_mFormalParametersList ()) ;
+      while (enumerator_17805.hasCurrentObject ()) {
+        switch (enumerator_17805.current (HERE).readProperty_mFormalArgumentPassingModeForGrammarAnalysis ().enumValue ()) {
         case GGS_FormalArgumentPassingModeAST::Enumeration::invalid:
           break ;
         case GGS_FormalArgumentPassingModeAST::Enumeration::enum_argumentVarIn:
         case GGS_FormalArgumentPassingModeAST::Enumeration::enum_argumentConstantIn:
           {
-            GGS_UnifiedTypeMapEntry var_t_17970 = extensionGetter_typeMapEntryForLKey (ioArgument_ioTypeMap, enumerator_17809.current (HERE).readProperty_mGalgasTypeNameForGrammarAnalysis (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 414)) ;
-            extensionMethod_addHeaderFileName (var_t_17970, var_implementationFileHeader_17609, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 415)) ;
+            GGS_UnifiedTypeMapEntry var_t_17966 = extensionGetter_typeMapEntryForLKey (ioArgument_ioTypeMap, enumerator_17805.current (HERE).readProperty_mGalgasTypeNameForGrammarAnalysis (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 414)) ;
+            extensionMethod_addHeaderFileName (var_t_17966, var_implementationFileHeader_17605, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 415)) ;
           }
           break ;
         case GGS_FormalArgumentPassingModeAST::Enumeration::enum_argumentInOut:
         case GGS_FormalArgumentPassingModeAST::Enumeration::enum_argumentOut:
           break ;
         }
-        enumerator_17809.gotoNextObject () ;
+        enumerator_17805.gotoNextObject () ;
       }
-      enumerator_17738.gotoNextObject () ;
+      enumerator_17734.gotoNextObject () ;
     }
-    enumerator_17663.gotoNextObject () ;
+    enumerator_17659.gotoNextObject () ;
   }
   GalgasBool test_25 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_25) {
     test_25 = GGS_BuildOptionValue::class_func_generateOneHeader (SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 421)).boolEnum () ;
     if (GalgasBool::boolTrue == test_25) {
-      var_implementationFileHeader_17609 = GGS_StringSet::init (HERE) ;
+      var_implementationFileHeader_17605 = GGS_StringSet::init (HERE) ;
     }
   }
   const GGS_Galgas_33_GrammarComponentAST temp_26 = this ;
-  GGS_String var_htmlfilepath_18324 = constinArgument_inProductDirectory.add_operation (GGS_String ("/../helpers/"), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 425)).add_operation (temp_26.readProperty_mGrammarComponentName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 425)).add_operation (GGS_String (".html"), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 425)) ;
-  GGS_String var_grammarCppFile_18877 ;
-  GGS_String var_grammarHTMLHelperContents_18912 ;
-  GGS_String var_swiftGrammarDescription_18958 ;
+  GGS_String var_htmlfilepath_18320 = constinArgument_inProductDirectory.add_operation (GGS_String ("/../helpers/"), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 425)).add_operation (temp_26.readProperty_mGrammarComponentName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 425)).add_operation (GGS_String (".html"), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 425)) ;
+  GGS_String var_grammarCppFile_18873 ;
+  GGS_String var_grammarHTMLHelperContents_18908 ;
+  GGS_String var_swiftGrammarDescription_18954 ;
   {
   const GGS_Galgas_33_GrammarComponentAST temp_27 = this ;
   const GGS_Galgas_33_GrammarComponentAST temp_28 = this ;
@@ -489,36 +489,36 @@ void cPtr_Galgas_33_GrammarComponentAST::method_semanticAnalysis (GGS__5B_Locate
   }else if (GalgasBool::boolFalse == test_31) {
     temp_30 = GGS_String::makeEmptyString () ;
   }
-  routine_grammarAnalysisAndGeneration_3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__21__21__21_ (temp_27.readProperty_mGrammarComponentName (), temp_28.readProperty_mGrammarClass (), var_startSymbolIndex_15352, var_lexiqueComponentName_12357.readProperty_string (), var_actuallyUsedTerminalSymbolMap_12211, var_syntaxComponentListForGrammarAnalysis_12467, var_unusedNonTerminalSymbolsForGrammar_15827, var_htmlfilepath_18324, var_nonTerminalSymbolSortedListForGrammarAnalysis_16284, temp_30, var_grammarCppFile_18877, var_grammarHTMLHelperContents_18912, var_swiftGrammarDescription_18958, inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 426)) ;
+  routine_grammarAnalysisAndGeneration_3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__21__21__21_ (temp_27.readProperty_mGrammarComponentName (), temp_28.readProperty_mGrammarClass (), var_startSymbolIndex_15348, var_lexiqueComponentName_12353.readProperty_string (), var_actuallyUsedTerminalSymbolMap_12207, var_syntaxComponentListForGrammarAnalysis_12463, var_unusedNonTerminalSymbolsForGrammar_15823, var_htmlfilepath_18320, var_nonTerminalSymbolSortedListForGrammarAnalysis_16280, temp_30, var_grammarCppFile_18873, var_grammarHTMLHelperContents_18908, var_swiftGrammarDescription_18954, inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 426)) ;
   }
   GalgasBool test_32 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_32) {
     test_32 = GGS_BuildOptionValue::class_func_outputHTMLgrammarFile (SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 442)).boolEnum () ;
     if (GalgasBool::boolTrue == test_32) {
-      var_htmlfilepath_18324.getter_deletingLastPathComponent (SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 443)).method_makeDirectory (inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 443)) ;
-      GGS_Bool joker_19278 ; // Joker input parameter
-      var_grammarHTMLHelperContents_18912.method_writeToFileWhenDifferentContents (var_htmlfilepath_18324, joker_19278, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 444)) ;
+      var_htmlfilepath_18320.getter_deletingLastPathComponent (SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 443)).method_makeDirectory (inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 443)) ;
+      GGS_Bool joker_19274 ; // Joker input parameter
+      var_grammarHTMLHelperContents_18908.method_writeToFileWhenDifferentContents (var_htmlfilepath_18320, joker_19274, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 444)) ;
     }
   }
   if (GalgasBool::boolFalse == test_32) {
     {
-    GGS_String::class_method_deleteFileIfExists (var_htmlfilepath_18324, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 446)) ;
+    GGS_String::class_method_deleteFileIfExists (var_htmlfilepath_18320, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 446)) ;
     }
   }
   const GGS_Galgas_33_GrammarComponentAST temp_33 = this ;
-  GGS_String var_swiftFilePath_19449 = constinArgument_inProductDirectory.add_operation (GGS_String ("/../helpers/"), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 449)).add_operation (temp_33.readProperty_mGrammarComponentName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 449)).add_operation (GGS_String (".swift"), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 449)) ;
+  GGS_String var_swiftFilePath_19445 = constinArgument_inProductDirectory.add_operation (GGS_String ("/../helpers/"), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 449)).add_operation (temp_33.readProperty_mGrammarComponentName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 449)).add_operation (GGS_String (".swift"), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 449)) ;
   GalgasBool test_34 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_34) {
     test_34 = GGS_BuildOptionValue::class_func_outputGrammarSwiftDescriptionFile (SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 450)).boolEnum () ;
     if (GalgasBool::boolTrue == test_34) {
-      var_swiftFilePath_19449.getter_deletingLastPathComponent (SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 451)).method_makeDirectory (inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 451)) ;
-      GGS_Bool joker_19747 ; // Joker input parameter
-      var_swiftGrammarDescription_18958.method_writeToFileWhenDifferentContents (var_swiftFilePath_19449, joker_19747, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 452)) ;
+      var_swiftFilePath_19445.getter_deletingLastPathComponent (SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 451)).method_makeDirectory (inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 451)) ;
+      GGS_Bool joker_19743 ; // Joker input parameter
+      var_swiftGrammarDescription_18954.method_writeToFileWhenDifferentContents (var_swiftFilePath_19445, joker_19743, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 452)) ;
     }
   }
   if (GalgasBool::boolFalse == test_34) {
     {
-    GGS_String::class_method_deleteFileIfExists (var_swiftFilePath_19449, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 454)) ;
+    GGS_String::class_method_deleteFileIfExists (var_swiftFilePath_19445, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 454)) ;
     }
   }
   const GGS_Galgas_33_GrammarComponentAST temp_35 = this ;
@@ -526,7 +526,7 @@ void cPtr_Galgas_33_GrammarComponentAST::method_semanticAnalysis (GGS__5B_Locate
   const GGS_Galgas_33_GrammarComponentAST temp_37 = this ;
   const GGS_Galgas_33_GrammarComponentAST temp_38 = this ;
   const GGS_Galgas_33_GrammarComponentAST temp_39 = this ;
-  ioArgument_ioSemanticDeclarationListForGeneration.plusPlusAssignOperation (GGS_GrammarForGeneration::init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21__21__21_ (GGS_String::makeEmptyString (), GGS_Bool (true), GGS_String ("grammar-").add_operation (temp_35.readProperty_mGrammarComponentName ().readProperty_string ().getter_fileNameRepresentation (SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 461)), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 461)), temp_36.readProperty_mGrammarComponentName ().readProperty_string (), var_lexiqueComponentName_12357.readProperty_string (), var_nonTerminalMapForGrammarAnalysis_12295, var_nonTerminalToAddList_12539, temp_37.readProperty_mSyntaxComponents (), temp_38.readProperty_mStartSymbolName ().readProperty_string (), temp_39.readProperty_mHasTranslateFeature (), var_grammarCppFile_18877, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 458)) ;
+  ioArgument_ioSemanticDeclarationListForGeneration.plusPlusAssignOperation (GGS_GrammarForGeneration::init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21__21__21_ (GGS_String::makeEmptyString (), GGS_Bool (true), GGS_String ("grammar-").add_operation (temp_35.readProperty_mGrammarComponentName ().readProperty_string ().getter_fileNameRepresentation (SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 461)), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 461)), temp_36.readProperty_mGrammarComponentName ().readProperty_string (), var_lexiqueComponentName_12353.readProperty_string (), var_nonTerminalMapForGrammarAnalysis_12291, var_nonTerminalToAddList_12535, temp_37.readProperty_mSyntaxComponents (), temp_38.readProperty_mStartSymbolName ().readProperty_string (), temp_39.readProperty_mHasTranslateFeature (), var_grammarCppFile_18873, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 458)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -538,47 +538,47 @@ void routine_emitClassGraphFile_3F__3F_ (const GGS_String constinArgument_inDotD
                                          Compiler * inCompiler
                                          COMMA_UNUSED_LOCATION_ARGS) {
   constinArgument_inDotDocumentFilePath.getter_deletingLastPathComponent (SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 481)).method_makeDirectory (inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 481)) ;
-  GGS_String var_document_20746 = GGS_String ("digraph G {\n") ;
-  var_document_20746.plusAssignOperation(GGS_String ("  rankdir=LR ;\n"), inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 483)) ;
-  var_document_20746.plusAssignOperation(GGS_String ("  node [shape=record fontname=helvetica style=rounded] ;\n"), inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 484)) ;
-  UpEnumerator_InternalTypeMapEx enumerator_20905 (constinArgument_inTypeMap.readProperty_mMapEx ()) ;
-  while (enumerator_20905.hasCurrentObject ()) {
-    switch (enumerator_20905.current (HERE).readProperty_mElement ().readProperty_mDefinition ().enumValue ()) {
+  GGS_String var_document_20742 = GGS_String ("digraph G {\n") ;
+  var_document_20742.plusAssignOperation(GGS_String ("  rankdir=LR ;\n"), inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 483)) ;
+  var_document_20742.plusAssignOperation(GGS_String ("  node [shape=record fontname=helvetica style=rounded] ;\n"), inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 484)) ;
+  UpEnumerator_InternalTypeMapEx enumerator_20901 (constinArgument_inTypeMap.readProperty_mMapEx ()) ;
+  while (enumerator_20901.hasCurrentObject ()) {
+    switch (enumerator_20901.current (HERE).readProperty_mElement ().readProperty_mDefinition ().enumValue ()) {
     case GGS_TypeDefinition::Enumeration::invalid:
       break ;
     case GGS_TypeDefinition::Enumeration::enum_unsolved:
       break ;
     case GGS_TypeDefinition::Enumeration::enum_solved:
       {
-        GGS_UnifiedTypeDefinition extractedValue_21012_definition_0 ;
-        enumerator_20905.current (HERE).readProperty_mElement ().readProperty_mDefinition ().getAssociatedValuesFor_solved (extractedValue_21012_definition_0) ;
+        GGS_UnifiedTypeDefinition extractedValue_21008_definition_0 ;
+        enumerator_20901.current (HERE).readProperty_mElement ().readProperty_mDefinition ().getAssociatedValuesFor_solved (extractedValue_21008_definition_0) ;
         GalgasBool test_0 = GalgasBool::boolTrue ;
         if (GalgasBool::boolTrue == test_0) {
-          test_0 = extractedValue_21012_definition_0.readProperty_typeKind ().is (GGS_TypeKindEnum::Enumeration::enum_classType).boolEnum () ;
+          test_0 = extractedValue_21008_definition_0.readProperty_typeKind ().is (GGS_TypeKindEnum::Enumeration::enum_classType).boolEnum () ;
           if (GalgasBool::boolTrue == test_0) {
-            switch (extractedValue_21012_definition_0.readProperty_superType ().enumValue ()) {
+            switch (extractedValue_21008_definition_0.readProperty_superType ().enumValue ()) {
             case GGS_UnifiedTypeMapEntry::Enumeration::invalid:
               break ;
             case GGS_UnifiedTypeMapEntry::Enumeration::enum_null:
               {
-                var_document_20746.plusAssignOperation(GGS_String ("  \"@").add_operation (extractedValue_21012_definition_0.readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 492)).add_operation (GGS_String ("\" ;\n"), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 492)), inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 492)) ;
+                var_document_20742.plusAssignOperation(GGS_String ("  \"@").add_operation (extractedValue_21008_definition_0.readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 492)).add_operation (GGS_String ("\" ;\n"), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 492)), inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 492)) ;
               }
               break ;
             case GGS_UnifiedTypeMapEntry::Enumeration::enum_element:
               {
-                GGS_UnifiedTypeMapElementClass extractedValue_21214_superType_0 ;
-                extractedValue_21012_definition_0.readProperty_superType ().getAssociatedValuesFor_element (extractedValue_21214_superType_0) ;
+                GGS_UnifiedTypeMapElementClass extractedValue_21210_superType_0 ;
+                extractedValue_21008_definition_0.readProperty_superType ().getAssociatedValuesFor_element (extractedValue_21210_superType_0) ;
                 GalgasBool test_1 = GalgasBool::boolTrue ;
                 if (GalgasBool::boolTrue == test_1) {
-                  const GGS_TypeDefinition_2D_SOLVED_3F_ wrapped_solvedType_21244 = extractedValue_21214_superType_0.readProperty_mDefinition ().getOptional_solved () ;
-                  const GGS_TypeDefinition_2D_SOLVED unwrapped_solvedType_21244 = wrapped_solvedType_21244.unwrappedValue () ;
-                  if (!wrapped_solvedType_21244.isValuated ()) {
+                  const GGS_TypeDefinition_2D_SOLVED_3F_ wrapped_solvedType_21240 = extractedValue_21210_superType_0.readProperty_mDefinition ().getOptional_solved () ;
+                  const GGS_TypeDefinition_2D_SOLVED unwrapped_solvedType_21240 = wrapped_solvedType_21240.unwrappedValue () ;
+                  if (!wrapped_solvedType_21240.isValuated ()) {
                     test_1 = GalgasBool::boolFalse ;
                   }
                   if (GalgasBool::boolTrue == test_1) {
-                    var_document_20746.plusAssignOperation(GGS_String ("  \"@").add_operation (extractedValue_21012_definition_0.readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 495)).add_operation (GGS_String ("\" ;\n"), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 495)), inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 495)) ;
-                    var_document_20746.plusAssignOperation(GGS_String ("  \"@").add_operation (extractedValue_21012_definition_0.readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 496)).add_operation (GGS_String ("\" -> \"@"), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 496)), inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 496)) ;
-                    var_document_20746.plusAssignOperation(unwrapped_solvedType_21244.readProperty_definition ().readProperty_typeName ().readProperty_string ().add_operation (GGS_String ("\" ;\n"), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 497)), inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 497)) ;
+                    var_document_20742.plusAssignOperation(GGS_String ("  \"@").add_operation (extractedValue_21008_definition_0.readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 495)).add_operation (GGS_String ("\" ;\n"), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 495)), inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 495)) ;
+                    var_document_20742.plusAssignOperation(GGS_String ("  \"@").add_operation (extractedValue_21008_definition_0.readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 496)).add_operation (GGS_String ("\" -> \"@"), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 496)), inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 496)) ;
+                    var_document_20742.plusAssignOperation(unwrapped_solvedType_21240.readProperty_definition ().readProperty_typeName ().readProperty_string ().add_operation (GGS_String ("\" ;\n"), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 497)), inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 497)) ;
                   }
                 }
               }
@@ -589,11 +589,11 @@ void routine_emitClassGraphFile_3F__3F_ (const GGS_String constinArgument_inDotD
       }
       break ;
     }
-    enumerator_20905.gotoNextObject () ;
+    enumerator_20901.gotoNextObject () ;
   }
-  var_document_20746.plusAssignOperation(GGS_String ("}\n"), inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 503)) ;
-  GGS_Bool joker_21639 ; // Joker input parameter
-  var_document_20746.method_writeToFileWhenDifferentContents (constinArgument_inDotDocumentFilePath, joker_21639, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 504)) ;
+  var_document_20742.plusAssignOperation(GGS_String ("}\n"), inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 503)) ;
+  GGS_Bool joker_21635 ; // Joker input parameter
+  var_document_20742.method_writeToFileWhenDifferentContents (constinArgument_inDotDocumentFilePath, joker_21635, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 504)) ;
 }
 
 

@@ -19,13 +19,13 @@
 //!   AST
 //--------------------------------------------------------------------------------------------------
 
-final class @trueExpressionAST : @semanticExpressionAST {
+final class @TrueExpressionAST : @SemanticExpressionAST {
   private let @Location mLocation
 }
 
 //--------------------------------------------------------------------------------------------------
 
-final class @falseExpressionAST : @semanticExpressionAST {
+final class @FalseExpressionAST : @SemanticExpressionAST {
   private let @Location mLocation
 }
 
@@ -35,18 +35,18 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <primary> (?!@galgasDeclarationAST _ioDeclarations,
-                 !@semanticExpressionAST outExpression ) {
+  rule <primary> (?!@GalgasDeclarationAST _ioDeclarations,
+                 !@SemanticExpressionAST outExpression ) {
     $true$
-    outExpression = @trueExpressionAST (.here)
+    outExpression = @TrueExpressionAST (.here)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <primary> (?!@galgasDeclarationAST _ioDeclarations,
-                 !@semanticExpressionAST outExpression ) {
+  rule <primary> (?!@GalgasDeclarationAST _ioDeclarations,
+                 !@SemanticExpressionAST outExpression ) {
     $false$
-    outExpression = @falseExpressionAST (.here)
+    outExpression = @FalseExpressionAST (.here)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -57,56 +57,56 @@ syntax extension galgas4Syntax {
 //! SEMANTICS
 //--------------------------------------------------------------------------------------------------
 
-override proc @trueExpressionAST.enterExpressionInSemanticContext
-  (?!@unifiedTypeMap _ioTypeMap
+override proc @TrueExpressionAST.enterExpressionInSemanticContext
+  (?!@UnifiedTypeMap _ioTypeMap
 ) {
 }
 
 //································································································
 
-override proc @trueExpressionAST.analyzeSemanticExpression
+override proc @TrueExpressionAST.analyzeSemanticExpression
   (?usefulnessCallerEntityName: let @LocatedString _inUsefulnessCallerEntityName,
-  ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
-  ?inferenceType: let @unifiedTypeMapEntry _inType,
-  let @analysisContext inAnalysisContext,
-                                ?!@unifiedTypeMap _ioTypeMap,
-  ?!@localVarManager _ioVariableMap,
-  !@semanticExpressionForGeneration outExpression
+  ?!@UsefulEntitiesGraph _ioUsefulEntitiesGraph,
+  ?inferenceType: let @UnifiedTypeMapEntry _inType,
+  let @AnalysisContext inAnalysisContext,
+                                ?!@UnifiedTypeMap _ioTypeMap,
+  ?!@LocalVarManager _ioVariableMap,
+  !@SemanticExpressionForGeneration outExpression
 ) {
-  outExpression = @trueExpressionForGeneration (inAnalysisContext.predefinedTypes.mBoolType, self.mLocation)
+  outExpression = @TrueExpressionForGeneration (inAnalysisContext.predefinedTypes.mBoolType, self.mLocation)
 }
 
 //--------------------------------------------------------------------------------------------------
 
-override proc @falseExpressionAST.enterExpressionInSemanticContext
-  (?!@unifiedTypeMap _ioTypeMap
+override proc @FalseExpressionAST.enterExpressionInSemanticContext
+  (?!@UnifiedTypeMap _ioTypeMap
 ) {
 }
 
 //································································································
 
-override proc @falseExpressionAST.analyzeSemanticExpression
+override proc @FalseExpressionAST.analyzeSemanticExpression
   (?usefulnessCallerEntityName: let @LocatedString _inUsefulnessCallerEntityName,
-  ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
-  ?inferenceType: let @unifiedTypeMapEntry _inType,
-  let @analysisContext inAnalysisContext,
-                                ?!@unifiedTypeMap _ioTypeMap,
-  ?!@localVarManager _ioVariableMap,
-  !@semanticExpressionForGeneration outExpression
+  ?!@UsefulEntitiesGraph _ioUsefulEntitiesGraph,
+  ?inferenceType: let @UnifiedTypeMapEntry _inType,
+  let @AnalysisContext inAnalysisContext,
+                                ?!@UnifiedTypeMap _ioTypeMap,
+  ?!@LocalVarManager _ioVariableMap,
+  !@SemanticExpressionForGeneration outExpression
 ) {
-  outExpression = @falseExpressionForGeneration (inAnalysisContext.predefinedTypes.mBoolType, self.mLocation)
+  outExpression = @FalseExpressionForGeneration (inAnalysisContext.predefinedTypes.mBoolType, self.mLocation)
 }
 
 //--------------------------------------------------------------------------------------------------
 //! CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @trueExpressionForGeneration : @semanticExpressionForGeneration {
+final class @TrueExpressionForGeneration : @SemanticExpressionForGeneration {
 }
 
 //································································································
 
-override proc @trueExpressionForGeneration.generateExpression
+override proc @TrueExpressionForGeneration.generateExpression
   (?!@String _ioGeneratedCode,
   ?!@StringSet _ioInclusionSet,
   ?!@U32 _ioTemporaryVariableIndex,
@@ -117,12 +117,12 @@ override proc @trueExpressionForGeneration.generateExpression
 
 //--------------------------------------------------------------------------------------------------
 
-final class @falseExpressionForGeneration : @semanticExpressionForGeneration {
+final class @FalseExpressionForGeneration : @SemanticExpressionForGeneration {
 }
 
 //································································································
 
-override proc @falseExpressionForGeneration.generateExpression
+override proc @FalseExpressionForGeneration.generateExpression
   (?!@String _ioGeneratedCode,
   ?!@StringSet _ioInclusionSet,
   ?!@U32 _ioTemporaryVariableIndex,
@@ -137,13 +137,13 @@ override proc @falseExpressionForGeneration.generateExpression
 //
 //--------------------------------------------------------------------------------------------------
 
-func @semanticExpressionForGeneration.isTrueExpression () -> @Bool {
+func @SemanticExpressionForGeneration.isTrueExpression () -> @Bool {
   result = false
 }
 
 //································································································
 
-override func @trueExpressionForGeneration.isTrueExpression () -> @Bool {
+override func @TrueExpressionForGeneration.isTrueExpression () -> @Bool {
   result = true
 }
 

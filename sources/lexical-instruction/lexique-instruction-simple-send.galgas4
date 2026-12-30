@@ -24,9 +24,9 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_send_instruction> (!@lexicalInstructionAST outInstruction) {
+  rule <lexical_send_instruction> (!@LexicalInstructionAST outInstruction) {
     $\$terminal\$$ (?let @LocatedString sentTerminal)
-    outInstruction = @lexicalSimpleSendInstructionAST (sentTerminal)
+    outInstruction = @LexicalSimpleSendInstructionAST (sentTerminal)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -37,20 +37,20 @@ syntax extension galgas4Syntax {
 //! AST
 //--------------------------------------------------------------------------------------------------
 
-final class @lexicalSimpleSendInstructionAST : @lexicalInstructionAST {
+final class @LexicalSimpleSendInstructionAST : @LexicalInstructionAST {
   private let @LocatedString mSentTerminal
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalInstruction (?!@lexiqueAnalysisContext ioLexiqueAnalysisContext,
-                                         ?!@lexicalTagMap _ioTagMap)  {
+  override proc checkLexicalInstruction (?!@LexiqueAnalysisContext ioLexiqueAnalysisContext,
+                                         ?!@LexicalTagMap _ioTagMap)  {
     ioLexiqueAnalysisContext.mTerminalMap.searchKey (self.mSentTerminal, ?*)
   }
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
   override func generateSwiftInstructionCode (?let @String inScannerClassName,
-                                              ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
+                                              ?let @LexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
     result = "tokenCode = " + inScannerClassName + "_1_" + self.mSentTerminal.string.identifierRepresentation + "\n"
   }
   
@@ -63,7 +63,7 @@ final class @lexicalSimpleSendInstructionAST : @lexicalInstructionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
   override func generateLexicalInstructionCode (?let @String _inScannerClassName,
-                                                ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
+                                                ?let @LexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
     result  = "token.mTokenCode = kToken_" + self.mSentTerminal.string.identifierRepresentation + " ;\n"
     result += "enterToken (token) ;\n"
   }

@@ -23,19 +23,19 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction> (?!@galgasDeclarationAST ioDeclarations,
-                               !@semanticInstructionAST outInstruction) {
+  rule <semantic_instruction> (?!@GalgasDeclarationAST ioDeclarations,
+                               !@SemanticInstructionAST outInstruction) {
     $switch$
     let instructionLocation = @Location.here
     <expression> (!?ioDeclarations, ?let switchExpression)
     let endOfSwitchExpression = @Location.here
-    var [@switchBranchAST] switchBranches = @()
+    var [@SwitchBranchAST] switchBranches = @()
     repeat
       $case$
       <switch_case> (
         !?ioDeclarations,
         ?let [@LocatedString] constantNameList,
-        ?let [@switchExtractedValuesAST] associatedValuesExtraction)
+        ?let [@SwitchExtractedValuesAST] associatedValuesExtraction)
       $:$
       <semantic_instruction_list> (!?ioDeclarations, ?let instructions)
       switchBranches ++= @(constantNameList, associatedValuesExtraction, instructions, @Location.here)
@@ -43,7 +43,7 @@ syntax extension galgas4Syntax {
     end
     $end$
     let endOfSwitchInstruction = @Location.here
-    outInstruction = @switchInstructionAST (
+    outInstruction = @SwitchInstructionAST (
       instructionLocation,
       switchExpression,
       endOfSwitchExpression,
@@ -54,9 +54,9 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <switch_case> (?!@galgasDeclarationAST ioDeclarations,
+  rule <switch_case> (?!@GalgasDeclarationAST ioDeclarations,
                       ![@LocatedString] outConstantNameList,
-                      ![@switchExtractedValuesAST] outAssociatedValuesExtraction) {
+                      ![@SwitchExtractedValuesAST] outAssociatedValuesExtraction) {
     outConstantNameList = @()
     repeat
       $identifier$ (?let @LocatedString constantName)
@@ -69,8 +69,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <switch_extracted_values> (?!@galgasDeclarationAST ioDeclarations,
-                                  ![@switchExtractedValuesAST] outAssociatedValuesExtraction) {
+  rule <switch_extracted_values> (?!@GalgasDeclarationAST ioDeclarations,
+                                  ![@SwitchExtractedValuesAST] outAssociatedValuesExtraction) {
     outAssociatedValuesExtraction = @()
     select
     or
@@ -111,7 +111,7 @@ syntax extension galgas4Syntax {
 //! AST
 //--------------------------------------------------------------------------------------------------
 
-struct @switchExtractedValuesAST {
+struct @SwitchExtractedValuesAST {
   public let @LocatedString mExtractedValueTypeName
   public let @LocatedString mExtractedValueName
   public let @Bool mMarkedAsUnused
@@ -119,24 +119,24 @@ struct @switchExtractedValuesAST {
 
 //--------------------------------------------------------------------------------------------------
 
-struct @switchBranchAST {
+struct @SwitchBranchAST {
   public let [@LocatedString] mSwitchConstantList
-  public let [@switchExtractedValuesAST] mAssociatedValuesExtraction
-  public let [@semanticInstructionAST] mInstructions
+  public let [@SwitchExtractedValuesAST] mAssociatedValuesExtraction
+  public let [@SemanticInstructionAST] mInstructions
   public let @Location mEndOfBranch
 }
 
 //--------------------------------------------------------------------------------------------------
 
-final class @switchInstructionAST : @semanticInstructionAST {
-  private let @semanticExpressionAST mSwitchExpression
+final class @SwitchInstructionAST : @SemanticInstructionAST {
+  private let @SemanticExpressionAST mSwitchExpression
   private let @Location mEndOfSwitchExpression
-  private let [@switchBranchAST] mBranches
+  private let [@SwitchBranchAST] mBranches
   private let @Location mEndOf_switch_instruction
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInstructionInSemanticContext (?!@unifiedTypeMap ioTypeMap) {
+  override proc enterInstructionInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
     self.mSwitchExpression.enterExpressionInSemanticContext (!?ioTypeMap)
     for branch in self.mBranches do
       branch.mInstructions.enterInstructionListInSemanticContext (!?ioTypeMap)
@@ -146,11 +146,11 @@ final class @switchInstructionAST : @semanticInstructionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticInstruction (let @LocatedString inUsefulnessCallerEntityName,
-                            ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                            let @analysisContext inAnalysisContext,
-                            ?!@unifiedTypeMap ioTypeMap,
-                            ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
-                            ?!@localVarManager ioVariableMap) {
+                            ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                            let @AnalysisContext inAnalysisContext,
+                            ?!@UnifiedTypeMap ioTypeMap,
+                            ?![@SemanticInstructionForGeneration] ioInstructionListForGeneration,
+                            ?!@LocalVarManager ioVariableMap) {
   //--- Analyze switch expression
     self.mSwitchExpression.analyzeSemanticExpression (
       !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
@@ -168,10 +168,10 @@ final class @switchInstructionAST : @semanticInstructionAST {
       var @StringSet constantsNamedInSwitchInstruction = @()
     //--- Analyze branches
       !?ioVariableMap.openOverrideForSelectBlock ()
-      var [@switchBranchForGeneration] switchBranchesForGeneration = @()
+      var [@SwitchBranchForGeneration] switchBranchesForGeneration = @()
       for branch in self.mBranches do
         !?ioVariableMap.openBranch ()
-        var [@extractedAssociatedValueForGeneration] extractedAssociatedValuesForGeneration = @()
+        var [@ExtractedAssociatedValueForGeneration] extractedAssociatedValuesForGeneration = @()
         for constantName in branch.mSwitchConstantList do
           if enumConstantMap.contains (constantName.string) then
             if constantsNamedInSwitchInstruction.contains (constantName.string) then
@@ -247,7 +247,7 @@ final class @switchInstructionAST : @semanticInstructionAST {
           !localConstantList: @(),
           branch.mInstructions,
           !?ioVariableMap,
-          ?let [@semanticInstructionForGeneration] instructionList
+          ?let [@SemanticInstructionForGeneration] instructionList
         )
         !?ioVariableMap.closeBranch (branch.mEndOfBranch)
         switchBranchesForGeneration ++= @(
@@ -270,7 +270,7 @@ final class @switchInstructionAST : @semanticInstructionAST {
         
       end
     //--- Generate instruction
-      ioInstructionListForGeneration ++= @switchInstructionForGeneration (
+      ioInstructionListForGeneration ++= @SwitchInstructionForGeneration (
         switchExpression.mResultType,
         switchExpression,
         switchBranchesForGeneration
@@ -292,27 +292,27 @@ final class @switchInstructionAST : @semanticInstructionAST {
 //! GENERATION
 //--------------------------------------------------------------------------------------------------
 
-struct @extractedAssociatedValueForGeneration {
-  public let @unifiedTypeMapEntry mType
+struct @ExtractedAssociatedValueForGeneration {
+  public let @UnifiedTypeMapEntry mType
   public let @String mCppName
   public let @String name
 }
 
 //--------------------------------------------------------------------------------------------------
 
-struct @switchBranchForGeneration {
+struct @SwitchBranchForGeneration {
   public let [@LocatedString] mSwitchConstantList
-  public let [@extractedAssociatedValueForGeneration] mExtractedAssociatedValuesForGeneration
+  public let [@ExtractedAssociatedValueForGeneration] mExtractedAssociatedValuesForGeneration
   public let @U32 mEndOfBranchLocationIndex
-  public let [@semanticInstructionForGeneration] mInstructions
+  public let [@SemanticInstructionForGeneration] mInstructions
 }
 
 //--------------------------------------------------------------------------------------------------
 
-final class @switchInstructionForGeneration : @semanticInstructionForGeneration {
-  private let @unifiedTypeMapEntry mEnumType
-  private let @semanticExpressionForGeneration mSwitchExpression
-  private let [@switchBranchForGeneration] mBranches
+final class @SwitchInstructionForGeneration : @SemanticInstructionForGeneration {
+  private let @UnifiedTypeMapEntry mEnumType
+  private let @SemanticExpressionForGeneration mSwitchExpression
+  private let [@SwitchBranchForGeneration] mBranches
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

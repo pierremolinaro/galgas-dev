@@ -23,10 +23,10 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <primary> (?!@galgasDeclarationAST _ioDeclarations,
-                 !@semanticExpressionAST outExpression ) {
+  rule <primary> (?!@GalgasDeclarationAST _ioDeclarations,
+                 !@SemanticExpressionAST outExpression ) {
     $"""multi-line-string"""$ (?let literalString)
-    outExpression = @multiLineLiteralStringExpressionAST (literalString)
+    outExpression = @MultiLineLiteralStringExpressionAST (literalString)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -37,23 +37,23 @@ syntax extension galgas4Syntax {
 //!   AST
 //--------------------------------------------------------------------------------------------------
 
-final class @multiLineLiteralStringExpressionAST : @semanticExpressionAST {
+final class @MultiLineLiteralStringExpressionAST : @SemanticExpressionAST {
   private let @LocatedString mString
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterExpressionInSemanticContext (?!@unifiedTypeMap _ioTypeMap) {
+  override proc enterExpressionInSemanticContext (?!@UnifiedTypeMap _ioTypeMap) {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @LocatedString _inUsefulnessCallerEntityName,
-                                           ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
-                                           ?inferenceType: let @unifiedTypeMapEntry _inType,
-                                           let @analysisContext inAnalysisContext,
-                                           ?!@unifiedTypeMap _ioTypeMap,
-                                           ?!@localVarManager _ioVariableMap,
-                                           !@semanticExpressionForGeneration outExpression) {
+                                           ?!@UsefulEntitiesGraph _ioUsefulEntitiesGraph,
+                                           ?inferenceType: let @UnifiedTypeMapEntry _inType,
+                                           let @AnalysisContext inAnalysisContext,
+                                           ?!@UnifiedTypeMap _ioTypeMap,
+                                           ?!@LocalVarManager _ioVariableMap,
+                                           !@SemanticExpressionForGeneration outExpression) {
     let lines = self.mString.string.componentsSeparatedByString ('\n')
     if lines.count < 2 then
       error self.mString : "a multi-line literal string should contain almost 2 lines" spoil outExpression
@@ -74,7 +74,7 @@ final class @multiLineLiteralStringExpressionAST : @semanticExpressionAST {
         end
         lineLocation = lineLocation.advancing (!by: line.count + 1)
       end
-      outExpression = @multiLineLiteralStringExpressionForGeneration (
+      outExpression = @MultiLineLiteralStringExpressionForGeneration (
         inAnalysisContext.predefinedTypes.mStringType,
         self.mString.location,
         resultingLineArray
@@ -90,7 +90,7 @@ final class @multiLineLiteralStringExpressionAST : @semanticExpressionAST {
 //! CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @multiLineLiteralStringExpressionForGeneration : @semanticExpressionForGeneration {
+final class @MultiLineLiteralStringExpressionForGeneration : @SemanticExpressionForGeneration {
   private let [@String] mStringArray
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

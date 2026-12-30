@@ -19,9 +19,9 @@
 //!   AST
 //--------------------------------------------------------------------------------------------------
 
-final class @unaryWrappingMinusExpressionAST : @semanticExpressionAST {
+final class @UnaryWrappingMinusExpressionAST : @SemanticExpressionAST {
   private let @Location mOperatorLocation
-  private let @semanticExpressionAST mExpression
+  private let @SemanticExpressionAST mExpression
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -30,12 +30,12 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <factor> (?!@galgasDeclarationAST ioDeclarations,
-                !@semanticExpressionAST outExpression ) {
+  rule <factor> (?!@GalgasDeclarationAST ioDeclarations,
+                !@SemanticExpressionAST outExpression ) {
     let operatorLocation = @Location.here
     $&-$
     <factor> (!?ioDeclarations, ?outExpression)
-    outExpression = @unaryWrappingMinusExpressionAST (operatorLocation, outExpression)
+    outExpression = @UnaryWrappingMinusExpressionAST (operatorLocation, outExpression)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -46,41 +46,41 @@ syntax extension galgas4Syntax {
 //! SEMANTICS
 //--------------------------------------------------------------------------------------------------
 
-override proc @unaryWrappingMinusExpressionAST.enterExpressionInSemanticContext
-  (?!@unifiedTypeMap ioTypeMap
+override proc @UnaryWrappingMinusExpressionAST.enterExpressionInSemanticContext
+  (?!@UnifiedTypeMap ioTypeMap
 ) {
   self.mExpression.enterExpressionInSemanticContext (!?ioTypeMap)
 }
 
 //································································································
 
-override proc @unaryWrappingMinusExpressionAST.analyzeSemanticExpression
+override proc @UnaryWrappingMinusExpressionAST.analyzeSemanticExpression
   (?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
-  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-  ?inferenceType: let @unifiedTypeMapEntry _inType,
-  let @analysisContext inAnalysisContext,
-                                ?!@unifiedTypeMap ioTypeMap,
-  ?!@localVarManager ioVariableMap,
-  !@semanticExpressionForGeneration outExpression ) {
+  ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+  ?inferenceType: let @UnifiedTypeMapEntry _inType,
+  let @AnalysisContext inAnalysisContext,
+                                ?!@UnifiedTypeMap ioTypeMap,
+  ?!@LocalVarManager ioVariableMap,
+  !@SemanticExpressionForGeneration outExpression ) {
 //--- Expression analysis
   self.mExpression.analyzeSemanticExpression
     (!usefulnessCallerEntityName: inUsefulnessCallerEntityName,
     !?ioUsefulEntitiesGraph,
-    !inferenceType: @unifiedTypeMapEntry.null,
+    !inferenceType: @UnifiedTypeMapEntry.null,
     inAnalysisContext,
     !?ioTypeMap,
     !?ioVariableMap,
     ?let expression
   )
 //--- Check operator availability
-  let @unifiedTypeMapEntry type = expression.mResultType
+  let @UnifiedTypeMapEntry type = expression.mResultType
   if not type.definition.features.contains (.prefixMinusOperatorNoOVF) then
     error self.mOperatorLocation
     : "operand type is '@" + type.definition.typeName.string + "' and does not support the prefix minus operator"
     spoil outExpression
   else
   //--- Generate expression
-    outExpression = @unaryWrappingMinusExpressionForGeneration (
+    outExpression = @UnaryWrappingMinusExpressionForGeneration (
       type,
       self.mOperatorLocation,
       expression)
@@ -91,13 +91,13 @@ override proc @unaryWrappingMinusExpressionAST.analyzeSemanticExpression
 //! CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @unaryWrappingMinusExpressionForGeneration : @semanticExpressionForGeneration {
-  private let @semanticExpressionForGeneration mExpression
+final class @UnaryWrappingMinusExpressionForGeneration : @SemanticExpressionForGeneration {
+  private let @SemanticExpressionForGeneration mExpression
 }
 
 //································································································
 
-override proc @unaryWrappingMinusExpressionForGeneration.generateExpression
+override proc @UnaryWrappingMinusExpressionForGeneration.generateExpression
   (?!@String ioGeneratedCode,
   ?!@StringSet ioInclusionSet,
   ?!@U32 ioTemporaryVariableIndex,

@@ -23,7 +23,7 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-enum @lexicalTypeEnum #equatable {
+enum @LexicalTypeEnum #equatable {
   case lexicalType_string
   case lexicalType_char
   case lexicalType_u32

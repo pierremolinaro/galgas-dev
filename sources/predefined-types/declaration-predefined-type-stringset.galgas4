@@ -26,11 +26,11 @@ private let @LocatedString string_set_type_name = "StringSet".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
-final class @StringSetTypeDeclarationAST : @semanticDeclarationAST {
+final class @StringSetTypeDeclarationAST : @SemanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc declareType (?!@unifiedTypeMap ioTypeMap) {
+  override proc declareType (?!@UnifiedTypeMap ioTypeMap) {
     !?ioTypeMap.declareNewType (
       !typeName: string_set_type_name,
       !isPredefined: self.isPredefined,
@@ -46,13 +46,13 @@ final class @StringSetTypeDeclarationAST : @semanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInGraph
-    (?!@semanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
-    ?!@equatableExtensionMap _ioEquatableExtensionMap,
-    ?!@extensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
-    ?!@extensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
-    ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
-    ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
-    ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
+    (?!@SemanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
+    ?!@EquatableExtensionMap _ioEquatableExtensionMap,
+    ?!@ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
+    ?!@ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
+    ?!@ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
+    ?!@ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
+    ?![@SemanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
     let key = @LocatedString ("@" + string_set_type_name.string, .nowhere)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
@@ -65,17 +65,17 @@ final class @StringSetTypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterDeclarationInSemanticContext (?!@equatableExtensionMap _ioEquatableExtensionMap,
-                                   @extensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
-    let @extensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
-    let @extensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
-    let @extensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
-    ?!@unifiedTypeMap ioTypeMap,
-                      ?!@semanticContext ioSemanticContext) {
+  override proc enterDeclarationInSemanticContext (?!@EquatableExtensionMap _ioEquatableExtensionMap,
+                                   @ExtensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
+    let @ExtensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
+    let @ExtensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
+    let @ExtensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
+    ?!@UnifiedTypeMap ioTypeMap,
+                      ?!@SemanticContext ioSemanticContext) {
   //--- Class func map
-    let @classFunctionMap classFunctionMap = @()
+    let @ClassFunctionMap classFunctionMap = @()
   //--- Features
-    let features = @typeFeatures.infixSubOperator
+    let features = @TypeFeatures.infixSubOperator
       | .infixAndOperator | .infixOrOperator
       | .plusAssignOperatorWithExpression
       | .equatable | .comparable
@@ -111,14 +111,14 @@ final class @StringSetTypeDeclarationAST : @semanticDeclarationAST {
       !hasCompilerArgument: false
     )
   //--- Class Method map
-    let @classMethodMap classMethodMap = @()
+    let @ClassMethodMap classMethodMap = @()
   //--- Setter Map
-    var @setterMap setterMap = @()
+    var @SetterMap setterMap = @()
     !?ioTypeMap.makeEntryFromString ("String", ?let stringType)
     !?setterMap.insertKey (
       "removeKey".nowhere,
       .definedAsMember,
-      [@formalParameterSignatureElement] [@("".nowhere, stringType, .argumentVarIn, "inKey")],
+      [@FormalParameterSignatureElement] [@("".nowhere, stringType, .argumentVarIn, "inKey")],
       false, // No Compiler argument
       .isBasic
     )
@@ -131,9 +131,9 @@ final class @StringSetTypeDeclarationAST : @semanticDeclarationAST {
       !compilerArg: true
     )
   //--- Instance method map
-    var @instanceMethodMap instanceMethodMap = @()
+    var @InstanceMethodMap instanceMethodMap = @()
   //--- Initializer map
-    var @initializerMap initializerMap = @()
+    var @InitializerMap initializerMap = @()
     !?initializerMap.enter (
       !args: [],
       !hasCompilerArg: false,
@@ -170,7 +170,7 @@ final class @StringSetTypeDeclarationAST : @semanticDeclarationAST {
       !acceptSetters: true
     )
   //--- Enter type in type map
-    let typeDefinition = @unifiedTypeDefinition (
+    let typeDefinition = @UnifiedTypeDefinition (
       !typeName: string_set_type_name,
       !isPredefined: self.isPredefined,
       !isConcrete: true,
@@ -204,12 +204,12 @@ final class @StringSetTypeDeclarationAST : @semanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc semanticAnalysis (?![@LocatedString] ioUsefulnessRootEntities,
-                                  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
+                                  ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
                                   let @String _inProductDirectory,
-                                  let @semanticContext _inSemanticContext,
-                                  ?!@unifiedTypeMap ioTypeMap,
-                                  let @predefinedTypes _inPredefinedTypes,
-                                  ?![@semanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
+                                  let @SemanticContext _inSemanticContext,
+                                  ?!@UnifiedTypeMap ioTypeMap,
+                                  let @PredefinedTypes _inPredefinedTypes,
+                                  ?![@SemanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
    let selfType = ioTypeMap.typeMapEntryForLKey (string_set_type_name)
   //--- Useful entities graph
     let nameForUsefulness = typeNameForUsefulEntitiesGraph (string_set_type_name)
@@ -225,7 +225,7 @@ final class @StringSetTypeDeclarationAST : @semanticDeclarationAST {
       ioUsefulnessRootEntities ++= initializerNameForUsefulness
     end
   //---
-    ioSemanticDeclarationListForGeneration ++= @primitiveTypeForGeneration (
+    ioSemanticDeclarationListForGeneration ++= @PrimitiveTypeForGeneration (
       !infoMessage: "Predefined type " + string_set_type_name,
       selfType,
       string_set_type_name,

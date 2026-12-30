@@ -23,13 +23,13 @@
 //   @lexicalImplicitRuleAST
 //--------------------------------------------------------------------------------------------------
 
-final class @lexicalImplicitRuleAST : @abstractLexicalRuleAST {
+final class @LexicalImplicitRuleAST : @AbstractLexicalRuleAST {
   private let @LocatedString mListName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func generateLexicalRuleCode (?let @String inScannerClassName,
-                                         ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
+                                         ?let @LexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
     inLexiqueAnalysisContext.mLexicalTokenListMap.searchKey (self.mListName, ?*, ?let tokenSortedList, ?*)
     result = ""
     for > token in tokenSortedList do
@@ -51,7 +51,7 @@ final class @lexicalImplicitRuleAST : @abstractLexicalRuleAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
   override func generateSwiftCocoaCode (?let @String inScannerClassName,
-                                        ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
+                                        ?let @LexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
     inLexiqueAnalysisContext.mLexicalTokenListMap.searchKey (self.mListName, ?*, ?let tokenSortedList, ?*)
     result = ""
     for > token in tokenSortedList do
@@ -65,7 +65,7 @@ final class @lexicalImplicitRuleAST : @abstractLexicalRuleAST {
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  override proc checkLexicalRule (?!@lexiqueAnalysisContext ioLexiqueAnalysisContext) {
+  override proc checkLexicalRule (?!@LexiqueAnalysisContext ioLexiqueAnalysisContext) {
     ioLexiqueAnalysisContext.mLexicalTokenListMap.searchKey (self.mListName, ?*, ?*, ?*)
   }
 

@@ -21,10 +21,10 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <primary> (?!@galgasDeclarationAST _ioDeclarations,
-                 !@semanticExpressionAST outExpression ) {
+  rule <primary> (?!@GalgasDeclarationAST _ioDeclarations,
+                 !@SemanticExpressionAST outExpression ) {
     $literalInt$ (?let @LocatedBigInt literalInt)
-    outExpression = @literalBigIntExpressionAST (literalInt)
+    outExpression = @LiteralBigIntExpressionAST (literalInt)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -35,24 +35,24 @@ syntax extension galgas4Syntax {
 //!   AST
 //································································································
 
-final class @literalBigIntExpressionAST : @semanticExpressionAST {
+final class @LiteralBigIntExpressionAST : @SemanticExpressionAST {
   private let @LocatedBigInt mValue
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterExpressionInSemanticContext (?!@unifiedTypeMap _ioTypeMap) {
+  override proc enterExpressionInSemanticContext (?!@UnifiedTypeMap _ioTypeMap) {
   }
 
 //································································································
 
   override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @LocatedString _inUsefulnessCallerEntityName,
-                                           ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
-                                           ?inferenceType: let @unifiedTypeMapEntry _inType,
-                                           let @analysisContext inAnalysisContext,
-                                           ?!@unifiedTypeMap _ioTypeMap,
-                                           ?!@localVarManager _ioVariableMap,
-                                           !@semanticExpressionForGeneration outExpression) {
-    outExpression = @literalBigIntExpressionForGeneration (
+                                           ?!@UsefulEntitiesGraph _ioUsefulEntitiesGraph,
+                                           ?inferenceType: let @UnifiedTypeMapEntry _inType,
+                                           let @AnalysisContext inAnalysisContext,
+                                           ?!@UnifiedTypeMap _ioTypeMap,
+                                           ?!@LocalVarManager _ioVariableMap,
+                                           !@SemanticExpressionForGeneration outExpression) {
+    outExpression = @LiteralBigIntExpressionForGeneration (
       inAnalysisContext.predefinedTypes.mBigIntType,
       self.mValue.location,
       self.mValue.bigint
@@ -67,7 +67,7 @@ final class @literalBigIntExpressionAST : @semanticExpressionAST {
 //! CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @literalU32ExpressionForGeneration : @semanticExpressionForGeneration {
+final class @LiteralU32ExpressionForGeneration : @SemanticExpressionForGeneration {
   let @U32 mValue
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -86,7 +86,7 @@ final class @literalU32ExpressionForGeneration : @semanticExpressionForGeneratio
 
 //--------------------------------------------------------------------------------------------------
 
-final class @literalU64ExpressionForGeneration : @semanticExpressionForGeneration {
+final class @LiteralU64ExpressionForGeneration : @SemanticExpressionForGeneration {
   private let @U64 mValue
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -105,7 +105,7 @@ final class @literalU64ExpressionForGeneration : @semanticExpressionForGeneratio
 
 //--------------------------------------------------------------------------------------------------
 
-final class @literalU8ExpressionForGeneration : @semanticExpressionForGeneration {
+final class @LiteralU8ExpressionForGeneration : @SemanticExpressionForGeneration {
   private let @U8 mValue
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -124,7 +124,7 @@ final class @literalU8ExpressionForGeneration : @semanticExpressionForGeneration
 
 //--------------------------------------------------------------------------------------------------
 
-final class @literalU16ExpressionForGeneration : @semanticExpressionForGeneration {
+final class @LiteralU16ExpressionForGeneration : @SemanticExpressionForGeneration {
   private let @U16 mValue
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -143,7 +143,7 @@ final class @literalU16ExpressionForGeneration : @semanticExpressionForGeneratio
 
 //--------------------------------------------------------------------------------------------------
 
-final class @literalS32ExpressionForGeneration : @semanticExpressionForGeneration {
+final class @LiteralS32ExpressionForGeneration : @SemanticExpressionForGeneration {
   private let @S32 mValue
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -162,7 +162,7 @@ final class @literalS32ExpressionForGeneration : @semanticExpressionForGeneratio
 
 //--------------------------------------------------------------------------------------------------
 
-final class @literalS64ExpressionForGeneration : @semanticExpressionForGeneration {
+final class @LiteralS64ExpressionForGeneration : @SemanticExpressionForGeneration {
   private let @S64 mValue
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -181,7 +181,7 @@ final class @literalS64ExpressionForGeneration : @semanticExpressionForGeneratio
 
 //--------------------------------------------------------------------------------------------------
 
-final class @literalBigIntExpressionForGeneration : @semanticExpressionForGeneration {
+final class @LiteralBigIntExpressionForGeneration : @SemanticExpressionForGeneration {
   public let @BigInt mValue
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

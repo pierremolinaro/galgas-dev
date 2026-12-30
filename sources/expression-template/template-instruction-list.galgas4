@@ -29,13 +29,13 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <template_string_instruction_list> (?!@galgasDeclarationAST ioDeclarations,
-                                           ![@templateStringAbstractInstructionAST] outInstructionList) {
+  rule <template_string_instruction_list> (?!@GalgasDeclarationAST ioDeclarations,
+                                           ![@TemplateStringAbstractInstructionAST] outInstructionList) {
     outInstructionList = []
     repeat
     while
       $)#string#($ (?let literalString)
-      outInstructionList ++= @templateStringEmitStringAST (literalString)
+      outInstructionList ++= @TemplateStringEmitStringAST (literalString)
     while
       <template_string_instruction> (!?ioDeclarations, ?let instruction)
       outInstructionList ++= instruction
@@ -48,18 +48,18 @@ syntax extension galgas4Syntax {
 
 //--------------------------------------------------------------------------------------------------
 
-abstract class @templateStringAbstractInstructionAST {
+abstract class @TemplateStringAbstractInstructionAST {
 
-  abstract proc enterExpressionInSemanticContext (?!@unifiedTypeMap ioTypeMap)
+  abstract proc enterExpressionInSemanticContext (?!@UnifiedTypeMap ioTypeMap)
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   abstract proc templateInstructionAnalysis (@LocatedString inUsefulnessCallerEntityName,
-                                             ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                             @analysisContext inAnalysisContext,
-                                             ?!@unifiedTypeMap ioTypeMap,
-                                             ?!@localVarManager ioVariableMap,
-                                             ?![@templateStringInstructionForGeneration] ioInstructionList)
+                                             ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                                             @AnalysisContext inAnalysisContext,
+                                             ?!@UnifiedTypeMap ioTypeMap,
+                                             ?!@LocalVarManager ioVariableMap,
+                                             ?![@TemplateStringInstructionForGeneration] ioInstructionList)
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -67,7 +67,7 @@ abstract class @templateStringAbstractInstructionAST {
 
 //--------------------------------------------------------------------------------------------------
 
-abstract class @templateStringInstructionForGeneration {
+abstract class @TemplateStringInstructionForGeneration {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -85,7 +85,7 @@ abstract class @templateStringInstructionForGeneration {
 
 //--------------------------------------------------------------------------------------------------
 
-extension [@templateStringInstructionForGeneration] {
+extension [@TemplateStringInstructionForGeneration] {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -116,13 +116,13 @@ extension [@templateStringInstructionForGeneration] {
 //--------------------------------------------------------------------------------------------------
 
 proc analyzeTemplateInstructionListWithoutBranch (let @LocatedString inUsefulnessCallerEntityName,
-                                                  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                                  let @analysisContext inAnalysisContext,
-                                                  ?!@unifiedTypeMap ioTypeMap,
-                                                  ?localConstantList: let [@localConstant] inLocalConstantList,
-                                                  let [@templateStringAbstractInstructionAST] inSemanticInstructionListAST,
-                                                  ?!@localVarManager ioVariableMap,
-                                                 ![@templateStringInstructionForGeneration] outInstructionListForGeneration) {
+                                                  ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                                                  let @AnalysisContext inAnalysisContext,
+                                                  ?!@UnifiedTypeMap ioTypeMap,
+                                                  ?localConstantList: let [@LocalConstant] inLocalConstantList,
+                                                  let [@TemplateStringAbstractInstructionAST] inSemanticInstructionListAST,
+                                                  ?!@LocalVarManager ioVariableMap,
+                                                 ![@TemplateStringInstructionForGeneration] outInstructionListForGeneration) {
   outInstructionListForGeneration = @()
 //--- Declare local constants
   for localConstant in inLocalConstantList do

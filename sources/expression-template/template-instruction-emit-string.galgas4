@@ -23,23 +23,23 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-final class @templateStringEmitStringAST : @templateStringAbstractInstructionAST {
+final class @TemplateStringEmitStringAST : @TemplateStringAbstractInstructionAST {
   private let @LocatedString mString
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterExpressionInSemanticContext (?!@unifiedTypeMap _ioTypeMap) {
+  override proc enterExpressionInSemanticContext (?!@UnifiedTypeMap _ioTypeMap) {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc templateInstructionAnalysis (let @LocatedString _inUsefulnessCallerEntityName,
-                                             ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
-                                             let @analysisContext _inAnalysisContext,
-                                             ?!@unifiedTypeMap _ioTypeMap,
-                                             ?!@localVarManager _ioVariableMap,
-                                             ?![@templateStringInstructionForGeneration] ioInstructionList) {
-    ioInstructionList ++= @templateStringEmitStringForGeneration (self.mString.string)
+                                             ?!@UsefulEntitiesGraph _ioUsefulEntitiesGraph,
+                                             let @AnalysisContext _inAnalysisContext,
+                                             ?!@UnifiedTypeMap _ioTypeMap,
+                                             ?!@LocalVarManager _ioVariableMap,
+                                             ?![@TemplateStringInstructionForGeneration] ioInstructionList) {
+    ioInstructionList ++= @TemplateStringEmitStringForGeneration (self.mString.string)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -48,7 +48,7 @@ final class @templateStringEmitStringAST : @templateStringAbstractInstructionAST
 
 //--------------------------------------------------------------------------------------------------
 
-final class @templateStringEmitStringForGeneration : @templateStringInstructionForGeneration {
+final class @TemplateStringEmitStringForGeneration : @TemplateStringInstructionForGeneration {
   private let @String mString
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

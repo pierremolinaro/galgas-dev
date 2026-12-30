@@ -22,11 +22,11 @@
 //! Grammar
 //--------------------------------------------------------------------------------------------------
 
-final class @grammarForGeneration : @semanticDeclarationWithHeaderForGeneration {
+final class @GrammarForGeneration : @SemanticDeclarationWithHeaderForGeneration {
   private let @String mGrammarName
   private let @String mLexiqueName
-  private let @nonTerminalSymbolMapForGrammarAnalysis mNonTerminalMapForGrammarAnalysis
-  private let [@nonTerminalToAdd] mNonTerminalToAddList
+  private let @NonTerminalSymbolMapForGrammarAnalysis mNonTerminalMapForGrammarAnalysis
+  private let [@NonTerminalToAdd] mNonTerminalToAddList
   private let [@LocatedString] mSyntaxComponents
   private let @String mStartSymbolName
   private let @Bool mHasTranslateFeature
@@ -52,7 +52,7 @@ final class @grammarForGeneration : @semanticDeclarationWithHeaderForGeneration 
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendSpecificImplementation (let @unifiedTypeMap inUnifiedTypeMap,
+  override proc appendSpecificImplementation (let @UnifiedTypeMap inUnifiedTypeMap,
                                               ?!@StringSet ioInclusionSet,
                                               !@String outImplementation) {
     ioInclusionSet ++= "grammar-" + self.mGrammarName.fileNameRepresentation
@@ -89,8 +89,8 @@ final class @grammarForGeneration : @semanticDeclarationWithHeaderForGeneration 
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func headerKind () -> @headerKind {
-    result = @headerKind.oneHeader
+  override func headerKind () -> @HeaderKind {
+    result = @HeaderKind.oneHeader
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -108,8 +108,8 @@ final class @grammarForGeneration : @semanticDeclarationWithHeaderForGeneration 
 //--------------------------------------------------------------------------------------------------
 
 private func grammarZone3HeaderGalgas3 (@String lexique_identifier,
-                                        ?@nonTerminalSymbolMapForGrammarAnalysis non_terminal_map,
-                                        ?[@nonTerminalToAdd] added_non_terminal_list,
+                                        ?@NonTerminalSymbolMapForGrammarAnalysis non_terminal_map,
+                                        ?[@NonTerminalToAdd] added_non_terminal_list,
                                         ?@String start_symbol_name,
                                         ?@Bool has_translate_feature,
                                         ?@String grammar_name,

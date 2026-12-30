@@ -22,22 +22,22 @@
 //   @abstractLexicalRuleAST
 //--------------------------------------------------------------------------------------------------
 
-abstract class @abstractLexicalRuleAST {
+abstract class @AbstractLexicalRuleAST {
 
-  abstract proc checkLexicalRule (?!@lexiqueAnalysisContext ioLexiqueAnalysisContext)
+  abstract proc checkLexicalRule (?!@LexiqueAnalysisContext ioLexiqueAnalysisContext)
 
   abstract func generateLexicalRuleCode (?let @String inScannerClassName,
-                                         ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String
+                                         ?let @LexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String
 
   abstract func lexicalRuleUsesLoopLocalVar () -> @Bool
 
   abstract func generateSwiftCocoaCode (?let @String inScannerClassName,
-                                        ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String
+                                        ?let @LexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String
 }
 
 //--------------------------------------------------------------------------------------------------
 
-func [@abstractLexicalRuleAST].useLoopLocalVar () -> @Bool {
+func [@AbstractLexicalRuleAST].useLoopLocalVar () -> @Bool {
   result = false
   for lexicalRule in self while not result do
     result = lexicalRule.lexicalRuleUsesLoopLocalVar

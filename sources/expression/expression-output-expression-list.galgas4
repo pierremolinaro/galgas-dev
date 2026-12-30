@@ -19,15 +19,15 @@
 //!   AST
 //--------------------------------------------------------------------------------------------------
 
-struct @actualOutputArgumentAST {
+struct @ActualOutputArgumentAST {
   public let @LocatedString mActualSelector
-  public let @semanticExpressionAST mExpression
+  public let @SemanticExpressionAST mExpression
   public let @Location mEndOfExpressionLocation
 }
 
 //--------------------------------------------------------------------------------------------------
 
-func [@actualOutputArgumentAST].initializerSignature () -> @String {
+func [@ActualOutputArgumentAST].initializerSignature () -> @String {
   result = "init"
   for effectiveParameter in self do
     result += "!" + effectiveParameter.mActualSelector
@@ -36,7 +36,7 @@ func [@actualOutputArgumentAST].initializerSignature () -> @String {
 
 //--------------------------------------------------------------------------------------------------
 
-func [@actualOutputArgumentAST].subcriptSignature () -> @String {
+func [@ActualOutputArgumentAST].subcriptSignature () -> @String {
   result = ""
   for effectiveParameter in self do
     result += "?" + effectiveParameter.mActualSelector
@@ -45,7 +45,7 @@ func [@actualOutputArgumentAST].subcriptSignature () -> @String {
 
 //--------------------------------------------------------------------------------------------------
 
-proc [@actualOutputArgumentAST].enterInSemanticContext (?!@unifiedTypeMap ioTypeMap ) {
+proc [@ActualOutputArgumentAST].enterInSemanticContext (?!@UnifiedTypeMap ioTypeMap ) {
   for exp in self do
     exp.mExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   end
@@ -59,8 +59,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <output_expression_list> (?!@galgasDeclarationAST ioDeclarations,
-                                 ![@actualOutputArgumentAST] outExpressionList ) {
+  rule <output_expression_list> (?!@GalgasDeclarationAST ioDeclarations,
+                                 ![@ActualOutputArgumentAST] outExpressionList ) {
     outExpressionList = @()
     select
       repeat
@@ -73,7 +73,7 @@ syntax extension galgas4Syntax {
         or
           selector = "".here
         end
-        <expression> (!?ioDeclarations, ?let @semanticExpressionAST expression)
+        <expression> (!?ioDeclarations, ?let @SemanticExpressionAST expression)
         outExpressionList ++= @(selector, expression, .here)
       while
         $,$
@@ -84,8 +84,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <non_empty_output_expression_list> (?!@galgasDeclarationAST ioDeclarations,
-                                           ![@actualOutputArgumentAST] outExpressionList) {
+  rule <non_empty_output_expression_list> (?!@GalgasDeclarationAST ioDeclarations,
+                                           ![@ActualOutputArgumentAST] outExpressionList) {
     outExpressionList = @()
     repeat
       let @LocatedString selector
@@ -97,7 +97,7 @@ syntax extension galgas4Syntax {
       or
         selector = "".here
       end
-      <expression> (!?ioDeclarations, ?let @semanticExpressionAST expression)
+      <expression> (!?ioDeclarations, ?let @SemanticExpressionAST expression)
       outExpressionList ++= @(selector, expression, .here)
     while
       $,$

@@ -22,10 +22,10 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_instruction> (?![@lexicalInstructionAST] ioInstructionList) {
+  rule <lexical_instruction> (?![@LexicalInstructionAST] ioInstructionList) {
     $warning$
     $identifier$ (?let warningMessageName)
-    ioInstructionList ++= @lexicalWarningInstructionAST (warningMessageName)
+    ioInstructionList ++= @LexicalWarningInstructionAST (warningMessageName)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -36,20 +36,20 @@ syntax extension galgas4Syntax {
 //! AST
 //--------------------------------------------------------------------------------------------------
 
-final class @lexicalWarningInstructionAST : @lexicalInstructionAST {
+final class @LexicalWarningInstructionAST : @LexicalInstructionAST {
   private let @LocatedString mWarningMessageName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalInstruction (?!@lexiqueAnalysisContext ioLexiqueAnalysisContext,
-                                         ?!@lexicalTagMap _ioTagMap) {
+  override proc checkLexicalInstruction (?!@LexiqueAnalysisContext ioLexiqueAnalysisContext,
+                                         ?!@LexicalTagMap _ioTagMap) {
     !?ioLexiqueAnalysisContext.mLexicalMessageMap.setMMessageIsUsedForKey (true, self.mWarningMessageName.string)
   }
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
   override func generateSwiftInstructionCode (?let @String _inScannerClassName,
-                                              ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
+                                              ?let @LexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
     result = "" // No generated code
   }
   
@@ -62,7 +62,7 @@ final class @lexicalWarningInstructionAST : @lexicalInstructionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
   override func generateLexicalInstructionCode (?let @String inScannerClassName,
-                                 ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
+                                 ?let @LexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
     result = "lexicalWarning (gLexicalMessage_" + inScannerClassName + "_" + self.mWarningMessageName + " COMMA_LINE_AND_SOURCE_FILE) ;\n"
   }
 

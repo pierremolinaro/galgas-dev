@@ -106,7 +106,7 @@ enum @AccessControlAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func accessControl (?forDeclaringType: let @unifiedTypeMapEntry inDeclaringType) -> @AccessControl {
+  func accessControl (?forDeclaringType: let @UnifiedTypeMapEntry inDeclaringType) -> @AccessControl {
     switch self
     case publicAccess :
       result = .publicAccess
@@ -133,16 +133,16 @@ enum @AccessControlAST {
 
 enum @AccessControl {
   case publicAccess
-  case protectedAccess (@unifiedTypeMapEntry declaringType)
-  case protectedSetAccess (@unifiedTypeMapEntry declaringType)
-  case privateAccess (@unifiedTypeMapEntry declaringType)
-  case privateSetAccess (@unifiedTypeMapEntry declaringType)
+  case protectedAccess (@UnifiedTypeMapEntry declaringType)
+  case protectedSetAccess (@UnifiedTypeMapEntry declaringType)
+  case privateAccess (@UnifiedTypeMapEntry declaringType)
+  case privateSetAccess (@UnifiedTypeMapEntry declaringType)
   case fileprivateAccess (@Location declarationLocation)
   case fileprivateSetAccess (@Location declarationLocation)
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  proc checkSetAccess (let @selfAvailability inOptionalCurrentType,
+  proc checkSetAccess (let @SelfAvailability inOptionalCurrentType,
                        let @Location inErrorLocation) {
     switch self
     case publicAccess :
@@ -207,7 +207,7 @@ enum @AccessControl {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  proc checkGetAccess (let @selfAvailability inOptionalCurrentType,
+  proc checkGetAccess (let @SelfAvailability inOptionalCurrentType,
                        let @Location inErrorLocation) {
     switch self
     case publicAccess :

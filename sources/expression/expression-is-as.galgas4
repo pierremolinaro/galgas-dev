@@ -23,8 +23,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <expression> (?!@galgasDeclarationAST ioDeclarations,
-                     !@semanticExpressionAST outExpression) {
+  rule <expression> (?!@GalgasDeclarationAST ioDeclarations,
+                     !@SemanticExpressionAST outExpression) {
     <expression_or> (!?ioDeclarations, ?outExpression)
     select
     or
@@ -32,14 +32,14 @@ syntax extension galgas4Syntax {
       $is$
       select
         $@type$ (?let typeName)
-        outExpression = @isInstanceOfClassInExpressionAST (
+        outExpression = @IsInstanceOfClassInExpressionAST (
           outExpression,
           endOfReceiverExpression,
           typeName
         )
       or
         $identifier$ (?let enumConstantName)
-        outExpression = @isInstanceOfEnumInExpressionAST (
+        outExpression = @IsInstanceOfEnumInExpressionAST (
           outExpression,
           endOfReceiverExpression,
           enumConstantName
@@ -53,7 +53,7 @@ syntax extension galgas4Syntax {
       end
       $!$
       $@type$ (?let typeName)
-      outExpression = @asClassCastingInExpressionAST (
+      outExpression = @AsClassCastingInExpressionAST (
         outExpression,
         endOfReceiverExpression,
         typeName
@@ -69,42 +69,42 @@ syntax extension galgas4Syntax {
 //!   @asClassCastingInExpressionAST
 //--------------------------------------------------------------------------------------------------
 
-final class @asClassCastingInExpressionAST : @semanticExpressionAST {
-  private let @semanticExpressionAST mReceiverExpression
+final class @AsClassCastingInExpressionAST : @SemanticExpressionAST {
+  private let @SemanticExpressionAST mReceiverExpression
   private let @Location mEndOfReceiverExpression
   private let @LocatedString mTypeName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterExpressionInSemanticContext (?!@unifiedTypeMap ioTypeMap) {
+  override proc enterExpressionInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
     self.mReceiverExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
-                                           ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                           ?inferenceType: let @unifiedTypeMapEntry _inType,
-                                           let @analysisContext inAnalysisContext,
-                                           ?!@unifiedTypeMap ioTypeMap,
-                                           ?!@localVarManager ioVariableMap,
-                                           !@semanticExpressionForGeneration outExpression) {
+                                           ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                                           ?inferenceType: let @UnifiedTypeMapEntry _inType,
+                                           let @AnalysisContext inAnalysisContext,
+                                           ?!@UnifiedTypeMap ioTypeMap,
+                                           ?!@LocalVarManager ioVariableMap,
+                                           !@SemanticExpressionForGeneration outExpression) {
   //--- Receiver expression analysis
     self.mReceiverExpression.analyzeSemanticExpression (
       !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
       !?ioUsefulEntitiesGraph,
-      !inferenceType: @unifiedTypeMapEntry.null,
+      !inferenceType: @UnifiedTypeMapEntry.null,
       inAnalysisContext,
       !?ioTypeMap,
       !?ioVariableMap,
-      ?let @semanticExpressionForGeneration expression
+      ?let @SemanticExpressionForGeneration expression
      )
   //--- Get type information
      let type = ioTypeMap.typeMapEntryForLKey (self.mTypeName)
   //--- This type is a class type
     if expression.mResultType.definition.typeKind is classType then
     //--- Check expression type is a descendant of named type
-      var @unifiedTypeMapEntry t = type
+      var @UnifiedTypeMapEntry t = type
       var @Bool found = t == expression.mResultType
       loop
       while (not found) & t.definition.superType != .null do
@@ -122,7 +122,7 @@ final class @asClassCastingInExpressionAST : @semanticExpressionAST {
        + expression.mResultType.definition.typeName.string + " instance"
     end
   //--- Generate expression
-    outExpression = @asClassCastingInExpressionForGeneration (
+    outExpression = @AsClassCastingInExpressionForGeneration (
       type,
       self.mTypeName.location,
       expression,
@@ -139,31 +139,31 @@ final class @asClassCastingInExpressionAST : @semanticExpressionAST {
 //!   @isInstanceOfClassInExpressionAST
 //--------------------------------------------------------------------------------------------------
 
-final class @isInstanceOfClassInExpressionAST : @semanticExpressionAST {
-  private let @semanticExpressionAST mReceiverExpression
+final class @IsInstanceOfClassInExpressionAST : @SemanticExpressionAST {
+  private let @SemanticExpressionAST mReceiverExpression
   private let @Location mEndOfReceiverExpression
   private let @LocatedString mTypeName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterExpressionInSemanticContext (?!@unifiedTypeMap ioTypeMap) {
+  override proc enterExpressionInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
     self.mReceiverExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
-                                           ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                           ?inferenceType: let @unifiedTypeMapEntry _inType,
-                                           let @analysisContext inAnalysisContext,
-                                           ?!@unifiedTypeMap ioTypeMap,
-                                           ?!@localVarManager ioVariableMap,
-                                           !@semanticExpressionForGeneration outExpression) {
+                                           ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                                           ?inferenceType: let @UnifiedTypeMapEntry _inType,
+                                           let @AnalysisContext inAnalysisContext,
+                                           ?!@UnifiedTypeMap ioTypeMap,
+                                           ?!@LocalVarManager ioVariableMap,
+                                           !@SemanticExpressionForGeneration outExpression) {
   //--- Receiver expression analysis
     self.mReceiverExpression.analyzeSemanticExpression
       (!usefulnessCallerEntityName: inUsefulnessCallerEntityName,
       !?ioUsefulEntitiesGraph,
-      !inferenceType: @unifiedTypeMapEntry.null,
+      !inferenceType: @UnifiedTypeMapEntry.null,
       inAnalysisContext,
       !?ioTypeMap,
       !?ioVariableMap,
@@ -174,7 +174,7 @@ final class @isInstanceOfClassInExpressionAST : @semanticExpressionAST {
   //--- This type is either a class
     if expression.mResultType.definition.typeKind is classType then
     //--- Check expression type is a descendant of named type
-      var @unifiedTypeMapEntry t = castType
+      var @UnifiedTypeMapEntry t = castType
       var @Bool found = t == expression.mResultType
       loop while (not found) & t.definition.superType != .null do
         t = t.definition.superType
@@ -189,7 +189,7 @@ final class @isInstanceOfClassInExpressionAST : @semanticExpressionAST {
        + expression.mResultType.definition.typeName.string + " instance"
     end
   //--- Generate expression
-    outExpression = @isInstanceOfClassInExpressionForGeneration (
+    outExpression = @IsInstanceOfClassInExpressionForGeneration (
       inAnalysisContext.predefinedTypes.mBoolType,
       self.mTypeName.location,
       expression,
@@ -205,31 +205,31 @@ final class @isInstanceOfClassInExpressionAST : @semanticExpressionAST {
 //!   @isInstanceOfEnumInExpressionAST
 //--------------------------------------------------------------------------------------------------
 
-final class @isInstanceOfEnumInExpressionAST : @semanticExpressionAST {
-  private let @semanticExpressionAST mReceiverExpression
+final class @IsInstanceOfEnumInExpressionAST : @SemanticExpressionAST {
+  private let @SemanticExpressionAST mReceiverExpression
   private let @Location mEndOfReceiverExpression
   private let @LocatedString mEnumConstantName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterExpressionInSemanticContext (?!@unifiedTypeMap ioTypeMap) {
+  override proc enterExpressionInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
     self.mReceiverExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
-                                           ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                           ?inferenceType: let @unifiedTypeMapEntry _inType,
-                                           let @analysisContext inAnalysisContext,
-                                           ?!@unifiedTypeMap ioTypeMap,
-                                           ?!@localVarManager ioVariableMap,
-                                           !@semanticExpressionForGeneration outExpression) {
+                                           ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                                           ?inferenceType: let @UnifiedTypeMapEntry _inType,
+                                           let @AnalysisContext inAnalysisContext,
+                                           ?!@UnifiedTypeMap ioTypeMap,
+                                           ?!@LocalVarManager ioVariableMap,
+                                           !@SemanticExpressionForGeneration outExpression) {
   //--- Receiver expression analysis
     self.mReceiverExpression.analyzeSemanticExpression (
       !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
       !?ioUsefulEntitiesGraph,
-      !inferenceType: @unifiedTypeMapEntry.null,
+      !inferenceType: @UnifiedTypeMapEntry.null,
       inAnalysisContext,
       !?ioTypeMap,
       !?ioVariableMap,
@@ -248,7 +248,7 @@ final class @isInstanceOfEnumInExpressionAST : @semanticExpressionAST {
         error self.mEnumConstantName.location : s 
       end
   //--- Generate expression
-    outExpression = @isInstanceOfEnumInExpressionForGeneration (
+    outExpression = @IsInstanceOfEnumInExpressionForGeneration (
       inAnalysisContext.predefinedTypes.mBoolType,
       self.mEnumConstantName.location,
       expression,
@@ -270,9 +270,9 @@ final class @isInstanceOfEnumInExpressionAST : @semanticExpressionAST {
 //! CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @isInstanceOfClassInExpressionForGeneration : @semanticExpressionForGeneration {
-  private let @semanticExpressionForGeneration mReceiverExpression
-  private let @unifiedTypeMapEntry mCastType
+final class @IsInstanceOfClassInExpressionForGeneration : @SemanticExpressionForGeneration {
+  private let @SemanticExpressionForGeneration mReceiverExpression
+  private let @UnifiedTypeMapEntry mCastType
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -303,8 +303,8 @@ final class @isInstanceOfClassInExpressionForGeneration : @semanticExpressionFor
 
 //--------------------------------------------------------------------------------------------------
 
-final class @isInstanceOfEnumInExpressionForGeneration : @semanticExpressionForGeneration {
-  private let @semanticExpressionForGeneration mReceiverExpression
+final class @IsInstanceOfEnumInExpressionForGeneration : @SemanticExpressionForGeneration {
+  private let @SemanticExpressionForGeneration mReceiverExpression
   private let @String mEnumTypeIdentifierRepresentation
   private let @String mEnumConstantName
 
@@ -333,10 +333,10 @@ final class @isInstanceOfEnumInExpressionForGeneration : @semanticExpressionForG
 
 //--------------------------------------------------------------------------------------------------
 
-final class @asClassCastingInExpressionForGeneration : @semanticExpressionForGeneration {
-  public let @semanticExpressionForGeneration mReceiverExpression
+final class @AsClassCastingInExpressionForGeneration : @SemanticExpressionForGeneration {
+  public let @SemanticExpressionForGeneration mReceiverExpression
   public let @String mTypeName
-  public let @unifiedTypeMapEntry mCastType
+  public let @UnifiedTypeMapEntry mCastType
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

@@ -23,7 +23,7 @@
 //   @lexicalArgumentModeAST
 //--------------------------------------------------------------------------------------------------
 
-enum @lexicalArgumentModeAST #equatable {
+enum @LexicalArgumentModeAST #equatable {
   case lexicalInputMode
   case lexicalInputOutputMode
 

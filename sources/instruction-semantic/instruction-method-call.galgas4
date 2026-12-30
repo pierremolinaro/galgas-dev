@@ -17,14 +17,14 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-final class @methodCallInstructionAST : @semanticInstructionAST {
-  private let @semanticExpressionAST mReceiverExpression
+final class @MethodCallInstructionAST : @SemanticInstructionAST {
+  private let @SemanticExpressionAST mReceiverExpression
   private let @LocatedString mMethodName
-  private let [@actualParameterAST] mActualParameterList
+  private let [@ActualParameterAST] mActualParameterList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInstructionInSemanticContext (?!@unifiedTypeMap ioTypeMap) {
+  override proc enterInstructionInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
     self.mReceiverExpression.enterExpressionInSemanticContext (!?ioTypeMap)
     for actual in self.mActualParameterList do
       actual.enterParameterInSemanticContext (!?ioTypeMap)
@@ -35,13 +35,13 @@ final class @methodCallInstructionAST : @semanticInstructionAST {
 
   override proc analyzeSemanticInstruction (
                         let @LocatedString inUsefulnessCallerEntityName,
-                        ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                        let @analysisContext inAnalysisContext,
-                        ?!@unifiedTypeMap ioTypeMap,
-                        ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
-                        ?!@localVarManager ioVariableMap) {
+                        ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                        let @AnalysisContext inAnalysisContext,
+                        ?!@UnifiedTypeMap ioTypeMap,
+                        ?![@SemanticInstructionForGeneration] ioInstructionListForGeneration,
+                        ?!@LocalVarManager ioVariableMap) {
   //--- Check self is not inkoved before full initialization
-    if self.mReceiverExpression is @selfInExpressionAST then
+    if self.mReceiverExpression is @SelfInExpressionAST then
       ioVariableMap.checkSelfObjectIsFullyInitialized (self.mMethodName.location)
     end
   //--- Analyze receiver expression
@@ -52,7 +52,7 @@ final class @methodCallInstructionAST : @semanticInstructionAST {
       inAnalysisContext,
       !?ioTypeMap,
       !?ioVariableMap,
-      ?let @semanticExpressionForGeneration receiverExpression
+      ?let @SemanticExpressionForGeneration receiverExpression
     )
   //--- Get type proc signature
     receiverExpression.mResultType.definition.instanceMethodMap.searchKey
@@ -74,7 +74,7 @@ final class @methodCallInstructionAST : @semanticInstructionAST {
       routineSignature,
       !?ioVariableMap,
       !?ioInstructionListForGeneration,
-      ?let [@actualParameterForGeneration] actualParameterListForGeneration
+      ?let [@ActualParameterForGeneration] actualParameterListForGeneration
     )
   //--- Search base type that declares the proc
     var baseType = receiverExpression.mResultType
@@ -93,7 +93,7 @@ final class @methodCallInstructionAST : @semanticInstructionAST {
       end
     end
   //--- Generate instructions
-    ioInstructionListForGeneration ++= @methodCallInstructionForGeneration (
+    ioInstructionListForGeneration ++= @MethodCallInstructionForGeneration (
       self.mInstructionLocation,
       receiverExpression.mResultType,
       receiverExpression,
@@ -113,20 +113,20 @@ final class @methodCallInstructionAST : @semanticInstructionAST {
 //! GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @methodCallInstructionForGeneration : @semanticInstructionForGeneration {
+final class @MethodCallInstructionForGeneration : @SemanticInstructionForGeneration {
   private let @Location mInstructionLocation
-  private let @unifiedTypeMapEntry mReceiverType
-  private let @semanticExpressionForGeneration mReceiverExpression
+  private let @UnifiedTypeMapEntry mReceiverType
+  private let @SemanticExpressionForGeneration mReceiverExpression
   private let @String mMethodName
-  private let @methodKind mKind
-  private let [@actualParameterForGeneration] mActualParameterList
+  private let @MethodKind mKind
+  private let [@ActualParameterForGeneration] mActualParameterList
   private let @Bool mHasCompilerArgument
-  private let @unifiedTypeMapEntry mMethodBaseType
+  private let @UnifiedTypeMapEntry mMethodBaseType
 }
 
 //································································································*
 
-override proc @methodCallInstructionForGeneration.generateInstruction (?!@StringSet ioInclusionSet,
+override proc @MethodCallInstructionForGeneration.generateInstruction (?!@StringSet ioInclusionSet,
                                      ?!@U32 ioTemporaryVariableIndex,
                                      ?!@StringSet ioUnusedVariableCppNameSet,
                                      let @Bool _inGenerateSyntaxDirectedTranslationString,

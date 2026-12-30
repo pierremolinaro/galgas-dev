@@ -21,10 +21,10 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <primary> (?!@galgasDeclarationAST _ioDeclarations,
-                 !@semanticExpressionAST outExpression ) {
+  rule <primary> (?!@GalgasDeclarationAST _ioDeclarations,
+                 !@SemanticExpressionAST outExpression ) {
     $identifier$ (?let identifier)
-    outExpression = @varInExpressionAST (identifier)
+    outExpression = @VarInExpressionAST (identifier)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -35,31 +35,31 @@ syntax extension galgas4Syntax {
 //!   AST
 //--------------------------------------------------------------------------------------------------
 
-final class @varInExpressionAST : @semanticExpressionAST {
+final class @VarInExpressionAST : @SemanticExpressionAST {
   private let @LocatedString mVarName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterExpressionInSemanticContext (?!@unifiedTypeMap _ioTypeMap) {
+  override proc enterExpressionInSemanticContext (?!@UnifiedTypeMap _ioTypeMap) {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticExpression (
         ?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
-        ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-        ?inferenceType: let @unifiedTypeMapEntry _inType,
-        let @analysisContext _inAnalysisContext,
-        ?!@unifiedTypeMap _ioTypeMap,
-        ?!@localVarManager ioVariableMap,
-        !@semanticExpressionForGeneration outExpression ) {
+        ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+        ?inferenceType: let @UnifiedTypeMapEntry _inType,
+        let @AnalysisContext _inAnalysisContext,
+        ?!@UnifiedTypeMap _ioTypeMap,
+        ?!@LocalVarManager ioVariableMap,
+        !@SemanticExpressionForGeneration outExpression ) {
     !?ioVariableMap.searchForReadAccess (
       self.mVarName,
-      ?let @unifiedTypeMapEntry type,
+      ?let @UnifiedTypeMapEntry type,
       ?let @String sourceVariableCppName,
       ?let @String nameForCheckingFormalParameterUsing
     )
-    outExpression = @varInExpressionForGeneration (
+    outExpression = @VarInExpressionForGeneration (
       type,
       self.mVarName.location,
       sourceVariableCppName,
@@ -80,7 +80,7 @@ final class @varInExpressionAST : @semanticExpressionAST {
 //! CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @varInExpressionForGeneration : @semanticExpressionForGeneration {
+final class @VarInExpressionForGeneration : @SemanticExpressionForGeneration {
   public let @String mCppVarName
   public let @String mNameForCheckingFormalParameterUsing
 

@@ -19,7 +19,7 @@
 //!   AST
 //--------------------------------------------------------------------------------------------------
 
-final class @literalStringExpressionAST : @semanticExpressionAST {
+final class @LiteralStringExpressionAST : @SemanticExpressionAST {
   private let @Location mLocation
   private let [@String] mStringSequence
 }
@@ -32,15 +32,15 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <primary> (?!@galgasDeclarationAST _ioDeclarations,
-                 !@semanticExpressionAST outExpression ) {
+  rule <primary> (?!@GalgasDeclarationAST _ioDeclarations,
+                 !@SemanticExpressionAST outExpression ) {
     var [@String] literalStringList = @()
     repeat
       $literal-string$ (?let literalString)
       literalStringList ++= literalString.string
     while
     end
-    outExpression = @literalStringExpressionAST (@Location.here, literalStringList)
+    outExpression = @LiteralStringExpressionAST (@Location.here, literalStringList)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -51,40 +51,40 @@ syntax extension galgas4Syntax {
 //! SEMANTICS
 //--------------------------------------------------------------------------------------------------
 
-override proc @literalStringExpressionAST.enterExpressionInSemanticContext
-  (?!@unifiedTypeMap _ioTypeMap
+override proc @LiteralStringExpressionAST.enterExpressionInSemanticContext
+  (?!@UnifiedTypeMap _ioTypeMap
 ) {
 }
 
 //································································································
 
-override proc @literalStringExpressionAST.analyzeSemanticExpression
+override proc @LiteralStringExpressionAST.analyzeSemanticExpression
   (?usefulnessCallerEntityName: let @LocatedString _inUsefulnessCallerEntityName,
-  ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
-  ?inferenceType: let @unifiedTypeMapEntry _inType,
-  let @analysisContext inAnalysisContext,
-                                ?!@unifiedTypeMap _ioTypeMap,
-  ?!@localVarManager _ioVariableMap,
-  !@semanticExpressionForGeneration outExpression
+  ?!@UsefulEntitiesGraph _ioUsefulEntitiesGraph,
+  ?inferenceType: let @UnifiedTypeMapEntry _inType,
+  let @AnalysisContext inAnalysisContext,
+                                ?!@UnifiedTypeMap _ioTypeMap,
+  ?!@LocalVarManager _ioVariableMap,
+  !@SemanticExpressionForGeneration outExpression
 ) {
   var @String s = ""
   for value in self.mStringSequence do
     s += value
   end
-  outExpression = @literalStringExpressionForGeneration (inAnalysisContext.predefinedTypes.mStringType, self.mLocation, s)
+  outExpression = @LiteralStringExpressionForGeneration (inAnalysisContext.predefinedTypes.mStringType, self.mLocation, s)
 }
 
 //--------------------------------------------------------------------------------------------------
 //! CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @literalStringExpressionForGeneration : @semanticExpressionForGeneration {
+final class @LiteralStringExpressionForGeneration : @SemanticExpressionForGeneration {
   private let @String mString
 }
 
 //································································································
 
-override proc @literalStringExpressionForGeneration.generateExpression
+override proc @LiteralStringExpressionForGeneration.generateExpression
   (?!@String _ioGeneratedCode,
   ?!@StringSet _ioInclusionSet,
   ?!@U32 _ioTemporaryVariableIndex,

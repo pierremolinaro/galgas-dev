@@ -23,14 +23,14 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction> (?!@galgasDeclarationAST ioDeclarations,
-                               !@semanticInstructionAST outInstruction) {
+  rule <semantic_instruction> (?!@GalgasDeclarationAST ioDeclarations,
+                               !@SemanticInstructionAST outInstruction) {
     $super$
     $.$
     $identifier$ (?let methodName)
     let instructionLocation = @Location.here
-    <actual_parameter_list_with_parenthesis> (!?ioDeclarations, ?let [@actualParameterAST] actualParameterList)
-    outInstruction = @superMethodCallInstructionAST (
+    <actual_parameter_list_with_parenthesis> (!?ioDeclarations, ?let [@ActualParameterAST] actualParameterList)
+    outInstruction = @SuperMethodCallInstructionAST (
       instructionLocation,
       methodName,
       actualParameterList
@@ -43,13 +43,13 @@ syntax extension galgas4Syntax {
 
 //--------------------------------------------------------------------------------------------------
 
-final class @superMethodCallInstructionAST : @semanticInstructionAST {
+final class @SuperMethodCallInstructionAST : @SemanticInstructionAST {
   private let @LocatedString mMethodName
-  private let [@actualParameterAST] mActualParameterList
+  private let [@ActualParameterAST] mActualParameterList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInstructionInSemanticContext (?!@unifiedTypeMap ioTypeMap) {
+  override proc enterInstructionInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
     for actual in self.mActualParameterList do
       actual.enterParameterInSemanticContext (!?ioTypeMap)
     end
@@ -59,17 +59,17 @@ final class @superMethodCallInstructionAST : @semanticInstructionAST {
 
   override proc analyzeSemanticInstruction  (
                         let @LocatedString inUsefulnessCallerEntityName,
-                        ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                        let @analysisContext inAnalysisContext,
-                        ?!@unifiedTypeMap ioTypeMap,
-                        ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
-                        ?!@localVarManager ioVariableMap) {
+                        ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                        let @AnalysisContext inAnalysisContext,
+                        ?!@UnifiedTypeMap ioTypeMap,
+                        ?![@SemanticInstructionForGeneration] ioInstructionListForGeneration,
+                        ?!@LocalVarManager ioVariableMap) {
   //--- Get self type
-    let @unifiedTypeMapEntry selfType
+    let @UnifiedTypeMapEntry selfType
     switch inAnalysisContext.selfAvailability
     case none :
       error self.mMethodName : "'super' is not available in this context" spoil selfType
-    case available (@unifiedTypeMapEntry type, @selfMutability _selfMutability) :
+    case available (@UnifiedTypeMapEntry type, @SelfMutability _selfMutability) :
       selfType = type
     end
   //--- Check self type is a class
@@ -96,7 +96,7 @@ final class @superMethodCallInstructionAST : @semanticInstructionAST {
       routineSignature,
       !?ioVariableMap,
       !?ioInstructionListForGeneration,
-      ?let [@actualParameterForGeneration] actualParameterListForGeneration
+      ?let [@ActualParameterForGeneration] actualParameterListForGeneration
     )
   //--- Search base type that declares the proc
     var baseType = selfType
@@ -115,7 +115,7 @@ final class @superMethodCallInstructionAST : @semanticInstructionAST {
       end
     end
   //--- Generate instructions
-    ioInstructionListForGeneration ++= @superMethodCallInstructionForGeneration (
+    ioInstructionListForGeneration ++= @SuperMethodCallInstructionForGeneration (
       self.mInstructionLocation,
       self.mMethodName.string,
       actualParameterListForGeneration,
@@ -132,12 +132,12 @@ final class @superMethodCallInstructionAST : @semanticInstructionAST {
 //! GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @superMethodCallInstructionForGeneration : @semanticInstructionForGeneration {
+final class @SuperMethodCallInstructionForGeneration : @SemanticInstructionForGeneration {
   private let @Location mInstructionLocation
   private let @String mMethodName
-  private let [@actualParameterForGeneration] mActualParameterList
+  private let [@ActualParameterForGeneration] mActualParameterList
   private let @Bool mHasCompilerArgument
-  private let @unifiedTypeMapEntry mBaseType
+  private let @UnifiedTypeMapEntry mBaseType
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

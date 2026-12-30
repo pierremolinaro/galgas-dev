@@ -23,14 +23,14 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <primary> (?!@galgasDeclarationAST _ioDeclarations,
-                 !@semanticExpressionAST outExpression ) {
+  rule <primary> (?!@GalgasDeclarationAST _ioDeclarations,
+                 !@SemanticExpressionAST outExpression ) {
     $filewrapper$
     $@type$ (?let filewrapperName) indexing (filewrapperReference)
     $[$
     $literal-string$ (?let @LocatedString filePath)
     $]$
-    outExpression = @filewrapperInExpressionAST (
+    outExpression = @FilewrapperInExpressionAST (
       filewrapperName,
       filePath
     )
@@ -44,24 +44,24 @@ syntax extension galgas4Syntax {
 //!   AST
 //--------------------------------------------------------------------------------------------------
 
-final class @filewrapperInExpressionAST : @semanticExpressionAST {
+final class @FilewrapperInExpressionAST : @SemanticExpressionAST {
   private let @LocatedString mFilewrapperName
   private let @LocatedString mFilewrapperPath
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterExpressionInSemanticContext (?!@unifiedTypeMap _ioTypeMap) {
+  override proc enterExpressionInSemanticContext (?!@UnifiedTypeMap _ioTypeMap) {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @LocatedString _inUsefulnessCallerEntityName,
-                                           ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
-                                           ?inferenceType: let @unifiedTypeMapEntry _inType,
-                                           let @analysisContext inAnalysisContext,
-                                           ?!@unifiedTypeMap ioTypeMap,
-                                           ?!@localVarManager _ioVariableMap,
-                                           !@semanticExpressionForGeneration outExpression) {
+                                           ?!@UsefulEntitiesGraph _ioUsefulEntitiesGraph,
+                                           ?inferenceType: let @UnifiedTypeMapEntry _inType,
+                                           let @AnalysisContext inAnalysisContext,
+                                           ?!@UnifiedTypeMap ioTypeMap,
+                                           ?!@LocalVarManager _ioVariableMap,
+                                           !@SemanticExpressionForGeneration outExpression) {
   //--- Parse filewrapper path (à améliorer avec une meilleure implémentation des types)
     var [@String] directoryList
     let @String fileName
@@ -78,8 +78,8 @@ final class @filewrapperInExpressionAST : @semanticExpressionAST {
       self.mFilewrapperName,
       ?*,
       ?*,
-      ?var @wrapperFileMap filewrapperFileMap,
-      ?var @wrapperDirectoryMap filewrapperDirectoryMap,
+      ?var @WrapperFileMap filewrapperFileMap,
+      ?var @WrapperDirectoryMap filewrapperDirectoryMap,
       ?let @Bool isInternal
     )
   //--- Check internal
@@ -116,9 +116,9 @@ final class @filewrapperInExpressionAST : @semanticExpressionAST {
       spoil fileIndex, isTextFile
     end
   //----- Self type
-    let @unifiedTypeMapEntry fileWrapperType = ioTypeMap.typeMapEntryForLKey (self.mFilewrapperName)
+    let @UnifiedTypeMapEntry fileWrapperType = ioTypeMap.typeMapEntryForLKey (self.mFilewrapperName)
   //---
-    outExpression = @filewrapperStaticPathInExpressionForGeneration (
+    outExpression = @FilewrapperStaticPathInExpressionForGeneration (
       if isTextFile
         then inAnalysisContext.predefinedTypes.mStringType
         else ioTypeMap.typeMapEntryForLKey ("Data".here)
@@ -139,8 +139,8 @@ final class @filewrapperInExpressionAST : @semanticExpressionAST {
 //! CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @filewrapperStaticPathInExpressionForGeneration : @semanticExpressionForGeneration {
-  private let @unifiedTypeMapEntry filewrapperType
+final class @FilewrapperStaticPathInExpressionForGeneration : @SemanticExpressionForGeneration {
+  private let @UnifiedTypeMapEntry filewrapperType
   private let @String mFilewrapperName
   private let @U32 mFilewrapperFileIndex
   private let @Bool mIsTextFile

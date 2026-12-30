@@ -24,7 +24,7 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-enum @selfMutability #equatable {
+enum @SelfMutability #equatable {
   case none
   case propertiesAreMutableSelfIsNot
   case selfAndPropertiesAreMutable
@@ -54,27 +54,27 @@ enum @selfMutability #equatable {
 
 //--------------------------------------------------------------------------------------------------
 
-enum @selfAvailability #equatable {
+enum @SelfAvailability #equatable {
   case none
-  case available (@unifiedTypeMapEntry type, @selfMutability selfMutability)
+  case available (@UnifiedTypeMapEntry type, @SelfMutability selfMutability)
 }
 
 //--------------------------------------------------------------------------------------------------
 
-struct @analysisContext {
-  public let @semanticContext semanticContext
-  public let @predefinedTypes predefinedTypes
+struct @AnalysisContext {
+  public let @SemanticContext semanticContext
+  public let @PredefinedTypes predefinedTypes
   public let @String selfObjectCppName #initArgLabel
-  public let @selfAvailability selfAvailability #initArgLabel
+  public let @SelfAvailability selfAvailability #initArgLabel
   public let @String selfObjectCppPrefixForAccessingProperty #initArgLabel // i.e. "ioObject->", ...
 }
 
 //--------------------------------------------------------------------------------------------------
 
-proc checkAssignmentTypeWithImplicitGetterCall (?targetType: @unifiedTypeMapEntry inTargetType,
-                                                ?sourceType: @unifiedTypeMapEntry inSourceType,
+proc checkAssignmentTypeWithImplicitGetterCall (?targetType: @UnifiedTypeMapEntry inTargetType,
+                                                ?sourceType: @UnifiedTypeMapEntry inSourceType,
                                                 let @Location inErrorLocation,
-                                                ?!@semanticExpressionForGeneration ioExpression ) {
+                                                ?!@SemanticExpressionForGeneration ioExpression ) {
 //--- Target is optional ?
   let targetTypeDef = inTargetType.definition
   let targetTypeForBigIntAssignment = if targetTypeDef.unwrappedType != .null
@@ -113,7 +113,7 @@ proc checkAssignmentTypeWithImplicitGetterCall (?targetType: @unifiedTypeMapEntr
   //--- Check for a direct property access or for a conversion func
     if not ok, let prop = inSourceType.definition.propertyMap [targetTypeDef.typeName.string.lowercased] then
       prop.mAccessControl.checkSetAccess (.none, inErrorLocation)
-      let conversionExpression = @propertyAccessExpressionForGeneration (
+      let conversionExpression = @PropertyAccessExpressionForGeneration (
         prop.mPropertyType,
         inErrorLocation,
         ioExpression,
@@ -125,7 +125,7 @@ proc checkAssignmentTypeWithImplicitGetterCall (?targetType: @unifiedTypeMapEntr
       inSourceType.definition.getterMap.searchKey (
         targetTypeDef.typeName.string.lowercased.nowhere,
         ?let kind,
-        ?let [@functionSignatureElement] argumentTypeList,
+        ?let [@FunctionSignatureElement] argumentTypeList,
         ?*,
         ?let hasCompilerArgument,
         ?let returnedType,
@@ -133,7 +133,7 @@ proc checkAssignmentTypeWithImplicitGetterCall (?targetType: @unifiedTypeMapEntr
       )
       ok = (argumentTypeList.count == 0) & (returnedType == inTargetType)
    //--- Add conversion expression
-      let conversionExpression = @getterCallExpressionForGeneration (
+      let conversionExpression = @GetterCallExpressionForGeneration (
         inTargetType,
         inErrorLocation,
         kind,
@@ -163,8 +163,8 @@ proc checkAssignmentTypeWithImplicitGetterCall (?targetType: @unifiedTypeMapEntr
 proc checkDiadicOperator (?operatorIsHandled: let @Bool inOperandIsHandled,
                           let @String inOperatorNameForErrorMessage,
                           let @Location inErrorLocation,
-                          ?!@semanticExpressionForGeneration ioLeftExpression,
-                          ?!@semanticExpressionForGeneration ioRightExpression) {
+                          ?!@SemanticExpressionForGeneration ioLeftExpression,
+                          ?!@SemanticExpressionForGeneration ioRightExpression) {
   let leftResultType  = ioLeftExpression.mResultType
   let rightResultType = ioRightExpression.mResultType
   if not inOperandIsHandled then
@@ -173,7 +173,7 @@ proc checkDiadicOperator (?operatorIsHandled: let @Bool inOperandIsHandled,
       + inOperatorNameForErrorMessage
       + "' operator (right operand type is '@" + rightResultType.definition.typeName.string + ")"
   else
-    var @unifiedTypeMapEntry rightType = rightResultType
+    var @UnifiedTypeMapEntry rightType = rightResultType
     var @Bool ok = leftResultType == rightType
     loop while (not ok) & (rightType.definition.superType != .null) do
       rightType = rightType.definition.superType
@@ -186,7 +186,7 @@ proc checkDiadicOperator (?operatorIsHandled: let @Bool inOperandIsHandled,
   //--- Check for a direct property access or for a conversion func
     if not ok, let prop = rightType.definition.propertyMap [leftResultType.definition.typeName.string.lowercased] then
       prop.mAccessControl.checkSetAccess (.none, inErrorLocation)
-      let conversionExpression = @propertyAccessExpressionForGeneration (
+      let conversionExpression = @PropertyAccessExpressionForGeneration (
         prop.mPropertyType,
         inErrorLocation,
         ioRightExpression,
@@ -198,7 +198,7 @@ proc checkDiadicOperator (?operatorIsHandled: let @Bool inOperandIsHandled,
       rightType.definition.getterMap.searchKey (
         @(leftResultType.definition.typeName.string.lowercased, leftResultType.definition.typeName.location),
         ?let kind,
-        ?let [@functionSignatureElement] argumentTypeList,
+        ?let [@FunctionSignatureElement] argumentTypeList,
         ?*,
         ?let hasCompilerArgument,
         ?let returnedType,
@@ -206,7 +206,7 @@ proc checkDiadicOperator (?operatorIsHandled: let @Bool inOperandIsHandled,
       )
       ok = (argumentTypeList.count == 0) & (returnedType == leftResultType)
    //--- Add conversion expression
-      let conversionExpression = @getterCallExpressionForGeneration (
+      let conversionExpression = @GetterCallExpressionForGeneration (
         leftResultType,
         inErrorLocation,
         kind,
@@ -232,50 +232,50 @@ proc checkDiadicOperator (?operatorIsHandled: let @Bool inOperandIsHandled,
 //--------------------------------------------------------------------------------------------------
 
 private proc convertBigInt (?!@Bool ioHandled,
-                            ?!@semanticExpressionForGeneration ioExpression,
-                            ?fromType: @unifiedTypeMapEntry inType) {
-  if not ioHandled, let bigIntSource = ioExpression as? @literalBigIntExpressionForGeneration then
+                            ?!@SemanticExpressionForGeneration ioExpression,
+                            ?fromType: @UnifiedTypeMapEntry inType) {
+  if not ioHandled, let bigIntSource = ioExpression as? @LiteralBigIntExpressionForGeneration then
     if "U8" == inType.definition.typeName then
       let bigIntValue = bigIntSource.mValue
       if (bigIntValue < 0) | (bigIntValue > @U8.max.bigint) then
         error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an U8"
       end
-      ioExpression = @literalU8ExpressionForGeneration (inType, ioExpression.mLocation, bigIntValue.u8)
+      ioExpression = @LiteralU8ExpressionForGeneration (inType, ioExpression.mLocation, bigIntValue.u8)
       ioHandled = true
     elsif "U16" == inType.definition.typeName then
       let bigIntValue = bigIntSource.mValue
       if (bigIntValue < 0) | (bigIntValue > @U16.max.bigint) then
         error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an U16"
       end
-      ioExpression = @literalU16ExpressionForGeneration (inType, ioExpression.mLocation, bigIntValue.u16)
+      ioExpression = @LiteralU16ExpressionForGeneration (inType, ioExpression.mLocation, bigIntValue.u16)
       ioHandled = true
     elsif "U32" == inType.definition.typeName then
       let bigIntValue = bigIntSource.mValue
       if (bigIntValue < 0) | (bigIntValue > @U32.max.bigint) then
         error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an U32"
       end
-      ioExpression = @literalU32ExpressionForGeneration (inType, ioExpression.mLocation, bigIntValue.u32)
+      ioExpression = @LiteralU32ExpressionForGeneration (inType, ioExpression.mLocation, bigIntValue.u32)
       ioHandled = true
     elsif "S32" == inType.definition.typeName then
       let bigIntValue = bigIntSource.mValue
       if (bigIntValue < -(1 << 31)) | (bigIntValue >= (1 << 31)) then
         error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an S32"
       end
-      ioExpression = @literalS32ExpressionForGeneration (inType, ioExpression.mLocation, bigIntValue.s32)
+      ioExpression = @LiteralS32ExpressionForGeneration (inType, ioExpression.mLocation, bigIntValue.s32)
       ioHandled = true
     elsif "U64" == inType.definition.typeName then
       let bigIntValue = bigIntSource.mValue
       if (bigIntValue < 0) | (bigIntValue > @U64.max.bigint) then
         error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an U64"
       end
-      ioExpression = @literalU64ExpressionForGeneration (inType, ioExpression.mLocation, bigIntValue.u64)
+      ioExpression = @LiteralU64ExpressionForGeneration (inType, ioExpression.mLocation, bigIntValue.u64)
       ioHandled = true
     elsif "S64" == inType.definition.typeName then
       let bigIntValue = bigIntSource.mValue
       if (bigIntValue < @S64.min.bigint) | (bigIntValue > @S64.max.bigint) then
         error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an S64"
       end
-      ioExpression = @literalS64ExpressionForGeneration (inType, ioExpression.mLocation, bigIntValue.s64)
+      ioExpression = @LiteralS64ExpressionForGeneration (inType, ioExpression.mLocation, bigIntValue.s64)
       ioHandled = true
     end
   end
@@ -287,29 +287,29 @@ private proc convertBigInt (?!@Bool ioHandled,
 //
 //--------------------------------------------------------------------------------------------------
 
-struct @predefinedTypes {
-  public let @unifiedTypeMapEntry mLocationType
-  public let @unifiedTypeMapEntry mBoolType
-  public let @unifiedTypeMapEntry mCharType
-  public let @unifiedTypeMapEntry mStringType
-  public let @unifiedTypeMapEntry mUIntType
-  public let @unifiedTypeMapEntry mSIntType
-  public let @unifiedTypeMapEntry mUInt64Type
-  public let @unifiedTypeMapEntry mSInt64Type
-  public let @unifiedTypeMapEntry mDoubleType
-  public let @unifiedTypeMapEntry mLBoolType
-  public let @unifiedTypeMapEntry mLCharType
-  public let @unifiedTypeMapEntry mLStringType
-  public let @unifiedTypeMapEntry mLUIntType
-  public let @unifiedTypeMapEntry mLSIntType
-  public let @unifiedTypeMapEntry mLUInt64Type
-  public let @unifiedTypeMapEntry mLSInt64Type
-  public let @unifiedTypeMapEntry mLDoubleType
-  public let @unifiedTypeMapEntry mLBigIntType
-  public let @unifiedTypeMapEntry mBigIntType
-  public let @unifiedTypeMapEntry mStringSetType
-  public let @unifiedTypeMapEntry mStringArrayType
-  public let @unifiedTypeMapEntry mLStringArrayType
+struct @PredefinedTypes {
+  public let @UnifiedTypeMapEntry mLocationType
+  public let @UnifiedTypeMapEntry mBoolType
+  public let @UnifiedTypeMapEntry mCharType
+  public let @UnifiedTypeMapEntry mStringType
+  public let @UnifiedTypeMapEntry mUIntType
+  public let @UnifiedTypeMapEntry mSIntType
+  public let @UnifiedTypeMapEntry mUInt64Type
+  public let @UnifiedTypeMapEntry mSInt64Type
+  public let @UnifiedTypeMapEntry mDoubleType
+  public let @UnifiedTypeMapEntry mLBoolType
+  public let @UnifiedTypeMapEntry mLCharType
+  public let @UnifiedTypeMapEntry mLStringType
+  public let @UnifiedTypeMapEntry mLUIntType
+  public let @UnifiedTypeMapEntry mLSIntType
+  public let @UnifiedTypeMapEntry mLUInt64Type
+  public let @UnifiedTypeMapEntry mLSInt64Type
+  public let @UnifiedTypeMapEntry mLDoubleType
+  public let @UnifiedTypeMapEntry mLBigIntType
+  public let @UnifiedTypeMapEntry mBigIntType
+  public let @UnifiedTypeMapEntry mStringSetType
+  public let @UnifiedTypeMapEntry mStringArrayType
+  public let @UnifiedTypeMapEntry mLStringArrayType
 }
 
 //--------------------------------------------------------------------------------------------------

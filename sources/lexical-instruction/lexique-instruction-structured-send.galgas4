@@ -24,8 +24,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_send_instruction> (!@lexicalInstructionAST outInstruction) {
-    var [@lexicalSendSearchAST] lexicalSendSearchList = @()
+  rule <lexical_send_instruction> (!@LexicalInstructionAST outInstruction) {
+    var [@LexicalSendSearchAST] lexicalSendSearchList = @()
     $#searchString$
     repeat
       $identifier$ (?let @LocatedString attributeName)
@@ -36,16 +36,16 @@ syntax extension galgas4Syntax {
     while
       $#searchString$
     end
-    let @lexicalSendDefaultActionAST lexicalSendDefaultAction
+    let @LexicalSendDefaultActionAST lexicalSendDefaultAction
     select
       $\$terminal\$$ (?let @LocatedString defaultSentTerminal)
-      lexicalSendDefaultAction = @lexicalSendTerminalByDefaultAST (defaultSentTerminal)
+      lexicalSendDefaultAction = @LexicalSendTerminalByDefaultAST (defaultSentTerminal)
     or
       $error$
       $identifier$ (?let @LocatedString defaultErrorMessageName)
-      lexicalSendDefaultAction = @lexicalErrorByDefaultAST (defaultErrorMessageName)
+      lexicalSendDefaultAction = @LexicalErrorByDefaultAST (defaultErrorMessageName)
     end
-    outInstruction = @lexicalStructuredSendInstructionAST (
+    outInstruction = @LexicalStructuredSendInstructionAST (
       lexicalSendSearchList,
       lexicalSendDefaultAction
     )
@@ -59,14 +59,14 @@ syntax extension galgas4Syntax {
 //! AST
 //--------------------------------------------------------------------------------------------------
 
-final class @lexicalStructuredSendInstructionAST : @lexicalInstructionAST {
-  private let [@lexicalSendSearchAST] mLexicalSendSearchList
-  private let @lexicalSendDefaultActionAST mLexicalSendDefaultAction
+final class @LexicalStructuredSendInstructionAST : @LexicalInstructionAST {
+  private let [@LexicalSendSearchAST] mLexicalSendSearchList
+  private let @LexicalSendDefaultActionAST mLexicalSendDefaultAction
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalInstruction (?!@lexiqueAnalysisContext ioLexiqueAnalysisContext,
-                                         ?!@lexicalTagMap _ioTagMap) {
+  override proc checkLexicalInstruction (?!@LexiqueAnalysisContext ioLexiqueAnalysisContext,
+                                         ?!@LexicalTagMap _ioTagMap) {
     for lexicalSendSearch in self.mLexicalSendSearchList do
       !?ioLexiqueAnalysisContext.mLexicalTokenListMap.setMShouldBeGeneratedForKey (true, lexicalSendSearch.mSearchListName.string)
       ioLexiqueAnalysisContext.mLexicalAttributeMap.searchKey (lexicalSendSearch.mAttributeName, ?*)
@@ -77,7 +77,7 @@ final class @lexicalStructuredSendInstructionAST : @lexicalInstructionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
   override func generateSwiftInstructionCode (?let @String inScannerClassName,
-                                              ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
+                                              ?let @LexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
     result = ""
     for lexicalSendSearch in self.mLexicalSendSearchList do
       result += "if (tokenCode == 0) {\n"
@@ -100,7 +100,7 @@ final class @lexicalStructuredSendInstructionAST : @lexicalInstructionAST {
 
   
   override func generateLexicalInstructionCode (?let @String inScannerClassName,
-                               ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
+                               ?let @LexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
     result = ""
     for lexicalSendSearch in self.mLexicalSendSearchList do
       result += "if (token.mTokenCode == -1) {\n"

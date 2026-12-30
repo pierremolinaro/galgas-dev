@@ -1,6 +1,6 @@
 
 
-map @aMap #overridable {
+map @AMap #overridable {
   public let @U32 value
   #insertSetter insertKey #errorMessage "the '%K' key is already inserted"
   #searchMethod searchKey #errorMessage "the '%K' key is not inserted"
@@ -9,12 +9,12 @@ map @aMap #overridable {
 
 proc testsuite_map() {
   println ("*************************************** begin of map")
-  var @aMap m = ()
+  var @AMap m = ()
   !?m.insertKey (@("g", .here), 37)
   println (m.description)
   !?m.setValueForKey (56, "g")
   println (m.description)
-  var mm = @aMap (!overridenMap: m)
+  var mm = @AMap (!overridenMap: m)
   println (mm.description)
   var @U32 v
   mm.searchKey (@LocatedString ("g", .here), ?v)
@@ -31,7 +31,7 @@ proc testsuite_map() {
   let @Location loc = m.locationForKey ("g")
   println (loc.description)
 //---
-  var @aMap otherMap = ()
+  var @AMap otherMap = ()
   !?otherMap.insertKey ("A".nowhere, 1)
   !?otherMap.insertKey ("B".nowhere, 2)
   !?otherMap.insertKey ("C".nowhere, 3)

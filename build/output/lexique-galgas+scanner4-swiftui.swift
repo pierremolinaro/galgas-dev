@@ -1029,19 +1029,19 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
           }
         }
         loop = true
-      }else if scanningOk && (self.testForInput (fromChar: 97, toChar:122)) {
-        self.routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, self.function_toUpper (self.previousChar))
-        while (loop && scanningOk) {
-          if scanningOk && (self.testForInput (fromChar: 97, toChar:122) || self.testForInput (fromChar: 65, toChar:90) || self.testForInputChar (45) || self.testForInputChar (95) || self.testForInput (fromChar: 48, toChar:57)) {
-            self.routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, self.previousChar)
-          }else{
-            loop = false
-          }
-        }
-        loop = true
       }else{
         scanningOk = false
       }
+      tokenCode = galgasScanner4_1__40_type
+    }else if scanningOk && (self.testForChar_isUpperCaseUnicodeLetter ()) {
+      while (loop && scanningOk) {
+        self.routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, self.previousChar)
+        if scanningOk && (self.testForChar_isUnicodeLetter () || self.testForInputChar (95) || self.testForInput (fromChar: 48, toChar:57)) {
+        }else{
+          loop = false
+        }
+      }
+      loop = true
       tokenCode = galgasScanner4_1__40_type
     }else if scanningOk && (self.testForInputString ("?!", advance: true)) {
       let locationForTag_onlyInterrogationExclamationMark = self.savedScanningPoint ()

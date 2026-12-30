@@ -22,14 +22,14 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_instruction> (?![@lexicalInstructionAST] ioInstructionList) {
+  rule <lexical_instruction> (?![@LexicalInstructionAST] ioInstructionList) {
     $select$
-    var [@lexicalSelectBranchAST] lexicalWhileBranchList = @()
+    var [@LexicalSelectBranchAST] lexicalWhileBranchList = @()
     repeat
       $case$
-      <lexical_expression> (?let @lexicalExpressionAST selectExpression)
+      <lexical_expression> (?let @LexicalExpressionAST selectExpression)
       $:$
-      var [@lexicalInstructionAST] selectInstructionList = @()
+      var [@LexicalInstructionAST] selectInstructionList = @()
       repeat
       while
         <lexical_instruction> (!?selectInstructionList)
@@ -38,13 +38,13 @@ syntax extension galgas4Syntax {
     while
     end
     $default$
-    var [@lexicalInstructionAST] defaultInstructionList = @()
+    var [@LexicalInstructionAST] defaultInstructionList = @()
     repeat
     while
       <lexical_instruction> (!?defaultInstructionList)
     end
     $end$
-    ioInstructionList ++= @lexicalSelectInstructionAST (
+    ioInstructionList ++= @LexicalSelectInstructionAST (
       lexicalWhileBranchList,
       defaultInstructionList
     )
@@ -58,22 +58,22 @@ syntax extension galgas4Syntax {
 //! AST
 //--------------------------------------------------------------------------------------------------
 
-final class @lexicalSelectInstructionAST : @lexicalInstructionAST {
-  private let [@lexicalSelectBranchAST] mLexicalSelectBranchList
-  private let [@lexicalInstructionAST] mDefaultInstructionList
+final class @LexicalSelectInstructionAST : @LexicalInstructionAST {
+  private let [@LexicalSelectBranchAST] mLexicalSelectBranchList
+  private let [@LexicalInstructionAST] mDefaultInstructionList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalInstruction (?!@lexiqueAnalysisContext ioLexiqueAnalysisContext,
-                                         ?!@lexicalTagMap ioTagMap)  {
+  override proc checkLexicalInstruction (?!@LexiqueAnalysisContext ioLexiqueAnalysisContext,
+                                         ?!@LexicalTagMap ioTagMap)  {
     for lexicalSelectBranch in self.mLexicalSelectBranchList do
       lexicalSelectBranch.mSelectExpression.checkLexicalExpression (!?ioLexiqueAnalysisContext)
-      var tagMap = @lexicalTagMap (!overridenMap: ioTagMap)
+      var tagMap = @LexicalTagMap (!overridenMap: ioTagMap)
       for entry in lexicalSelectBranch.mSelectInstructionList do
         entry.checkLexicalInstruction (!?ioLexiqueAnalysisContext, !?tagMap)
       end
     end
-    var tagMap = @lexicalTagMap (!overridenMap: ioTagMap)
+    var tagMap = @LexicalTagMap (!overridenMap: ioTagMap)
     for entry in self.mDefaultInstructionList do
       entry.checkLexicalInstruction (!?ioLexiqueAnalysisContext, !?tagMap)
     end
@@ -82,7 +82,7 @@ final class @lexicalSelectInstructionAST : @lexicalInstructionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
   override func generateSwiftInstructionCode (?let @String inScannerClassName,
-                                              ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
+                                              ?let @LexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
     result = ""
   //---
     for lexicalSelectBranch in self.mLexicalSelectBranchList
@@ -127,7 +127,7 @@ final class @lexicalSelectInstructionAST : @lexicalInstructionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
   override func generateLexicalInstructionCode (?let @String inScannerClassName,
-                                  ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
+                                  ?let @LexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
     result = ""
   //---
     for lexicalSelectBranch in self.mLexicalSelectBranchList

@@ -23,7 +23,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <declaration> (?!@galgasDeclarationAST ioDeclarations) {
+  rule <declaration> (?!@GalgasDeclarationAST ioDeclarations) {
     let @Bool isAbstract
     let @Bool clonable
     let @Bool finalClass
@@ -65,7 +65,7 @@ syntax extension galgas4Syntax {
     end
     ${$
   //--- Class properties
-    var [@propertyInCollectionAST] propertyList = @()
+    var [@PropertyInCollectionAST] propertyList = @()
     repeat
     while
       <property_declaration> (!?ioDeclarations, !?propertyList)
@@ -73,7 +73,7 @@ syntax extension galgas4Syntax {
       <method_declaration> (className, !?ioDeclarations)
     end
     $}$
-    ioDeclarations.mDeclarationList ++= @classDeclarationAST (
+    ioDeclarations.mDeclarationList ++= @ClassDeclarationAST (
       !isPredefined: false,
       isAbstract,
       finalClass,
@@ -93,18 +93,18 @@ syntax extension galgas4Syntax {
 //! @classDeclarationAST
 //--------------------------------------------------------------------------------------------------
 
-final class @classDeclarationAST : @semanticDeclarationAST {
+final class @ClassDeclarationAST : @SemanticDeclarationAST {
   private let @Bool mIsAbstract
   private let @Bool mIsFinal
   private let @LocatedString mClassTypeName
   private let @LocatedString mSuperClassName // Empty if no super class
   private let @Bool mGenerateInSeparateFile
-  private let [@propertyInCollectionAST] mPropertyList
+  private let [@PropertyInCollectionAST] mPropertyList
   private let @Bool clonable
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc declareType (?!@unifiedTypeMap ioTypeMap) {
+  override proc declareType (?!@UnifiedTypeMap ioTypeMap) {
     !?ioTypeMap.declareNewType (
       !typeName: self.mClassTypeName,
       !isPredefined: self.isPredefined,
@@ -126,13 +126,13 @@ final class @classDeclarationAST : @semanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInGraph
-            (?!@semanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
-            ?!@equatableExtensionMap _ioEquatableExtensionMap,
-            ?!@extensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
-            ?!@extensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
-            ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
-            ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
-            ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
+            (?!@SemanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
+            ?!@EquatableExtensionMap _ioEquatableExtensionMap,
+            ?!@ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
+            ?!@ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
+            ?!@ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
+            ?!@ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
+            ?![@SemanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
     let key = @LocatedString ("@" + self.mClassTypeName, self.mClassTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   //--- Add edge from super class
@@ -155,20 +155,20 @@ final class @classDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterDeclarationInSemanticContext (?!@equatableExtensionMap ioEquatableExtensionMap,
-                               @extensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
-                               @extensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
-                               @extensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
-                               @extensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
-                               ?!@unifiedTypeMap ioTypeMap,
-                               ?!@semanticContext ioSemanticContext) {
-    var @getterMap getterMap
-    var @setterMap setterMap
-    var @instanceMethodMap instanceMethodMap
-    let [@typedProperty] inheritedTypedPropertyList
-    var @propertyMap attributeMap = @()
+  override proc enterDeclarationInSemanticContext (?!@EquatableExtensionMap ioEquatableExtensionMap,
+                               @ExtensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
+                               @ExtensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
+                               @ExtensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
+                               @ExtensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
+                               ?!@UnifiedTypeMap ioTypeMap,
+                               ?!@SemanticContext ioSemanticContext) {
+    var @GetterMap getterMap
+    var @SetterMap setterMap
+    var @InstanceMethodMap instanceMethodMap
+    let [@TypedProperty] inheritedTypedPropertyList
+    var @PropertyMap attributeMap = @()
   //--- Handle super class
-    let @unifiedTypeMapEntry superClassType
+    let @UnifiedTypeMapEntry superClassType
     let @Bool generateHeaderInSeparateFile
     if self.mSuperClassName.string == "" then
       superClassType = .null
@@ -229,9 +229,9 @@ final class @classDeclarationAST : @semanticDeclarationAST {
       end
     end
   //--- Current class Index
-    !?ioTypeMap.makeEntry (self.mClassTypeName, ?let @unifiedTypeMapEntry classType)
+    !?ioTypeMap.makeEntry (self.mClassTypeName, ?let @UnifiedTypeMapEntry classType)
   //--- Build attribute Map and constructor argument list
-    var [@functionSignatureElement] synthetizedInitializerArgumentList = @()
+    var [@FunctionSignatureElement] synthetizedInitializerArgumentList = @()
     for property in inheritedTypedPropertyList do
       if property.initialization == .none then
         synthetizedInitializerArgumentList ++= @(
@@ -262,8 +262,8 @@ final class @classDeclarationAST : @semanticDeclarationAST {
       end
     end
   //--- Typed attribute list
-    var [@typedProperty] currentClassTypedPropertyList = @()
-    var [@typedProperty] allTypedAttributeList = inheritedTypedPropertyList
+    var [@TypedProperty] currentClassTypedPropertyList = @()
+    var [@TypedProperty] allTypedAttributeList = inheritedTypedPropertyList
     for property in self.mPropertyList do
       !?ioTypeMap.makeEntry (property.typeName, ?let attributeTypeIndex)
       currentClassTypedPropertyList ++= @(
@@ -280,11 +280,11 @@ final class @classDeclarationAST : @semanticDeclarationAST {
         !hasSelector: property.hasSelector)
     end
   //--- Clonable ?
-    var @initializerMap initializerMap = @()
-    var @typeFeatures features = .referenceEquatable
+    var @InitializerMap initializerMap = @()
+    var @TypeFeatures features = .referenceEquatable
     if self.clonable then
       features |= .clonable
-      var [@functionSignatureElement] cloneInitializerArgumentList = @()
+      var [@FunctionSignatureElement] cloneInitializerArgumentList = @()
       cloneInitializerArgumentList ++= @(
         "cloned".nowhere,
         classType,
@@ -329,7 +329,7 @@ final class @classDeclarationAST : @semanticDeclarationAST {
       !acceptComparable: false
     )
   //--- Enter in type map
-    let typeDefinition = @unifiedTypeDefinition (
+    let typeDefinition = @UnifiedTypeDefinition (
       !typeName: self.mClassTypeName,
       !isPredefined: self.isPredefined,
       !isConcrete: not self.mIsAbstract,
@@ -363,12 +363,12 @@ final class @classDeclarationAST : @semanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc semanticAnalysis (?![@LocatedString] ioUsefulnessRootEntities,
-                ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
+                ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
                 let @String _inProductDirectory,
-                let @semanticContext inSemanticContext,
-                ?!@unifiedTypeMap ioTypeMap,
-                let @predefinedTypes inPredefinedTypes,
-                ?![@semanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
+                let @SemanticContext inSemanticContext,
+                ?!@UnifiedTypeMap ioTypeMap,
+                let @PredefinedTypes inPredefinedTypes,
+                ?![@SemanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
   //--- Useful entities graph
     let classTypeNameForUsefulness = typeNameForUsefulEntitiesGraph (self.mClassTypeName)
     !?ioUsefulEntitiesGraph.addNode (classTypeNameForUsefulness, classTypeNameForUsefulness)
@@ -380,16 +380,16 @@ final class @classDeclarationAST : @semanticDeclarationAST {
       !?ioUsefulEntitiesGraph.addEdge (!from: classTypeNameForUsefulness, !to: superClassNameForUsefulness)
     end
   //----- Self type
-    let @unifiedTypeMapEntry selfType = ioTypeMap.typeMapEntryForLKey (self.mClassTypeName)
+    let @UnifiedTypeMapEntry selfType = ioTypeMap.typeMapEntryForLKey (self.mClassTypeName)
   //--- Super class type
-    let @unifiedTypeMapEntry superClassEntry = if self.mSuperClassName.string == ""
-      then @unifiedTypeMapEntry.null
+    let @UnifiedTypeMapEntry superClassEntry = if self.mSuperClassName.string == ""
+      then @UnifiedTypeMapEntry.null
       else ioTypeMap.typeMapEntryForLKey (self.mSuperClassName)
     end
   //----- Super type, and class features
   // A class that has a super may not have any feature
   // A class without a super class admits the 'generatedInSeparateFile' feature
-    var [@typedProperty] allAttributeList
+    var [@TypedProperty] allAttributeList
     if superClassEntry == .null then
       allAttributeList = @()
     else
@@ -398,7 +398,7 @@ final class @classDeclarationAST : @semanticDeclarationAST {
         error self.mClassTypeName : "a class that has a super class does not accept any feature"
       end
     end
-    var [@typedProperty] synthetizedInheritedInitializerArgumentList = @()
+    var [@TypedProperty] synthetizedInheritedInitializerArgumentList = @()
     for property in allAttributeList do
       if property.initialization == .none then
         synthetizedInheritedInitializerArgumentList ++= @(
@@ -410,8 +410,8 @@ final class @classDeclarationAST : @semanticDeclarationAST {
       end
     end
   //----- Enter properties
-    var [@typedProperty] typedAttributeList = @()
-    var @propertyIndexMap attributeMap = @()
+    var [@TypedProperty] typedAttributeList = @()
+    var @PropertyIndexMap attributeMap = @()
     for property in self.mPropertyList do
       let propertyTypeNameForUsefulness = typeNameForUsefulEntitiesGraph (property.typeName)
       !?ioUsefulEntitiesGraph.addEdge (!from: classTypeNameForUsefulness, !to: propertyTypeNameForUsefulness)
@@ -431,7 +431,7 @@ final class @classDeclarationAST : @semanticDeclarationAST {
       !?attributeMap.insertKey (property.name, t)
     end
   //--- Build property initialization code
-    var [@typedProperty] synthetizedInitialzerArgumentList = @()
+    var [@TypedProperty] synthetizedInitialzerArgumentList = @()
     for property in selfType.definition.allTypedPropertyList do
     if property.initialization == .none then
       synthetizedInitialzerArgumentList ++= @(
@@ -453,7 +453,7 @@ final class @classDeclarationAST : @semanticDeclarationAST {
     )
   //-----
     let constructorNeedsCompilerVar = not unusedVariableCppNameSet.contains (gCompilerCppName)
-    ioSemanticDeclarationListForGeneration ++= @classTypeForGeneration (
+    ioSemanticDeclarationListForGeneration ++= @ClassTypeForGeneration (
       !infoMessage: "class " + self.mClassTypeName,
       selfType,
       self.mIsAbstract,
@@ -494,17 +494,17 @@ final class @classDeclarationAST : @semanticDeclarationAST {
 //! @classTypeForGeneration
 //--------------------------------------------------------------------------------------------------
 
-final class @classTypeForGeneration : @semanticTypeForGeneration {
+final class @ClassTypeForGeneration : @SemanticTypeForGeneration {
   private let @Bool mIsAbstract
-  private let @unifiedTypeMapEntry mSuperClass // Null if no super class
-  private let [@typedProperty] mAllTypedAttributeList // Inherited followed by current attributes
-  private let [@typedProperty] mCurrentTypedAttributeList
+  private let @UnifiedTypeMapEntry mSuperClass // Null if no super class
+  private let [@TypedProperty] mAllTypedAttributeList // Inherited followed by current attributes
+  private let [@TypedProperty] mCurrentTypedAttributeList
   private let @Bool generateHeaderInSeparateFile // Significant only for classes
   private let @Bool initializerNeedsCompilerVariable
   private let @String propertyInitializationCode
-  private let [@typedProperty] synthetizedInitializerArgumentList
-  private let [@typedProperty] inheritedSynthetizedInitializerArgumentList
-  private let @initializerMap initializerMap
+  private let [@TypedProperty] synthetizedInitializerArgumentList
+  private let [@TypedProperty] inheritedSynthetizedInitializerArgumentList
+  private let @InitializerMap initializerMap
   private let @Bool clonable
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -596,7 +596,7 @@ final class @classTypeForGeneration : @semanticTypeForGeneration {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendSpecificImplementation (let @unifiedTypeMap _inTypeMap,
+  override proc appendSpecificImplementation (let @UnifiedTypeMap _inTypeMap,
                                                ?!@StringSet ioInclusionSet,
                                                !@String outImplementation) {
     self.mSelfTypeEntry.addHeaderFileName (!?ioInclusionSet)
@@ -623,10 +623,10 @@ final class @classTypeForGeneration : @semanticTypeForGeneration {
 //--------------------------------------------------------------------------------------------------
 
 func generateClassGetterDeclaration (?let @LocatedString inGetterName,
-                                    ?let [@functionSignatureElement] inArgumentTypeList,
+                                    ?let [@FunctionSignatureElement] inArgumentTypeList,
                                     ?let @Bool inHasCompilerArgument,
-                                    ?let @unifiedTypeMapEntry inReturnedType,
-                                    ?let @methodQualifier inQualifier ) -> @String {
+                                    ?let @UnifiedTypeMapEntry inReturnedType,
+                                    ?let @MethodQualifier inQualifier ) -> @String {
   var generateMethodDeclaration = true
   var suffix = ""
 //---
@@ -675,9 +675,9 @@ func generateClassGetterDeclaration (?let @LocatedString inGetterName,
 //--------------------------------------------------------------------------------------------------
 
 func generateClassInstanceMethodDeclaration (?let @LocatedString inMethodName,
-                                            ?let [@formalParameterSignatureElement] inArgumentTypeList,
+                                            ?let [@FormalParameterSignatureElement] inArgumentTypeList,
                                             ?let @Bool inHasCompilerArgument,
-                                            ?let @methodQualifier inQualifier ) -> @String {
+                                            ?let @MethodQualifier inQualifier ) -> @String {
   var generateMethodDeclaration = true
   var suffix = ""
 //---
@@ -735,7 +735,7 @@ func generateClassInstanceMethodDeclaration (?let @LocatedString inMethodName,
 
 private func referenceClassTypeHeader1 (@String type_identifier,
                                         @String super_type_identifier,
-                                        [@typedProperty] current_property_list) -> @String {
+                                        [@TypedProperty] current_property_list) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //#(!" Phase 1: @" + type_identifier)# reference class
@@ -770,9 +770,9 @@ end)#
 private func referenceClassTypeHeader2part1 (@String type_name,
                                              @String type_identifier,
                                              @String super_type_identifier,
-                                             @getterMap getter_map,
-                                             @instanceMethodMap instance_method_map,
-                                             @initializerMap initializer_map) -> @String {
+                                             @GetterMap getter_map,
+                                             @InstanceMethodMap instance_method_map,
+                                             @InitializerMap initializer_map) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //#(!" Phase 2: pointer class for @" + type_name + " class")#
@@ -820,9 +820,9 @@ end
 
 private func referenceClassTypeHeader2part2 (@String type_name,
                                              @String type_identifier,
-                                             [@typedProperty] current_property_list,
+                                             [@TypedProperty] current_property_list,
                                              @Bool is_abstract,
-                                             [@typedProperty] initializer_argument_list) -> @String {
+                                             [@TypedProperty] initializer_argument_list) -> @String {
   result = """
 //--- Properties
 #(
@@ -863,13 +863,13 @@ private func referenceClassTypeHeader2part2 (@String type_name,
 private func referenceClassTypeSpecificImplementation (@String type_name,
                                                        ?@String type_identifier,
                                                        ?@String super_type_identifier,
-                                                       ?currentPropertyList: [@typedProperty] current_property_list,
-                                                       ?allPropertyList: [@typedProperty] all_property_list,
+                                                       ?currentPropertyList: [@TypedProperty] current_property_list,
+                                                       ?allPropertyList: [@TypedProperty] all_property_list,
                                                        ?@Bool is_abstract,
                                                        ?@String constructor_initialization_code,
                                                        ?@Bool generate_synthetized_initializer,
-                                                       ?[@typedProperty] initializer_argument_list,
-                                                       ?[@typedProperty] inherited_initializer_argument_list,
+                                                       ?[@TypedProperty] initializer_argument_list,
+                                                       ?[@TypedProperty] inherited_initializer_argument_list,
                                                        ?@Bool clonable) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------

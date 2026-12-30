@@ -26,7 +26,7 @@
 //
 //----------------------------------------------------------------------------------------------
 
-struct @genericExtensionMethodListMap {
+struct @GenericExtensionMethodListMap {
   private(set) var [@String : [@LocatedString]] dictionary = @()
 
   //·····························································································
@@ -54,19 +54,19 @@ struct @genericExtensionMethodListMap {
 //
 //--------------------------------------------------------------------------------------------------
 
-proc @semanticDeclarationAST.buildExtensionListMaps
-  (?!@genericExtensionMethodListMap _ioAbstractExtensionSetterListMap,
-  ?!@genericExtensionMethodListMap _ioExtensionSetterListMap,
-  ?!@genericExtensionMethodListMap _ioOverridingExtensionSetterListMap,
-  ?!@genericExtensionMethodListMap _ioOverridingAbstractExtensionSetterListMap,
-  ?!@genericExtensionMethodListMap _ioAbstractExtensionMethodListMapAST,
-  ?!@genericExtensionMethodListMap _ioExtensionMethodListMap,
-  ?!@genericExtensionMethodListMap _ioOverridingExtensionMethodListMap,
-  ?!@genericExtensionMethodListMap _ioOverridingAbstractExtensionMethodListMap,
-  ?!@genericExtensionMethodListMap _ioAbstractExtensionGetterListMap,
-  ?!@genericExtensionMethodListMap _ioExtensionGetterListMap,
-  ?!@genericExtensionMethodListMap _ioOverridingExtensionGetterListMap,
-  ?!@genericExtensionMethodListMap _ioOverridingAbstractExtensionGetterListMap ) {
+proc @SemanticDeclarationAST.buildExtensionListMaps
+  (?!@GenericExtensionMethodListMap _ioAbstractExtensionSetterListMap,
+  ?!@GenericExtensionMethodListMap _ioExtensionSetterListMap,
+  ?!@GenericExtensionMethodListMap _ioOverridingExtensionSetterListMap,
+  ?!@GenericExtensionMethodListMap _ioOverridingAbstractExtensionSetterListMap,
+  ?!@GenericExtensionMethodListMap _ioAbstractExtensionMethodListMapAST,
+  ?!@GenericExtensionMethodListMap _ioExtensionMethodListMap,
+  ?!@GenericExtensionMethodListMap _ioOverridingExtensionMethodListMap,
+  ?!@GenericExtensionMethodListMap _ioOverridingAbstractExtensionMethodListMap,
+  ?!@GenericExtensionMethodListMap _ioAbstractExtensionGetterListMap,
+  ?!@GenericExtensionMethodListMap _ioExtensionGetterListMap,
+  ?!@GenericExtensionMethodListMap _ioOverridingExtensionGetterListMap,
+  ?!@GenericExtensionMethodListMap _ioOverridingAbstractExtensionGetterListMap ) {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -75,13 +75,13 @@ proc @semanticDeclarationAST.buildExtensionListMaps
 //
 //----------------------------------------------------------------------------------------------
 
-struct @descendantClassListMap {
-  private(set) var [@String : [@unifiedTypeMapEntry]] dictionary = @()
+struct @DescendantClassListMap {
+  private(set) var [@String : [@UnifiedTypeMapEntry]] dictionary = @()
 
   //·····························································································
 
   mutating proc insertKey  (let @String inKey,
-                    let @unifiedTypeMapEntry inType ) {
+                    let @UnifiedTypeMapEntry inType ) {
 //    if self.dictionary.contains (inKey) then
 //      self.dictionary.searchKey (inKey, ?var aList)
 //      !?aList.append (inType)
@@ -96,7 +96,7 @@ struct @descendantClassListMap {
 
   //·····························································································
 
-  func listForKey (?let @String inKey) -> [@unifiedTypeMapEntry] {
+  func listForKey (?let @String inKey) -> [@UnifiedTypeMapEntry] {
 //    if self.dictionary.contains (inKey) then
 //      self.dictionary.searchKey (inKey, ?result)
 //   else
@@ -116,7 +116,7 @@ struct @descendantClassListMap {
 // Used for checking a extension-proc is defined once for a type
 //--------------------------------------------------------------------------------------------------
 
-map @extensionMethodMapForGlobalCheckings {
+map @ExtensionMethodMapForGlobalCheckings {
   #insertSetter insertKey #errorMessage "the '%K' extension proc is already declared in %L"
 }
 
@@ -127,7 +127,7 @@ map @extensionMethodMapForGlobalCheckings {
 // Used for checking a extension mutating proc is defined once for a type
 //--------------------------------------------------------------------------------------------------
 
-map @extensionSetterMapForGlobalCheckings {
+map @ExtensionSetterMapForGlobalCheckings {
   #insertSetter insertKey #errorMessage "the '%K' extension mutating proc is already declared in %L"
 }
 
@@ -138,7 +138,7 @@ map @extensionSetterMapForGlobalCheckings {
 // Used for checking a extension-proc is defined once for a type
 //--------------------------------------------------------------------------------------------------
 
-map @extensionGetterMapForGlobalCheckings {
+map @ExtensionGetterMapForGlobalCheckings {
   #insertSetter insertKey #errorMessage "the '%K' extension func is already declared in %L"
 }
 
@@ -148,11 +148,11 @@ proc checkextensionSetterDefinitionForClass
   (let @String inClassNameForErrorSignaling,
   let @String inClassName,
   let @LocatedString inAbstractExtensionSetterName,
-  let @descendantClassListMap inDescendantClassListMap,
-  let @genericExtensionMethodListMap inOverridingExtensionMethodListMap,
-  let @unifiedTypeMap inUnifiedTypeMap
+  let @DescendantClassListMap inDescendantClassListMap,
+  let @GenericExtensionMethodListMap inOverridingExtensionMethodListMap,
+  let @UnifiedTypeMap inUnifiedTypeMap
 ) {
-  let [@unifiedTypeMapEntry] descendantClasses = inDescendantClassListMap.listForKey (inClassName)
+  let [@UnifiedTypeMapEntry] descendantClasses = inDescendantClassListMap.listForKey (inClassName)
   for entry in descendantClasses do
     let @LocatedString descendantClassName = entry.definition.typeName
     let [@LocatedString] overridingMethods = inOverridingExtensionMethodListMap.listForKey (descendantClassName.string)
@@ -185,11 +185,11 @@ proc checkExtensionMethodDefinitionForClass
   (let @String inClassNameForErrorSignaling,
   let @String inClassName,
   let @LocatedString inAbstractExtensionMethodName,
-  let @descendantClassListMap inDescendantClassListMap,
-  let @genericExtensionMethodListMap inOverridingExtensionMethodListMap,
-  let @unifiedTypeMap inUnifiedTypeMap
+  let @DescendantClassListMap inDescendantClassListMap,
+  let @GenericExtensionMethodListMap inOverridingExtensionMethodListMap,
+  let @UnifiedTypeMap inUnifiedTypeMap
 ) {
-  let [@unifiedTypeMapEntry] descendantClasses = inDescendantClassListMap.listForKey (inClassName)
+  let [@UnifiedTypeMapEntry] descendantClasses = inDescendantClassListMap.listForKey (inClassName)
   for entry in descendantClasses do
     let @LocatedString descendantClassName = entry.definition.typeName
     let [@LocatedString] overridingMethods = inOverridingExtensionMethodListMap.listForKey (descendantClassName.string)
@@ -222,11 +222,11 @@ proc checkExtensionGetterDefinitionForClass
   (let @String inClassNameForErrorSignaling,
   let @String inClassName,
   let @LocatedString inAbstractExtensionGetterName,
-  let @descendantClassListMap inDescendantClassListMap,
-  let @genericExtensionMethodListMap inOverridingExtensionGetterListMap,
-  let @unifiedTypeMap inUnifiedTypeMap
+  let @DescendantClassListMap inDescendantClassListMap,
+  let @GenericExtensionMethodListMap inOverridingExtensionGetterListMap,
+  let @UnifiedTypeMap inUnifiedTypeMap
 ) {
-  let [@unifiedTypeMapEntry] descendantClasses = inDescendantClassListMap.listForKey (inClassName)
+  let [@UnifiedTypeMapEntry] descendantClasses = inDescendantClassListMap.listForKey (inClassName)
   for classType in descendantClasses do
     let @LocatedString descendantClassName = classType.definition.typeName
     let [@LocatedString] overridingReaders = inOverridingExtensionGetterListMap.listForKey (descendantClassName.string)
@@ -255,14 +255,14 @@ proc checkExtensionGetterDefinitionForClass
 
 //--------------------------------------------------------------------------------------------------
 
-proc performGalgas3ProjectGlobalCheckings (?!@unifiedTypeMap ioTypeMap,
-                                           let [@semanticDeclarationAST] inSemanticDeclarationList) {
+proc performGalgas3ProjectGlobalCheckings (?!@UnifiedTypeMap ioTypeMap,
+                                           let [@SemanticDeclarationAST] inSemanticDeclarationList) {
   if not @BuildOptionValue.quiet then
     println ("*** Perform global checkings")
   end
 //----- Build descendant type list map
 // For every type, a list of its directed descendants is associated
-  var @descendantClassListMap descendantClassListMap = @()
+  var @DescendantClassListMap descendantClassListMap = @()
   for type in ioTypeMap.mMapEx do
      let superType = type.mElement.definition.superType
      if superType != .null then
@@ -273,18 +273,18 @@ proc performGalgas3ProjectGlobalCheckings (?!@unifiedTypeMap ioTypeMap,
      end
   end
 //--- Build Extension proc listmaps
-  var @genericExtensionMethodListMap abstractExtensionMethodListMap = @()
-  var @genericExtensionMethodListMap extensionMethodListMap = @()
-  var @genericExtensionMethodListMap overridingExtensionMethodListMap = @()
-  var @genericExtensionMethodListMap overridingAbstractExtensionMethodListMap = @()
-  var @genericExtensionMethodListMap abstractExtensionGetterListMap = @()
-  var @genericExtensionMethodListMap extensionReaderListMap = @()
-  var @genericExtensionMethodListMap overridingExtensionGetterListMap = @()
-  var @genericExtensionMethodListMap overridingAbstractExtensionGetterListMap = @()
-  var @genericExtensionMethodListMap abstractExtensionSetterListMap = @()
-  var @genericExtensionMethodListMap extensionSetterListMap = @()
-  var @genericExtensionMethodListMap overridingExtensionSetterListMap = @()
-  var @genericExtensionMethodListMap overridingAbstractExtensionSetterListMap = @()
+  var @GenericExtensionMethodListMap abstractExtensionMethodListMap = @()
+  var @GenericExtensionMethodListMap extensionMethodListMap = @()
+  var @GenericExtensionMethodListMap overridingExtensionMethodListMap = @()
+  var @GenericExtensionMethodListMap overridingAbstractExtensionMethodListMap = @()
+  var @GenericExtensionMethodListMap abstractExtensionGetterListMap = @()
+  var @GenericExtensionMethodListMap extensionReaderListMap = @()
+  var @GenericExtensionMethodListMap overridingExtensionGetterListMap = @()
+  var @GenericExtensionMethodListMap overridingAbstractExtensionGetterListMap = @()
+  var @GenericExtensionMethodListMap abstractExtensionSetterListMap = @()
+  var @GenericExtensionMethodListMap extensionSetterListMap = @()
+  var @GenericExtensionMethodListMap overridingExtensionSetterListMap = @()
+  var @GenericExtensionMethodListMap overridingAbstractExtensionSetterListMap = @()
   for declaration in inSemanticDeclarationList do
     declaration.buildExtensionListMaps (
       !?abstractExtensionSetterListMap,
@@ -305,28 +305,28 @@ proc performGalgas3ProjectGlobalCheckings (?!@unifiedTypeMap ioTypeMap,
   if @Application.errorCount == 0 then
   //--- A given abstract extension mutating proc is defined only once for a class
     for (*, setterList) in abstractExtensionSetterListMap.dictionary do
-      var @extensionSetterMapForGlobalCheckings extensionSetterMap = @()
+      var @ExtensionSetterMapForGlobalCheckings extensionSetterMap = @()
       for value in setterList do
         !?extensionSetterMap.insertKey (value)
       end
     end
   //--- A given base extension mutating proc is defined only once for a class
     for (*, setterList) in extensionSetterListMap.dictionary do
-      var @extensionSetterMapForGlobalCheckings extensionSetterMap = @()
+      var @ExtensionSetterMapForGlobalCheckings extensionSetterMap = @()
       for value in setterList do
         !?extensionSetterMap.insertKey (value)
       end
     end
   //--- A given overriding extension mutating proc is defined only once for a class
     for (*, setterList) in overridingExtensionSetterListMap.dictionary do
-      var @extensionSetterMapForGlobalCheckings extensionSetterMap = @()
+      var @ExtensionSetterMapForGlobalCheckings extensionSetterMap = @()
       for value in setterList do
         !?extensionSetterMap.insertKey (value)
       end
     end
   //--- A given overriding abstract extension mutating proc is defined only once for a class
     for (*, setterList) in overridingAbstractExtensionMethodListMap.dictionary do
-      var @extensionSetterMapForGlobalCheckings extensionSetterMap = @()
+      var @ExtensionSetterMapForGlobalCheckings extensionSetterMap = @()
       for value in setterList do
         !?extensionSetterMap.insertKey (value)
       end
@@ -359,28 +359,28 @@ proc performGalgas3ProjectGlobalCheckings (?!@unifiedTypeMap ioTypeMap,
     end
   //--- A given abstract extension proc is defined only once for a class
     for (*, procList) in abstractExtensionMethodListMap.dictionary do
-      var @extensionMethodMapForGlobalCheckings extensionMethodMap = @()
+      var @ExtensionMethodMapForGlobalCheckings extensionMethodMap = @()
       for value in procList do
         !?extensionMethodMap.insertKey (value)
       end
     end
   //--- A given base extension proc is defined only once for a class
     for (*, procList) in extensionMethodListMap.dictionary do
-      var @extensionMethodMapForGlobalCheckings extensionMethodMap = @()
+      var @ExtensionMethodMapForGlobalCheckings extensionMethodMap = @()
       for value in procList do
         !?extensionMethodMap.insertKey (value)
       end
     end
   //--- A given overriding extension proc is defined only once for a class
     for (*, procList) in overridingExtensionMethodListMap.dictionary do
-      var @extensionMethodMapForGlobalCheckings extensionMethodMap = @()
+      var @ExtensionMethodMapForGlobalCheckings extensionMethodMap = @()
       for value in procList do
         !?extensionMethodMap.insertKey (value)
       end
     end
   //--- A given overriding abstract extension proc is defined only once for a class
     for (*, procList) in overridingAbstractExtensionMethodListMap.dictionary do
-      var @extensionMethodMapForGlobalCheckings extensionMethodMap = @()
+      var @ExtensionMethodMapForGlobalCheckings extensionMethodMap = @()
       for value in procList do
         !?extensionMethodMap.insertKey (value)
       end
@@ -415,21 +415,21 @@ proc performGalgas3ProjectGlobalCheckings (?!@unifiedTypeMap ioTypeMap,
   //--- Check that for every abstract extension func, an overridden extension func defined in an concrete subclass
   //--- A given abstract extension func is defined only once for a class
     for (*, getterList) in abstractExtensionGetterListMap.dictionary do
-      var @extensionGetterMapForGlobalCheckings extensiongettermap = @()
+      var @ExtensionGetterMapForGlobalCheckings extensiongettermap = @()
       for value in getterList do
         !?extensiongettermap.insertKey (value)
       end
     end
   //--- A given base extension func is defined only once for a class
     for (*, getterList) in extensionReaderListMap.dictionary do
-      var @extensionGetterMapForGlobalCheckings extensiongettermap = @()
+      var @ExtensionGetterMapForGlobalCheckings extensiongettermap = @()
       for value in getterList do
         !?extensiongettermap.insertKey (value)
       end
     end
   //--- A given overriding extension func is defined only once for a class
     for (*, getterList) in overridingExtensionGetterListMap.dictionary do
-      var @extensionGetterMapForGlobalCheckings extensiongettermap = @()
+      var @ExtensionGetterMapForGlobalCheckings extensiongettermap = @()
       for value in getterList do
         !?extensiongettermap.insertKey (value)
       end

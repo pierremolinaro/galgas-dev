@@ -20,16 +20,16 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-enum @propertyMutability {
+enum @PropertyMutability {
   case constantProperty
   case mutableProperty
 }
 
 //--------------------------------------------------------------------------------------------------
 
-enum @propertyInCollectionInitializationAST #equatable {
+enum @PropertyInCollectionInitializationAST #equatable {
   case none
-  case some (@semanticExpressionAST expression)
+  case some (@SemanticExpressionAST expression)
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -40,10 +40,10 @@ syntax extension galgas4Syntax {
   //    PROPERTY DECLARATION
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <property_declaration> (?!@galgasDeclarationAST ioDeclarations,
-                               ?![@propertyInCollectionAST] ioAttributeInCollectionList) {
+  rule <property_declaration> (?!@GalgasDeclarationAST ioDeclarations,
+                               ?![@PropertyInCollectionAST] ioAttributeInCollectionList) {
     <acces_control> (?let accessControl)
-    let @propertyMutability mutability
+    let @PropertyMutability mutability
     select
       $var$
       mutability = .mutableProperty
@@ -60,7 +60,7 @@ syntax extension galgas4Syntax {
       $#initArgLabel$
       selectorAttribute = true
     end
-    let @propertyInCollectionInitializationAST initialization
+    let @PropertyInCollectionInitializationAST initialization
     select
       initialization = .none
     or
@@ -84,20 +84,20 @@ syntax extension galgas4Syntax {
 
 //--------------------------------------------------------------------------------------------------
 
-struct @propertyInCollectionAST {
-  public let @propertyMutability mutability #initArgLabel
+struct @PropertyInCollectionAST {
+  public let @PropertyMutability mutability #initArgLabel
   public let @LocatedString typeName #initArgLabel
   public let @LocatedString name #initArgLabel
   public let @AccessControlAST accessControl
   public let @Bool hasSelector #initArgLabel
-  public let @propertyInCollectionInitializationAST initialization #initArgLabel
+  public let @PropertyInCollectionInitializationAST initialization #initArgLabel
 }
 
-proc [@propertyInCollectionAST].buildPropertyInitializationCode (let @LocatedString inTypeNameForUsefulness,
-                                        let @semanticContext inSemanticContext,
-                                        let @predefinedTypes inPredefinedTypes,
-                                        ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                        ?!@unifiedTypeMap ioTypeMap,
+proc [@PropertyInCollectionAST].buildPropertyInitializationCode (let @LocatedString inTypeNameForUsefulness,
+                                        let @SemanticContext inSemanticContext,
+                                        let @PredefinedTypes inPredefinedTypes,
+                                        ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                                        ?!@UnifiedTypeMap ioTypeMap,
                                         !@StringSet outUnusedVariableCppNameSet,
                                         !@String outInitializationCode) {
   outInitializationCode = ""
@@ -108,8 +108,8 @@ proc [@propertyInCollectionAST].buildPropertyInitializationCode (let @LocatedStr
    switch property.initialization
     case none :
     case some (expressionAST) :
-      var variableMap = @localVarManager (inSemanticContext.mGlobalConstantMap)
-      let @analysisContext analysisContext = @(
+      var variableMap = @LocalVarManager (inSemanticContext.mGlobalConstantMap)
+      let @AnalysisContext analysisContext = @(
         inSemanticContext,
         inPredefinedTypes,
         !selfObjectCppName: "",
@@ -124,7 +124,7 @@ proc [@propertyInCollectionAST].buildPropertyInitializationCode (let @LocatedStr
         analysisContext,
         !?ioTypeMap,
         !?variableMap,
-        ?var @semanticExpressionForGeneration expression
+        ?var @SemanticExpressionForGeneration expression
       )
     //--- Check assignment type compatibility
       checkAssignmentTypeWithImplicitGetterCall (

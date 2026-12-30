@@ -19,7 +19,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-abstract class @semanticDeclarationAST {
+abstract class @SemanticDeclarationAST {
 
   protected let @Bool isPredefined #initArgLabel
 
@@ -31,40 +31,40 @@ abstract class @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  proc declareType (?!@unifiedTypeMap _ioTypeMap) {
+  proc declareType (?!@UnifiedTypeMap _ioTypeMap) {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  abstract proc enterDeclarationInGraph (?!@semanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
-                              ?!@equatableExtensionMap ioEquatableExtensionMap,
-    ?!@extensionInitializerForBuildingContext ioExtensionInitializerForBuildingContext,
-    ?!@extensionMethodMapForBuildingContext ioExtensionMethodMapForBuildingContext,
-    ?!@extensionGetterMapForBuildingContext ioExtensionGetterMapForBuildingContext,
-    ?!@extensionSetterMapForBuildingContext ioExtensionSetterMapForBuildingContext,
-    ?![@semanticDeclarationAST] ioExtensionOverrideDefinitionList)
+  abstract proc enterDeclarationInGraph (?!@SemanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
+                              ?!@EquatableExtensionMap ioEquatableExtensionMap,
+    ?!@ExtensionInitializerForBuildingContext ioExtensionInitializerForBuildingContext,
+    ?!@ExtensionMethodMapForBuildingContext ioExtensionMethodMapForBuildingContext,
+    ?!@ExtensionGetterMapForBuildingContext ioExtensionGetterMapForBuildingContext,
+    ?!@ExtensionSetterMapForBuildingContext ioExtensionSetterMapForBuildingContext,
+    ?![@SemanticDeclarationAST] ioExtensionOverrideDefinitionList)
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   abstract proc enterDeclarationInSemanticContext (
-    ?!@equatableExtensionMap _ioEquatableExtensionMap,
-    let @extensionInitializerForBuildingContext _inExtensionInitializerMapForBuildingContext,
-    let @extensionMethodMapForBuildingContext _inExtensionMethodMapForBuildingContext,
-    let @extensionGetterMapForBuildingContext _inExtensionGetterMapForBuildingContext,
-    let @extensionSetterMapForBuildingContext _inExtensionSetterMapForBuildingContext,
-    ?!@unifiedTypeMap ioTypeMap,
-    ?!@semanticContext _ioSemanticContext)
+    ?!@EquatableExtensionMap _ioEquatableExtensionMap,
+    let @ExtensionInitializerForBuildingContext _inExtensionInitializerMapForBuildingContext,
+    let @ExtensionMethodMapForBuildingContext _inExtensionMethodMapForBuildingContext,
+    let @ExtensionGetterMapForBuildingContext _inExtensionGetterMapForBuildingContext,
+    let @ExtensionSetterMapForBuildingContext _inExtensionSetterMapForBuildingContext,
+    ?!@UnifiedTypeMap ioTypeMap,
+    ?!@SemanticContext _ioSemanticContext)
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   abstract proc semanticAnalysis (
     ?![@LocatedString] ioUsefulnessRootEntities,
-    ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
+    ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
     let @String inProductDirectory,
-    let @semanticContext _inSemanticContext,
-                                  ?!@unifiedTypeMap _ioTypeMap,
-    let @predefinedTypes _inPredefinedTypes,
-    ?![@semanticDeclarationForGeneration] _ioSemanticDeclarationListForGeneration)
+    let @SemanticContext _inSemanticContext,
+                                  ?!@UnifiedTypeMap _ioTypeMap,
+    let @PredefinedTypes _inPredefinedTypes,
+    ?![@SemanticDeclarationForGeneration] _ioSemanticDeclarationListForGeneration)
 
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

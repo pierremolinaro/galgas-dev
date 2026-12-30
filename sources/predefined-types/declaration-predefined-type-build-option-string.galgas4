@@ -20,7 +20,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-final class @BuildOptionInvocationStringDeclarationAST : @semanticDeclarationAST {
+final class @BuildOptionInvocationStringDeclarationAST : @SemanticDeclarationAST {
   private let @LocatedString buildOptionStringName #initArgLabel
   private let @String buildOptionValueName #initArgLabel
 
@@ -33,13 +33,13 @@ final class @BuildOptionInvocationStringDeclarationAST : @semanticDeclarationAST
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInGraph (
-        ?!@semanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
-        ?!@equatableExtensionMap _ioEquatableExtensionMap,
-        ?!@extensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
-        ?!@extensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
-        ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
-        ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
-        ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList ) {
+        ?!@SemanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
+        ?!@EquatableExtensionMap _ioEquatableExtensionMap,
+        ?!@ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
+        ?!@ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
+        ?!@ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
+        ?!@ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
+        ?![@SemanticDeclarationAST] _ioExtensionOverrideDefinitionList ) {
     let key = @LocatedString ("@" + self.buildOptionStringName, self.buildOptionStringName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
     let dep = @LocatedString ("@" + self.buildOptionValueName, self.buildOptionStringName.location)
@@ -49,16 +49,16 @@ final class @BuildOptionInvocationStringDeclarationAST : @semanticDeclarationAST
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInSemanticContext (
-        ?!@equatableExtensionMap _ioEquatableExtensionMap,
-        let @extensionInitializerForBuildingContext _inExtensionInitializerMapForBuildingContext,
-        let @extensionMethodMapForBuildingContext _inExtensionMethodMapForBuildingContext,
-        let @extensionGetterMapForBuildingContext _inExtensionGetterMapForBuildingContext,
-        let @extensionSetterMapForBuildingContext _inExtensionSetterMapForBuildingContext,
-        ?!@unifiedTypeMap ioTypeMap,
-        ?!@semanticContext ioSemanticContext) {
+        ?!@EquatableExtensionMap _ioEquatableExtensionMap,
+        let @ExtensionInitializerForBuildingContext _inExtensionInitializerMapForBuildingContext,
+        let @ExtensionMethodMapForBuildingContext _inExtensionMethodMapForBuildingContext,
+        let @ExtensionGetterMapForBuildingContext _inExtensionGetterMapForBuildingContext,
+        let @ExtensionSetterMapForBuildingContext _inExtensionSetterMapForBuildingContext,
+        ?!@UnifiedTypeMap ioTypeMap,
+        ?!@SemanticContext ioSemanticContext) {
   //---
     !?ioTypeMap.makeEntry ("String".nowhere, ?let stringType)
-    var @classFunctionMap classFunctionMap = @()
+    var @ClassFunctionMap classFunctionMap = @()
     for boolOption in ioSemanticContext.projectSettings.boolBuildOptionArray do
       !?classFunctionMap.insertKey (
         boolOption.mIdentifier,
@@ -84,13 +84,13 @@ final class @BuildOptionInvocationStringDeclarationAST : @semanticDeclarationAST
       )
     end  
   //---
-    let @setterMap setterMap = @()
-    let @instanceMethodMap instanceMethodMap = @()
-    let @getterMap getterMap = @()
-    let @initializerMap initializerMap = @()
-    let features = @typeFeatures ()
+    let @SetterMap setterMap = @()
+    let @InstanceMethodMap instanceMethodMap = @()
+    let @GetterMap getterMap = @()
+    let @InitializerMap initializerMap = @()
+    let features = @TypeFeatures ()
   //--- Enter type in type map
-    let typeDefinition = @unifiedTypeDefinition (
+    let typeDefinition = @UnifiedTypeDefinition (
       !typeName: self.buildOptionStringName,
       !isPredefined: self.isPredefined,
       !isConcrete: true,
@@ -124,12 +124,12 @@ final class @BuildOptionInvocationStringDeclarationAST : @semanticDeclarationAST
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc semanticAnalysis (?![@LocatedString] ioUsefulnessRootEntities,
-                                  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
+                                  ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
                                   let @String _inProductDirectory,
-                                  let @semanticContext inSemanticContext,
-                                  ?!@unifiedTypeMap ioTypeMap,
-                                  let @predefinedTypes _inPredefinedTypes,
-                                  ?![@semanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
+                                  let @SemanticContext inSemanticContext,
+                                  ?!@UnifiedTypeMap ioTypeMap,
+                                  let @PredefinedTypes _inPredefinedTypes,
+                                  ?![@SemanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
   //--- Useful entities graph
     let nameForUsefulness = typeNameForUsefulEntitiesGraph (self.buildOptionStringName)
     !?ioUsefulEntitiesGraph.addNode (nameForUsefulness, nameForUsefulness)
@@ -138,7 +138,7 @@ final class @BuildOptionInvocationStringDeclarationAST : @semanticDeclarationAST
     end
   //---
     let selfType = ioTypeMap.typeMapEntryForLKey (self.buildOptionStringName)
-    ioSemanticDeclarationListForGeneration ++= @buildOptionStringTypeForGeneration (
+    ioSemanticDeclarationListForGeneration ++= @BuildOptionStringTypeForGeneration (
       !infoMessage: "build option string " + self.buildOptionStringName,
       selfType,
       !boolBuildOptionArray: inSemanticContext.projectSettings.boolBuildOptionArray,
@@ -155,10 +155,10 @@ final class @BuildOptionInvocationStringDeclarationAST : @semanticDeclarationAST
 //!  CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @buildOptionStringTypeForGeneration : @semanticTypeForGeneration {
-  public let [@projectBuildOption] boolBuildOptionArray #initArgLabel
-  public let [@projectBuildOption] u32BuildOptionArray #initArgLabel
-  public let [@projectBuildOption] stringBuildOptionArray #initArgLabel
+final class @BuildOptionStringTypeForGeneration : @SemanticTypeForGeneration {
+  public let [@ProjectBuildOption] boolBuildOptionArray #initArgLabel
+  public let [@ProjectBuildOption] u32BuildOptionArray #initArgLabel
+  public let [@ProjectBuildOption] stringBuildOptionArray #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -177,7 +177,7 @@ final class @buildOptionStringTypeForGeneration : @semanticTypeForGeneration {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendSpecificImplementation (let @unifiedTypeMap _inTypeMap,
+  override proc appendSpecificImplementation (let @UnifiedTypeMap _inTypeMap,
                                               ?!@StringSet ioInclusionSet,
                                               !@String outImplementation) {
     self.mSelfTypeEntry.addHeaderFileName (!?ioInclusionSet)
@@ -211,9 +211,9 @@ class GGS_#(!type_identifier)#  {
 //--------------------------------------------------------------------------------------------------
 
 private func buildOptionTypeSpecificImplementation (@String type_identifier,
-                                                    ?[@projectBuildOption] bool_option_array,
-                                                    ?[@projectBuildOption] uint_option_array,
-                                                    ?[@projectBuildOption] string_option_array) -> @String {
+                                                    ?[@ProjectBuildOption] bool_option_array,
+                                                    ?[@ProjectBuildOption] uint_option_array,
+                                                    ?[@ProjectBuildOption] string_option_array) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //                               Bool options

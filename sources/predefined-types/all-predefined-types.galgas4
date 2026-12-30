@@ -22,7 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-proc appendPredefinedTypesASTs (?!@galgasDeclarationAST ioDeclarations) {
+proc appendPredefinedTypesASTs (?!@GalgasDeclarationAST ioDeclarations) {
   ioDeclarations.mDeclarationList ++= @U64TypeDeclarationAST (!isPredefined: true)
   appendPredefinedArrayTypeAST (!?ioDeclarations, "U64")
 
@@ -38,7 +38,7 @@ proc appendPredefinedTypesASTs (?!@galgasDeclarationAST ioDeclarations) {
   ioDeclarations.mDeclarationList ++= @CharTypeDeclarationAST (!isPredefined: true)
   ioDeclarations.mDeclarationList ++= @DataTypeDeclarationAST (!isPredefined: true)
   ioDeclarations.mDeclarationList ++= @F64TypeDeclarationAST (!isPredefined: true)
-  ioDeclarations.mDeclarationList ++= @filewrapperTypeDeclarationAST (!isPredefined: true)
+  ioDeclarations.mDeclarationList ++= @FilewrapperTypeDeclarationAST (!isPredefined: true)
   ioDeclarations.mDeclarationList ++= @LocationTypeDeclarationAST (!isPredefined: true)
   ioDeclarations.mDeclarationList ++= @S32TypeDeclarationAST (!isPredefined: true)
   ioDeclarations.mDeclarationList ++= @S64TypeDeclarationAST (!isPredefined: true)
@@ -49,7 +49,7 @@ proc appendPredefinedTypesASTs (?!@galgasDeclarationAST ioDeclarations) {
   ioDeclarations.mDeclarationList ++= @U32TypeDeclarationAST (!isPredefined: true)
   appendPredefinedArrayTypeAST (!?ioDeclarations, "U32")
   ioDeclarations.mDeclarationList ++= @StringSetTypeDeclarationAST (!isPredefined: true)
-  ioDeclarations.mDeclarationList ++= @timerTypeDeclarationAST (!isPredefined: true)
+  ioDeclarations.mDeclarationList ++= @TimerTypeDeclarationAST (!isPredefined: true)
 
   ioDeclarations.mDeclarationList ++= @ApplicationTypeDeclarationAST (!isPredefined: true)
 
@@ -67,11 +67,11 @@ proc appendPredefinedTypesASTs (?!@galgasDeclarationAST ioDeclarations) {
 
 //--------------------------------------------------------------------------------------------------
 
-private proc appendPredefinedArrayTypeAST (?!@galgasDeclarationAST ioDeclarations,
+private proc appendPredefinedArrayTypeAST (?!@GalgasDeclarationAST ioDeclarations,
                                            let @String inElementTypeName) {
   let arrayTypeName = makeArrayTypeName (inElementTypeName)
   ioDeclarations.implicitTypeDeclarationSet ++= arrayTypeName
-  ioDeclarations.mDeclarationList ++= @arrayTypeDeclarationAST (
+  ioDeclarations.mDeclarationList ++= @ArrayTypeDeclarationAST (
     !isPredefined: true,
     !arrayTypeName: arrayTypeName.nowhere,
     !elementTypeName: inElementTypeName.nowhere,
@@ -81,9 +81,9 @@ private proc appendPredefinedArrayTypeAST (?!@galgasDeclarationAST ioDeclaration
 
 //--------------------------------------------------------------------------------------------------
 
-private proc appendStructASTForTypeWithLocation (?![@semanticDeclarationAST] ioDeclarationListASTs,
+private proc appendStructASTForTypeWithLocation (?![@SemanticDeclarationAST] ioDeclarationListASTs,
                                                  let @String inElementTypeName) {
-  var propertyList = [@propertyInCollectionAST] ()
+  var propertyList = [@PropertyInCollectionAST] ()
   propertyList ++= @(
     !mutability: .mutableProperty,
     !typeName: inElementTypeName.here,
@@ -100,7 +100,7 @@ private proc appendStructASTForTypeWithLocation (?![@semanticDeclarationAST] ioD
     !hasSelector: false,
     !initialization: .none
   )
-  let type = @structDeclarationAST (
+  let type = @StructDeclarationAST (
     !isPredefined: true,
     @LocatedString ("Located" + inElementTypeName, .here),
     propertyList,
@@ -145,8 +145,8 @@ private proc appendStructASTForTypeWithLocation (?![@semanticDeclarationAST] ioD
 
 //--------------------------------------------------------------------------------------------------
 
-private proc append_StringString_StructAST (?![@semanticDeclarationAST] ioDeclarationListASTs) {
-  var propertyList = [@propertyInCollectionAST] ()
+private proc append_StringString_StructAST (?![@SemanticDeclarationAST] ioDeclarationListASTs) {
+  var propertyList = [@PropertyInCollectionAST] ()
   propertyList ++= @(
     !mutability: .mutableProperty,
     !typeName: "String".here,
@@ -163,7 +163,7 @@ private proc append_StringString_StructAST (?![@semanticDeclarationAST] ioDeclar
     !hasSelector: false,
     !initialization: .none
   )
-  let type = @structDeclarationAST (
+  let type = @StructDeclarationAST (
     !isPredefined: true,
     "StringString".here,
     propertyList,
@@ -176,8 +176,8 @@ private proc append_StringString_StructAST (?![@semanticDeclarationAST] ioDeclar
 
 //--------------------------------------------------------------------------------------------------
 
-private proc appendStructASTForRangeType (?![@semanticDeclarationAST] ioDeclarationListASTs) {
-  var [@propertyInCollectionAST] propertyList = @()
+private proc appendStructASTForRangeType (?![@SemanticDeclarationAST] ioDeclarationListASTs) {
+  var [@PropertyInCollectionAST] propertyList = @()
   propertyList ++= @(
     !mutability: .mutableProperty,
     !typeName: "U32".here,
@@ -194,7 +194,7 @@ private proc appendStructASTForRangeType (?![@semanticDeclarationAST] ioDeclarat
     !hasSelector: false,
     !initialization: .none
   )
-  ioDeclarationListASTs ++= @structDeclarationAST (
+  ioDeclarationListASTs ++= @StructDeclarationAST (
     !isPredefined: true,
     "Range".here,
     propertyList,
@@ -206,7 +206,7 @@ private proc appendStructASTForRangeType (?![@semanticDeclarationAST] ioDeclarat
 
 //--------------------------------------------------------------------------------------------------
 
-func predefinedTypesImplementation (@sortedLexicalStyleArray lexical_style_sorted_array) -> @String {
+func predefinedTypesImplementation (@SortedLexicalStyleArray lexical_style_sorted_array) -> @String {
   result = """
 //--------------------------------------------------------------------------------------------------
 

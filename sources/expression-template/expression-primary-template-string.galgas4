@@ -26,13 +26,13 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <primary> (?!@galgasDeclarationAST ioDeclarations,
-                 !@semanticExpressionAST outExpression) {
+  rule <primary> (?!@GalgasDeclarationAST ioDeclarations,
+                 !@SemanticExpressionAST outExpression) {
     $"""string#($ (?let openingString)
     <template_string_instruction> (!?ioDeclarations, ?let firstInstruction)
     <template_string_instruction_list> (!?ioDeclarations, ?let followingInstructionList)
     $)#string"""$ (?let closingString)
-    outExpression = @templateStringExpressionAST (openingString, [firstInstruction] + followingInstructionList, closingString)
+    outExpression = @TemplateStringExpressionAST (openingString, [firstInstruction] + followingInstructionList, closingString)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -43,14 +43,14 @@ syntax extension galgas4Syntax {
 //!   AST
 //--------------------------------------------------------------------------------------------------
 
-final class @templateStringExpressionAST : @semanticExpressionAST {
+final class @TemplateStringExpressionAST : @SemanticExpressionAST {
   private let @LocatedString mOpeningString
-  private let [@templateStringAbstractInstructionAST] mInstructionList
+  private let [@TemplateStringAbstractInstructionAST] mInstructionList
   private let @LocatedString mClosingString
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterExpressionInSemanticContext (?!@unifiedTypeMap ioTypeMap) {
+  override proc enterExpressionInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
     for instruction in self.mInstructionList do
       instruction.enterExpressionInSemanticContext (!?ioTypeMap)
     end
@@ -59,19 +59,19 @@ final class @templateStringExpressionAST : @semanticExpressionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
-                                           ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                           ?inferenceType: let @unifiedTypeMapEntry _inType,
-                                           let @analysisContext inAnalysisContext,
-                                           ?!@unifiedTypeMap ioTypeMap,
-                                           ?!@localVarManager ioVariableMap,
-                                           !@semanticExpressionForGeneration outExpression) {
+                                           ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                                           ?inferenceType: let @UnifiedTypeMapEntry _inType,
+                                           let @AnalysisContext inAnalysisContext,
+                                           ?!@UnifiedTypeMap ioTypeMap,
+                                           ?!@LocalVarManager ioVariableMap,
+                                           !@SemanticExpressionForGeneration outExpression) {
    let lines = self.mOpeningString.string.componentsSeparatedByString ('\n')
    if lines.count < 2 then
      error self.mOpeningString : "a template opening string should contain almost 2 lines" spoil outExpression
    elsif lines [0] != "" then
      error self.mOpeningString : "no character allowed after the opening \"\"\"" spoil outExpression
    end
-   var [@templateStringInstructionForGeneration] instructionListIR = []
+   var [@TemplateStringInstructionForGeneration] instructionListIR = []
    for instruction in self.mInstructionList do
      instruction.templateInstructionAnalysis (
         inUsefulnessCallerEntityName,
@@ -82,7 +82,7 @@ final class @templateStringExpressionAST : @semanticExpressionAST {
         !?instructionListIR
       )
     end
-    outExpression = @templateStringExpressionForGeneration (
+    outExpression = @TemplateStringExpressionForGeneration (
       inAnalysisContext.predefinedTypes.mStringType,
       self.mOpeningString.location,
       self.mOpeningString.string.removingFirst (1), // Remove heading '\n'
@@ -99,9 +99,9 @@ final class @templateStringExpressionAST : @semanticExpressionAST {
 //! CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @templateStringExpressionForGeneration : @semanticExpressionForGeneration {
+final class @TemplateStringExpressionForGeneration : @SemanticExpressionForGeneration {
   private let @String mOpeningString
-  private let [@templateStringInstructionForGeneration] mInstructionList
+  private let [@TemplateStringInstructionForGeneration] mInstructionList
   private let @String mClosingString
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
